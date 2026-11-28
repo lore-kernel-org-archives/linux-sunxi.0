@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795887435;
-	b=oVcIseZxSZVL3pI7kJCuWdwqFC0cIm/6psu27rpxCLd2uv3qk74BcNUYrq4E6DR4Nc+J
-	 KNYfVkC3wNRKgwO7PaHt4HOPFyLdb0NYiEUazSniaMX7UsRDZhQrtZkXvW2qxNiYx5xKy
-	 fnyz8plXcY8QujxruWBeph1GwrRZJ1RgVwo9Y00QSan342/sqzgiiTcUtff8ohaho67Gj
-	 OOdGsoTx/u2GmQL5q4WnktQWJU6/rA5FGKUt3gSVHy6inSZsvFE7iL7oZ+r+vrCCCAGFj
-	 +o3vfzJx1xU7OtxOp7OQcJ/qtEGpnzUbHe+b/LHXgMoLiKpUxTtwiiTqIzwAF12S6EQ==
+	t=1795887439;
+	b=FReyIjILAYwySlN4DErRB5UPJW3SwRixOY9fdSLxGG24M/1Y8Zpz4Bgc7CsZweB44p0w
+	 hdGGWihatVOmGkJqz1ikolcdLc22RKtLysdP2wY0/9yyRy9ki3SgRzGCJPC59Paw4aFXR
+	 MRPvZeI/Nfz59DA//XhR686p/qhutiVUzbW1UnlyDbhCDGff1nMPb1xWKbNbONh4gavvY
+	 YoDhrwdnslzctj8nacupnSmLzmCIFktLI5C88JZN0J5wEMFfX+iZUUujrrt2wlYIwpXUJ
+	 v7EnOe9DJRRX9VV4KKgqg3QKsXiAB+LDJHdX2koatrC+4Xbn5rYtO0VRR3bykHurcWA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795887435;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795887439;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=j9MxUvNJubPH4QmJjFxqXwfWJ2eaM+OK9NJ2IRa8qbY=;
-	b=WUtGXOnnZYrB7wA2e4NU8HZQ7juoTVXCLHdj2GXeliTOSYSqFJnMRC+l1rzGnYxKgPHv
-	 zSDeTTLvg/CAq2Ul4isPCnT3b2u0ENNTcfo6HSQ/R7OOYk1aXE5p0EqQ6FftBJ+Btu9p2
-	 BwYSPjfiA3NsqxgLljh5ogJZtnISvVwsK2cDpatAvLlD9nVqqRAtSwXaQE20T7Hfn1hgS
-	 BYiunRxTozku5SXprWXXLkikCn4zKAfNHcl3uWk6IbU1x5YemYklNw34d6i3GK98H2Qt2
-	 aASRiq8uI8KWyyKclg2pHrB+BGrvEJ6/NTUxUxQMcEeL97MjouwzhP3xabwTmve0V7g==
+	bh=F4ek9UYmclTLPaKcYtcgGP/XCx+3COyCTCJutZB8xVI=;
+	b=jpB4k16eYCL2wpBzZlumr4r23rB7vgVBsjVUG6zbNmPV6tlYU/NN+qqije37KY8QL5lR
+	 Z2uQyS3/QBaJqNDNx3JoTufc/dgZDVba9Ghk2QP4NR7InlNRjMFPwSwHesexEffc2rXAp
+	 kg9FqyOXObrss7+/JiR8cnY3zC4Zfyxz2vm+SDGGfrw5Ib2OZsGQKPq+ZZkyG28HtApIZ
+	 +AXJBagJrTQwgY1Re3a7X6kg0rHM5bKfsvgUqmXUne6OiAqyg8HfyLaEIjhmpMdAejGMW
+	 qbSGzPLLCdpoplq1cCbEyJvGYtguFsrVhwFAr7D9OY/mRT+JsCni0YTS9UFCx4o4P/w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOqyYHVX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQ5eXvIz;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 786CD606A6B8;
-	Sat, 28 Nov 2026 17:37:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA49606A323;
+	Sat, 28 Nov 2026 17:37:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOqyYHVX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fQ5eXvIz
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795887434;
-	b=FfHgowmU0AgkwmztHaGmf1AEJyNXLYKnEcJNzhSfuylAtPxQcHkcP65Qzp/Q3C8q3ZGC
-	 8n4D8mBJEf5hvfZNsW7eElV33WEcnmWg9wajCLlMsXtqcCFUViZxWcgCX4CaZbW+MasXO
-	 Ba0bQh24JCg9pOLIxG6ivEqw74waPlASuTto68SeeeqCrAOVQY+UqHNEK8WKhtjm/Mgjk
-	 I6jvsAp/G2A659s09/SWn+fIq+zygtrozURHfQNiv6TaPf1RHYBLlz3DOnW+ZPjHIJKAd
-	 9t5h8SLSqcBDpx+tgaqzjsz940m5nYGeRHiwAAj3xmhl7seE6msV7/QMln9rgg+zy9Q==
+	t=1795887438;
+	b=fExwnJVo7QJL4ghWfEm4eMhdrbOU5jlNnLebXzurNF7eAZsRyOwgWvrYBy6QBBPrJTg2
+	 P8KKcIBkH9oOC+jCzPGqQohtcWPllP0g6XH37DJz9Ep+a7BrSZDBej4ZsQELT9AFd5Y3f
+	 3NY4lqn8o+9hZga1/sh/wjZW7us/wyEPVfVQMb0AtLm5Ws7vh+iV6HtcPRRoIws1G+nAh
+	 4raciTbsxUFkxM5zY2YXrhbJUneJ0qd2Krznyv9lD9fc/ozQIS1rAoW3h+YrUtiZ+QgCg
+	 G8c3wQmPHTDfKnGoEJ55IF84Q62cwPNM6UGE3NHrTHa176etMmlpwmUZNN6dz+LN/2w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795887434;
+	c=relaxed/relaxed; t=1795887438;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=j9MxUvNJubPH4QmJjFxqXwfWJ2eaM+OK9NJ2IRa8qbY=;
-	b=luJHr7aZuKkRWL8OKKU1PdvPq8LsdpIbwPuOiH52UhFNRdo8+ouyai9Bmg23bMM1l5fY
-	 UWGjcArRsid1Yvk4RVURnef7c4VHnRBDrlzFH+nXCtPf5v7sgZAmRZfXfmFPwLiUxdpRO
-	 Akoe9dlecNoU79H+ylQOZbvhKtMQvmOHd9MDuT8upP5ux/jkNO/01nqPUSMwfT/5Igqmd
-	 f+XyHK2nQ9gBR1//iBNMPf5o9TleTd4nZdVRz1XPwi9gYsqYUjdN70XqCor5ys3KQhy9z
-	 NR3cVuKvrdWPeCGC2JT1SPCTAsGqEAJpufJgHS65CERIH375ihJTkcMWOy38MjazNEg==
+	bh=F4ek9UYmclTLPaKcYtcgGP/XCx+3COyCTCJutZB8xVI=;
+	b=VPBKbxCd5YvZYGGlTZ/lR++rlcSJF3G4kwrHDwH2ARPfaCFpbkAwXcNgAAdPUOVpRGkp
+	 rgEnvT+m6s9tFLBPbESnCfyKEgIPGRblSdh1ag+W0nkowq/xOBz3BqMBKzdoyJ+WBajeF
+	 FC/1HVn+WWyzPZDwgRauVhNih75/PNB8eCdEp7VjA82Ksflk257WdqkYAflP0YxHQH0Lz
+	 HLc6uThFe2zI/gOx8Mf9POzHKmZ28ICtjoeyMu5PO/PJYE8rkHFD0WuWTwLws7H3I35+b
+	 NZP3z6nZW4uZzOmgIlXw/1cuZcSvjIvMCvt7Fgv4AaNn6VLpOSu3EDmwYf0FFVNub+A==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 27AF61F00893;
-	Sat, 28 Nov 2026 17:37:01 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7057C1F00926;
+	Sat, 28 Nov 2026 17:37:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795887434;
-	bh=j9MxUvNJubPH4QmJjFxqXwfWJ2eaM+OK9NJ2IRa8qbY=;
+	s=k20260515; t=1795887438;
+	bh=F4ek9UYmclTLPaKcYtcgGP/XCx+3COyCTCJutZB8xVI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=oOqyYHVXxZW0eX6jN+UrRblpWxHeu/yLd6pi7tKcucIdDejiIvLGrWfNAfp/FnrXW
-	 BO4fz2+aPeYrA8iK+UKOtW9SY08P2ZSjOi2y9BFou96GmZNQkgw7QNvfzgjBWGFqsV
-	 jUZVc+VSMs0hO6mE6ZWxqfgm1jBzGHreK2wvnGXbeX7j72Ph3Z1EkeGKrDzUtvAJjJ
-	 cuAtAHhzrhlZDMaiai4nYHBYHG4YWiKgwWtdvwsH9a7GlRXoA0pAOsxzpVwwDPONML
-	 PpKf7gm//pvnpOmJTwWsTqjJmXAborBYR+D3rSeeaIQKxpsx7MbisMyu8e3c8y+Lrz
-	 kxkOK04JDyQ0Q==
+	b=fQ5eXvIzHLlsbXbUFGD0Rq1YA7H33w5rSyvIQ4m4Oe53AcN7hov4cicIHDFweFwJ1
+	 LS7waTDIjQz8Sw7QjWEGgsaAWCkxDC+cAr3MqEMyAhTogK6YokObvpjoJQEQRry5sq
+	 P7YEZ5BiSCrEdSh75GL/Z+SMkBgNokJjceG3xiaJsPHitiIKdIjh1qMc2hPjg9HrlU
+	 p55/k7WFNJpgpBCJ0Tjo30SWVav1HyQmRcxoO++wyIvgNFWGY7YAbZXX54RejyvXYb
+	 bXh4MiKaEE5XJ0p4OWiSayAEQypxFnSVOzsL9Wa8p8jB+Pc1Ll4H3z5yYbpGSdtBnS
+	 H74gmPPIURMsA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B02684E1A3;
-	Sat, 28 Nov 2026 17:37:00 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 418854E1BA;
+	Sat, 28 Nov 2026 17:37:01 +0000 (UTC)
 From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 17:37:00 +0000
-Subject: [PATCH net-next v5 1/6] net: stmmac: dwmac-sun8i: Put the EPHY
- clock and reset after the MAC
+Date: Sat, 28 Nov 2026 17:37:04 +0000
+Subject: [PATCH net-next v5 5/6] net: stmmac: Add MDIO init and exit
+ platform hooks
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-sun8i-emac-mux-uaf-v5-1-0869f2ccdb8b@gmail.com>
+Message-Id: <20261128-sun8i-emac-mux-uaf-v5-5-0869f2ccdb8b@gmail.com>
 References: <20261128-sun8i-emac-mux-uaf-v5-0-0869f2ccdb8b@gmail.com>
 In-Reply-To: <20261128-sun8i-emac-mux-uaf-v5-0-0869f2ccdb8b@gmail.com>
 To: Maxime Chevallier <maxime.chevallier@bootlin.com>, 
@@ -101,11 +101,11 @@ Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-sunxi@lists.linux.dev, linux-stm32@st-md-mailman.stormreply.com, 
  linux-kernel@vger.kernel.org, Arun Iyengar <aiyengar1990@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795887420; l=2186;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795887420; l=2267;
  i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=b8p9lz3zAv6zupWMcRQ8N3WEXAxq9R0CfxkU1Sr3FIU=;
- b=baod/pA3put8iaWYuTGkNEVskEqoo1OXc6gpGAldGnvaO1NtT8IGK9FCUWGnaAyEfE5fpXqUH
- S4XtvhUnilzC5h93nD6ZgDQ45uR0eoSnZDPnidLU+d4Ww/GSoPcH7Ed
+ bh=sU4OlMg5eue6XUYJySuNOsinRijL+atE1x8U133YDQM=;
+ b=tti/PpR+O7WEXV9w5+WzUOeBJXHtLQUROe4pAggucvugryhlXV52A5oVyLJAZhotgZMZ8iOyT
+ 4HghA+OARWqBaVZf7bvCW49gVTanwZpUdZ+4YThKkCGV4SaMQ+ErW6n
 X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
  pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
 X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
@@ -116,68 +116,67 @@ Content-Transfer-Encoding: 7bit
 
 From: Arun Iyengar <aiyengar1990@gmail.com>
 
-sun8i_dwmac_exit() unpowers the internal PHY through ephy_clk and
-rst_ephy, but the probe error path and sun8i_dwmac_remove() put both
-before stmmac_pltfr_remove() calls it. If mdio_mux_init() fails after
-the scan of the internal bus has powered the PHY, this is a
-use-after-free.
+A glue driver that adds devices on top of the stmmac MDIO bus, such as
+an MDIO mux, can only do so after stmmac_dvr_probe() has registered the
+netdev.
 
-Put them after stmmac_pltfr_remove(). The explicit unpower in remove()
-is then redundant.
+Add mdio_init(), called once the bus is registered, and mdio_exit(),
+called before it is unregistered.
 
-Suggested-by: Chen-Yu Tsai <wens@kernel.org>
+Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
 ---
- drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/stmmac_mdio.c | 11 +++++++++++
+ include/linux/stmmac.h                            |  3 +++
+ 2 files changed, 14 insertions(+)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-index 613199da57c1..26744693e93f 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-@@ -1256,7 +1256,7 @@ static int sun8i_dwmac_probe(struct platform_device *pdev)
- 		ret = sun8i_dwmac_register_mdio_mux(priv);
- 		if (ret) {
- 			dev_err(&pdev->dev, "Failed to register mux\n");
--			goto dwmac_mux;
-+			goto dwmac_remove;
- 		}
- 	}
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_mdio.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_mdio.c
+index 7396b68899c6..fb1f7b1a5323 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_mdio.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_mdio.c
+@@ -682,8 +682,16 @@ int stmmac_mdio_register(struct net_device *ndev)
+ bus_register_done:
+ 	priv->mii = new_bus;
  
-@@ -1264,12 +1264,11 @@ static int sun8i_dwmac_probe(struct platform_device *pdev)
- 
++	if (priv->plat->mdio_init) {
++		err = priv->plat->mdio_init(priv);
++		if (err)
++			goto mdio_init_fail;
++	}
++
  	return 0;
  
--dwmac_mux:
--	reset_control_put(gmac->rst_ephy);
--	clk_put(gmac->ephy_clk);
- dwmac_remove:
- 	pm_runtime_put_noidle(&pdev->dev);
- 	stmmac_pltfr_remove(pdev);
-+	reset_control_put(gmac->rst_ephy);
-+	clk_put(gmac->ephy_clk);
- dwmac_syscon:
- 	sun8i_dwmac_unset_syscon(gmac);
++mdio_init_fail:
++	priv->mii = NULL;
+ no_phy_found:
+ 	mdiobus_unregister(new_bus);
+ bus_register_fail:
+@@ -703,6 +711,9 @@ int stmmac_mdio_unregister(struct net_device *ndev)
+ 	if (!priv->mii)
+ 		return 0;
  
-@@ -1282,14 +1281,12 @@ static void sun8i_dwmac_remove(struct platform_device *pdev)
- 	struct stmmac_priv *priv = netdev_priv(ndev);
- 	struct sunxi_priv_data *gmac = priv->plat->bsp_priv;
- 
--	if (gmac->variant->soc_has_internal_phy) {
-+	if (gmac->variant->soc_has_internal_phy)
- 		mdio_mux_uninit(gmac->mux_handle);
--		sun8i_dwmac_unpower_internal_phy(gmac);
--		reset_control_put(gmac->rst_ephy);
--		clk_put(gmac->ephy_clk);
--	}
- 
- 	stmmac_pltfr_remove(pdev);
-+	reset_control_put(gmac->rst_ephy);
-+	clk_put(gmac->ephy_clk);
- 	sun8i_dwmac_unset_syscon(gmac);
- }
- 
++	if (priv->plat->mdio_exit)
++		priv->plat->mdio_exit(priv);
++
+ 	mdiobus_unregister(priv->mii);
+ 	priv->mii->priv = NULL;
+ 	mdiobus_free(priv->mii);
+diff --git a/include/linux/stmmac.h b/include/linux/stmmac.h
+index 00be2df63d22..a67f1f71eb28 100644
+--- a/include/linux/stmmac.h
++++ b/include/linux/stmmac.h
+@@ -296,6 +296,9 @@ struct plat_stmmacenet_data {
+ 	int (*crosststamp)(ktime_t *device, struct system_counterval_t *system,
+ 			   void *ctx);
+ 	void (*dump_debug_regs)(void *priv);
++	/* Run while the MDIO bus is registered and the MAC is out of reset */
++	int (*mdio_init)(struct stmmac_priv *priv);
++	void (*mdio_exit)(struct stmmac_priv *priv);
+ 	int (*pcs_init)(struct stmmac_priv *priv);
+ 	void (*pcs_exit)(struct stmmac_priv *priv);
+ 	struct phylink_pcs *(*select_pcs)(struct stmmac_priv *priv,
 
 -- 
 2.55.0
