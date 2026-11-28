@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795883353;
-	b=vdP2zSNtxCKpshGcNv9hCZElHQVxesD1IpAvz2IK8haF21FgCuu7F8+6tsq/TvUcHaMg
-	 APOZYi6Rj0ke758HwByNomFvlZVGLLMqLJ0+pF6Xpam+AEMbFUucNPQZA55Jq5dcCB5p5
-	 lEQDVcS3l/bcZlG8fE5eNExjMkx4+1K65BFaH2HVzQfHMgb+aC3uMjToXO5WheaG/0hz1
-	 BSGTaJ5qMYP09ihPvJN+UDPdRnXyXaAIMn9QNXLLHljE4E5V+a7CZZsH7l+Z1IO/9NzPq
-	 YS/dOdO9YywLerwOgJxoSuuwiRq6knhucbcZ/vcmaJ72G9JHahz7QLDsnTpAwP6Ngiw==
+	t=1795883355;
+	b=iKqIb9hqjT8s0nNACNLa66eP3JdPpQ0u5UxflQ79cgpVI9HJGejElAsddVk9tEzW8nlA
+	 AlyQMjwpHK7LGkHRKL9h4KolNKvEkV3Cz0ubN5RMOO+EK9UxYr8GLodKw6kjpGmIPUeQl
+	 68fbg2MyGlr/bUlFixmcQUWw3HkD1g5xRllARQ+Jm/tLsYOdSnTsKLs5g/FzQS60wEfAY
+	 8NuDeDK24AMU0wZ2jurP8aq6urMdd14Xypt4lf59nRlEp1CfLyVxeSn2kZumIf4+Br+u2
+	 Id1jW7qXGO/7IS7tmlvbVJ7JVzbQ/jV7oIhAnEv6kLOCzEXA1w40H9YWNzdRNk2TkZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795883353;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795883355;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DluxFtlMNRoUKWvupun2bed9YDR+SDe6lRKDozU0OjU=;
-	b=ofN1WdINtdJ1wml+YE1p05Wtlb4AADYjXDebsQiFExIRVwc+bRwiBHrtPQab7GoXOeJn
-	 oeKjqdq33OyADrz+1CRt/2pmjeR0q08lypUPym98eDbozCoyhMJjou3QrMfKCHDw2IfcL
-	 o0NlGXNFkHA0NF6ompVecfA6DLEWgJKh8F/A5S5NNF6/s1kRGpZmyAp30UwfCQJCVw7Jm
-	 XtzQQW6ftGr1IoyltRkqD7XwcTw3Q+NrVU4ASPs9TZj5T7cM5p+Sks6BMjwgEZQ31ZrCn
-	 faoCTyw6XKHUUVKZqEIyjBHzdYk0ti9U56bhM/l7PGY5OBxviqMZQR9qTSUKtu83O9w==
+	bh=LFJzERN2VLt9fPmk1K7aSoPfto3qxkknuNn2tRoxvfc=;
+	b=1mWf3uLeBIl7dMUurIvA1/d4vtnOTvynP+Lpkh9FLypLNPfIjAU8x4xkasA8OPgUHzKz
+	 ha73tsXxIcU2ZzTkUjAWAl1Ij2TBeZMq6g4lpEjoP9MbSBGcn4E5VQpHndNeWNBUpLolI
+	 YPHGEkxqf9anscmhdwRyqPnfxZjL/flX5cacy5iZ2EvRV1EFvfQNunO+xdFSvIOBPaTUe
+	 HvUUQdHnIBQiD5CoALyFWxnLdEWHfmTq5JwG5WvXWQ3eCfMRb1yqYdL7hYDnx22yG6uRb
+	 4pyZBNp4W46wZPCoKTLqUtBusMz72tedoufekgOPwo6qSMyPC2HNQyp3hT0U3vFl1vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hVeV++Bo;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b9RGgMNi;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC7C5606A31C
-	for <linux-sunxi@lists.linux.dev>; Sat, 28 Nov 2026 16:29:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC7C5606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B570D606A335
+	for <linux-sunxi@lists.linux.dev>; Sat, 28 Nov 2026 16:29:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B570D606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hVeV++Bo
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso64487425e9.2
-        for <linux-sunxi@lists.linux.dev>; Sat, 28 Nov 2026 08:29:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b9RGgMNi
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so115288925e9.1
+        for <linux-sunxi@lists.linux.dev>; Sat, 28 Nov 2026 08:29:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795883351; x=1796488151; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1795883353; x=1796488153; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DluxFtlMNRoUKWvupun2bed9YDR+SDe6lRKDozU0OjU=;
-        b=hVeV++BovE2Y6vs+mZS+gUaPsutc7cW5MCIE6mr76kIdgSm3N83uJ7rihqABsu0LhS
-         pN93imKGfQRGN5b2RDzzMYZSSvdEV+N5wxG4/KCxK4hJvAD0mThK/VdyYIkumykcWe3J
-         OgHLixm9LVrcvXvetUXenXraqZglisnQ0iK6VYLluPwGYxj1OhGeYyvIRToZfIjXqcQp
-         tWqTkohwa8wJhgBxcbON4rzmujD1BN4eyRRxlDJ3AwsiB7k8NthuakL7wzIzUysT5WWV
-         vB6zRT0h3ryTJBCm9agH/HaxF/MzsE6pGhYhg4oHkJFOJ3UxaYSUGA89fNrRLOaYyWRQ
-         iyvQ==
+        bh=LFJzERN2VLt9fPmk1K7aSoPfto3qxkknuNn2tRoxvfc=;
+        b=b9RGgMNi3OebcWRaz3BvyBvK7AIcv0NLn88n2QYICb4m8KrFa9WXHcMkKxWYKeRWcj
+         VKi9URVhLvJIoGXEMIQvIhMqDEeq0FHIwiLmeAyiY7mw3ZUGBcPobhS+6pg65cQEXqbW
+         j296IcsZO2Jyjq9s9raWDo4OTvuZST9Cw7PXpDQGguc4ynPIrH4y4YHc5vFHr+86GaIa
+         y0RlxrcptMroVte2KhqXY5q5/bgMwGCn4dO2Ii79aFis7SdLIPEViX/c/acP/USSfn/T
+         WGaxoIhuOXFYNcqqkuKSdsU1eJK+Thd2/62ii2zab1dGUMF5n6ZkLqNkZYyIHYOWNdLr
+         /82A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795883351; x=1796488151;
+        d=1e100.net; s=20260707; t=1795883353; x=1796488153;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DluxFtlMNRoUKWvupun2bed9YDR+SDe6lRKDozU0OjU=;
-        b=kWiRL51+9mIK6LjZvs2PFowkSLKKlNRKRTCSEpDrizXsKXqtaXUZeehOK2vMP8O2et
-         UUhZBBy5V39arZgax75JWSE7qrfiAUZi2aQDo8Q3HSUeSVwptzBpM14s1vG1TrCPNKyj
-         enVflcY3Cg+6K9ttAmplC0OBKbzyP86j0pn+ANS5keIkcyv00v5jA2YD+cjNkE0tD4a5
-         FEaUCtxatk5QlDpGek/XryCqlTd6NyneGAnY50uOemTsa/mUIm3nNTaxdoqUvUD43wtU
-         delOA2N3ZvYr8tA8w74+eatUmVoaYvWQGqoBTM5uoLnQzHZHofAgN/i1MNKWgnRpra/0
-         9LoA==
-X-Forwarded-Encrypted: i=1; AL+hErHu/TZVApyE/dQtY7RnfpGaJGRSx5KslKf1S3a3Nyy+Hof1dkDEvy0hfyiIuYHU0KQKEJOucZ2+uSOb2g==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8ROn0keWuiu+bJ7G699TyLVwdpRYh+yKz1ZDz2FCyHZB7d2ZAn
-	HAI23e+iy/wBObMF8FaW8CnB+wrLS7VuwfriQgbBJB134Y9oW95x+Uz5
-X-Gm-Gg: AZFdTZeClO6d9jLy/PfVc1Va+gJiIIgR9FzrdBbhmrMR8wS2f89+F2A5R00pYgPItz+
-	/Rkpewt/QQbqwY6uCpUGo1ATjl66Bu0s7PIL5ie4vdmjkKLA2+EkVbO3fyvUqQ9WWhk9DofMJ3n
-	IbGJx9RvefM+4SaE+LhXKA2XI1HWHRTlkUnImGDgWc++LmuV1cQeaUbU40UyB8Y1MyyRu7B46HI
-	gKCuWN2Z+kHK8nwOMfWahacumPwYzK6bn5glG6O9LL7hhBUs2Fq+ifbv5AeYARleBznr64dolbG
-	FtFZESWeT656Wvb6NHpVy5gBmd2UD/fcAEIzMHn6iMFj4WvmFPBfj14fj1NczbhwsOXIjXaAZ3Q
-	0pqA7kbABohuKM5jQWXYEsvU2S8IV1wXaUi6TEJxwlVDVysIkOk9bs8QupIeyTM+bEbokS7J4Bz
-	AFQDmB0lU8Tk97Za8awq43pnByCzw8b5d1CniSKRnO1vQhT6b01dulv1cxP8SJ31glJt3AV32wx
-	Bn5bgzmSgZRAFwNXMvPn+qmwZ0CwpE+jqXUdzhlnmTjDDIkZPF1UPx2hfkUoHgs82CkYe3yJtpd
-	4RIUL5bgeC3CxeutqjNrB00+eo+SNzfABHOYhpBXArI56LVzBdmW3Twh+pJw6ZR7yF6USQA5faH
-	GK6oNoT/ypyvep7aWxgAw0Ak3xcMVQNU6iWNuHEqf5SGMUA==
-X-Received: by 2002:a05:600c:4e02:b0:4bb:5d39:95fa with SMTP id 5b1f17b1804b1-4bb88811c82mr541316905e9.12.1795883351147;
-        Sat, 28 Nov 2026 08:29:11 -0800 (PST)
+        bh=LFJzERN2VLt9fPmk1K7aSoPfto3qxkknuNn2tRoxvfc=;
+        b=U+/neB5y6KCahdqIhrPfhGl10F31VvkdOsQBqRkdwfpkqQTMhfklGLF2bSANeOmL6L
+         dSQlCQtGnclW5G2isIaa2QDrsNDeLgfdW1oDYr0kkDja0t27cfoOQJxYTBhUWhVQCwGq
+         ncDq/3gq/LjQn9CsTFX57nmUoAlszIB+5QVgCc8pxf/I+wRW+qSFEjvV41UibrVNQiNO
+         zHacV1eWXJ9I9eVneG1pJwctYqf8Yq1udwrptDbqN6/OF2wXtIwBeb0Yis2bvMxdSAi8
+         v0QbgSbJWLbRn8+e7rMXLX4YQXYexJn+SEnEWAzWZBbIwxGtAtCyXCUgQl4Muyuadp9D
+         4xwg==
+X-Forwarded-Encrypted: i=1; AL+hErGtazSXjsJmD0EXO+nKpbOf2Yuo7Hc0+OG1dpkr7vdeubew+XhM54f5H9v+9C5t6MDtMpy1T62kshFAMA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8ptuj0Pke5yCPxry4OgsQ4hHECuSn3g5DSX5BqmZCY6Jkwzsd7
+	Z2zVxZSHUTJSWmrK7DRgqGdsAFESKPnm2lXbYB47bd7MhFjQz0PsOp1G
+X-Gm-Gg: AZFdTZfIn6r7vsUJeFhjIvuvCaf7K2Ch6EpE6rdBhisllIOFFVOoVuc6gdRcjhvenr7
+	nQT3mpzArZutJKTWraUKdzkxJ8SjVtToZyAJC852zYjbVz9S6qJo0eQjQYZWpu+a+50hZivEauH
+	15wkT3E10bE8YhdzcZMFuCAj7cy9PUdElS7FKo/79vNvcfU/1RUVfXP2vpMU+bAIuR2V6agEJvJ
+	rUcqBhAHQtesJuLnzoQCLY/gXRTOohfwGjLlODV8Ure6WowVZXYgHlidrEAlYmAxStrJTdqthhh
+	vWS5r0iDViEpmDQcw2qJ+BU7g6lXoOBxNg9rTOMDkZBeurk+4S20zCuX6kYLpQsqTO0bi2C6h7l
+	eQsFF/qbr9gN0T/TAtunx2Sh7quVKpv1HyyRqsA52+qqhJUw1T48yC8mEi/w0NIAIgn9KbDN5AT
+	mGYsI7q8sw5snlyAi9CWMkXnDWjUHB4Kv3i4oKBZgNu198bitDfTQBSw4Y+InbwiFvgo/mjvLOM
+	NTXErbGL1L3UyPl+5NPsGfjQ9xLR95CnJ2KSLHEWroFPlXmTX+zrksNT8VIlibITdugvsFWIgIG
+	HhgtMRAiBm79qMGc6hh7IPbJcz/1UOS/QbNY35tvGaryi/Q+ApOIkSYrGafj5gV4p/A8zKMyIIr
+	ipEjao9QTi/CveETf4cVnMp/iea4+7FTjfixYiDxl39Dgig==
+X-Received: by 2002:a05:600c:154c:b0:4bb:6a78:7c42 with SMTP id 5b1f17b1804b1-4bb887c3428mr561273925e9.1.1795883353086;
+        Sat, 28 Nov 2026 08:29:13 -0800 (PST)
 Received: from romain-ThinkPad-P14s-Gen-5-AMD.tail433d9c.ts.net ([2001:861:39c2:e340:7966:a38c:a84a:d91c])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb85399d52sm748927465e9.6.2026.11.28.08.29.10
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a3a3dsm781525525e9.10.2026.11.28.08.29.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 08:29:10 -0800 (PST)
+        Sat, 28 Nov 2026 08:29:12 -0800 (PST)
 From: Romain TISSERAND <romain.tisserand@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>
-Cc: Andy Shevchenko <andriy.shevchenko@intel.com>,
-	David Lechner <dlechner@baylibre.com>,
+Cc: David Lechner <dlechner@baylibre.com>,
 	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
 	Andy Shevchenko <andy@kernel.org>,
 	Rob Herring <robh@kernel.org>,
@@ -93,12 +92,12 @@ Cc: Andy Shevchenko <andriy.shevchenko@intel.com>,
 	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	sashiko-reviews@lists.linux.dev
-Subject: Re: [PATCH 0/4] iio: adc: Add the Miyoo A30 and PocketGo S30 analog stick MCUs
-Date: Sat, 28 Nov 2026 17:29:09 +0100
-Message-ID: <20261128162909.2534617-1-romain.tisserand@gmail.com>
+Subject: Re: [PATCH 4/4] iio: adc: Add the PocketGo S30 analog stick MCU
+Date: Sat, 28 Nov 2026 17:29:11 +0100
+Message-ID: <20261128162911.2534778-1-romain.tisserand@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261128021144.67d1672f@jic23-hlaptop>
-References: <20261127012612.1589039-1-romain.tisserand@gmail.com> <awluLgvMt9BN1Aj8@ashevche-desk.local> <20261128021144.67d1672f@jic23-hlaptop>
+In-Reply-To: <20261128023333.5873929d@jic23-hlaptop>
+References: <20261127012612.1589039-1-romain.tisserand@gmail.com> <20261127012612.1589039-5-romain.tisserand@gmail.com> <20261128023333.5873929d@jic23-hlaptop>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -110,34 +109,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Andy, Jonathan,
+Hi Jonathan,
 
-On Sat, 28 Nov 2026, Jonathan Cameron wrote:
-> On Fri, 27 Nov 2026, Andy Shevchenko wrote:
-> > Why a brand new driver for each of the cases?
->
-> I'd also ask whether we expect to ever see these as useful other than
-> for the joystick function.  If not maybe going directly to input makes
-> more sense than using the adc joystick bridge?
+> I'd guess this is swapping ends of the pot to detect shorts or broken
+> connections? That has to be on consecutive samples.
 
-Two drivers because the two MCUs have nothing in common but the job:
-the A30 one is on a UART and pushes framed samples at 9600 baud on its
-own, the S30 one is an I2C slave that only answers a 4-byte read
-(value, complement, value, complement). Different bus, framing and
-flow (push vs poll); the shared part would be the two channel
-definitions.
+Most likely a transfer check: the MCU sends each value followed by its
+one's complement. They come from consecutive samples, as you say: they
+differ by a count or two at rest and more while the stick moves fast.
+The comment says so; I'll make it clearer in v2.
 
-And no, neither MCU does anything but the stick: no other inputs, no
-commands. I went through IIO + adc-joystick to follow what the other
-Linux handhelds do (Anbernic RGxx3: SARADC + adc-joystick), and to keep
-the axis ranges and inversion in the board DT. But since the readings
-are only ever a joystick, I'm fine with plain input drivers in
-drivers/input/joystick/, as qwiic-joystick and adafruit-seesaw do for
-their I2C sticks.
+> Does this actually happen?   It is fairly unusual for a recv to fail.
 
-So unless you see a reason to keep IIO, v2 will be two input drivers
-(bindings under input/, Cc Dmitry), with your and Sashiko's comments
-on the shared parts folded in.
+I have not seen a short read in testing; the retry exists for the
+complement mismatch. In v2 a short read will be a plain error, no
+retry.
+
+The rest (loop variables, state in iio_priv() instead of drvdata,
+named initializer) will be in v2, whichever subsystem it ends up in
+(see my answer on the cover letter).
 
 Thanks,
 Romain
