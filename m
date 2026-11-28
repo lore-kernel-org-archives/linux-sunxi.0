@@ -1,54 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795863748;
-	b=tqZOwNcwXwoE0x+ZT01xVp3BQNLMOHvW3YcfvJDU+1pm0dWqkFFXQmZn04zaXh8RKs7m
-	 f6MTnL0EJtihANMha/JZ3OhtEMtR+anbs77y/I/aSioTHOIrIUqSC/VNZryS4sR3hesQC
-	 TDM2dAyMr53axeAlDQpXBEKuElQ49W+OqpOJZZgWZv8rGLwOgvo8fGa4Q+msVWlOIUyTO
-	 yr2HfYUjnd8dy9KSYhj13OfWoT8rHYst9HRdw1PODCiMXgwWYJjX1Ca64qWuP7I67SqDc
-	 nWr4K/COMNhiSaIJo1qH78g7z5ru99AccdROp71+3d6UTWkcyxeMJMaJOxzReVzGL6g==
+	t=1795875606;
+	b=HfQvVs2IyodUt1Ulpf6beJiZq0xRUXPGHscQh3MJVkYTk00oaiz9ATfCujpdEJ5nUmxS
+	 3aQlsMJF9+ZEcj8oSVaLBbqrPrUWC63JorP9ilyM9OWLNbp7t2xq5fV6TNDnkjDNX/Z1C
+	 AgXFPva8WH8JzZl1wgxZG9n6Fbwxy6e/Ep/9GLpgJgeBU0XICuDTPVHNpnk4HpgnqhxLI
+	 BCfha1nBgNylhfqxNzQxyvbC6zyWEhoOMx0l6EgLfTU9aPbFvyQadxYASxn2cz1nl6zNU
+	 S3RKkc4R0giZJSd5oKz4f/LSgRJX+kLn1l4CELhK+MESFgaiP9hoUbU40ZALRrTHT7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795863748;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=d4dDXttwlGHeRb7uEb4nDp+OKjr4bIrP/DgYATn9WDE=;
-	b=gERtacOQJvg2/0geyD2NGkfwr9gAi4EC0dRh/BIRmoM1Xc612dF6G2eWxirGL/0Whpg+
-	 5SNT4VURqevNwen3+ganOtLcN5yrOHyigpXv4luo49MEbXkMSxqJ2JD8B5QwRdaWbkerd
-	 jxTVbNo2iTPwPQOWMiN5fbiFi3qodO4PK1vV/z30j2Tkv3/dvjvMwTyOevHrlNdZ2WSnZ
-	 oG/ET3yd8DCYjZSwGbhADfuXgVADXW6IdPzcfntSV6GJ+wPfvUvSps9HQx4iEkZxMQyl/
-	 rci9z/ZZRGAO6wfICJVQJQS8hJkzitio1U7iou5DxerEPFR+SmodkYIaSL5djxHWfUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795875606;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=p6RETe2n9nSFkgmwbwxPDMILbC3h00DQnWP3gt1J/Cc=;
+	b=Pw+sdfBGYcIOQtKSU+8ybsNOag//rRujtekeMvhL6uU1LmQ2JgyeM/I7uKHiSd8AhNnN
+	 BwibWeU9ceXU348dQ4GaGVUqmc5aZQxNjeDk4eP14/snaFU8rfC5eCEs83FG22xjhSFoN
+	 SLIadwNZeaB1CSFtHejGSQC1cam7T3GWjwrN1ChBUCHN4pFzsmrXDdki3R0ZxO9YtYk1l
+	 wS/NaVd8aKzJ/fHhDdAWX1jpG2MFMQkhjEtXBsbL/l5IWHVDicsKO31vYFFXUHDq41E46
+	 Q8bHT3ipc2ez4NJk1ww4ZVbW87GUgFI+yZ6+6jISAHYJnnlrDflMBLKZS/PWGkKTo9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b="e/YDwsZ7";
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1lZZ1+5;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E93BE606A323
-	for <linux-sunxi@lists.linux.dev>; Sat, 28 Nov 2026 11:02:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E93BE606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10EB0606A31F;
+	Sat, 28 Nov 2026 14:20:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=e/YDwsZ7
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 5656652a8;
-	Sat, 28 Nov 2026 19:02:23 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: ulfh@kernel.org,
-	wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org
-Cc: linux-pm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	liguangshuo@mail.sdu.edu.cn
-Subject: [PATCH] pmdomain: sunxi: Unregister D1 PPU domains on driver removal
-Date: Sat, 28 Nov 2026 19:02:22 +0800
-Message-Id: <20261128110222.875356-1-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R1lZZ1+5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A3311F000C1;
+	Sat, 28 Nov 2026 14:20:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795875605;
+	bh=p6RETe2n9nSFkgmwbwxPDMILbC3h00DQnWP3gt1J/Cc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=R1lZZ1+5qbv/4e6EYQ1EuQ88gqj55hacUhJhSUdHikUvDIGnQ9reUDAB5COBBreMV
+	 HiUbgm01XKP8cTP37qjSoCQBYfezxXwFuIJ4cQ3jGSOVShcjKtAvcpoWLNZCh7eS9y
+	 DYfD49PJt7XKe70Kc8znYEt9exh4qHmXBnaafS4OxAjlqFiYLKe0NzPBP0TX151imb
+	 wtGXGprxf088A7aAclFYzvwqXs0ujaZM8mYe6XFgWN9wwFk+Jm/RsKe5lX4v9cdDQd
+	 s4j/dHWbNG3Rash9P8vauADDjt7C7L8CtsLrAwq8mpbqKhhrHyygNrW5VBzheNGPz8
+	 w/2PMvr1tPSsw==
+Date: Sat, 28 Nov 2026 14:19:59 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Daniel Golle <daniel@makrotopia.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	bui duc phuc <phucduc.bui@gmail.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Ryan Walklin <ryan@testtoast.com>,
+	Andre Przywara <andre.przywara@arm.com>, linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+	linux-sound@vger.kernel.org, stable@vger.kernel.org,
+	Marcus Cooper <codekipper@gmail.com>,
+	Philippe Simons <simons.philippe@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: Re: [PATCH 0/1] clk/ASoC: sunxi: fix H616 audio PLL and codec clock
+ rates
+Message-ID: <7350b432-a04c-451f-8a1a-045d3f3a597b@sirena.org.uk>
+References: <cover.1795815223.git.daniel@makrotopia.org>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -58,81 +72,46 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa221d20bc903a2kunme53ad92e3cbc59
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQ0xOVkwaSU1PTElOHkxOGVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlLVUtVS1VLWQ
-	Y+
-DKIM-Signature: a=rsa-sha256;
-	b=e/YDwsZ7WDymsmTSH2Qcs6s1zuicC05BI3FDN8QvlURXCtUACudjai744dRShqDhOu+FBBkkMfzVo0zpDL+qxih9QaIOtGwBOrSpDkojYdu0n+YnKYliTdgpxRtQSmM206N6moYsFwK5SgVua3C8OL3NJ14btuOLwhwazxmbCYo=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=d4dDXttwlGHeRb7uEb4nDp+OKjr4bIrP/DgYATn9WDE=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="layEJsjDVDBOgV60"
+Content-Disposition: inline
+In-Reply-To: <cover.1795815223.git.daniel@makrotopia.org>
+X-Cookie: I'm a Lisp variable -- bind me!
 
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-The D1 PPU driver leaves its provider and power domains registered on
-module unload. Delete the provider and remove each domain that was
-initialized. Also unwind these domains if provider registration fails.
+--layEJsjDVDBOgV60
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-This issue was found by our static analysis tool under development.
+On Fri, Nov 27, 2026 at 09:42:18PM +0000, Daniel Golle wrote:
+> The H616 CCU reports the audio PLL at half its real frequency since its
+> sigma-delta table was added, and the H616 codec support was tuned on
+> top of that, so the two errors cancel for the analogue codec. Other
+> users of the audio PLL run at the wrong rate: sun4i-spdif plays at
+> twice the requested rate once the codec has moved the PLL to its
+> sigma-delta setting, and an I2S driver for the Audio Hub that asks for
+> 24.576 MHz gets 49.152 MHz.
 
-Fixes: 0e30ca5ab0a8 ("soc: sunxi: Add Allwinner D1 PPU driver")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
----
- drivers/pmdomain/sunxi/sun20i-ppu.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+Please don't send cover letters for single patches, if there is anything
+that needs saying put it in the changelog of the patch or after the ---
+if it's administrative stuff.  This reduces mail volume and ensures that=20
+any important information is recorded in the changelog rather than being
+lost.=20
 
-diff --git a/drivers/pmdomain/sunxi/sun20i-ppu.c b/drivers/pmdomain/sunxi/sun20i-ppu.c
-index 6af1dcad4a76..7a539e09f614 100644
---- a/drivers/pmdomain/sunxi/sun20i-ppu.c
-+++ b/drivers/pmdomain/sunxi/sun20i-ppu.c
-@@ -99,6 +99,19 @@ static int sun20i_ppu_pd_power_off(struct generic_pm_domain *genpd)
- 	return sun20i_ppu_pd_set_power(pd, false);
- }
- 
-+static void sun20i_ppu_remove_domains(struct genpd_onecell_data *ppu)
-+{
-+	for (unsigned int i = 0; i < ppu->num_domains; i++)
-+		if (ppu->domains[i])
-+			pm_genpd_remove(ppu->domains[i]);
-+}
-+
-+static void sun20i_ppu_remove(struct platform_device *pdev)
-+{
-+	of_genpd_del_provider(pdev->dev.of_node);
-+	sun20i_ppu_remove_domains(platform_get_drvdata(pdev));
-+}
-+
- static int sun20i_ppu_probe(struct platform_device *pdev)
- {
- 	const struct sun20i_ppu_desc *desc;
-@@ -164,10 +177,12 @@ static int sun20i_ppu_probe(struct platform_device *pdev)
- 	}
- 
- 	ret = of_genpd_add_provider_onecell(dev->of_node, ppu);
--	if (ret)
-+	if (ret) {
- 		dev_warn(dev, "Failed to add provider: %d\n", ret);
-+		sun20i_ppu_remove_domains(ppu);
-+	}
- 
--	return 0;
-+	return ret;
- }
- 
- static const char *const sun20i_d1_ppu_pd_names[] = {
-@@ -224,6 +239,7 @@ MODULE_DEVICE_TABLE(of, sun20i_ppu_of_match);
- 
- static struct platform_driver sun20i_ppu_driver = {
- 	.probe	= sun20i_ppu_probe,
-+	.remove	= sun20i_ppu_remove,
- 	.driver	= {
- 		.name			= "sun20i-ppu",
- 		.of_match_table		= sun20i_ppu_of_match,
+--layEJsjDVDBOgV60
+Content-Type: application/pgp-signature; name="signature.asc"
 
-base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
--- 
-2.43.0
+-----BEGIN PGP SIGNATURE-----
 
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsK4w4ACgkQJNaLcl1U
+h9AeuAf9G0qsxK6Y/sQ0f+9QCEUTP96FGYku7DdOZg2H7llUzXOXE2TqwowcOvsO
+LKpNWIHw9Z+rdh1kuqlVsyaJaUJcvK2zDol+/cKYXWnFixHCpMO5yyly45V9wXhX
+5woquNvg3DCV6XvGw5D0iAte6fD4/HuNh9yRTfzyMGA6UUoxFRRNUxN1N+FxY0mf
+/l81igCXEqTgZonnGRnQm/1WV31x7oNt1AiADDJj/aCtL/YOf5vcB9/JkwFhIZUb
+XmUSp/vfJ4lNdXnONWyVY9kz6AxHdAuQTOJNIseWnGOur9LqBopMLs8TD5soeslT
+4KLUrtT76f+UUGbzGExMdDpzaG96Sg==
+=O75m
+-----END PGP SIGNATURE-----
+
+--layEJsjDVDBOgV60--
