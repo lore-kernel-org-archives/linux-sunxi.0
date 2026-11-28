@@ -1,79 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795892444;
-	b=28nUYgfKfh3Rzr7lVQmHZ10AagHglkF1SblVuEms4X4xeBa4IURCym9MBumYR7+mBbd/
-	 XztK6sA3o8VDIUvUXx+Spt8WYmFOvTTgXrCJ0ujQbvJSM3QvtGaYB0K5RT61uyxSHFn6i
-	 HsUGPtGzNzLQtjYJ4IKC8CSwlrECmLV+k4mizY2OVyGWbGCNu8IrV97ftHjMkSl9zSCPo
-	 HS2xQwu29neR/J9kXjg3B3qZYvfkYuxHTuc327/9v1m0pVvpFLSUN3ApMrrnbIhqxKqPN
-	 pHZpPaD0oVUVdVdbx2Eh7CeNAvm4VM3mrBjB7TGEZGfUI8nsayJb6NY7BcHIa60OVLw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795892444;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SLC5bsnISpXa2recJq5ppSFtP2i8GI7OvgAQeWZDbMo=;
-	b=Nh6rOQ9il6Q1RfVo1Ue61y/9TniHtenIpSUIO7aWHhJb+gUFt6jFtCRLH0e/Wlkvsfe2
-	 QpedlA3cplV4CYxxnHso+RwBLU71/JCm3oSh+f84cDCb2jM34FI2jEzxHh45nvTMt41rc
-	 7O4vSFOdZ3yrw06NwdL5abHLb/xwxXywGQtDVaNMvsTIhcnW8lnx2nP2ECI2sBKKbmhyF
-	 59jnh51bv5w40DFNLBKuZwMf/9gYeAT1rDg/HO/Vl7OZixGvGJkF1OPrPpPJKD2gbrIfk
-	 U0NPHTayw09MO8izT6lMHtnX3kTcudQvDBWaeLPcmaW1lrhM2xYScqSBpQeILJgsQjw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0D8RZox;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 368B5606A31C;
-	Sat, 28 Nov 2026 19:00:44 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0D8RZox
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795892443;
-	b=zSGZ0GcAF6MzCvhSUiP7KG+sn37yGffwQOBoofb6hkt6saATz/cnOrDWh+5p0MleVy7K
-	 Z/Bp+3vG1Z41lU+xPPB3AZQdgzSR12VsuY8ODhrDAm3mSjAS8XhMpDDqxsNBR/Xi7tHhJ
-	 15HMe1jMPNncuIbKy7eitWAdhA23QxzorTzOdBSNh/u1kmb/oG3Fvau1vFKS7bkjrS/mM
-	 FqfYDAbS7vATFTlmMg3e5dUYR9Uiie2Y8lMG4KbM0f1iSkY20stfg8zWwvLjSa9+RJXe8
-	 OeqPdM58JY1G4z/RGwKMqAsJwxcKOBM+HG3L6yAzBpjQRCIKF86+cM7EVFvjz+xEMww==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795892443;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SLC5bsnISpXa2recJq5ppSFtP2i8GI7OvgAQeWZDbMo=;
-	b=wQkZdY7a5P3xxbCPsYJAEKLBrbU+90FlTQkkpnFRrgQhitzBeNaE0mVszXIPSqxIE7cZ
-	 9qh1uzqO7qeX40Iapm01nv9tK6EdhQXPXxnx0gP2mTruDTsTzm/9GhRkHWJBVZHiaFTFy
-	 JQ33VZcZwQ3rEzh72bORWDRhetm/4GA+kt4PKQLlWUkacC6SqAF+X7Xe2DmGQETev4GVt
-	 rs0or+X6ixzeDD55+rrBKil1E2TKEHPxV9i1s+vM3g2nlmsL9UiOWI9sUJxbvQjMl/4Kr
-	 W4UVxN7U/UFXQfanddkRZyTNn23cnfGrneekyJ5Fy7xGjROLlzSJJWybZVpvrTH7odA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.116
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795896084;
+	b=vA4kmLG0sKU4LEKPPrf2RihU5DVnM+CmeaMs7+ag1grRimWTIRnMDp2ibKx0wdp8BY5k
+	 4Akygzq0jjw0s95P9WPZXr1+/5CKji15f3vdWLFU6S2pvcUTMxFmU4u1t3gc5wqjYlIAr
+	 ZafTvtyuEyls5uWvgIaXodPAR4TRKiQkaXCC9OkJa5Z3ooMolFbkvbpYA4BdmXDjmoiXy
+	 xZWxeNtOjvBUjGy/5hD0hN2P7LLiRZ8H9dnW11kmS4et/lwKVCPtEuZe34576Sl2320e8
+	 D+sCHvDEwCFSymvz2opiZVVMAToykylpW/mkQPIVMxzXYnM7ipVWWie+ncAidZ1MxzA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795896084;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=heqydbLAjtfgYMTdmuePunuCRoFt9wn/qJUJqvCxjnE=;
+	b=I2GSUTxD/afBojJAvIAS1T9cSgxqCiCxx6uqdbrK1jECMzrS6BALMirDdTv9DDkfwflU
+	 3sYBFjyNCIhrzQHx2fuScFw6eqD+m/gykuvOU1Upk8Flta9K+8rPRa+3t1Hvor94OSz5S
+	 dewlsHJJIFVY8GsvlF8RMdOw3rS6LiedJqeFk6XdPYrWHIcuZioHkWK5A2Tp909XDPkws
+	 /4mihz2W38rVVECVa8Iweyn625YhYYQ71lsclNpufCZN4nYkG77CIbUMdj8nLTZKom6uu
+	 gXMayvENDYHNJWTlCHQrc4YBa90ylA29LXMLWwycDdQWSWay1yh2Vkyzj1e5NthCliw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=N7S6bnPT;
+	arc=none smtp.remote-ip=109.224.244.116
+Received: from mail-244116.protonmail.ch (mail-244116.protonmail.ch [109.224.244.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 538CC1F0089C;
-	Sat, 28 Nov 2026 19:00:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795892443;
-	bh=SLC5bsnISpXa2recJq5ppSFtP2i8GI7OvgAQeWZDbMo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=M0D8RZoxjgtINBQsDrroN9Q8PiZQtQY24KjrG3sNG6Q5KtLbNzagrsFtbi5ozI333
-	 jvTBKsWzsha1UOpKoM5dxxd66UZDjT7coWQobc03kVVXoc754iWV5BtBrToCQBQhDB
-	 sf8HtqaTcOxBth6yxqJ3qAqke2JIzub7swKMX/8PIqVuH8mnqn67tr+6tLEEEMRsL9
-	 fbtEh+zLC0jz2gyW3MN6uANTfGdV1OfcKWS7WVBCYTeClFXC/IomqOeXjbEjPhRMIm
-	 fjrfzunqV5p0ET6aV91V7OAq5ywvLgc+oGqsUPkvcYSdxgyN6QBqVDLmGj7HDiUdZ2
-	 PDbVM0b24GCbw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D8FC34E1E1;
-	Sat, 28 Nov 2026 19:00:42 +0000 (UTC)
-From: Arun Iyengar via B4 Relay <devnull+aiyengar1990.gmail.com@kernel.org>
-Date: Sat, 28 Nov 2026 19:00:43 +0000
-Subject: [PATCH net-next] dt-bindings: net: sun8i-emac: Require the
- mdio-mux node on H3 and V3s
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47C78606A32C
+	for <linux-sunxi@lists.linux.dev>; Sat, 28 Nov 2026 20:01:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47C78606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=N7S6bnPT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1795896080; x=1796155280;
+	bh=heqydbLAjtfgYMTdmuePunuCRoFt9wn/qJUJqvCxjnE=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=N7S6bnPT05lTwARux/vumDAsTtNHYgkBfovrQ8HLAr9anCPI3NrdAoORDhlnAAGTE
+	 coXjFepxDYNIg87gb9IhhOA6DkM6wBE6jh9Orl/jP5IT6Wb+/kvgYgCECiXnXt5cbR
+	 Q7sD3Y/8gWVk73M70tsExCgh3nlv3lTD3neNuGuCXRQnpImLWLAKm8ZrIlFltNvNQd
+	 DCEARf253zrBibC6frNx5dMXNY+paGwRn5Ua8Z5t89B1T3C9DyELWGnHgaN/b0F537
+	 cmcvos+8BVLEYvbResXOfe2JQMKecbH/EHUf20OrM6zU5C4FI8fTkcMDZ8ui1D3XaA
+	 uTZkhOraxIE8Q==
+Date: Sat, 28 Nov 2026 20:01:12 +0000
+To: Daniel Golle <daniel@makrotopia.org>
+From: Norman Herms <dockseed@proton.me>
+Cc: Enzo Adriano <enzo.adriano.code@gmail.com>, andre.przywara@arm.com, jernej.skrabec@gmail.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, wens@kernel.org, samuel@sholland.org, Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin <alex@sverdlin.org>, Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid <lukas.schmid@netcube.li>, Cristian Filipescu <filipescu.cristian@gmail.com>, Alastair D'Silva <alastair@d-silva.org>
+Subject: Re: [PATCH v6 2/5] arm64: dts: allwinner: add A733 SoC description
+Message-ID: <jnkvkeEaQj2vKU7QG1lBqq8HVnuERMCGLEfvfOF6jNJ5nil9PzhfwQGgJNSGcFBl8UUyGG0J0e8vFYEiweZ0PMeLXRg7lSX-6uPWoq11114=@proton.me>
+In-Reply-To: <awrsYdpvQe15l8KX@makrotopia.org>
+References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-2@gmail.com> <p3YaXlLJTguQBGnWyMpb1w@gmail.com> <9ab5f851-1b56-49ed-bfdd-46abdbdda1c0@arm.com> <20261127-a733-dt-v6-01-reply@gmail.com> <awrsYdpvQe15l8KX@makrotopia.org>
+Feedback-ID: 144388465:user:proton
+X-Pm-Message-ID: 34c8e3b19402ab00dc13079e18c2b9658c047d53
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -83,74 +64,58 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261128-sun8i-emac-mux-required-v1-1-187490b1aa45@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM2wrCMBAFf6XsswsmQlv8FfEhl1NdoVFzKYHSf
- ze2j8Mws1JCFCS6ditFLJLkHRqoU0fuacIDLL4x6bPuldIjpxJGYczG8VwqR3yLRHi22g3mMvl
- e24Fa/YmYpO7nGwVkDqiZ7odJxb7g8n9M2/YD/vOTQYUAAAA=
-X-Change-ID: 20261128-sun8i-emac-mux-required-b2c7a3fd62b7
-To: Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- Arun Iyengar <aiyengar1990@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795892442; l=1385;
- i=aiyengar1990@gmail.com; s=20261110; h=from:subject:message-id;
- bh=9uE/k+HI8ZaqDnoeVabbl4K8WHCPMxQEnlQ4YkoyXj8=;
- b=mXnMXngTFwXiwUUyox16paN3Z0wX47wsfhaLelZoR282raRhyipPe4LSU1AmEn+lJQdd6Uk78
- EKzD4qrSZjEAqxEZolecOTPlV2eyoz/lqpQtIzT1/TJ9lxQTrmEMbl0
-X-Developer-Key: i=aiyengar1990@gmail.com; a=ed25519;
- pk=zXpRgUTrhaFe6jLyPqbBy3ccfkj04w0g2690Wv3mg+0=
-X-Endpoint-Received: by B4 Relay for aiyengar1990@gmail.com/20261110 with
- auth_id=1480
-X-Original-From: Arun Iyengar <aiyengar1990@gmail.com>
-Reply-To: aiyengar1990@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+On Sat, Nov 28, 2026 at 02:59:45PM +0000, Daniel Golle wrote:
+> While at it, the mmc2 pin group misses two signals the eMMC socket
+> uses: the data strobe on PC0 and the reset output on PC1, both
+> function 3 like the other MMC2 pins:
+>
+> =09mmc2_pins: mmc2-pins {
+> =09=09pins =3D "PC0", "PC1", "PC5", "PC6", "PC8", "PC9",
+> =09=09       "PC10", "PC11", "PC13", "PC14", "PC15", "PC16";
+> =09=09function =3D "mmc2";
+> =09=09...
+> =09};
 
-Commit 0569929d9799 ("dt-bindings: net: sun8i-emac: Convert the binding
-to a schemas") dropped the mdio-mux requirement for H3 and V3s, but the
-driver fails the probe without the node. Restore it.
+On the Radxa Cubie A7S the eMMC uses these two pins as well: its
+schematic (v1.10, page 7) connects EMMC_DS to PC0 and EMMC_RST to PC1,
+and the A733 User Manual (PC_CFG0) lists SDC2-DS and SDC2-RST as
+function 3 on these pins. The A7S has an eMMC footprint on SMHC2, so
+it would use mmc2 as well.
 
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
----
-Found by Sashiko [1]. dt_binding_check is clean, dtbs_check of the in-tree
-H3/H5/V3/V3s/S3 DTBs is unchanged, and an orangepi-pc DTB without the
-node now fails. Developed with Claude (Anthropic); I reviewed it.
+We tested this group in our A7S device tree, on the eMMC of one of
+our boards: one group with the twelve pins above, drive-strength 30
+and bias-pull-up as in v6, and max-frequency =3D <200000000>. The card
+came up in HS400 with enhanced strobe, and in the same boot we also
+switched it to HS200; both ran at 200 MHz, 8 bit, 1.8 V. In each
+mode, 1 GiB of random data written to a fresh area read back
+identical three times, with no mmc errors. Our own A7S device tree
+keeps PC0 in a group of its own with bias-pull-down, a value we read
+back from the vendor image on this board; with PC0 switched to
+pull-up by register on that tree, HS400ES gave the same result.
 
-[1] https://lore.kernel.org/r/179551897695.3135.144965187993855310@kernel.org
----
- Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml | 3 +++
- 1 file changed, 3 insertions(+)
+This ran on our 6.18 based kernel with about 30 out-of-tree
+sunxi-mmc patches for the A733, among them HS400 with enhanced
+strobe, sample and strobe delay tuning and module clock changes,
+bound through an A733 eMMC compatible with the D1 fallback. The
+sunxi-mmc in linux-next masks HS400 and has no tuning, so this shows
+the pin group working, not v6 on linux-next. It was one board and one
+card (DV4032), at room temperature and without a long run. We have
+not tested whether the hardware reset on PC1 works, nor the group
+without PC0 and PC1.
 
-diff --git a/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml b/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
-index 2cae0133b3cd..661bb5a16013 100644
---- a/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
-+++ b/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
-@@ -228,6 +228,9 @@ allOf:
-             - mdio-parent-bus
-             - mdio@1
- 
-+      required:
-+        - mdio-mux
-+
-   - if:
-       properties:
-         compatible:
+Enzo, the mmc2 node in v6 has no max-frequency. sunxi-mmc sets f_max
+to 52 MHz before mmc_of_parse(), in linux-next as in our tree. On our
+kernel, with the same group but without max-frequency, the eMMC ran
+at a 50 MHz card clock in HS400ES and HS200, with the same data
+result; with max-frequency =3D <200000000> it ran at 200 MHz.
 
----
-base-commit: f89726ffabef1b08c52e6163b7ab94b0d5f15503
-change-id: 20261128-sun8i-emac-mux-required-b2c7a3fd62b7
+Not every A7S comes with the eMMC fitted; one of ours has it, so we
+can test the mmc2 node of the next version on it.
 
-Best regards,
---  
-Arun Iyengar <aiyengar1990@gmail.com>
+Measured and written up by AI agents (Claude) on my board.
 
+Norman
 
