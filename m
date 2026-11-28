@@ -1,21 +1,21 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795877996;
-	b=3YLk+5eh1eBl9SJ52HU5udgb2uE0xpKPNXezRjJJNA65KAWd3BONB3PF9TTB8igHw4Ef
-	 e+oqW/OSRLaUeCf+u4oR1crzVB1SELzQCT9E1xn01zUrIb0Ek7t0ap/9pZEikHv8ErNJV
-	 LAyBzJOE8vkwJH7ryiuz3HftnzbHsSJU6/WOH0AxmaQRS4fcTe6F6VafN1FtL9CkBCbcs
-	 8hNBmTPRrBTIDSxZmMRJfbDh5vXUHe68UKzQpFAw1RcLuSbFqjY9YJRUbuamKCuYL+EQE
-	 PRSUMDdEXP3iVfCNLdDaJTcfp5QEac80Gs0njoitQ468otL00nJZGEDEaXp61VENVmA==
+	t=1795878067;
+	b=2NGgVq1upY6HZdtbEwDyxcBdh0h8vtzO4EqZ+SDEOzWUuhBf+uQw+P93Xz9PS2SdwWMV
+	 N2OjVV57Yb2shARMzMfM63QKRgIctx7jdu1dAbAb6WPfQ/mOILLpFg73B/rLu5L27PSnW
+	 SPjO+YvOA0t35rdo5CZyARNq/hRo0XeBwCd2tV55UMhX+N5w2kTG8Po551zf1xWMxowpO
+	 lTZ1496tP8ORt8UQ+0V5N483hr4QkUu5aTr2uXDIl0WLIZrDSjFMMwGWaroVtyKRLQj5p
+	 tRIL6FWAdZZFpHJzmCghzvyDfoKZNwVe7fH4wnYbfmBrSxIA8UL+Ea1RpUimJGWwrtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795877996;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795878067;
 	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0SgVYpy3U1JTUre4VHytz/rdMzMvnSOCjF5XdP7a+hw=;
-	b=L8gw9AvQe+zNhYfsoKnPg0sPyVj2XgKyIBfOs9xJCAR10n/pMQYA3QNoUr4d2fH7TGTO
-	 mrM0E2UlHmQaUN1sJ4+cQmSYCizMhIrMSFdFGSqNAizLHybomJoPib3nHdcbFpagu7JQX
-	 ZAo2fbIK/8leklQYbuWC6JQ3P+ISpjIWvw6BmkzBojVTuy4/YoQOu1jq4j9OwH2TeX7T8
-	 lYxPxKdM1uZd3vBXu++prRk6icdkw2cTbdvPqr2UfLQQt0VxVkp8fcISUCuZ7aUMsQ+QL
-	 H+7hZE5PjSi5gy7vokpaZ30IctSXM9A07GnZn9ZDRHxVt8aOwSy1OqJiIcE7QUjuXCQ==
+	bh=xXjNLXbKtaiU3JiuzfGRd1QmG4o+s1nbrs6MCjtYeJs=;
+	b=ujammDgsj1OmqQT4FJoauAzzfNDztH3KEDgwTjRxiUr4w3hO+5JaxBVEnmczdmkXU1Xr
+	 nY0A/WqCsleO1E1VBeP4bmNnlFiog21h/4l8SJV4PnOXr7FOAud0Mz21sb+aca7iJEf6k
+	 Bb3LTDQAd6YMtFycPul1ODyD7wvtx4n/GBnPOh4oLSHxmNYEywVUm6F/daZjb2V1SSaP8
+	 /y9ckohr3Si3JF42jRmitWB6l3ezX7XPrHcRWhMzU7olUZ3KNptMAaZnYGqFDSSxZ76Uc
+	 L47k2S+vV2NitD/DrK9J1W9zjF85cfh9BOkmNGaUr5TX4y0lBPSq5E7ee2rNk3hdGiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=makrotopia.org;
 	spf=pass smtp.mailfrom=makrotopia.org;
@@ -24,42 +24,45 @@ Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6BE2606A323
-	for <linux-sunxi@lists.linux.dev>; Sat, 28 Nov 2026 14:59:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6BE2606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E768606A31F
+	for <linux-sunxi@lists.linux.dev>; Sat, 28 Nov 2026 15:01:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E768606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
 Received: from local
 	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
 	 (Exim 4.100.1)
 	(envelope-from <daniel@makrotopia.org>)
-	id 1xXJu1-000000003e5-20pg;
-	Sat, 28 Nov 2026 14:59:49 +0000
-Date: Sat, 28 Nov 2026 14:59:45 +0000
+	id 1xXJvC-000000003eR-0oXv;
+	Sat, 28 Nov 2026 15:01:02 +0000
+Date: Sat, 28 Nov 2026 15:00:58 +0000
 From: Daniel Golle <daniel@makrotopia.org>
-To: Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: andre.przywara@arm.com, jernej.skrabec@gmail.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, wens@kernel.org,
-	samuel@sholland.org, Maxime Ripard <mripard@kernel.org>,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Stephen Boyd <sboyd@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Junhui Liu <junhui.liu@pigmoral.tech>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Pablo Mazzini <pmazzini@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	Alexander Sverdlin <alex@sverdlin.org>,
-	Jun Yan <jerrysteve1101@gmail.com>,
-	Lukas Schmid <lukas.schmid@netcube.li>,
-	Cristian Filipescu <filipescu.cristian@gmail.com>,
-	Norman Herms <dockseed@proton.me>,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: Re: [PATCH v6 2/5] arm64: dts: allwinner: add A733 SoC description
-Message-ID: <awrsYdpvQe15l8KX@makrotopia.org>
-References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com>
- <20261126-a733-cubie-a7s-dt-v6-2@gmail.com>
- <p3YaXlLJTguQBGnWyMpb1w@gmail.com>
- <9ab5f851-1b56-49ed-bfdd-46abdbdda1c0@arm.com>
- <20261127-a733-dt-v6-01-reply@gmail.com>
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+	linux-usb@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Subject: Re: [PATCH 3/6] clk: sunxi-ng: a733: Mark mbus-msi-lite2 clock as
+ critical
+Message-ID: <awrsqr_7vfnipcra@makrotopia.org>
+References: <20261127100808.2292229-1-alastair@d-silva.org>
+ <20261127100808.2292229-4-alastair@d-silva.org>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -71,34 +74,43 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127-a733-dt-v6-01-reply@gmail.com>
+In-Reply-To: <20261127100808.2292229-4-alastair@d-silva.org>
 
-Hi Enzo,
+Hi Alastair,
 
-On Fri, Nov 27, 2026 at 01:06:50PM -0500, Enzo Adriano wrote:
-> Jernej, if your "emmc" meant SMHC2, I can also drop the unused mmc2
-> node; no board enables it.
+On Fri, Nov 27, 2026 at 09:08:05PM +1100, Alastair D'Silva wrote:
+> The mbus-msi-lite2 clock gates the shared MSI-Lite2 DMA fabric used by the
+> USB controllers. Without CLK_IS_CRITICAL, clk_disable_unused() gates it off
+> and breaks USB 2.0 host DMA transfers.
+>
+> Mark mbus-msi-lite2 as CLK_IS_CRITICAL, matching mbus-store in this driver.
 
-Please keep it. The Xunlong Orange Pi 4 Pro has an eMMC module socket
-on SMHC2. Alastair's posted board file does not enable it yet, but
-the socket needs &mmc2 (8 bit, HS200 at 1.8 V, hardware reset), so
-that board would be a user soon after yours.
+I ran into the same on the Orange Pi 4 Pro: once the gate is off, the
+OHCI frame counter in the HCCA stops and every EHCI transfer times
+out, so the on-board hub fails enumeration with -110.
 
-While at it, the mmc2 pin group misses two signals the eMMC socket
-uses: the data strobe on PC0 and the reset output on PC1, both
-function 3 like the other MMC2 pins:
+I would rather not make it critical, though, for the same reason as
+for MSI-Lite0 in the CCU thread
+(<20261125115320.3692954-1-alastair@d-silva.org>): the gate has
+consumers, and they are known here. All four EHCI/OHCI controllers
+(and the DWC3 of the USB 3 port) sit behind MSI-Lite2, so each of them
+can list the gate as a clock, and the clock framework keeps it on
+while any of them is in use. A board without USB in use then does not
+keep the fabric clocked.
 
-	mmc2_pins: mmc2-pins {
-		pins = "PC0", "PC1", "PC5", "PC6", "PC8", "PC9",
-		       "PC10", "PC11", "PC13", "PC14", "PC15", "PC16";
-		function = "mmc2";
-		...
-	};
+What that takes in this series:
 
-Without PC1 the hardware reset (cap-mmc-hw-reset) has no effect, and
-without PC0 HS400 cannot work. On the Orange Pi 4 Pro the host
-controller probes with this node and the pin group above; I have only
-checked it with no module plugged, so I cannot report a card test yet.
+- 5/6: add <&ccu CLK_MBUS_MSI_LITE2> to the clocks of ehci0/ohci0 and
+  ehci1/ohci1;
+- 2/6: the generic-ehci and generic-ohci bindings have to allow one
+  more clock for the A733: five for EHCI (bus EHCI, bus OHCI, OHCI
+  module clock, AHB USB SYS and the MSI-Lite2 gate) and four for OHCI;
+- ehci-platform: EHCI_MAX_CLKS is 4 today, so it needs to become 5.
+
+With that, and without this patch, all four ports work on the board
+here, including the hub, and clk_summary shows mbus-msi-lite2 held by
+the host controllers. I can send the binding and ehci-platform parts
+for you to fold in, if that helps.
 
 For transparency: an LLM coding assistant helped with the analysis and
 with drafting this reply. I personally review every line before
