@@ -1,144 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795929397;
-	b=HjmSsPAIfv4ioxvjy22I3jUVL6+ukk9OdCQBU7KWoljdMpTeD22uzOq6FeALp3ibxY8K
-	 4T30P6pySCwK/592AKcJLMAYhRfOJ5IP8/fFkJyxXeEbIX0IizLOGuKHztKFqft23IGjK
-	 yawy7c9clgefeU6U5o0MWpsSiwWWI70XDg76FKj7ZHIld4sd8vTaMMjhRcBG6+/dbNL3l
-	 NeHyfsuRclSH8FS1Pmf+6ZZA0Ad3fkYQWa5FwUpBHRh0v1OtFOnt3gSN3Ul4kDB7a+I2S
-	 rhJ9u/7B6Gq4Pb+zbkVI5uk3ya85Iz5axJkkfs8ukkwcM9HztVtpTx7oYnqF/MleMmA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929397;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795935067;
+	b=Mt84vRbZKJ8HyUV5RFX3Sa0R2e3OzUNCRkaeap045IM4ptq7/N3xOgKA2PFxLgoGE+Qy
+	 lSeq8S+V7Wa/bOQ5YSKrLbJ2AC2NvLbc6PiudetUD3SJJzCxX1eozZAvd58LuaN05ImNl
+	 v868vQSRPZsYZr569DBIC8AALZiVdk+otslrGsv4shq+9HZtqCK4aFqRKvtoXmxF+jcXI
+	 FU4YeNMWtvrLBKlvb77BMmhlh4EA4xL/YdXzcy+HRWBcscNkQ/M1YYBGf3LZPQF07Mkey
+	 AJaZCzXu6B7Epqlz+8SlAq1B4eNRPF6a/G/SEDWyFQl6B7kZcxPD8YZ5xVRDn4UTjMg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795935067;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=L2DZT68uAihI9/8StpIcHM/fogAanbAqNF1vpefgI/I=;
-	b=IbU5L6xeRHqvqByN1jmeWi19L2MGaOwMtWFIkb0upi7j/IHLl6lGXOF1tcq3uvlPft2Z
-	 7MxC109Fhkp6PfoxUuJWhIjBRKuowaqAM0HcCOTdDF/uQnTDbfGlS5dPoMlYNldI9tSAa
-	 Ftc4UhqYzG19FZ8OcY5arcjl71alQLO9PtiADADM4BucnmG2cDIpZ3Xzsi95ULDeA1ZBD
-	 oHxlIhbCLv6abPI4I1/P47TFO94RGfK+5WXM6g2Izw6I9JsHPpnsMDmFGRq/m0bwBlY7u
-	 6Jyg2tsh/3VA9hjSNirXmBnukzDPHaGYMkBIWi4xScMfNRXLmfyrU7SMA6rqZzSILGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=NqxaQx4g;
-	arc=none smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=II9+NINrZsB/TJT6AuJTeulKM8hrks9XGX4yb/0N5q4=;
+	b=rNzmgrhXZW2dP7jP4EuVt6p8lbPITEGHlOM7S//kFks1pKTt09Jo023L9KVnCb0KL6AW
+	 Kikk8b2CyCUamDhJXOVtnT1ATll+Es+fXcoqqOstRP5t1oL/ge4yiU9RfSpe6ZiQB2O6h
+	 JtqAsvXkTjSE3PoqsHWJayPZJDjfr5x9f5UVqnwhKLtdWxhXKgedbeyxntIsUiG1jDTFG
+	 iwD3vYkTX4vfcrncLJkFKkou+sKo3TjRBLN+AKRupdNda5b+DEMW4cxRR3dMKY0AVLciy
+	 Zn5SethbrRMhXTgNUoKYrqzM6MeTRrCjImTKcXI0TMewD1imWkkVZjDqiaKFk1m4hNA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iSFHxr2+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29321606A323
-	for <linux-sunxi@lists.linux.dev>; Sun, 29 Nov 2026 05:16:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29321606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63426606A31C
+	for <linux-sunxi@lists.linux.dev>; Sun, 29 Nov 2026 06:51:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63426606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=NqxaQx4g
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b4fb5d96b3so141951047b3.1
-        for <linux-sunxi@lists.linux.dev>; Sat, 28 Nov 2026 21:16:36 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iSFHxr2+
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3866a784546so13269970eec.0
+        for <linux-sunxi@lists.linux.dev>; Sat, 28 Nov 2026 22:51:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795935066; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HH6gqStNQ033cXam/dnHdhbOGtlsJ8xWk2l4aHSmYOcDyO04L2T1Vr7e8df5xmpXET
+         mlyf4hiqwBsxBusiHU1lI+enJH4BFPv0vdF6KEtNA07u/xmlVKHTfx11fRuabT/8vbvy
+         bdgOzD1xjhWxKooH0BGbXpNy/XZup8AUYSaVIes/7Lf+uqVrgWLMnXNKpo/ixcoZQ+zP
+         BRJCaCLUeeNJcRy+g6l8LtTvsbnXfoHzkI9VcYhcrwxHez9wDWzTOsUl2uH98pllmU20
+         1tIJ908Fu/fznFd/7ok469ivmEOCahq+OCD2DKExahzhyXU29UubfhQS2IHa11pOwCcY
+         A0UA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=II9+NINrZsB/TJT6AuJTeulKM8hrks9XGX4yb/0N5q4=;
+        fh=r5GK0sMjxetK128Jk1taYkqj/OuVUbJxC1HGgel5zcw=;
+        b=a/VlCVV2iHXGj7+2Oh7eUW6X2jIymG9Bab2FLuNM9y79HC+50+mXvzLNE28d5fbVHo
+         4zWl0cnOiUOnOwrXWGl/7NS0Fw//z0s33LNVLOUggOWIQT6GXgfVPZyRNj3dwhAtfY/H
+         cOMYUhTcBCpHzcGI8chsA6b1WC2xxSRAgu6/X+v5yr2py2k6YDPbxGsqSfAoH27c3FtY
+         ha20Z/Wx7T67Tn66EIjUvSwKwUH5BOEGv7MOM9XaCVkj+TAQZzU+OF1pyecS8RYez7TM
+         CigqWzDxHFVMKTwhfGjCRFftKX9w+59yifn6v8pLNIBF757kzr4lXSJ7HnhMTbQa0uo1
+         2goQ==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1795929395; x=1796534195; darn=lists.linux.dev;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=L2DZT68uAihI9/8StpIcHM/fogAanbAqNF1vpefgI/I=;
-        b=NqxaQx4gU00DcwOzUldM8wpn2fKUIRILNcl97pLH/7AC5ybAUvdS7ZiGmb4RhS+iUs
-         7uLP4lmX0wOUsu6UXjKOg4/GqwYkXsqur0HGW+QxYuQjYvXqwZwoIxHxisaZwRaUfnMm
-         7gcqm9EzhRdHN9crcIwbifLtAP+ACnaraypNE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795929395; x=1796534195;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1795935066; x=1796539866; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=L2DZT68uAihI9/8StpIcHM/fogAanbAqNF1vpefgI/I=;
-        b=EIPISjYvb+dQAgamLKrC6BRBjlCeCy25HjHkPXsbkWhVYCPYKFxmzY/DG0Y1rzVwP2
-         N6LYoDc7Mj7scYmhZ1TYDXJ+ntzIYJlED7v4vo6a2wXGGPhLAX9qcem10x/zAxnvji4q
-         5dZ7KsSqV84mD6CIK/7+vGzX/5v3f5X4MrptcZpJQ5cAch9Mw9qagt/dZfvz+06xUWMT
-         nOhKDwY4K6Fei5tuVLBKYDomzzRm22joB9ZuDWQo8nUD7Bv/bMvr/4xGCkCMX8gwvhJy
-         G+4GUdwH+4JSowzEKiLHU22flGMbfElN+blogAGwtrJmv/clIhnAd0R7VNQGhlgQWrvh
-         fyQA==
-X-Forwarded-Encrypted: i=1; AL+hErFzoswf1ZpS5Y/MEUGKdZB9c0SDQzQc6+j5ghuOrqsOE/ejbKtktXpkeaIOblRcwQ37MMWYwpF3ILu8HA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/Uebs/DcjY/VrurXkbpmXd/JoweZKGUCxH3Le+/mxphpcGJtjw
-	znYb3TAj5wVwyq/rE2jLY+Rp1DICOx3REa1+Fj/ryzMSpPfJ34UykC+rw5usa99tubE=
-X-Gm-Gg: AZFdTZceqTPQvd/wO9btLrgmToWVjkaaPDBozwS/SEd8GkBVwmc5PFwg0ywCEe+ibd9
-	s8qs/lmMytfGYEadAp/ssYAu4OoXyUdcoI7/GOb54YI3S7M3URgzhA4y7r+t2e+aTSKVTE0R6Is
-	yWGW7Prvq38hqmtdE9lzFOmgc63dvGhiajNu5vAKeLCyczLxgHSS8vVrnYLvN72joL69zw3zJ3T
-	DHtXx7bwYqH4OzvFQMsHicCdC7zjQwHLkmnxM2VfESALtfSSGSH+5SbAYT508AiGSRsMrD5ag+L
-	zidcNyuvnqju1r5FJzxa29FNQcGQWzeZfM7M8mULK8ZdsilY6W8fDW+uUDL4UlU8odTbM+MeQaZ
-	6n4sv7MjXahaLFZdbqlktPQ0wXp6YCoTtuDru1LiLh8uhqVIbIqcfhXCHvPVtH9JXsVD8bD6xQ4
-	ea4rBUidsArUiFir7TV6op1HNmE4VyHiN4I2u0vAzOvfIS4pyy+tuySMH3hk63SxNMFIYv4BFAf
-	CyV3znzEk/xsB7lhmXwCUwJnNVyz9XEQtDG+0caTjcox8BsGl+aJ/tYYTAH2Evnj86RRQsnnGpK
-	k+9+WtZmkSd06HNRjxUEFIL4euS6Gjc/9V8POMUazeYgyageNLMJfBwCMuPu+eyiFb085aj3YwQ
-	zTGPOsLp51Q6QiR+9H4ayganuntKuBQWSInyFyhMlyyUG9Ap6FBj16Pop61AOkVgoZBKfN2k6oC
-	TDSjwC1U/426Ye7XAvo9NfZ/nGZm9rzmYtMZSOJfPk+4Uwqg8mvIGAQwAlm73rln0ATDKCoo8+7
-	quKMJEwJbqZOj8Pgpg32r4=
-X-Received: by 2002:a05:690c:9986:b0:8b4:c8f1:666f with SMTP id 00721157ae682-8b52047a8a1mr106267807b3.17.1795929395170;
-        Sat, 28 Nov 2026 21:16:35 -0800 (PST)
-Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5203325adsm114089737b3.37.2026.11.28.21.16.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 21:16:33 -0800 (PST)
-Date: Sat, 28 Nov 2026 21:16:29 -0800
-From: Chris Down <chris@chrisdown.name>
-To: "Harry Yoo (Meta)" <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Suren Baghdasaryan <surenb@google.com>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Hocko <mhocko@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>,
-	Roman Gushchin <roman.gushchin@linux.dev>, Hao Li <hao.li@linux.dev>,
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>,
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>,
-	Pedro Falcato <pfalcato@suse.de>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>,
-	Andrew Ballance <andrewjballance@gmail.com>,
-	Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>,
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org,
-	Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>,
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>,
-	linux-security-module@vger.kernel.org, Richard Weinberger <richard@nod.at>,
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Eric Dumazet <edumazet@kernel.org>, maple-tree@lists.infradead.org,
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-	Jason Xing <kerneljasonxing@gmail.com>,
-	Willem de Bruijn <willemb@google.com>, Mina Almasry <almasrymina@google.com>,
-	=?utf-8?b?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
-	Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	linuxppc-dev@lists.ozlabs.org, Niklas Schnelle <schnelle@linux.ibm.com>,
-	Matthew Rosato <mjrosato@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, iommu@lists.linux.dev,
-	linux-s390@vger.kernel.org, linux-sunxi@lists.linux.dev,
-	linux-um@lists.infradead.org, cgroups@vger.kernel.org
-Subject: Re: [PATCH slab/for-next v2 00/14] mm/slab: mandate SLAB_MAY_ACCOUNT
-	for __GFP_ACCOUNT allocations to avoid wasting memory for slab metadata
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
-Message-ID: <awu1LR649K_1PMrJ@chrisdown.name>
+        bh=II9+NINrZsB/TJT6AuJTeulKM8hrks9XGX4yb/0N5q4=;
+        b=iSFHxr2+sO3/D58szIf5C+c8qDUeH0VPAOx9ssxvGlvyytQ7d/2ecZwQvY1T9yPhu2
+         XNZdfPTbZWEPojkC+WA0bBuu7oZcTeuilxl8QgnZegloiZGqeWCOpdwJL/JGqml+4wZJ
+         O0kyOI3+X1dqzPTiJ9NuqP9CDKz6d7YxqhJB1jF1263AO9FbQThWCJxKMQg7W05wL4yG
+         PeJ6hDEot98tqa7a4T1VWxPXYlF18nppeSFGJHb94eEagyWilcp8PDkamX1X71RDtyah
+         VDeOZeA2ff1BKgpHB5W/dO5EUe6cfylLmKxTdhKpryXZFMRoMCj1syN8OoTrHNChqP5H
+         GGUg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795935066; x=1796539866;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=II9+NINrZsB/TJT6AuJTeulKM8hrks9XGX4yb/0N5q4=;
+        b=OhNtW54xYR0FC5HFSZv64JrlYzlReZKCehEXd7RjLycR1Gj+DtiYx7Dheik0/EB0cK
+         4GzwFTAVgcQxjsAJlayK5nHWhYtUU5AFXW6l105DKoxjnEkNQKxIjnOzCIqZ8Ub/jBqL
+         WDwGnQsOcSQnpJpvquYq6Rn5NaP0M+puCKeZT/31HVyO30zRY9TT7pBW7o15+IS6qYLy
+         PyWPDCZeAvC7MmCoM3fZfmko5QLMNEtz6r4DV/sIEzV1UNGu8LJEErHUUq2AE/PGy2dN
+         F0zGU3CoUqabWch1d8aq78tDyvYt1LPmvzYTiB3S43jB1aU8H1C6sz8zqYzgjtgtrrUo
+         +ONg==
+X-Forwarded-Encrypted: i=1; AL+hErH4l5b8NpLu+x68uB579OmPpsfDMAdM/qJwEwO+T2PyfKZLJR93yW+9/NIY2y2zILq27BfGMwgafH8bRQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+0hiBrbLvE4Gg4s4wQX2Uqht1/qSOdGw56ITO9cD5KtxRuSPWs
+	w5YeJYoqpzZkdS0LGlxtdakXIsgLOdFGB7Qp8LfgHk4sW+RNtDXtDegvGTmwFMDmCMQ3vTGi4FM
+	jmnJPzQaOb88is469pLEOigPaMewzv2I=
+X-Gm-Gg: AZFdTZfJNI+xUZNA7T04GrnHxiugjaR62oZuwNKI8HzgHnTUV26y6WLkeQyixd6k0pW
+	YzHWdk2Zc2vu10km8jASSEWrqLSw6HICI63kuGmNhQfLg1BeYSZmO6tf7fsjQiaDCPYTQyYVEj2
+	xA0quDZrRNQULtF5PvmqMTbQmrXBSmrCEx9cPhJk86kIw244W8PCVkfp28nEMJUE2XHjUJEgx1r
+	0tzrg/5ntzaQOXaAQ7S8pJmVkwR3VqmVkEuBRlUWWnndDKlJGmQMIlO2CMCE6YySU34NZCA/1Tb
+	MfuaYB15nskpeCFZNXViB0RgFtfAaKAldHY0KvvlSJiQl7Smmjlf0VP60pJIHfeu+AVEyGXZgDY
+	4lFJO+SSijn2WxJFWlEYkrBvCmhrTpwe1f9dm
+X-Received: by 2002:a05:693c:20c6:10b0:36a:15ee:c20e with SMTP id
+ 5a478bee46e88-3869a150409mr26456734eec.33.1795935066509; Sat, 28 Nov 2026
+ 22:51:06 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -148,38 +103,31 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+References: <20261125072124.2997511-1-prasanth.r@lineo.co.jp> <8497d7101dc7524be91edbaa5a9face5@gmail.com>
+In-Reply-To: <8497d7101dc7524be91edbaa5a9face5@gmail.com>
+From: Prasanth Ramesh <ragaprasanth@gmail.com>
+Date: Sun, 29 Nov 2026 15:50:34 +0900
+X-Gm-Features: Aa3M54q2FQJNN3q_psb_b3Q0MQlfvUpxHd3osF-qzEHeIEqR2QLsibhmNAFeyVY
+Message-ID: <CAG7eodFoS8bihNBXPLJZKsbNiDNiho8OjWV2hciwVAB5UTOdZw@mail.gmail.com>
+Subject: Re: [PATCH 0/3] Input: clear the wake IRQ on unbind
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org, Hans de Goede <hansg@kernel.org>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Support Opensource <support.opensource@diasemi.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
+	linux-pm@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, driver-core@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Harry,
+Hi Dmitry,
 
-Harry Yoo (Meta) writes:
->While I tried to make sure the sweep is exhaustive, there can be a
->missing conversion. However that is not a correctness problem:
->the objects are just no longer charged to memcgs. Patch 13 adds
->VM_WARN_ON_ONCE in __memcg_slab_post_alloc_hook() to catch such a
->missing conversion.
+Thanks for the suggestion.
+Patch https://lore.kernel.org/all/20261128232509.3175087-1-ragaprasanth@gmail.com/
 
-This series looks good, thank you. But in terms of documentation, I
-think we are a little bit light on where the SLAB_MAY_ACCOUNT
-requirement is written down. Right now it's only written next to
-SLAB_MAY_ACCOUNT in slab.h, but with that it's likely that people
-adding __GFP_ACCOUNT won't see it. Could you also perhaps put it in
-the __GFP_ACCOUNT comment in gfp_types.h and in
-Documentation/core-api/memory-allocation.rst, which both still describe
-__GFP_ACCOUNT as enough on its own? The comment above kmem_cache_charge()
-also still says that only KMALLOC_NORMAL objects are skipped, so that
-could be fixed in patch 14 as well.
+It checks dev->driver when the wake IRQ is attached, as you suggested,
+so the PCI WAKE# IRQ is kept. With it, snvs_pwrkey and rtc-snvs rebind
+on my Sabre-SD without driver changes.
 
-I wouldn't block on that, but it would be good to improve this. I've
-looked through these and am happy with them, and have tested where
-possible so you can add:
-
-Reviewed-by: Chris Down <chris@chrisdown.name>
-
-For patches 1, 13 and 14:
-
-Tested-by: Chris Down <chris@chrisdown.name>
-
-Chris
+Thanks,
+Prasanth
