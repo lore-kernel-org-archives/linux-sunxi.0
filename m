@@ -1,67 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795962240;
-	b=SZ7MDXpPIff8jAXFvvdz8LE/p3HUDFvNkqXPtaES4X0mVFCC7jwT5BbK1nwbbYWVXbk9
-	 JS3JEhrcKi05zvR6e2xPcaC4vc30GHWQIH9oRkpifhc/ipOpvZ2bRSfP842fRk+FFVBUx
-	 9or+AN89GzZUc48LthfjPyMGtm0Om1wDZmjFEv0wERKhFi1OvSnDoR8QSv9/GLt0G5Czj
-	 wQFfGZD5NKiDwXg7NEolXeHh7zbVJN4pQromoPpTqXKJSVNjDf2NuPA/PKvwVJTzpwvcO
-	 zttzuaXuJZJ22jXjgNloB4p9sRbe8jIxDHOuyLyWbUidpKIwS+teHvToeh8wd0Aa73Q==
+	t=1795962303;
+	b=WZ9b3U09QnbbTNIB6yqXLy0sy8TcVdlGZxjvu+c01+nzdzk9PRCsywXUt2WuLZSWotoP
+	 xkaecp4LxQ/8YO5ButqxTdwDbyo2gmkq6Vy0Y9jhJFWy/XJ+1L0aGWQvzYhKrFI88vaZI
+	 TVIoGsK7640GNfSDny6OdklWHvF9kjgtnZbimtvVRclsW7ozMXkijY3ZRHuGGze8dQIfZ
+	 fgaB7KI5yhxgqhgmDeiDPU0AW/VJEdONjd8MoDULJynoWpexD/e5euXFK0eYxIsz2dWDN
+	 1tTkUVs5aMBOUitS/nhfCqmXBZDjkBnFNz422zYMKtfsmvjK32QK+9N1p8j7hpVT8mw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795962240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795962303;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:Date:Subject:To:Cc:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-OQ-MSGID;
-	bh=zoEV54r8Ku0fYGcMCemC7/5pMRyLYpk5R8ISxU1xZIY=;
-	b=gpabs9KJH+YLttmU+QATHJmi9KzOmBjprgSUqDplfPNbvmhW1QOvSwukmTdcSmpNORde
-	 mEleLk+rMRjfLwM+uR2ICNf5hnQnL7EBHaLFJ5Z1OO7SjaK8ANRph84tvOBO2a7GWJ2D7
-	 O5yd10JgmWa9Z3n50B2PKZYw7D9Ijbvtf7xlFh/MEHousJbQyDLwOtloLlFZ+u33IsxSM
-	 Uk8w/EUbQSl3uXUQ7QM+QI8R3Dh8mCkEY8KA+kKahrEu3dcuk1/mvwuEHnFt3b/HcfexY
-	 2Hxl3COsxjti/PGFZ/0/UvuFbMTUN8BXoicPenWOiPHurRwQmJYDiAlpEOgpOGrclyA==
+	 Content-Type:Content-Transfer-Encoding:X-OQ-MSGID:In-Reply-To:
+	 References;
+	bh=9cUwnjO64mnAD/mXv0/VDg3+KfLpwi28eSY5hwBrz5c=;
+	b=ZXZqiGqtbkw+p0vpAbgJanv2xvheduYWt1AuSSFrYU9TOwShiuTJGKUPLpCHtRDnzU6z
+	 yBhgcz7CLeoulD7RTUgxihtWwM/AkNy8rGbWWc3Al/C4xfWCo1ojj1yZ3k2FEkSqbWDwu
+	 zMh/k03RgL0IW9k4ouA8eNeYgJjop6Wwe/atZh2TdgCk0p9QvkYQ4CN3uP3wLf4TYE99N
+	 1ECqNi6AeMY7h4VNPgpOmLmf19M9tJ/FLj7heaKjJXIOB8572wOqto1Sb3x2ACqWVkEXw
+	 8fcgC/OdQoYM+HDSSdxUMhMEMdREZgkb1T3xMQ2VVjdHoEXn8bxquIhEcBTm76l9Rvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=yvJEnHkg;
-	arc=none smtp.remote-ip=162.62.57.137
-Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=p3KXxbHZ;
+	arc=none smtp.remote-ip=162.62.57.64
+Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C63E606A31C
-	for <linux-sunxi@lists.linux.dev>; Sun, 29 Nov 2026 14:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C63E606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36BD6606A325
+	for <linux-sunxi@lists.linux.dev>; Sun, 29 Nov 2026 14:25:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36BD6606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=yvJEnHkg
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=p3KXxbHZ
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795962235; bh=zoEV54r8Ku0fYGcMCemC7/5pMRyLYpk5R8ISxU1xZIY=;
-	h=From:Date:Subject:To:Cc;
-	b=yvJEnHkgM3qOvZ8LZoH8nKEC2I9W7MJUV8ZOpbR4ZAUwSE/oK0b10utCLlw2wN+re
-	 TUvjI6ViCt4DXwZX2QULqtpVqcfrngjcVegCof5UDgcC2Z0Xcxf/goi155nS+T/fK1
-	 BC7keFphh20Ts1cGdbmClKjhTBOFDFWLx/Ru4b6s=
+	t=1795962298; bh=9cUwnjO64mnAD/mXv0/VDg3+KfLpwi28eSY5hwBrz5c=;
+	h=From:Date:Subject:To:Cc:In-Reply-To:References;
+	b=p3KXxbHZKcB3f7lrottHXETkXDFHpZwWRI4ji348+FTqdG2KaSPGH0/7/f8PictHh
+	 QqXxbsY/Mg9uWgdmLlF/Br+Ws22HMEf6t3hQsIjDhbrb0Z/1Mja5JljAg6R10PXW5y
+	 /H/D2uvPmqjRKugpskp9lyQPB3M8fCjXjsFjQvfo=
 Received: from [127.0.1.1] ([5.195.0.150])
 	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
 	id 25D96625; Sun, 29 Nov 2026 22:09:29 +0800
-X-QQ-mid: xmsmtpt1795962171t9iwvjuud
-Message-ID: <tencent_FE8075BF4F9599F5D94535907EBA2C4E6708@qq.com>
-X-QQ-XMAILINFO: NnYhxYSyuBnLFn5JMTgyEp3EbTn6T4Q+b4ag9n/7JCEUUEfOaZGcntnIC1NJ8G
-	 xSZkllAWPIAHFRTrYIX47H3cncUNPUqZAaicM0D6xqV/0HOz9PE1Tsr7456y2dyjsB1EiLBqU6h5
-	 xzhSjhiDRJPw/oWg/RPLDtBVIgRp922u3bRI/Ev4ymBwrBAt5JkL9gWi+ZIDbeqaEQ0hfkbnqsc+
-	 dg7a8kYz3I0ZgeFgKAVlLvx4PDGK50lzvzZ59VW87xKtm0A5YfMAfJ4OwDCoIWLFtVZfb6mbMf0+
-	 JlqGXdnYJ9kP7bid7OlUfLdcXtjw/nKOkIUbbM+QZ4Zl/8itEXR/kYXeF6jzmeTVMiRyJL3M8lwo
-	 QXBhvJmMn3WW1yq7XSi1AzCWf+LEhpAtjSiDujo+1mCcpVT183U8t4Kd2HJjI/8Rw83yr0vvhLAi
-	 /3xmzaEKQV+cyGijZ08pfoBjQU7YPHs0rhJ4O1XNvFCyOUKWanNuqJaTBSRC7i+52FuPRKHgAZBU
-	 1jhpCXD4OloYawn+g4BLTknVGc5zhqvm7Ce0fb5FGXiitx3yteoPoCFUAarGFIg9woRF7R+Kf6Cr
-	 +pcEvOy72IPqJ5JLlsb6mI2dRLeMdxel3tyIAD03PJMReilr94BLN94EoUH1gI2A8OSfLirUuX5K
-	 9O5cBnnqe68eeYZn8sZR3ct6cURlQI8IO02WmukxkLRQYGgNMj72lNW+ajUU5q1xVLQEXDbVQCzD
-	 Xsh6z5yfbf5bkeLyuKnOZ/vHkVl2P4GP7R/agOOHT9jOkzJo/51VFSeCYBd3KvQOenacuR5m4NOn
-	 avRNBnesUH3/pMr4OfGC//fDzOlpwYvZo8BDzob1SjsTCj9CokuNmaSDsheztXsgmK06AGzwAo2S
-	 aapzlY3e0p5XodXwyPo6ZGZ1WBcnNG15/C6HdT8NGyS3PmuPIg4TiKnVlnLHj/Hi+KQ4MF1BF92e
-	 EAQ3LIkz2pShauwIFY9K4Z33vuGSSf9syeG38tgSbH1mxDKPuw7d5puv2toofZX9MYrNIPkoXfT7
-	 bMzTh4ln/9ZPfXM3iHDqleNlrHWo35Ls6aZXOnP+oui/5jW+CzrmlFzN6DS+zFXPo3pomYmg==
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+X-QQ-mid: xmsmtpt1795962234tmxqmo5zn
+Message-ID: <tencent_116B9511F5BF45E29044BA914EFC8068BF08@qq.com>
+X-QQ-XMAILINFO: M1rD3f8svNznSqTugOIIMC6TW6osxm6tCP90uy9xiO706IUEHUA4gJi199hJT7
+	 NPeH7ix6lN967q0x8GC5V044yOu7GsSJLM4ECZi52arR/cCUsXYeX70oNYAM01H+vzlnldztnU4e
+	 eEdQTO0roo/wqzuV8QCz30KWQ4YTEigp/wXS5hQQh72t7jGMJPebEUvX4GKQMgzY0247+kds/5ra
+	 Wfx2qEDYLOEyzquQ7l6sVFbvD2yAz3YrglT8CzdFT7CMvWvfHM5VAOkkrwHqlzUivpgMXkbDFse+
+	 lCFdW6BcJccrolJmNKft5+qLt/NmYZOi/Yv8oJB4J852OdwqYgCZPk1CYhYWlZHPrJvMI19qvgcS
+	 S0bnx8rB0rj5SwW7orGvXNtRMULDBE9TO2hnrZCYDcFd0E2jO6XR08W9dPHzWDUAfylQ909sQ8SF
+	 I9NOS6MIPrYrllsHlCzP4t5uR8+ocPRaFv96ybRS3YkczKZVvSRobQDyZEddvafxOxyVuv51KoaH
+	 xNVruHLNjE2VNaSovnZXg8fARyjF0JrTwtCcdLR/eX9FtKwTX6E8SLvSGTHdse5vtIKowCV7beLu
+	 T1/1EKDpZka/QvJlllPPwyE93DG80dwvRv5uk3GQeBnMAPcaZtDo/0Eg9dn9MtnzWPfOKj671OKp
+	 ibPlgtsE39AfpP1PFHumIza7+MLYHAr7Y3IhyuVKQx/4JUzp1jSW0zfoJl4fUjnz8e+oAQMu4bJB
+	 L2A4c84oY236vA7ydLmFtjR9Y0T4oA8jpFRzcHIigFCYrWZhjgauxm5O4AP0mprBzJ7k+iXEJdiR
+	 Waz/dqTAwUVZ8FfJlUK25PQObnbbMm7tJcEmniH75g2tSLzb42aW7nfl4ndqg4Kp56wWJ2q1HZqb
+	 lm3TAyWXefyK+PLXGzvCkogWuF/F752BbXoVyX7B12LPQUxFmlmBcrvE09tHL45IMX1/E98jUxrV
+	 /0Z+vdaBlrkCUaKhCGHQYQl5y/PadXjGj9A9lKFOOB2mb621zlb1+lKrVpo6dfEVwkseZfSamBlp
+	 iGWlJSCXLp8kszRomOPa2ah8m7iye4d7hUkNYmP2B7CLsaDL7+2RGEGQn5fAYMmjBD2le1Fg==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
 From: Jiawen Liu <1298662399@qq.com>
-Date: Sun, 29 Nov 2026 16:58:00 +0400
-Subject: [PATCH 1/2] drm/sun4i: frontend: handle runtime resume failures
+Date: Sun, 29 Nov 2026 17:05:07 +0400
+Subject: [PATCH 2/2] drm/sun4i: layer: stop frontend programming after resume
+ failure
 To: Chen-Yu Tsai <wens@kernel.org>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
@@ -81,68 +83,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-OQ-MSGID: <fe6c5928c90337afceaa.1.20261129142251759663@1298662399.qq.com>
+X-OQ-MSGID: <7f14cd334c1f1a04741c.2.20261129142251759689@1298662399.qq.com>
+In-Reply-To: <fe6c5928c90337afceaa.1.20261129142251759663@1298662399.qq.com>
+References: <fe6c5928c90337afceaa.1.20261129142251759663@1298662399.qq.com>
 
-sun4i_frontend_runtime_resume() ignores failures from all three clock
-enables. It can then touch the frontend registers and report a successful
-resume without establishing the clocks required by the hardware. A reset
-failure also returns without releasing clocks enabled during that resume.
+sun4i_backend_layer_atomic_update() ignores a failed
+sun4i_frontend_init() and still programs the frontend through MMIO. Now
+that the runtime resume callback can report clock and reset failures,
+stop the update before touching the frontend.
 
-Check each clock enable in order, unwind only the clocks already enabled,
-and use the same unwind path for reset failure.
+pm_runtime_get_sync() returns 1 when the device is already active, so
+only a negative result is an error. On failure it retains the usage
+reference, which the existing deferred-vblank path releases when the
+plane is disabled.
 
 Fixes: dd0421f47505 ("drm/sun4i: Add a driver for the display frontend")
 Signed-off-by: Jiawen Liu <1298662399@qq.com>
 ---
- drivers/gpu/drm/sun4i/sun4i_frontend.c | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/sun4i/sun4i_layer.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/sun4i/sun4i_frontend.c b/drivers/gpu/drm/sun4i/sun4i_frontend.c
-index 7dc0a09bb3c54..13cad3a498b36 100644
---- a/drivers/gpu/drm/sun4i/sun4i_frontend.c
-+++ b/drivers/gpu/drm/sun4i/sun4i_frontend.c
-@@ -647,14 +647,22 @@ static int sun4i_frontend_runtime_resume(struct device *dev)
+diff --git a/drivers/gpu/drm/sun4i/sun4i_layer.c b/drivers/gpu/drm/sun4i/sun4i_layer.c
+index cdfefbeee7b88..384e210d78503 100644
+--- a/drivers/gpu/drm/sun4i/sun4i_layer.c
++++ b/drivers/gpu/drm/sun4i/sun4i_layer.c
+@@ -84,11 +84,17 @@ static void sun4i_backend_layer_atomic_update(struct drm_plane *plane,
+ 	struct sun4i_layer *layer = plane_to_sun4i_layer(plane);
+ 	struct sun4i_backend *backend = layer->backend;
+ 	struct sun4i_frontend *frontend = backend->frontend;
++	int ret;
  
- 	clk_set_rate(frontend->mod_clk, 300000000);
+ 	sun4i_backend_cleanup_layer(backend, layer->id);
  
--	clk_prepare_enable(frontend->bus_clk);
--	clk_prepare_enable(frontend->mod_clk);
--	clk_prepare_enable(frontend->ram_clk);
-+	ret = clk_prepare_enable(frontend->bus_clk);
-+	if (ret)
-+		return ret;
-+
-+	ret = clk_prepare_enable(frontend->mod_clk);
-+	if (ret)
-+		goto err_bus;
-+
-+	ret = clk_prepare_enable(frontend->ram_clk);
-+	if (ret)
-+		goto err_mod;
- 
- 	ret = reset_control_reset(frontend->reset);
- 	if (ret) {
- 		dev_err(dev, "Couldn't reset our device\n");
--		return ret;
-+		goto err_ram;
- 	}
- 
- 	regmap_update_bits(frontend->regs, SUN4I_FRONTEND_EN_REG,
-@@ -664,6 +672,14 @@ static int sun4i_frontend_runtime_resume(struct device *dev)
- 	sun4i_frontend_scaler_init(frontend);
- 
- 	return 0;
-+
-+err_ram:
-+	clk_disable_unprepare(frontend->ram_clk);
-+err_mod:
-+	clk_disable_unprepare(frontend->mod_clk);
-+err_bus:
-+	clk_disable_unprepare(frontend->bus_clk);
-+	return ret;
- }
- 
- static int sun4i_frontend_runtime_suspend(struct device *dev)
+ 	if (layer_state->uses_frontend) {
+-		sun4i_frontend_init(frontend);
++		ret = sun4i_frontend_init(frontend);
++		if (ret < 0) {
++			dev_err(frontend->dev, "failed to resume frontend: %d\n",
++				ret);
++			return;
++		}
+ 		sun4i_frontend_update_coord(frontend, plane);
+ 		sun4i_frontend_update_buffer(frontend, plane);
+ 		sun4i_frontend_update_formats(frontend, plane,
 -- 
 2.34.1
 
