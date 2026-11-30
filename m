@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796062574;
-	b=mbeHPEXqvqbO6Qg9JX6LFcfY3i7pfpylGxbaGXaTf5sN4LOBfnGXyFvP0oQrZooQRjv4
-	 B3KpYyESB4qO2SHsR6xn8eI0C4gPElZnLZHNTIjcc+paaiyf0QpYO0DDmVETDf9h/1TH1
-	 Ueg2S8GhSvLwrWPTKbYWy8jaeg0x97kRKK7a3hVGYMPJvPyatRxYlnTaRLFiOwZ28XfdH
-	 gaZEs3TR8c5ctjX3yrO4Pxj56oPJhGAGUpN1s2fnNiT5ujNHO/GSOuJUImoaOwh7rFkhK
-	 gwowCAeC9e7MI7mnA+r+s9x+CTXydhnIypX6YJ/Qn6yEoaWXj1aEZKGRZyBI1KljyxA==
+	t=1796063166;
+	b=JKM6AgGkQRGfp1nZAwxIzI3phRz2ma5Z4AdQkCx4VoFPMq4SKGNM3RwjP/Po2GKDunrQ
+	 L4MV85dP/zED9QQf1dLXbn/aulIPtnZkerWZfyiUy7faBJ7tIvvZXMj57ZfSYjus6frz1
+	 yx2bzCMZydlJ0Otv0Tz3lwRRHxzrK5rwEBGbXga4G0BEzraJH9ne5jZszW4LFzeBI/5Hf
+	 RhjhZ002FPCCp6W3OKnQ2xlP6dd5pP53jSaVODGAJpvkgRFcdDivac91QYkOrXPZ/jPMH
+	 fSnPItMnaWKdytc0GeGi0CHwHEJxiMVUkBgkQE2AkAHoCPF5FyJLImVsFz19oJ2m3iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796062574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063166;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=gKirzpfb+bnm7sypjrZ2tdHlflN1SCtV/UoHo8bBXwI=;
-	b=XLzRxWJKWqwju57CdR1LjhC6hhSPCGpRc/Jqov/dHdV7Lnr3LMUITAzEHlgwI8pXOHtG
-	 mhej3edujrRJOpedZRSh95PgiD90e8z0z81Lv4q35tQRPw6t6Z7goHHfFOLNHgiEj4v9V
-	 +BkCG9VpiW0KSI17zQmg/6c7/bJ5RLr942VRjp9RQ0EH2GyonvahO2kw0ZdLhpSbom9L6
-	 Iy0U3DsJiZ/k3PphMsqERnPowCOw7DqJV/fPcul8lP1/VkxevdvW+QxGYOrmWSoxKszhp
-	 U31Nywn6vp/bU0SjiQtBBnQ1WikdZytqeaziFA4Zp56G85OwtSg1qSWoxOe+F3Koq6A==
+	bh=6R6R6zekbe23E6uKZULVLeYcvWJKjGX9GiXxnkYTUvs=;
+	b=MHzSiNXhUnbtlrsluETu7avFx/sgbQJJtdq4lGZN37A9EtHO1RlVasHsrgYt4P7+bAQt
+	 1bHAeOv4LCTn+pvIV2JdD645yhlUe98AoaXifjaRcSxn2jtZ6+qXJp3bdwZJm0xcEZMoA
+	 4jVd6GHFCtgy/0dgYnW6l2iGIVh7QcXOu0AGWwQ0aGyL2iZO6WGgdzX/OUCm/ZL2szm0k
+	 YqC6HgU57Weo/4j4zZXJMriEz8P96U4vO3H97MvnwZ88dQPvRoUazBeW7FH+tyNnulEEG
+	 NvxOlZ/IDiZ9kJSuK4pxm3fFsNgc43isZTZvZL4KnC7ZJGPLuxGNtPn33YWKdedGPUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U30E5wXa;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TUSENLt8;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB8B606A320
-	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 18:16:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CB8B606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27571606A31C
+	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 18:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27571606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U30E5wXa
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so234924f8f.1
-        for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 10:16:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TUSENLt8
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so9873389f8f.0
+        for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 10:26:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796062573; x=1796667373; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796063164; x=1796667964; darn=lists.linux.dev;
         h=content-type:content-transfer-encoding:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=gKirzpfb+bnm7sypjrZ2tdHlflN1SCtV/UoHo8bBXwI=;
-        b=U30E5wXac7SxzZlVUa11Ei3O1Zt9eQGLyPqBHTRu47Gj3XwfGW7zEQFwVdoHnw4JuX
-         2X01s1sUpJvof6m7UoNxmIZd6yJwcp2m88dfAE0A2Y6ZT4cSbZFKG32inDQfOfESOhHy
-         R3qXs2w7tDnMhw2fz//+IyBCce+2/uFsTD0Y/LRNkny15L6oHlr1Epw7MG8W7u2VrAQK
-         5jKVbQKHn754C40BRGPWWDiNVImldZJZdNRcRxmRyU0dWZZi6tjgQDXYbedHjxjr4OOo
-         tMfS0naXtfIwMsRXHwnxsjQxtvo/RQakbf/BdWapUSOuePYa/icKHwpg+U0UBQNH6GFL
-         R83g==
+        bh=6R6R6zekbe23E6uKZULVLeYcvWJKjGX9GiXxnkYTUvs=;
+        b=TUSENLt8OQSsPflSFgPpYAW5T2Vd+2G2HWx9FiYFstrSjFg/b++7fOYx77iDiABlvL
+         yVxCwrAbcZuf2xzwSmFkZ2m1onx/zVhpFOIp7DXYqQi9eCpoYaIz+454a8KFxGyWzVOr
+         /mihd53w5Wt2xdEsPaLgq/PYWVlHeHg2d0fvk6xLhc3gb9odj5lOE2zev1nYnuOvv44Y
+         YpPX4Jjp7nfrnrLHvpYMRniwOMB4RDbEj37rSsWNi08xJc/DSRoNgp+nHY6Q7MnMpOWZ
+         vFcAwMUnxGK0k5m+NDaBT27ChPLqz+ZBRPOdalyAH9WjjjZ3lS8EH6szrHo8kPzag4cs
+         zgBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796062573; x=1796667373;
+        d=1e100.net; s=20260707; t=1796063164; x=1796667964;
         h=content-type:content-transfer-encoding:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gKirzpfb+bnm7sypjrZ2tdHlflN1SCtV/UoHo8bBXwI=;
-        b=DDg9xQ9uexu40EOrTCz6rmYgTSpT2FvQ/cfBrle4KKAO2JKoPjfyBykBg7iuR4W6q9
-         ps+Lb5ULwjyYgNI1SyEYwMqlztnstze+vdekRFqUjaYB3R8+2i8kR8IJC2sR6252bbgX
-         eLP8EcVVqI4EfDIuHX7U7ZZNkxC3GVzNw8DLlKm4IcyRWZca4X1LKf4FcUXe5lAFzTZM
-         a6nWXxqNyO/EndEA67LGnuhgQxwsmZPs7Y1dHUcHHxovE+UitcabUznZUcXre9wiZyEu
-         BcXbiKYtdRhSBiVeashYt0oVcTlrkrCm104N8+bRiecXCF0DbcRarD3E45nBnH/MvcH5
-         PAKQ==
-X-Forwarded-Encrypted: i=1; AL+hErHuKVVdqgyk24zrxk6Nern+z7OenaRyPb96YD/U57xkbdus4j7zlw5eNXb+eFgTaJGUjt6bU3LTe3LVCQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8T7riRJda5YhLGzJAZoPQ0ubWS0D8X3Q2Mjei+3hG0TzYm4zci
-	VgBDr6BzT/3sqqSiJtml/Xinutfu+Iz52YYWjrz+ULyUokUtiP8xoAVA
-X-Gm-Gg: AZFdTZejoqnnO+z0adB0IxI3II4gVeadFOIwQamSWYVGHrmIzrNsckqNdt0WFaDRLl0
-	SU3AIkajxHP+wZo0OKaiMroT7PoxSDjrOh7gOA4Fa7NJ99qeUfRkUGV0X2O63K23aSsNqme6c9Y
-	wK5TT4KoMy9OAQ7OzCN72UNEvpAegA+erj6rXAitoaeKPw2Gkhjg4+Ch3WLjg6Z8xwPL6E0+MCT
-	5G5UdEaB/3SJm8HtJ8KpcXu2jNbj02KS1ELhx8iG94C0ixzNdCUENd2DokgnUDK4sZmXTqACudc
-	FHbSrj980i+zEp6EpOGy6fNQWpVZWupJ5wMGXzzTHdMln2jE65sArlKTeXAQDasOzti1yjkR2hB
-	4PWaLksDd0vYKAjEzeX6JIeeKAGLRorKgnGWdOCPZdYP0NK7y1wfzmvGXemJ2q97cimorM1Aj8O
-	QFgYLsZdqBJwaT+PTkmUKU2H/mG82aovapmj3Y6P27MEvanvp6rfBEkY6fWPgV8SLwQhMJaXxPW
-	7OozJHo8Je4LOQO7UCrHNg8jisksm8ps07snn1asDTuM5m57jFXjl3AIivcdr0QJdj4hdu4qm7s
-	B3O1WNVsxBX7OHpXKEUiJussmwjsy1B9Q4cJztb9m5svXTJp9SKOxK448ZzzVpjb5MMBTerR8HH
-	p18RI992FmL95IW/p4JowojkFDGDi3fO0msNOn3EIg0x7qu0HgA+6CiAKkrRlOtRuReKPKKy8C/
-	W7NqOs0UTKOiVPIRjUxQkekd087LDuaWwyyy0lrs8tlMEwAho/xsewBtGdhV+4SIWM1fz+/CNp0
-	QueoL/e2nRudbghAPATVWRElA5uzeUg3avQ4gsFIc794skPATO3UJEWXn2VY6w=
-X-Received: by 2002:a05:600c:19d0:b0:4bb:65ed:b55c with SMTP id 5b1f17b1804b1-4bb88824b18mr692324365e9.33.1796062572598;
-        Mon, 30 Nov 2026 10:16:12 -0800 (PST)
+        bh=6R6R6zekbe23E6uKZULVLeYcvWJKjGX9GiXxnkYTUvs=;
+        b=HKIjXYOVrpQzpuzfCzge9mBWVBorr9pxKzV08uE5h901YOCLDqooTo+P3B+c0AW7uW
+         LmJPgVh0qyKQQ0IMTaehFE62orMyI+H7oGZGn0SkrecedXDAJ0K1byvtgc4rsqBwR0EP
+         /y2NykJGxH3RJnPigWqAT7DDZljN+hxwzf7zwLxRGplmhG6UPpMU9aoWAELSS99RfMzZ
+         eYQhL24a8uYYFhu20/pbW38wp42EVXpM9Bq288dDLQSdNzwZtb73WkZ90X8+E2aDBHeN
+         xZPhn9rLDQg2/g+BylMn5ORrAY84KuL69p2odNq3yHf4nBMysAuuaN9J084vpvUJknXI
+         mbkA==
+X-Forwarded-Encrypted: i=1; AL+hErGWXxT9+KppBp+y79eNEPkYcE6lPCEhbxDS9c4jti2ETNe2B8lfNxCnd4i+IiubDNLGq7Ad0n3nYf2INg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9WIRQWw28xX1juLFXmZA73r39ugIcZ94MzEjRNTUqDoxNpqW0J
+	ujPK/0hECUAY2fpphVSmeEdw0rnD+eTiBpU/14EbxWbZ33UmODxcibfi
+X-Gm-Gg: AZFdTZdPrqWWeWtFHA/4LMKbRMDuzmYpl0UI0BMRC+lgMjgLOcPdqpVyVIcGsaXUKS8
+	i11QlpTo75iL0UjMb1l0ZScO0/orxedHW9v6Avv/Qiaheuq6/YHsjL2Zzyt33KseOvaV0/8q77E
+	JUP0qmt3ZTTixAq8XatSkrQQJUuvJ3zYYDELHhdHRkckfbz8FYCl7t3oK2Y8SZ5PmI7pXnttXVb
+	Aa1lqpJ0jLzp+mUfZlRyeLbBM6A3aPcXU7xyoNyK5SF4mrZfgRmCRlDT7RBPteKTsPYS2yyDNCy
+	te862GQsElxY9Ko2Xvz73tprm5YA1QrBtrqX/FpSpFa8BW2IfxT6haw2a9CzjOlF9ItzV7K7p+z
+	59YZreICtrA33ISbfdgjC/2CUkbERfo5Q9zdO6xhKrAfZ7B+N0C/7xFwkLDiGoAl29MN36Iwyhb
+	p5FmSA7DwxBwSDfun5kngvjGxElhfvMxnTohas7x5B5tBoBk+qgDgIWra5GbVvuZnF5+CmsXI7i
+	u8ifcKoQ5093cDhEwkzDnLIhdqQ+td+se4/dkjFYMkH+F4qUvBgGc5ZFO2YqdLCPpc3P2uNiHOn
+	N4PAMAbMk9MwsHZSrpWDA0nI1z2boRu8YC3fB+53yCJ9wzlgTRST1prd2x7shA8cexRIyu2dr9C
+	d+6yUAo1wLBjWxPJSaZhOkOf5VYg8TYON3LJuilPaWvBy1FJjVE0E4Hp4izwnAdU+Jg36L6Y94x
+	A2KfzlSOGB1SEROt/LvHxiJNYLvddhGbn/a0HipnU+aVqyxdzvjWjF3+FIs9HuWLojsUuo/xQD7
+	K5D/S9/gvzS+30rAAeartgzHtOTWDF+qUj8bzi2om0Imx44MTGJXA==
+X-Received: by 2002:a05:600c:4e87:b0:4a7:6bc7:f778 with SMTP id 5b1f17b1804b1-4bb88938d38mr707215925e9.30.1796063164259;
+        Mon, 30 Nov 2026 10:26:04 -0800 (PST)
 Received: from jernej-laptop.localnet (77-38-7-250.dynamic.telemach.net. [77.38.7.250])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1488645825e9.14.2026.11.30.10.16.11
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6ae2dd55sm64685485f8f.30.2026.11.30.10.26.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:16:12 -0800 (PST)
+        Mon, 30 Nov 2026 10:26:03 -0800 (PST)
 From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
 To: Chen-Yu Tsai <wens@kernel.org>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
@@ -90,11 +90,15 @@ To: Chen-Yu Tsai <wens@kernel.org>,
  Samuel Holland <samuel@sholland.org>, Jiawen Liu <1298662399@qq.com>
 Cc: dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
  linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] drm/sun4i: frontend: handle runtime resume failures
-Date: Mon, 30 Nov 2026 19:16:10 +0100
-Message-ID: <o7QP7Z6sRwW0iBK9CTni_g@gmail.com>
-In-Reply-To: <tencent_FE8075BF4F9599F5D94535907EBA2C4E6708@qq.com>
-References: <tencent_FE8075BF4F9599F5D94535907EBA2C4E6708@qq.com>
+Subject:
+ Re: [PATCH 2/2] drm/sun4i: layer: stop frontend programming after resume
+ failure
+Date: Mon, 30 Nov 2026 19:26:02 +0100
+Message-ID: <S2Q0E1SGRoeWU9AbICSpyA@gmail.com>
+In-Reply-To: <tencent_116B9511F5BF45E29044BA914EFC8068BF08@qq.com>
+References:
+ <fe6c5928c90337afceaa.1.20261129142251759663@1298662399.qq.com>
+ <tencent_116B9511F5BF45E29044BA914EFC8068BF08@qq.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -107,84 +111,71 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
 
-Dne nedelja, 29. november 2026 ob 13:58:00 Srednjeevropski standardni =C4=
+Dne nedelja, 29. november 2026 ob 14:05:07 Srednjeevropski standardni =C4=
 =8Das je Jiawen Liu napisal(a):
-> sun4i_frontend_runtime_resume() ignores failures from all three clock
-> enables. It can then touch the frontend registers and report a successful
-> resume without establishing the clocks required by the hardware. A reset
-> failure also returns without releasing clocks enabled during that resume.
+> sun4i_backend_layer_atomic_update() ignores a failed
+> sun4i_frontend_init() and still programs the frontend through MMIO. Now
+> that the runtime resume callback can report clock and reset failures,
+> stop the update before touching the frontend.
 >=20
-> Check each clock enable in order, unwind only the clocks already enabled,
-> and use the same unwind path for reset failure.
+> pm_runtime_get_sync() returns 1 when the device is already active, so
+> only a negative result is an error. On failure it retains the usage
+> reference, which the existing deferred-vblank path releases when the
+> plane is disabled.
 >=20
 > Fixes: dd0421f47505 ("drm/sun4i: Add a driver for the display frontend")
 > Signed-off-by: Jiawen Liu <1298662399@qq.com>
+> ---
+>  drivers/gpu/drm/sun4i/sun4i_layer.c | 8 +++++++-
+>  1 file changed, 7 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/gpu/drm/sun4i/sun4i_layer.c b/drivers/gpu/drm/sun4i/=
+sun4i_layer.c
+> index cdfefbeee7b88..384e210d78503 100644
+> --- a/drivers/gpu/drm/sun4i/sun4i_layer.c
+> +++ b/drivers/gpu/drm/sun4i/sun4i_layer.c
+> @@ -84,11 +84,17 @@ static void sun4i_backend_layer_atomic_update(struct =
+drm_plane *plane,
+>  	struct sun4i_layer *layer =3D plane_to_sun4i_layer(plane);
+>  	struct sun4i_backend *backend =3D layer->backend;
+>  	struct sun4i_frontend *frontend =3D backend->frontend;
+> +	int ret;
+> =20
+>  	sun4i_backend_cleanup_layer(backend, layer->id);
+> =20
+>  	if (layer_state->uses_frontend) {
+> -		sun4i_frontend_init(frontend);
+> +		ret =3D sun4i_frontend_init(frontend);
+> +		if (ret < 0) {
+> +			dev_err(frontend->dev, "failed to resume frontend: %d\n",
+> +				ret);
+> +			return;
+> +		}
 
-Reviewed-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+sun4i_backend_cleanup_layer() above has already cleared LAY_VDOEN, but
+returning here skips sun4i_backend_layer_enable(), so if the layer was
+enabled in the previous state it stays enabled and the backend starts
+fetching directly from whatever the layer framebuffer address registers
+still point at, which may be a buffer that's already been released.
+Please disable the layer explicitly on this path:
 
-Unrelated to the patch content: this series isn't threaded on lore.
-Your 2/2 has In-Reply-To pointing to the X-OQ-MSGID of this patch, so
-it looks like QQ mail rewrites Message-ID on the way out and breaks the
-chain git send-email generates. For v2, consider sending through the
-b4 web submission endpoint (b4 send) or another SMTP provider, and
-please include a cover letter.
+	sun4i_backend_layer_enable(backend, layer->id, false);
+
+Also, atomic_update runs on every commit, and once runtime resume has
+failed, subsequent pm_runtime_get_sync() calls keep failing, so this
+will print on every frame. Please use dev_err_ratelimited() or
+dev_err_once().
+
+Side note, not for this patch: frontend runtime PM refcounting is
+unbalanced already (get on every update, put only once on disable), so
+the frontend never suspends once used. That deserves a separate fix.
 
 Best regards,
 Jernej
 
-> ---
->  drivers/gpu/drm/sun4i/sun4i_frontend.c | 24 ++++++++++++++++++++----
->  1 file changed, 20 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/sun4i/sun4i_frontend.c b/drivers/gpu/drm/sun=
-4i/sun4i_frontend.c
-> index 7dc0a09bb3c54..13cad3a498b36 100644
-> --- a/drivers/gpu/drm/sun4i/sun4i_frontend.c
-> +++ b/drivers/gpu/drm/sun4i/sun4i_frontend.c
-> @@ -647,14 +647,22 @@ static int sun4i_frontend_runtime_resume(struct dev=
-ice *dev)
-> =20
->  	clk_set_rate(frontend->mod_clk, 300000000);
-> =20
-> -	clk_prepare_enable(frontend->bus_clk);
-> -	clk_prepare_enable(frontend->mod_clk);
-> -	clk_prepare_enable(frontend->ram_clk);
-> +	ret =3D clk_prepare_enable(frontend->bus_clk);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret =3D clk_prepare_enable(frontend->mod_clk);
-> +	if (ret)
-> +		goto err_bus;
-> +
-> +	ret =3D clk_prepare_enable(frontend->ram_clk);
-> +	if (ret)
-> +		goto err_mod;
-> =20
->  	ret =3D reset_control_reset(frontend->reset);
->  	if (ret) {
->  		dev_err(dev, "Couldn't reset our device\n");
-> -		return ret;
-> +		goto err_ram;
->  	}
-> =20
->  	regmap_update_bits(frontend->regs, SUN4I_FRONTEND_EN_REG,
-> @@ -664,6 +672,14 @@ static int sun4i_frontend_runtime_resume(struct devi=
-ce *dev)
->  	sun4i_frontend_scaler_init(frontend);
-> =20
->  	return 0;
-> +
-> +err_ram:
-> +	clk_disable_unprepare(frontend->ram_clk);
-> +err_mod:
-> +	clk_disable_unprepare(frontend->mod_clk);
-> +err_bus:
-> +	clk_disable_unprepare(frontend->bus_clk);
-> +	return ret;
->  }
-> =20
->  static int sun4i_frontend_runtime_suspend(struct device *dev)
+>  		sun4i_frontend_update_coord(frontend, plane);
+>  		sun4i_frontend_update_buffer(frontend, plane);
+>  		sun4i_frontend_update_formats(frontend, plane,
 >=20
 
 
