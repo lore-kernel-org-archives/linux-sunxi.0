@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795997851;
-	b=XIM/R9tOlBAx96BAtxrsCij+blUJRYLPlsy5DtykJy4Gh/0GAhQX/VBcPNi+6hQ/Gk2G
-	 Ew/rdCeoUj5xojdMyy4iQuCn73ECe5W/4teN0RY9oFKu/u4CbyJCPkiS1MkYycX3F1OvV
-	 JJ1XXFDyqftYhnuwf5rnVca5d7PfOVkvNg7QtOZXrGJi4/vIFQK0dAfqizRrsF8890o1a
-	 hY27AiVj5kShG/QcZ6S4SVWF5pWskKBMSgsCaSrXUEKxGVfpN8TFM6LlbpfCdle93lrCK
-	 /e20W4ZhT2pTn6igeHsqxC9lpSFcR3KYV9kJiDoibzjP9kOCh+6Ln/ymo9m3TNHDCtA==
+	t=1795998351;
+	b=ZXSsMcbVUBgHHrhY3H8SLMEVaH2Jh0OvmUKTNkYbQ7CM1otS3Xoey1XnM0yCkPZxqFnr
+	 WWOI0UxOzfU3VrrYmzb1IYqf7+EuL/74Fni984rkRrCWxyREh5p4e620YBvQIz2ECsNcT
+	 aqNggujbK63ByANIQUDE6zoLOvSaiXSLahMAP5n+k/tf5fMEhzTGSFdkd6Ox/2gp86N1u
+	 UQE1CHnjhkF2pqo2PpXMLZnNxmwA3u2i3WowP98i7FodF9euGoqlLPi9DOwHRlLmTV/MP
+	 Y5hOy/DHHR441jeYpL2kNiY282/+iDrvr0AOuw8ORVP1s7aVdh1MeuE0VIBAa5zvhzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795997851;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795998351;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xqIQ7Zb7NYsjENRGhbQiRmDHA7kwAtX89JEz37v3wns=;
-	b=nej7mN94o+PvsZlITIMIrS4fx6W1rhe4Ptlld8sRfF5AqwmbDeWAh5H+//1PNdSYmRQu
-	 3r4oTRiFnWJAd5JcQsP3ic1zBeq/KlQv9WwGr6Gm9d0w/j2vnHIpaFXPmIPJzJg5VVGzl
-	 qbbxQ0webNwgCZ8vkWJEUSBhmoYE8D8soqmEqX+KoSi6S4ttp2vlP/3OMT6PBsUabYr3L
-	 LpKMlXcdsZdz7LqmQU1d0AXXqPuJcdS5Xzw4jH3cEiKwyXSSY1kyGdw5Tts087YIq5AUF
-	 a41csCtGWGgodj2xopORGkl3OzovlyxGr8PWczw+kpzI4qlqD2Vut9EdW85i8IuIlFA==
+	bh=JEXrh9i9wspnESxWO7FBtapSviXWA3K0n1kTgB7m7uI=;
+	b=ry3xY+WaLCeeQOlIUy9NPH0TNuT8yRmR9hI+zaiep9EuTHTSrJRhjdqyTPj2VlTCeFrz
+	 q5CwjZF3mQmGedKFkgrLmoR/7lTitFp5CP+GllcoSFqLWwm4UAGj7i4JjOMjLROMVFcU0
+	 X0/KdpAg0OJ+fPw/X0IBulLtajBANJZ2ikBGyFsU3ytp8wPhCDVYemKWEiYY0XeYucV5Z
+	 vMw8FjQ5jLh+cO6H8C4pz+RHfRqtLDVjXgA7eF3isdD87ZqqCuxDoE3yyz9GJo4KBwwIp
+	 DExpKch/7hh5hpKxQlV9A4nAS+hKqYq/NLuPvF1b6/alwlx3QpJprNtx2k7HNLx9+Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jl8tbzdF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQASPm7U;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1763606A31C
-	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 00:17:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71681606A31C
+	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 00:25:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jl8tbzdF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DEBF1F00897
-	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 00:17:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQASPm7U
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 224BA1F0089B
+	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 00:25:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795997851;
-	bh=xqIQ7Zb7NYsjENRGhbQiRmDHA7kwAtX89JEz37v3wns=;
+	s=k20260515; t=1795998351;
+	bh=JEXrh9i9wspnESxWO7FBtapSviXWA3K0n1kTgB7m7uI=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Jl8tbzdFyyjoqVHxWbXP6hGlaJkBip61xSjvGVZnQNrugk/B3heVYVKHxo/sxom2K
-	 cmwKIqSQDBi8MNKw1izlpYBrKBZOZGWqxhRP/0I74k1uIj3mUQiRUcyVIJrv3KCo8m
-	 qPmtp6UJw/UnE/htJiqDNeReakKXTqogpunad9xU2fhRzvSC6h+0SgtfaTroFzrfZe
-	 wUANfUX+pUuRt/dCKv8cr5Vh96j6AXCM5QIc9GDd6yIVdRR9utlGXmu+ldOfSQ0RL2
-	 +knzKxACxcgDR5qrlssb+77Dz+/nTKCYqlBe4wPTMfd15xv/h+YTfaYkhXAGD+FZgW
-	 aprTFrD8aIn9A==
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c1479be604so7684796e87.1
-        for <linux-sunxi@lists.linux.dev>; Sun, 29 Nov 2026 16:17:31 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGDSnJLbrFRS7IK0lV1l1lVrkADOjyhAmA8unoYSOWSL7L3JMKkx2tUdbVN0hmuzIWhnxxONQMGEFRUnQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8FOGOS3FmZT32FrS7qDERehmJRFDTFCO2JyAtTVCPYXkj5FYHq
-	7Wnr0VKxYspZtzdOQt4u7rLkfOEqaBJu+7ffc3b2zl95yjk2aGDbomx5rG8hVZkvcrvGsUS1srx
-	ZztqyFj8nBbjQX2gBQpSg/7VBxZDktE4=
-X-Received: by 2002:a05:6512:3c9d:b0:5c3:4a64:9864 with SMTP id
- 2adb3069b0e04-5c34a649b6cmr1221479e87.8.1795997850293; Sun, 29 Nov 2026
- 16:17:30 -0800 (PST)
+	b=IQASPm7UkJhgY+CRmsEUBiNsMH6ugvTFYOLT8uX2U1kQljjMbxpzQzVOX9DPBVR79
+	 MK0OFyXYC6Bs4Q1cTbB/AQGwdCobiJQpTFYlyO2mIzV7aZUxSjOtZawWLcwyEd5xBk
+	 LFeawWPeHEaihxGbYDoFrseb8cCLkv2yYP+eFKexehHw9kKvqheIvVjzYlFnaOQGtR
+	 zH9rFsE9AujuzzS2pK7Xy/P+NdSQ5hm4axjLUxFI3ygqPLGY+CLDYUj75uDsWHuXBd
+	 p4x7ncMuFkl+NYrfu1SkiI3Zbh5riyWY8xkEhrsbp3DS39J+/qn01siB76RiorjmuE
+	 KCZ/++J5KPjvA==
+Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5be3ed646a5so4398077e87.1
+        for <linux-sunxi@lists.linux.dev>; Sun, 29 Nov 2026 16:25:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEiJhY/64/djehq4xRKWESRwKBPvi19zM2Qku9huwauoQOtpiAuUBighWkCntMTY8IYbEcbqpWYeWyw9g==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+cCnBImTJUY0HFhJlpqpQgBTEN//7ppvxa0OixhfMF23jzlFQU
+	5dhfcoXjBq1G1mRKEOt9vN5/ec0OsjUR/q+XtyRysAI7rAlYEl8liEG5VEsuA4eydyhDgrOULbI
+	AM8OqMepEL7brYg0LpfoISEO117lQ6Mo=
+X-Received: by 2002:ac2:4f0e:0:b0:5c3:282d:4ee9 with SMTP id
+ 2adb3069b0e04-5c3282d4f55mr5429579e87.48.1795998349836; Sun, 29 Nov 2026
+ 16:25:49 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,57 +59,67 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117091944.12082-1-hsyysy@163.com> <20261117231807.264348-1-hsyysy@163.com>
-In-Reply-To: <20261117231807.264348-1-hsyysy@163.com>
+References: <20261114-irqchip-cleanup-api-v1-1-4a9d598b0bdb@nxp.com>
+In-Reply-To: <20261114-irqchip-cleanup-api-v1-1-4a9d598b0bdb@nxp.com>
 From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 01:17:17 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=Ph=OrHU15hWrmh1K4mrv-Tdo6Tt_ixk_8R3EHXpwu2g@mail.gmail.com>
-X-Gm-Features: Aa3M54qxcFNXIu09vtW8laKry6A9sxWDBvEBneedTVYeC43PWCD0afhUSELBQqw
-Message-ID: <CAD++jL=Ph=OrHU15hWrmh1K4mrv-Tdo6Tt_ixk_8R3EHXpwu2g@mail.gmail.com>
-Subject: Re: [PATCH v4] pinctrl: sunxi: request the per-bank supply optionally
-To: Yang Siyuan <hsyysy@163.com>, Mark Brown <broonie@kernel.org>
-Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, linux-gpio@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
+Date: Mon, 30 Nov 2026 01:25:36 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmT-D8gbeJM+w+s6=MYuYnHN1pF7t0Osbwn4nxM_Y1CBQ@mail.gmail.com>
+X-Gm-Features: Aa3M54ozV4kMo1J7VtYrlzDggA1CUr1VdoqjrnoVzCJUDm0WakBPQGzWS0HfFNw
+Message-ID: <CAD++jLmT-D8gbeJM+w+s6=MYuYnHN1pF7t0Osbwn4nxM_Y1CBQ@mail.gmail.com>
+Subject: Re: [PATCH] irqchip: Convert chained handlers to guard_chained_irq()
+To: Peng Fan <peng.fan@linux.dev>
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Krzysztof Kozlowski <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Andrew Lunn <andrew@lunn.ch>, 
+	Gregory Clement <gregory.clement@bootlin.com>, 
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, Ryan Chen <ryan_chen@aspeedtech.com>, 
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>, Joel Stanley <joel@jms.id.au>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Tan Siewert <tan.siewert@9elements.com>, Eddie James <eajames@linux.ibm.com>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui <rjui@broadcom.com>, 
+	Scott Branden <sbranden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Caleb James DeLisle <cjd@cjdns.fr>, 
+	Marc Zyngier <maz@kernel.org>, Miodrag Dinic <miodrag.dinic@mips.com>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Herve Codina <herve.codina@bootlin.com>, 
+	Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui <kernel@xen0n.name>, 
+	Jiaxun Yang <jiaxun.yang@flygoat.com>, Vladimir Zapolskiy <vz@mleia.com>, 
+	Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, Anup Patel <anup@brainfault.org>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Samuel Holland <samuel.holland@sifive.com>, 
+	Qin Jian <qinjian@cqplus1.com>, Changhuang Liang <changhuang.liang@starfivetech.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, Nishanth Menon <nm@ti.com>, 
+	Tero Kristo <kristo@kernel.org>, Santosh Shilimkar <ssantosh@kernel.org>, 
+	Michal Simek <michal.simek@amd.com>, Anirudha Sarangi <anirudha.sarangi@amd.com>, 
+	Tushar Nimkar <tushar.nimkar@amd.com>, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+	linux-i2c@vger.kernel.org, openbmc@lists.ozlabs.org, 
+	linux-aspeed@lists.ozlabs.org, linux-rpi-kernel@lists.infradead.org, 
+	linux-mips@vger.kernel.org, imx@lists.linux.dev, loongarch@lists.linux.dev, 
+	linux-riscv@lists.infradead.org, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-sunxi@lists.linux.dev, git@amd.com, linux-arm-msm@vger.kernel.org, 
+	Peng Fan <peng.fan@nxp.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Yang,
-
-thanks for your patch!
-
-On Wed, Nov 18, 2026 at 12:18=E2=80=AFAM Yang Siyuan <hsyysy@163.com> wrote=
+On Sat, Nov 14, 2026 at 4:06=E2=80=AFPM Peng Fan <peng.fan@linux.dev> wrote=
 :
 
-> +       if (!np)
-> +               return 0;
+> From: Peng Fan <peng.fan@nxp.com>
+>
+> Use the scope-based guard_chained_irq() helper in all chained handlers
+> under drivers/irqchip/ so that chained_irq_exit() is always invoked when
+> the handler returns. Handlers that duplicated the exit call on an error
+> path or jumped to a common exit label simply return now and rely on the
+> guard.
+>
+> No functional changes.
+>
+> Signed-off-by: Peng Fan <peng.fan@nxp.com>
 
-This is good.
-
->         snprintf(supply, sizeof(supply), "vcc-p%c", 'a' + bank);
-> -       reg =3D regulator_get(pctl->dev, supply);
-> -       if (IS_ERR(reg))
-> +       /*
-> +        * Use the OF-only lookup: regulator_get_optional() also falls ba=
-ck to
-> +        * a global regulator-name lookup and could bind a same-named
-> +        * regulator that is not the supply of this bank.
-> +        */
-
-Is that a real problem or a theoretical one?
-
-> +       reg =3D of_regulator_get_optional(pctl->dev, np, supply);
-> +       if (IS_ERR(reg)) {
-> +               if (PTR_ERR(reg) =3D=3D -ENODEV)
-> +                       return 0;
-> +
->                 return dev_err_probe(pctl->dev, PTR_ERR(reg),
->                                      "Couldn't get bank P%c regulator\n",
->                                      'A' + bank);
-> +       }
-
-I think Mark Brown want to look at this.
+Nice.
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
 Yours,
 Linus Walleij
