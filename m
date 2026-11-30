@@ -1,76 +1,97 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063456;
-	b=U+eeJx92S6EZgFloH8wLx53vDV0SwhmlCw7+U4gJg5RMksaN/zYOUAG3GMWMVf1pIpNk
-	 Q/aHQWg0/zpzS82VHqRK5sy/XoKBv3C4jRRFXMILRorXop6hEiUh6BJwewmPfqPXUQ7E9
-	 RuDDzezjroNsicV1C2rpnNQnbHzcbbt4RUkZQrKIdZ7bVsNQFeH9aL+R9nI8Pc+je8YSo
-	 95YqnSp45fVzGa0KMViI2740prlrjgHIx58gOcdVWJTwCvQZZcayD7qEODeg3YFibaku+
-	 8NWZ5y5qaekvEAnvPjIAL4xY0aGj7jLoSUslvGRET1fKT1EN51Dehanw8F41TJqpfZg==
+	t=1796063467;
+	b=U4vZVYTohrvNEMird+Opnay4WHs48c/lUo+iZq+u8BLhdmvP7O+pdX5y84vDOMQAIobZ
+	 NS47jodDlMcQ8VEpJdhcFBIuaV9GOQXG/klmlA5xcul8nbDPsc5IvrzTgetaoclhle8xG
+	 EM2kW81mAcrjFEGhITwNIp21IphJ4KEAOxuKiYRgvgpSkhtvFJ23MwyLxKXCDBS1Xw7wA
+	 3qRv8FPIulat9xPj/hpUSF99oai/D2u+vLik8a2utYdqGsJBhdYeBUoh1BXWfo2Ze+sdP
+	 piKDKfJdUjuTVrp4Yo8IYMObjF4Pr9i0GXiR7UJBrw2M/SVGd1PBrZ7uE2YMTV2vPkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063456;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063467;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=ypRiE0PLvbTeq0QdpuL4F82eua+irtMLo6liIvLgDRo=;
-	b=doRn4+17ZLoZub0RB17aSsiYbMQ2HyZ0Q0qF0JOow1QNGBgzD2O6kJ8r8BMOMUitplH2
-	 1oU3rQFCzb5Fj0cp5bZU4sAIU+ZOA1tKsRPhLjVJ7z0vuzgT+p9IZ8EBtfr2tg+DOfHW2
-	 6RugHZf+rgWgk6oEoY27X2mGdncWanJi/Llrk4fYSbneBQZAwF0D1atngHZAGwyDqSx/S
-	 QnpKYrH9bU8y6pAshY1Kt2vVNtA15PgPcEi47ea4StgDsv4ppicaMHGXa0YWmK8xxYpZ2
-	 YqqU/1ReLV+Pre+7yYh306RIHGbSmmqDIdzRbUISSQteL29uQLiBOkdUDS92nSPWVSA==
+	bh=O5rr0hHaL9FbyHSxlhuzh6O36t565UC85sJy1SQoIRI=;
+	b=fVDaTFTd4EdZkjEV8LgWPGu19/S+CbbJzNcXMmmTBUxuFK8WmWa/uNwFsPmZ5ws5GzwP
+	 GgOSlktSYz44YyXsQt8etztnBQA2mHjgo/Dx/rAdv7/eI86tas/OdpzKSxvc39ZMSK1yA
+	 3GcLZwhhT7Qhb2gi6QF0B8v7c4SMBDxFupiVC/ltj1i6utbmRKY/O3D80zcGiiHzMA2Uo
+	 Bx9WQ4nT148C1/B3zutjfABd3o06OcoJm6W6cw5NyF6YxPxDn+pz0DA16JeuU2NNwQq96
+	 28r7YmxuHITCbDlI239h+w0lPEtbToYRQPJMqDjvcZarFb8F5dv9BDEBC8RwZzvMvtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=collabora.com;
 	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=nVJ+T8kf;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VZ4CAiYz;
 	arc=none smtp.remote-ip=148.251.105.195
 Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E0A606A6A3;
-	Mon, 30 Nov 2026 18:30:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46E0A606A6A3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB85760A2634;
+	Mon, 30 Nov 2026 18:31:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB85760A2634
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=nVJ+T8kf
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=VZ4CAiYz
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796063453;
-	bh=nFClxUwbnOdzmlCGidSVdJlPkyqaBDGwQfTpb49Z1Go=;
+	s=mail; t=1796063465;
+	bh=VgapIyMcSEB9jqoR/CzcotryKSjo+WjI79eMBcistCs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=nVJ+T8kff9Da7tM+VqcNFkZUv6ZuqDmUVzGECP9F7rcNIdfK9I174q6xv7mZrFGQh
-	 mCEml877tUqjK7N0Sfc7fIDZsG7BXXtx4cWWJYRoNUB/O+HJ66+8dYhZ1AgrauQKWK
-	 j+Kw7vNd8BLlzhu6vsIEbBCTWito/21LY1WB4UvfgKoAgTOqgVYo4YdQseKCJSvqpf
-	 /0eV7kmZVL8blQwv97IReRLYXdYqngyfJ/MxrXsNxM4IENoo3Sa9rOsYT8chtY/JwJ
-	 7BFbup0luBqmU1poR348oIyFF4ec+TaYus1ak3tMxtXcBg95HjoZ7sUIpGi7c4iaIU
-	 Rqu4VevvvMkoA==
+	b=VZ4CAiYzs2pYI0Q+FAQdC8t+RtJoon6siSaCXDMvmfrLBB0bhLZbYrF8OA6u3xhCB
+	 kh3k+St3RnDinzf5RtWKVzzbovpgb63SnbClpDWfOAQbbIzOuNIeKdFH2azksHYB4e
+	 yeTwkgjFFh9lIVR+KKK4EakrHl5SI709g0dLo000RuJNJo5ltjJg1uSIan2Fm75O0k
+	 HQkjjI2h4RiqdQsmn+rfKcEr2Pwgf0wKAetlUMWvn3rfNaJqmnYslZLVLZFy3T4xXr
+	 P/r9dtGpSnnT7qhXcbliAh9OFFtgcEG1ZDq0fr6MsKJC/WlUJmctciVhSLTKN/TgXk
+	 0zSy6odRTxVeg==
 Received: from nicolas-x1.lan (unknown [100.64.0.214])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: nicolas)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id A52D417E09D8;
-	Mon, 30 Nov 2026 19:30:51 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 9553C17E151D;
+	Mon, 30 Nov 2026 19:31:00 +0100 (CET)
 From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Hans Verkuil <hverkuil@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>
-Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+To: Daniel Scally <dan.scally@ideasonboard.com>,
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Eddie James <eajames@linux.ibm.com>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>,
+	Minghsiu Tsai <minghsiu.tsai@mediatek.com>,
+	Houlong Wei <houlong.wei@mediatek.com>,
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
+	Tiffany Lin <tiffany.lin@mediatek.com>,
+	Yunfei Dong <yunfei.dong@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Joseph Liu <kwliu@nuvoton.com>,
+	Marvin Lin <kflin@nuvoton.com>,
+	Dmitry Osipenko <dmitry.osipenko@collabora.com>,
 	Maxime Ripard <mripard@kernel.org>,
 	Paul Kocialkowski <paulk@sys-base.io>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
 	Samuel Holland <samuel@sholland.org>,
+	Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
 	linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	openbmc@lists.ozlabs.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 00/11] staging: media: cedrus: assorted fixes and VP8 4K support
-Date: Mon, 30 Nov 2026 13:29:40 -0500
-Message-ID: <179606297703.348956.13747067359938559619.b4-ty@collabora.com>
+	linux-aspeed@lists.ozlabs.org,
+	linux-mediatek@lists.infradead.org,
+	kernel@collabora.com,
+	linux-staging@lists.linux.dev,
+	linux-sunxi@lists.linux.dev
+Subject: Re: (subset) [PATCH v2 0/6] media: Use devm_of_reserved_mem_device_init()
+Date: Mon, 30 Nov 2026 13:29:44 -0500
+Message-ID: <179606297686.348956.5101815177909265989.b4-ty@collabora.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261109175016.42061-1-jernej.skrabec@gmail.com>
-References: <20261109175016.42061-1-jernej.skrabec@gmail.com>
+In-Reply-To: <20260902200703.2016410-1-mukesh.ojha@oss.qualcomm.com>
+References: <20260902200703.2016410-1-mukesh.ojha@oss.qualcomm.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -84,55 +105,23 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 09 Nov 2026 18:50:05 +0100, Jernej Skrabec wrote:
-> This series fixes a number of bugs in the Cedrus driver, found while
-> running the conformance suites and comparing with the vendor library,
-> mostly on H616.
+On Thu, 03 Sep 2026 01:36:57 +0530, Mukesh Ojha wrote:
+> Several media drivers manually manage reserved memory lifetime by calling
+> of_reserved_mem_device_init() in probe and of_reserved_mem_device_release()
+> in remove. Drivers that fail to release on every error path between the two
+> calls leak the reserved memory region until the driver is unloaded.
 > 
-> Patches 1-10 are fixes:
-> - patch 1 fixes MV-col buffer leak when the file handle is closed
->   without STREAMOFF,
-> - patches 2 and 7 reject H.264/HEVC SPS and VP8 frame sizes beyond the
->   hardware limits, and fail jobs whose picture doesn't fit the buffers,
->   preventing memory overruns and hardware hangs,
-> - patch 3 marks H.264 long-term references, which fixes MR8_BT_B and
->   MR9_BT_B conformance samples,
-> - patches 4-6 fix MPEG-2 field picture decoding (field height, field
->   order detection and references of the second field),
-> - patch 8 enlarges VP8 probability table to the size used by the vendor
->   libraries, since the hardware uses the area past it as scratch space,
-> - patch 9 switches H616 to the 256-bit DDR mode, which fixes corrupted
->   reference chroma in H.264 and VP8,
-> - patch 10 clears the sizes of the H.264 DRAM buffers on start, which
->   fixes a double free when a narrow H.264 stream follows a wide one on
->   the same file handle.
+> devm_of_reserved_mem_device_init() was recently introduced to tie the
+> release to the device's devres lifetime automatically. Convert the affected
+> media drivers to use it, removing the manual release calls and any wrapper
+> devres actions.
 > 
 > [...]
 
 Applied, thanks!
 
-[01/11] staging: media: cedrus: free MV-col buffers in buf_cleanup
-        commit: 6eff75d7d9f8f6752dbbf716a542bfc437039d5e
-[02/11] staging: media: cedrus: reject too large H.264/HEVC SPS
-        commit: 36ab8e87241cd11bdc83f3797120e15aa1b504c2
-[03/11] staging: media: cedrus: h264: mark long-term references in the frame info
-        commit: 7598dad4b50961e8a7dc442ea5d6c40ec5b3fd51
-[04/11] staging: media: cedrus: mpeg2: use the field height for field pictures
-        commit: 628be510efec4a351383275676efb9f44a4fdfd6
-[05/11] staging: media: cedrus: mpeg2: derive the field order of field pictures
-        commit: 359030d60d61f86ef3abbb47427a4695de1a1dc0
-[06/11] staging: media: cedrus: mpeg2: fix the references of field pictures
-        commit: 8663f6fee9d241f4c71a0e8aa140178de1f8f2f4
-[07/11] staging: media: cedrus: validate VP8 frame size
-        commit: 23379bb0a5a4532b719199cc99e966010b545849
-[08/11] staging: media: cedrus: vp8: use the vendor probability table size
-        commit: 961e2e367dbe1a24ecb1e69bdb057527266dc657
-[09/11] staging: media: cedrus: h616: use the 256-bit DDR mode
-        commit: d00c0bb41a067901cb5e2169c2c18bd0b53491bc
-[10/11] staging: media: cedrus: h264: clear the DRAM buffer sizes on start
-        commit: a3132907339b705693df2c874ea97676669b159f
-[11/11] staging: media: cedrus: vp8: support frames wider than 2048 pixels
-        commit: e923da6c35a0ee3206186e3cd1756c7eeb7b109d
+[6/6] staging: media: cedrus: Use devm_of_reserved_mem_device_init()
+      commit: 0948cdb2ebfd7359f9f670341e003017a7323ce5
 
 Best regards,
 -- 
