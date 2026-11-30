@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796008746;
-	b=TZWt3T/pSwPL6wH/EERhmiifiJicNGHbvgPZcLtPIusYkc+l4jQhol2QNsS54zzuWpN7
-	 KpzoJUcYZfkHs+Jp+rfCBh3VOFSpfSJxekIunrJsDNytX775jsX8D4ejdqHDiFKy75I63
-	 GYPYYqr8IC5nJOV47nSOXYSzewwPMURhStV4HMW/2nqRJA6k8wNTt1D/ROgiZxbaBRgBy
-	 tjrStYm/VKhSXpZA+0JlbaZY0xlgViMcmLGbMVLKBricF0PQ2OE9/DS6LaJOh7uF56AD4
-	 VfxrrrS0VI4cb1yPorBtoAQFBs3w+oVH3t219XBF7TtP414QFev7q95u0B6OGw6wiVQ==
+	t=1796008751;
+	b=AEiGYKHV4dOCn2bSD7Zay5/rPWSSX9Ea2y/mg2c8NMaX3auxNIw2ilGWbADkICKlKJJi
+	 VDmXwdpDKFpSiIflqyuYzTAJrzCe6ndNMXxw4e/AE/a8391gnZTI265MYvJrlq6Sq1NqS
+	 pY7WEXcHjOSuVwCkOs3NHKtITzfxmcdQblBEpHNSVf3b1EQ1/AjsYH3h6qDyNkxM4jTvQ
+	 7TI7+FBdGwlGolMuvOAUD/xWvoH0Bd54nJof7trM+sp/SWLUdFyDscNKSnymLT67tjBpt
+	 MTTRw/9DcHFpLpJ9nXwLuRN3KYfVb1o2Sq4Ig/UM+IxEWszagr9TKfR8bL2L+uO0nvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796008746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796008751;
 	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=NSpC8mm4Bd6yc5HkBaBgQUIBH2OibsERWSzOr0QzBjI=;
-	b=WsybPGHPaZu0MvtOx3MHKV6TwrrdPnUQ3sjwmE2nppyB/NIbxtfz7v3ElshVYtt3GJDy
-	 j0HG7eOWdNjSawyHeHtyqnc489ro2yKtgreVwdMFchylNwOI5s4BJLw/5Z2L6LPFNu886
-	 nQuSeV8t90doPcoNrGazmbvZP95HUDeJCu1Uz5L8tqmgdZNd45L0cY5hnbMLJ0oBy2GlU
-	 fiwgXbesPy+nvgY/k7rEpAUkFV4lCsTP2kVuCU/FQjqHaXi0PU58UNUHdf6TIc9vh8egG
-	 ERY9f//3i0fZ2xxIED00sA7bXly65mjMASCqWIQZmJqV+w4Wv/idw8zqavGC8gJYGyg==
+	bh=n7L1B0IT7NP0vKOxgV0S0yEmWQsBTCsWlO1dTa/kmrU=;
+	b=V8mmfubtnkSwAHo9ktV10U1UnnUWctKkjdjKDL2A8Eal8/xg2GEAeTpmYQK6O3zyKQts
+	 irdC7IwztVopFB2wvsnn+MzSwDRC1sabREuZTZkf2pUT3UMNY3VhpaxSWlm5J6ZZBCIJz
+	 rsqskn8dxxbhPUNhmP296creJ8eMclKwqyO6jOSsRaFyli5ZbWBFb7meACjmrUG7F2JDk
+	 0wyLYqgEcMcNi3Z2jCMmiAfiAbqy/Y/Pdkdkz8yqlFTtrwiSw9HipAkb+LNwhfn+qrphz
+	 fqRUqlj3QFDhLubNwidCcKuBoKFF3rv+CtXUFRcFsZo9AL2WYPUKaizxSht9AEl8/ww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=bjXbC3sh;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="oZZ/MWzl";
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 821A0606A325
-	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 03:19:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 821A0606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75F01606A332
+	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 03:19:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75F01606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=bjXbC3sh
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=oZZ/MWzl
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 46D3F4585E;
-	Mon, 30 Nov 2026 14:18:54 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 0199345857;
+	Mon, 30 Nov 2026 14:19:04 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796008734;
+	t=1796008744;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=NSpC8mm4Bd6yc5HkBaBgQUIBH2OibsERWSzOr0QzBjI=;
-	b=bjXbC3shKxdCo7e6xp/e6L7/RcvajGsRYXlw0ZzorRXfQNr8R2E4N5JDLuypH2+vXdaUgb
-	23gp/bQ5n8OZe9M/uCHubFY/D6ifZ8drQ3AIAlgskBgnLPHaV5PohmoqrW4b9LrRL9SMPs
-	dU7V/JywZ17i5Aw1h5dQP+hAT8Iy8VEL0sSZQctcdAcGUlSBQylGX8ZMFZJ5OUtQ8LrPoR
-	Lusbx4mSWytdc4DHq6hfjeS6QFlDI0Ep1pqyTClHNoOTh6bHIAFt2oXiKGZsQBGKSWWV57
-	1+3mYOZwvGYdPIxEFJftVB4NzYcn5eM20PTfSNUoQMn14N0MCN79KC4MdPeKMQ==
-X-GPT-Reason: legitimate_personal_business_communication. The
-	message is a technical patch submission related to Linux kernel
-	development (arm64, dts, sun60i) which aligns perfectly with the
-	sender's domain (d-silva.org) and the recipient's personal mailbox
-	(alastair@d-silva.org). There are no phishing indicators, no marketing
-	content, no URLs, and the From/Return-Path domains are consistent
-	with a known personal/professional identity.
+	bh=n7L1B0IT7NP0vKOxgV0S0yEmWQsBTCsWlO1dTa/kmrU=;
+	b=oZZ/MWzlh8y4BLHSbi25GEVhGpge8upVzRawOQpctwaRgEEKZ+IzPne6JJ8tfHECT2D6VH
+	jjSbIPAUDWGIvbj3fz+DcmXA1lJ0uaf/C+i+YQx+7IWFbSuOpjxLYqYf/76Vftw3m5KaSB
+	HI1VKJwMx+kuiiyFoW0v8QwugMTrCUo/vCEgs/QUWKpSxehg5vySdcY33vUV3bu0SzsoKM
+	i7YLI33uWe43tEoi0Cl/KiEn38kNHA6nNJyLq6Atv2BwYr4+4CjlOD5BWg5b5+Kp226NIw
+	s9jeg5Ex5ZXVNJOkvh3u5YhTfk5FrGD/HGxU/DCaHCelJdAc4JZyrqXzxcw6mw==
+X-GPT-Reason: The classification is legitimate. The content is
+	a technical software patch (Linux kernel/device tree) which perfectly
+	aligns with the personal mailbox "alastair@d-silva.org" and the
+	sender's identity "alastair@d-silva.org". There are no phishing
+	indicators, no links, no urgency, and the From/Return-Path domains
+	are consistent with the recipient's own domain.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
@@ -69,9 +68,9 @@ Cc: Andre Przywara <andre.przywara@arm.com>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v3 2/3] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable SPI0 NOR flash
-Date: Mon, 30 Nov 2026 14:18:39 +1100
-Message-ID: <20261130031840.3709230-3-alastair@d-silva.org>
+Subject: [PATCH v3 3/3] arm64: dts: allwinner: sun60i-a733-cubie-a7a: Enable SPI0 NOR flash
+Date: Mon, 30 Nov 2026 14:18:40 +1100
+Message-ID: <20261130031840.3709230-4-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130031840.3709230-1-alastair@d-silva.org>
 References: <20261130031840.3709230-1-alastair@d-silva.org>
@@ -86,45 +85,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Enable the SPI0 controller and onboard JEDEC SPI NOR flash on Orange
-Pi 4 Pro, supplied by AXP318W BLDO1 (1.8 V).
+Enable the SPI0 controller and onboard JEDEC SPI NOR flash (Winbond
+W25Q64FWZPIG, 8 MiB) on Radxa Cubie A7A, supplied by AXP318W CLDO5
+(1.8 V, vcc-pc-combo).
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ .../boot/dts/allwinner/sun60i-a733-cubie-a7a.dts    | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-index 374287d962a8..0ed121a245c7 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-@@ -36,6 +36,10 @@ &mmc0 {
- 	status = "okay";
- };
- 
-+&pio {
-+	vcc-pc-supply = <&reg_bldo1>;
-+};
-+
- &r_i2c0 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&r_i2c0_pl_pins>;
-@@ -58,6 +62,13 @@ reg_dcdc2: dcdc2 {
- 				regulator-always-on;
- 			};
- 
-+			reg_bldo1: bldo1 {
-+				regulator-name = "vcc-1v8-io";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-always-on;
-+			};
-+
- 			reg_dldo1: dldo1 {
- 				regulator-name = "vcc-sd";
- 				regulator-min-microvolt = <3300000>;
-@@ -68,6 +79,19 @@ reg_dldo1: dldo1 {
- 	};
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+index 9017cadf6c6a..d50d3f99d5e6 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+@@ -378,6 +378,19 @@ &rtc {
+ 	clock-names = "bus", "hosc", "ahb", "ext-osc32k";
  };
  
 +&spi0 {
@@ -136,7 +111,7 @@ index 374287d962a8..0ed121a245c7 100644
 +		compatible = "jedec,spi-nor";
 +		reg = <0>;
 +		spi-max-frequency = <50000000>;
-+		vcc-supply = <&reg_bldo1>;
++		vcc-supply = <&reg_cldo5>;
 +	};
 +};
 +
