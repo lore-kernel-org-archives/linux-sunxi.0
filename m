@@ -1,92 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796016974;
-	b=jDicWnO8Bg+ug3IxU/Y5bOpbxusY2Oj67a5jb3kPg5Z/zphaOCBq4b/9RWLv2oYVFMny
-	 T3VoZtqgFx1ktUZjjafBMOid1a0w7Yvr+uMchC7RlZAjRMxiAqsh2HTGxMgSN3KIScYFD
-	 9esVfiWkM8Czyvb64NMQsvFbVf+oSTF3HrivoJEAX9fy0b2imZX289s+5lbLwZM4lWgqH
-	 PFhwRfewC1pTcl1l7VZaDWgnUanZ/UPakPy03JtqINnr6Mb1ZdYVZS0DN4vUH7zMjXURO
-	 PKyFb6ZFtKTBrWgIJMCwkbm/xG8Taapy6GtvdOP0dsH+G7nLmexWQko2M+kkrwK3VCQ==
+	t=1796026362;
+	b=PVzgM+lN0QWV220cGLXWvthDbtD4+2djNBAPgN7OyY9P5sf6BQj8xCnd7lNX2VN2eueD
+	 ym48LsVC1sKMX6fxk8PvULVLtvMo0OAZhm5ik/RMdioCXA/XtCC3QrLstzHCaFi/ImUkY
+	 mI312vS4E8gOuH1XkjjjJEwn5o9g3t0FnfgZZQYSrIEdm8KlVaoF0yiJv7w2q9znE8LfY
+	 2PVeRObUpzqL1pK3G3QajlS4CVFGr/0bY/vvWxSKlZ40HeYJExDN1CAxsRUaVtNF9WJbG
+	 TUKtNpMqv1WzEcTQdvjx9MmeC0NH3h7Zrj19++tR7HSITwzP/lRhD3hP6fLxy4lyzfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796016974;
-	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=nW30UFUdhZHizMWjbBBOuA49qDGzNCFIVnat5N9hghc=;
-	b=RRMV15it9iDll7kv9Vv9LDtH2+10CdT412cGcl/+xuSjqK4uF8QZr7yvRIGFNgUckCxq
-	 42tnTWMxRpGpc1eTGr1ZMiD3X3m96eO6WuMW8p9e/lL6WsWaSjqMOxxCx+GvVkZe4xmNW
-	 nR6areOFTarxwne6Vv7qk25GXc6Cg43yP478YrpvfPsbJhbkMmMhDk0lDUGm1fb11FmNS
-	 UwTKWD84oLpaiKPTrNepfcAV/+meUDMHroayNHnaz0yuunT+U3JSxHwaPE/QypxWt5Q5C
-	 UVDtJqISsmK0tFhrZN3Za6khrCJVqyqYivFA3f1G4NuSQa3VeZsKa5g6jdWxdXI+Jjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796026362;
+	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:
+	 Subject:Cc:From:To:X-Mailer:References:In-Reply-To;
+	bh=O39ZKpbFj3O0eqYOJQi5U9Ldrc4sdVwXOprFVcwRYpA=;
+	b=yWh+JZcIIEMm7eKvy2W6343VElQ3ToDP9t0a4QqwhqRVq9g8a+lqWHjUp2M5h5ePloum
+	 EL2RRLEyoifinIaLxXftu0nd+fLY+shGlGyEoBEQmXlKeHFRzcYmwKqnLAYdvhLTb3sM8
+	 /qG9G8C9+2tQAc4Sc9taaeuV5/drwmfN78CIZyhQl2fAcpqCDFVR4Z3FJfjk/uwDJj87b
+	 E5OtsH0Utsp3lJjF1lTv22Bz+T5eIY98amcU4x4TXoC3VUfh7vFbTJy2XAPpoXPEYAoqx
+	 YwdCmwhhlFdggYdSiJkkCz9tdTbiRaDGcADh03pbzNpJps5rOdxsMnfpMElEErvD6JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=HsAdg0TV;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kucoXTY8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9474606A32D
-	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 05:36:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9474606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3AA8D606A31C;
+	Mon, 30 Nov 2026 08:12:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=HsAdg0TV
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 4A2CD4B6BF;
-	Mon, 30 Nov 2026 16:36:06 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016966;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=nW30UFUdhZHizMWjbBBOuA49qDGzNCFIVnat5N9hghc=;
-	b=HsAdg0TVIERIAGtKoT8WQYGZ2pgaVuTEUQb0sgw8r2lyd/cf/sVN0FmWIsvEOaCDdKEI8r
-	Dxd7E2bzFXS4jC4p4wLo2r8EQ1ppRGUNvOQk1EnUpjgH7NNA1zdKIVPCh/XLA52l285DgS
-	/sIKEJThruhy3c9d4uJerzo5a0ERBZ1xt65/g9sU9u+JzbDcTMxyuHX6h3PulHdEHESN3w
-	QjF6mCSddN799f7awywGbIbxsVUN01yt5ri/6wK09X7i7xykOoj/IR/u5A/JoVHIDNuju3
-	y8CenBy3bMYw6iQXXt4m2GwzEvR2bvMEVRfru3ChDR8y5WxSaLtIEnyHnJGNkw==
-X-GPT-Reason: This email is classified as legitimate. The mailbox
-	alastair@d-silva.org matches the From domain alastair@d-silva.org,
-	and the content describes a specific technical patch for a hardware
-	controller (USB 3.0 on Radxa Cubie A7Z). There are no phishing
-	indicators, no urgency/scare tactics, and the subject line aligns
-	perfectly with the technical body of the message.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Mathias Nyman <mathias.nyman@intel.com>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 14/14] arm64: dts: allwinner: sun60i-a733-cubie-a7z: Enable USB 3.0
-Date: Mon, 30 Nov 2026 16:34:09 +1100
-Message-ID: <20261130053428.253765-15-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130053428.253765-1-alastair@d-silva.org>
-References: <20261130053428.253765-1-alastair@d-silva.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kucoXTY8
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3960E1F00897;
+	Mon, 30 Nov 2026 08:12:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796026361;
+	bh=O39ZKpbFj3O0eqYOJQi5U9Ldrc4sdVwXOprFVcwRYpA=;
+	h=Date:Subject:Cc:From:To:References:In-Reply-To;
+	b=kucoXTY8hsfY+/VFMyKkA3PHBCnYyUvklRx5qoQTmH/cs3pizHHRab1o11Z3xfOJi
+	 f4I/QX2UXbAojqBtQQXMumpCadXkspkhAz1ceBuM5iM7Z8MTJ2Is2hR0h+hEgTayqG
+	 ixBn9G3e6H+I0QftNuMhcpUFNG/QfiHOfjqfUkKlukY/xiPKPzTdH0VcUwrTmqHVIf
+	 F+0CFtIcO15xAkhJpBex53XF6m6lSvgQx2GkhFe5sZuJQKtaTEzwUkbswneoP+gSfH
+	 YJjuUrA6QDFHQpAf240aGTdw8dAqOX0nkLU3PZCCTgIRJaZUufK3KVa6pg5kMupCZ0
+	 P/2wlTl5psrJg==
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -95,150 +47,99 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68;
+ micalg=pgp-sha384; protocol="application/pgp-signature"
+Date: Mon, 30 Nov 2026 09:12:37 +0100
+Message-Id: <DN8E7IDQ3FMA.C1F6Q88WCQJV@kernel.org>
+Subject: Re: [PATCH 02/10] mtd: spi-nor: Use named initializers for
+ spi_device_id
+Cc: <linux-mtd@lists.infradead.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linuxppc-dev@lists.ozlabs.org>, <imx@lists.linux.dev>,
+ <linux-mips@vger.kernel.org>, <linux-amlogic@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+ <linux-arm-msm@vger.kernel.org>, <linux-rockchip@lists.infradead.org>,
+ <linux-stm32@st-md-mailman.stormreply.com>, <linux-sunxi@lists.linux.dev>,
+ <linux-tegra@vger.kernel.org>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
+ <u.kleine-koenig@baylibre.com>
+From: "Michael Walle" <mwalle@kernel.org>
+To: "Pawel Zalewski" <pzalewski@thegoodpenguin.co.uk>, "Miquel Raynal"
+ <miquel.raynal@bootlin.com>, "Richard Weinberger" <richard@nod.at>,
+ "Vignesh Raghavendra" <vigneshr@ti.com>, "Pratyush Yadav"
+ <pratyush@kernel.org>, "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,
+ "Vladimir Zapolskiy" <vz@mleia.com>, "Robert Jarzmik"
+ <robert.jarzmik@free.fr>, "Alexander Usyskin"
+ <alexander.usyskin@intel.com>, "Joern Engel" <joern@lazybastard.org>,
+ "Madhavan Srinivasan" <maddy@linux.ibm.com>, "Michael Ellerman"
+ <mpe@ellerman.id.au>, "Nicholas Piggin" <npiggin@gmail.com>, "Christophe
+ Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
+ <ritesh.list@gmail.com>, "Shrikanth Hegde" <sshegde@linux.ibm.com>, "Michal
+ Simek" <michal.simek@amd.com>, "Nicolas Ferre"
+ <nicolas.ferre@microchip.com>, "Alexandre Belloni"
+ <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
+ <claudiu.beznea@tuxon.dev>, "Brian Norris" <computersforpeace@gmail.com>,
+ "Kamal Dasu" <kamal.dasu@broadcom.com>, "Broadcom internal kernel review
+ list" <bcm-kernel-feedback-list@broadcom.com>, "William Zhang"
+ <william.zhang@broadcom.com>, "Anand Gore" <anand.gore@broadcom.com>,
+ "Kursad Oney" <kursad.oney@broadcom.com>, "Florian Fainelli"
+ <florian.fainelli@broadcom.com>, =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?=
+ <rafal@milecki.pl>, "Ray Jui" <rjui@broadcom.com>, "Scott Branden"
+ <sbranden@broadcom.com>, "Han Xu" <han.xu@nxp.com>, "Paul Cercueil"
+ <paul@crapouillou.net>, "Harvey Hunt" <harveyhuntnexus@gmail.com>, "Keguang
+ Zhang" <keguang.zhang@gmail.com>, "Piotr Wojtaszczyk"
+ <piotr.wojtaszczyk@timesys.com>, "Liang Yang" <liang.yang@amlogic.com>,
+ "Neil Armstrong" <neil.armstrong@linaro.org>, "Kevin Hilman"
+ <khilman@baylibre.com>, "Jerome Brunet" <jbrunet@baylibre.com>, "Martin
+ Blumenstingl" <martin.blumenstingl@googlemail.com>, "Matthias Brugger"
+ <matthias.bgg@gmail.com>, "AngeloGioacchino Del Regno"
+ <angelogioacchino.delregno@collabora.com>, "Frank Li" <Frank.Li@nxp.com>,
+ "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix Kernel Team"
+ <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>, "Manivannan
+ Sadhasivam" <mani@kernel.org>, "Heiko Stuebner" <heiko@sntech.de>, "Maxime
+ Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
+ <alexandre.torgue@foss.st.com>, "Chen-Yu Tsai" <wens@kernel.org>, "Jernej
+ Skrabec" <jernej.skrabec@gmail.com>, "Samuel Holland"
+ <samuel@sholland.org>, "Stefan Agner" <stefan@agner.ch>, "Lucas Stach"
+ <dev@lynxeye.de>, "Thierry Reding" <thierry.reding@kernel.org>, "Jonathan
+ Hunter" <jonathanh@nvidia.com>, "Jacky Huang" <ychuang3@nuvoton.com>,
+ "Shan-Chun Hung" <schung@nuvoton.com>, "Tudor Ambarus"
+ <tudor.ambarus@linaro.org>, "Linus Walleij" <linusw@kernel.org>, "Kyungmin
+ Park" <kyungmin.park@samsung.com>
+X-Mailer: aerc 0.20.0
+References: <20261125-acpi-mtd-v1-0-42ad2f645bee@thegoodpenguin.co.uk>
+ <20261125-acpi-mtd-v1-2-42ad2f645bee@thegoodpenguin.co.uk>
+In-Reply-To: <20261125-acpi-mtd-v1-2-42ad2f645bee@thegoodpenguin.co.uk>
 
-Enable the DWC3 controller, USB2 PHY, combophy0 orientation switch, and
-ET7304Y Type-C controller on the Radxa Cubie A7Z. Add the PL2-controlled
-5V Type-C VBUS regulator and wire combophy0 to CLDO5.
+--cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 85 +++++++++++++++++++
- 1 file changed, 85 insertions(+)
+On Wed Nov 25, 2026 at 5:28 PM CET, Pawel Zalewski wrote:
+> Use a designated initializer for the spi_device_id fields which makes the
+> code more readable and consistent with how lists are initialized in the
+> rest of the kernel code base.
+>
+> Put every list item on a new line and unify the list terminator to have
+> a single space between the brackets and no trailing comma.
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-index 049e6b67c23a..cbe231de2423 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-@@ -5,7 +5,9 @@
- #include "sun60i-a733.dtsi"
- 
- #include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
- #include <dt-bindings/leds/common.h>
-+#include <dt-bindings/usb/pd.h>
- 
- / {
- 	model = "Radxa Cubie A7Z";
-@@ -60,6 +62,16 @@ reg_ps: regulator-ps-output {
- 		vin-supply = <&reg_vcc5v0>;
- 	};
- 
-+	reg_vbus_typec: regulator-vbus-typec {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vbus-typec";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		gpios = <&r_pio 0 2 GPIO_ACTIVE_HIGH>; /* PL2 */
-+		enable-active-high;
-+		vin-supply = <&reg_vcc5v0>;
-+	};
-+
- 	/* Board wide 5 V supply from the USB-C connector. */
- 	reg_vcc5v0: regulator-vcc5v0 {
- 		compatible = "regulator-fixed";
-@@ -70,6 +82,18 @@ reg_vcc5v0: regulator-vcc5v0 {
- 	};
- };
- 
-+&combophy0 {
-+	phy-supply = <&reg_cldo5>;
-+	orientation-switch;
-+	status = "okay";
-+
-+	port {
-+		combophy0_typec_ss: endpoint {
-+			remote-endpoint = <&typec_con_ss>;
-+		};
-+	};
-+};
-+
- &cpu0 {
- 	cpu-supply = <&reg_dcdc5>;
- };
-@@ -102,6 +126,19 @@ &cpu7 {
- 	cpu-supply = <&reg_dcdc3>;
- };
- 
-+&dwc3 {
-+	dr_mode = "otg";
-+	usb-role-switch;
-+	role-switch-default-mode = "host";
-+	status = "okay";
-+
-+	port {
-+		dwc3_typec_hs: endpoint {
-+			remote-endpoint = <&typec_con_hs>;
-+		};
-+	};
-+};
-+
- &hosc {
- 	clock-frequency = <26000000>;
- };
-@@ -328,6 +365,50 @@ reg_swout2: swout2 {
- 	};
- };
- 
-+&r_i2c1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&r_i2c1_pl_pins>;
-+	status = "okay";
-+
-+	typec-portc@4e {
-+		compatible = "etekmicro,et7304", "richtek,rt1715";
-+		reg = <0x4e>;
-+		interrupt-parent = <&r_pio>;
-+		interrupts = <0 3 IRQ_TYPE_LEVEL_LOW>; /* PL3 */
-+		vbus-supply = <&reg_vbus_typec>;
-+
-+		connector {
-+			compatible = "usb-c-connector";
-+			label = "USB-C";
-+			data-role = "dual";
-+			power-role = "source";
-+			source-pdos = <PDO_FIXED(5000, 1500,
-+						 PDO_FIXED_USB_COMM | PDO_FIXED_DATA_SWAP)>;
-+
-+			ports {
-+				#address-cells = <1>;
-+				#size-cells = <0>;
-+
-+				port@0 {
-+					reg = <0>;
-+
-+					typec_con_hs: endpoint {
-+						remote-endpoint = <&dwc3_typec_hs>;
-+					};
-+				};
-+
-+				port@1 {
-+					reg = <1>;
-+
-+					typec_con_ss: endpoint {
-+						remote-endpoint = <&combophy0_typec_ss>;
-+					};
-+				};
-+			};
-+		};
-+	};
-+};
-+
- &r_pio {
- 	/*
- 	 * PL powers the PMIC bus itself, so firmware must keep ALDO1 enabled:
-@@ -342,6 +423,10 @@ &rtc {
- 	clock-names = "bus", "hosc", "ahb", "ext-osc32k";
- };
- 
-+&u2phy {
-+	status = "okay";
-+};
-+
- &uart0 {
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&uart0_pb_pins>;
--- 
-2.53.0
+Honestly, this is old legacy code and it's not expected that there
+will be any new entries. And I'm not sure this improves readability.
+Since they don't use the data pointers, this is not really needed
+for the conversion, correct?
 
+-michael
+
+--cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCaw0v9hIcbXdhbGxlQGtl
+cm5lbC5vcmcACgkQEic87j4CH/ikCwF/Qlkl1ihgjOQMaGJ59Z/918P8NrFzf02y
++HtYgmkhg4fOhH/94WCjzPbV+YBKPjGhAYDN36VLSr1oRZtoRbNC9E6fda7Zvwoe
+R81eL27PB2EvKI3lJKaMPuXwnt4m/lp2Zk8=
+=CKVS
+-----END PGP SIGNATURE-----
+
+--cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68--
