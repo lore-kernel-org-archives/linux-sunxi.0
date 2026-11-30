@@ -1,60 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796001423;
-	b=QJ9EwKKkGzvdUyKb2LkklMVVoLDrY2oOAu6q0XEFsh31KH93WzyF1/E7Qpet3/LjGiM0
-	 n5aLJtjxqZf5vAYpRBfo1DVzHQvckE6NjAvLgrL75J3kMMr3AW2qTjRBdZxzcOgj/GtHe
-	 tuZnOle44jC8NM2nyf8ZNMRQ7sheafnlZme6sLxmFdMvuOwhr1gZMKp21SJX5swA8rDGg
-	 oABx9Z5/sgwXVD3l38IlW+MLwUHaDqeWIUMFje3cPwY/5hGBvy8/hQiw1UUczlhxHJ4L6
-	 xdkS7RbslrpZm6zO+A6c6bzej9krTcQLKiwDXXUCTWmbrAkDrrFimhjv8SM4tS+R7ew==
+	t=1796001429;
+	b=B9WDuNBOXDktn04ZyufkB3r1gDVxxfGWjXrQqB9AHiBgPiZNvTF2CNXATMOuaKHIIT7P
+	 SSMNaq4ED2LC9NsPfelZzyIb1Ha3XwgVK9PH6ZPga3hU44q8HzLglferC+E0QANR8rctk
+	 oReDXv9cU3bgwgrHxMYHNgQSfhNAG8AWZqFyhouIyPEb7v0RYBGum1HVrcZTmyODQrWhJ
+	 aK82OaO4gr1wLH2L73Ry5bdBJHZGlAq1Hajtum3VFzTP1iKgE2KFj4nSrecZvhUOKJtSg
+	 NAQr2mjCb7m6cxeZv0f01ou58QY7+t/UI45e62n+ZG3dCvj25onXA0jxvGpytSGkjgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796001423;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796001429;
 	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=mAsmRzP5owm/v51bster72w+t73Y0qNN12iG0u355nY=;
-	b=JgONHfTGOTZbICkTAFlCJ35sRfY/PUY5dgJ4Scnq+QGIUXA+gohv2/IYLC/Kv86AaTeM
-	 ckjA6XVbtwJOwj9CLIx+/sqWgVQHlnZ5kcadkqgKLtEWaun29yFyvAzi4+Rxhzt49bxgX
-	 b9frKJmo1LMdTWLoSXwesgODlBilQwcBaOy7kaOj+EtUxKZCv2/DHdwbmNg4P7tNkSDHN
-	 s64ryKl+kjSu46eWT9aEbmrz7qDj7L4nPLNgb9znCA0vQZ5mKaSWQ32051Q0oc96/WhrE
-	 kkRUQG5YFiFNx11D+V35lolzfWGSs7FpjK4DPJkovOVExiOjqJfBzyyD+bqRTdNKayg==
+	bh=BNLHNX9jhtDTQaxbRppSqtZXi04d5yvcbSR5pp+HpXA=;
+	b=hM60t7Zz7A4uODI/vdw2Tawy2/8EpTFDjjIOH/urotOuFdgFKHCupttacOlx1xjEs4qY
+	 aveLY9snYAVGfJ8DHx9qWZwn4KHxZv7TxjHwBWgJ3ZUd5kDubw11iSYn2q6EvpFzTRs5q
+	 75hJBNECY9hYP5rx0qULNpsygzArasKNIxHF+PYWZ/E4g/bbVWZjUJXxmiWPlt/zUUfgs
+	 yTJ0EzncjyCBassX5JOEAfxIEWxrY8h9HTALnf2rwqCj38jQYe5L/0bRLaBuH7MVcSCHj
+	 4dNmvDKrT84sbZt5VEmqIr7ed4PMaWG4100J0rkwdLZB0icduqRflvnF/eIzJgt69Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="P/5piy3C";
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=P+HYLa+Z;
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0246B60A261A
-	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 01:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0246B60A261A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DACC606A329
+	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 01:17:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DACC606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=P/5piy3C
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=P+HYLa+Z
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 8E22944BB3;
-	Mon, 30 Nov 2026 12:16:53 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 56006411A9;
+	Mon, 30 Nov 2026 12:17:00 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796001413;
+	t=1796001420;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=mAsmRzP5owm/v51bster72w+t73Y0qNN12iG0u355nY=;
-	b=P/5piy3Cdo1zdlmA11qgirZd/yACTrxwip6jTpytJOf2BNeyj4J9lCBHEsvvMUHPsxe5wI
-	Hto53NBuWo1vMQVr+lRN5uECTIob34E4NQV88PgE80kY67yKwtF1XS8jf9oTwDG9zADmEO
-	tvj9zAyWYEyP7ilJAvKLOmLsQB0yAmba1kn488L9VIlHxNKPx11W4PWJdzTNjqK0RMyo7s
-	tEe5fFbsdisj+PDpxENj3GWKUG0Rvg2YpPuiCx1OeliCHWSxdmVlLyV0wlrZ2V9g/FDzre
-	HatFaXSPcGMrIX76cdmf4C8LrxF3TqK6oS3n/cQDJHV2TZB6EVzfZbTsubSCxQ==
-X-GPT-Reason: This is a legitimate technical communication. The
-	message is a standard Linux kernel patch submission (indicated
-	by the subject line and technical content) from a known personal
-	domain (alastair@d-silva.org) to a mailbox (alastair@d-silva.org)
-	that clearly matches the sender's identity. There are no signs
-	of phishing, marketing, or scare tactics, and the content is purely
-	developer-focused with no external links or suspicious requests.
+	bh=BNLHNX9jhtDTQaxbRppSqtZXi04d5yvcbSR5pp+HpXA=;
+	b=P+HYLa+ZzNyKhtkmO1X2nW2P7F3cRhoKPogQ7PMr+eNohe/FgI7DHT2ucCrDGFxqIcKo7I
+	UwlT+VDeod5nVB1AucYAurVt5H0OW8TElBCQsoup+dEWM8KmaIPFRbT9ousQRFaXx11A4X
+	o9zziXSrQO2NthyAEKCtkZJYrRTAHaqDWxTtRXTqwBAIuIulsebeIs6+kdi5etJQtPsOSP
+	C+1latlLokSilCvhoIdyHpfrt5oeQPk5ThjiZEueR0T2dH/Ze30EarxBACtZcQlY3bTAO6
+	AIDCGOMhvPDEAJgOvYGMX89Okt21foQ5mDkuQqPS7kkG8SUH1mrerxam7iuUug==
+X-GPT-Reason: legitimate; the email is a technical software patch
+	submission (Linux kernel style) that aligns perfectly with the
+	recipient's identity as alastair@d-silva.org; the "From" domain
+	matches the mailbox domain; the content is a specific technical
+	update regarding "arm64" and "allwinner" hardware nodes; there
+	are no phishing indicators, urgency, or suspicious links.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Vinod Koul <vkoul@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -79,9 +78,9 @@ Cc: Maxime Ripard <mripard@kernel.org>,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 4/9] phy: allwinner: sun4i-usb: Add Allwinner A733 support
-Date: Mon, 30 Nov 2026 12:16:18 +1100
-Message-ID: <20261130011623.3475209-5-alastair@d-silva.org>
+Subject: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes
+Date: Mon, 30 Nov 2026 12:16:19 +1100
+Message-ID: <20261130011623.3475209-6-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130011623.3475209-1-alastair@d-silva.org>
 References: <20261130011623.3475209-1-alastair@d-silva.org>
@@ -96,259 +95,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add support for the Allwinner A733 (sun60i-a733) USB 2.0 PHY.
-
-Enable the PHY register bus clock (bus) during PHY init, and keep PHY0 out
-of reset and SIDDQ while any PHY is active.
+Add the usbphy, ehci0, ohci0, ehci1, and ohci1 nodes for the Allwinner
+A733 SoC.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- drivers/phy/allwinner/phy-sun4i-usb.c | 119 +++++++++++++++++++-------
- 1 file changed, 88 insertions(+), 31 deletions(-)
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 86 +++++++++++++++++++
+ 1 file changed, 86 insertions(+)
 
-diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
-index f26eed0db17e..e1f20d00d593 100644
---- a/drivers/phy/allwinner/phy-sun4i-usb.c
-+++ b/drivers/phy/allwinner/phy-sun4i-usb.c
-@@ -102,7 +102,9 @@ struct sun4i_usb_phy_cfg {
- 	u32 hci_phy_ctl_clear;
- 	u8 phyctl_offset;
- 	bool dedicated_clocks;
-+	bool has_bus_clk;
- 	bool phy0_dual_route;
-+	bool needs_phy0_siddq;
- 	bool needs_phy2_siddq;
- 	bool siddq_in_base;
- 	bool poll_vbusen;
-@@ -111,9 +113,11 @@ struct sun4i_usb_phy_cfg {
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+index e062b08006da..3e2df92e63c9 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+@@ -546,6 +546,92 @@ mmc2: mmc@4022000 {
+ 			status = "disabled";
+ 		};
  
- struct sun4i_usb_phy_data {
- 	void __iomem *base;
-+	struct clk *bus_clk;
- 	const struct sun4i_usb_phy_cfg *cfg;
- 	enum usb_dr_mode dr_mode;
- 	spinlock_t reg_lock; /* guard access to phyctl reg */
-+	unsigned int phy0_siddq_users;
- 	int num_phys;
- 	struct sun4i_usb_phy {
- 		struct phy *phy;
-@@ -257,24 +261,39 @@ static int sun4i_usb_phy_init(struct phy *_phy)
- {
- 	struct sun4i_usb_phy *phy = phy_get_drvdata(_phy);
- 	struct sun4i_usb_phy_data *data = to_sun4i_usb_phy_data(phy);
-+	unsigned long flags;
- 	int ret;
- 	u32 val;
- 
--	ret = clk_prepare_enable(phy->clk);
-+	ret = clk_prepare_enable(data->bus_clk);
- 	if (ret)
- 		return ret;
- 
-+	ret = clk_prepare_enable(phy->clk);
-+	if (ret)
-+		goto err_disable_bus_clk;
++		usbphy: phy@4100400 {
++			compatible = "allwinner,sun60i-a733-usb-phy";
++			reg = <0x04100400 0x100>,
++			      <0x04101800 0x100>,
++			      <0x04200800 0x100>;
++			reg-names = "phy_ctrl",
++				    "pmu0",
++				    "pmu1";
++			clocks = <&ccu CLK_USB01_REF>,
++				 <&ccu CLK_USB01_REF>,
++				 <&ccu CLK_BUS_OTG>;
++			clock-names = "usb0_phy",
++				      "usb1_phy",
++				      "bus";
++			resets = <&ccu RST_USB_PHY0>,
++				 <&ccu RST_USB_PHY1>;
++			reset-names = "usb0_reset",
++				      "usb1_reset";
++			#phy-cells = <1>;
++			status = "disabled";
++		};
 +
- 	ret = clk_prepare_enable(phy->clk2);
--	if (ret) {
--		clk_disable_unprepare(phy->clk);
--		return ret;
--	}
-+	if (ret)
-+		goto err_disable_clk;
- 
- 	ret = reset_control_deassert(phy->reset);
--	if (ret) {
--		clk_disable_unprepare(phy->clk2);
--		clk_disable_unprepare(phy->clk);
--		return ret;
-+	if (ret)
-+		goto err_disable_clk2;
++		ehci0: usb@4101000 {
++			compatible = "allwinner,sun60i-a733-ehci",
++				     "generic-ehci";
++			reg = <0x04101000 0x100>;
++			interrupts = <GIC_SPI 157 IRQ_TYPE_LEVEL_HIGH 0>;
++			clocks = <&ccu CLK_AHB_USB_SYS>,
++				 <&ccu CLK_BUS_OHCI0>,
++				 <&ccu CLK_BUS_EHCI0>,
++				 <&ccu CLK_USB_OHCI0>,
++				 <&ccu CLK_MBUS_MSI_LITE2>;
++			resets = <&ccu RST_BUS_OHCI0>,
++				 <&ccu RST_BUS_EHCI0>;
++			phys = <&usbphy 0>;
++			phy-names = "usb";
++			status = "disabled";
++		};
 +
-+	/* Some PHYs on some SoCs need the help of PHY0 to work. */
-+	if (data->cfg->needs_phy0_siddq && phy->index != 0) {
-+		struct sun4i_usb_phy *phy0 = &data->phys[0];
++		ohci0: usb@4101400 {
++			compatible = "allwinner,sun60i-a733-ohci",
++				     "generic-ohci";
++			reg = <0x04101400 0x100>;
++			interrupts = <GIC_SPI 158 IRQ_TYPE_LEVEL_HIGH 0>;
++			clocks = <&ccu CLK_AHB_USB_SYS>,
++				 <&ccu CLK_BUS_OHCI0>,
++				 <&ccu CLK_USB_OHCI0>,
++				 <&ccu CLK_MBUS_MSI_LITE2>;
++			resets = <&ccu RST_BUS_OHCI0>;
++			phys = <&usbphy 0>;
++			phy-names = "usb";
++			status = "disabled";
++		};
 +
-+		ret = clk_prepare_enable(phy0->clk);
-+		if (ret)
-+			goto err_assert_reset;
++		ehci1: usb@4200000 {
++			compatible = "allwinner,sun60i-a733-ehci",
++				     "generic-ehci";
++			reg = <0x04200000 0x100>;
++			interrupts = <GIC_SPI 159 IRQ_TYPE_LEVEL_HIGH 0>;
++			clocks = <&ccu CLK_AHB_USB_SYS>,
++				 <&ccu CLK_BUS_OHCI1>,
++				 <&ccu CLK_BUS_EHCI1>,
++				 <&ccu CLK_USB_OHCI1>,
++				 <&ccu CLK_MBUS_MSI_LITE2>;
++			resets = <&ccu RST_BUS_OHCI1>,
++				 <&ccu RST_BUS_EHCI1>;
++			phys = <&usbphy 1>;
++			phy-names = "usb";
++			status = "disabled";
++		};
 +
-+		ret = reset_control_deassert(phy0->reset);
-+		if (ret) {
-+			clk_disable_unprepare(phy0->clk);
-+			goto err_assert_reset;
-+		}
- 	}
- 
- 	/* Some PHYs on some SoCs need the help of PHY2 to work. */
-@@ -282,20 +301,13 @@ static int sun4i_usb_phy_init(struct phy *_phy)
- 		struct sun4i_usb_phy *phy2 = &data->phys[2];
- 
- 		ret = clk_prepare_enable(phy2->clk);
--		if (ret) {
--			reset_control_assert(phy->reset);
--			clk_disable_unprepare(phy->clk2);
--			clk_disable_unprepare(phy->clk);
--			return ret;
--		}
-+		if (ret)
-+			goto err_assert_reset;
- 
- 		ret = reset_control_deassert(phy2->reset);
- 		if (ret) {
- 			clk_disable_unprepare(phy2->clk);
--			reset_control_assert(phy->reset);
--			clk_disable_unprepare(phy->clk2);
--			clk_disable_unprepare(phy->clk);
--			return ret;
-+			goto err_assert_reset;
- 		}
- 
- 		/*
-@@ -306,10 +318,7 @@ static int sun4i_usb_phy_init(struct phy *_phy)
- 		if (ret) {
- 			reset_control_assert(phy2->reset);
- 			clk_disable_unprepare(phy2->clk);
--			reset_control_assert(phy->reset);
--			clk_disable_unprepare(phy->clk2);
--			clk_disable_unprepare(phy->clk);
--			return ret;
-+			goto err_assert_reset;
- 		}
- 
- 		if (phy2->pmu && data->cfg->hci_phy_ctl_clear) {
-@@ -328,11 +337,16 @@ static int sun4i_usb_phy_init(struct phy *_phy)
- 	}
- 
- 	if (data->cfg->siddq_in_base) {
--		if (phy->index == 0) {
-+		if (phy->index == 0 || data->cfg->needs_phy0_siddq) {
-+			spin_lock_irqsave(&data->reg_lock, flags);
- 			val = readl(data->base + data->cfg->phyctl_offset);
--			val |= PHY_CTL_VBUSVLDEXT;
-+			if (phy->index == 0)
-+				val |= PHY_CTL_VBUSVLDEXT;
- 			val &= ~PHY_CTL_SIDDQ;
- 			writel(val, data->base + data->cfg->phyctl_offset);
-+			if (data->cfg->needs_phy0_siddq)
-+				data->phy0_siddq_users++;
-+			spin_unlock_irqrestore(&data->reg_lock, flags);
- 		}
- 	} else {
- 		/* Enable USB 45 Ohm resistor calibration */
-@@ -363,27 +377,48 @@ static int sun4i_usb_phy_init(struct phy *_phy)
- 	}
- 
- 	return 0;
++		ohci1: usb@4200400 {
++			compatible = "allwinner,sun60i-a733-ohci",
++				     "generic-ohci";
++			reg = <0x04200400 0x100>;
++			interrupts = <GIC_SPI 160 IRQ_TYPE_LEVEL_HIGH 0>;
++			clocks = <&ccu CLK_AHB_USB_SYS>,
++				 <&ccu CLK_BUS_OHCI1>,
++				 <&ccu CLK_USB_OHCI1>,
++				 <&ccu CLK_MBUS_MSI_LITE2>;
++			resets = <&ccu RST_BUS_OHCI1>;
++			phys = <&usbphy 1>;
++			phy-names = "usb";
++			status = "disabled";
++		};
 +
-+err_assert_reset:
-+	reset_control_assert(phy->reset);
-+err_disable_clk2:
-+	clk_disable_unprepare(phy->clk2);
-+err_disable_clk:
-+	clk_disable_unprepare(phy->clk);
-+err_disable_bus_clk:
-+	clk_disable_unprepare(data->bus_clk);
-+	return ret;
- }
- 
- static int sun4i_usb_phy_exit(struct phy *_phy)
- {
- 	struct sun4i_usb_phy *phy = phy_get_drvdata(_phy);
- 	struct sun4i_usb_phy_data *data = to_sun4i_usb_phy_data(phy);
-+	unsigned long flags;
- 
--	if (phy->index == 0) {
--		if (data->cfg->siddq_in_base) {
--			void __iomem *phyctl = data->base +
--				data->cfg->phyctl_offset;
-+	if (data->cfg->siddq_in_base &&
-+	    (phy->index == 0 || data->cfg->needs_phy0_siddq)) {
-+		void __iomem *phyctl = data->base + data->cfg->phyctl_offset;
- 
-+		spin_lock_irqsave(&data->reg_lock, flags);
-+		if (!data->cfg->needs_phy0_siddq || --data->phy0_siddq_users == 0)
- 			writel(readl(phyctl) | PHY_CTL_SIDDQ, phyctl);
--		}
-+		spin_unlock_irqrestore(&data->reg_lock, flags);
-+	}
- 
-+	if (phy->index == 0) {
- 		/* Disable pull-ups */
- 		sun4i_usb_phy0_update_iscr(_phy, ISCR_DPDM_PULLUP_EN, 0);
- 		sun4i_usb_phy0_update_iscr(_phy, ISCR_ID_PULLUP_EN, 0);
- 		data->phy0_init = false;
- 	}
- 
-+	if (data->cfg->needs_phy0_siddq && phy->index != 0) {
-+		struct sun4i_usb_phy *phy0 = &data->phys[0];
-+
-+		reset_control_assert(phy0->reset);
-+		clk_disable_unprepare(phy0->clk);
-+	}
-+
- 	if (data->cfg->needs_phy2_siddq && phy->index != 2) {
- 		struct sun4i_usb_phy *phy2 = &data->phys[2];
- 
-@@ -395,6 +430,7 @@ static int sun4i_usb_phy_exit(struct phy *_phy)
- 	reset_control_assert(phy->reset);
- 	clk_disable_unprepare(phy->clk2);
- 	clk_disable_unprepare(phy->clk);
-+	clk_disable_unprepare(data->bus_clk);
- 
- 	return 0;
- }
-@@ -739,6 +775,13 @@ static int sun4i_usb_phy_probe(struct platform_device *pdev)
- 	if (IS_ERR(data->base))
- 		return PTR_ERR(data->base);
- 
-+	if (data->cfg->has_bus_clk) {
-+		data->bus_clk = devm_clk_get(dev, "bus");
-+		if (IS_ERR(data->bus_clk))
-+			return dev_err_probe(dev, PTR_ERR(data->bus_clk),
-+					     "failed to get bus clock\n");
-+	}
-+
- 	data->id_det_gpio = devm_gpiod_get_optional(dev, "usb0_id_det",
- 						    GPIOD_IN);
- 	if (IS_ERR(data->id_det_gpio)) {
-@@ -787,7 +830,10 @@ static int sun4i_usb_phy_probe(struct platform_device *pdev)
- 			continue;
- 
- 		snprintf(name, sizeof(name), "usb%d_reset", i);
--		phy->reset = devm_reset_control_get(dev, name);
-+		if (i == 0 && data->cfg->needs_phy0_siddq)
-+			phy->reset = devm_reset_control_get_shared(dev, name);
-+		else
-+			phy->reset = devm_reset_control_get(dev, name);
- 		if (IS_ERR(phy->reset)) {
- 			if (PTR_ERR(phy->reset) == -ENOENT)
- 				break;
-@@ -1013,6 +1059,16 @@ static const struct sun4i_usb_phy_cfg sun50i_h616_cfg = {
- 	.siddq_in_base = true,
- };
- 
-+static const struct sun4i_usb_phy_cfg sun60i_a733_cfg = {
-+	.phyctl_offset = REG_PHYCTL_A33,
-+	.dedicated_clocks = true,
-+	.has_bus_clk = true,
-+	.hci_phy_ctl_clear = PHY_CTL_SIDDQ,
-+	.phy0_dual_route = true,
-+	.needs_phy0_siddq = true,
-+	.siddq_in_base = true,
-+};
-+
- static const struct of_device_id sun4i_usb_phy_of_match[] = {
- 	{ .compatible = "allwinner,sun4i-a10-usb-phy", .data = &sun4i_a10_cfg },
- 	{ .compatible = "allwinner,sun5i-a13-usb-phy", .data = &sun5i_a13_cfg },
-@@ -1029,6 +1085,7 @@ static const struct of_device_id sun4i_usb_phy_of_match[] = {
- 	  .data = &sun50i_a64_cfg},
- 	{ .compatible = "allwinner,sun50i-h6-usb-phy", .data = &sun50i_h6_cfg },
- 	{ .compatible = "allwinner,sun50i-h616-usb-phy", .data = &sun50i_h616_cfg },
-+	{ .compatible = "allwinner,sun60i-a733-usb-phy", .data = &sun60i_a733_cfg },
- 	{ .compatible = "allwinner,suniv-f1c100s-usb-phy",
- 	  .data = &suniv_f1c100s_cfg },
- 	{ },
+ 		r_ccu: clock-controller@7010000 {
+ 			compatible = "allwinner,sun60i-a733-r-ccu";
+ 			reg = <0x07010000 0x250>;
 -- 
 2.53.0
 
