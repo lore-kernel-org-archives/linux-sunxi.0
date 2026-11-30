@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796004221;
-	b=FR0gdnOCaL4Dfnh1gTO5NMi7xw9GcV7xxDDSUgCL4qB6RvibXteZAcEFCpnygQn3W3TD
-	 lB6EAAcKi+5B69V2/F98MSJD0MURb0QTG8TMeRRsxQNl4q2IDCRl53l4qShOQfakCBHDv
-	 L7pY0+PcYd5asvMr5t75k3k0mijw+I/MOHQLuI8i3GqHgiulSyKGqZRnwX/6o9Ih84VhO
-	 usAPsb1Tb428sEiSMZJgEGB90kMO+KTI7rMsLHMFj9zggT8uJ+eorL4VfI8sgYJQspmra
-	 7ThlbUHz3W88j0CjzVjY4eSTq/K3EicTQI9o7dijQkRHOxoZDvHevpLFJzh45GQjSuQ==
+	t=1796004370;
+	b=bgS7HGyX3AJy/wMTNyfXWqH/9yF29a5ZP02am/p7RBwEDmZOXPLsM1ilLRC6jJyoR8oJ
+	 Mll2cHeBHOzq9O+Zfz14/ZV65NxVNsu/FTEzSVJl+XrzlVGcCwRR8BhxojFC5N5cjS+WA
+	 7qdAzsy8Y0GHFZpLTrImgTcGvVyRPCVdGSB3PNDTr9XDgNGlUF/Rwg4LufY+Gs2hliQkE
+	 l81hVoFa7erPY4jxhjjEVroKIRKZKblIPfDAujIJNQPh4ClRXGqQARB18Ct2EA7qfykF1
+	 Y8YVBJSLRK/h5gmpBHF9bTkoZgw/YrLbkCLJOphtnpGMwUf/3pIKocwFM0F8VyyPkFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796004221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796004370;
 	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=SaxT1UdeYr/MMX7gUWqGK5YI4SUF6NHb3+JuaCi3Pkw=;
-	b=1VGsPF+6m2dCyn1YaJ4UkEGAD3NJcMp503CaGV86KSu311BDRxQ/cNxYWwwCGtAEPGmG
-	 h2teZhHLExQVGSEBmyBqroinkJv7NuvNHp4FLyZsuO0CBZ9czdkifqkayPU5sWVQun8In
-	 NUCGa0k4XVqG+m51WnZGHSeuS22Ic01jx0QaQiu8BL4wA23JcIdSspL7aihsBPP41NFPa
-	 QsbGZgOJI3LZRQ8f1r5RytFW7w2r7L5kxpnp41VE3gNITETGyAKAFtzyu8yF6NClQDq0J
-	 M6xr8GKwbDRB1v2bRh7f37H2r6zl4RZovmDTC4dj2EppzRQ6+jrFiyex9ea72ZdB/MA==
+	bh=If45xZ1mmNfgVHW6XdzdNx1QQrTSiam4R9lZlccAcxQ=;
+	b=AlgJQwjuyimsp/kaIpith/Ps8aOGOJx9tmfr6ob9vaDQscFX5UWo0+238rNjY3YkZ+iQ
+	 hKJeZGsXhqMHz42bTDAwjgk4Gh+AoKxF8UMYqFQD73LFlEAJumHrVecujE+BGSKF53TBx
+	 lJzm04zvbOy0b2eyb32dk+ayiKh+MboGc/QSLBNMnqLeKzqT3I7heE8KXSA7zOL6CCt5R
+	 6wQVwWdFisz924nqT1lZpwqicKn8hv3whaCUMQ6hO771WmGD5aW0Nyxksc+MMhyK10sjS
+	 jD/9V+Arw6AvvE3e1v5PpuXX2m2fAyF25vN4xgQh60doKGfx4ec7AX1tgOuwzC7FRQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=L588JsMf;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=k1c9Q030;
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11469606A32A
-	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 02:03:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11469606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B12A606A31D
+	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 02:06:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B12A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=L588JsMf
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=k1c9Q030
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 5B0FB4585A;
-	Mon, 30 Nov 2026 13:03:31 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id D240844BB3;
+	Mon, 30 Nov 2026 13:06:01 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796004211;
+	t=1796004361;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=SaxT1UdeYr/MMX7gUWqGK5YI4SUF6NHb3+JuaCi3Pkw=;
-	b=L588JsMfpeVKiZqYhObtaZUZRz/bBm9VLifTrUNhjUGGAav+ABpDIgDbiDwNAboZHPmPDY
-	kIW4J6b+HNAFX+YAOiuIlsMnAiBhqz/Is9aZ8EsezSIJ9v4PTtYzwLI8wnWKKHMF8dNmxt
-	1fDzI+SXydi4llkY2DZWJgPvipgTjDWiszf60mnEdcNA+2OITNhDfjeY6q1/xy/DJVwl9d
-	QndcTDxns17sNP7UU1XDAmbyLv48CEd0hSGdsdZCIawwXvsnfo2a2t5HRyosBq5w2PJjrE
-	IrGsIy7B5zi5mWq4ISLIb2W79G7nOvmULKhp6gFPStg0M3EwJGCHOGq0G9ah9w==
-X-GPT-Reason: This email is classified as legitimate personal/professional
-	correspondence. The intended mailbox (alastair@d-silva.org) aligns
+	bh=If45xZ1mmNfgVHW6XdzdNx1QQrTSiam4R9lZlccAcxQ=;
+	b=k1c9Q030ve5cypiVwmwtpgaU89/q9c5xkusawcHZfd1o5msXPv9WZ38pr879F3bHV5ljF9
+	76zOo8h6GCNzKetZxU1Ls9sbi0VBSjk8PAk8q9o5z5hq7Sg7qcgFrDsAogfRvqG69t6+1j
+	Nuu4EoLDoQZexnrpH0nPS1YyAURWV2sn4CgBnt67A3qcPU1mjZMnKAMTD1unYe4fFop4j2
+	wAP7UwkVlZZas9c1hhopYju4GTSCuHKkqp30uqjUCz09i7z2eY+XoWvLOHCrDClxEYkdqv
+	AhR5vbkGdwcOJ+XvmNuGjwN5+kS/On2RtoglVGZw5npmAnkf0yPsSt0WWcFqsQ==
+X-GPT-Reason: legitimate_personal_communication. The email is
+	a technical follow-up regarding a Linux kernel patch, which aligns
 	perfectly with the sender's identity (alastair@d-silva.org) and
-	the content is a technical patch description for a hardware project.
-	There are no indicators of phishing, no urgency or fear tactics,
-	and the lack of URLs is consistent with a standard developer mailing
-	list or technical commit message.
+	the personal mailbox (alastair@d-silva.org). The content refers
+	to a specific technical change (arm64: dts: allwinner) and provides
+	a valid link to lore.kernel.org, which is the standard repository
+	for kernel mailing lists. There are no signs of marketing, phishing,
+	or urgency, and the interaction is consistent with developer workflow.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Herbert Xu <herbert@gondor.apana.org.au>,
 	"David S . Miller" <davem@davemloft.net>,
@@ -72,12 +73,12 @@ Cc: Andre Przywara <andre.przywara@arm.com>,
 	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 4/4] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable Crypto Engine
-Date: Mon, 30 Nov 2026 13:02:53 +1100
-Message-ID: <20261130020253.3574516-6-alastair@d-silva.org>
+Subject: Re: [PATCH v2 4/4] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable Crypto Engine
+Date: Mon, 30 Nov 2026 13:06:01 +1100
+Message-ID: <20261130020601.3588372-1-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130020253.3574516-1-alastair@d-silva.org>
-References: <20261130020253.3574516-1-alastair@d-silva.org>
+In-Reply-To: <20261130020253.3574516-6-alastair@d-silva.org>
+References: <20261130020253.3574516-1-alastair@d-silva.org> <20261130020253.3574516-6-alastair@d-silva.org>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -89,28 +90,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Enable the Crypto Engine TRNG on the Xunlong OrangePi 4 Pro.
+Please disregard this stale duplicate 4/4 patch.
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-index df70967264ed..f63fe124d108 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-@@ -27,6 +27,10 @@ memory@40000000 {
- 	};
- };
- 
-+&ce {
-+	status = "okay";
-+};
-+
- &mmc0 {
- 	vmmc-supply = <&reg_dldo1>;
- 	cd-gpios = <&pio 5 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>; /* PF6 */
--- 
-2.53.0
-
+The intended 4/4 patch for v2 is:
+  [PATCH v2 4/4] arm64: dts: allwinner: sun60i-a733: Enable Crypto Engine on boards
+  https://lore.kernel.org/r/20261130020253.3574516-5-alastair@d-silva.org
