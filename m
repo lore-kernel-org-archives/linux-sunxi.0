@@ -1,61 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796016887;
-	b=rEhxGFdYeBoXAJXXfTAr47/qtU0+AcZ3VL4W9gGYdxagFX8EltX2q9VhehLaCjch53kk
-	 HkV0upBEDHGX14ZkzZhR1OkcC/40nf2P5NUKoGdn7gyD8qLZwm4p5+5uNIXjJmUIUZ5Pt
-	 IuXPYLnoU7EDN69mei+Fk4VNMZaNsksiuTvmbGsQHxaoH+apQ3MchFRalbJ0thpdGey/9
-	 XVZNAGxA+pvf/8g5qLFrfTIxbjYKip6KTOMScosiw0HshWZC2cLHsS6JER11lYhNTGMg7
-	 5o6lSXKwk5p7yDW7/X0KYgAPkCh26liIopegUR+78PP7ExYPdQEnTq3CIkDK9+XDhaQ==
+	t=1796016896;
+	b=Hpft/k7gHaEed/JFZTVLUlCorvK4rkYatbAU0YShhuiTTBO0WMoD7jQyiapOL6cQSN+g
+	 9KMBO76c1AAuvjpls6nsdv7764JzNW1S507Fl8wNjmEpaJlgj+ij5/T8M7VgOGEGwfbfF
+	 AYpOyknAi/27j3xGNjd1mmFC6DNOgAJJfcz1HCibkmJACvlia7OCeeEnjZIpA/WqVZlU2
+	 NwkW4702RQ9wOrsMDQ5J6WBPta9Q7XLFJtVLEJK/8H/Sw3/zYkJjQRJVMy92BflaKPV58
+	 iXijYULgS2FW5fBEWe85SdN8x4Yti/rHSTFF6UaWBErZd7F9pT78vARhVTy9gqQ0lNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796016887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796016896;
 	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LMyaIeOekCuLTnuJbssjNi7FJvFc27BdHLPchlDN+WM=;
-	b=FHuzw7iGuX1nhA0H9KiD5y/CfaZMVajHIdFXolRk0Lo1CFupHn/cQ6L1cjhL1hfgyctf
-	 32yYQgSlPNM55qnMRxWv24UBUGXOZeSkZ8zPHewp5Y4B5Csd5mmttUZnPxUa058bVxIf+
-	 2ZWTs+xpfdBGoESzoQosdxeIsse7z5yn4W6JhX0NT/Fl/IJ4VmD5Jnz2KPTc/obH1hZyi
-	 C4XNC3HypbIj5bkvI/ji5feU8C5SoqCbA1ZcRFqvOnooBO+sv1IvcSJcOCcziY95HbhZt
-	 iK40GYdCol9mIbXkX5+f9kqQj8VKuuvoYcAKv2K+pJH0Omes0la2RmZ0tMn11qPMkxQ==
+	bh=Sp6CeB3i+9QDnX2n7Hg+tGc0xhh4Z5/7Rwd3WHA/S+U=;
+	b=Y+2Nlf/JwuWAzKsSfZH5eSXSFVEMbykMsGbYwzOxo8oCdvzTdz+ExCQtgKGMb+HOK2j9
+	 nTdBwO+DU5k1QOb7ztHMBliq8vmEkPoASBLjbd06gvAqnS8ZmkpiR91ALeamRjFoU85TK
+	 V/VUQYMifW/XxN21QcjZtPeeIgpl+rSF7eZaPo6cc8XUnByn70hCw6Uzpuitz9CX9Dmub
+	 GX3CBeW3Enfy37+qfxKUpzAnGGMqT53VUnqLWAHC7L/NO/PcelPiqO9s9aIeC6/rq8epb
+	 une7KdKGpExiAl7JLTxyizgTDHnInOBXwfGJj8iVifNWSxM4blOHnpihFJXsyPCtqdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=TUD63maU;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=r0XFMttt;
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02971606A325
-	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 05:34:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02971606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEDF8606A325
+	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 05:34:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEDF8606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=TUD63maU
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=r0XFMttt
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id BEA514585E;
-	Mon, 30 Nov 2026 16:34:37 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 76E9E4B6B7;
+	Mon, 30 Nov 2026 16:34:44 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016877;
+	t=1796016884;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=LMyaIeOekCuLTnuJbssjNi7FJvFc27BdHLPchlDN+WM=;
-	b=TUD63maUa5r9c2k5mn3L+W8Z+vsHI3SqrlTdHb6GqDvyoIyaGBGHgmauU699T68veFPQNi
-	L3+MWxOgEQkPv76u7m41g/lGSGt2vu+D0x3T5RD55ylJnstkERiiWNcOfrxD357zOny++Z
-	/kbkhxKU8kPYq6K4Qp0BzaJlGMe5G2v2SSn53Q+GipT6CcGPPzZcHtR5KEFe71a/3Yg6sV
-	74lWqR3C9+cFMxc2f590Ab12woG03OiKc6k2RARWEkD9sThdwXH7nt2Os++R1T6boebFFv
-	PG0QzGVD0GWB4oN1L9NAlQyigd6bzYpzgJ+OiZeYfAiTVkI9cmdd3nLo4icwzQ==
+	bh=Sp6CeB3i+9QDnX2n7Hg+tGc0xhh4Z5/7Rwd3WHA/S+U=;
+	b=r0XFMtttwevWbfFEcFxqxuwR5r8rO1FFpzApmbihox5oNB++13wn22nPMFI0TGwT1vqsK2
+	226qs4mmuTcRh5HrDLNRXa+XcfpdhkaRIDqyrfxm6/qlzjnvnx9zzvPVcO0Q2LvHxZ9WxJ
+	vuhE4Eqrk2BtAepbVDOxMU5z/5kUoYV69BPGSaHBxdggf/jAYiNOSdGPTOT/iBWk43Mbyy
+	tC9r/2mVFPjwdS6BTKnnn+p3EXh14ClGhTSh3LCpTToinpNA3WnAwcsj9uKx+dZJBybVnm
+	dTO+x1/ALMHOAJ80/UMdx+0jUUPrM96NjFJaqE2qiSZXiDX0ncGVBlCcyOr0bg==
 X-GPT-Reason: legitimate; the email is a technical patch submission
-	for a Linux kernel/device tree project which perfectly matches
-	the mailbox (alastair@d-silva.org) and the sender's identity
-	(alastair@d-silva.org); the content describes a specific hardware
-	binding (Allwinner A733 USB 2.0 PHY) and uses standard developer
-	"Signed-off-by" conventions; the link to devicetree.org is consistent
-	with the technical topic and there are no indicators of marketing,
-	phishing, or urgency.
+	for a software project (dt-bindings/phy) which matches the personal
+	nature of the recipient's mailbox (alastair@d-silva.org); the sender
+	domain (d-silva.org) perfectly matches the recipient's domain
+	and the "Signed-off-by" signature; there are no signs of marketing,
+	phishing, urgency, or suspicious links.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Vinod Koul <vkoul@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -83,9 +81,9 @@ Cc: Philipp Zabel <p.zabel@pengutronix.de>,
 	linux-usb@vger.kernel.org,
 	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 01/14] dt-bindings: phy: allwinner,sun60i-a733-u2phy: Add Allwinner A733 USB 2.0 PHY
-Date: Mon, 30 Nov 2026 16:33:56 +1100
-Message-ID: <20261130053428.253765-2-alastair@d-silva.org>
+Subject: [PATCH v2 02/14] dt-bindings: phy: allwinner,sun60i-a733-combophy: Add combophy0 USB 3.0 support
+Date: Mon, 30 Nov 2026 16:33:57 +1100
+Message-ID: <20261130053428.253765-3-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130053428.253765-1-alastair@d-silva.org>
 References: <20261130053428.253765-1-alastair@d-silva.org>
@@ -100,78 +98,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add DT binding schema for the Allwinner A733 USB 2.0 PHY.
+Add the combophy0 compatible string and clarify #phy-cells usage.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../phy/allwinner,sun60i-a733-u2phy.yaml      | 58 +++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-u2phy.yaml
+ .../phy/allwinner,sun60i-a733-combophy.yaml   | 26 +++++++++++++++++++
+ 1 file changed, 26 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-u2phy.yaml b/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-u2phy.yaml
-new file mode 100644
-index 000000000000..7291311d3c4d
---- /dev/null
-+++ b/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-u2phy.yaml
-@@ -0,0 +1,58 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/phy/allwinner,sun60i-a733-u2phy.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-combophy.yaml b/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-combophy.yaml
+index 5182884109f9..9c8eb5fbc29d 100644
+--- a/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-combophy.yaml
++++ b/Documentation/devicetree/bindings/phy/allwinner,sun60i-a733-combophy.yaml
+@@ -12,6 +12,7 @@ maintainers:
+ properties:
+   compatible:
+     enum:
++      - allwinner,sun60i-a733-combophy0
+       - allwinner,sun60i-a733-combophy1
+ 
+   reg:
+@@ -39,6 +40,9 @@ properties:
+ 
+   "#phy-cells":
+     const: 1
++    description: |
++      PHY type from <dt-bindings/phy/phy.h> (e.g. PHY_TYPE_USB3 for
++      combophy0, PHY_TYPE_PCIE for combophy1).
+ 
+   allwinner,serdes-syscon:
+     $ref: /schemas/types.yaml#/definitions/phandle
+@@ -47,6 +51,27 @@ properties:
+   phy-supply:
+     description: 1.8V analog power supply for the SerDes PHY.
+ 
++  orientation-switch:
++    description:
++      Indicates the PHY handles USB Type-C lane orientation switching.
++    type: boolean
 +
-+title: Allwinner A733 USB 2.0 PHY
++  port:
++    $ref: /schemas/graph.yaml#/properties/port
++    description:
++      OF graph port connecting to a USB Type-C connector for orientation
++      switching.
 +
-+maintainers:
-+  - Alastair D'Silva <alastair@d-silva.org>
++allOf:
++  - if:
++      properties:
++        compatible:
++          const: allwinner,sun60i-a733-combophy1
++    then:
++      properties:
++        orientation-switch: false
++        port: false
 +
-+properties:
-+  compatible:
-+    const: allwinner,sun60i-a733-u2phy
-+
-+  reg:
-+    maxItems: 1
-+
-+  clocks:
-+    items:
-+      - description: OTG bus clock
-+      - description: USB subsystem AHB clock
-+
-+  clock-names:
-+    items:
-+      - const: bus
-+      - const: ahb
-+
-+  resets:
-+    maxItems: 1
-+
-+  "#phy-cells":
-+    const: 0
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - clock-names
-+  - resets
-+  - "#phy-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
-+    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
-+
-+    phy@6b00000 {
-+        compatible = "allwinner,sun60i-a733-u2phy";
-+        reg = <0x06b00000 0x800>;
-+        clocks = <&ccu CLK_BUS_OTG>,
-+                 <&ccu CLK_AHB_USB_SYS>;
-+        clock-names = "bus", "ahb";
-+        resets = <&ccu RST_BUS_OTG>;
-+        #phy-cells = <0>;
-+    };
+ required:
+   - compatible
+   - reg
+@@ -79,4 +104,5 @@ examples:
+         power-domains = <&pck600 PD_PCIE>;
+         #phy-cells = <1>;
+         allwinner,serdes-syscon = <&serdes_syscon>;
++        phy-supply = <&reg_serdes1v8>;
+     };
 -- 
 2.53.0
 
