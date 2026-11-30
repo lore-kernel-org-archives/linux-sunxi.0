@@ -1,100 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063887;
-	b=TBx8vTt2p4BWXOhHeKM8Kdh5gNSzaRz2bPz6l7ZJF99ukmmj29OTqlLTr0RvDDnDahTj
-	 5hrAlodQ1K5kiHeaeVs8mYN4RwJEwZwep7H4FtXuYR2y/EngGBOhuH1mICzamaDu4e+lN
-	 7pekNeuShcUfDIG/fxIPcIxVpx1nCrtxUgcuPoo+Yz1iDsvcOagVA3ZRvTf0VAAMHS2Vs
-	 7y/sqri6hcJbswCt0VCG3hg+BlVIMygHvjfTarLJSxpbGa8N+qTJPCnxOX+hlpyBBVGRo
-	 v+BgKhZVjapkK4/N+ckrxuVsp9u8+aqVLwSKa6kjs6cO/jlpPaF4UnKZ2sHxcwcVmpg==
+	t=1796068474;
+	b=1vdf4+dfc/5J8Ib8XvY4RZDw37J27I8bNxWvFWHvLXxz1dwuXaKrmFABN8eIzXwNZio8
+	 1NxPlVlTb0Tkr8QVDt6pqx8Wt5yILsBvGD8iIKxz3wvT0+XTF3KpHIuFkbNOja+0Cu0iV
+	 lDOkKpTd9gidib2c+iX4+QH6lVtyfa40eduB8dizjp+OdbgbQI5i5IUWFAWZ548w3Yd6L
+	 ceWF9plWkjwhzDCRkkmObVfwJMpogjDcFZkWt9j50BiqyF7q4LtRyd8WBYI+y5d2pzKYv
+	 OAWFQFtVJ1ch/0NZ2qaysTmS0op8up6EjYUNhXUZ5BCAZ4FHnJVXFTWuQG2lBfeJeFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063887;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=MZxsCy7m2i2kvAuDr9/8qA8Vk0A4+hOgYhMUjA9tS9A=;
-	b=0CJoHqZgphqzVU4hin/a+iYtF9Sua3O1viq82dAx06cF49t4/DvwS2Mtxrs1F3IeeJn/
-	 HLmP0D/aJl4u65lsQk/Ctc4ZrhiH/Yqg9O0w1MlzS6NYIeHxOvzsyir+m4rhT0il4153v
-	 UwPjip91+w1xI4F2hs1AXkgYpsymZa3+X5QJuMMyslDGKNfJhCGqKhA253PRDX/odJPKa
-	 vGyX0FS0PPa2bKWhDUt/BeUOW1NsMcybtgh7oHtab6YFf40n6Vfwqr5/BeaVJrbEIq5US
-	 Zcu6nzim+NCsulGueHXUlxSs0xTuL0fJcS21TgEizwCj5X095A3S2F+fegdB3RsqE0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796068474;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:Date:X-OQ-MSGID:From:To:Cc:Subject:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version;
+	bh=8Yc+OaT3xURvfqcT0dnH2CWKaumt5jN/INXMkr0X248=;
+	b=zCuWLNTQN8+jO+VbeAOqmEAIPq/U3SpApZxSE3EbyFLzIYs/COMbEczx1Eq3T3gBKWMJ
+	 dTY2YTF9vXsskyZzK9u7Sn1RTzxxy+DwLzSBmvaa0MAdAywRobqhXQ1yNBTU3+3ck4LEt
+	 ayZfkTawY3vFNWnuI9x+q2FjlizL68FhcLQkP8cUdr3ArczDfwpcuPbY32ga2/rHXUbbs
+	 FkQH7HDmuxCn6LXAwQkwVewJCakolPNgUTpXiMl8Iy1Xn1x3sra1DnFbwVuEqDLZIBIw1
+	 mCTGAPsmBmMg+7jBH3WeWtLscfueSCCxLGEBNdlIvhTfV6OlfOLTB8jZ5BiIuRPiNoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OPz0tHXr;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=BhleCZ0G;
+	arc=none smtp.remote-ip=203.205.221.233
+Received: from out203-205-221-233.mail.qq.com (out203-205-221-233.mail.qq.com [203.205.221.233])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CD63606A320
-	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 18:38:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CD63606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28A26606A327
+	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 19:54:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28A26606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OPz0tHXr
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4c84abcb549so659320f8f.1
-        for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 10:38:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796063885; x=1796668685; darn=lists.linux.dev;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=MZxsCy7m2i2kvAuDr9/8qA8Vk0A4+hOgYhMUjA9tS9A=;
-        b=OPz0tHXrKl08mSSDpEdqoi8JnrImHLVbVJzrttE9u+LxFchr1HXTNafBr6/5exgagA
-         tz4gcrH48SB6yXYKZomvFnywc2ETUcwPiubSzxF30d0/xgDjnbvT8ncNeIQ2YCYu1hyq
-         Qa2zJRJ4vVsBzQPgREVhtYGhhmTSd8FSNrB2OXEg2DxOTzQIlEIyM6a1duliW6tQGHi7
-         oQPzSVARddqu63iUiM4+2j5t67/Aid3kYIdEs5M5P79DHD1EUYbdvnWRJWxpVVK5CZs+
-         +Ewydg4H0onYVrtxesPZ0rUI3zOVrJAVYgSBN8NuJWXM0i2xwLp5JV03N6v9JSJbOPvr
-         Ycwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796063885; x=1796668685;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MZxsCy7m2i2kvAuDr9/8qA8Vk0A4+hOgYhMUjA9tS9A=;
-        b=tnpYNAfhUth6Q0h8EJObn0PewCfCmRPaiprU7+YMFLdtQJBNb1H7hq0cUDSWklxFdl
-         HuA6bB2a+s8611soPe7q9NDjYlrfboYnHrBD9he6/To4qsIAu9AaKpUpR5900v3Vh2SR
-         py4RdoeBkoh8DJFFKES/ZvK8u663tH1Ggi/FU1Q/E9E9bL4TGume5MwE4pZiIxdtfIyY
-         XODB3AItmajvEAGKVs2RszqSBrTV9OAidWqyhsxGtLox0+fyypwyJH7mkzagMuUUYC4B
-         5NpDrnIurPxaKoPxzB0NG8nYZ6AUD72HzutPKNMKc9zI+IWb6NglpSnTyB4zuMhsx9qx
-         Besw==
-X-Forwarded-Encrypted: i=1; AL+hErGI//Q1ynHGEKhWdLXoaibjnscf7mXBUzK5TRbVc1SSlj3gY7h2LuJs0jfreVoWOADJ8ETEjoyEWO1ZiQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/YQ4UU0mPQqcm1/rHZpxRtGcHwpxg2RLgKrjm55eZT6c3bXd/J
-	MvGnf87YYXW0MguvCb0jcGy5pKUxamdG7IzXgAIRXywTw9sVKONWZQ5l
-X-Gm-Gg: AZFdTZfwg9sD0BM+EWSArBgFtibfZBEJaEamsDX4uoLqk2V4jOv6PtiBAaTqMSWS3xi
-	T/ez0xjJLl2u65gNCI4Br9Gom9l5h2b0uYEyBKNlXgmeMs8rrGxDCnrolazbgpCfRQJcFjHR4g0
-	PoDw1yDOm0aux1HLYTgUhU5bnIhk0JDcfAhPMqQCw2IF51JkHuct481kqL50je6Y37gOzYEGAM9
-	ydb1zFFT4MdvZccKrWxfhZK/Dy3jWGOKuSAOvHTIb3u2vHVgerfqEVHnvHm091NCxrkEfnZ/n2L
-	DIfYmhWDgtNAFTXSBBzef0INYVsL7UUVuVQVafPywHsrWb7f14ITCWr/dd1kB/6lqCRRjdWnJpB
-	r78bWemvny25USrUhLWHXAJtDHeozQqQwr5Pe9dKgqr9Iu/DIADWql65U8A30tsLCnTQ9lrLmlX
-	5e1iO7YX1wms7RDfbgMm6OBlGL5l6FQdeUcidqtuWGLLdPIS4GfUSPdxLeTUoU1VlD0MKMD32i2
-	ltwusmhzNZ8fxL7NZIbwwBslUN87SWLQG5ozF6KVigEJGxM+qIhwWW7TaHPRkivDxkU+iAuguVm
-	hKTyXWD06LBYtDVbfrreU+TWJPtcsqPl30TeLXt1J/P38IQWIQbToFOYmqsbASlIR+mG8ioFmfH
-	yxZH+tEGdFEIBOvMuh2LE5BEPH6BKt3yH984VoDzowGZWFyNSwQ1eultS+fobB6WEYS4oVzzOLl
-	Z6Xe6rT9ijmnqcHhoIKHhb763GlgOmDVqbXt0KAK+yn5ZXf/GIjiZjsXx4JEQOuJXzRgWcrtzna
-	FnbZp/pBAyuJ7wM28GqwMF3wRp97exMbDwFzjf6j46lFe1XQpa5JvNCG0AFOX8=
-X-Received: by 2002:a5d:584f:0:b0:4b9:8ac3:f5fa with SMTP id ffacd0b85a97d-4b98ac3f6d5mr36193133f8f.48.1796063885441;
-        Mon, 30 Nov 2026 10:38:05 -0800 (PST)
-Received: from jernej-laptop.localnet (77-38-7-250.dynamic.telemach.net. [77.38.7.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bc8ce06sm63260587f8f.47.2026.11.30.10.38.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:38:05 -0800 (PST)
-From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
- linux-sunxi@lists.linux.dev
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Maxime Ripard <mripard@kernel.org>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
- Zunyi Hu <roberhu001@163.com>, Zunyi Hu <roberhu001@163.com>
-Subject: Re: [PATCH 1/2] dt-bindings: arm: sunxi: Add AiLian MR-DHV3 board
-Date: Mon, 30 Nov 2026 19:38:04 +0100
-Message-ID: <quIurHd-R0WRtNR-ot2NWA@gmail.com>
-In-Reply-To: <20261129172027.2410-2-roberhu001@163.com>
-References: <20261129172027.2410-2-roberhu001@163.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=BhleCZ0G
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796068469; bh=8Yc+OaT3xURvfqcT0dnH2CWKaumt5jN/INXMkr0X248=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=BhleCZ0Gk4sD7+87si5XjTeSL4Lqz6JkVstrjBCn3FfGkqZEhzBE9BIsb2417KgEs
+	 2coobK4liAlcAmuPEfc3LCT40mXP6klnzWCzEcmG1pZHmsDD8PEqr07PrCPnEQ1Quf
+	 D8NDRQAIqu6ROsP3cyIdpXEkPKvwL/G4mxQrLpRg=
+Received: from [127.0.1.1] ([5.195.0.150])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id D991AE3E; Tue, 01 Dec 2026 03:54:25 +0800
+X-QQ-mid: xmsmtpt1796068465t2rosd460
+Message-ID: <tencent_C2A9B2AC5EBC880E725B97CC890350E39705@qq.com>
+X-QQ-XMAILINFO: NGZp1yYNf7Y+BhMxGTE1w+V/aqsVglqX0RNZKV/UUiXS4e3M6ovayAAd08tfsa
+	 OiAdxXeV/cs7bGpKcRMaxLJNRKfQF25Nfh2QFuWLt8OM68/ecDE9oM2+pBcMIw/4yKJMH/oqe4aO
+	 c60bEreDkNrXxmoPXKD57vesJJMZrM/rW3C0VV1x1O8MDPC4qd8BXUNqFrJdN3vb62QSedtOKs+2
+	 aRBeBRXIUfQzdsDqSlTW5fUknWO1KbmDsaFLDHoFOytKLY6vPGyL5s+cUkjwQaHtTLKpqGJDfNDC
+	 cT1ujxQzHSm5ssdlKi0WMwwOzhIONssn066KW/GVF9TBbBAJSEHjJ5ppZ98HTioAd1lwLBQ5sqxw
+	 r9NYFN3pbzqQ+prH6sFNvYmzhJBFjeg6yXI3YhhwPjTcNbBlyPWJO8883pflNtf3hQss8Kih9/L2
+	 Luphyzlfkg5oeknTzcmMKnsv4aWLBoKTIDxCYWYge3uT0Fm506I42GWNvURL8fZrzk3qeMIy8SGE
+	 hS8ITGGNGFBKe4PcsCKr89K4ZR3jkaP306r0dQqrm57EFXd1927yVbvBTZtBpjgr20dYCVt9SYDE
+	 VUo3nrI3mV9NU5egMFDZlxgHeXiHYzLL+y5G1TGECoq5k+y+NSeLz6NG7H7JwB6cZvFsSctUjH5N
+	 QFs3lBMriJKl4SNa5hQd7He3uEo22p6uTrnnSsigPY3YdjqNpYvDU6McRtLG1nX9hgdvHlmFMeEb
+	 9Bd2syuqTgSLi6naODTijlJuz9LtXV1RvSHZ5ur/ypalYUi572KKReaNsmACX58MAXc+3oP9y6Kl
+	 lMq9MErmf6xDUuRSX4VW9RnitlB7PeguTuvmKpXonMyogW1ZY6hbsU/5RIvjuxdk5l88cmko9PaC
+	 JC+YeuWb6Zado/AaNvW0+HfE8NgHFpIMS5pHS+ecaAgBU8uOzNT2F/iQWghXScV2GEkyS1ClNgrQ
+	 ITXfIYO535KAIQsLQ4LL7XvH7yWtLN4XelH9veyKLqpJJ7t2eEHb6RsznYCfrzch7kHy0fO8d5yc
+	 LP4x7vXDP66J6xIpQ//2qUfL5luL8qtvulxj44rQ==
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+Date: Mon, 30 Nov 2026 19:54:25 +0000
+X-OQ-MSGID: <179606846589.2563946.2972346807736765524@qq.com>
+From: Jiawen Liu <1298662399@qq.com>
+To: Jernej =?utf-8?q?=C5=A0krabec?= <jernej.skrabec@gmail.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Samuel Holland <samuel@sholland.org>, dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] drm/sun4i: layer: stop frontend programming after resume failure
+In-Reply-To: <S2Q0E1SGRoeWU9AbICSpyA@gmail.com>
+References: <fe6c5928c90337afceaa.1.20261129142251759663@1298662399.qq.com> <tencent_116B9511F5BF45E29044BA914EFC8068BF08@qq.com> <S2Q0E1SGRoeWU9AbICSpyA@gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -104,60 +79,20 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
 
-Dne nedelja, 29. november 2026 ob 18:20:26 Srednjeevropski standardni =C4=
-=8Das je Zunyi Hu napisal(a):
-> Add the ailian vendor prefix and document the MR-DHV3 V1.0 board
-> compatible string.
+Hi Jernej,
 
-Before going into review, where can I find any info regarding this
-board? Google doesn't find anything.
+Thanks for catching the stale framebuffer case. I'll disable the layer
+before returning from the failed frontend init and use
+dev_err_ratelimited() so repeated atomic updates don't flood the log.
 
-Best regards,
-Jernej
+I'll also correct the commit message. The put on disable doesn't balance
+a get on every update. The existing PM refcount issue deserves a
+separate fix.
 
->=20
-> Signed-off-by: Zunyi Hu <roberhu001@163.com>
-> ---
->  Documentation/devicetree/bindings/arm/sunxi.yaml       | 5 +++++
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  2 files changed, 7 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Documenta=
-tion/devicetree/bindings/arm/sunxi.yaml
-> index 28437c47ac01..f91c7f6159f0 100644
-> --- a/Documentation/devicetree/bindings/arm/sunxi.yaml
-> +++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
-> @@ -579,6 +579,11 @@ properties:
->            - const: allwinner,mk808c
->            - const: allwinner,sun7i-a20
-> =20
-> +      - description: MR-DHV3 V1.0
-> +        items:
-> +          - const: ailian,mr-dhv3
-> +          - const: allwinner,sun8i-v3s
-> +
->        - description: MSI Primo81 Tablet
->          items:
->            - const: msi,primo81
-> diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Doc=
-umentation/devicetree/bindings/vendor-prefixes.yaml
-> index 5471a06f93f1..80315fd860b9 100644
-> --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-> +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-> @@ -76,6 +76,8 @@ patternProperties:
->      description: Aeroflex Gaisler AB
->    "^aesop,.*":
->      description: AESOP Embedded Forum
-> +  "^ailian,.*":
-> +    description: AiLian
->    "^airoha,.*":
->      description: Airoha
->    "^al,.*":
->=20
+Thanks for the Reviewed-by on 1/2. I'll keep that patch unchanged and
+carry your tag. I'll send v2 as one thread with a cover letter.
 
-
-
+Thanks,
+Jiawen
 
