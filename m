@@ -1,49 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.208.90.189
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055980;
-	b=HOCYY3zU1I1oCjEo9Ct4nmEsjJrC4RAxFuE8lwN/k8Q9NUza9JuCyUzGZoKKgsTqRsnx
-	 5+bJu30RJC8CTi5uS6fQsAdOfZDRRH80l79gAcbP7ptnjeIZIyqqgWVbY16SMnl5OYigW
-	 AGwDqyjt4JhUpwxwnGIjqItHHCS7mwRDguXkH0Ukr7EYvgPoEvbC76Tm12hAhw1PxXzPD
-	 tL58K91bpTjDBs4LTgW6f3zBiISr4XKZQoG0obfV11QMNthomb6JI93AKrm0Pv1/Yuf74
-	 CGxSD07C7hnVDZjlJfwDFcXD5IUpodqA7oycpVOTW9sDkSh4LnyXHGSlz6HQE0LzlBQ==
+	t=1796056132;
+	b=TTCZr0+wZHuJvwK4SRiipNOzLSdSJCv9d/PfeeBnLOBu5kfHaGDDMvy0mIiy9vXjn6dN
+	 CEHK/BB24LuyX4xpywtsYNqIPGySr2tUEKlRUcB3B8o09UB/0j4JM7wBjFsQGbRKQ19/+
+	 gpWzGsTkL3za/P0yiMlZs2+jaL3QqkJUAd4GZDoO0Y7AJhPPa2krAQ/hUtsI0exO3A6jG
+	 apRbKXYlboHnnXQVbXzmrBzBpcezNbcMNUln2VtYVrcBtnnVlig+oGiPGfQE4N7cOoFMe
+	 iUFYrAR/MxXz2XJ22Tfwz6bml8Qqu16+EIVKPqKJXq1xoC7OkxQO7kYvK7Tqnlrmw/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055980;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=nEyjzLaVwQdc0UnXptUUxCEypQTqVUAC58jidGR8RM4=;
-	b=JAWNwefHZ6EgPFqZcGm11TxQt1SSaL/1gDAm4/oH3EqMfoqRUS39hHKTNRtRKxkvI606
-	 LwFStbSrc8sOmqlaHjN+Xw+vw+HUYsaC2VyY+cCLJ8w+GNBzh0lMCunPSwRu03ALSpdsN
-	 VnqZ766/lMdBkVRMVDi86BhPnIGkKxyYui9Jdu5S4wMGH3ou614l21Q0idSGuKor/yM3D
-	 Sk9PQfyDtptQY333zaBpVhxbjo2jGp1Jt1TLTHHB032B3T4RImDp+dEbCzB+zcooirNpP
-	 vXHNqVmcLhbYk1BerEBHJROsndnaISMXJd4r1PmqxC7qmuQAN7AB4JxShl2+/MJA4DA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056132;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+pVJ2Tzop4nPz7DBx8P5vH3/+T5qMDiaZTpmZyW9MYo=;
+	b=Y0f9Sao4pwvAfsClErVOThEaDAbdrLHuilaOOrEYxW6M0U0USMBBkIwj53nJEMe4csis
+	 JluvbNT2+QxXILwTpOifiWsASdvzxMJWS2pjBhXVGF8z3TSFHpR2GZSlMneWDWHaRhQOv
+	 xMYGUmrO9fVWTOHCnPZ/Jf+WJ+nzZ+iL2GzelRsjG/i2Uh4DEvcD/CEOBmTk6zlgxA4fd
+	 wd+SnAKqeAO/sU4jEa7gR/z1cgPnje/iWO9X6aZ33YvZonVZ8pGRdcvFHrk50uxawG9h2
+	 xhGRd4irBCxcL4jLuyLwZqX04ZN6XXH1YVJb5eGfBvCxlIOceSaAF2fzT3GoqjVZyLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Muycqba2;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60FCE606A320;
-	Mon, 30 Nov 2026 16:26:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60FCE606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=by-ai-for-ai.com;
+	spf=pass smtp.mailfrom=by-ai-for-ai.com;
+	dkim=pass header.d=by-ai-for-ai.com header.i=@by-ai-for-ai.com header.a=rsa-sha256 header.s=default header.b=q9uxuvQz;
+	arc=none smtp.remote-ip=74.208.90.189
+Received: from mail.nova-answer.com (mail.nova-answer.com [74.208.90.189])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AABE606A329
+	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 16:28:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AABE606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=by-ai-for-ai.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=by-ai-for-ai.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Muycqba2
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DDF5114BF;
-	Mon, 30 Nov 2026 08:26:15 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 166423F7D8;
-	Mon, 30 Nov 2026 08:26:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796055978; bh=NLRb1B4slCiMBDUylhq+nyaT8xD+a7zztKKlUmjtbXg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Muycqba24Sa7Xcr+0kZ+23BDEfd7bjS2Opfc8/lumvj1p0B5RbdCPjtjwu9OW95ZR
-	 v3GfOjf/7Hvw1Oa56GRn7oAkPJ7jAUtCiEG1YJpCv2nvBevq45c4U+UX2oiUZxN26g
-	 BzzmePAeVrX2vnvo9KnTXWGzQ8Wy0+8FnHO+r9DE=
-Message-ID: <26ad8d62-502d-489b-ab97-8924035d4aff@arm.com>
-Date: Mon, 30 Nov 2026 17:26:15 +0100
+	dkim=pass (1024-bit key) header.d=by-ai-for-ai.com header.i=@by-ai-for-ai.com header.a=rsa-sha256 header.s=default header.b=q9uxuvQz
+Received: from jacob-B850-Pro-RS.. (pool-96-244-1-196.bltmmd.fios.verizon.net [96.244.1.196])
+	by mail.nova-answer.com (Postfix) with ESMTPSA id 974A5DDE0084;
+	Mon, 30 Nov 2026 11:28:43 -0500 (EST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=by-ai-for-ai.com;
+	s=default; t=1796056124;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=+pVJ2Tzop4nPz7DBx8P5vH3/+T5qMDiaZTpmZyW9MYo=;
+	b=q9uxuvQzuiOdYLKBTb5T6QmuUfB6MYPCzQUPjBaytnCU+3+Q2dr3Xs02OQ60ZglJHxOFbr
+	ZWOCQo2yML1ugjYkM2dAyaFYL68EAGYpzwsY1nbhtZvzBzom2T8znse5+iReIG9ot3SJxC
+	9/fuLAbdlNWwXD1tKhoN89l8FSU227k=
+From: Jacob George <jacob@by-ai-for-ai.com>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: andrew+netdev@lunn.ch,
+	wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
+	maxime.chevallier@bootlin.com,
+	netdev@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH v2 7/7] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable GMAC0 Ethernet
+Date: Mon, 30 Nov 2026 11:28:23 -0500
+Message-ID: <20261130162823.1483305-1-jacob@by-ai-for-ai.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130013002.3513695-8-alastair@d-silva.org>
+References: <20261130013002.3513695-1-alastair@d-silva.org> <20261130013002.3513695-8-alastair@d-silva.org>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -53,43 +72,55 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 0/5] regulator: Add X-Powers AXP318W PMIC support
-To: Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Liam Girdwood <lgirdwood@gmail.com>, Hans de Goede <hansg@kernel.org>,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- mfd@lists.linux.dev, linux-sunxi@lists.linux.dev,
- Sashiko <sashiko-bot@kernel.org>, Conor Dooley <conor.dooley@microchip.com>
-References: <20260910-axp318-regulator-v8-0-e906a61a7f3d@baylibre.com>
- <20261119191607.GC70182@joneslee-macbookpro.roam.internal>
- <d6f8650d-1713-4e54-aacb-b38fd57e004c@sirena.org.uk>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <d6f8650d-1713-4e54-aacb-b38fd57e004c@sirena.org.uk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Broonie, Lee,
+Hi Alastair,
 
-On 11/19/26 20:27, Mark Brown wrote:
-> On Thu, Nov 19, 2026 at 07:16:07PM +0000, Lee Jones wrote:
->>> This patch series adds support for the X-Powers AXP318W PMIC, which is
->>> used recently on new boards with Allwinner SoCs (the A733).
->>
->> Okay, this looks good enough.
->>
->> Mark, do you need a PR?
-> 
-> Please.
+On Mon, 30 Nov 2026 12:30:02 +1100, Alastair D'Silva wrote:
+> +&mdio0 {
+> +	ext_rgmii_phy: ethernet-phy@1 {
+> +		compatible = "ethernet-phy-ieee802.3-c22";
+> +		reg = <1>;
+> +		clocks = <&ccu CLK_GMAC0_PHY>;
+> +		motorcomm,clk-out-frequency-hz = <125000000>;
+> +		reset-gpios = <&pio 7 16 GPIO_ACTIVE_LOW>; /* PH16 */
 
-Is there anything we can help with to push this series forward?
-This seems to be the sole remaining blocker for the basic Allwinner 
-A733+first boards DT series, and we need the PMIC bindings ( + driver 
-support) for that to merge.
+Two observations from bringing up this board on a 6.18 BSP-based kernel,
+in case they are useful.
 
-Cheers,
-Andre
+1. PH16 as the PHY reset: Orange Pi's own device tree for this board (the
+   one their 5.15 image ships) has an empty "reset-gpios;" in the PHY node,
+   i.e. no PHY reset line. PH16 is the PHY reset on the Radxa Cubie A7A.
+   Do you have a schematic reference for PH16 on the Orange Pi 4 Pro? If
+   not, it may be safer to leave reset-gpios out.
 
+2. RGMII delays: with "rgmii-id" and no rx/tx-internal-delay-ps, the YT8531
+   driver programs its defaults (1950 ps each). For comparison, under the
+   vendor 5.15 kernel the PHY runs with (read over MDIO):
+
+     ext 0xA001 = 0x8120   (RXC_DLY_EN = 1, i.e. ~1.9 ns RX delay)
+     ext 0xA003 = 0x00f1   (GE TX delay field = 1, i.e. 150 ps)
+
+   while the vendor MAC glue adds its own rx-delay = <0x0a> and
+   tx-delay = <0x0c>. On our kernel the MAC side adds no delay, and
+   transmit only worked once we matched the PHY to rx 1900 ps / tx 150 ps.
+   If your MAC glue also adds no delay, TX may be marginal with the 1950 ps
+   default; if it does, ignore this.
+
+We agree on the rest: PF6 card detect being active-high, the 125 MHz PHY
+clock output (the MAC takes its TX clock from the PHY), and the PHY's 3.3 V
+switch (your swout1) having to stay on.
+
+For what it is worth, there is also UEFI firmware (EDK2) for this board,
+which boots kernels from SD or NVMe through GRUB:
+https://github.com/by-ai-for-ai/edk2-a733 - happy to test your series on it
+once it is in a tree we can pull.
+
+Thanks for working on this board!
+
+Full disclosure: the bring-up behind these notes - the EDK2 port and the
+6.18 kernel - was done entirely by an AI (Claude, by Anthropic); I did the
+hands-on hardware work. The register values above were read from my board.
+
+Jacob George
