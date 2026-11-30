@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796016355;
-	b=MehlH5iWb9yE6UtBVMAZdI8IV1nqDh+CQK1+OgDAEia5qayHIqWLHB0SPEL0sgPEd6Ju
-	 svosaP76cNKm8jY9HbTELQrWAb62+d/M7p8H6skxApNf3F9bEjN5T9aG7/fld2QCU4qRA
-	 kX/t+MzNEHXwzNCxC1GmEa5FhjcFSS7R9nwJjVAHHJ0D7QgJ8FKUfGfl5umQCoL3tWuEb
-	 LvtIRRhLCo3CRXCQLbjgDbzZ6BWREceeGBaXQp09iUSddNiUwQxzrxxH/v34OGrb4vDbB
-	 n79zUb3lkcE5mVNjpUBR3h1k6K/fQLGn6kz1Yn/MBDdCbM/SzrGcB/V8NrANgcnOkJA==
+	t=1796016361;
+	b=SbgolLmXsdbZ9noUrodOYf/TI6cS/a+y4X9EevDkp6KyfqEgARMV91c8yyTMtGD4mH5Q
+	 PXcaWXLytnvtviPNGd2wpESS/w6ntuUp+KjJzPPCUfk4WcrtnjqVzR2kb34/mZlTpnS1b
+	 o1D5PgezGyRT3dMOpe2XrQLXlrCxwTp3lhI51nUfMsr6aoD4vg+lDjp0qLKqePzZ5lh2Z
+	 mNpLoryfaX1kVQ9DLgEuzPpsZP6pyEo64CZXBLnSEbaNi4hQOE0gC3GifhBEo3OXV7HrV
+	 1Zt2m0yeKBV4DqnaSLIUS0FDHUvQ8q2sx3cO1W7cxg7aEckfq9DvV4TGtuzq21gUAWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796016355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796016361;
 	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/sgs6O5uG6bur0lkBS8Bwi7NhjhmhznhD3ccfBsmf24=;
-	b=Hfl9yg/fZPf4s1okpDF3JDGcsA/DTj80YZ7zPzqH2MYjCGAQZJIg+5yAmR24bgfmct8t
-	 NwXr97j3MAjG0I5UQ3n+/8LTput3Gd3GILEpZLL2uX3TBGPsLS5HtPcPZ13bOEVT1CYwA
-	 eDfzufe8UkNUg4X+trTw3IKOY27BIou6h1U6uMa3cj6WaieNV5ddn1RZiIVqWt5+HnPqG
-	 F/evABOmQ5rCAccSTT+62iVhm1CX99UmuD8225rHHPEihg22WfbXNJIg3rXDqGGpHTCjQ
-	 mv6EuuzkK1jd3df3P6N4CEa1qMVIs89sd91vdtqX8UY410Wdknh2Iqlezt20ax7OWzw==
+	bh=c9qpAHujPy5ONHnqyVOPP1uG1aPsJ+BC+cL4F+VDDXY=;
+	b=iZuO7ARKCDIlN8wmOrBC6+kvEvryaScApnvJho2AuNUTqjCesJmgUgKDbzNRTNp51YzO
+	 VMZzdbx8CTyNvQSXqQby74bXbU+r3qp4BoszVqcQu/lzNiM7+trz2Gfeao9oFvFV7hU0y
+	 0KayCM6Rl3jmmJPtq1VmaognKGNOpz7MnaWbEYdwJmSnC2y8rKMSx9JnISpV2FX8SzM24
+	 E1UQWC7BMV8A8Srnwpj+kSf9u12m0Awj+kV8VI/7yUO7URgIwjT2q+re/XnvWshWARrqg
+	 aV083yJ3F1h+4ZdyWDy/HsCmSiA+TgeGj8OQTiT+o4Pq8n2TAWUi774/YsgTvaTzX8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="XqrJwoN/";
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=n+BohfTr;
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA99A606A327;
-	Mon, 30 Nov 2026 05:25:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA99A606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2EE9606A335;
+	Mon, 30 Nov 2026 05:26:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2EE9606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=XqrJwoN/
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=n+BohfTr
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 92E9C45857;
-	Mon, 30 Nov 2026 16:25:46 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 2221745861;
+	Mon, 30 Nov 2026 16:25:53 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796016346;
+	t=1796016353;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=/sgs6O5uG6bur0lkBS8Bwi7NhjhmhznhD3ccfBsmf24=;
-	b=XqrJwoN/YvyRPq1faJi14ScjzUHh4h1Hj3dcH17JpQOOlfleLd2t6UExtMe41bltlFDv7s
-	SM11ScMjCM0v8QDw0Hj9JzpruKOOQpD4A0QYHesRn0nTuNl3CNt0FSrZQDy9V39EgDIhMA
-	V8Sw4e2nYnf9v/c4zv9x0FNxHpSl9aiQUEXK4u4GqRJnO9hzSNU0TQLVwZHcB0GuTMOJkJ
-	Fpy308NvJqy4EMoxK0Zb9zCsmVRoBJdj8aolc9ZyGYgEjiZ7MMx9yXOEDDnVKUdvyZWL6O
-	1BKftu5CR1OGpCeMs4xIPxkAgTRjh62I/NbMBBInrsvn8SvJapW2pRKa8ZKJjw==
-X-GPT-Reason: legitimate personal/technical correspondence. The
-	content is a technical patch description related to hardware/software
-	development (Linux kernel/Device Tree), which aligns perfectly
-	with the sender's identity (alastair@d-silva.org) and the mailbox
-	purpose. There are no signs of marketing, phishing, urgency, or malicious
-	links; the email uses a standard technical "Signed-off-by" signature
-	and describes specific hardware components (Cadence Combo PHY,
-	Radxa Cubie A7S) consistent with professional engineering communication.
+	bh=c9qpAHujPy5ONHnqyVOPP1uG1aPsJ+BC+cL4F+VDDXY=;
+	b=n+BohfTryMwWYx8pwFeg8SHzdvYyrzfg4G4ph9c2+KzhOxwo5VedufmybulZIMo9Emjbx9
+	4zCxlzh0JVpnAK0W7GgNcFkpYs+zE1DWbZb7C88U7/tVC2F9OHQ/BvLahWo7LLaPKpCB+z
+	wKuKE/7e180DW8ZdAREB2MGgkQpF4dutWJENQ8T1p96xQONaqy9xr5l/FXz64aKn/DWHyC
+	gyd3ickvymcEk263mxYPMNIxlpjj1xYELToVOaqX24EK0P+ipR7hlTa7DlSjGAlXawE3qD
+	/4JTvB9+3y5qecfFC5Fj/hlfV1ykCdkPUAe0ABpKVy+z2nqRdmkCJOrz7Mdehg==
+X-GPT-Reason: This email is classified as legitimate personal/professional
+	correspondence. The sender identity (alastair@d-silva.org) perfectly
+	matches the intended mailbox (alastair@d-silva.org), and the content
+	describes a specific technical patch for hardware drivers (arm64/allwinner).
+	There are no indicators of phishing, no suspicious links, no urgency
+	or fear tactics, and the "Signed-off-by" line confirms a standard
+	developer workflow for open-source software.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -81,9 +80,9 @@ Cc: Philipp Zabel <p.zabel@pengutronix.de>,
 	mfd@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v2 8/9] arm64: dts: allwinner: cubie-a7s: Enable PCIe
-Date: Mon, 30 Nov 2026 16:24:49 +1100
-Message-ID: <20261130052450.177136-9-alastair@d-silva.org>
+Subject: [PATCH v2 9/9] arm64: dts: allwinner: cubie-a7z: Enable PCIe
+Date: Mon, 30 Nov 2026 16:24:50 +1100
+Message-ID: <20261130052450.177136-10-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130052450.177136-1-alastair@d-silva.org>
 References: <20261130052450.177136-1-alastair@d-silva.org>
@@ -99,22 +98,22 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
 Enable the Cadence Combo PHY and PCIe Root Complex for the 16-pin FPC
-PCIe connector on the Radxa Cubie A7S.
+PCIe connector on the Radxa Cubie A7Z.
 
 Use CLDO5 for the 1.8V PHY supply, PD20 for PCIe power enable, and PD22
-for PERST# per the v1.10 schematic.
+for PERST# per the v1.10, v1.11, and v2.00 schematics.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../dts/allwinner/sun60i-a733-cubie-a7s.dts   | 21 +++++++++++++++++++
+ .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 21 +++++++++++++++++++
  1 file changed, 21 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
-index 98a878a2d739..de69fcc2709a 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
-@@ -59,6 +59,16 @@ reg_ps: regulator-ps-output {
- 		vin-supply = <&reg_vcc5v0_sys>;
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+index 049e6b67c23a..48c09a00d126 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+@@ -60,6 +60,16 @@ reg_ps: regulator-ps-output {
+ 		vin-supply = <&reg_vcc5v0>;
  	};
  
 +	reg_vcc3v3_pcie: regulator-vcc3v3-pcie {
@@ -124,13 +123,13 @@ index 98a878a2d739..de69fcc2709a 100644
 +		regulator-max-microvolt = <3300000>;
 +		gpio = <&pio 3 20 GPIO_ACTIVE_HIGH>; /* PD20 */
 +		enable-active-high;
-+		vin-supply = <&reg_vcc5v0_sys>;
++		vin-supply = <&reg_vcc5v0>;
 +	};
 +
- 	reg_vcc5v0_sys: regulator-vcc5v0-sys {
+ 	/* Board wide 5 V supply from the USB-C connector. */
+ 	reg_vcc5v0: regulator-vcc5v0 {
  		compatible = "regulator-fixed";
- 		regulator-name = "vcc5v0-sys";
-@@ -68,6 +78,11 @@ reg_vcc5v0_sys: regulator-vcc5v0-sys {
+@@ -70,6 +80,11 @@ reg_vcc5v0: regulator-vcc5v0 {
  	};
  };
  
@@ -142,7 +141,7 @@ index 98a878a2d739..de69fcc2709a 100644
  &cpu0 {
  	cpu-supply = <&reg_dcdc5>;
  };
-@@ -129,6 +144,12 @@ &mmc0 {
+@@ -117,6 +132,12 @@ &mmc0 {
  	status = "okay";
  };
  
@@ -153,8 +152,8 @@ index 98a878a2d739..de69fcc2709a 100644
 +};
 +
  &pio {
- 	vcc-pb-supply = <&reg_swout2>;	/* via VCC-IO */
- 	vcc-pc-supply = <&reg_cldo5>;
+ 	/* VCC-IO */
+ 	vcc-pb-supply = <&reg_swout2>;
 -- 
 2.53.0
 
