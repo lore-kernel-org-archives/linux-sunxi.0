@@ -1,49 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056263;
-	b=ouZON1H5J9OWY+/ZyRPwgAp1fh/lTGo0KxjRnbbEBlgIF5wkpIYkOW7tE8zbo2r7gqx4
-	 Kx+FAxiMVpbaWG9nNTbWcnvznyyqjZWG9PQTIURVCMkEiekeQ6T+1oBnqZ4shwNADPGUZ
-	 lXVDH8kJ9WlRMxPW0Uv4J7X1ujaBv3Q6f+ATZWxdSXJoiePcAzteY/NxJaL+/OTuHQieQ
-	 8Nj1NHc2wg/6DWFDfguxw4YklEsTa0AA0XKM/8/NkIDubADQ7/CNoZepW62fuNUGss678
-	 80CJdYXG+3hOISM+ojD+UqHlxiOeLeWdkNuTKixCDJXooPOrY7P5xLJ6S+ihFBM/ZPQ==
+	t=1796062574;
+	b=mbeHPEXqvqbO6Qg9JX6LFcfY3i7pfpylGxbaGXaTf5sN4LOBfnGXyFvP0oQrZooQRjv4
+	 B3KpYyESB4qO2SHsR6xn8eI0C4gPElZnLZHNTIjcc+paaiyf0QpYO0DDmVETDf9h/1TH1
+	 Ueg2S8GhSvLwrWPTKbYWy8jaeg0x97kRKK7a3hVGYMPJvPyatRxYlnTaRLFiOwZ28XfdH
+	 gaZEs3TR8c5ctjX3yrO4Pxj56oPJhGAGUpN1s2fnNiT5ujNHO/GSOuJUImoaOwh7rFkhK
+	 gwowCAeC9e7MI7mnA+r+s9x+CTXydhnIypX6YJ/Qn6yEoaWXj1aEZKGRZyBI1KljyxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056263;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=efmc/dzz1trM8GmVw3j2zraLXKwRFNz0duBOBRE3Yis=;
-	b=NCMAJN/YJJckFk/Gi67pY2g8ywd+WVsVXjNdY55UKhDrPsO+2ufdIAzNI63SJ1LTGv3A
-	 nY8glwhIXvnm1LgYhgVG+OmWbA0zrnt5Sxwhv03CLL/h2PKmx3DloaDeJ0Ah8XhKdL1m4
-	 lfQRmstu3kHLLYz3KCysNoLSdZyHV/xiTBKDPnxMS/9NJpyyZTbuYxBZmmDC3cnvcJoAQ
-	 Ohgx0XvCEvyE1X2DxI4Ekn55W3LPb7KxssvrcIuDS5woecWYn+MStUvUsnEw8VItzW87o
-	 HCYYmrF0gQXgdnIumVnbyCTUZNico8Avv4JIGNkFw7gUNxQqHdsAe0v+7P5H1jaR4zA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796062574;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=gKirzpfb+bnm7sypjrZ2tdHlflN1SCtV/UoHo8bBXwI=;
+	b=XLzRxWJKWqwju57CdR1LjhC6hhSPCGpRc/Jqov/dHdV7Lnr3LMUITAzEHlgwI8pXOHtG
+	 mhej3edujrRJOpedZRSh95PgiD90e8z0z81Lv4q35tQRPw6t6Z7goHHfFOLNHgiEj4v9V
+	 +BkCG9VpiW0KSI17zQmg/6c7/bJ5RLr942VRjp9RQ0EH2GyonvahO2kw0ZdLhpSbom9L6
+	 Iy0U3DsJiZ/k3PphMsqERnPowCOw7DqJV/fPcul8lP1/VkxevdvW+QxGYOrmWSoxKszhp
+	 U31Nywn6vp/bU0SjiQtBBnQ1WikdZytqeaziFA4Zp56G85OwtSg1qSWoxOe+F3Koq6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=skgNX5Lt;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8E18D606A320
-	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 16:31:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E18D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U30E5wXa;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CB8B606A320
+	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 18:16:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CB8B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=skgNX5Lt
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 137931516;
-	Mon, 30 Nov 2026 08:30:59 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0309E3F7D8;
-	Mon, 30 Nov 2026 08:30:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796056261; bh=GWDjVxi9DQjwxv7A4B1l4VQ7wjB2wxKZtnPAD3X5Yzc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=skgNX5LtP8maIMUBwArBhHhmPngvE2Auxg96iym53/greHeEHWoxWnUPjHcdVgjOB
-	 LWwxsLuxW7gZpPTBTBsnKV8SWAcNXrmmb/zi+iirDpBg7A7Zh2pUu4cSj/itocpdZb
-	 Eh9OZxLS+ngLGiyO5QM+AA93E4VQtk/d+y6UBxxg=
-Message-ID: <e4b340e0-b5ff-4612-9677-eac1e24a494e@arm.com>
-Date: Mon, 30 Nov 2026 17:30:58 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U30E5wXa
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so234924f8f.1
+        for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 10:16:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796062573; x=1796667373; darn=lists.linux.dev;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=gKirzpfb+bnm7sypjrZ2tdHlflN1SCtV/UoHo8bBXwI=;
+        b=U30E5wXac7SxzZlVUa11Ei3O1Zt9eQGLyPqBHTRu47Gj3XwfGW7zEQFwVdoHnw4JuX
+         2X01s1sUpJvof6m7UoNxmIZd6yJwcp2m88dfAE0A2Y6ZT4cSbZFKG32inDQfOfESOhHy
+         R3qXs2w7tDnMhw2fz//+IyBCce+2/uFsTD0Y/LRNkny15L6oHlr1Epw7MG8W7u2VrAQK
+         5jKVbQKHn754C40BRGPWWDiNVImldZJZdNRcRxmRyU0dWZZi6tjgQDXYbedHjxjr4OOo
+         tMfS0naXtfIwMsRXHwnxsjQxtvo/RQakbf/BdWapUSOuePYa/icKHwpg+U0UBQNH6GFL
+         R83g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796062573; x=1796667373;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gKirzpfb+bnm7sypjrZ2tdHlflN1SCtV/UoHo8bBXwI=;
+        b=DDg9xQ9uexu40EOrTCz6rmYgTSpT2FvQ/cfBrle4KKAO2JKoPjfyBykBg7iuR4W6q9
+         ps+Lb5ULwjyYgNI1SyEYwMqlztnstze+vdekRFqUjaYB3R8+2i8kR8IJC2sR6252bbgX
+         eLP8EcVVqI4EfDIuHX7U7ZZNkxC3GVzNw8DLlKm4IcyRWZca4X1LKf4FcUXe5lAFzTZM
+         a6nWXxqNyO/EndEA67LGnuhgQxwsmZPs7Y1dHUcHHxovE+UitcabUznZUcXre9wiZyEu
+         BcXbiKYtdRhSBiVeashYt0oVcTlrkrCm104N8+bRiecXCF0DbcRarD3E45nBnH/MvcH5
+         PAKQ==
+X-Forwarded-Encrypted: i=1; AL+hErHuKVVdqgyk24zrxk6Nern+z7OenaRyPb96YD/U57xkbdus4j7zlw5eNXb+eFgTaJGUjt6bU3LTe3LVCQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8T7riRJda5YhLGzJAZoPQ0ubWS0D8X3Q2Mjei+3hG0TzYm4zci
+	VgBDr6BzT/3sqqSiJtml/Xinutfu+Iz52YYWjrz+ULyUokUtiP8xoAVA
+X-Gm-Gg: AZFdTZejoqnnO+z0adB0IxI3II4gVeadFOIwQamSWYVGHrmIzrNsckqNdt0WFaDRLl0
+	SU3AIkajxHP+wZo0OKaiMroT7PoxSDjrOh7gOA4Fa7NJ99qeUfRkUGV0X2O63K23aSsNqme6c9Y
+	wK5TT4KoMy9OAQ7OzCN72UNEvpAegA+erj6rXAitoaeKPw2Gkhjg4+Ch3WLjg6Z8xwPL6E0+MCT
+	5G5UdEaB/3SJm8HtJ8KpcXu2jNbj02KS1ELhx8iG94C0ixzNdCUENd2DokgnUDK4sZmXTqACudc
+	FHbSrj980i+zEp6EpOGy6fNQWpVZWupJ5wMGXzzTHdMln2jE65sArlKTeXAQDasOzti1yjkR2hB
+	4PWaLksDd0vYKAjEzeX6JIeeKAGLRorKgnGWdOCPZdYP0NK7y1wfzmvGXemJ2q97cimorM1Aj8O
+	QFgYLsZdqBJwaT+PTkmUKU2H/mG82aovapmj3Y6P27MEvanvp6rfBEkY6fWPgV8SLwQhMJaXxPW
+	7OozJHo8Je4LOQO7UCrHNg8jisksm8ps07snn1asDTuM5m57jFXjl3AIivcdr0QJdj4hdu4qm7s
+	B3O1WNVsxBX7OHpXKEUiJussmwjsy1B9Q4cJztb9m5svXTJp9SKOxK448ZzzVpjb5MMBTerR8HH
+	p18RI992FmL95IW/p4JowojkFDGDi3fO0msNOn3EIg0x7qu0HgA+6CiAKkrRlOtRuReKPKKy8C/
+	W7NqOs0UTKOiVPIRjUxQkekd087LDuaWwyyy0lrs8tlMEwAho/xsewBtGdhV+4SIWM1fz+/CNp0
+	QueoL/e2nRudbghAPATVWRElA5uzeUg3avQ4gsFIc794skPATO3UJEWXn2VY6w=
+X-Received: by 2002:a05:600c:19d0:b0:4bb:65ed:b55c with SMTP id 5b1f17b1804b1-4bb88824b18mr692324365e9.33.1796062572598;
+        Mon, 30 Nov 2026 10:16:12 -0800 (PST)
+Received: from jernej-laptop.localnet (77-38-7-250.dynamic.telemach.net. [77.38.7.250])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b8429sm1488645825e9.14.2026.11.30.10.16.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 10:16:12 -0800 (PST)
+From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+To: Chen-Yu Tsai <wens@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Samuel Holland <samuel@sholland.org>, Jiawen Liu <1298662399@qq.com>
+Cc: dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] drm/sun4i: frontend: handle runtime resume failures
+Date: Mon, 30 Nov 2026 19:16:10 +0100
+Message-ID: <o7QP7Z6sRwW0iBK9CTni_g@gmail.com>
+In-Reply-To: <tencent_FE8075BF4F9599F5D94535907EBA2C4E6708@qq.com>
+References: <tencent_FE8075BF4F9599F5D94535907EBA2C4E6708@qq.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -53,128 +104,89 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/4] dt-bindings: serial: snps-dw-apb-uart: Add
- Allwinner A733
-To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Cc: linux-serial@vger.kernel.org, gregkh@linuxfoundation.org,
- jirislaby@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev,
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>,
- Conor Dooley <conor.dooley@microchip.com>,
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
- ilpo.jarvinen@linux.intel.com, Enzo Adriano <enzo.adriano.code@gmail.com>
-References: <cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
- <09f3a181436e6f19317224e583c2fdaa787797d7.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
- <414bbb7a-1018-41ac-a580-cd41708c6a78@arm.com>
- <20261021175822.318717-1-vinicius.eduardo.pedrosa@gmail.com>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <20261021175822.318717-1-vinicius.eduardo.pedrosa@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-Hi,
+Dne nedelja, 29. november 2026 ob 13:58:00 Srednjeevropski standardni =C4=
+=8Das je Jiawen Liu napisal(a):
+> sun4i_frontend_runtime_resume() ignores failures from all three clock
+> enables. It can then touch the frontend registers and report a successful
+> resume without establishing the clocks required by the hardware. A reset
+> failure also returns without releasing clocks enabled during that resume.
+>=20
+> Check each clock enable in order, unwind only the clocks already enabled,
+> and use the same unwind path for reset failure.
+>=20
+> Fixes: dd0421f47505 ("drm/sun4i: Add a driver for the display frontend")
+> Signed-off-by: Jiawen Liu <1298662399@qq.com>
 
-On 10/21/26 19:58, Vinicius Pedrosa wrote:
-> Hi Andre,
-> 
-> On Wed, 21 Oct 2026, Andre Przywara wrote:
-> 
->> So if I understand correctly, this compatible is really there for the
->> clock gating issue, right? As the DLF part is now somewhat correctly
->> auto-detected?
-> 
-> Yes, the compatible is only for the clock issue (SKIP_SET_RATE). The
-> false DLF detection is handled generically by patch 2.
-> 
->> Can you share what your termios test looks like? Because I assume this
->> affects more Allwinner SoCs (the DLF change definitely does).
->> Then we should add more compatible strings here. If there is a simple
->> test, I am happy to run this on a bunch of boards, to give you a list.
-> 
-> I reduced the termios test to a small standalone reproducer and retested
-> it on the A733. While the serial console is continuously transmitting,
-> this program toggles CLOCAL and restores it:
+Reviewed-by: Jernej Skrabec <jernej.skrabec@gmail.com>
 
-Thanks for that, looks simple enough. Now I'd just be interested what's 
-your use case here? Are you driving something through the serial port 
-that needs some runtime adjustment? Because normally I'd expect the 
-serial setup to be done first, while no transfers occur, and then never 
-change later again?
+Unrelated to the patch content: this series isn't threaded on lore.
+Your 2/2 has In-Reply-To pointing to the X-OQ-MSGID of this patch, so
+it looks like QQ mail rewrites Message-ID on the way out and breaks the
+chain git send-email generates. For v2, consider sending through the
+b4 web submission endpoint (b4 send) or another SMTP provider, and
+please include a cover letter.
 
-Just want to assess the urgency of those fixes.
+Best regards,
+Jernej
 
-Once AI driven people stop spamming my inbox, I might find some time to 
-give this one a try on older boards.
-
-And for the records: the validity of this fix does not affect the 
-requirement to have a specific compatible string: we should do this anyway.
-
-Cheers,
-Andre.
-
-> 
->      #include <fcntl.h>
->      #include <stdio.h>
->      #include <termios.h>
->      #include <unistd.h>
-> 
->      int main(int argc, char **argv)
->      {
->              const char *dev = argc > 1 ? argv[1] : "/dev/console";
->              struct termios orig, changed;
->              int fd = open(dev, O_RDWR | O_NOCTTY | O_NONBLOCK);
-> 
->              if (fd < 0 || tcgetattr(fd, &orig)) {
->                      perror(dev);
->                      return 1;
->              }
-> 
->              changed = orig;
->              changed.c_cflag ^= CLOCAL;
-> 
->              if (tcsetattr(fd, TCSANOW, &changed) ||
->                  tcsetattr(fd, TCSANOW, &orig)) {
->                      perror("tcsetattr");
->                      return 1;
->              }
-> 
->              return 0;
->      }
-> 
-> I compile it with:
-> 
->      cc -O2 -o clocal-toggle clocal-toggle.c
-> 
-> and run 300 iterations from a shell on the serial console, keeping the
-> console busy:
-> 
->      dmesg -n 1
->      (while :; do seq 1 1000; done) &
->      gen=$!
->      i=0
->      while [ "$i" -lt 300 ]; do
->              ./clocal-toggle || break
->              i=$((i + 1))
->      done
->      kill $gen
-> 
-> CLOCAL doesn't change the framing, so the output should stay a clean
-> 1..1000 sequence. A bad run shows garbage characters and missing lines.
-> 
-> On the A733 I ran this test five times without SKIP_SET_RATE and all
-> five runs were corrupted. With the A733 compatible selecting
-> SKIP_SET_RATE, all five were clean.
-> 
-> Running the same test on your other Allwinner boards would be very
-> useful. I also have a small script that checks the capture, if that
-> helps.
+> ---
+>  drivers/gpu/drm/sun4i/sun4i_frontend.c | 24 ++++++++++++++++++++----
+>  1 file changed, 20 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/drivers/gpu/drm/sun4i/sun4i_frontend.c b/drivers/gpu/drm/sun=
+4i/sun4i_frontend.c
+> index 7dc0a09bb3c54..13cad3a498b36 100644
+> --- a/drivers/gpu/drm/sun4i/sun4i_frontend.c
+> +++ b/drivers/gpu/drm/sun4i/sun4i_frontend.c
+> @@ -647,14 +647,22 @@ static int sun4i_frontend_runtime_resume(struct dev=
+ice *dev)
+> =20
+>  	clk_set_rate(frontend->mod_clk, 300000000);
+> =20
+> -	clk_prepare_enable(frontend->bus_clk);
+> -	clk_prepare_enable(frontend->mod_clk);
+> -	clk_prepare_enable(frontend->ram_clk);
+> +	ret =3D clk_prepare_enable(frontend->bus_clk);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D clk_prepare_enable(frontend->mod_clk);
+> +	if (ret)
+> +		goto err_bus;
+> +
+> +	ret =3D clk_prepare_enable(frontend->ram_clk);
+> +	if (ret)
+> +		goto err_mod;
+> =20
+>  	ret =3D reset_control_reset(frontend->reset);
+>  	if (ret) {
+>  		dev_err(dev, "Couldn't reset our device\n");
+> -		return ret;
+> +		goto err_ram;
+>  	}
+> =20
+>  	regmap_update_bits(frontend->regs, SUN4I_FRONTEND_EN_REG,
+> @@ -664,6 +672,14 @@ static int sun4i_frontend_runtime_resume(struct devi=
+ce *dev)
+>  	sun4i_frontend_scaler_init(frontend);
+> =20
+>  	return 0;
+> +
+> +err_ram:
+> +	clk_disable_unprepare(frontend->ram_clk);
+> +err_mod:
+> +	clk_disable_unprepare(frontend->mod_clk);
+> +err_bus:
+> +	clk_disable_unprepare(frontend->bus_clk);
+> +	return ret;
+>  }
+> =20
+>  static int sun4i_frontend_runtime_suspend(struct device *dev)
+>=20
 
 
-> 
-> Thanks,
-> Vinicius
+
 
