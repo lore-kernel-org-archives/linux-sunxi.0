@@ -1,98 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063683;
-	b=b4PMyY363y7e3RKT/rBMrnoUssr9FNQUYAjhSlCKQZBl+0YgPAm6RZEz622N74guinRX
-	 y6Ia9J6DJVBPq+jdFCqILTNvM31KFoFdKH13HS56awB0zrMReeOPR2wNVqTbqiNCfkf4H
-	 Ndlv9R1jpppiLttoEynTtYAcU73laDCnV0kMMmRS661BfPS5DWcBehPKUPHA4m6oDE9Ih
-	 QlY7iNDKMh1HtkSgG2S1An9AnIwU9bMbEbgYnTNXzUchkVEbCH7vlVUBLdiY3FhP7fV9d
-	 SDJhgwg6/1vouJ3LKWLM0x/AWVE56pIzu5PA59oAoMskNh8xQkGIYvj/qvACuWfaF4Q==
+	t=1796063887;
+	b=TBx8vTt2p4BWXOhHeKM8Kdh5gNSzaRz2bPz6l7ZJF99ukmmj29OTqlLTr0RvDDnDahTj
+	 5hrAlodQ1K5kiHeaeVs8mYN4RwJEwZwep7H4FtXuYR2y/EngGBOhuH1mICzamaDu4e+lN
+	 7pekNeuShcUfDIG/fxIPcIxVpx1nCrtxUgcuPoo+Yz1iDsvcOagVA3ZRvTf0VAAMHS2Vs
+	 7y/sqri6hcJbswCt0VCG3hg+BlVIMygHvjfTarLJSxpbGa8N+qTJPCnxOX+hlpyBBVGRo
+	 v+BgKhZVjapkK4/N+ckrxuVsp9u8+aqVLwSKa6kjs6cO/jlpPaF4UnKZ2sHxcwcVmpg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063887;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=nVs4ZebmZ0K//svSTdl4wtpEdBTUcT1B0LNgEkpVNjw=;
-	b=yyqcMaMVYjNUqmlX4+FPXFFzfve2y8McRt6s03/a5EOSjY4RZxrRhhRC+O/U9z6YZbo0
-	 pHNNP+SRf6HDroGJTtBKBEmB/4RSfBRvD9dw8IZVedENXKAku4XrGq8cL2RWxC6IwzQ3T
-	 aOwifo3QzDObCV7L1G+xLpUtrZ7l8ShM9Ovwteo6gO0T7lG5opjOlLnIWKMvyswHZ1Cs6
-	 6qcSDBsyO29Bg9ZLTRfRVYnhZKjE/1gpFCaQYJ7kb1FPbKEDr2IIi3f3cRDmvguOsnElv
-	 pLeaXQSsmUhFkzoFmQpBmxtSYVz6g1jKHidKD239zGAzC5Kw0MPar3C36P5xy4x3zlA==
+	bh=MZxsCy7m2i2kvAuDr9/8qA8Vk0A4+hOgYhMUjA9tS9A=;
+	b=0CJoHqZgphqzVU4hin/a+iYtF9Sua3O1viq82dAx06cF49t4/DvwS2Mtxrs1F3IeeJn/
+	 HLmP0D/aJl4u65lsQk/Ctc4ZrhiH/Yqg9O0w1MlzS6NYIeHxOvzsyir+m4rhT0il4153v
+	 UwPjip91+w1xI4F2hs1AXkgYpsymZa3+X5QJuMMyslDGKNfJhCGqKhA253PRDX/odJPKa
+	 vGyX0FS0PPa2bKWhDUt/BeUOW1NsMcybtgh7oHtab6YFf40n6Vfwqr5/BeaVJrbEIq5US
+	 Zcu6nzim+NCsulGueHXUlxSs0xTuL0fJcS21TgEizwCj5X095A3S2F+fegdB3RsqE0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c8Xkm9cf;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OPz0tHXr;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2C96606A320
-	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 18:34:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2C96606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CD63606A320
+	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 18:38:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CD63606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c8Xkm9cf
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so111807835e9.3
-        for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 10:34:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OPz0tHXr
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4c84abcb549so659320f8f.1
+        for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 10:38:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796063681; x=1796668481; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796063885; x=1796668685; darn=lists.linux.dev;
         h=content-type:content-transfer-encoding:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=nVs4ZebmZ0K//svSTdl4wtpEdBTUcT1B0LNgEkpVNjw=;
-        b=c8Xkm9cfAskm21qfknpB7WN0cQDIicd7AThdUoXy/quGTX1Ih7noZ0dmd5dRR4FH1s
-         WA1jnu1d1siOpXimB7s9DSlUFrpSe4K4VIWO/Ol8JG8ZtHB8CaNlZ1HPYbV4auEODoHf
-         0kp5z4MreWkY0q3xA3Q5Gi9BEX2OQBdzMu5Wkiuf4WeHy6pDjMlhpuxQWHoOYq5Q7kTz
-         5a5MNSzjXhh9Uvw77u6nuAegplstZA22xqmZyptRURpDODyH4AZ1PjCil0lByKoaRLo1
-         gyvR3cksR9wBvAJr9wcqebMDhpyHlj2ON6EB/ikFceQ/O/1qyL8t/E5Uyc9uPZHCF1LM
-         Bvzg==
+        bh=MZxsCy7m2i2kvAuDr9/8qA8Vk0A4+hOgYhMUjA9tS9A=;
+        b=OPz0tHXrKl08mSSDpEdqoi8JnrImHLVbVJzrttE9u+LxFchr1HXTNafBr6/5exgagA
+         tz4gcrH48SB6yXYKZomvFnywc2ETUcwPiubSzxF30d0/xgDjnbvT8ncNeIQ2YCYu1hyq
+         Qa2zJRJ4vVsBzQPgREVhtYGhhmTSd8FSNrB2OXEg2DxOTzQIlEIyM6a1duliW6tQGHi7
+         oQPzSVARddqu63iUiM4+2j5t67/Aid3kYIdEs5M5P79DHD1EUYbdvnWRJWxpVVK5CZs+
+         +Ewydg4H0onYVrtxesPZ0rUI3zOVrJAVYgSBN8NuJWXM0i2xwLp5JV03N6v9JSJbOPvr
+         Ycwg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796063681; x=1796668481;
+        d=1e100.net; s=20260707; t=1796063885; x=1796668685;
         h=content-type:content-transfer-encoding:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nVs4ZebmZ0K//svSTdl4wtpEdBTUcT1B0LNgEkpVNjw=;
-        b=nKlHUbeL1jyyrQyzZd+GJ1jzp5AD+uU96gpl6bZI9PgaDaDg0MzUEvbT/xWIN+GTH0
-         fznJvk7i7kE9O6UhKU1wjBafWphq8KR6Tukq9L2t73WxDThHV3v2dAuiACPrEqQiwfyE
-         wHra75f3xBOPpgxOlW5nmvHtFDQpN48p+sElISStPcqziQu+GjKrM74N4EdrvuL4k9ip
-         HAHXqFNhMwL7pjoNzDnXYcl13nL3AOeGTueQCEqpqLZKP5sukYxwyhaV0WZtdDKBaQK7
-         D7wAaZiHRtteDAI25A+th7adTJzafzxJ6yLB0ECn4veg5lMhwofr6ACaFAyyu1PHQGXP
-         JuWQ==
-X-Forwarded-Encrypted: i=1; AL+hErE4x1si1cFezzdRsDhYufOeE6DbM2uuwVBVmE+WManrfyIaJYZbgk0ny7g74KoE7o/DjcGWvp2OpJl7rA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8lAZw4dXe1vHVmkeET0Wu/7I4lLBcp0/FifpOrySKlk9a7tH//
-	MgVBkzawafRwKJ/0ko10bNC8JA3YuM3akZqq7JE4EBDAHT2bGV0NVLCi
-X-Gm-Gg: AZFdTZeivSSXGeTiEN0m02pUY2OvGnsJh3s6YqoKMXrWi5SPclVWKIMArQRQj3/2FmT
-	TnCBAIAcsdY0Ber5ywJ5RJmXFmS+Lmy1gUZWabN+7V8+E0Pj/w3g6PkEhzwUnGKIwDaTpck+8tq
-	yYebs8WMbq6rtTmJ3kFEdTCuySZjVjWo/Aq4I/u4LhU22yCRDl3zbiLEnBy+cltBe4ofOY46cR7
-	5hQk8cNULrG8gGUyyPa4zBq1pb0Jxj0QJHOFxfk0XDhjPV9UVDk25zQbXBsQl8kTZaKqdZ+/31a
-	KAes/OvwdInxS+og3aBEzyx0muiGeOdepVseL07BcpWBpO7fhHRQzgokgU5iWwmIDHc/p4v2MYA
-	VA8ndXSeioldRWBWuO0yvV1phsIcB/qbGcWkHJONEciEne/Ij6czYwLttwgnILdSZAzWk7m/DLp
-	bPOWmsOlpjzRG8uA12p6zXf8aCS4lnsfiFmwGkN67Ec+hpMgoBMeopmAwh1w6mYc2hTh42vs5YN
-	prwpRlc/91An3uGyTKoH7w1HU/aIrOC4LKoQW04OdRt2sLvpA6YHbpGu8nmq7KubUPBI47hQ2Mj
-	e172/eBnBQC5DsemjYxtA38S1gs4Tn7DqRjlmCaEPpjT0wF/vOdv46UtqjiN3h0E+HW1jrfAIvD
-	KSQzshMHRhS3rirPzW+cTZHYSHuatX0hLb64KIHKcOlXI4JumBnCyPPaW6/Lf4nj/HQ7ohQTDp7
-	vsGm5vtFk+WlF4faZXm86bSr9vLpQZg7DY5btfFM9hsQVT21DhfMleTZmPeuZn3lnWOsUSe3IqS
-	qwyzC672DHvZtjINdTeSotex4zea/StLmXoGR6Hx4KShwyDNk7sTpJVpEmOKKM=
-X-Received: by 2002:a05:600c:1d09:b0:4bb:73d5:ab33 with SMTP id 5b1f17b1804b1-4bb88816acemr757140435e9.22.1796063681282;
-        Mon, 30 Nov 2026 10:34:41 -0800 (PST)
+        bh=MZxsCy7m2i2kvAuDr9/8qA8Vk0A4+hOgYhMUjA9tS9A=;
+        b=tnpYNAfhUth6Q0h8EJObn0PewCfCmRPaiprU7+YMFLdtQJBNb1H7hq0cUDSWklxFdl
+         HuA6bB2a+s8611soPe7q9NDjYlrfboYnHrBD9he6/To4qsIAu9AaKpUpR5900v3Vh2SR
+         py4RdoeBkoh8DJFFKES/ZvK8u663tH1Ggi/FU1Q/E9E9bL4TGume5MwE4pZiIxdtfIyY
+         XODB3AItmajvEAGKVs2RszqSBrTV9OAidWqyhsxGtLox0+fyypwyJH7mkzagMuUUYC4B
+         5NpDrnIurPxaKoPxzB0NG8nYZ6AUD72HzutPKNMKc9zI+IWb6NglpSnTyB4zuMhsx9qx
+         Besw==
+X-Forwarded-Encrypted: i=1; AL+hErGI//Q1ynHGEKhWdLXoaibjnscf7mXBUzK5TRbVc1SSlj3gY7h2LuJs0jfreVoWOADJ8ETEjoyEWO1ZiQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/YQ4UU0mPQqcm1/rHZpxRtGcHwpxg2RLgKrjm55eZT6c3bXd/J
+	MvGnf87YYXW0MguvCb0jcGy5pKUxamdG7IzXgAIRXywTw9sVKONWZQ5l
+X-Gm-Gg: AZFdTZfwg9sD0BM+EWSArBgFtibfZBEJaEamsDX4uoLqk2V4jOv6PtiBAaTqMSWS3xi
+	T/ez0xjJLl2u65gNCI4Br9Gom9l5h2b0uYEyBKNlXgmeMs8rrGxDCnrolazbgpCfRQJcFjHR4g0
+	PoDw1yDOm0aux1HLYTgUhU5bnIhk0JDcfAhPMqQCw2IF51JkHuct481kqL50je6Y37gOzYEGAM9
+	ydb1zFFT4MdvZccKrWxfhZK/Dy3jWGOKuSAOvHTIb3u2vHVgerfqEVHnvHm091NCxrkEfnZ/n2L
+	DIfYmhWDgtNAFTXSBBzef0INYVsL7UUVuVQVafPywHsrWb7f14ITCWr/dd1kB/6lqCRRjdWnJpB
+	r78bWemvny25USrUhLWHXAJtDHeozQqQwr5Pe9dKgqr9Iu/DIADWql65U8A30tsLCnTQ9lrLmlX
+	5e1iO7YX1wms7RDfbgMm6OBlGL5l6FQdeUcidqtuWGLLdPIS4GfUSPdxLeTUoU1VlD0MKMD32i2
+	ltwusmhzNZ8fxL7NZIbwwBslUN87SWLQG5ozF6KVigEJGxM+qIhwWW7TaHPRkivDxkU+iAuguVm
+	hKTyXWD06LBYtDVbfrreU+TWJPtcsqPl30TeLXt1J/P38IQWIQbToFOYmqsbASlIR+mG8ioFmfH
+	yxZH+tEGdFEIBOvMuh2LE5BEPH6BKt3yH984VoDzowGZWFyNSwQ1eultS+fobB6WEYS4oVzzOLl
+	Z6Xe6rT9ijmnqcHhoIKHhb763GlgOmDVqbXt0KAK+yn5ZXf/GIjiZjsXx4JEQOuJXzRgWcrtzna
+	FnbZp/pBAyuJ7wM28GqwMF3wRp97exMbDwFzjf6j46lFe1XQpa5JvNCG0AFOX8=
+X-Received: by 2002:a5d:584f:0:b0:4b9:8ac3:f5fa with SMTP id ffacd0b85a97d-4b98ac3f6d5mr36193133f8f.48.1796063885441;
+        Mon, 30 Nov 2026 10:38:05 -0800 (PST)
 Received: from jernej-laptop.localnet (77-38-7-250.dynamic.telemach.net. [77.38.7.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab9cf005f2sm55307773f8f.45.2026.11.30.10.34.40
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bc8ce06sm63260587f8f.47.2026.11.30.10.38.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 10:34:40 -0800 (PST)
+        Mon, 30 Nov 2026 10:38:05 -0800 (PST)
 From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: sboyd@kernel.org, Pengpeng Hou <hppiscas@163.com>
-Cc: bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, wens@kernel.org,
- samuel@sholland.org, linux-clk@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- linux-kernel@vger.kernel.org, hppiscas@163.com
-Subject: Re: [PATCH] clk: sunxi-ng: r40: select REGMAP_MMIO
-Date: Mon, 30 Nov 2026 19:34:39 +0100
-Message-ID: <E9sceydKQmmEBvRPbNattg@gmail.com>
-In-Reply-To: <20261130132638.83998-1-hppiscas@163.com>
-References: <20261130132638.83998-1-hppiscas@163.com>
+To: Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
+ linux-sunxi@lists.linux.dev
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Maxime Ripard <mripard@kernel.org>,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Zunyi Hu <roberhu001@163.com>, Zunyi Hu <roberhu001@163.com>
+Subject: Re: [PATCH 1/2] dt-bindings: arm: sunxi: Add AiLian MR-DHV3 board
+Date: Mon, 30 Nov 2026 19:38:04 +0100
+Message-ID: <quIurHd-R0WRtNR-ot2NWA@gmail.com>
+In-Reply-To: <20261129172027.2410-2-roberhu001@163.com>
+References: <20261129172027.2410-2-roberhu001@163.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -105,53 +107,55 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
 
-Dne ponedeljek, 30. november 2026 ob 14:26:38 Srednjeevropski standardni =
-=C4=8Das je Pengpeng Hou napisal(a):
-> ccu-sun8i-r40.c initializes an MMIO regmap using
-> devm_regmap_init_mmio(), but SUN8I_R40_CCU does not select
-> REGMAP_MMIO. The driver can therefore be enabled without the
-> required register-transport implementation and fail to build.
->=20
-> Select REGMAP_MMIO so the backend is enabled at the linkage level
-> required by this consumer, rather than relying on another driver to
-> pull it in.
+Dne nedelja, 29. november 2026 ob 18:20:26 Srednjeevropski standardni =C4=
+=8Das je Zunyi Hu napisal(a):
+> Add the ailian vendor prefix and document the MR-DHV3 V1.0 board
+> compatible string.
 
-This sentence is a bit convoluted, "Select REGMAP_MMIO instead of
-relying on other drivers to enable it." would be enough. Not worth a
-respin on its own though.
-
-Reviewed-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+Before going into review, where can I find any info regarding this
+board? Google doesn't find anything.
 
 Best regards,
 Jernej
 
 >=20
-> The issue was found by our static-analysis tool and manually reviewed.
->=20
-> Fixes: 17de4c857b1f ("clk: sunxi-ng: r40: export a regmap to access the G=
-MAC register")
-> Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+> Signed-off-by: Zunyi Hu <roberhu001@163.com>
 > ---
-> AI assistance: gpt 5 (patch preparation and review).
+>  Documentation/devicetree/bindings/arm/sunxi.yaml       | 5 +++++
+>  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+>  2 files changed, 7 insertions(+)
 >=20
->  drivers/clk/sunxi-ng/Kconfig | 1 +
->  1 file changed, 1 insertion(+)
->=20
-> diff --git a/drivers/clk/sunxi-ng/Kconfig b/drivers/clk/sunxi-ng/Kconfig
-> index 6af2d02..82e7322 100644
-> --- a/drivers/clk/sunxi-ng/Kconfig
-> +++ b/drivers/clk/sunxi-ng/Kconfig
-> @@ -122,6 +122,7 @@ config SUN8I_R40_CCU
->  	tristate "Support for the Allwinner R40 CCU"
->  	default ARCH_SUNXI
->  	depends on MACH_SUN8I || COMPILE_TEST
-> +	select REGMAP_MMIO
+> diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Documenta=
+tion/devicetree/bindings/arm/sunxi.yaml
+> index 28437c47ac01..f91c7f6159f0 100644
+> --- a/Documentation/devicetree/bindings/arm/sunxi.yaml
+> +++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
+> @@ -579,6 +579,11 @@ properties:
+>            - const: allwinner,mk808c
+>            - const: allwinner,sun7i-a20
 > =20
->  config SUN9I_A80_CCU
->  	tristate "Support for the Allwinner A80 CCU"
->=20
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
->=20
+> +      - description: MR-DHV3 V1.0
+> +        items:
+> +          - const: ailian,mr-dhv3
+> +          - const: allwinner,sun8i-v3s
+> +
+>        - description: MSI Primo81 Tablet
+>          items:
+>            - const: msi,primo81
+> diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Doc=
+umentation/devicetree/bindings/vendor-prefixes.yaml
+> index 5471a06f93f1..80315fd860b9 100644
+> --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
+> +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+> @@ -76,6 +76,8 @@ patternProperties:
+>      description: Aeroflex Gaisler AB
+>    "^aesop,.*":
+>      description: AESOP Embedded Forum
+> +  "^ailian,.*":
+> +    description: AiLian
+>    "^airoha,.*":
+>      description: Airoha
+>    "^al,.*":
 >=20
 
 
