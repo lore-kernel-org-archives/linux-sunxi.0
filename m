@@ -1,44 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796026362;
-	b=PVzgM+lN0QWV220cGLXWvthDbtD4+2djNBAPgN7OyY9P5sf6BQj8xCnd7lNX2VN2eueD
-	 ym48LsVC1sKMX6fxk8PvULVLtvMo0OAZhm5ik/RMdioCXA/XtCC3QrLstzHCaFi/ImUkY
-	 mI312vS4E8gOuH1XkjjjJEwn5o9g3t0FnfgZZQYSrIEdm8KlVaoF0yiJv7w2q9znE8LfY
-	 2PVeRObUpzqL1pK3G3QajlS4CVFGr/0bY/vvWxSKlZ40HeYJExDN1CAxsRUaVtNF9WJbG
-	 TUKtNpMqv1WzEcTQdvjx9MmeC0NH3h7Zrj19++tR7HSITwzP/lRhD3hP6fLxy4lyzfw==
+	t=1796027932;
+	b=DQLv6uU7uIWj2it31gvfJGK/YVDSc/3TH1k26xNFsJ+bKEM5No0hVjtoOs1s6B3upb05
+	 s9gqX3MUr8QKjqf+p/fGC80WvG0nwuiM8EAIVtG2HgYdZdCPCKl9Gfx1/m2z5SGax2dCY
+	 0Csj+xqqPPxn7+ld4tVvMMJC60alEQFSdf37GF00n5cLuggw0nOaPob0/2p2Jsr6ttgtj
+	 +uDMprq6ixVhGWtKEbhjMhWsqpPLzkbj+uvL/RRCaqcqbNx9HgURfE91eoEJ/Wc1X3rv7
+	 k1AiLeUskFQXtfad/X7XQMcQODzzrmaFAIx/0QwsZd3qwX8tjK+4NMTsaTOUNNqyFHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026362;
-	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:
-	 Subject:Cc:From:To:X-Mailer:References:In-Reply-To;
-	bh=O39ZKpbFj3O0eqYOJQi5U9Ldrc4sdVwXOprFVcwRYpA=;
-	b=yWh+JZcIIEMm7eKvy2W6343VElQ3ToDP9t0a4QqwhqRVq9g8a+lqWHjUp2M5h5ePloum
-	 EL2RRLEyoifinIaLxXftu0nd+fLY+shGlGyEoBEQmXlKeHFRzcYmwKqnLAYdvhLTb3sM8
-	 /qG9G8C9+2tQAc4Sc9taaeuV5/drwmfN78CIZyhQl2fAcpqCDFVR4Z3FJfjk/uwDJj87b
-	 E5OtsH0Utsp3lJjF1lTv22Bz+T5eIY98amcU4x4TXoC3VUfh7vFbTJy2XAPpoXPEYAoqx
-	 YwdCmwhhlFdggYdSiJkkCz9tdTbiRaDGcADh03pbzNpJps5rOdxsMnfpMElEErvD6JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796027932;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=M3wmQX6W3ggklxeQaCZJI+Vm2y+X3346jIWkmnUtM7A=;
+	b=FbatR1trvbDLxw/KFz9Jk9JGcj2+zkeMmi5Tdf0xhUIIEUx+tTj00RTM97sWinwjxkCb
+	 vqcmFcYFpncCqPjWhh+MprT0QCFfHksNMxP6kOsBoDX2nR4q/PuQzT8MYkTtI4cxD85oX
+	 vG7LYT31eH1MHiotElN6+ZNnhebuqXm8MFczJCliDHBd1nu8Sut/7/IMjSIk8k7pKoZxe
+	 6RboKXyNc3/mjsqedcGo9yj0Ru9ZGwIrBAXDY5ygFVHstSYpzVhAja93egEzDqNV+6DqZ
+	 uL74ZqALcShhdR+VMSoryvby+kQ/CJt4jEIWZRyQVGiWQx2jPm8eucI1kUphbnAvHTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kucoXTY8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3AA8D606A31C;
-	Mon, 30 Nov 2026 08:12:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kucoXTY8
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3960E1F00897;
-	Mon, 30 Nov 2026 08:12:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796026361;
-	bh=O39ZKpbFj3O0eqYOJQi5U9Ldrc4sdVwXOprFVcwRYpA=;
-	h=Date:Subject:Cc:From:To:References:In-Reply-To;
-	b=kucoXTY8hsfY+/VFMyKkA3PHBCnYyUvklRx5qoQTmH/cs3pizHHRab1o11Z3xfOJi
-	 f4I/QX2UXbAojqBtQQXMumpCadXkspkhAz1ceBuM5iM7Z8MTJ2Is2hR0h+hEgTayqG
-	 ixBn9G3e6H+I0QftNuMhcpUFNG/QfiHOfjqfUkKlukY/xiPKPzTdH0VcUwrTmqHVIf
-	 F+0CFtIcO15xAkhJpBex53XF6m6lSvgQx2GkhFe5sZuJQKtaTEzwUkbswneoP+gSfH
-	 YJjuUrA6QDFHQpAf240aGTdw8dAqOX0nkLU3PZCCTgIRJaZUufK3KVa6pg5kMupCZ0
-	 P/2wlTl5psrJg==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C9E8606A320
+	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 08:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C9E8606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b51a9606e8so2469104a91.3
+        for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 00:38:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796027925; x=1796632725; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=M3wmQX6W3ggklxeQaCZJI+Vm2y+X3346jIWkmnUtM7A=;
+        b=lZ+5HC1y0nd39/JeGNkIXo7XvuVas81ji3pYHN2A4ZSD00MdW8HesKG3uMHi5xscrY
+         r6Wu9KjQHuhuFydv4O2UFIt+KHZtN+XVQXLNJVQzSHqTJQQkNSJ/cI99dJhl1bhCc9TN
+         TqWaG5t8+KV+GfnpAAFHFmnCmPM/PfMYfAwj0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796027925; x=1796632725;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M3wmQX6W3ggklxeQaCZJI+Vm2y+X3346jIWkmnUtM7A=;
+        b=nBSMBPcvfW4kAp5UC68aenztV4uSs/uMZ3mnE55vX7HO7DL3BAyNgL4lxJo/3dvOvf
+         W13ABw0a4oIkJ/aDQna/GxOIRkxDQRG0Ras+xAibn6Ls8HK9rZNMoz86N/mINzNBd0R9
+         0gAfgTUNdsG9owrcaBToN16+PfjkqOO1jHJhedr7V9y+iNDeDiA8U58lnLtFjE3lxoi2
+         59+ZGGv5JZvjdym2R3z0Z0srYb89dhvA4rQiPdo4gcSVL8R/68nxNyFaWFgCudjldoda
+         GO3qa0nmQmZPrcskKKyTg32wP5mHDADmdlvKdnvzi/wPtundi7H7Q2k0D4sU86j0Pc4Q
+         KB2Q==
+X-Forwarded-Encrypted: i=1; AL+hErF+l+wKeHKStXv3RzptPLGM0srWwsniup3V9gxiTjTDxkoD/d3T7yGhqCLpkUxkXBuPMSeXUkRpt7CHQA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/k8+OLDl9q9athO+103yZ32sEdyXQhIlnejtLoTOtu4wnc5H+Y
+	yxXrvdSZ7INtr43WQESp9hsuUSbHJiO3AoaZ9uNIXfDmy+FaJB+Z0msIGEgWrnWxIw==
+X-Gm-Gg: AZFdTZfyuXnxTM916Y1Q2QNv5PIv8aPAswC3vW3z1P5G5Fel9aXKmd9yE1bAS39saKq
+	U18mi7Mq+G3YUAZ4kb5ezCiAigor7zluZqKru7H1DFKb2B3cCcZVcHg4N3F0pYs2SM+qCEgU3pd
+	zrITC2B56i/gE3ojkz1yhZfZvuO+QzcMuYndAgfB9+eqTLHM3HaxAcnQ5mH4TN3ZUGrJ3yIqvIE
+	csECtH0pwUZmE4YkwKQjr2tUMzGhM9sJOHKgn7C9UQKuRVUghAx7SfKyEKU4fgrgKs6Krg7xFBt
+	oM44mRFm52Bjs4bih9Nz/Yo5Ec7LSa1AYSI9rnz/gGik2Et2I+WJxI4JhlRwfwkvSd7eiA9no76
+	nWPwGIRH/M+jlska2cjckyYN/xMYRVcKjKhEKyWMPkVJ/p83SWfEStBq6YqPDS6txIv8ZYuMofk
+	gZ2FeMUxtOIN3668iN0vyanAnzUjM+4KoT32iykf1CrX3Eo6oucpGrj+H2KXExoPayT6kwsl7pD
+	iROZeXnv1brwmszV6TyMUVNeTY6EQYZLHw4pza2tE2AOGccWDHueoa27swJcVKmCvSE3Y9TE+gD
+	sBKhggcEpW+oxSsdRu3iH//axodUJVKYERqFoUYYmht1IfD4dM6yG+CFNUM=
+X-Received: by 2002:a17:90a:ec88:b0:3b4:127a:2bb9 with SMTP id 98e67ed59e1d1-3b41c8d9275mr32150891a91.13.1796027925630;
+        Mon, 30 Nov 2026 00:38:45 -0800 (PST)
+Received: from localhost ([2a00:79e0:203d:7:243f:5342:2e7:954e])
+        by smtp.gmail.com with UTF8SMTPSA id 41be03b00d2f7-cde6cfebdbasm17436353a12.13.2026.11.30.00.38.42
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Nov 2026 00:38:45 -0800 (PST)
+From: Chen-Yu Tsai <wenst@chromium.org>
+To: Liu Ying <victor.liu@nxp.com>, 
+ Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>, 
+ Lucas Stach <l.stach@pengutronix.de>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Chen-Yu Tsai <wenst@chromium.org>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ linux-sunxi@lists.linux.dev, imx@lists.linux.dev, 
+ dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20260916033327.3054126-1-wenst@chromium.org>
+References: <20260916033327.3054126-1-wenst@chromium.org>
+Subject: Re: [PATCH RFT v2 0/5] drm: Add and use
+ drm_fb_dma_get_gem_clipped_addr() helper
+Message-Id: <179602792025.2912928.9665601046842881869.b4-ty@chromium.org>
+Date: Mon, 30 Nov 2026 16:38:40 +0800
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -47,99 +99,38 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Mon, 30 Nov 2026 09:12:37 +0100
-Message-Id: <DN8E7IDQ3FMA.C1F6Q88WCQJV@kernel.org>
-Subject: Re: [PATCH 02/10] mtd: spi-nor: Use named initializers for
- spi_device_id
-Cc: <linux-mtd@lists.infradead.org>, <linux-arm-kernel@lists.infradead.org>,
- <linuxppc-dev@lists.ozlabs.org>, <imx@lists.linux.dev>,
- <linux-mips@vger.kernel.org>, <linux-amlogic@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <linux-arm-msm@vger.kernel.org>, <linux-rockchip@lists.infradead.org>,
- <linux-stm32@st-md-mailman.stormreply.com>, <linux-sunxi@lists.linux.dev>,
- <linux-tegra@vger.kernel.org>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
- <u.kleine-koenig@baylibre.com>
-From: "Michael Walle" <mwalle@kernel.org>
-To: "Pawel Zalewski" <pzalewski@thegoodpenguin.co.uk>, "Miquel Raynal"
- <miquel.raynal@bootlin.com>, "Richard Weinberger" <richard@nod.at>,
- "Vignesh Raghavendra" <vigneshr@ti.com>, "Pratyush Yadav"
- <pratyush@kernel.org>, "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,
- "Vladimir Zapolskiy" <vz@mleia.com>, "Robert Jarzmik"
- <robert.jarzmik@free.fr>, "Alexander Usyskin"
- <alexander.usyskin@intel.com>, "Joern Engel" <joern@lazybastard.org>,
- "Madhavan Srinivasan" <maddy@linux.ibm.com>, "Michael Ellerman"
- <mpe@ellerman.id.au>, "Nicholas Piggin" <npiggin@gmail.com>, "Christophe
- Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
- <ritesh.list@gmail.com>, "Shrikanth Hegde" <sshegde@linux.ibm.com>, "Michal
- Simek" <michal.simek@amd.com>, "Nicolas Ferre"
- <nicolas.ferre@microchip.com>, "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>, "Brian Norris" <computersforpeace@gmail.com>,
- "Kamal Dasu" <kamal.dasu@broadcom.com>, "Broadcom internal kernel review
- list" <bcm-kernel-feedback-list@broadcom.com>, "William Zhang"
- <william.zhang@broadcom.com>, "Anand Gore" <anand.gore@broadcom.com>,
- "Kursad Oney" <kursad.oney@broadcom.com>, "Florian Fainelli"
- <florian.fainelli@broadcom.com>, =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?=
- <rafal@milecki.pl>, "Ray Jui" <rjui@broadcom.com>, "Scott Branden"
- <sbranden@broadcom.com>, "Han Xu" <han.xu@nxp.com>, "Paul Cercueil"
- <paul@crapouillou.net>, "Harvey Hunt" <harveyhuntnexus@gmail.com>, "Keguang
- Zhang" <keguang.zhang@gmail.com>, "Piotr Wojtaszczyk"
- <piotr.wojtaszczyk@timesys.com>, "Liang Yang" <liang.yang@amlogic.com>,
- "Neil Armstrong" <neil.armstrong@linaro.org>, "Kevin Hilman"
- <khilman@baylibre.com>, "Jerome Brunet" <jbrunet@baylibre.com>, "Martin
- Blumenstingl" <martin.blumenstingl@googlemail.com>, "Matthias Brugger"
- <matthias.bgg@gmail.com>, "AngeloGioacchino Del Regno"
- <angelogioacchino.delregno@collabora.com>, "Frank Li" <Frank.Li@nxp.com>,
- "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix Kernel Team"
- <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>, "Manivannan
- Sadhasivam" <mani@kernel.org>, "Heiko Stuebner" <heiko@sntech.de>, "Maxime
- Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>, "Chen-Yu Tsai" <wens@kernel.org>, "Jernej
- Skrabec" <jernej.skrabec@gmail.com>, "Samuel Holland"
- <samuel@sholland.org>, "Stefan Agner" <stefan@agner.ch>, "Lucas Stach"
- <dev@lynxeye.de>, "Thierry Reding" <thierry.reding@kernel.org>, "Jonathan
- Hunter" <jonathanh@nvidia.com>, "Jacky Huang" <ychuang3@nuvoton.com>,
- "Shan-Chun Hung" <schung@nuvoton.com>, "Tudor Ambarus"
- <tudor.ambarus@linaro.org>, "Linus Walleij" <linusw@kernel.org>, "Kyungmin
- Park" <kyungmin.park@samsung.com>
-X-Mailer: aerc 0.20.0
-References: <20261125-acpi-mtd-v1-0-42ad2f645bee@thegoodpenguin.co.uk>
- <20261125-acpi-mtd-v1-2-42ad2f645bee@thegoodpenguin.co.uk>
-In-Reply-To: <20261125-acpi-mtd-v1-2-42ad2f645bee@thegoodpenguin.co.uk>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.14.3
 
---cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+On Wed, 16 Sep 2026 11:33:21 +0800, Chen-Yu Tsai wrote:
+> This is v2 of my drm_fb_dma_get_gem_clipped_addr() series.
+> 
+> Changes since v1:
+> - Add and use new drm_framebuffer_get_block_offset() helper (Thomas)
+> 
+> 
+> This series adds a helper to retrieve the buffer starting address of a
+> "clipped" framebuffer. This contrasts with drm_fb_dma_get_gem_addr(),
+> which gives the address of the full buffer.
+> 
+> [...]
 
-On Wed Nov 25, 2026 at 5:28 PM CET, Pawel Zalewski wrote:
-> Use a designated initializer for the spi_device_id fields which makes the
-> code more readable and consistent with how lists are initialized in the
-> rest of the kernel code base.
->
-> Put every list item on a new line and unify the list terminator to have
-> a single space between the brackets and no trailing comma.
+Applied to drm-misc-next in drm-misc, thanks!
 
-Honestly, this is old legacy code and it's not expected that there
-will be any new entries. And I'm not sure this improves readability.
-Since they don't use the data pointers, this is not really needed
-for the conversion, correct?
+[1/5] drm: Split framebuffer pixel offset calculation from drm_fb_dma_get_gem_addr()
+      commit: cb35769bb8a68c360f4d4be4055410f44321066e
+[2/5] drm/fb-dma-helper: Add drm_fb_dma_get_gem_clipped_addr()
+      commit: bd97c3c02f8255ae8fa8383228da8804240bfa2e
+[3/5] drm/sun4i: layers: Fix VI buffer address for clipped offsets
+      commit: a3146757147e62a0385ec22d3b9006a46f9d888a
+[4/5] drm/imx/dc: plane: Switch to drm_fb_dma_get_gem_clipped_addr()
+      (no commit info)
+[5/5] drm/imx/dcss: plane: Switch to drm_fb_dma_get_gem_clipped_addr()
+      (no commit info)
 
--michael
+Best regards,
+-- 
+Chen-Yu Tsai <wenst@chromium.org>
 
---cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCaw0v9hIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/ikCwF/Qlkl1ihgjOQMaGJ59Z/918P8NrFzf02y
-+HtYgmkhg4fOhH/94WCjzPbV+YBKPjGhAYDN36VLSr1oRZtoRbNC9E6fda7Zvwoe
-R81eL27PB2EvKI3lJKaMPuXwnt4m/lp2Zk8=
-=CKVS
------END PGP SIGNATURE-----
-
---cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68--
