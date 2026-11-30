@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796079274;
-	b=IhVFQR49hIIbjpn6apxPeVBh3Z9qYqnU8hxwrTX3MCyXzGvysLWx88+KK4L5jgQEvDcR
-	 sPluOXtlLnXVdlvYfPpdn5ib6nQKkb5/p2ojcpVF/FRgT1RXmjBfRF/cVJqJ/W+Fb1saa
-	 T2GTMbsQ8WE1MisDsIJR7LqWGnvjacIqykj7D4AJzOVI3FXQbhVGH/Jvjf1pC8iSvfO3k
-	 Fm/Du+b07B++CIQvyjlU0KQs30Ab0BwolrsFZLXnjFmaDietdcv4SlD91lwCPZnIgOx/N
-	 /dgib13qAgdrNWCZ0yu4JvOQXJSSXHsvmsotpXxLfE7Pbd6yY0PEHqKbPXm3JNfOPQg==
+	t=1796080075;
+	b=ijdxTzstR8J98ftZuONX8uDeqzSk5SSceO5S6085YgIOp1mG2slrICQx4pPsqdnjuKzV
+	 ha7Ag57UnSJJyK2uvjHLNht+jZPaXn3cjwJHpiwOlw5ZOxclaL0Lx0XhAg70T1LLigdfr
+	 Uxv1wBk79IHqkG4JKtUU+Le0fTZKUxqTZgYssJvEqkaaqIp7gWeC28X+PDil3ryT/0PmM
+	 kEPBeOBktDkuCNuDjVvIjkB3hBXo7efR9Z1cEHOsBg6rGXuz/ynuNacB65yzI5kuOBMOz
+	 h9cqL65zwxn7w5R0Q8zJ6SkiBGwTrtxXs5YhOFZEJrZqHFxoCkp2xoMvillVXLQECyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796079274;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=cmHlKAUkq1WYBYUGRIowpJhABA5ObAwW952ix0epN/E=;
-	b=5kMPcGn/RhhIEDXbF7/W/u74H3nxr6m4z5SLeCLPY0Y3Ga4czv93tEIPUZlxMeUsyCza
-	 vQhhMA6Tv+I2Z8xEfieFYIdS7oMUnSatRMd64xCyQb0do5v8jeMfTuOYA5ZN9OVe1Vvye
-	 yjviscJ6X1zbK/egb2E7PSZ4FAHsV8wPQxyBdKtmIMHARDggq6tERD+PITuMkkJkFLJF6
-	 MtI78iP/sjEpeLv280tWAf5IHIJqa7Zsaag7p2LPhcxUqwTfTeQu+TFEK2zYN7NyPT6/J
-	 X31Yjf19+07vp36/tv6Sx6aH1v1LlJ3VmGj7uJwnlpqyWE+XdWsLXhvdpX1QFbUPzBg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796080075;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=c1mIpYdfKawDaTvkXH/PLlChfmfNXCgtmMW1R8/Av00=;
+	b=MORSEziufspOpQP09dAoS8GUaN3UKsB1ZNBTp7tpWDpXoKh+nNz0Zq+7bXsa+rj4PUJG
+	 MmT5wW7opFOZyJtGqG9wJMJrnacEpPRtJb7lRXNaCyRAHXbgDBTbjEo2gtxDFwK0QeqHZ
+	 rvPtq1qrljSZLnxCWHf+ZnyD+uyI/GQ5kjhkzfqUI6Id6wwgAV4rOSLGbd7C7pEmpKbM5
+	 eJX5Yq0JBI/I/T0f5yK63cBEt6mc10hBF0YyBjYdhGJh+wkzgkQC2EVcF36fHgqB6nKrx
+	 0geNwmX2H8M2UtF2Lp2tdOgAd9w+Wr0AfalHbg77U7nAOZlKU2KOEBOfXLU8e7n+5Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D4fKIVsK;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ZfvImNRt;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 701B3606A332
-	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 22:54:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 701B3606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E770D606A320
+	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 23:07:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E770D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D4fKIVsK
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38355b03cb8so10175854eec.0
-        for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 14:54:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796079274; x=1796684074; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cmHlKAUkq1WYBYUGRIowpJhABA5ObAwW952ix0epN/E=;
-        b=D4fKIVsKK0HwP+BUIPukaCzFf781szQCSLPBSjY26bfGDJvwoQNAF23WFjIfkeyUHz
-         qLo46KLKMCcF6vj5FDE8kFboQGdMEjjdL/vI6Snr3kGBLDiUJ285uCabuUbolKeihQzR
-         wN67AixctcRX4z7UfBrtZN1mUHgHMBez8cr5SWO0bB/c6u5b8Go5+OszzxP/BCdyFUI6
-         QIk+4rgz2SOm+vr3p9P8wPuYYOZAJOu6Zc3dB7xjWpF7b0iTLeR4ts82snwSpZJ1ZJ6c
-         3aO3uDe1782gP8m9N+Y4RsmuiM2I/qP5ggfYIHz8TsVqBa5f63dncNOUxCfNStsvhYu1
-         6Z5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079274; x=1796684074;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cmHlKAUkq1WYBYUGRIowpJhABA5ObAwW952ix0epN/E=;
-        b=1YQd1GzhnLIEb023YJ14NcyFK5CjUv5LQaqPZA+V9IHuzV9tPLbBOmM4KbNuvAPLm3
-         A4IU3n7xc9zCVfHmG7mtXNFLomTlLAFnfCW8lpLxUCTJxdQwjT/OD21x0fQYSWFVcGk6
-         75Ruus5X6IGuh4uYrVr5AzjlS/J4jFgKrwumI8QXj12ft4qnJZYG67T/zi1WXV4NWqph
-         CETr8AmVd/0EBJzLdpByIVNBQT7EnRPXcL2tinkY4iPY8NWwhZUdn1Pbt/YPuBITB+eh
-         QMQKnMepdPb6IYKAPGdw4OM7aGCw6hBJ4aeOa4TFP7bsyryqXiXJryl+WyCs1ZNAIS3n
-         IBtw==
-X-Forwarded-Encrypted: i=1; AL+hErH/we2k8cbAP5kNe+0pUQlgA9Aep9R6U84jqM9+a4n7n/GTu7sDVnG3EEvim9dbyaTuSzkD5OW21l+o+g==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9ysQpzN2Pnco9xfPj0Qp1VOtP+nZnzWi3xkhCmVwnxqnMWLGbm
-	2Gddnr1lY5/GlMDhrvV4dH2bFiJDf3t0Cnq73gSXgMhiWKbX0PBPUm2dfcMKJO0prRtg185KF0r
-	c+2fx5Xp8Ww==
-X-Received: from dybsl8.prod.google.com ([2002:a05:7301:7308:b0:379:1aaf:7a27])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:65cb:b0:386:b12f:c693
- with SMTP id 5a478bee46e88-386b12fcaabmr22455176eec.39.1796079273373; Mon, 30
- Nov 2026 14:54:33 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:54:17 -0800
-In-Reply-To: <20261130225428.99361-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ZfvImNRt
+Received: from hawking.lan (ntp.lan [10.0.1.1])
+	by www.nmnhosting.com (Postfix) with ESMTPSA id 405AB4015C;
+	Tue,  1 Dec 2026 10:07:49 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796080069;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=c1mIpYdfKawDaTvkXH/PLlChfmfNXCgtmMW1R8/Av00=;
+	b=ZfvImNRtip2nuZWY2PNq6DxrQ9NZVUCipz2XCJF77EyuDwpg6boRGu48z2iB7SJDpi6JwQ
+	XHBzsZSx1d7FdNNnAQK3JF2RAJekbVkSzIK74wWCiCW70CMjNdO3LzQ0Uk/pmneuzDPuby
+	dT/ADBtxvlWxeXyAfM2m5Y0jye7ifVQMoCZ1Xj5cVhHeRiccJ8dQqNo5fFao1WMf7K6NIq
+	ha64JIHUBPGmA2mKHHeoFfrsmMPzniRbLhqnB9yvL2BW153qQHkbF6im0L/WBfvF8u4DZ6
+	x5vUHs6mTmsMx+hDNzxaUKPmSsKpGfcWQ3yx6fZZd2w4vQRjOB6cPpLveuDDyw==
+Message-ID: <9b3dc660c6848fff732409000070a22643a5a593.camel@d-silva.org>
+Subject: Re: [PATCH v2 1/9] dt-bindings: phy: allwinner,sun50i-a64-usb-phy:
+ Add Allwinner A733
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>,  Manivannan Sadhasivam	 <mani@kernel.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman	
+ <gregkh@linuxfoundation.org>, Alan Stern <stern@rowland.harvard.edu>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland	 <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
+ Andre Przywara	 <andre.przywara@arm.com>, Daniel Golle
+ <daniel@makrotopia.org>, Enzo Adriano	 <enzo.adriano.code@gmail.com>,
+ linux-phy@lists.infradead.org, 	devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, 	linux-sunxi@lists.linux.dev,
+ linux-usb@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 10:07:49 +1100
+In-Reply-To: <20261130112408.47846-1-vinicius.eduardo.pedrosa@gmail.com>
+References: <20261130011623.3475209-1-alastair@d-silva.org>
+	 <20261130011623.3475209-2-alastair@d-silva.org>
+	 <20261130112408.47846-1-vinicius.eduardo.pedrosa@gmail.com>
+Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
+ keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
+ VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
+ Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
+ KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
+ muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
+ fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
+ 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
+ QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
+ duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
+ KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
+ EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
+ DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
+ ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
+ N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
+ ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
+ MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
+ hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
+ SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
+ 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
+ uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
+ mPNRYYcR0u2mNy1EJII04w==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -78,50 +103,59 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261130225428.99361-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130225428.99361-2-irogers@google.com>
-Subject: [PATCH 01/10] phy: allwinner: phy-sun6i-mipi-dphy: Set .owner = THIS_MODULE
-From: Ian Rogers <irogers@google.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Nathan Chancellor <nathan@kernel.org>, linux-phy@lists.infradead.org, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, 
-	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
-	Paul Kocialkowski <paul.kocialkowski@bootlin.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
 
-phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
-the PHY provider module while the PHY is in use, and of_phy_put() calls
-module_put(phy->ops->owner). Because phy->ops is const struct phy_ops *,
-phy_create() cannot populate ops->owner at runtime, and
-try_module_get(NULL) returns true without incrementing the module
-reference count.
 
-Set .owner = THIS_MODULE in sun6i_dphy_ops, found with Clang's
-require_explicit_initialization attribute.
+On Mon, 2026-11-30 at 08:24 -0300, Vinicius Pedrosa wrote:
+> Hi Alastair,
+>=20
+> On Mon, 30 Nov 2026 12:16:15 +1100, Alastair D'Silva <alastair@d-silva.or=
+g> wrote:
+> > The A733 USB PHY requires the OTG/PHY register bus clock (bus) in addit=
+ion
+> > to the two PHY reference clocks.
+>=20
+> My A733 PHY binding v2 [1] already adds this compatible with the D1
+> fallback, and Krzysztof acked it. Your patch adds the same compatible
+> without the fallback and requires a third clock.
+>=20
+> On my Cubie A7Z, USB1 enumerated at high speed with no bus clock
+> specified in the PHY node. I haven't checked whether CLK_BUS_OTG was
+> left enabled by firmware, so this doesn't establish that the clock
+> is unnecessary.
+>=20
+> Is there a manual reference or a test showing that the PHY needs
+> this clock explicitly? Could we keep the D1 fallback when combining
+> the binding changes, if it's still appropriate?
+>=20
+> [1] https://lore.kernel.org/r/20261116105544.669029-2-vinicius.eduardo.pe=
+drosa@gmail.com
+>=20
+> Thanks,
+> Vinicius
 
-Fixes: bb3b6fcb6849 ("sun6i: dsi: Convert to generic phy handling")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- drivers/phy/allwinner/phy-sun6i-mipi-dphy.c | 1 +
- 1 file changed, 1 insertion(+)
+Hi Vinicius,
 
-diff --git a/drivers/phy/allwinner/phy-sun6i-mipi-dphy.c b/drivers/phy/allwinner/phy-sun6i-mipi-dphy.c
-index e5a9aa3f4aac..663b3d4d295b 100644
---- a/drivers/phy/allwinner/phy-sun6i-mipi-dphy.c
-+++ b/drivers/phy/allwinner/phy-sun6i-mipi-dphy.c
-@@ -535,6 +535,7 @@ static const struct phy_ops sun6i_dphy_ops = {
- 	.power_off	= sun6i_dphy_power_off,
- 	.init		= sun6i_dphy_init,
- 	.exit		= sun6i_dphy_exit,
-+	.owner		= THIS_MODULE,
- };
- 
- static const struct regmap_config sun6i_dphy_regmap_config = {
--- 
-2.56.1.839.g22a8290db9-goog
+Thanks for pointing out your v2 series. I tested `CLK_BUS_OTG` gating on
+an OrangePi 4 Pro via `/dev/mem` (`0x02003304 BIT(8)`):
 
+- With `CLK_BUS_OTG =3D 0`: `phy_ctrl` (`0x04100400`) and `phy_ctl`
+  (`0x04100410`) read `0x0` and writes are dropped. `pmu1` (`0x04200800`)
+  is unaffected.
+- With `CLK_BUS_OTG =3D 1` (even with `RST_BUS_OTG =3D 0`): `phy_ctrl` read=
+s
+  `0x40000000`, `phy_ctl` reads `0x00034818`, and writes succeed.
+
+I also booted your v2 series on the OrangePi 4 Pro without
+`clk_ignore_unused`: `bus-otg` stayed gated off (`enable_cnt =3D 0`) and
+the onboard USB 2.0 hub on USB1 enumerated at 480 Mbps.
+
+I will rebase v3 on your v2 binding and keep the `sun20i-d1-usb-phy`
+fallback. Since none of the four A733 boards enable USB0, we can leave
+`CLK_BUS_OTG` for when PHY0/USB0 is used.
+
+Regards,
+Alastair
+
+--=20
+Alastair D'Silva
