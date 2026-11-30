@@ -1,58 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796078216;
-	b=YZHXTzI823d5qfCCn4k6+PQbhi/ddT3Uqb5KKfMDvAFG+LnnA5N2vPqJN58QtiERH0EG
-	 r+2iBD9N5k5YsCv7ECD5xh1BhKD7qfjY7hpOtWNusXjdj+reAwuvv1ajYki7LfBddUs2k
-	 C+q+OSX9TBg5+4mmau0t057l0X8NfMUt21+iNEhCi6aI+8r3pi/MUyQ9HhvBtm0xtQ9Hp
-	 adc06kMWdwlHWzGtzdFJ5sBU89qothX3L31Utu81ooEaNAwKURMfqS+6oJJ4KCDpCZ6Cz
-	 ljWG5B9I5J/BeIwyADlnFISTPn8YpJWFxADxAPhN74HLi2r0eYIf3DM8TfM9vqOO4yg==
+	t=1796079274;
+	b=IhVFQR49hIIbjpn6apxPeVBh3Z9qYqnU8hxwrTX3MCyXzGvysLWx88+KK4L5jgQEvDcR
+	 sPluOXtlLnXVdlvYfPpdn5ib6nQKkb5/p2ojcpVF/FRgT1RXmjBfRF/cVJqJ/W+Fb1saa
+	 T2GTMbsQ8WE1MisDsIJR7LqWGnvjacIqykj7D4AJzOVI3FXQbhVGH/Jvjf1pC8iSvfO3k
+	 Fm/Du+b07B++CIQvyjlU0KQs30Ab0BwolrsFZLXnjFmaDietdcv4SlD91lwCPZnIgOx/N
+	 /dgib13qAgdrNWCZ0yu4JvOQXJSSXHsvmsotpXxLfE7Pbd6yY0PEHqKbPXm3JNfOPQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796078216;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=lLNkyttafVJwCghxtV9SBves2jAJQ0t/nqNJrspdGsY=;
-	b=j2j7uzow4zWKwhFFiUqbaOK3rbLXYa8kLmJRmGlS0wPSe27ALYnzJgGv/hCpWwJHS7OA
-	 SPDtrpZgWAqP5DATU8uA1iBsxjWavAojMS5aZB6qvQKulzwbUWXLpq38HSPvk8u9Gj86V
-	 xLj+kFHCcq1GhrcyiQfR2hpg1AxImsjxewuoli0YZoVnPciXCF44VnsdGhzfhkHpm9QQQ
-	 IJYl0m7QKNJ/NeLBc5sW9qgLpUzJ6cX9BUfIwHprDEwO+yMohEQCvFrsRamdZpLVSDiet
-	 v7uzew5/kzfrcEDmOtfXZ+z1IvRH8jqUh+FbrvyPnu8P6I5YeLZRh8Ks0Nn5YZDcm0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796079274;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=cmHlKAUkq1WYBYUGRIowpJhABA5ObAwW952ix0epN/E=;
+	b=5kMPcGn/RhhIEDXbF7/W/u74H3nxr6m4z5SLeCLPY0Y3Ga4czv93tEIPUZlxMeUsyCza
+	 vQhhMA6Tv+I2Z8xEfieFYIdS7oMUnSatRMd64xCyQb0do5v8jeMfTuOYA5ZN9OVe1Vvye
+	 yjviscJ6X1zbK/egb2E7PSZ4FAHsV8wPQxyBdKtmIMHARDggq6tERD+PITuMkkJkFLJF6
+	 MtI78iP/sjEpeLv280tWAf5IHIJqa7Zsaag7p2LPhcxUqwTfTeQu+TFEK2zYN7NyPT6/J
+	 X31Yjf19+07vp36/tv6Sx6aH1v1LlJ3VmGj7uJwnlpqyWE+XdWsLXhvdpX1QFbUPzBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="2XV/eqYz";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D4fKIVsK;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79FBA606A325
-	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 22:36:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79FBA606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 701B3606A332
+	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 22:54:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 701B3606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=2XV/eqYz
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id B83FDC2AC74;
-	Mon, 30 Nov 2026 22:37:02 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3D41C6007C;
-	Mon, 30 Nov 2026 22:36:52 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3541711EA0205;
-	Mon, 30 Nov 2026 23:36:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796078207; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=lLNkyttafVJwCghxtV9SBves2jAJQ0t/nqNJrspdGsY=;
-	b=2XV/eqYzjVcwDLvEetA5ZpkYHDC679rKd1TJogRgOLlthUFIyFtzw5zwqk8ozie+4WAInK
-	EI+l8Dr1wC5qoSy7nOUiVNz41mWDXhgxeJ/SRZOhc/Km4tAZ7QzEK5OYt1tdP9Vd5j87D1
-	VLuUANgv46hXtgt+qEMnb0CZqOEc4KBYCavz8kpd8r9uLVIf15BMHDfA2NAnT8xPvXbAz3
-	4vfjJAMtvumkHmaLSJ3zRh5cmQTPU2YJ0bBFh896dlXIg/nEqVXrnNaPAOVk85VTOZRT1v
-	QGJnedcDMJ/rSvo+thrwvg4euodDx5lFywt3lZTMsbQ5LY8yCQd0tR7KC/tvFw==
-Message-ID: <d7e4461f-384c-492b-b926-3591050f2ba5@bootlin.com>
-Date: Mon, 30 Nov 2026 23:36:39 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=D4fKIVsK
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38355b03cb8so10175854eec.0
+        for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 14:54:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796079274; x=1796684074; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cmHlKAUkq1WYBYUGRIowpJhABA5ObAwW952ix0epN/E=;
+        b=D4fKIVsKK0HwP+BUIPukaCzFf781szQCSLPBSjY26bfGDJvwoQNAF23WFjIfkeyUHz
+         qLo46KLKMCcF6vj5FDE8kFboQGdMEjjdL/vI6Snr3kGBLDiUJ285uCabuUbolKeihQzR
+         wN67AixctcRX4z7UfBrtZN1mUHgHMBez8cr5SWO0bB/c6u5b8Go5+OszzxP/BCdyFUI6
+         QIk+4rgz2SOm+vr3p9P8wPuYYOZAJOu6Zc3dB7xjWpF7b0iTLeR4ts82snwSpZJ1ZJ6c
+         3aO3uDe1782gP8m9N+Y4RsmuiM2I/qP5ggfYIHz8TsVqBa5f63dncNOUxCfNStsvhYu1
+         6Z5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796079274; x=1796684074;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cmHlKAUkq1WYBYUGRIowpJhABA5ObAwW952ix0epN/E=;
+        b=1YQd1GzhnLIEb023YJ14NcyFK5CjUv5LQaqPZA+V9IHuzV9tPLbBOmM4KbNuvAPLm3
+         A4IU3n7xc9zCVfHmG7mtXNFLomTlLAFnfCW8lpLxUCTJxdQwjT/OD21x0fQYSWFVcGk6
+         75Ruus5X6IGuh4uYrVr5AzjlS/J4jFgKrwumI8QXj12ft4qnJZYG67T/zi1WXV4NWqph
+         CETr8AmVd/0EBJzLdpByIVNBQT7EnRPXcL2tinkY4iPY8NWwhZUdn1Pbt/YPuBITB+eh
+         QMQKnMepdPb6IYKAPGdw4OM7aGCw6hBJ4aeOa4TFP7bsyryqXiXJryl+WyCs1ZNAIS3n
+         IBtw==
+X-Forwarded-Encrypted: i=1; AL+hErH/we2k8cbAP5kNe+0pUQlgA9Aep9R6U84jqM9+a4n7n/GTu7sDVnG3EEvim9dbyaTuSzkD5OW21l+o+g==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9ysQpzN2Pnco9xfPj0Qp1VOtP+nZnzWi3xkhCmVwnxqnMWLGbm
+	2Gddnr1lY5/GlMDhrvV4dH2bFiJDf3t0Cnq73gSXgMhiWKbX0PBPUm2dfcMKJO0prRtg185KF0r
+	c+2fx5Xp8Ww==
+X-Received: from dybsl8.prod.google.com ([2002:a05:7301:7308:b0:379:1aaf:7a27])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:65cb:b0:386:b12f:c693
+ with SMTP id 5a478bee46e88-386b12fcaabmr22455176eec.39.1796079273373; Mon, 30
+ Nov 2026 14:54:33 -0800 (PST)
+Date: Mon, 30 Nov 2026 14:54:17 -0800
+In-Reply-To: <20261130225428.99361-1-irogers@google.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -61,129 +78,50 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v5] net: stmmac: preserve RX checksum capability when
- offload is disabled
-To: James Hilliard <james.hilliard1@gmail.com>, netdev@vger.kernel.org,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Giuseppe CAVALLARO <peppe.cavallaro@st.com>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-sunxi@lists.linux.dev
-References: <20261125-submit-stmmac-rx-checksum-capability-v1-v5-1-5bb1a9e2cb9c@gmail.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261125-submit-stmmac-rx-checksum-capability-v1-v5-1-5bb1a9e2cb9c@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Mime-Version: 1.0
+References: <20261130225428.99361-1-irogers@google.com>
+X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
+Message-ID: <20261130225428.99361-2-irogers@google.com>
+Subject: [PATCH 01/10] phy: allwinner: phy-sun6i-mipi-dphy: Set .owner = THIS_MODULE
+From: Ian Rogers <irogers@google.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Nathan Chancellor <nathan@kernel.org>, linux-phy@lists.infradead.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
+	Paul Kocialkowski <paul.kocialkowski@bootlin.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Hi,
+phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
+the PHY provider module while the PHY is in use, and of_phy_put() calls
+module_put(phy->ops->owner). Because phy->ops is const struct phy_ops *,
+phy_create() cannot populate ops->owner at runtime, and
+try_module_get(NULL) returns true without incrementing the module
+reference count.
 
-On 11/25/26 10:14, James Hilliard wrote:
-> Disabling RX checksum offload with ethtool and reopening the interface
-> can make it impossible to enable offload again. GMAC, GMAC4 and XGMAC
-> return the IPC enable bit after programming it. A clear bit is expected
-> on disable, but stmmac_hw_setup() treats it as a missing capability and
-> discards the detected checksum type.
-> 
-> Keep the detected type and pass the requested setting directly to the
-> MAC. Publish a nonzero checksum type only after a successful enable
-> readback. If the MAC rejects an enable, mask RXCSUM in subsequent
-> feature negotiation. Finish applying the other features in the same
-> request and report the resulting active mask. This lets an ethtool
-> request change VLAN stripping even when it cannot enable RXCSUM.
-> 
-> On open and resume, probe a previously failed checker before starting
-> reception. If it still fails, the active feature mask already reflects
-> that and there is nothing to report. If its availability changes, let
-> the network core reconcile the current request before starting RX.
-> 
-> Found while investigating RX checksum offload on H616. Maxime
-> Chevallier reproduced the capability loss on AgileX5, CycloneV and
-> STM32MP1.
-> 
-> In a host test with mocked XGMAC registers, a rejected enable left
-> only RXCSUM unmet and repeated resets sent no feature notifications.
-> 
-> Fixes: d2afb5bdffde ("stmmac: fix the rx csum feature")
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-> ---
-> Changes in v5:
-> - Base on posted Sun8i checksum-delivery v3 and retain its always-on
->   checker while adding the callback's enable argument.
-> - Apply unrelated features in the same request when a live RX checksum
->   enable fails; report the active mask to ethtool.
-> - Recheck a previously failed checker before RX starts. Recalculate
->   features only when the checker's availability changes.
-> - When merging the RXALL series mentioned below, apply RXALL alongside
->   VLAN stripping even if RXCSUM is refused.
-> - Link to v4: https://patch.msgid.link/20261122-submit-stmmac-rx-checksum-capability-v1-v4-1-b729bef2695d@gmail.com
-> 
-> IPC readback confirms the register state, not whether frames already in
-> the FIFO or ring were checked. The live NAPI and FIFO transition is
-> unchanged.
-> 
-> Changes in v4:
-> - Repeat feature negotiation after a reset-time RX checksum retry fails,
->   so RXCSUM is masked before unrelated requested features are applied.
-> - Link to v3: https://patch.msgid.link/20261120-submit-stmmac-rx-checksum-capability-v1-v3-1-e9e1fd85f380@gmail.com
-> 
-> The sun8i checksum-delivery fix for net [0] renames the RX IPC callback.
-> When merging, keep its new name and body, and add the bool enable
-> argument from this patch. The RXALL series for net-next [1] also changes
-> stmmac_set_features(); apply the RXALL setting after the RX checksum
-> change succeeds.
-> 
-> [0] https://lore.kernel.org/r/20261122-submit-sun8i-rx-features-v1-v2-1-24a2564f6edf@gmail.com/
-> [1] https://lore.kernel.org/r/20261122-submit-sun8i-rxall-v1-v1-0-607789772c56@gmail.com/
-> 
-> Changes in v3:
-> - Check a live enable before reporting hardware-verified checksums;
->   defer requests made while down to hardware setup.
-> - Keep a failed enable from blocking unrelated feature changes and
->   recheck the saved request before RX starts on open and resume.
-> - Pass the requested state directly to the MAC and document the
->   callback's return value.
-> - Link to v2: https://patch.msgid.link/20261117-submit-stmmac-rx-checksum-capability-v1-v2-1-059f9499c386@gmail.com
+Set .owner = THIS_MODULE in sun6i_dphy_ops, found with Clang's
+require_explicit_initialization attribute.
 
-I fail to see how we got there. This was a one-liner in V2.
+Fixes: bb3b6fcb6849 ("sun6i: dsi: Convert to generic phy handling")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ drivers/phy/allwinner/phy-sun6i-mipi-dphy.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Now there are changes in the internal API, new fields to check if a configuration
-action failed before, stuff in the resume path...
-
-You're trying too hard to please sashiko here, without looking at the quality
-of the code being produced.
-
-Frankly, V2 was fine, it fixed a real problem. After that, it goes to fixing
-theoretical issues and it seems way too complicated, especially for something
-that goes to net...
-
-Sorry not I'm not confortable with that, should've said so earlier but man is
-there a lot of stmmac stuff lately.
-
-Feel free to do the more advanced reworks on net-next. I would definitely not go
-with "bool rx_csum_failed". We have the rx_coe and rx_csum fields already to track
-the HW caps and enable status. We write to rx_coe upon failure and it's very likely
-not a good idea :
-
-ret = stmmac_rx_ipc(priv, priv->hw);
-if (!ret) {
-        netdev_warn(priv->dev, "RX IPC Checksum Offload disabled\n");
-        priv->plat->rx_coe = STMMAC_RX_COE_NONE; <<<<< We probably don't want that
-        priv->hw->rx_csum = 0;
-}
-
-that would be a cleaner approach to build on that ground instead of tracking if
-we failed IPC config.
-
-pw-bot: cr
-
-Maxime
+diff --git a/drivers/phy/allwinner/phy-sun6i-mipi-dphy.c b/drivers/phy/allwinner/phy-sun6i-mipi-dphy.c
+index e5a9aa3f4aac..663b3d4d295b 100644
+--- a/drivers/phy/allwinner/phy-sun6i-mipi-dphy.c
++++ b/drivers/phy/allwinner/phy-sun6i-mipi-dphy.c
+@@ -535,6 +535,7 @@ static const struct phy_ops sun6i_dphy_ops = {
+ 	.power_off	= sun6i_dphy_power_off,
+ 	.init		= sun6i_dphy_init,
+ 	.exit		= sun6i_dphy_exit,
++	.owner		= THIS_MODULE,
+ };
+ 
+ static const struct regmap_config sun6i_dphy_regmap_config = {
+-- 
+2.56.1.839.g22a8290db9-goog
 
