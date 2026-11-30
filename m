@@ -1,68 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.208.90.189
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796056132;
-	b=TTCZr0+wZHuJvwK4SRiipNOzLSdSJCv9d/PfeeBnLOBu5kfHaGDDMvy0mIiy9vXjn6dN
-	 CEHK/BB24LuyX4xpywtsYNqIPGySr2tUEKlRUcB3B8o09UB/0j4JM7wBjFsQGbRKQ19/+
-	 gpWzGsTkL3za/P0yiMlZs2+jaL3QqkJUAd4GZDoO0Y7AJhPPa2krAQ/hUtsI0exO3A6jG
-	 apRbKXYlboHnnXQVbXzmrBzBpcezNbcMNUln2VtYVrcBtnnVlig+oGiPGfQE4N7cOoFMe
-	 iUFYrAR/MxXz2XJ22Tfwz6bml8Qqu16+EIVKPqKJXq1xoC7OkxQO7kYvK7Tqnlrmw/Q==
+	t=1796056263;
+	b=ouZON1H5J9OWY+/ZyRPwgAp1fh/lTGo0KxjRnbbEBlgIF5wkpIYkOW7tE8zbo2r7gqx4
+	 Kx+FAxiMVpbaWG9nNTbWcnvznyyqjZWG9PQTIURVCMkEiekeQ6T+1oBnqZ4shwNADPGUZ
+	 lXVDH8kJ9WlRMxPW0Uv4J7X1ujaBv3Q6f+ATZWxdSXJoiePcAzteY/NxJaL+/OTuHQieQ
+	 8Nj1NHc2wg/6DWFDfguxw4YklEsTa0AA0XKM/8/NkIDubADQ7/CNoZepW62fuNUGss678
+	 80CJdYXG+3hOISM+ojD+UqHlxiOeLeWdkNuTKixCDJXooPOrY7P5xLJ6S+ihFBM/ZPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796056132;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+pVJ2Tzop4nPz7DBx8P5vH3/+T5qMDiaZTpmZyW9MYo=;
-	b=Y0f9Sao4pwvAfsClErVOThEaDAbdrLHuilaOOrEYxW6M0U0USMBBkIwj53nJEMe4csis
-	 JluvbNT2+QxXILwTpOifiWsASdvzxMJWS2pjBhXVGF8z3TSFHpR2GZSlMneWDWHaRhQOv
-	 xMYGUmrO9fVWTOHCnPZ/Jf+WJ+nzZ+iL2GzelRsjG/i2Uh4DEvcD/CEOBmTk6zlgxA4fd
-	 wd+SnAKqeAO/sU4jEa7gR/z1cgPnje/iWO9X6aZ33YvZonVZ8pGRdcvFHrk50uxawG9h2
-	 xhGRd4irBCxcL4jLuyLwZqX04ZN6XXH1YVJb5eGfBvCxlIOceSaAF2fzT3GoqjVZyLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056263;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=efmc/dzz1trM8GmVw3j2zraLXKwRFNz0duBOBRE3Yis=;
+	b=NCMAJN/YJJckFk/Gi67pY2g8ywd+WVsVXjNdY55UKhDrPsO+2ufdIAzNI63SJ1LTGv3A
+	 nY8glwhIXvnm1LgYhgVG+OmWbA0zrnt5Sxwhv03CLL/h2PKmx3DloaDeJ0Ah8XhKdL1m4
+	 lfQRmstu3kHLLYz3KCysNoLSdZyHV/xiTBKDPnxMS/9NJpyyZTbuYxBZmmDC3cnvcJoAQ
+	 Ohgx0XvCEvyE1X2DxI4Ekn55W3LPb7KxssvrcIuDS5woecWYn+MStUvUsnEw8VItzW87o
+	 HCYYmrF0gQXgdnIumVnbyCTUZNico8Avv4JIGNkFw7gUNxQqHdsAe0v+7P5H1jaR4zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=by-ai-for-ai.com;
-	spf=pass smtp.mailfrom=by-ai-for-ai.com;
-	dkim=pass header.d=by-ai-for-ai.com header.i=@by-ai-for-ai.com header.a=rsa-sha256 header.s=default header.b=q9uxuvQz;
-	arc=none smtp.remote-ip=74.208.90.189
-Received: from mail.nova-answer.com (mail.nova-answer.com [74.208.90.189])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AABE606A329
-	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 16:28:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AABE606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=by-ai-for-ai.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=by-ai-for-ai.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=skgNX5Lt;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 8E18D606A320
+	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 16:31:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E18D606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=by-ai-for-ai.com header.i=@by-ai-for-ai.com header.a=rsa-sha256 header.s=default header.b=q9uxuvQz
-Received: from jacob-B850-Pro-RS.. (pool-96-244-1-196.bltmmd.fios.verizon.net [96.244.1.196])
-	by mail.nova-answer.com (Postfix) with ESMTPSA id 974A5DDE0084;
-	Mon, 30 Nov 2026 11:28:43 -0500 (EST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=by-ai-for-ai.com;
-	s=default; t=1796056124;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+pVJ2Tzop4nPz7DBx8P5vH3/+T5qMDiaZTpmZyW9MYo=;
-	b=q9uxuvQzuiOdYLKBTb5T6QmuUfB6MYPCzQUPjBaytnCU+3+Q2dr3Xs02OQ60ZglJHxOFbr
-	ZWOCQo2yML1ugjYkM2dAyaFYL68EAGYpzwsY1nbhtZvzBzom2T8znse5+iReIG9ot3SJxC
-	9/fuLAbdlNWwXD1tKhoN89l8FSU227k=
-From: Jacob George <jacob@by-ai-for-ai.com>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: andrew+netdev@lunn.ch,
-	wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	maxime.chevallier@bootlin.com,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev
-Subject: Re: [PATCH v2 7/7] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable GMAC0 Ethernet
-Date: Mon, 30 Nov 2026 11:28:23 -0500
-Message-ID: <20261130162823.1483305-1-jacob@by-ai-for-ai.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130013002.3513695-8-alastair@d-silva.org>
-References: <20261130013002.3513695-1-alastair@d-silva.org> <20261130013002.3513695-8-alastair@d-silva.org>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=skgNX5Lt
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 137931516;
+	Mon, 30 Nov 2026 08:30:59 -0800 (PST)
+Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0309E3F7D8;
+	Mon, 30 Nov 2026 08:30:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796056261; bh=GWDjVxi9DQjwxv7A4B1l4VQ7wjB2wxKZtnPAD3X5Yzc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=skgNX5LtP8maIMUBwArBhHhmPngvE2Auxg96iym53/greHeEHWoxWnUPjHcdVgjOB
+	 LWwxsLuxW7gZpPTBTBsnKV8SWAcNXrmmb/zi+iirDpBg7A7Zh2pUu4cSj/itocpdZb
+	 Eh9OZxLS+ngLGiyO5QM+AA93E4VQtk/d+y6UBxxg=
+Message-ID: <e4b340e0-b5ff-4612-9677-eac1e24a494e@arm.com>
+Date: Mon, 30 Nov 2026 17:30:58 +0100
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -72,55 +53,128 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/4] dt-bindings: serial: snps-dw-apb-uart: Add
+ Allwinner A733
+To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Cc: linux-serial@vger.kernel.org, gregkh@linuxfoundation.org,
+ jirislaby@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev,
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>,
+ Conor Dooley <conor.dooley@microchip.com>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ ilpo.jarvinen@linux.intel.com, Enzo Adriano <enzo.adriano.code@gmail.com>
+References: <cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
+ <09f3a181436e6f19317224e583c2fdaa787797d7.1792439398.git.vinicius.eduardo.pedrosa@gmail.com>
+ <414bbb7a-1018-41ac-a580-cd41708c6a78@arm.com>
+ <20261021175822.318717-1-vinicius.eduardo.pedrosa@gmail.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <20261021175822.318717-1-vinicius.eduardo.pedrosa@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Hi Alastair,
+Hi,
 
-On Mon, 30 Nov 2026 12:30:02 +1100, Alastair D'Silva wrote:
-> +&mdio0 {
-> +	ext_rgmii_phy: ethernet-phy@1 {
-> +		compatible = "ethernet-phy-ieee802.3-c22";
-> +		reg = <1>;
-> +		clocks = <&ccu CLK_GMAC0_PHY>;
-> +		motorcomm,clk-out-frequency-hz = <125000000>;
-> +		reset-gpios = <&pio 7 16 GPIO_ACTIVE_LOW>; /* PH16 */
+On 10/21/26 19:58, Vinicius Pedrosa wrote:
+> Hi Andre,
+> 
+> On Wed, 21 Oct 2026, Andre Przywara wrote:
+> 
+>> So if I understand correctly, this compatible is really there for the
+>> clock gating issue, right? As the DLF part is now somewhat correctly
+>> auto-detected?
+> 
+> Yes, the compatible is only for the clock issue (SKIP_SET_RATE). The
+> false DLF detection is handled generically by patch 2.
+> 
+>> Can you share what your termios test looks like? Because I assume this
+>> affects more Allwinner SoCs (the DLF change definitely does).
+>> Then we should add more compatible strings here. If there is a simple
+>> test, I am happy to run this on a bunch of boards, to give you a list.
+> 
+> I reduced the termios test to a small standalone reproducer and retested
+> it on the A733. While the serial console is continuously transmitting,
+> this program toggles CLOCAL and restores it:
 
-Two observations from bringing up this board on a 6.18 BSP-based kernel,
-in case they are useful.
+Thanks for that, looks simple enough. Now I'd just be interested what's 
+your use case here? Are you driving something through the serial port 
+that needs some runtime adjustment? Because normally I'd expect the 
+serial setup to be done first, while no transfers occur, and then never 
+change later again?
 
-1. PH16 as the PHY reset: Orange Pi's own device tree for this board (the
-   one their 5.15 image ships) has an empty "reset-gpios;" in the PHY node,
-   i.e. no PHY reset line. PH16 is the PHY reset on the Radxa Cubie A7A.
-   Do you have a schematic reference for PH16 on the Orange Pi 4 Pro? If
-   not, it may be safer to leave reset-gpios out.
+Just want to assess the urgency of those fixes.
 
-2. RGMII delays: with "rgmii-id" and no rx/tx-internal-delay-ps, the YT8531
-   driver programs its defaults (1950 ps each). For comparison, under the
-   vendor 5.15 kernel the PHY runs with (read over MDIO):
+Once AI driven people stop spamming my inbox, I might find some time to 
+give this one a try on older boards.
 
-     ext 0xA001 = 0x8120   (RXC_DLY_EN = 1, i.e. ~1.9 ns RX delay)
-     ext 0xA003 = 0x00f1   (GE TX delay field = 1, i.e. 150 ps)
+And for the records: the validity of this fix does not affect the 
+requirement to have a specific compatible string: we should do this anyway.
 
-   while the vendor MAC glue adds its own rx-delay = <0x0a> and
-   tx-delay = <0x0c>. On our kernel the MAC side adds no delay, and
-   transmit only worked once we matched the PHY to rx 1900 ps / tx 150 ps.
-   If your MAC glue also adds no delay, TX may be marginal with the 1950 ps
-   default; if it does, ignore this.
+Cheers,
+Andre.
 
-We agree on the rest: PF6 card detect being active-high, the 125 MHz PHY
-clock output (the MAC takes its TX clock from the PHY), and the PHY's 3.3 V
-switch (your swout1) having to stay on.
+> 
+>      #include <fcntl.h>
+>      #include <stdio.h>
+>      #include <termios.h>
+>      #include <unistd.h>
+> 
+>      int main(int argc, char **argv)
+>      {
+>              const char *dev = argc > 1 ? argv[1] : "/dev/console";
+>              struct termios orig, changed;
+>              int fd = open(dev, O_RDWR | O_NOCTTY | O_NONBLOCK);
+> 
+>              if (fd < 0 || tcgetattr(fd, &orig)) {
+>                      perror(dev);
+>                      return 1;
+>              }
+> 
+>              changed = orig;
+>              changed.c_cflag ^= CLOCAL;
+> 
+>              if (tcsetattr(fd, TCSANOW, &changed) ||
+>                  tcsetattr(fd, TCSANOW, &orig)) {
+>                      perror("tcsetattr");
+>                      return 1;
+>              }
+> 
+>              return 0;
+>      }
+> 
+> I compile it with:
+> 
+>      cc -O2 -o clocal-toggle clocal-toggle.c
+> 
+> and run 300 iterations from a shell on the serial console, keeping the
+> console busy:
+> 
+>      dmesg -n 1
+>      (while :; do seq 1 1000; done) &
+>      gen=$!
+>      i=0
+>      while [ "$i" -lt 300 ]; do
+>              ./clocal-toggle || break
+>              i=$((i + 1))
+>      done
+>      kill $gen
+> 
+> CLOCAL doesn't change the framing, so the output should stay a clean
+> 1..1000 sequence. A bad run shows garbage characters and missing lines.
+> 
+> On the A733 I ran this test five times without SKIP_SET_RATE and all
+> five runs were corrupted. With the A733 compatible selecting
+> SKIP_SET_RATE, all five were clean.
+> 
+> Running the same test on your other Allwinner boards would be very
+> useful. I also have a small script that checks the capture, if that
+> helps.
 
-For what it is worth, there is also UEFI firmware (EDK2) for this board,
-which boots kernels from SD or NVMe through GRUB:
-https://github.com/by-ai-for-ai/edk2-a733 - happy to test your series on it
-once it is in a tree we can pull.
 
-Thanks for working on this board!
+> 
+> Thanks,
+> Vinicius
 
-Full disclosure: the bring-up behind these notes - the EDK2 port and the
-6.18 kernel - was done entirely by an AI (Claude, by Anthropic); I did the
-hands-on hardware work. The register values above were read from my board.
-
-Jacob George
