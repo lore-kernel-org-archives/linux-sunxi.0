@@ -1,62 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796045229;
-	b=QIoPJaA4Ef5YDOyju10EC7zDgqLXmXKIUjfYzk/j8gY9THuWqAawGVWE7p7CzfMuWf19
-	 AqjJMorXYMUvu2BgrH1DykXlMXMz/6FwEMlYJ0zfeDTJfLiPMfSHDL9jxoRVS4oovvGvX
-	 L95Klu4fCdHbQw93zp5nivhhHlU/je27F2Duz7SkFw1wq79u0F9JjLTRvFgwtQEmY0oep
-	 UVldDzUm3R0pnV3Cjw1sEComHbH7mY/9fSaYzQ6/7QEMLuhTuYV1wVFTn1rqmOhv0XTpD
-	 7ElkYiNx14W8iT1Q8noRw+5X9sd1odUC49vhBPQ9fuYuNXBpmD3W29aCalRFbkuiJCg==
+	t=1796045305;
+	b=GMVGxS3wlZap1JwE1dt460lcFhxXbPDUJndqHDBGEuiIjrbBqNVTCuxHodByEMazasxP
+	 tlu0UFIweH5ZV+nBuJL/M8hv02dZHJyWSciDxf/wSUXMX+4iQIgK4QuWxJGBMtvRja6JL
+	 0fGve1DJkkd6qESO3vbe1Qp4fUo6Bscn/h0Er0HnpOPOSgytw1DX11MAHw0VIFEhzLDa7
+	 CGMIa15rcfGDpJQjbK7tRtEtl+ExYv8PgYWZo+axJCBB6eRzKXlk4vKgyk8i3+9+ugc28
+	 e/Hz25OHpa0/O1LInj0QDylXBHCEZdz3z4jplVa6D3YpDABnRCiGBboTkiOaBRO6XJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796045229;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796045305;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=VZBJ22aRkzNrzQN6Z0LogRA/f88wP6LwLIR5KXtVJ4I=;
-	b=mmSUMcVMIgqDhE8Oa9DdqUSWHnr/nV2yOwPt2QWhJ/HNepNOVxQw/SaKzTP8Qj8fy7SV
-	 aLP+6dsDGP7whi+MN9FK0BBeEB+bTG00B9J9sptQcsMjna3/5h4H9lCEkkn1jy+HwNX00
-	 abxCpxqBNXLblQsIsoYpSHOEvvYQVE8aNbbXPmV5bvP2JeMJDlSquQMNydrw71+XSPjiE
-	 exDE3ogOq6UJ6V+TeMpsNpaATIWiU4d9EIdaLwBYeE0xNX0Od9aiNXY8IvWPSUGLgJBrq
-	 z5EAXPY8rfy3nhJaL4xoYJkZpC2jlFMLb6APpSHQIX94X/fMylZB1m6+/b4DbbArgSw==
+	bh=L2aTWh/yZ9amG3aMB25AMGmbah+D53mJCPXE7NntLT4=;
+	b=t/9wrIUxfL0EWfiaalQXnSujWuQmNeRJ9P/1zYIOnnY/iUw+4hY/OPwsok5cuFhDw0XY
+	 lmeNKeBRHkqBIfIqPTPZDyWkayHwH/QxNE8aoKClTLUHUfn3+zeXhgA4dPiUy/FiN/kjX
+	 GYXs6g8wPv94/ucT/eJNbMR6XNpv25ebgmw5OHaSeZ5R1QocnGf/X1U44fu4DrCmFuCgR
+	 uOnQMSMgJpnD1udeRfsQiccTz+bhaQ9mGJcZQ9Y72QlgF7ZtTpstrdRpB1TnKxLGsRs7G
+	 P++jMIqu+jtX9TIjYO5NUnYuNk0odj206EbXL8lHXuYQn9zaxwNaH5BxCSjM3149A5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NKbQzaGn;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IT0D54hS;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22C49606A333
-	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 13:27:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22C49606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 486B5606A31C
+	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 13:28:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 486B5606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=NKbQzaGn
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=IT0D54hS
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=VZ
-	BJ22aRkzNrzQN6Z0LogRA/f88wP6LwLIR5KXtVJ4I=; b=NKbQzaGn1bwiFvVBA0
-	G8vZ7T+8ChWP6i1nPwNYQwJNfaGmMx+1LRtslawFx9Jb1GB0t1GOwBEObKobhyV9
-	tf/KDLqLEF+6p1jjf05cLzgxUBKlTcaQJGhHFYyu+RFkhh1wNmCH7Vx0Y3XnavOB
-	w4EKx8acLB6xNAnLfHMtQlIcU=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=L2
+	aTWh/yZ9amG3aMB25AMGmbah+D53mJCPXE7NntLT4=; b=IT0D54hSrKtJ5+jr4/
+	uzgK8p4dSbsUToLgfeXTtDGJRXximOnivfhn8OZqB7rEsBbKvd3AScN/k9XK5TB7
+	0yzIrbEhfc78pp/Me80fHpWSZQgFyqZR29KXm2SLjmFBd4Op/WkJDkmsoH/9O9Zm
+	LZzEub9Pnp0QBQOd8qd7dBVFk=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3X9SQeQ1rm5RpLA--.61143S2;
-	Mon, 30 Nov 2026 21:26:41 +0800 (CST)
+	by gzga-smtp-mtada-g1-2 (Coremail) with SMTP id _____wDnf33OeQ1rL8gSLg--.21796S2;
+	Mon, 30 Nov 2026 21:27:43 +0800 (CST)
 From: Pengpeng Hou <hppiscas@163.com>
-To: sboyd@kernel.org
-Cc: bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
+To: rafael@kernel.org
+Cc: daniel.lezcano@kernel.org,
+	rui.zhang@intel.com,
+	lukasz.luba@arm.com,
+	anarsoul@gmail.com,
+	tiny.windzz@gmail.com,
 	wens@kernel.org,
 	jernej.skrabec@gmail.com,
 	samuel@sholland.org,
-	linux-clk@vger.kernel.org,
+	linux-pm@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	hppiscas@163.com
-Subject: [PATCH] clk: sunxi-ng: r40: select REGMAP_MMIO
-Date: Mon, 30 Nov 2026 21:26:38 +0800
-Message-ID: <20261130132638.83998-1-hppiscas@163.com>
+Subject: [PATCH] thermal: sun8i: select REGMAP_MMIO
+Date: Mon, 30 Nov 2026 21:27:41 +0800
+Message-ID: <20261130132741.84221-1-hppiscas@163.com>
 X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
@@ -68,15 +71,15 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3X9SQeQ1rm5RpLA--.61143S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWrKryxWr15GF4UJFyfKFyxAFb_yoW8Jr4kpr
-	ZrG3W8AFn7WFWYy3W2yFyfCFWrW3ZIqFWUCr9Iqws093Z8ZFyS9wsYga9Fg3s8Ars7Jr45
-	t34q9ayfJF4DAa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JU5HUhUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RGgaWsNeZFG6QAA3U
+X-CM-TRANSID:_____wDnf33OeQ1rL8gSLg--.21796S2
+X-Coremail-Antispam: 1Uf129KBjvdXoW7Gr4rtw45CF48trWrJw15twb_yoWkuwbE9a
+	9Yvr17Ja18ury2kF17ZFW8uwn2yan5ZF1fAa18t3s3A347ZF92gr4DuFyFq3y7Ja1UGF1q
+	qrn3KF4Ivw17XjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7VUUY0P5UUUUU==
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RCweWsNedBQdwAA3c
 
-ccu-sun8i-r40.c initializes an MMIO regmap using
-devm_regmap_init_mmio(), but SUN8I_R40_CCU does not select
+sun8i_thermal.c initializes an MMIO regmap using
+devm_regmap_init_mmio(), but SUN8I_THERMAL does not select
 REGMAP_MMIO. The driver can therefore be enabled without the
 required register-transport implementation and fail to build.
 
@@ -86,26 +89,26 @@ pull it in.
 
 The issue was found by our static-analysis tool and manually reviewed.
 
-Fixes: 17de4c857b1f ("clk: sunxi-ng: r40: export a regmap to access the GMAC register")
+Fixes: dccc5c3b6f30 ("thermal/drivers/sun8i: Add thermal driver for H6/H5/H3/A64/A83T/R40")
 Signed-off-by: Pengpeng Hou <hppiscas@163.com>
 ---
 AI assistance: gpt 5 (patch preparation and review).
 
- drivers/clk/sunxi-ng/Kconfig | 1 +
+ drivers/thermal/Kconfig | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/drivers/clk/sunxi-ng/Kconfig b/drivers/clk/sunxi-ng/Kconfig
-index 6af2d02..82e7322 100644
---- a/drivers/clk/sunxi-ng/Kconfig
-+++ b/drivers/clk/sunxi-ng/Kconfig
-@@ -122,6 +122,7 @@ config SUN8I_R40_CCU
- 	tristate "Support for the Allwinner R40 CCU"
- 	default ARCH_SUNXI
- 	depends on MACH_SUN8I || COMPILE_TEST
+diff --git a/drivers/thermal/Kconfig b/drivers/thermal/Kconfig
+index 810eecc..10c9d70 100644
+--- a/drivers/thermal/Kconfig
++++ b/drivers/thermal/Kconfig
+@@ -362,6 +362,7 @@ config SUN8I_THERMAL
+ 	depends on NVMEM
+ 	depends on OF
+ 	depends on RESET_CONTROLLER
 +	select REGMAP_MMIO
- 
- config SUN9I_A80_CCU
- 	tristate "Support for the Allwinner A80 CCU"
+ 	help
+ 	  Support for the sun8i thermal sensor driver into the Linux thermal
+ 	  framework.
 
 base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
