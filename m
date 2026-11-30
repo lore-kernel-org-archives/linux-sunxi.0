@@ -1,67 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074607;
-	b=0PhPl+fbVVTTiiDM+AffECM+LsRJAYRxqv93puW6d9oUPvGVWkQyVz6Fwc8cvHkDt+S7
-	 dGwXku1tE/PSrXZNfK/Lxgsdv16+EkBtpHf93SoblivHHjfvXB/cfuv92HtFjICo9cRRz
-	 tKSvOqDgUmO+reuLJAuXKf7F3hyyglr/vvpT2NlJKJVJs17I64zyeu8kMLX4LkERpAznX
-	 Ouh7/SqMkanBOl/KF7Hli0RLnKxDu1nEqmRwfLE87myYepv6+R2ExuGoTT96qbvjLKLeb
-	 B4oH2+kHb+/7X4juA2jFqijK/wX9KalmWGE2hGcIEQ39WpEwp0fTnthmJ8crtoTAgsg==
+	t=1796077194;
+	b=4k+yxv6MruhgoiltiPkqy1p3WCrY3P+X0CjvqlKRBbG9XJJr3zzQQlUOMa1wX2AaGnrq
+	 n0Qc+6U1gacwOYKZbV/12Ouu1IhDvlpazdDh7Lyh1DpUKx8ydg4sPX51DD2IdVv8nc+3V
+	 Tnp6PTw3BhkNBvSNXopmWIaodKbkFfAB3/+zjNERaWxaM9n0LRYLiY5Q23x02XBPuF9tx
+	 Cqzg/mw8a8R/odc27n6lqLstZslDbgTReegrXhpW16AEHgKRSj5XtBfgPhkOceE5lsMER
+	 y4w2rb/Jn8mT2CwjTVpwN4iB+miUc/js0yOhV7H0HHk40hEEgS+B8Hk6LCbPWyZVrKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796077194;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=3s88L03YlQ4Q8SD/i0IaLH3rkR4wNCangKAR3QguO6s=;
-	b=K1+ueggecu0qAcNmpdaERY8vUje6M1YaKWzmDMIwCoW+JnmMo3XWjGdaoFfkf1M9FkIg
-	 Cytb5hd8wDfPuNq++dh0CB3aCc0UtgyB6U5TAxOpS1z9MG4M/HXDMoeb14GbOIdvrTX/M
-	 5LUjLgbyeuvXAfUjQiIaOcQ5ad4jtx+/CRT14ohWk0j869Q6YusYDxCvZn8f7DHRIvX36
-	 dLPDEngbqK82qLYra/Qe24OxL5RAmZKorEJ1yfAfsbmmEXhVGOycP6iQaQJVLzKPNLXaV
-	 LZmDP7wLOT62JUn+9XFcTVd48EpsnBPkAVrMunaN0fqV6oBxFvIdRhKdqGQofKX9tcA==
+	bh=WRMJ0hCoBJGmxDzwn7hr0iyla9eTlM8L3vQ09nnJTfU=;
+	b=isAGNzMdjkoPbwfpG39teia5QrD6ByMOru7XTQ72BJvGl1gbljRsItog3qeoNwEoWmSa
+	 urM16QzdT8QYMI1epilq33S+CB8uv8GGx/hdfaM+MQ7p24dcmh6YwojNIMSt50o15cAZe
+	 F+rONoyrXxzcxYnquQvvcZUq83CED/zBzXqlAP/aZUw9+/+OWYhTyJrXcfjcXDSEltrLy
+	 /IDujU7a0agEDDHNv0x8syOtlSWSymCFGT5Av3MFEm9Yz7t0fyron5jP7LgaeUCwy19Lp
+	 pj40lEidqJpD/JeK1uXTiIBP6ZjL1eNPVDkoVxRwQCDNJBdwcXk7asMuh/3AutUnTVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=KtOyvA6b;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=smh582oe;
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09496606A320
-	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 21:36:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09496606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7913606A320
+	for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 22:19:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7913606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=KtOyvA6b
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=smh582oe
 Received: from hawking.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id D8A5D409F7;
-	Tue,  1 Dec 2026 08:36:41 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTPSA id 55C49409F7;
+	Tue,  1 Dec 2026 09:19:48 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796074601;
+	t=1796077188;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=3s88L03YlQ4Q8SD/i0IaLH3rkR4wNCangKAR3QguO6s=;
-	b=KtOyvA6bqftTqMfK6BuuDy8TG86FGSnymgzLFESIQd2qX6+tXU9MVhsj9ILgmduYrbTlXQ
-	RZaCoySaF40/bo30HwDJ1QZdaD0pp650TlWPH1GQUQB/FYovQTal+h25x7BgBs83IE1zhk
-	XdZ7OrUVkjb3TOzc6iwITHImt9FJ5TeO/LC7QBZOxr1RUtpZ8dgRsQ/u14UXHBUL7YKpaX
-	EW80zZcLgSOUFjIpWDoDPJ4lwjK1PaV7Vr5tCiJ/uf5dUl1apavVIVm9Ekr4DssqYkeC3T
-	WWK9Uyd69aemxGhdeDMLS7JrvRQWiMjlnF26qVoLZRpdsalGGV5J8ErjKVjobw==
-Message-ID: <e635f2f3f053bf0c3705f1853500b1596bf37e2f.camel@d-silva.org>
-Subject: Re: [PATCH v2 7/7] arm64: dts: allwinner:
- sun60i-a733-orangepi-4-pro: Enable GMAC0 Ethernet
+	bh=WRMJ0hCoBJGmxDzwn7hr0iyla9eTlM8L3vQ09nnJTfU=;
+	b=smh582oeL6gy/SCUL+GumhtDmrmTcCVn9k+ciSmHsw0VlsyJ4FWfRHwequ508/X5BPAk2c
+	KfBMIXXFKxbDHk2iGE5GwkMSMxOFm0Ay3ymCtJ5pxiO9XjF5HBshp6icbUD33DP56YNt23
+	XS/gY/qVpK1tdOJcPbYwHtpPBt9dG41HPnYaiGFJXiQGRd/iBSqnb6H2UZV/2xSceMK5wq
+	ODn4YgbcJGNHFkb2YNVV4820ZAsEYgloHW3iMNwA2yeC0LZM3iCWE2c6Ox5JVPfN9WFbCm
+	cOmsOD91Twr1TepRlwDyFOZVLvIegGJMttLByZBFU15CDGJmetO7MY7AOuxAeA==
+Message-ID: <8ce9de46ee10587971e73c285c0e90e95ce74e92.camel@d-silva.org>
+Subject: Re: [PATCH v2 4/9] phy: allwinner: sun4i-usb: Add Allwinner A733
+ support
 From: Alastair D'Silva <alastair@d-silva.org>
-To: Jacob George <jacob@by-ai-for-ai.com>
-Cc: andrew+netdev@lunn.ch, wens@kernel.org, jernej.skrabec@gmail.com, 
-	samuel@sholland.org, maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
- 	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev
-Date: Tue, 01 Dec 2026 08:36:41 +1100
-In-Reply-To: <20261130162823.1483305-1-jacob@by-ai-for-ai.com>
-References: <20261130013002.3513695-1-alastair@d-silva.org>
-	 <20261130013002.3513695-8-alastair@d-silva.org>
-	 <20261130162823.1483305-1-jacob@by-ai-for-ai.com>
+To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>,  Manivannan Sadhasivam	 <mani@kernel.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman	
+ <gregkh@linuxfoundation.org>, Alan Stern <stern@rowland.harvard.edu>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland	 <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
+ Andre Przywara	 <andre.przywara@arm.com>, Daniel Golle
+ <daniel@makrotopia.org>, Enzo Adriano	 <enzo.adriano.code@gmail.com>,
+ linux-phy@lists.infradead.org, 	devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, 	linux-sunxi@lists.linux.dev,
+ linux-usb@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 09:19:48 +1100
+In-Reply-To: <20261130112538.48119-1-vinicius.eduardo.pedrosa@gmail.com>
+References: <20261130011623.3475209-1-alastair@d-silva.org>
+	 <20261130011623.3475209-5-alastair@d-silva.org>
+	 <20261130112538.48119-1-vinicius.eduardo.pedrosa@gmail.com>
 Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
  keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
  VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
@@ -97,53 +105,49 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
+On Mon, 2026-11-30 at 08:25 -0300, Vinicius Pedrosa wrote:
+> Hi Alastair,
+>=20
+> On Mon, 30 Nov 2026 12:16:18 +1100, Alastair D'Silva <alastair@d-silva.or=
+g> wrote:
+> > Enable the PHY register bus clock (bus) during PHY init, and keep PHY0 =
+out
+> > of reset and SIDDQ while any PHY is active.
+>=20
+> This overlaps with my A733 USB PHY v2 [1], which adds the same
+> compatible and of_match entry.
+>=20
+> My patch clears SIDDQ in HCI_PHY_CTL before deasserting the PHY reset.
+> Your PHY0 reset and SIDDQ handling might be complementary, but 4/9
+> doesn't include that early clear.
+>=20
+> On my Cubie A7Z, the current order had USB1 enumeration failures in 3/40
+> warm boots with a separate local PHY tuning change, and 1/31 without
+> it. The early clear had no failures in 60 warm and 10 cold boots.
+> I haven't established why the order matters, and the comparison
+> within the interleaved run wasn't conclusive.
+>=20
+> My driver patch has Manivannan's Reviewed-by, and the binding has
+> Krzysztof's Acked-by.
+>=20
+> Would it make sense to base your changes on my v2 and keep both the
+> early SIDDQ clear and your PHY0 handling? I can test the combined
+> code on my A7Z.
+>=20
+> [1] https://lore.kernel.org/r/20261116105544.669029-1-vinicius.eduardo.pe=
+drosa@gmail.com
+>=20
+> Thanks,
+> Vinicius
 
-On Mon, 2026-11-30 at 11:28 -0500, Jacob George wrote:
-Hi Alastair,
+Hi Vinicius,
 
-On Mon, 30 Nov 2026 12:30:02 +1100, Alastair D'Silva wrote:
-+&mdio0 {
-+ ext_rgmii_phy: ethernet-phy@1 {
-+ compatible =3D "ethernet-phy-ieee802.3-c22";
-+ reg =3D <1>;
-+ clocks =3D <&ccu CLK_GMAC0_PHY>;
-+ motorcomm,clk-out-frequency-hz =3D <125000000>;
-+ reset-gpios =3D <&pio 7 16 GPIO_ACTIVE_LOW>; /* PH16 */
+I re-tested on the OrangePi 4 Pro and confirmed USB1 works with
+`RST_USB_PHY0` asserted (`0x02003300 =3D 0x0`) and PHY0 `SIDDQ` set
+(`0x04100410 =3D 0x00034818`). My earlier `needs_phy0_siddq` workaround is
+not needed.
 
-Two observations from bringing up this board on a 6.18 BSP-based kernel,
-in case they are useful.
-
-1. PH16 as the PHY reset: Orange Pi's own device tree for this board (the
-   one their 5.15 image ships) has an empty "reset-gpios;" in the PHY node,
-   i.e. no PHY reset line. PH16 is the PHY reset on the Radxa Cubie A7A.
-   Do you have a schematic reference for PH16 on the Orange Pi 4 Pro? If
-   not, it may be safer to leave reset-gpios out.
-
-Yes. The Xunlong Orange Pi 4 Pro Rev 1.0 schematic (Sheet 08, "A733 GPIO")
-connects PH16 (pin AW2) to RGMII1_PHYRSTB via a 0-ohm resistor.
-
-
-2. RGMII delays: with "rgmii-id" and no rx/tx-internal-delay-ps, the YT8531
-   driver programs its defaults (1950 ps each). For comparison, under the
-   vendor 5.15 kernel the PHY runs with (read over MDIO):
-
-     ext 0xA001 =3D 0x8120   (RXC_DLY_EN =3D 1, i.e. ~1.9 ns RX delay)
-     ext 0xA003 =3D 0x00f1   (GE TX delay field =3D 1, i.e. 150 ps)
-
-   while the vendor MAC glue adds its own rx-delay =3D <0x0a> and
-   tx-delay =3D <0x0c>. On our kernel the MAC side adds no delay, and
-   transmit only worked once we matched the PHY to rx 1900 ps / tx 150 ps.
-   If your MAC glue also adds no delay, TX may be marginal with the 1950 ps
-   default; if it does, ignore this.
-
-
-In this series, patch 4 enables SYSCON_ERXIE (BIT(4)) in dwmac-sun55i.c
-to invert the RX clock on the A733 GMAC210 glue, and downgrades
-PHY_INTERFACE_MODE_RGMII_ID to PHY_INTERFACE_MODE_RGMII_TXID. As a
-result, the YT8531 PHY disables its internal RX delay and applies only
-its default 1950 ps TX delay while the MAC TX delay stays at 0.
-
-Cheers,
+I will drop patch 4/9 and base v3 directly on your v2 series.
 
 --=20
 Alastair D'Silva
