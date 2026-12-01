@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796126803;
-	b=RZ0WlmUZ67V2nJqYLAYk/aTdd79cgQnnRPBX5n57hPgMKK2E8lm7C2QSIr10OTHMUlk8
-	 6rxyBAVIDgszwEHcdyNaEZbUhOgsB8Y02MuxvBDQWrv0Pz2u2e8tiLwj0O4jAybGKEhAQ
-	 ONrd9QoV6V0nXersX6gXISFPWTGELm1OnAtm0PSIB8VYDZX0C8jzRuagyrnLIL2vUm+hS
-	 ZukzKlIff6hONYN7s7phCcvAx2xyAL7nexlmQSXKmeeu7cj7hkuzaOk/fjDr2cb24FrSK
-	 QB1tT/rGNqCaCuzEbvRK/nIxUUYZO7qTyskk/vYEvmVJgNyMc2N6HV5Z29XLGKo3svQ==
+	t=1796131557;
+	b=aNoROJcP7LX9CDwAxAYP+8zaAJuEiV04vvxrUNLd9cW2re3qLrKRA90b1qNJQR0wSDYm
+	 FqM2RBosj0IHQqyLq43fnzJ4HxG62s8MTYKcu3GtjzswjUsvfaSuUEIo0hAGAyy6Y/r9+
+	 wjeaWS011muXwDRDP4+aRQx7rr8Uci9crruHr/mDSaI7B7yeiqRCxEDZOH14fsTR8yMdx
+	 aahcoZdO7VTyulRNSaiCeQl804Q30beEhoO5VjMjqXJ72QhtIz2YHNEobxw++kDUKUPeW
+	 HdfzeKsbLMYXIoTXcxvSJye79paNlJ9Uj4p0SaRX6WJzkP8zMHarPUwBW85pWeODwnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796126803;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=gfTcrtZY/iJYzafmzeVkY51kGB6JInkRv3/++NVvbf4=;
-	b=J8oEkuNl5R9SGL/6QEyTu+x2e9P3q/Sr/YAZcUSWvaaIcCPpE4KGGCCNbDJtabd6GGBF
-	 Z9pxoeVFPSO9bSFgI4DR5VL/EDPYi9kM8JteO4ymzM7J4a19IHAoZqjtf5zTf8M6/ongE
-	 pOQKqAMUHUJBeQxWjrytbFRoBE1suC+kwx/umcSir6vi9MSce99L8epYBqGJRKfsRSpBF
-	 KtF3njI+Qz5hMoWRJZ0T1ktTj7LGb6i1TZkoNQijzhwep4SA+FkZ3FbYtfrkV+9LlTOQS
-	 RbYh9aeF7sFqJCfYkKpRYhXle6zL1ZHR02tXsCF8fikKZILK0UaS2sQAknLBCPRL/KA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796131557;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=8kLohyUZgvP8rLGzuGLGcHPUB6wKYoehXfBscOg/vfs=;
+	b=FOASh+wlh8+l5IJa+LixVSWHPbCnpISLnOx4WTmxVv/xkKuLQFOQ1tQwlMc6pliBdSR2
+	 Q7K5GOBQZy1/Q5iSvHwBH3/BK32RzpEgtyGqETo/j23FEEMOryQ3/hBdBU0EWYQZBswXX
+	 O2Df9biXGhDtdbFesnaBXIfYUoOHl99KJ6jVmUrLiEToTD4QH16a0HVsK1X5z5oKxQqgH
+	 F616lCVBa9WI5PeS8iGGwYs0CYG5LlE1bwFIhK0XzYNX9ZyLn8BpJT//EwkrRx7v2t8Cu
+	 Glr0qIdJgrZ2mk+lPZsYpVDZr3Lb/nd88cZoLBpySx61yRWVdMALp8yXmGTtZPQ9VnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRQ6KNVH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=df0GDhoo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF52E606A330;
-	Tue,  1 Dec 2026 12:06:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 997CB606A329
+	for <linux-sunxi@lists.linux.dev>; Tue,  1 Dec 2026 13:25:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRQ6KNVH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 728701F0092B;
-	Tue,  1 Dec 2026 12:06:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=df0GDhoo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFBA01F00923
+	for <linux-sunxi@lists.linux.dev>; Tue,  1 Dec 2026 13:25:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796126803;
-	bh=gfTcrtZY/iJYzafmzeVkY51kGB6JInkRv3/++NVvbf4=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=BRQ6KNVHJZJ3a49wOi/zvX0JAdKcA23dF9ppRjU1fQ2oH9sByOtwJt3m1AY5WHWWA
-	 hRtAuoCCgegGHg3E8bZNImTGQU0syrrdYs4iH5m1U6zIp8I1th9tk38HvePI7rrk4b
-	 QtvvMO9qSAiuSQ6dnsdJbydcFRP4MYrbjksKtZcVLqka2PSAshy09hpnS14FynhIQ6
-	 gngewGs+iKLnK3ucDfefpW4Xz2szSGOrOmJaoLbRQ+0GdWRIImO6HmCEHdRf1t/yhe
-	 8bARKPu42UmVmZ8ShzkCWV53hjvNpDaEC+EV0eqUlBBeIC+XuYRqVPF5JjU2unwVqv
-	 14pp9KXPpy9bw==
-From: Mark Brown <broonie@kernel.org>
-To: Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Felix Gu <ustc.gu@gmail.com>
-Cc: linux-spi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev
-In-Reply-To: <20261121-sun6i-v1-1-ce211aace0e8@gmail.com>
-References: <20261121-sun6i-v1-1-ce211aace0e8@gmail.com>
-Subject: Re: [PATCH] spi: sun6i: Release TX DMA channel when RX is
- unavailable
-Message-Id: <179606239176.253439.3873620937431198945.b4-ty@b4>
-Date: Mon, 30 Nov 2026 18:13:11 +0000
+	s=k20260515; t=1796131556;
+	bh=8kLohyUZgvP8rLGzuGLGcHPUB6wKYoehXfBscOg/vfs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=df0GDhoocFXcANYv9SD+MVHL5brE34m2VAJDy/EziX6VDzQ5pVVx3ca3ctP5eQTZq
+	 3Mqs0Fezd65+nSBjZb4kA0Z/rW6yXqt988ekR6vuuBQNs1XZByGsM8p1QqGXaGW76D
+	 E32r7NvweZQbjLoebuUEZmLpqAUE69Xmjpbs6g4S562spQnA8mZE+Cn8NJEVK2ZU8p
+	 cBudjXBJSZcj0GRWhJ1dQd0xSDfY9RefmwprhZuBfgMaC8eMqnozc4evFIvV45X5NZ
+	 RxptRH20OUcN3vH2hO3A38jKFHCxA9rBJPlwPLTzOdn0lRjZ0RgfJY3Iclh0jlNL1/
+	 DXlr41adt19KQ==
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3acd523a802so99347861fa.2
+        for <linux-sunxi@lists.linux.dev>; Tue, 01 Dec 2026 05:25:56 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEZcPTkO18+oI5EtzjualpQUvsySMx4n+ptNkooWSXjZGudLhD87aTb8RFivdVBc4C5OfDMaRFkv1E20Q==@lists.linux.dev
+X-Gm-Message-State: APuU4Z8HaLMpnVuGn5y11VubNCBUUBH3JqTl35MpplpigQgK94Oe5cTB
+	tFOHCTWcE7WQJqGT07sNQAiqsY1MzQhABGNsVmC04UyVZnrbtHkbrONJLiac7jfqtexAZ6DRa1w
+	9zP7svjJvZSeizsF6lggZp5p3EyQXKIs=
+X-Received: by 2002:a05:6512:3087:b0:5bf:f2ec:452a with SMTP id
+ 2adb3069b0e04-5c1bc84e69fmr10513146e87.33.1796131555603; Tue, 01 Dec 2026
+ 05:25:55 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -61,46 +59,54 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1124; i=broonie@kernel.org;
- h=from:subject:message-id; bh=QEPWKVpIBtvm78wCXjTuXMSZzo3GPbvczXcDvuOe7Ks=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL5dgRwr69wvM8dbeq+eeMktgDeV0nPbkx0uBbev+ftm
- a21f8SsOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRqE0M/+u3RE5j2l08Le5C
- 1rRnZjUVnz/oKr42+Hhz6so1VhWWB2IYGW7xMvm0KNkcn/0y0q7w7eLg8j2XY7iV+ZPTjnn0v59
- +gA0A
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+References: <20261124215048.42074-1-pmazzini@gmail.com> <CAD++jLmUpXKE8b-2twbSON-JcaUbruM6LqZyiA7juDFSWT77jQ@mail.gmail.com>
+ <CAD++jLnmjgrm7vsYxxHtdPGyWBEbaJsqA91Vqr66DJjgFwy1=g@mail.gmail.com>
+In-Reply-To: <CAD++jLnmjgrm7vsYxxHtdPGyWBEbaJsqA91Vqr66DJjgFwy1=g@mail.gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Tue, 1 Dec 2026 14:25:43 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmxAS+JTto4Q52jqdJcUkOLkCQddNZ8zD30ZgEaCx-SUA@mail.gmail.com>
+X-Gm-Features: Aa3M54rEI_T_R437JXPDltmyIdlyUKIiiinjfPTSVvNWb5EVj6RLx79b1RS_zds
+Message-ID: <CAD++jLmxAS+JTto4Q52jqdJcUkOLkCQddNZ8zD30ZgEaCx-SUA@mail.gmail.com>
+Subject: Re: [PATCH RESEND v3 0/3] pinctrl: sunxi: number the IRQ banks from
+ the first one that has IRQs
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Andre Przywara <andre.przywara@arm.com>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, 21 Nov 2026 00:05:02 +0800, Felix Gu wrote:
-> spi: sun6i: Release TX DMA channel when RX is unavailable
+On Tue, Dec 1, 2026 at 11:48=E2=80=AFAM Linus Walleij <linusw@kernel.org> w=
+rote:
+> On Tue, Dec 1, 2026 at 11:47=E2=80=AFAM Linus Walleij <linusw@kernel.org>=
+ wrote:
+> > On Tue, Nov 24, 2026 at 10:51=E2=80=AFPM Pablo Mazzini <pmazzini@gmail.=
+com> wrote:
+> >
+> > > The DT pinctrl helper numbers the IRQ banks from PA, even when PA has
+> > > none. The A523 got a DT interrupt for its unimplemented PA bank to wo=
+rk
+> > > around that, the A733 would need the same, and on both PK is written
+> > > past the end of irq_array.
+> > >
+> > > Number the IRQ banks like the static drivers do, with irq_bank_map fo=
+r
+> > > the A523 and A733, and drop the PA interrupt from the binding and the
+> > > A523 DT. The B288 (IRQ banks on PB, PD, PF and PG) then needs no
+> > > made-up interrupt.
+> >
+> > Patches 1+2 applied for pinctrl fixes.
+>
+> Uh rather this goes for-next because it doesn't apply for fixes.
+> I guess depends on stuff merged for -next.
 
-Applied to
+Andr=C3=A9 tells me these need to go into fixes so I'm awaiting a series
+based on my "fixes" branch:
+https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git/lo=
+g/?h=3Dfixes
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
-
-Thanks!
-
-[1/1] spi: sun6i: Release TX DMA channel when RX is unavailable
-      https://git.kernel.org/broonie/spi/c/ae279d4e6fdc
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+Yours,
+Linus Walleij
