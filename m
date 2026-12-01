@@ -1,61 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796134537;
-	b=UGZy5JnRCVafyMfldsb8CBd48h8smmmwpZtKRac3oV4/XZa8VVFMmXK5rBX+bTp5mxuH
-	 naEzOL1V875SQAUh6q3p94MAbvzQMZbyU/9y7HWC1f2ReTznCIddtj3dDTR35hfVHEWG2
-	 NdZQxEcppxlpQl1RHupz7jf0wisB7EpIDoJjc6egOYY+qe/S+rJCX5/3pWn/TUy1wofTB
-	 NhDJXilEv0KrjdCQQ3gAoevL1r+5HKymiwndwzP4DSl4HmvHcs8MJQgk6GVoJJUU8+ICL
-	 YqK/EIV+Aqix0LzC6IBBlgIvIq6oOPu05OCPntm/dR/5DB4rGb/jkLrFQVSe+Vm/Xgg==
+	t=1796136181;
+	b=DOwSfkp6tRzkNTzGXIAc1lwW9sgDGufKBIdn/IrF3PSXggdFadHR5A75U3AQsRegD4oY
+	 r1u/ZDdxNBWN2S+7ioU3zce63Zt+sWqcXa3BAw+b//sCBDeaR3ffLmBvu1GPcieEwvEIT
+	 ruyfK/2p+YpE2eubN9/I+yPEKKJHS9NBnABjgvE0i90VfYqADhe2kQSe6NIF5iUi8fgD/
+	 PrFBRr6QBiHZc+FVxsM3iqdvj40039k9wgFdViPqpx1fkvM6nSCEnTQxZEQmX8KpJTxwS
+	 shnxtgeJYunBVieBPfdH4+puW3tYq8VPseeWE3hLNAvD+Fp1EidiyTDM3JpmK6SPDVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796134537;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=CrgSDyVhiAy071Mu12pZjbbIkvF+2a7B1XJbGkrdqfE=;
-	b=sKgyjRAFSJvneyyUAUKeHzBb/mvZaxisCUqkOgurMKKwbbAB9qw0YaodS3VhvvjQY7Qk
-	 Whl2HsWKEXyeXfmJeYwKS8uhHM6EPl17YLtNyLFXZyPRGHVSbWm4/e+ULZjXvXZZy0+5s
-	 0UB+eSXR4gXa8mp3nXJEtxzzVAYyT1g8/1//d85jwBPJpnF9vj4JPSNYs+DvCKujqIIPJ
-	 qlpRDhI9Wy+sEdVrn5HkVwPQ/cj5V5aq3JB5dcXsfzOIkbm2G5sMQxcqVbSkSPZsLYpJ3
-	 WTWhc3QMYdOR1S4NjGNihViXe4lAooOm3f4wZdBD4OjXsFRRPhf2+TAfLQczYFYyFWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796136181;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=nfxGgJOMFCMAODlOnYgMCtevgeAkmDQ50FPPjN7H4S0=;
+	b=Is0GuaknvcQ2UTSZXc/myvpQua2YS1g3vPrGOYBCK9yF4tRtV8mlppn9ie3HzE+4x2h5
+	 6dZEs/MZhXcTHpb/+PaOPIApOIBS/1htzc2dTAkGrn9iKG/J0NTn8+w1aMpqyZ2+YsICQ
+	 FP2fta6Ljv7w3lw3XHx/BW1jP47a29GJqyy5EJW10gvkjmxk1pA21YR8ajpFW0JLEb8sF
+	 dUYMqRHx17JQXqoqPATJHotzJt6XC65vFf29bC99Rc0FU8lg3R0owaP1GfZKbWgdghzKj
+	 w8UIT4g0fLqhEaKkN5MoB9c8Vs1RYOPss+7R0t37OJmeO2Ock9dO6XZeR7k8vy/VWZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P4HSW8t3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1309606A31A;
-	Tue,  1 Dec 2026 14:15:37 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hgpr83j9;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C29E4606A333
+	for <linux-sunxi@lists.linux.dev>; Tue,  1 Dec 2026 14:43:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C29E4606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P4HSW8t3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F69F1F0089B;
-	Tue,  1 Dec 2026 14:15:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796134536;
-	bh=CrgSDyVhiAy071Mu12pZjbbIkvF+2a7B1XJbGkrdqfE=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=P4HSW8t3mFD8aCDv41iCsb8/oFcDwFU1Wqwq2qRoXffeJNGwH9Z2sDxTRGsFdM9TU
-	 w228DscTdkzouYPaTHm3J/NmEckH+QioGnPLUhewQA+9lQ1ysuRqQBoiBV9WGuOblq
-	 RQ8DwhIoey2zr17F7O+tHuJ7VUzkeyAbJtvCt30Qfa15Ti8uJfa4Qf+0Mfs2Tdt6yZ
-	 l2fZFiTErFckZzuRu5/Y1oBDQ+aqiWevI4pCWLluRGX/RZL1ywGYpLLhKm8BVKnbEW
-	 DFDI8055xk5YvadxGi5/OtDlYfrKl7R4qPvDxSEgtbQaW9OTA+4EbFQJNy3Z/VyXCi
-	 Pv26u9GTnBbcw==
-From: Srinivas Kandagatla <srini@kernel.org>
-To: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-Cc: Maxime Ripard <mripard@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Andre Przywara <andre.przywara@arm.com>, 
- Enzo Adriano <enzo.adriano.code@gmail.com>
-In-Reply-To: <20261129162136.4157306-1-tien.nguyenminh@embeddedlinux.blog>
-References: <20261129162136.4157306-1-tien.nguyenminh@embeddedlinux.blog>
-Subject: Re: [PATCH] dt-bindings: nvmem: SID: Add binding for A733 SID
- controller
-Message-Id: <179613453407.216793.14988051423669498855.b4-ty@kernel.org>
-Date: Tue, 01 Dec 2026 14:15:34 +0000
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hgpr83j9
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 32C0A152B;
+	Tue,  1 Dec 2026 06:42:57 -0800 (PST)
+Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id ABB1D3F86F;
+	Tue,  1 Dec 2026 06:42:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796136180; bh=PAVbh4ju9O3mn/vDAk3WAxqjdFRCOGe5Xhs+fXQuv5k=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=hgpr83j9zRVvvYG3+ln2FnN0tvz/c+1B5JNiBHSQz0n/e7x45V6QRuBVRSG2RvZYC
+	 qGCzZ+xPr09yYvp70wtD0A7VBn4WfjcB0l7i2LLvz8z9GQfA0ciAk5TbANo38D2zGE
+	 ovzQq7GoAM9qIzghmgXaQpZ3F7jhAEdAOBXC+DFY=
+Message-ID: <afa809f9-d849-405e-9fd2-e017a82a374b@arm.com>
+Date: Tue, 1 Dec 2026 15:42:56 +0100
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -65,27 +53,57 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.14.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v3 0/3] pinctrl: sunxi: number the IRQ banks from
+ the first one that has IRQs
+To: Linus Walleij <linusw@kernel.org>, Pablo Mazzini <pmazzini@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+References: <20261124215048.42074-1-pmazzini@gmail.com>
+ <CAD++jLmUpXKE8b-2twbSON-JcaUbruM6LqZyiA7juDFSWT77jQ@mail.gmail.com>
+ <CAD++jLnmjgrm7vsYxxHtdPGyWBEbaJsqA91Vqr66DJjgFwy1=g@mail.gmail.com>
+ <CAD++jLmxAS+JTto4Q52jqdJcUkOLkCQddNZ8zD30ZgEaCx-SUA@mail.gmail.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <CAD++jLmxAS+JTto4Q52jqdJcUkOLkCQddNZ8zD30ZgEaCx-SUA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
+Hi,
 
-On Sun, 29 Nov 2026 23:21:36 +0700, Nguyen Minh Tien wrote:
-> The SID controller of the Allwinner A733 is compatible with the A64 one:
-> the eFuse values start at offset 0x200, and the fields in use (the chip
-> ID, the CPU speed bin and the UFS calibration words) all lie within the
-> 256 bytes the A64 variant exposes.
+On 12/1/26 14:25, Linus Walleij wrote:
+> On Tue, Dec 1, 2026 at 11:48 AM Linus Walleij <linusw@kernel.org> wrote:
+>> On Tue, Dec 1, 2026 at 11:47 AM Linus Walleij <linusw@kernel.org> wrote:
+>>> On Tue, Nov 24, 2026 at 10:51 PM Pablo Mazzini <pmazzini@gmail.com> wrote:
+>>>
+>>>> The DT pinctrl helper numbers the IRQ banks from PA, even when PA has
+>>>> none. The A523 got a DT interrupt for its unimplemented PA bank to work
+>>>> around that, the A733 would need the same, and on both PK is written
+>>>> past the end of irq_array.
+>>>>
+>>>> Number the IRQ banks like the static drivers do, with irq_bank_map for
+>>>> the A523 and A733, and drop the PA interrupt from the binding and the
+>>>> A523 DT. The B288 (IRQ banks on PB, PD, PF and PG) then needs no
+>>>> made-up interrupt.
+>>>
+>>> Patches 1+2 applied for pinctrl fixes.
+>>
+>> Uh rather this goes for-next because it doesn't apply for fixes.
+>> I guess depends on stuff merged for -next.
 > 
-> Add the A733 to the SoCs that use allwinner,sun50i-a64-sid as a fallback.
-> 
-> [...]
+> André tells me these need to go into fixes so I'm awaiting a series
+> based on my "fixes" branch:
+> https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git/log/?h=fixes
 
-Applied, thanks!
+Ah yeah, that one irq_read_needs_mux patch trivially conflicts, I think.
 
-[1/1] dt-bindings: nvmem: SID: Add binding for A733 SID controller
-      commit: c61fd1874f0b7a8bd4eb7045f1ec028aad61f4e7
+Pablo, can you wait for a bit with the rebase? I have some comment on 
+the IRQ banking patch, I will reply there shortly.
 
-Best regards,
--- 
-Srinivas Kandagatla <srini@kernel.org>
+Cheers,
+Andre
 
