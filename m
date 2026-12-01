@@ -1,106 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796122248;
-	b=FryB6k82H3dfE/zGSgEbi0758GGY9jEw+jWPoN3onub+0haDXfEgoKfkJxpmRRn8NhOq
-	 O6Ykb1tFHU73w5XvZmmKcam8ekiSSfPDs0QGhamVmxIkPoju1ztVyv45/HTz6ib7MCvnc
-	 qayjXQe/am9jwJ0vUaLgz0ep8vaNojsPXIHcDPJD5YcgkUz6YtZnLengpOdBba7Gnqj2O
-	 h9+9EICpI0On93wINKh/lZ9iKdFQA0R8LJWytM2wfIJfJUAelz1ccUne7KpEl8mbQ1ZIo
-	 HLWvIcr6THT8kPl29yIlNkoX+lCjd7GbYYtTe5Glv8sXBpFya9EeuLQsXkT/M2Lt2Ew==
+	t=1796123888;
+	b=P5C1u0Yp6HfGT4JeYZf8d2IzMTpxPVQAQTQ9wu7z9AOkMEFRLAmoBdNUEGyc4FnFxEFN
+	 m89Et35vTv36G+lgC+jwbNphIfHtaUaiVqcpDRKC+i3YWpK0qT77nvojekF3i95fVt8HL
+	 7jssaAIUaWhmeOrSpbsxNRJ0n0eo3nUY6PweLu8Fd2B8LxzNvYmri1qKGpFJ4LAiMjShX
+	 YN2xIWomRV+3NHL14HHhwRL15nD5aPYzdl2mJWDQ8QxOWSsRL147Ei3CPFYrMAyqglqcJ
+	 IPjZ/j0X3N79AoOWnFGgzEhIQWr40eIOvTZboooqYpLDJR1x37+H/fJuNXxGEjOxi8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796122248;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=i26nNZwr87DRXuaXqOISNBOPmd1uRWqt32rMLpo1TPQ=;
-	b=2vMltj9kp6Jmcsn8zv6RqFNGbqj2UvEPghZuVaEF/A3gZUuZg4XH9eCmCw58eOWbdG3p
-	 dQAb8h7ADZNgqafZjFeybChx5qCT/X78ZuZylmnYM/KaUwpnojSljy0dPEER7EbzQ6MHC
-	 brFGWWIuIw1a41lajc97Dt8XPrmy45aRNzQ8ckcGQ+FOveKxudWqJtzU+GbtdFHF4EQmr
-	 Sou8wUmNEu5AlprGITIV30Jma/UkPX5/Z38AbJQigv54heXdnUljSuNuE7bleF7bmlSiZ
-	 5zNseTZPJl1UskhkBq6RfaqHRlFgpS75zBUGYeCVVvaaLGg5r4VioNoKWVKe1rCk8gA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796123888;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=iqzXRQjw/Qj5Emx8iLVzNcD9gszdaVWHwL8fMf2yVMM=;
+	b=oJj5vft20xqKWoFxpZ9TYCsK5bXUu/VQpdYRU2PiQWR4sl+qe+jxunWnNR+uUtE9jAYQ
+	 SfHBM+/Bod0uathXzhWL+oU2RkZlGJAUglsdPzyKEs/F6u3l3gosbcZqSlvU5T5TZnEk2
+	 wABgBQClQeZIn98Um5qvX8lGd87qfIe8nsbE1DBXJF4tOo0i1oWsaTKcEZKegWlKzjX3r
+	 8ZILYKTDfDuDmZ4J+f2YlNrrZFhjVXy5bWKhluGquyFDODYKcXgwV3MuN62HqZQ24Jl8g
+	 kI9fs/HeipHfwYxGYv8mti7t/xWY8zmBSoMmCMmICXktG+NQfHMl21OFwS7iLVB5A8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="k0+u/SLk";
-	arc=none smtp.remote-ip=209.85.221.174
-Received: from mail-vk1-f174.google.com (mail-vk1-f174.google.com [209.85.221.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0Y43fFO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D940606A31A
-	for <linux-sunxi@lists.linux.dev>; Tue,  1 Dec 2026 10:50:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D940606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED29C606A31A;
+	Tue,  1 Dec 2026 11:18:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k0+u/SLk
-Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5ea969fafeeso3998476e0c.0
-        for <linux-sunxi@lists.linux.dev>; Tue, 01 Dec 2026 02:50:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796122247; x=1796727047; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=i26nNZwr87DRXuaXqOISNBOPmd1uRWqt32rMLpo1TPQ=;
-        b=k0+u/SLk32ioqlCkzDDWQE9iCV3t97bcISs+21T4mcYM6UuRnaW6EiI+ZEQsR4M52o
-         +oEeTDw1a1+hAePzE6hnMYpqcw54vy5jMaUKmq0OEe4e00etm1Jkt0DsqMTSc1yMLHsl
-         PYf3jxMROZjGM7oeupqeLSqMsWx62hOqvKyV/1seXIJOEl/zhf9mAUUiIiSbiMS50YZu
-         AtpU9QLLNCXTwsh/c5cVbgA9T1+xJCYkYd3An5COFuUj7WSLKt9wUZ7Lp9+REahOWbku
-         4IaxJPWAln5/pRPvWn+xLZ7hrwRQKe1FWCXjlanE1c+cGU5Fe3EKQSJ9kcNVGlbml7UH
-         KfxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796122247; x=1796727047;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=i26nNZwr87DRXuaXqOISNBOPmd1uRWqt32rMLpo1TPQ=;
-        b=MxcgO0QmOouItQJraiK7CvKIXQ5NrVCmz7aMaCBmFnUw+Ge/WWBlv7466qwUW9sjQW
-         8UMTgik0vMB4Ajw2NY4KslFxVXqJG58U9TNvfIfb3vBAWTt5Vyso3pzfO17lV7xcPmaE
-         ig/3A/veKR059BxhtFWxT5ckFtkLnSpdVTKrcQzZIvieujlRJmfHrBeFsgaWuPmYK/89
-         rPTPwbxbTLFjN7Hi3eawiJ3Kgg90WyqFnCtdCig7xWkD0USHUdbZCN8CYbCIH+yQ21r4
-         qxlaWEe897nOX7Wkr0113MybsXrJMqKtUnFvXzXeVIT1xyJBvPza9cwst9gbrERBrqPS
-         5/Dg==
-X-Forwarded-Encrypted: i=1; AL+hErG2XKpHkww9b9QL4oKUBAdxsTqZHmK4QVY6tk2MQkV+lHwgs0bCuxeu0bOaAZkLJBk447TMs2aeQOA1QQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8jNvk0HtTFAR1TGNZIZHQBOE+E6xaWbgkNv3Qv5sizdKcTgM1x
-	t3Oo9Ukdjsy9ro0efP+nlOkh8RoR9/DUCZdmeseHuCLblBgfU52Wawns
-X-Gm-Gg: AZFdTZfRzAqkH1JOXqMYzCsI9pd3t8cbSVVobm1KY0vpth+rZGYvJSZRLpPiHIIcrxK
-	ObQ9MGhg9baEF3pG9NSvMZuphO6WWUQ0kZC2ajShZWAAWDk1rpi7HYK1nWEuJE7X7YvnDSP3N/j
-	eIBl31ir9xT8OJb6QZ4z8on1AVeqygAwNTVlSHSxEAfUP6dbaSE4/qeBbkYXQQ5k02upKahfYM9
-	IIogyIhexjG7nbuzLrLukvFD6Ut8wsUCoiEOxw50aL7wcYFqEw5i4qy0AjU8nTOCpPIgZal6QeB
-	h0AgbPS5JeyT1er8ZJXaItGQ3qVLP/xDo+EvQc65kHfWzlByyrD5w7fxA9f0YhiSn01d0l6NjCb
-	ScgH1cYTyp1pUB9nxjTu+jLecqykMgV+k0cpJ/Iu5Y9idOh147Vj2blgULlBoOs2mZCpgyWZzMO
-	9k7XY/FqGIO3iXWp4GRWfhwQClFlkPP3aUoQ9EJgffC5Px71jl767576mVgC917dCwfxXwFtVYY
-	Pkod9fOepsgBicm0zn2u01/zGOilclx4AO78WjplUTAspq6Ryv34orS4ZYw5vwYf9tAEF47fH2r
-	d549czP/d6NX4ODmacRie3Je7vyzxOQu7VUGzlBOflVQ4qYuq63kMvt109MTp+K4CYLtDIkso/3
-	mxibR10QHqVjxA80/MzOkTbgyBfH4sqP8oXiO/dnaHFUEYsSW
-X-Received: by 2002:a05:6122:338d:b0:5ea:bfba:f540 with SMTP id 71dfb90a1353d-5ee8adf0e25mr25035593e0c.1.1796122247255;
-        Tue, 01 Dec 2026 02:50:47 -0800 (PST)
-Received: from localhost.localdomain ([2804:1b2:aa42:d9ac:e1d2:86ee:e41b:f19e])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5ee8b42f564sm36291404e0c.2.2026.12.01.02.50.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 02:50:46 -0800 (PST)
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-To: linux-serial@vger.kernel.org
-Cc: gregkh@linuxfoundation.org,
-	jirislaby@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	andriy.shevchenko@linux.intel.com,
-	ilpo.jarvinen@linux.intel.com,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-sunxi@lists.linux.dev,
-	Andre Przywara <andre.przywara@arm.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v3] dt-bindings: serial: snps-dw-apb-uart: Add Allwinner A733
-Date: Tue,  1 Dec 2026 07:50:34 -0300
-Message-ID: <20261201105034.19895-1-vinicius.eduardo.pedrosa@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d0Y43fFO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE9B31F000C1;
+	Tue,  1 Dec 2026 11:18:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796123887;
+	bh=iqzXRQjw/Qj5Emx8iLVzNcD9gszdaVWHwL8fMf2yVMM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=d0Y43fFOI5DYs+LiCN0AZHnxGOFgVM8Qsb4SLAq2uadVGpGjEJh3jO4rvyBpn69/M
+	 Kuu3kPdmgTHYr7AvJmDrVnMzH1vs/z4em894S0QCku8N1XIoQB4XTw2xaB/FUEzdap
+	 sYmi1/8GXPAKAzttJrfZG4C1XSG15UL9deGzgaeBJHqsDp+nPL8e6Dmaac5MngrNwZ
+	 90mOQn9wXJE+SDjD41tGWwADTD2HEI/1zHEPKIPc3Nh95D+8j1oLvCLaTZ061s8exW
+	 /EYpXkhf3+d9TxyIVUxlRypAKPD4rGpr6eoWyJJrH+SKbmPHyJKu2k+IXZLOQBQrMJ
+	 qWPl9sqyay8nQ==
+Date: Tue, 1 Dec 2026 11:18:01 +0000
+From: Lee Jones <lee@kernel.org>
+To: Andre Przywara <andre.przywara@arm.com>
+Cc: Mark Brown <broonie@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Hans de Goede <hansg@kernel.org>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
+	linux-sunxi@lists.linux.dev, Sashiko <sashiko-bot@kernel.org>,
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v8 0/5] regulator: Add X-Powers AXP318W PMIC support
+Message-ID: <20261201111801.GM90630@joneslee-mac.roam.internal>
+References: <20260910-axp318-regulator-v8-0-e906a61a7f3d@baylibre.com>
+ <20261119191607.GC70182@joneslee-macbookpro.roam.internal>
+ <d6f8650d-1713-4e54-aacb-b38fd57e004c@sirena.org.uk>
+ <26ad8d62-502d-489b-ab97-8924035d4aff@arm.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -110,42 +66,31 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <26ad8d62-502d-489b-ab97-8924035d4aff@arm.com>
 
-The Allwinner A733 UART is a DesignWare APB UART, but it needs
-SoC-specific handling so the driver can avoid stopping its clock during
-termios changes.
+On Mon, 30 Nov 2026, Andre Przywara wrote:
 
-Add an A733-specific compatible, with "snps,dw-apb-uart" as the
-fallback.
+> Hi Broonie, Lee,
+> 
+> On 11/19/26 20:27, Mark Brown wrote:
+> > On Thu, Nov 19, 2026 at 07:16:07PM +0000, Lee Jones wrote:
+> > > > This patch series adds support for the X-Powers AXP318W PMIC, which is
+> > > > used recently on new boards with Allwinner SoCs (the A733).
+> > > 
+> > > Okay, this looks good enough.
+> > > 
+> > > Mark, do you need a PR?
+> > 
+> > Please.
+> 
+> Is there anything we can help with to push this series forward?
+> This seems to be the sole remaining blocker for the basic Allwinner
+> A733+first boards DT series, and we need the PMIC bindings ( + driver
+> support) for that to merge.
 
-Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
----
-v3: send the binding on its own, as Andre suggested. The patch is
-unchanged from v2 3/4 and carries the tags given there. The driver
-patches wait for James's divisor fix [1].
+Did you read my reply from this set from 3 days ago?
 
-v2: https://lore.kernel.org/all/cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com/
-[1] https://lore.kernel.org/all/20261027-submit-serial-8250-dw-divisor-v1-v4-1-41714a75e15a@gmail.com/
-
- Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-index e2ca126d58ba..532392dd54cf 100644
---- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-+++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-@@ -60,6 +60,7 @@ properties:
-           - const: renesas,rzn1-uart
-       - items:
-           - enum:
-+              - allwinner,sun60i-a733-uart
-               - anlogic,dr1v90-uart
-               - brcm,bcm11351-dw-apb-uart
-               - brcm,bcm21664-dw-apb-uart
 -- 
-2.43.0
-
+Lee Jones
