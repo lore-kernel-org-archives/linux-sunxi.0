@@ -1,97 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796102551;
-	b=ehs/xiFK7VUNLksKMMwPIgtO3XSLKc/Fzx+KrKaoVRdpxVQv6VfSwU94Sef3OcaRE2Uq
-	 CYY61zvIt8UNY83gkgA8roBK/Kse5RRfHjmtPW2rwsMNt5ZLmEfC23E+YD8oEH+6755HF
-	 Ygg2cypUjacyXrUEwGfFjiug5JtxieXGKo5dxO4aWK8IoRCY3v6dFDHsBjUw47hLzLrIg
-	 X0lAmWVszL0nWXV6zNojwNqbu3yhoROJ8r30oahs+g6kSpR2naNWRN06sYYOWzOz+moZY
-	 SM4R0xy1Ej3ZHMbpNWRggOzRIrWa2iNSXdsLUm5L22RpnwkvMnUKayIGTdAM74qH9vA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796102551;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=fG+jKIzQo0tto6fNH66QTENhDJui44rhOhZyzwhKH1Q=;
-	b=5H9cp69jWzfZ8CirDn84c7TGmDVyaJQpnK8av6kuHbu+b0gGR2MoCH/A4fDy2bgMsUUo
-	 sf88j3MC947fNjY4/F/YoYAYOHR+mzJS30OUmQef4rIdtffZKpVzJauMHIUkYjRUeCqeC
-	 ALXKHO3PFZ1DtnbvdJZr8ilrFhm+T9gqt+OhQY+73sLe7W9hVsWXOvhqn3ADh3lM2p7DW
-	 AdUSnj0QRwIs4nRKFTS+XvoPiGKWCeQdfWdPAGhCJqnVo+iQTy/WBucblp+l8L2VrZPGy
-	 7kjTZYUvJ9Af18hSkTqnUkbj8p7JC4yTmpj9LG/rsdS2yHHn6IHOY7nz9PpH97uHmWg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ONL2tPJ9;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796116705;
+	b=pI8y7mIs85Yh+wYyETQw5B5sm4aShhYQ+y5sVFe2sOClVe5XDhfHpJQWrrj0rJShF5Tz
+	 2LC/vSnvoIqtsxbUG/8Ye5PsEiL1YCf6niL2D97xyEybdsueL+0j60nD56r9VD/j6g5vi
+	 BaWq9SzNBdlfZz92Wq0Ufom4Phe6lTQoKzD7HrNFzjnIOHstDhL++Hkydxg1eDnCVBzKB
+	 Y+EDPRNC9fHcDRGjkkb9lCWzUKpEW87dRhMzcTQl+mgNNI8Ej4qaB1mn0NZhE8bIL3PRF
+	 XcRO9eMQMMftAyMr1luadZNOaFDegQMgOQQAZjabkWjQFvDF7hnOk+6ZSRPBdTUnG5w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796116705;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=pxjLMneI0QLqK02QIDjpnS5cTg5esALtMnf+VFr1RRI=;
+	b=XP8/tK369U5Ygp0xBRnMAVBPNx5zECUnzDmX08SqPgUR6pPHRa2c2MTbN1YmFayz4bsE
+	 f1k1GfaT4pfKuY2F5Icj0e8q/D01oyvrEuAjbJdMTahOyZCtn4x6t2t/EnA1btrFlNLOe
+	 cXCrERk2W5sncutgCWU6wgtJCUOOv8iZLr5nvqP3pAB99Wf6u2hkgba862FDaGDHzXm+V
+	 YOEq1mA0913KwYV9TRbGG85YWRxxyxUgHUAzXcPVevhZkrJ87hXcCZBkCGHBSr/k/O8OL
+	 vH2EuMrIrjpriBatIR2q2V5S82F5E+KIrd4es9meA45j2+lx9pMuali7NiP3+bNg+mg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Rp1ZCoqv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 361BE606A31A
-	for <linux-sunxi@lists.linux.dev>; Tue,  1 Dec 2026 05:22:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 361BE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0049E606A69F
+	for <linux-sunxi@lists.linux.dev>; Tue,  1 Dec 2026 09:18:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0049E606A69F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ONL2tPJ9
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so56469555e9.3
-        for <linux-sunxi@lists.linux.dev>; Mon, 30 Nov 2026 21:22:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796102549; x=1796707349; darn=lists.linux.dev;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fG+jKIzQo0tto6fNH66QTENhDJui44rhOhZyzwhKH1Q=;
-        b=ONL2tPJ9dB7nGydSWeQORFnxTo2ba3hqWm4FvjPLgrfg5YOXjdJ81siAtaGSlCtgj4
-         x4sixD5y2myAWftZhoajDIoDb3QlONn1gLuuCoGNscBf9ELJIPyfDZxI0qaahfPw+lXb
-         PDiAKcpveMGB4/BehPQyCBtGvCeHafRBY5uRpxgc4y8m+29LtNsYmX1guReMoCAPnUIi
-         OkdUNTRpKIGSlhEJSZ9kxKOjQ2LALKKbwS8TOKeFJKy+k2XlvYm3Cqpy6ZSRGlz4RBUy
-         hjGilP8tyhbdyeQF+/HMOD5Mwv0/mJZ6zDss0PXEwuNoku514cYXXTvXHhv67QUjnLO+
-         75Cw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796102549; x=1796707349;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fG+jKIzQo0tto6fNH66QTENhDJui44rhOhZyzwhKH1Q=;
-        b=n1fD5w9FAGZ9x9QEnnGCw3GkQvq9D0a0RgQIGcWdrgHSm1vo2TGark6mCoeNtayu/w
-         gPwyr5vRcWD2PMM2TyoRSuaUQrbkuNP8i6dXWVW5tV/4NhxTskQgAe+y2eUNV2zqF3o8
-         1bNvAcSa8Lcsu3PGHTTXvcCA3ZTZeLPYbbTrtDhXDJCxhL+gtv4coPP7JN/Dk6Tii93l
-         GytrhPxbAxZG3te4PZSz07g1W58wxZGH8fZtKPQNG4ZQ3zmD7xD1HoVjrfl0EGGd5jqD
-         BgGEnjG0PlhkNjaZJWbBNQwZYiP2FLEyxugv1Mw4lFYcvp1c+GtGIo2m9PqUo0oQotb8
-         uuLQ==
-X-Forwarded-Encrypted: i=1; AL+hErHwDMUYlE1ELSyeam+LJ6U8gN1QMYtry30prKIjjktc4PID4jIdwofly9kdcLLyJ3uy9yn5/seRmatOlw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+A3fyqZWRhK1B3C2a7juhGCrGr8Jf48Q29sha31p0pBk7nQPKp
-	Sd8G+US6nlAC0WGgjtSlaOF9RjvtHsrhmDgdvDTK5n0PFHOT1xvS9/3F
-X-Gm-Gg: AZFdTZfqeagb4L+MIbHaf+rs8oYS17wpFIYzCp4pGvU6dvqR7dgNXRKFJwgfLXrrfCx
-	ra3nP/9GRS25zAzZvxg/h4rpG+F3JiGPsXGQj6hapCCRD8lM9PBkTjStgPx2ak1RVQtOR/rfr7o
-	FcRwCICFgsrObtnjkaQXTQqqd0PgII/GjyiCZrDUG5n+0qqGvX+Fd4mhIsy0e0LLGu7g/6SI9pZ
-	/dGo7FqobUFsy38+t6Jf6ZVbOwsOjc9MDU29ptL39Z82bmhtjVBa5moT/qVnBXPDliotGIPxPwC
-	eSNCSLZ7j1x/jhGKGItZgsPa5IHXhRyiKaCnROtSoSIZz4MID3RoDEENA5VXHXSd0ozYcu7hvqH
-	kXqYw+XyItQysbbmkAro7U07nJ832il3Ang0Fsh0VR+8pUHVYQlQfyQyvWXdlc10v71COh3Es68
-	itW0jw6WP2tLQDq6jBd5oPY3QYvNYZex0l4bmc/1ijAAKqh9n46QEm3pKlHF469HCbUmo2kpBen
-	3qyRPpEOcqNQ+ohgFhOBhMKyI2G+ZUd3qD16Mss54PaVrAt14s9m+3nQXQVSH07hmwQIa1SO1E8
-	XrzRr8JOs9xNEb2sxCPxgAZghlAQ74ifU+bSRrb4J1za8irStTMLWoKUXHeYfGBK/2wIet/62uV
-	0o2nazWdbMvduBH5/zevqSjrZ59Ke/IewdyiGVl9nNgSZ+Uw2dcWhSbGjvRhkbCxu3qCK8V15UC
-	r7fnbkfrGzFGdlheXw857ACoTqtafP7tfiSKso3bDFJmEiSSwFw00Vi8cbKWfYP1LbioYAzBQTI
-	MJQCWnQ8Sr2+8UlG2dK0J/Egnht04t0Z73yfa5SVM+wsewZDYbOF+xUh99mmdmDePz8C1lcg30=
-X-Received: by 2002:a05:600c:4e0b:b0:4bb:6f45:2a79 with SMTP id 5b1f17b1804b1-4bb88817920mr781727835e9.22.1796102549545;
-        Mon, 30 Nov 2026 21:22:29 -0800 (PST)
-Received: from jernej-laptop.localnet (77-38-7-250.dynamic.telemach.net. [77.38.7.250])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b09bsm1800562175e9.4.2026.11.30.21.22.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 21:22:29 -0800 (PST)
-From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: wens@kernel.org, samuel@sholland.org, Tim Douglas <me@timdoug.com>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, Tim Douglas <me@timdoug.com>
-Subject: Re: [PATCH] ARM: dts: sun8i: a33: Add the Cortex-A7 PMU
-Date: Tue, 01 Dec 2026 06:22:28 +0100
-Message-ID: <cACh7CoRTFCbwq1N3-gbSg@gmail.com>
-In-Reply-To: <20261201025741.74939-1-me@timdoug.com>
-References: <20261201025741.74939-1-me@timdoug.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Rp1ZCoqv
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id A79F6201E6E;
+	Tue, 01 Dec 2026 10:18:21 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796116701;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pxjLMneI0QLqK02QIDjpnS5cTg5esALtMnf+VFr1RRI=;
+	b=Rp1ZCoqvmYCN6JbFvd98KUHxq/YFC3hhadbkqkbNQQXydL92CrR4Pr3g0iNumFA5qsNKGy
+	WtZcCYqEZWgQtePoBaVLZML6gSvlKwUK4W0hNt2eo9IPbJRyKHjSPOtBCV7TQ07sCqwl+I
+	e/Sl+DzqH3aLiae041RAS5WAiT0tOsx09TL61QwUTnkAzhZSQFKNyzjDP+cU8MVQkI2AvG
+	+FsEIjorDWiKmrPjqxYHPvc8UhWPGuK3f21JOstk4B92/aV7mXaX12u+GVfb1GRbnE9pMX
+	txlfNxE4sWTyjj679YfzFD0l7xQbz+mZdm9zKLfbePeyLixLTkfnz9e5OUOBww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796116701;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pxjLMneI0QLqK02QIDjpnS5cTg5esALtMnf+VFr1RRI=;
+	b=cO3CTU+Cxohb8INfc1jC7maSQ1NwKbr3yj8TQlAAc/Le9eil1SKW0HTKct30/lbqNY2u64
+	kej2411/DVHHt7/gCX5TB212gg1RmSuST2xBN7M9OYgSoQ91w1l8XY8976GgkHg6+f7cfr
+	/YYaVHPWJy2jXOrMQuEPxpmvgowiV5XBZq6XZ+uLZhn0xlzsnNy83qz21Or/LE4WcO/9l+
+	BBHCDrOO0HJcGNolnmrxsqOffnDSX5WwElmnUkRxkOidASFjw/CTCoYDo9jVKHtUEDU32l
+	o76AcQ+5NlTSiDribSX3pMHDZ5LfHmBF51172T/8I4PUODIjtoZgcv3z6S5Etw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796116701; a=rsa-sha256;
+	cv=none;
+	b=c/pEETG0OhLRoIwCGUkDeCo2u0zcB5JgM5xRUMYdiRkqtyrNAbO5IO+eJl1h21/Jwe5AuP
+	WREc/4R2o5Zx1yxIjKLqhzxaJndd9CIxTD8o4z7IqB3VXuKSUZOvt2Bizmw2Rdp8mpciib
+	7oToi78eg8WABhmqGycloA5j9OrkTGOpCrn+GUqs1NQAvhcyCPXaCsn95uCTn9DMzUNaIi
+	4TID+Mad4uY1ldfzan9CYhXA/6GzLoowLa0FOE5It8LA5UbTUv+MsNc+cCvv69y7npbMWW
+	ZIp3WK+K704XoYbPMFMZ3FIzT+/c2xZYG/mwDiK3/NNNj0gXYmqgDQ1NQNGiSQ==
+Message-ID: <e85aa6b4bab3e5cbea556b8474d94c5d797db44a.camel@pengutronix.de>
+Subject: Re: [PATCH 04/11] drm/sun4i: tcon: Request LVDS reset as shared
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Jernej Skrabec <jernej.skrabec@gmail.com>, Chen-Yu Tsai
+ <wens@kernel.org>,  Samuel Holland <samuel@sholland.org>
+Cc: mripard@kernel.org, maarten.lankhorst@linux.intel.com,
+ tzimmermann@suse.de, 	airlied@gmail.com, simona@ffwll.ch, robh@kernel.org,
+ krzk+dt@kernel.org, 	conor+dt@kernel.org, Andre Przywara
+ <andre.przywara@arm.com>, 	dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, 	linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, 	linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 10:18:21 +0100
+In-Reply-To: <20261126214433.3562326-5-jernej.skrabec@gmail.com>
+References: <20261126214433.3562326-1-jernej.skrabec@gmail.com>
+	 <20261126214433.3562326-5-jernej.skrabec@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -101,57 +98,44 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
 
-Dne torek, 1. december 2026 ob 03:57:41 Srednjeevropski standardni =C4=8Das=
- je Tim Douglas napisal(a):
-> Add the Cortex-A7 PMU with one interrupt per core, GIC SPI 120-123.
-> These match the arm-pmu IRQ resource (152-155) in the vendor 3.4 kernel
-> and the PMU node in sun8i-h3.dtsi.
-
-This also matches the A33 user manual, which lists PMU0-3 interrupts
-at 152-155.
-
+On Do, 2026-11-26 at 22:44 +0100, Jernej Skrabec wrote:
+> H616, and other SoCs with the same die like T507, have one LVDS reset
+> line for both TCON LCDs. The TCON driver requests it exclusively, so the
+> second TCON LCD fails to get it with -EBUSY and the display pipeline
+> doesn't come up when both TCON LCDs are enabled.
 >=20
-> Tested on a Miyoo A30 (R16) with perf stat.
->=20
-> Signed-off-by: Tim Douglas <me@timdoug.com>
+> Request the LVDS reset as shared. The driver only pulses it once in bind
+> with reset_control_reset(), which is fine for shared resets, since the
+> reset core triggers it only once.
 
-Reviewed-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+Is there no ordering dependency, e.g. between TCON and LVDS resets, or
+between LVDS reset and enabling clocks?
 
-Best regards,
-Jernej
-
+> Signed-off-by: Jernej Skrabec <jernej.skrabec@gmail.com>
 > ---
->  arch/arm/boot/dts/allwinner/sun8i-a33.dtsi | 9 +++++++++
->  1 file changed, 9 insertions(+)
+>  drivers/gpu/drm/sun4i/sun4i_tcon.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
 >=20
-> diff --git a/arch/arm/boot/dts/allwinner/sun8i-a33.dtsi b/arch/arm/boot/d=
-ts/allwinner/sun8i-a33.dtsi
-> index 36b2d78cd..7348fb110 100644
-> --- a/arch/arm/boot/dts/allwinner/sun8i-a33.dtsi
-> +++ b/arch/arm/boot/dts/allwinner/sun8i-a33.dtsi
-> @@ -180,6 +180,15 @@ opp-384000000 {
->  		};
->  	};
-> =20
-> +	pmu {
-> +		compatible =3D "arm,cortex-a7-pmu";
-> +		interrupts =3D <GIC_SPI 120 IRQ_TYPE_LEVEL_HIGH>,
-> +			     <GIC_SPI 121 IRQ_TYPE_LEVEL_HIGH>,
-> +			     <GIC_SPI 122 IRQ_TYPE_LEVEL_HIGH>,
-> +			     <GIC_SPI 123 IRQ_TYPE_LEVEL_HIGH>;
-> +		interrupt-affinity =3D <&cpu0>, <&cpu1>, <&cpu2>, <&cpu3>;
-> +	};
-> +
->  	sound: sound {
->  		compatible =3D "simple-audio-card";
->  		simple-audio-card,name =3D "sun8i-a33-audio";
->=20
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
->=20
+> diff --git a/drivers/gpu/drm/sun4i/sun4i_tcon.c b/drivers/gpu/drm/sun4i/s=
+un4i_tcon.c
+> index 20740fa10ce8..77b6026bc895 100644
+> --- a/drivers/gpu/drm/sun4i/sun4i_tcon.c
+> +++ b/drivers/gpu/drm/sun4i/sun4i_tcon.c
+> @@ -1170,8 +1170,11 @@ static int sun4i_tcon_bind(struct device *dev, str=
+uct device *master,
+>  		 *
+>  		 * If the property is missing, just disable LVDS, and
+>  		 * print a warning.
+> +		 *
+> +		 * The reset is shared, since some SoCs have one LVDS reset
+> +		 * line for multiple TCONs.
+>  		 */
+> -		tcon->lvds_rst =3D devm_reset_control_get_optional(dev, "lvds");
+> +		tcon->lvds_rst =3D devm_reset_control_get_optional_shared(dev, "lvds")=
+;
 
+It looks like lvds_rst could be a local variable.
 
-
-
+regards
+Philipp
