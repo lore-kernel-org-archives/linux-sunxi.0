@@ -1,114 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796160964;
-	b=XqPIF1E7m75XlXIClQX8DROo4VVyBcoDLu7m1Nd/P+lG+Zd6zhccbg/FGcBpZoMbCnXA
-	 o1d8l3lg3cSor/pzFKoobwuekfBpOPtzK8bCJFPd+YQS2KMzbSGH5MFnA4JkOZSxT+ssd
-	 09HcXiA135+N5sWm5ciMdp2cl55ubNe+sGPFnXqSZ6qR6PfyewdnCe+luAMX+2SWKWj3j
-	 hAdNt1o/A/HplJN8k1EMZckIz8iV61FptinlA/GIErwZNkmvqFXYLjKo48gTjyMf+hRHa
-	 1tjPGk2/cl/7zjHMvYgefxdoj5OGEYipKdIijCanHyjCznpc4G6Bp6UEUBieAXG/7DQ==
+	t=1796170079;
+	b=xvB12r1mw1T6IMaclEOiJBMmO74UpEm4ZSrApwyYPUTeRLSEoHumReYv2ucaCIFWQZLK
+	 jFXMGVYzy9m9vqUAZYUb7rMo/ow8BSKOZ+P2Z6NbCriVzhKAQ4mAytU/JaOVlJpM8WBsO
+	 IBAZhvIdFSU4PNeYGZp6dFpB7dT55w7RVg/19C4fKjxdXyg5AO5QUvHhmoXNQlvKJzuLv
+	 Kjq5YjqKzi5zda2V1j9KHqlcUVQnMlG7CNfqKsVCMUxo1ohoaKysjMrHtBs5/xeTsc5x6
+	 5UgpC0jDMnA8Md71kzeZTjOzsS9+t7nGhse61lBnFdZlYimFCTXClL+PZQpWF3P4bBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160964;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=Y/EZuEQKTpB/UnUbxegUcltOgtdCMMVYeW/NwOUZgSA=;
-	b=ZCVGLR4hwC0KcCLdLhpbgVVeEP4kowHQPIMIPY/5mwJgS2oUE0dtLsfSPUv9c2z25c6O
-	 ySbPFFXFHbcZ/HwZUemyKPfbuTV5WEUkRik4Mh0lw7qP40FbO8d1RJYNTpYS2OinuW93M
-	 6TmV1oFx1DwMxSDi11E8C04fFRsM50uTE7w68Tc+Er5wsg24Edqx9y/c0L2fFsUyVvT43
-	 0fttwcw4Xok1VSUc3FjLPcvgk/hEuL6vVA+qFtx1DhtSu6FzYUEGjRNcxOWBV0i7fCEok
-	 dkN2sg6gPZMXNDfd8/4CGD6HHj3r77WOa6/6Rd/OUeLB0Lj9u9ZJyI8MzxfOFtRcKIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170079;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=cBCovaYjvtGVrYMlLjE7Xxzflxuicz3ZdS0OH+qMEh0=;
+	b=Ny1A4nsKU3b44igIu5UjVHUfd4U//7nPJiSgU77oBeyEFSqQjGUtIij87tL88xFsvhL2
+	 hS9qlGylpN3h3ZKmnCjhJJzX+r39XCIT9+NYle5BtuwIU5Z6C1fF5khbrXRiOqz4G6mct
+	 uxfsRBVHo4rc0aMhuxnaP1pS7tgUg/KNKmuNfp8X8gnzx/7K6M2fqfimsD1Cyjf9awCjq
+	 /VrjqPasmtLznQVk2xjOmDZHgVuoWgo5uUyLDwtuGqXLQq/RFh6+nIKz0EPNje9hXe7GA
+	 bCYO4gNkRcNFg9zgEyO0z5hzaCw1asM1VDldwKnFKm+eKD+Mr85cWsLLvb12Fknhbfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ecAM5LOq;
-	arc=none smtp.remote-ip=209.85.160.44
-Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com [209.85.160.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 066C6606A322
-	for <linux-sunxi@lists.linux.dev>; Tue,  1 Dec 2026 21:36:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 066C6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=njvoXtrc;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37A06606A320
+	for <linux-sunxi@lists.linux.dev>; Wed,  2 Dec 2026 00:07:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A06606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ecAM5LOq
-Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-4bd734cf350so7138240fac.1
-        for <linux-sunxi@lists.linux.dev>; Tue, 01 Dec 2026 13:36:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796160963; x=1796765763; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Y/EZuEQKTpB/UnUbxegUcltOgtdCMMVYeW/NwOUZgSA=;
-        b=ecAM5LOqCc4DW0pC1Q8qgDjQF0S928PDiN5Y2pa3YwwmfrQvUMhC+MtYPFu64fF82E
-         CCBdOgsUySLmVDdNL9Pd9cHSeB2rkR8poR+L8c9Eow+GqjqLkJ9rcg0bt5fEcrnSrYrr
-         ahSDA+Vr9sg28HRSR3LWu5TFT4wN2BYw8tp0IwsOuA2En/FNotsd/Zq8JgJA3QpY0OD6
-         dxvYqmLPF/NcDUrdnLXNWEsRW3sAmsniHSOKk8YbmGZAHxsnKEGiEVQbJx6/m2TXQwEB
-         GaRrudniF3/vlG198zKzKdFva5kB1H82HyA3C7TXmoxd0dAO99zyQprfXKoa5Wf0sOBx
-         rwaA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796160963; x=1796765763;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Y/EZuEQKTpB/UnUbxegUcltOgtdCMMVYeW/NwOUZgSA=;
-        b=gYF7E57elgE0TUIO2HnGUIjdcRmLiAbJyqCKcRmZPA2ySp8GAgZBV+oHTj9kHcRdDT
-         +ecLuDqmYWJom7v0uRtuQyoO0rYTbzaKVlKbyYJWSEJWSn7ut+NGYieepBNBsF7Bqh2K
-         P8p6vgz+O0z9u9BeElnWNGvnen0v7+9MEFoHP0wkoCB8l4Pyuc0IU46BkmtPe7NFAVIA
-         V15oT7jDOAEisS8/sxuLFBBeycOm+fHMpqbgE4wqVUHg349+w2TIdFqEtnNGh5pu0ujQ
-         MTAesJFZjfDaSzkmdG+UkioBZaVq3TJ594yXoUG4/nl4sI8RSBnu3N2Vk0hZYNHRg7IT
-         0DKg==
-X-Forwarded-Encrypted: i=1; AL+hErGgVYiWSMjFqmYK+UWnq0gB3i2ClSjkG+D+R68Si6PaFd/cfsegND5Cfb5/xow0M1FtlCxnZxH3eBIYjQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8Ch1ZCEYS7e20UnxXPUKjDGh6EkXwv1E1vZNumXhsixO1czNXj
-	i+NHafq6lSbcySHrIGvbAJ7v9MyLqjODmSOvqtUB1vh1H8cIAaFnYhPl
-X-Gm-Gg: AZFdTZcmBKdiptoGQ5TvNyBGXLqHOp1wQ+4SgJycnthFcH+AWV5LekEf61UuU01ux/4
-	M4wBmHiK+ebSAjrBblYJaGbcHFgjgtipryHw8//BHjBsG15kMfw/5uPwNlnusZ1iRrM5HLoaMIk
-	/8SYNSrLjDzMVePiRk04rhiFSZSWR8uvYVKxse5vgRXn1d5p/JQ3PUx6sF5s6mOc1/LMwap3Dx4
-	0ZcWG4AMnCVGJq8omjBbH6fjrSmIyL5jL0BhV4WIysVM8OAq3nwgeBWufdiPMKrZX4mCJCJvqrU
-	33BTAE00Fm06WSCXCTWRF6E163YeEHDbLQv8VI7twp6sg2wHlPlUQNJd+akpeoK1CxL1rgObt/x
-	VX1iPYRWxjSA1a7rIy1JgMp/lhx1OQQTC3s78jVsqd/0ar5QGzC07JHNPBzht1lsJExTqrem0p5
-	zUwEwzw7Kbx/UFYrxCLG2Mm7QyXO4DUMm29XNgMjmm943acFW8e9TUFQR7Lw1OjiojF65SBGwjz
-	bOKZalGvmdTcv8R0+81LO2VosOAfKRyNQppjSKahhEpa1tMrpa2ZfqMn5Z37m2hHHzABCKnrl+p
-	BL4WY9OmOj3t/kn/aquN/cqoCOEwTTgul9k08hUVfSGF6zwum/q0H84xmLYTINsUFks8zkFIZq+
-	0OpHT
-X-Received: by 2002:a05:6870:6784:b0:491:8db3:58bf with SMTP id 586e51a60fabf-4bc7d669954mr33297800fac.8.1796160963025;
-        Tue, 01 Dec 2026 13:36:03 -0800 (PST)
-Received: from AMD.home.internal (dhcp-9-244-8-156.gobrightspeed.net. [9.244.8.156])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-4bc5edc52aasm35468258fac.4.2026.12.01.13.36.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 13:36:02 -0800 (PST)
-From: Enzo Adriano <enzo.adriano.code@gmail.com>
-To: andre.przywara@arm.com
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	Maxime Ripard <mripard@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Junhui Liu <junhui.liu@pigmoral.tech>,
-	Pablo Mazzini <pmazzini@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	Alexander Sverdlin <alex@sverdlin.org>,
-	Jun Yan <jerrysteve1101@gmail.com>,
-	Lukas Schmid <lukas.schmid@netcube.li>,
-	Cristian Filipescu <filipescu.cristian@gmail.com>,
-	Norman Herms <dockseed@proton.me>
-Subject: Re: [PATCH v6 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
-Date: Tue,  1 Dec 2026 16:35:59 -0500
-Message-ID: <20261201-a733-dt-v6-09-reply@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <38206aa3-128a-4a96-b44c-88de8efaff93@arm.com>
-References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-5@gmail.com> <1jik1ild9n.fsf@starbuckisacylon.baylibre.com> <4c9ea902-24fd-4065-82b7-41d6df43b082@arm.com> <20261127-a733-dt-v6-04-reply@gmail.com> <38206aa3-128a-4a96-b44c-88de8efaff93@arm.com>
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=njvoXtrc
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4862B176B;
+	Tue,  1 Dec 2026 16:07:54 -0800 (PST)
+Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 44FD43F86F;
+	Tue,  1 Dec 2026 16:07:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796170077; bh=uX/NfQkY2QidaDicZnKftTUEIsbvinrBIEYZH8/Lm3Q=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=njvoXtrcoR+NfF32i920vijtUJdaBFDjM5OKBhAWwAJ2Y0DmHEIzdFxGInO/K6Ylw
+	 uN2jTgu8SFBNpZfFQgDgRvily/oOQBRn4zRXWYzkdJmXVXvSPP1XENtlvdPEnSg2fv
+	 6dOKpg5owjKSJtq1F6SYwcJKAQBpbzisYGH44HLw=
+Date: Wed, 2 Dec 2026 01:07:24 +0100
+From: Andre Przywara <andre.przywara@arm.com>
+To: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+Cc: wens@kernel.org, samuel@sholland.org, Tim Douglas <me@timdoug.com>,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH] ARM: dts: sun8i: a33: Add the Cortex-A7 PMU
+Message-ID: <20261202010724.2c385279@ryzen.lan>
+In-Reply-To: <cACh7CoRTFCbwq1N3-gbSg@gmail.com>
+References: <20261201025741.74939-1-me@timdoug.com>
+	<cACh7CoRTFCbwq1N3-gbSg@gmail.com>
+Organization: Arm Ltd.
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -118,14 +65,79 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-> While you are at it, can you also adjust the LPDDR5 VDD2L voltage
-> range, to match what we discussed on the A7S board?
-> So ELDO1 should range from 0.87V to 1.12V, to accommodate the possible
-> LPDDR5 VDD2L range.
+On Tue, 01 Dec 2026 06:22:28 +0100
+Jernej =C5=A0krabec <jernej.skrabec@gmail.com> wrote:
 
-Yes, v7 sets the A7A ELDO1 (vdd2l) range to 0.87 V - 1.12 V in 5/5,
-matching the A7S.
+Hi,
 
-Enzo
+> Dne torek, 1. december 2026 ob 03:57:41 Srednjeevropski standardni =C4=8D=
+as je Tim Douglas napisal(a):
+> > Add the Cortex-A7 PMU with one interrupt per core, GIC SPI 120-123.
+> > These match the arm-pmu IRQ resource (152-155) in the vendor 3.4 kernel
+> > and the PMU node in sun8i-h3.dtsi.
+>=20
+> This also matches the A33 user manual, which lists PMU0-3 interrupts
+> at 152-155.
+
+Since the manual was wrong before (A64), I briefly tested this for core
+0 on U-Boot: a PMU overflow indeed triggers GIC IRQ 152 (SPI 120). So:
+
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+
+> >=20
+> > Tested on a Miyoo A30 (R16) with perf stat.
+
+Please note that "perf stat" does not use any interrupts, it would work
+with the wrong IRQs as well (we have been there). "perf record" or
+"perf top" use interrupts, on the other hand. Also please check
+/proc/interrupts to see the counters increase (or not) when perf is
+used.
+
+Cheers,
+Andre
+
+> >=20
+> > Signed-off-by: Tim Douglas <me@timdoug.com>
+>=20
+> Reviewed-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+>=20
+> Best regards,
+> Jernej
+>=20
+> > ---
+> >  arch/arm/boot/dts/allwinner/sun8i-a33.dtsi | 9 +++++++++
+> >  1 file changed, 9 insertions(+)
+> >=20
+> > diff --git a/arch/arm/boot/dts/allwinner/sun8i-a33.dtsi b/arch/arm/boot=
+/dts/allwinner/sun8i-a33.dtsi
+> > index 36b2d78cd..7348fb110 100644
+> > --- a/arch/arm/boot/dts/allwinner/sun8i-a33.dtsi
+> > +++ b/arch/arm/boot/dts/allwinner/sun8i-a33.dtsi
+> > @@ -180,6 +180,15 @@ opp-384000000 {
+> >  		};
+> >  	};
+> > =20
+> > +	pmu {
+> > +		compatible =3D "arm,cortex-a7-pmu";
+> > +		interrupts =3D <GIC_SPI 120 IRQ_TYPE_LEVEL_HIGH>,
+> > +			     <GIC_SPI 121 IRQ_TYPE_LEVEL_HIGH>,
+> > +			     <GIC_SPI 122 IRQ_TYPE_LEVEL_HIGH>,
+> > +			     <GIC_SPI 123 IRQ_TYPE_LEVEL_HIGH>;
+> > +		interrupt-affinity =3D <&cpu0>, <&cpu1>, <&cpu2>, <&cpu3>;
+> > +	};
+> > +
+> >  	sound: sound {
+> >  		compatible =3D "simple-audio-card";
+> >  		simple-audio-card,name =3D "sun8i-a33-audio";
+> >=20
+> > base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+> >=20
+>=20
+>=20
+>=20
+>=20
+>=20
+
