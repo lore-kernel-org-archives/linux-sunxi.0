@@ -1,55 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245047;
-	b=NKYhQkMOCBDDOyJfXC69AMpHWUaGSPCp35kxF0WoJjSnUzHMUnIEqbJ0BRpK7KnZ9CdL
-	 Js+faijvNCGWlPHkoo5Iv1324OU/CIKB4UlpcUKEtXdaf4wHgKfMqxNiP9YSryOvmLFbE
-	 RJzR4B4luMksbQ5SoEJV35icmK6C/X7GJRA7GmYM6q80JUD9dMFKXJ7tHpRld1icfHqZb
-	 gtB+9lTATMUy3nx/zVcIPOI6qhD3LVT96oDo4dunPO6spsmhcZ75cyWtWw01FympaTpP3
-	 6a3cXu1hhKT6XkcGrQs5OtAgls9dMHSobxV3bNFtr/1vG3PBBKNwHWU+zpiWdOBIQPQ==
+	t=1796246928;
+	b=TInMnXb0prZQiDrwEPeHcnD+rCjfgWDCu5CKy1mRmz25AzRQ6ylihQ0GB/m5HR5teQT8
+	 1mkAgA/23dRAXznapqJLFZHkCsJ7Mv1uNAf23kmd8vqIPTgfZ9jCvb0dy7Eurwjwc2C8z
+	 tpfZ40hmrmWYLrywoARfUhOrz6bmZRXmZHgxZUp+hU2qz6gLZ0OYnw3HF5is79npySyM8
+	 zjCQNd6UrbJ5F+RoTWrSJitwJu12IoggkHubp4slOHsUv24Hwl+O5GzhvnMfv1oDL/w73
+	 LID3ePecCx/ZxdIVzKtHYBlZgX1MDw3/7fuCzdBwAcIBtVusL3NDAkPcu19PyNh5eZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245047;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=1SILex8bPLLFyUnQW/6XzIQjvpd32W8dDwY8lY08D88=;
-	b=YUdN7vYa97CkLhRd4DtQMIvPFND9L8PJxZH5UC+lDg4HnRxnqCItpdtp3Cl9ONI0Q73U
-	 /xKJCit53LIE7EyIe7ZEjqGR1oA78bnLO9h4jLvhFSkKIpei2S9auxd+aPSN3JCM7vSBL
-	 Gq3QEPko0kIxxUo6f9SVV54/bDQHmeZYwluD+9IVPZgR2HXSVGpCYVs0INtXmAA7zfFPg
-	 uDs3Wq6OyN9VtzxuJnvrtkaazi+MCzI7Gg5+qwnxcwVinJ58UpSZd1SK5ImruhquiltXo
-	 5+BH4pduHzXE17m0xqn8T6ldHdNidz2m1TGJrYsXCu5KfLoVfiN6PSzU56qghqn4G3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796246928;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4u/J+qpPnKdHrBz8vz8ftbE83ej1C7At6HBzaqmSroY=;
+	b=G9L0ObBDEyPuHcehj5C01eO/Z/v1MRB63it/ADy+xl4HA3PaH3imrR8V6nk21ZZr1BmY
+	 2+iceuN0Zug5/7cau+AO3i7Y+c10uukS5JW22A/qxqwbIxtvC6OkyEhiGNrgTtWpw+cn9
+	 3e5hXX39818nuSITlMyM9LbS61ppQDnD5zxUOm62JQSQJm/pe0P0QZYziCjVV773vp5Rr
+	 CdcwlLvGY4ozFk/sI+t06jIOHOpWLFaVOlhYFweH7SZ1agoS50TgseNKS2RFjAeoADDUF
+	 w0x99oDXPxmwqWv3iS8DoyTGNaWU2BNdcIrAURNFbFqTG2xCH9f87/XRrXybeiCwNEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Hof/nqFm";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p+9MhTBW;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FE95606A32C
-	for <linux-sunxi@lists.linux.dev>; Wed,  2 Dec 2026 20:57:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9CBF606A32C
+	for <linux-sunxi@lists.linux.dev>; Wed,  2 Dec 2026 21:28:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9CBF606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hof/nqFm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 342351F00924
-	for <linux-sunxi@lists.linux.dev>; Wed,  2 Dec 2026 20:57:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796245047;
-	bh=1SILex8bPLLFyUnQW/6XzIQjvpd32W8dDwY8lY08D88=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Hof/nqFmFjY2la4LTUd+TbGovSXkrhVfUVHqq28IQyh8IQZS0+v8Fm01VNSv92Txd
-	 esSrapTpBqxhIDa8rXIOdwuq1StnO81AW6bDxzAJ6H+lwiX2m01NPYkq2LwrH7lydZ
-	 mF58vUNx0S3joSZHY4a8dhiku+bGwayxwNBgT8djMmrjTr6BPcvbhwnxwIsgKg19ML
-	 l7ewMlLro6tP6+7ysM2QOwAroliqyfM7i5XwlcQXqxjfoERjihrvsXERwfnwyU4T2X
-	 BfG84E5xK6CE45uWHWRhUUMVcFSNWKbRxp3edRlERCnU/9QAnB8DfzznM0GmXnhPDk
-	 JwLH34HU6RIZg==
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c1c0c8d61aso9591092e87.1
-        for <linux-sunxi@lists.linux.dev>; Wed, 02 Dec 2026 12:57:27 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG4lLIZckJ2YWNa2+ywxx4xblxDsps2vbzosIL4gtjnfaMjXFOCrkaqT66VOkBT84Th099aaGuBfejTVA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z892ZV7I9L9NW6GRcsmyT7kt8bE2yVu2L4e+70xb7g+9IBbuI2n
-	iPMNUjtuiVyx23TFHOMMZa7DEShzFKEFmZCdi3zhv81vcnodG45X/R+XQyQakFH+f5CuYWPbrfv
-	qK/QLbbnLMrqlinLutQjZaX9G1cU8i3U=
-X-Received: by 2002:a05:6512:1189:b0:5c0:465:3fb2 with SMTP id
- 2adb3069b0e04-5c1bc691013mr11138019e87.3.1796245045562; Wed, 02 Dec 2026
- 12:57:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p+9MhTBW
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso97844435e9.1
+        for <linux-sunxi@lists.linux.dev>; Wed, 02 Dec 2026 13:28:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796246926; x=1796851726; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4u/J+qpPnKdHrBz8vz8ftbE83ej1C7At6HBzaqmSroY=;
+        b=p+9MhTBWrr9eiRKF3XgD6RktNbnnro+PjD/yyaMJZGND3IJC7NkVPsG7zq00xq2bsP
+         ynIz8ii/8RDokMJEVvph0Jrni4topsyl/zYl8eOZC6G2/YNOsB2L6nziPSWJwVhV2Y3T
+         cx8I4TpXqVkh8bFjrZ1JZ3IyQjxRtmiJuvZngpan0T3Y/0/YDV8Kg/4ODR4zSYhUMqiF
+         1GPrbFNDFIHNuJh59uZsPelSd5jA6Xq+iAvSYS0lph5CbmEw3YFKgws0ejZVdQouskNY
+         fLOQlFA7g8i21JkyFw7tiHb13XaM9jmteISvyudzu4aycWVi+kMu8RBedWaqtvjIY0hu
+         APvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796246926; x=1796851726;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4u/J+qpPnKdHrBz8vz8ftbE83ej1C7At6HBzaqmSroY=;
+        b=R6mCGupbu2wMDAW+p0MXY5Plk2z6mdpVGoQbTwaI+KmkOFnTg/AO7Fa0U/0/UTYWwV
+         pK4UIqZHWFw3hmL9nM74aSvuGB4KjoQnLWRO3mWkFHNbBoZeNXT7MHUNYcKbpFFiu23v
+         xphxpeTVr2B6/2H5ryNFvXUjF82WBcIQgRv/ORM+GQSO3ECuxmxbS98H+dP2aybnpnyG
+         mlWcQ0CzCh0k0157uHPtgxuU08HsCtSDoN9Z/AaJvkJ312p4uIjnYGvUThNXCZRRGeDG
+         34Xgf7VDiCWcs0OLTYOAAjFq3N1mjn/oG4BgahLbvEQ4y/QdyziclULeGgGcdgjzQtON
+         Jc3Q==
+X-Forwarded-Encrypted: i=1; AL+hErG1ZMrRuDah/uKCNkH1+93+oUdy2zer0wlmJRHTgjt3e6f4nff3t2Hbx/8wLjGEztTS7aeF9i9xlwyVsQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z93XK9CMpvmHuf9WTEppbaFLA7i5pEF2+RdJr6d2x+ExxmLN1TZ
+	gEVSr8/F6ph+h4YyTZBZl9tZIThf4C51bumMPdIS6am6Sp9wwzjw/nvZ
+X-Gm-Gg: AZFdTZfYlMCdvgFDGMNAB4aK7cqR4DITeXLTQRlElL6+nWaf0Gg8UZKfGmj6/jQIU9B
+	S6gLXNidv2m8kQ/1yKOpnIh2BEHxj1xLTAzoMbJOtWyuX2MeI5nv9yn4FIPsrYjTJoU6JN4gzCT
+	R+QBAIOlNnKUGIf6QInXBUGLES/S+Te4UhtS0SUBCgRHOzdEFswnKDTY300XFaKmNvXlAT+u/Zd
+	npIijascpMFlwgcRcutr1icMQElLyLfcILqDS7HvWjeC4DYz5zQB1OrJvpwh3kngqCd9UfdNgBQ
+	dFpd/6oMiz2Lz4n93eAv3Fmpjduox/fCTeN8RDzy3y2Rr8UzfRmnqTr6sH2RVAyfs02lKg/hfy1
+	y69gftSr2b/wvFx4BjIvpZaXZ9wuff9yuSKQrGOco94eDzi8xcgrGd+QtogASF65hdriKODMVbB
+	saLd6m37MKwzFJZvW1+4GSuDNNCVyRelzAW/T3vFy98AZoB/Kstq5KCZaADTYe3aukVG1dAj7h5
+	qZctbSTG6+HQSw4H/tlk47WoLwNMh36OS3ul28W73yF5L0Pc64vxTScNah7/CNe0EAYazLAQ8fX
+	6Iw2rG7ZPPnzXupweOUjoFeYzyoB9GL/Txwe/P3d5Tl7Nr8S/DpTUzLZl3MlIVrVjZa8B6LzGZe
+	McK956ULlr7gxAu3TsLX6Glr6CUy5wtbX4nXCYsaBZeuVnSA5VNuThXGhE58xZzwRMTVsgXjHi8
+	Ktym/miXv8Emmj
+X-Received: by 2002:a05:600c:1d03:b0:4bb:6118:4f57 with SMTP id 5b1f17b1804b1-4bb888130cfmr933938955e9.18.1796246926108;
+        Wed, 02 Dec 2026 13:28:46 -0800 (PST)
+Received: from romain-ThinkPad-P14s-Gen-5-AMD.tail433d9c.ts.net (lfbn-ncy-1-251-132.w83-194.abo.wanadoo.fr. [83.194.94.132])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00daf7fsm16659225e9.13.2026.12.02.13.28.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 13:28:45 -0800 (PST)
+From: Romain TISSERAND <romain.tisserand@gmail.com>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/sun4i: dsi: set the connector orientation from the panel node
+Date: Wed,  2 Dec 2026 22:28:42 +0100
+Message-ID: <20261202212844.3032693-1-romain.tisserand@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261101203406.1360656-1-romain.tisserand@gmail.com>
+References: <20261101203406.1360656-1-romain.tisserand@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,186 +108,12 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <8497d7101dc7524be91edbaa5a9face5@gmail.com> <20261128232509.3175087-1-ragaprasanth@gmail.com>
-In-Reply-To: <20261128232509.3175087-1-ragaprasanth@gmail.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Wed, 2 Dec 2026 21:57:13 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0hTyimDcuAjesKULt-fp4Z-fb4bC5fQoVNmA_wrfF8PKw@mail.gmail.com>
-X-Gm-Features: Aa3M54rktqxJPK21gtFVcBkechLX8jl6JEGKVbAVAWURQqlgs4s2b55qR9Pk-_Y
-Message-ID: <CAJZ5v0hTyimDcuAjesKULt-fp4Z-fb4bC5fQoVNmA_wrfF8PKw@mail.gmail.com>
-Subject: Re: [PATCH] PM: wakeirq: Clear driver wake IRQs on unbind
-To: Prasanth R <ragaprasanth@gmail.com>
-Cc: "Rafael J . Wysocki" <rafael@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Johan Hovold <johan@kernel.org>, Pavel Machek <pavel@kernel.org>, Len Brown <lenb@kernel.org>, 
-	Hans de Goede <hansg@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Support Opensource <support.opensource@diasemi.com>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, Paul Cercueil <paul@crapouillou.net>, 
-	Frank Li <Frank.Li@nxp.com>, Marco Felsch <m.felsch@pengutronix.de>, driver-core@lists.linux.dev, 
-	linux-pm@vger.kernel.org, linux-input@vger.kernel.org, 
-	linux-rtc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Sun, Nov 29, 2026 at 12:25=E2=80=AFAM Prasanth R <ragaprasanth@gmail.com=
-> wrote:
->
-> A wake IRQ set up by a driver with dev_pm_set_wake_irq() or
-> dev_pm_set_dedicated_wake_irq() stays attached to the device after the
-> driver is unbound, unless the driver or its bus clears it. Many drivers
-> don't, and unlike the I2C core, the platform and SPI buses don't either.
-> When the driver is bound again, dev_pm_set_wake_irq() warns "wake irq
-> already initialized" and returns -EEXIST. The same happens when probe
-> fails after setting the wake IRQ, for example with -EPROBE_DEFER.
->
-> Mark a wake IRQ that is set while a driver is bound, and clear it in
-> device_unbind_cleanup(), which runs on unbind and after a failed probe.
-> Wake IRQs set up without a driver, like the PCI WAKE# IRQ set when the
-> device is registered, stay in place.
->
-> Drivers and buses that already clear the wake IRQ, directly or with
-> devm_pm_set_wake_irq(), are not affected: it is gone by then.
->
-> Tested on an i.MX6Q SABRE-SD: the snvs RTC and power key drivers can be
-> unbound and bound again through sysfs without changes to the drivers.
->
-> Suggested-by: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-> Link: https://lore.kernel.org/r/20261125072026.2997493-1-prasanth.r@lineo=
-.co.jp
-> Signed-off-by: Prasanth R <prasanth.r@lineo.co.jp>
+Hi,
 
-Applied a 7.5 material with one non-essential change below.
+Gentle ping on this one, sent a month ago. It still applies as is on
+today's drm-misc-next.
 
-> ---
-> Dmitry suggested doing this in the driver core instead of in each
-> driver [1].
->
-> - It fixes rebinding of the platform and SPI drivers in [1], for
->   example rtc-snvs and snvs_pwrkey, which I tested.
-> - Only wake IRQs set while a driver is bound are cleared. The PCI
->   WAKE# IRQ, set in pci_device_add(), is kept.
-> - I checked all 64 callers of the wake IRQ setters. None sets a wake
->   IRQ on another device that has its own driver.
-> - Wakeup sources from device_init_wakeup() are not changed. Drivers
->   that check its return value, like rtc-atcrtc100, still need
->   devm_device_init_wakeup() to bind again.
->
-> I'm holding v2 of [1] until this is decided.
->
-> [1] https://lore.kernel.org/r/20261125072026.2997493-1-prasanth.r@lineo.c=
-o.jp
->
-> I used an AI assistant (Claude) to find this and write the change.
->
->  drivers/base/dd.c            |  1 +
->  drivers/base/power/power.h   |  3 +++
->  drivers/base/power/wakeirq.c | 22 +++++++++++++++++++++-
->  3 files changed, 25 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/base/dd.c b/drivers/base/dd.c
-> index 521232519..06ebe7ee8 100644
-> --- a/drivers/base/dd.c
-> +++ b/drivers/base/dd.c
-> @@ -596,6 +596,7 @@ static void device_unbind_cleanup(struct device *dev)
->         if (dev->driver->p_cb.post_unbind_rust)
->                 dev->driver->p_cb.post_unbind_rust(dev);
->         devres_release_all(dev);
-> +       dev_pm_clear_driver_wake_irq(dev);
->         arch_teardown_dma_ops(dev);
->         kfree(dev->dma_range_map);
->         dev->dma_range_map =3D NULL;
-> diff --git a/drivers/base/power/power.h b/drivers/base/power/power.h
-> index 8823aceea..e8b7611ec 100644
-> --- a/drivers/base/power/power.h
-> +++ b/drivers/base/power/power.h
-> @@ -30,6 +30,7 @@ extern u64 pm_runtime_active_time(struct device *dev);
->                                          WAKE_IRQ_DEDICATED_MANAGED | \
->                                          WAKE_IRQ_DEDICATED_REVERSE)
->  #define WAKE_IRQ_DEDICATED_ENABLED     BIT(3)
-> +#define WAKE_IRQ_DRIVER_BOUND          BIT(4)
-
-I've renamed this new flag to WAKE_IRQ_CLEAR_ON_UNBIND.
-
-Thanks!
-
->
->  struct wake_irq {
->         struct device *dev;
-> @@ -44,6 +45,7 @@ extern void dev_pm_enable_wake_irq_check(struct device =
-*dev,
->                                          bool can_change_status);
->  extern void dev_pm_disable_wake_irq_check(struct device *dev, bool cond_=
-disable);
->  extern void dev_pm_enable_wake_irq_complete(struct device *dev);
-> +void dev_pm_clear_driver_wake_irq(struct device *dev);
->
->  #ifdef CONFIG_PM_SLEEP
->
-> @@ -90,6 +92,7 @@ static inline void pm_runtime_early_init(struct device =
-*dev)
->  static inline void pm_runtime_init(struct device *dev) {}
->  static inline void pm_runtime_reinit(struct device *dev) {}
->  static inline void pm_runtime_remove(struct device *dev) {}
-> +static inline void dev_pm_clear_driver_wake_irq(struct device *dev) {}
->
->  static inline int dpm_sysfs_add(struct device *dev) { return 0; }
->  static inline void dpm_sysfs_remove(struct device *dev) {}
-> diff --git a/drivers/base/power/wakeirq.c b/drivers/base/power/wakeirq.c
-> index ad23f0fa5..6280c007c 100644
-> --- a/drivers/base/power/wakeirq.c
-> +++ b/drivers/base/power/wakeirq.c
-> @@ -30,6 +30,10 @@ static int dev_pm_attach_wake_irq(struct device *dev, =
-struct wake_irq *wirq)
->                 return -EEXIST;
->         }
->
-> +       /* The driver core clears this wake IRQ when the driver goes away=
- */
-> +       if (dev->driver)
-> +               wirq->status |=3D WAKE_IRQ_DRIVER_BOUND;
-> +
->         dev->power.wakeirq =3D wirq;
->         device_wakeup_attach_irq(dev, wirq);
->
-> @@ -106,6 +110,22 @@ void dev_pm_clear_wake_irq(struct device *dev)
->  }
->  EXPORT_SYMBOL_GPL(dev_pm_clear_wake_irq);
->
-> +/**
-> + * dev_pm_clear_driver_wake_irq - Clear a wake IRQ set while a driver wa=
-s bound
-> + * @dev: Device entry
-> + *
-> + * Called by the driver core after a driver is unbound or fails to probe=
-.
-> + * Wake IRQs set up without a driver, for example by the bus when the de=
-vice
-> + * is registered, stay in place.
-> + */
-> +void dev_pm_clear_driver_wake_irq(struct device *dev)
-> +{
-> +       struct wake_irq *wirq =3D dev->power.wakeirq;
-> +
-> +       if (wirq && (wirq->status & WAKE_IRQ_DRIVER_BOUND))
-> +               dev_pm_clear_wake_irq(dev);
-> +}
-> +
->  static void devm_pm_clear_wake_irq(void *dev)
->  {
->         dev_pm_clear_wake_irq(dev);
-> @@ -209,7 +229,7 @@ static int __dev_pm_set_dedicated_wake_irq(struct dev=
-ice *dev, int irq, unsigned
->         if (err)
->                 goto err_free_irq;
->
-> -       wirq->status =3D WAKE_IRQ_DEDICATED_ALLOCATED | flag;
-> +       wirq->status |=3D WAKE_IRQ_DEDICATED_ALLOCATED | flag;
->
->         return err;
->
-> --
-> 2.43.0
->
->
+Thanks,
+Romain
