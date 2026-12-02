@@ -1,61 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170079;
-	b=xvB12r1mw1T6IMaclEOiJBMmO74UpEm4ZSrApwyYPUTeRLSEoHumReYv2ucaCIFWQZLK
-	 jFXMGVYzy9m9vqUAZYUb7rMo/ow8BSKOZ+P2Z6NbCriVzhKAQ4mAytU/JaOVlJpM8WBsO
-	 IBAZhvIdFSU4PNeYGZp6dFpB7dT55w7RVg/19C4fKjxdXyg5AO5QUvHhmoXNQlvKJzuLv
-	 Kjq5YjqKzi5zda2V1j9KHqlcUVQnMlG7CNfqKsVCMUxo1ohoaKysjMrHtBs5/xeTsc5x6
-	 5UgpC0jDMnA8Md71kzeZTjOzsS9+t7nGhse61lBnFdZlYimFCTXClL+PZQpWF3P4bBw==
+	t=1796184161;
+	b=1Qz/K77+PJb9eYkj0X3H/s5GdBFBFDkti//P3qi4SNCOip0FzGzCmp4bo2h27eod0RvW
+	 j6rtikbB6CN3tRCr9e8t/Qvs+DEcVOVbRI2v9CoZVPXO7zpj3QeHiPkQy3wuEXq9XEelI
+	 c4MVqfDqRQI0MUVQ6yTX9e8p8HHpplgDIPZzzAs74Rv/2eWNiEnYH67t6uh/okDTbvTIe
+	 2gK3EWTUDPsPlbNKIh0xUkYgWRhBAxKTLE5ZdBmELlymmISFaaIyUmJa6ugArD9VUcSmL
+	 GbvurZB4mIxiDXIyFlguKjfLnNoLU8j+K5hc0lVY8ncSuhOVe3Jz6xZiyILZzmKQ2eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170079;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=cBCovaYjvtGVrYMlLjE7Xxzflxuicz3ZdS0OH+qMEh0=;
-	b=Ny1A4nsKU3b44igIu5UjVHUfd4U//7nPJiSgU77oBeyEFSqQjGUtIij87tL88xFsvhL2
-	 hS9qlGylpN3h3ZKmnCjhJJzX+r39XCIT9+NYle5BtuwIU5Z6C1fF5khbrXRiOqz4G6mct
-	 uxfsRBVHo4rc0aMhuxnaP1pS7tgUg/KNKmuNfp8X8gnzx/7K6M2fqfimsD1Cyjf9awCjq
-	 /VrjqPasmtLznQVk2xjOmDZHgVuoWgo5uUyLDwtuGqXLQq/RFh6+nIKz0EPNje9hXe7GA
-	 bCYO4gNkRcNFg9zgEyO0z5hzaCw1asM1VDldwKnFKm+eKD+Mr85cWsLLvb12Fknhbfg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796184161;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=4cmPYuJUirBNHR1mgH/ZkDLVTYnFNl749PlvGCjXSIc=;
+	b=bEFoAMe0GrZ5LMvMYeR4HhrGt9+fOrOc+O3Apt+6T3PY7u5RRDCVQAnnBNeDRWTVD+qv
+	 FdLW3FCwFAwWOOaenVpG9zQxHCz5wTFRwLnsiBCXzacfmLq66jGbi3RcBhJ0vhyGAOJTW
+	 42Tued51lBxPyP8QdCti3mYW9luiRWlrQRMCjbbob2KiCd3N/ep3NUsUekdnnZHYwOGgt
+	 ff2AB3Y9z2qXYpaJQOyGEt0QhNECQKJHR96N6A+AI6120qlUBVI459EUdCxdSdKURLwFm
+	 V216Ylw0R8EmWDjR2VNn5tDZJQCyk8zfzUJskGVXR9DGb0e0RkjcfMmEjlc+juVnMTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=njvoXtrc;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 37A06606A320
-	for <linux-sunxi@lists.linux.dev>; Wed,  2 Dec 2026 00:07:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37A06606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VhiF0Ts2;
+	arc=none smtp.remote-ip=209.85.219.69
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAC1B606A31A
+	for <linux-sunxi@lists.linux.dev>; Wed,  2 Dec 2026 04:02:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAC1B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=njvoXtrc
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4862B176B;
-	Tue,  1 Dec 2026 16:07:54 -0800 (PST)
-Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 44FD43F86F;
-	Tue,  1 Dec 2026 16:07:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796170077; bh=uX/NfQkY2QidaDicZnKftTUEIsbvinrBIEYZH8/Lm3Q=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=njvoXtrcoR+NfF32i920vijtUJdaBFDjM5OKBhAWwAJ2Y0DmHEIzdFxGInO/K6Ylw
-	 uN2jTgu8SFBNpZfFQgDgRvily/oOQBRn4zRXWYzkdJmXVXvSPP1XENtlvdPEnSg2fv
-	 6dOKpg5owjKSJtq1F6SYwcJKAQBpbzisYGH44HLw=
-Date: Wed, 2 Dec 2026 01:07:24 +0100
-From: Andre Przywara <andre.przywara@arm.com>
-To: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-Cc: wens@kernel.org, samuel@sholland.org, Tim Douglas <me@timdoug.com>,
- robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev
-Subject: Re: [PATCH] ARM: dts: sun8i: a33: Add the Cortex-A7 PMU
-Message-ID: <20261202010724.2c385279@ryzen.lan>
-In-Reply-To: <cACh7CoRTFCbwq1N3-gbSg@gmail.com>
-References: <20261201025741.74939-1-me@timdoug.com>
-	<cACh7CoRTFCbwq1N3-gbSg@gmail.com>
-Organization: Arm Ltd.
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VhiF0Ts2
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-9211604468aso163113766d6.3
+        for <linux-sunxi@lists.linux.dev>; Tue, 01 Dec 2026 20:02:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796184160; x=1796788960; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4cmPYuJUirBNHR1mgH/ZkDLVTYnFNl749PlvGCjXSIc=;
+        b=VhiF0Ts2vF950QrBBVvltIsN051PU8XQmUM/CpMiooHPysf6W+qFxsLsjFpjGs1rlw
+         FrSNyXiEtcEZKii402NW2E9nexEiEj9AcKrW8eB0X334jVBCSVMB2DYN8ti1SGAyOGeW
+         +nSWYLIzhOMQDUNrgsUgjwyq+OBQNc764VkVhVSVR8rHO3ZNjBkTu9nK1knRwhix3VU+
+         XacksUDEZVUGaXAK2HnG1ei+EViOa1v9q32bZiJaPiPh7uRUYPchzTfxgQ4AN5wJsjde
+         AMI3YP0sfk7OB59j2LeMezRmpl5U04RrpZ3+xy3s4NRoY4qLLghOFmzSWXjQ1pM1E+BZ
+         n6kQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796184160; x=1796788960;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4cmPYuJUirBNHR1mgH/ZkDLVTYnFNl749PlvGCjXSIc=;
+        b=ARLZlG9fbosrNEcaeN96rCREW2RM/tXHY6ZxLP+UhBwLIE4v81mF0PvNg/RV+X/APB
+         HjNLfz8haGrGNkTWCctXItJxaN+Gc3IXkm3xYYr+emXr/+7FR71+dcTnwnDqTtus7co2
+         8WmBczjefHDf9AS2iNCODPXfEfD35VlOAoz3ROnwY3aDMUeUH6akK8KgQF8lwYLqM7aG
+         PFavfm1VhuQaj5byzdivPG03Q6MEQ4EcRBlZDYArqlxan9rmmZqdZD5WG7E9sCBwRTTu
+         E1zDicK8cL7WQetreM4j7lNL/27odSiQEhhOjgcPyudo7RGhMYtTuPgyMwZiEn6ZU69h
+         GjEg==
+X-Forwarded-Encrypted: i=1; AL+hErGRfMCMqVtzBo/p3UB7Uc6Qs5YmHsl6IGNQd1LihJP7wEOneC9Ui4ok5qu1OI83I1P1Mm06Him08CifYg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+OqawQqRdUnqAiSlfEzFjnmORdHvMiYedtF9oRonCANhofDSLm
+	+CS/Te/jH89xOT4152XtPDAh35Eq1pqxM5zRCjGrlbHa22nULfcsmuVqfvHkZ8jK6wPzeW4jx4I
+	CbaB7svj1bw==
+X-Received: from qvnq6.prod.google.com ([2002:a0c:fa06:0:b0:91c:c6b9:8fb0])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ad4:5ae1:0:b0:921:55b1:8b37
+ with SMTP id 6a1803df08f44-92155b19119mr624535266d6.11.1796184159174; Tue, 01
+ Dec 2026 20:02:39 -0800 (PST)
+Date: Tue, 01 Dec 2026 23:02:38 -0500
+In-Reply-To: <20261125-submit-sun8i-rxall-v1-v2-0-4de03fbde087@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -64,80 +77,77 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <20261125-submit-sun8i-rxall-v1-v2-0-4de03fbde087@gmail.com>
+Message-ID: <willemb.218976a7774bf@google.com>
+Subject: Re: [PATCH net-next v2 0/3] net: stmmac: support ethtool rx-all on sun8i
+From: willemb@google.com
+To: James Hilliard <james.hilliard1@gmail.com>, netdev@vger.kernel.org, 
+	Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>
+Cc: Jakub Kicinski <kuba@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	James Hilliard <james.hilliard1@gmail.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-On Tue, 01 Dec 2026 06:22:28 +0100
-Jernej =C5=A0krabec <jernej.skrabec@gmail.com> wrote:
+James Hilliard wrote:
+> On H616 the PHY can count a bad-FCS frame even when it does not appear
+> in a packet capture. Enabling rx-all lets a capture see the complete
+> errored frames the MAC can forward. On this hardware, a 64-byte frame
+> with a bad FCS reaches DMA, but a 63-byte one does not, even with runt
+> forwarding enabled. Both lengths include the FCS.
 
-Hi,
+> Add the common stmmac receive and feature-handling paths, then
+> enable them for sun8i. This feature was previously posted alongside the
+> checksum fix and is now separate following Maxime's review [0].
 
-> Dne torek, 1. december 2026 ob 03:57:41 Srednjeevropski standardni =C4=8D=
-as je Tim Douglas napisal(a):
-> > Add the Cortex-A7 PMU with one interrupt per core, GIC SPI 120-123.
-> > These match the arm-pmu IRQ resource (152-155) in the vendor 3.4 kernel
-> > and the PMU node in sun8i-h3.dtsi.
->=20
-> This also matches the A33 user manual, which lists PMU0-3 interrupts
-> at 152-155.
+> [0]  
+> https://lore.kernel.org/r/a91278be-9c14-4769-81f1-38497c38c47b@bootlin.com/
 
-Since the manual was wrong before (A64), I briefly tested this for core
-0 on U-Boot: a PMU overflow indeed triggers GIC IRQ 152 (SPI 120). So:
+> Assisted-by: Codex:gpt-6.2-astra
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+> ---
+> Changes in v2:
+> - Drop the RX_CTL1 lock and leave DMA start, stop and mode setup  
+> unchanged.
+> - Align the EMAC_RX_MD definition in a separate patch, as Andrew  
+> requested.
+> - Apply rx-all alongside the other receive filters, independently of RX  
+> checksum reporting.
+> - Link to v1:  
+> https://patch.msgid.link/20261122-submit-sun8i-rxall-v1-v1-0-607789772c56@gmail.com
 
-> >=20
-> > Tested on a Miyoo A30 (R16) with perf stat.
+> ---
+> James Hilliard (3):
+>        net: stmmac: dwmac-sun8i: align EMAC_RX_MD with tabs
+>        net: stmmac: add common RXALL handling
+>        net: stmmac: dwmac-sun8i: support ethtool rx-all
 
-Please note that "perf stat" does not use any interrupts, it would work
-with the wrong IRQs as well (we have been there). "perf record" or
-"perf top" use interrupts, on the other hand. Also please check
-/proc/interrupts to see the counters increase (or not) when perf is
-used.
+>   drivers/net/ethernet/stmicro/stmmac/common.h      |  2 +
+>   drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 22 ++++++++--
+>   drivers/net/ethernet/stmicro/stmmac/hwif.h        |  2 +
+>   drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 52  
+> ++++++++++++++++-------
+>   4 files changed, 59 insertions(+), 19 deletions(-)
+> ---
+> base-commit: 612848d37e68b858e15815175f1c5e609e09d719
+> base-tree:  
+> git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git main
+> change-id: 20261122-submit-sun8i-rxall-v1-2666ccf2a020
+> prerequisite-change-id:  
+> 20261119-submit-sun8i-rx-features-v1-9177e8328598:v3
+> prerequisite-patch-id: cfcd83b1605af3856aff1188ef7bdbdbfc19cce0
 
-Cheers,
-Andre
-
-> >=20
-> > Signed-off-by: Tim Douglas <me@timdoug.com>
->=20
-> Reviewed-by: Jernej Skrabec <jernej.skrabec@gmail.com>
->=20
 > Best regards,
-> Jernej
->=20
-> > ---
-> >  arch/arm/boot/dts/allwinner/sun8i-a33.dtsi | 9 +++++++++
-> >  1 file changed, 9 insertions(+)
-> >=20
-> > diff --git a/arch/arm/boot/dts/allwinner/sun8i-a33.dtsi b/arch/arm/boot=
-/dts/allwinner/sun8i-a33.dtsi
-> > index 36b2d78cd..7348fb110 100644
-> > --- a/arch/arm/boot/dts/allwinner/sun8i-a33.dtsi
-> > +++ b/arch/arm/boot/dts/allwinner/sun8i-a33.dtsi
-> > @@ -180,6 +180,15 @@ opp-384000000 {
-> >  		};
-> >  	};
-> > =20
-> > +	pmu {
-> > +		compatible =3D "arm,cortex-a7-pmu";
-> > +		interrupts =3D <GIC_SPI 120 IRQ_TYPE_LEVEL_HIGH>,
-> > +			     <GIC_SPI 121 IRQ_TYPE_LEVEL_HIGH>,
-> > +			     <GIC_SPI 122 IRQ_TYPE_LEVEL_HIGH>,
-> > +			     <GIC_SPI 123 IRQ_TYPE_LEVEL_HIGH>;
-> > +		interrupt-affinity =3D <&cpu0>, <&cpu1>, <&cpu2>, <&cpu3>;
-> > +	};
-> > +
-> >  	sound: sound {
-> >  		compatible =3D "simple-audio-card";
-> >  		simple-audio-card,name =3D "sun8i-a33-audio";
-> >=20
-> > base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-> >=20
->=20
->=20
->=20
->=20
->=20
+> --
+> James Hilliard <james.hilliard1@gmail.com>
 
+
+Does not apply cleanly. Please rebase this series on current net-next and  
+repost.
+
+pw-bot: cr
