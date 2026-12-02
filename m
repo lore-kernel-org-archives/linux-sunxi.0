@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223894;
-	b=WcDH9cUx66/0s2vl6tfaibGcnA8pNbtSaCumCtW5eDjX9hg8IQGb4P7v7SYfewXwCcWk
-	 pAXuW8fx+joGjtsxOdXPjEqbFdcCu/H3CkJcJrFW5k3rF3XapnviOKs2P/nOtiUBy5BiA
-	 CDl1WZt/4bJaq572o19Sdx7EXWPhmiEpHdXPlDwfa9+JMtMq9gT6DmDMbeNc6NK3gbmHr
-	 XTP2uvFYojBFfuzUNVhKpC12NyylO3ZBeg0QUUJrn9VNEzVSbnW07ikvu6VIt6PLWwRpC
-	 SemjiS4hgivhhEGFzBolk+7TqE3Q6HvlugDJ62t2iMS6XLAUt5GQzq7opDsOzXN2VoA==
+	t=1796224124;
+	b=UbgMBt8wUsM9kmCBVRYgQTDiIOP2FZeg5ZiFIPjsteVV4ErnGHkKLXSbNLZ6MIIFDdCd
+	 RpxYtm8XCB3ZovpbIASAqzEDfiX915BMpTcFQb2IseXieSbJCnhpdBShbdNA77e1Pa+8b
+	 r8r+4Ib5aJs8E8otRAmgJzcnnsvtuyUVnpvClnnQ5XIG8SuKGMedIeVjvo/CXCqu/665g
+	 VBC5WKgId0hkrxxGGiG4tyc9SstHx1bwRKm5xBvL5cP5bowky3Q5ShxGUAq/n1bVPqWMB
+	 NvobMOjGf82qMVEgi49Jzc21RDi3VKNkTD9ybtCBU/MNiUG3Xy0nnbA3TfPWrTlHOYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223894;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6qKUwpxTZR9EVKGzvEdFG/E9O3qoFgvxD+6CWR4qFP8=;
-	b=A6IaiG2Qat87GIk9BA0P7tTpy0QBjkVEQcVheU4TKizWu34Dx176tBuWB4MznO2z5T2K
-	 4P0AiPdcVLXTJnRtzoGuys0R6TVOWZyyeawJbI9sN8yl3fcVeF7BUQErgOPqbJca0UNuj
-	 q+A00qC0zJNC5yg/Bsm1cB//9+vwN3mJqoDNq+z3lFGJZauI+UTIGrNxEAs6B3ug496iQ
-	 MMMPKcAmjNRGd245Pzivx8Pv3fdpr1OoVIdG4C9ZJelLAnOvvqNUKqpXeeV7ZvGgm/x4X
-	 SB8qt2FUQe/dbDBio0sKptYMHWpJQCTAN330TQsSSSjC9XicYCjwHB3QH9A2sFWmYVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224124;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=ap7y2wT3h0411qOALVicoSflj462aC3l2ittbBgwo2s=;
+	b=attFstmF1KVOsCfNRUWTw2wOuBmm9A+A+OrNV2lmsbtWtdawzQ7tg+MaSX2R76aADxNN
+	 QY2jLwb04BHrA5YQayIwb4VK9/iv9Wx+HqET9HOTwiEqDziW1/57T67LB/K3KyRwX5Z+g
+	 D2iNbEmu6a9r2/NJecBlEkB4nB+muuUSAYEIdldSTIxHnXXZ6xoIJ7N/4a4/OIU+1TxJv
+	 uLQ71RCEC0Ipu2JMnXHI0Vyg3rds0drnVQBVdW2CNLpDU3wszXwAPtnr1GRjrXVAL+EeP
+	 96DXrW9zHRrJt/zGMsZKHv0wvJ0AZ54c6qYEZR7/myZRvvnoM1EWaQtoYwobMFJb1PA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=embeddedlinux.blog;
-	spf=pass smtp.mailfrom=embeddedlinux.blog;
-	dkim=pass header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=yegk1qt1;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGxMdDRm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B1F606A325
-	for <linux-sunxi@lists.linux.dev>; Wed,  2 Dec 2026 15:04:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86B1F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=embeddedlinux.blog
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=embeddedlinux.blog
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E62606A31A;
+	Wed,  2 Dec 2026 15:08:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=embeddedlinux.blog header.i=@embeddedlinux.blog header.a=rsa-sha256 header.s=google header.b=yegk1qt1
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f04f61282dso63147295ad.1
-        for <linux-sunxi@lists.linux.dev>; Wed, 02 Dec 2026 07:04:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=embeddedlinux.blog; s=google; t=1796223894; x=1796828694; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6qKUwpxTZR9EVKGzvEdFG/E9O3qoFgvxD+6CWR4qFP8=;
-        b=yegk1qt11FEZZCiEuTp9WpPfh129zHZdbUC3z+whz8APYT7gq3Xx4q5GYusfgD6YvL
-         LBrOYSVpUS0kMknpFmV2dQv7Pty1/aa1fontOuwPEv5Ah+jouvIjxcarrZ0aFcdccpDl
-         9YBlNlTRuncbf+9Zomm2mt6baQWkCBmqWi/VvQveJr1PhuqaW4mh+qnrVz3ys9UFP2I9
-         LZzrV1vweerTIYNajdsnUAdHcJqcmT86VEH2FwFkAKw41KVyIEOyr8Z6u/25yKpGkCXn
-         fM5chB9a2G+ZWQtniZKrsr5NFR08aaNxiuedfX8viUH4dWn2BLsyRat3jIUclfBkXY+T
-         oq7g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796223894; x=1796828694;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=6qKUwpxTZR9EVKGzvEdFG/E9O3qoFgvxD+6CWR4qFP8=;
-        b=xpDNsaYvyWYanzfIYr83BPpbFV0LldTHfE7b7DCNN7MwRqRIN1qyspQJkDOAMdUtBK
-         itVIHXTbIMBgKP45CArjNNF36NnQR9u37O/UMxzdNXZGeKpsKtskna9oy5TrNq4lzU7J
-         yg7vAaQLOsmYclTR0qNUu4sRK2P2UVyuWcuUtm7WYmYYjmMRmbr/e+qJ2785PoeuCtrn
-         c17Lg7pMElD2iDoHjJrpf7TtC6kWPsgEbOur/O5JkX1n76l3/TIf1xgvwvUxEAYo6ZRQ
-         DE402JAsPAha1F+AD2oeBhzlNZ8L2+qkV0Q92730SOs6EVvi/ujhFCe3WyI7efGC/lSx
-         JgRQ==
-X-Forwarded-Encrypted: i=1; AL+hErGNIyJETSdskPnodqmF9d18m0ynHzFu5id2EDfGOFWsP/0R/zbGgypo5JCdKB/N+EPs8rXndrsOVf4cSg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9JmMM6Ue3hrEDNtvISQrG+QlLizHFCW/XftrE+ZAKNWmUAqsmC
-	t5cl4xGZS/V1JGwpwoI+p5J4QINFkz5gQKKzsnDrUwupmSVAljND5VdVovMtOVxSERVm
-X-Gm-Gg: AZFdTZehDIzRRHvriJbonQWh1sGLAH4PfoKIvF8MxFxOTc1ndhzXVUNWhJYKrk8uhQR
-	LL0jmYXAVBEYwPeOxB47jZ9kLKdv6lVS9XzTFDt1Tx9GAgeEFMLllshZ/9pjvvsUstro2YlrBNb
-	FK/N0evXbzrU0tyv98+XGv1uJ8h/CF2yOWaMc/2s42++CPuWopg28UcBnDAISwg9xXUUi8RDxbp
-	G5aNqqivZv6/3XOlR4wGXJWQh+X0oed13ATPL6wMmozrhfnwoepHs6w1tBP+3HJFVTt4BBpvC+A
-	0UWB6OHKtJN+bW1JxY9jq6APVcImRBgJWQ7zQv9w2feOa8kHdSW7ShLYAPEs3k8qf8U3hkpvSYs
-	95eZ6V54sW8oIlYfCYPvPDZNt+exuZ8rQuRpTxyybr+7DAKwu/Tjr4as0DMFTfRhagXaa5aXjGE
-	LnfibdlLHjODTIFeMmCUmoBwTtJ99ilYStrOPs9FYR1Z7TXFttvX0X8NQ9oArnlI9TzaubGAwjJ
-	1nP54FCyXJvV7diIgZFQvkgSujpHdxc0rSSWXA7ZFiYkZWBI5J0Uaz8rGXoMlbr7D9h3gAeqq66
-	iJQ6oNW31+mtfFFBoB2EPQoTyYDpUdhK5d+8DHc=
-X-Received: by 2002:a17:903:4b07:b0:2ef:de9a:e59 with SMTP id d9443c01a7336-2f03f1a1767mr393098535ad.23.1796223893791;
-        Wed, 02 Dec 2026 07:04:53 -0800 (PST)
-Received: from ltu.. ([171.245.23.133])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0b8a43768sm145454695ad.31.2026.12.02.07.04.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:04:53 -0800 (PST)
-From: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-To: Ban Tao <fengzheng923@gmail.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MGxMdDRm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF6871F00924;
+	Wed,  2 Dec 2026 15:08:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796224124;
+	bh=ap7y2wT3h0411qOALVicoSflj462aC3l2ittbBgwo2s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MGxMdDRmg5pR+f54orJUvjJXoPL7dsv9jzN+qrVgCgzhKrluoTMWZK1wHxjAABg0T
+	 kMqUdDTBfP5US/vin4JUoF2tW25osWjQXDsLSxqX4K249yF4GC7kOo8v+PqOuorYVL
+	 lDo1Z4WXX4loEnNz/4MgpaeicrDPw1EMyLnZY51cLhDGZfp9WaYwXrG5BuAKq6SIG8
+	 euxDBV6c4Y52egbSbb8MV4n/jsqgaJeYqY2DhtFOL+8zuynNDXwRjn8iSvw+eJSZzS
+	 OGWhWz6i6urbmhp/T3lGwTknFg+QVWnf3mtHiW535kQoNfW1XMj6sJpsPWQfK+VIYQ
+	 H9vFzT8KCeHnQ==
+Date: Wed, 2 Dec 2026 15:08:39 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
 	Samuel Holland <samuel@sholland.org>,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	Maxime Ripard <mripard@kernel.org>, linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev
-Subject: [PATCH] dt-bindings: sound: sun50i-h6-dmic: Add Allwinner A733 compatible
-Date: Wed,  2 Dec 2026 22:04:46 +0700
-Message-Id: <20261202150446.174811-1-tien.nguyenminh@embeddedlinux.blog>
-X-Mailer: git-send-email 2.34.1
+Subject: Re: [PATCH] dt-bindings: sound: sun4i-i2s: Add Allwinner A733
+ compatible
+Message-ID: <a691651b-3bb0-49f3-bc4b-5506b9104df9@sirena.org.uk>
+References: <20261202150416.174091-1-tien.nguyenminh@embeddedlinux.blog>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -104,32 +64,41 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="k+K44IxWwv68uwJV"
+Content-Disposition: inline
+In-Reply-To: <20261202150416.174091-1-tien.nguyenminh@embeddedlinux.blog>
+X-Cookie: Everything you know is wrong!
 
-The A733 DMIC uses the register interface supported by the H6 driver.
-Add its compatible with the H6 fallback. The documented FIFO-status
-reset value differs from D1, but the H6 driver does not access that
-status register.
 
-Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
----
- .../devicetree/bindings/sound/allwinner,sun50i-h6-dmic.yaml      | 1 +
- 1 file changed, 1 insertion(+)
+--k+K44IxWwv68uwJV
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-diff --git a/Documentation/devicetree/bindings/sound/allwinner,sun50i-h6-dmic.yaml b/Documentation/devicetree/bindings/sound/allwinner,sun50i-h6-dmic.yaml
-index 763b87604..2dd107be7 100644
---- a/Documentation/devicetree/bindings/sound/allwinner,sun50i-h6-dmic.yaml
-+++ b/Documentation/devicetree/bindings/sound/allwinner,sun50i-h6-dmic.yaml
-@@ -18,6 +18,7 @@ properties:
-       - items:
-           - enum:
-               - allwinner,sun20i-d1-dmic
-+              - allwinner,sun60i-a733-dmic
-           - const: allwinner,sun50i-h6-dmic
-       - const: allwinner,sun50i-h6-dmic
- 
+On Wed, Dec 02, 2026 at 10:04:16PM +0700, Nguyen Minh Tien wrote:
+> The A733 I2S controller shares the D1 register interface supported by
+> the R329 variant. Add its compatible with the R329 fallback, retaining
+> the existing clock, DMA and reset requirements.
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
--- 
-2.34.1
+Please submit patches using subject lines reflecting the style for the
+subsystem, this makes it easier for people to identify relevant patches.
+Look at what existing commits in the area you're changing are doing and
+make sure your subject lines visually resemble what they're doing.
+There's no need to resubmit to fix this alone.
 
+--k+K44IxWwv68uwJV
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQNHYACgkQJNaLcl1U
+h9A3igf9E4c7LdzF+wCyLT//FSmUUKZwUV7rl6Y2zXR/mOpbRjRygzd+A0aQPUXB
+OBRucDA7cWgg/RXZwZgHvEhSEs//bAOUM1Yo/k12f8pPrzny71dkM0nT23SNWp0E
+1OMj6duZAwEiVTdoxgvHHE//K21qD0duMp5BUJIJrh+OxFeFIPVZ1/kdVoblFJdy
+ypUDM/6n5ZZgy9IcInB9Axv4z0CsjpDELGJF1yN1ccXKAiYoybZ/PHB+oVKEUfT0
+cgitTf3QwdrZDaANjWOpRegA+PFACC+9h4b6olaHfksQjLLkEJPKa8JEmO1LaWXR
+m8kc8p4A6BrNBPNjwx0I+tLCIRPtTA==
+=Bp65
+-----END PGP SIGNATURE-----
+
+--k+K44IxWwv68uwJV--
