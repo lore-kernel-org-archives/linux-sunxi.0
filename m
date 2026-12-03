@@ -1,54 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.186
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796309826;
-	b=4iI1iMbZHcqbOqd7L83JP46auJlaYVPXxNdPoKv1GvwVYzgzGqwYNAG3PbTu/EvDhFSQ
-	 gNw18h62Gh00oRjYqc9r72vAaqI4/bwfNdgLKAz/xeAdAAsy7s22P7rSHxzKRbf8ExdlT
-	 +L24jezVG/Cwi8buEXyIyIZODaSNv4H935b13d6qOvaYT3AZRD6XNpNziaye7PkiXAkqr
-	 f1rf9l4Dopyoa5ZnUgfIbfgtvC35/yuULwvhtxdgDLuyrmGHEA6O8ODLywyKZDNbwhTdU
-	 F9xHSPwLPJ1CGEQXE36KEbBSfwWLs2QAaFIReabP4u3tRn5lE/ZMWwMGNhryjIXClqA==
+	t=1796309986;
+	b=hnUn6Nz9m/D6EB43qI00wUKyBM9By12Evo1zZGB8N5NpYw2N+Lw3smy/zQydCKQZqUSr
+	 GfKRc1YEEba5NJLow7Bt03oegxhEQ/4YzzMNPg8CpSa0xvdnr9hlWNthNyLP9LiC3Tj0e
+	 jB5yH3b4qtBKKHBHDcLL4o1JEcj2mmoz0u2kXYHbR8dPu21t8MkauCahMhxHnaWaAvnMR
+	 OkI5BmtukiwogCg1vb2kOnywDbLnw/v0NQSRSXMBs7IC96Z0dIW5f3fQxqIjz+sWxBWRj
+	 +biYJdjA2qQBHv3b+UJbVb5vWPyUBUgqkQtqzFeHuFN9koLTIKNmWBn7Y5NEZRQER8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309826;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=CpoghkC8gS71foz1XzThWW6dPGEvSO12tcEuC8WxWZc=;
-	b=jcDROskVs7EuvO9Mds55jz2wkbmr5gaSQcI8nL7lXlXQpuMIekq2U2mFJDE/bZbhlWye
-	 kXN9Aw9HgBXgamFUp4RVEps8HcD8eW0/tRH+yQP/3xbL7Pc55P25zif9ldAEd4be/IeL7
-	 LVowEl2FMgrLLZkS4zcZbaUqA9fYkkRgTEhxAj8791cpaIBQji7WAjOfZXLpC2JN7IxJi
-	 178KbyixBcGEu5iG1+uyczZ9MgZi6h0JbPQz0TJda5BjQI0HHAUvbtfEJK7VFRjA/Sch7
-	 5rNR5UaRmWOX7Hy7eiUp8Tqwg63k5QYLUVGWArVuZgm6FTkFhNSCSOSXSww1KInJCIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309986;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=O+BSQ46pDNZReNaoNtHL3l7WF6sV5jSBXmuZ4cRdsMk=;
+	b=ZRwuAdoe+JjQn+84RGih1yB42IAY/BW0ow65/csfc+I3HPckC+dySkf34nDuO00BEZ7I
+	 eot0WwXqVra0hF4k4wNfBO2fJPfAd2hrFUoutJ6hiFqT6K1/GGFQ7aAUNfH9KlFK4LFgV
+	 XjB456gZw2FFnIeJk9/8ISVkFLPRIqhvbOmCCZcNAHSrOQ5FQuZcPC+wWuCrvm9sENFpP
+	 wNEVFhb1YYTCclX1+SCUMeBOxR6L3lRi91UgEfiJe1m+rUSsI9xQvdPJ7pllWxvJgsKUV
+	 OrBokKL4bLeBrtJuZio7F3ESBfHxy2th1/jgI9MvcwiV592vs5N/YeAj6pjbFZRKxNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ORC7L7Lq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DeQC0YHj;
+	arc=none smtp.remote-ip=91.218.175.186
+Received: from mta0.migadu.com (out-186.mta0.migadu.com [91.218.175.186])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F18F0606A32D
-	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 14:57:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9C3D606A693
+	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 14:59:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9C3D606A693
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ORC7L7Lq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 631FA1F0089F;
-	Thu,  3 Dec 2026 14:57:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796309825;
-	bh=CpoghkC8gS71foz1XzThWW6dPGEvSO12tcEuC8WxWZc=;
-	h=From:Subject:Reply-To:To:In-Reply-To:References:Date;
-	b=ORC7L7Lq1NaiJ+TlgJEa42Z2So6/DTpQ0ee4dyRGtWq/cuBuJXRa9N89kOlPjVpKF
-	 P8Ex/dJA2V8PDTrD1hBKRF5ftBdE3PbTtcrQ3G2zArB3NhP2zjMmePFQ7NZTMaEi5i
-	 2JXPxmHxddSM+k5OEamMSMHLjUZPukNeV/tXVqML/Z8oXecli+nXWiWNVyfTWiD7Qt
-	 4hHwtjXIzOBoUIlprR2ZkohZjk9wUFIcg6pynYc4na8gtuaZJsvU4KeVIGDlJ7XRsf
-	 6IHkUx6FxDXZ/XTNb1R4A/8TvTeQWwWZeOp/hZ/i8rRm0nhYEjpuLt04UiPoMopdu8
-	 lEMXE20QjE+LQ==
-Message-ID: <sashiko-outbox-248034@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/sun4i: mixer: Disable layers of detached planes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Daniel Golle" <daniel@makrotopia.org>, dri-devel@lists.freedesktop.org, linux-sunxi@lists.linux.dev
-In-Reply-To: <bec35b18caaf6ae11c56ca49e2bbd7666a9f6367.1796256748.git.daniel@makrotopia.org>
-References: <bec35b18caaf6ae11c56ca49e2bbd7666a9f6367.1796256748.git.daniel@makrotopia.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 14:57:04 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DeQC0YHj
+X-Envelope-To: linux-sunxi@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=UsvN0CWndLfXub6WiKrw6fj6Mx8EguCcg6kc0msuWMU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796309984; v=1; x=1796914784;
+ b=DeQC0YHjGwzFfRpwejVrxJPuVAdHPBRvDukhpaELlrni3fB2k7TdMFoaTk0q0z9wQiZYaRYI
+ jaON8XVqmPVB3dpl+TX7xjucg3Hp0fl5mui5bxY3pbSgwuXE57QmRoVdTjbAVrFchwyPJRW12nY
+ Ig3bKNIN7AALy0e9W7vXaD5s=
+X-Envelope-To: linux-sunxi@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id f03cd6c6397f5486;
+	Thu, 03 Dec 2026 14:59:43 +0000
+X-Mizu-Trace-ID: f03cd6c6397f5486
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 14:59:00 +0000
+From: Hao Li <hao.li@linux.dev>
+To: "Harry Yoo (Meta)" <harry@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
+	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Niklas Schnelle <schnelle@linux.ibm.com>, Matthew Rosato <mjrosato@linux.ibm.com>, 
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-s390@vger.kernel.org, 
+	linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH slab/for-next v2 09/14] iommu: specify SLAB_MAY_ACCOUNT
+ for slab-backed page table caches
+Message-ID: <axGDcx3Bo45HapJW@fedora>
+References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
+ <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-9-7c680f02a734@kernel.org>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -57,94 +90,49 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-9-7c680f02a734@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] drm/sun4i: mixer: sun8i_mixer_commit() disables layers after
-  TCON enable
-- [Low] drm/sun4i: mixer: sun8i_layer_disable() re-couples mixer to
-  UI/VI layers
---
+On Wed, Nov 25, 2026 at 09:37:10PM +0000, Harry Yoo (Meta) wrote:
+> vfio, iommufd and vhost-vdpa call iommu_map() with GFP_KERNEL_ACCOUNT
+> and the gfp is passed down to the drivers' page table allocations.
+> Specify SLAB_MAY_ACCOUNT when the object may be charged to a memcg.
+> __GFP_ACCOUNT without SLAB_MAY_ACCOUNT will not be allowed.
+> 
+> Paths:
+>   VFIO_IOMMU_MAP_DMA -> iommu_map(GFP_KERNEL_ACCOUNT)
+>     -> s390_iommu_map_pages() -> dma_walk_cpu_trans()
+>     -> kmem_cache_alloc(dma_{region,page}_table_cache)
+>   iommu_map(GFP_KERNEL_ACCOUNT) -> arm_v7s_map_pages()
+>     -> __arm_v7s_alloc_table() -> kmem_cache_zalloc(data->l2_tables)
+>   iommu_map(GFP_KERNEL_ACCOUNT) -> sun50i_iommu_map()
+>     -> sun50i_dte_get_page_table() -> kmem_cache_zalloc(iommu->pt_pool)
+> 
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Robin Murphy <robin.murphy@arm.com>
+> Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>
+> Cc: Niklas Schnelle <schnelle@linux.ibm.com>
+> Cc: Matthew Rosato <mjrosato@linux.ibm.com>
+> Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
+> Cc: Chen-Yu Tsai <wens@kernel.org>
+> Cc: Jernej Skrabec <jernej.skrabec@gmail.com>
+> Cc: Samuel Holland <samuel@sholland.org>
+> Cc: linux-arm-kernel@lists.infradead.org
+> Cc: iommu@lists.linux.dev
+> Cc: linux-s390@vger.kernel.org
+> Cc: linux-sunxi@lists.linux.dev
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> ---
+>  drivers/iommu/io-pgtable-arm-v7s.c | 2 +-
+>  drivers/iommu/s390-iommu.c         | 4 ++--
+>  drivers/iommu/sun50i-iommu.c       | 3 ++-
+>  3 files changed, 5 insertions(+), 4 deletions(-)
 
-commit 53bd44a6ebfa3f50f281886c006e3cce03db081b
-Author: Daniel Golle <daniel@makrotopia.org>
+Looks good to me.
+Reviewed-by: Hao Li <hao.li@linux.dev>
 
-drm/sun4i: mixer: Disable layers of detached planes
-
-This commit exports sun8i_ui_layer_disable() and sun8i_vi_layer_disable(),
-adds a sun8i_layer_disable() wrapper in sun8i_mixer.c, and calls it for
-every disabled plane during sun8i_mixer_commit().
-
-> diff --git a/drivers/gpu/drm/sun4i/sun8i_mixer.c b/drivers/gpu/drm/sun4i/=
-sun8i_mixer.c
-> index dbde80b320808..9e8b43a0c622e 100644
-> --- a/drivers/gpu/drm/sun4i/sun8i_mixer.c
-> +++ b/drivers/gpu/drm/sun4i/sun8i_mixer.c
-> @@ -251,6 +251,14 @@ int sun8i_mixer_drm_format_to_hw(u32 format, u32 *hw=
-_format)
->  	return -EINVAL;
->  }
-> =20
-> +static void sun8i_layer_disable(struct sun8i_layer *layer)
-> +{
-> +	if (layer->type =3D=3D SUN8I_LAYER_TYPE_VI)
-> +		sun8i_vi_layer_disable(layer);
-> +	else
-> +		sun8i_ui_layer_disable(layer);
-> +}
-> +
->  static void sun8i_mixer_commit(struct sunxi_engine *engine,
->  			       struct drm_crtc *crtc,
->  			       struct drm_atomic_commit *state)
-
-[Severity: Low]
-Does reintroducing sun8i_layer_disable() reverse the mixer/layer decoupling
-from commit fc9b4e3b78d9 ("drm/sun4i: mixer: Move layer enabling to
-atomic_update")?
-
-That commit moved layer enabling into plane callbacks so DE33 can use a
-separate layer driver, and the plane atomic_update callbacks already disable
-inactive layers.  Calling sun8i_layer_disable() from sun8i_mixer_commit()
-re-couples the mixer to UI/VI helpers and repeats the disable MMIO writes.
-
-Implementing drm_plane_helper_funcs.atomic_disable and disabling planes via
-drm_atomic_helper_disable_planes_on_crtc() on CRTC disable would preserve
-the separation.
-
-> @@ -287,8 +295,11 @@ static void sun8i_mixer_commit(struct sunxi_engine *=
-engine,
->  				 plane->base.id, layer->index, layer->overlay,
->  				 enable, zpos, x, y, w, h);
-> =20
-> -		if (!enable)
-> +		/* a plane detached while the CRTC was off missed atomic_update() */
-> +		if (!enable) {
-> +			sun8i_layer_disable(layer);
->  			continue;
-> +		}
-> =20
->  		/* Route layer to pipe based on zpos */
->  		route |=3D layer->index << SUN8I_MIXER_BLEND_ROUTE_PIPE_SHIFT(zpos);
-
-[Severity: High]
-Does disabling detached layers in sun8i_mixer_commit() leave a DMA
-use-after-free window when the CRTC is re-enabled?
-
-drm_atomic_helper_commit_tail_rpm() enables modeset before committing
-planes.  Because sun4i_crtc_atomic_disable() leaves mixer layers enabled, a
-plane detached while the CRTC is off still points at its freed framebuffer
-when sun4i_crtc_atomic_enable() calls sun4i_tcon_set_status(..., true).
-
-Stale scanout then runs across encoder, bridge, and panel enable callbacks
-until sun4i_crtc_atomic_flush() -> sun8i_mixer_commit() runs, and on DE2/DE3
-mixers it persists until the next vblank latches
-SUN8I_MIXER_GLOBAL_DBUFF_ENABLE.
-
-This can still trigger IOMMU page faults on SoCs like H6/H616 or scan out
-reallocated physical pages on non-IOMMU SoCs.  Disabling the layers before
-stopping the TCON on CRTC disable, or before sun4i_tcon_set_status(...,
-true), would close this window.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/bec35b18caaf6ae11c5=
-6ca49e2bbd7666a9f6367.1796256748.git.daniel@makrotopia.org?part=3D1
+-- 
+Thanks,
+Hao
