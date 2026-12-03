@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310845;
-	b=rwMJfPDTyFIAXq/ay+gJMqP65mV9NuiVLqhD6lFgolm/0xAgLXamwzVVOPJBbOz/xBUQ
-	 G3Ju4uVbNFXDDeVZS2eZpf2XBkP/LNMvXIwEUDH6FiUJKxWg8AFD5brRfPt5nOeJQkSZr
-	 dZ31iWJXA+CDX/XGXeBUJx2iK7zjEK/j9xNHtV2VQcYRs/EsVp8tPkhcKRO6aDBWBgOBq
-	 bAIpRB0+Ycp2B2bt9nx3AiRdWl+tmkE/FOvXdhE4OgjMGjk7GlzIGQYM6erNaaMCuKNG5
-	 VtBye8P2T8I+krziVl7p3JekwPRzIjE7PMSzDzh8bpm1sM+ycDV76KvloTpIvCXEQyQ==
+	t=1796310860;
+	b=YUC1wFqTSoocIV2JCcv54OwNhhK2d9GmmDQsSbqQWVpw0HNpqWxDYtaojCRrIRl31Vng
+	 eEnYoa+VjuFSLvnYVqj12KH79v9Dad3M2w0zdRyPuLJ08PjNeEzF0iugXVsPNFdbpfeCv
+	 /Hzw+kcXCZl/GhM3pElBJDrxWSbcBdjUwQBUV0cx48ns6rfQS0JZW3O68+nEzjFvnrHAE
+	 Il9ZwhKik2jNAOOO8qU5oajpsfwTJmfi0c/fhGN0yS5/f7Xikl+uJSpLPoxfNOU7YrTjY
+	 ERawSlZvqbAZnnhnEhLhyQWA2FfK9SiNHn8+6C5E8MBPLZjULXXLXcjGM70JuIVUjaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310845;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XaWA2rlm2RJ5Ed0hp8ls+0jIr4YGHA/qPDPdicAqszE=;
-	b=hktxFelik2TLAtmHhUb9LgjZhL5lDjIGyFNFnvo01a7Iemt3i/6tOIBQXIqaBCJhvapN
-	 V0KDD2COfmm2ZiyEmI4btuGElNTSirkAjrpwdJAmYqQ3ns9j0XU8l5l5Odio3OFXxkVal
-	 Ll5VR2jY5unoGs8iaROyLdOUWTsq6ldiLdr5OPMcLPzodUd/wFVQA/jmIhG6X8CTmv4BS
-	 XRcnl8+NXUGOqjForinYvv+Kf4RoSNBsKcYHWqUCixH4XfRO5wnovuonhF9RbmfGDtWRl
-	 eJYPXM/ME7iFi9sCkYGHgTUyFT0GIrvkBEn8AZeYHC8+/7ua7pQU5sK1sFCRUWiAw7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310860;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=OLBnDoae0oMsQTN96Ar1ULirmaAGJEHJ/x4VUF1wJec=;
+	b=Ho7wWKcvYRBPlUSHVKc8pCQWRqt7d0KBz8fDZX5DRQDwKT9tvEV69d0iAyB8Sisx3mVz
+	 MJn2zxDecy/gX96oe8Chb8Dy8U/VoIJDzyqe6Wge7lR11rsNqp8E5cY2xO8ufS3pOe1OJ
+	 VryLvr7sN2ibpMg7EZhZiqaBqKPhVNHctKSMEzcqx1qwRk2eRtVkqM4aZv0CDbZ0p+u4y
+	 EG/AsAArlvWcTYvv7K+LL5b/YcWYM9dDmI2k/3XftiUgWS+DSqgkWOIPAWQrMFjeljg9K
+	 o5N7h9E59w/a6IJ6ZmbcY+qR2MW7D86w/s75qqfsiHxvFVp/zJUo7pkp2BsPgqacwjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuzNxooQ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CE8606A32D
-	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 15:14:05 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lk+HrLJX;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 23519606A322
+	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 15:14:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23519606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuzNxooQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8D51F0089A
-	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 15:14:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310844;
-	bh=XaWA2rlm2RJ5Ed0hp8ls+0jIr4YGHA/qPDPdicAqszE=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=iuzNxooQdMmGxriUM4sRUzrEdfQ+zixM7gx4ciHmyDw7lAsd1oQpyq0HeZkZ8xkOG
-	 gCJtTGBSEeUZr77CHBuMyAlYiGqvL9B9uEbyesseQcCEThzw15SfjGSn4j0gW+ObBu
-	 RblPkqBgpYt1DwSa2vlRFMmfAUnFAthSsWeJT9XLPQvBOkpKXzxpa4EAX6oZzzFy+Q
-	 Io+kfYqDRsWF4iN5WEkWV9hLP3ENdjcl4PmiRFnNsObdQ8yIa414m+IK+08zQy1syj
-	 v3IT0AEdZXNY4UEAu0ljHtEaaSmRDc8VikY9PCgm6/0d4OwVzybQWjM5obwaX511wp
-	 dctdv8XG5Tj4w==
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3adfcafaabbso142968001fa.3
-        for <linux-sunxi@lists.linux.dev>; Thu, 03 Dec 2026 07:14:04 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHhTvtofttct0t+SI+wDNbQLpSAGI1c/cQMLj6unFIcO7dQ7vew4n0Ja/BkUhaxY5ZvLUy/9No/gBnwiA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9eeNjA0WMULk2jv+i+uiXl424hrFK911BfTjJLSWCkkZpKAtsf
-	ddigkA0FVWDS42kClPdjYQYhbS9tlkAMZFfXqRXLmMCyVwYIPqP++OnKBCVmqLHKpDv+DJ6s5E9
-	uC39DTDg4oRlAVQTjXVIY7y+W3qU+6tY=
-X-Received: by 2002:a05:651c:2214:b0:3ac:4854:9701 with SMTP id
- 38308e7fff4ca-3ae7f9da09dmr123673631fa.13.1796310843414; Thu, 03 Dec 2026
- 07:14:03 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lk+HrLJX
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B4BF4497;
+	Thu,  3 Dec 2026 07:14:16 -0800 (PST)
+Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A74493F7D8;
+	Thu,  3 Dec 2026 07:14:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796310859; bh=vdWTmNtKHCrXD2IrFj048HtEJ8hZMle8A+R91A2suVU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=lk+HrLJXH+Hgw4tfCCo8Gdsiz50n5LylAQXDH3LhqEC3bpEaFVmk5uSNlXw/p1UHx
+	 hCqyQMrEWpkIxe/mBEuO2Tx2/KMK7Tfb6xrIXKHd9+7WjtNfsL44AW0UQxl1cEc+nh
+	 z2t5RagmM+KHRv896BzmXoDvOy068kSHlhsO17JM=
+Message-ID: <682ea800-3745-47d4-bdc4-85c0cbab4af4@arm.com>
+Date: Thu, 3 Dec 2026 16:14:16 +0100
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,118 +53,174 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-4@gmail.com>
-In-Reply-To: <20261126-a733-cubie-a7s-dt-v6-4@gmail.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Fri, 4 Dec 2026 00:13:49 +0900
-X-Gmail-Original-Message-ID: <CAGb2v66W29xPZaktoiTCnRoMU1JA0B1L962Z+4zoqjUViY0yHw@mail.gmail.com>
-X-Gm-Features: Aa3M54qet7BYshPoCHeXQPd0203JW05TY8e3c57X4jfHbztj1QRGp-ZJjgZPosk
-Message-ID: <CAGb2v66W29xPZaktoiTCnRoMU1JA0B1L962Z+4zoqjUViY0yHw@mail.gmail.com>
-Subject: Re: [PATCH v6 4/5] arm64: dts: allwinner: add Radxa Cubie A7Z board
-To: Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: andre.przywara@arm.com, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
-	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, 
-	Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, 
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin <alex@sverdlin.org>, 
-	Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid <lukas.schmid@netcube.li>, 
-	Cristian Filipescu <filipescu.cristian@gmail.com>, Norman Herms <dockseed@proton.me>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4] pinctrl: sunxi: use automatic voltage detection on
+ A733
+To: Enzo Adriano <enzo.adriano.code@gmail.com>, linusw@kernel.org,
+ wens@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org
+Cc: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+ linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Alastair D'Silva <alastair@d-silva.org>, Norman Herms <dockseed@proton.me>
+References: <20261125-a733-pinctrl-v4@gmail.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <20261125-a733-pinctrl-v4@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 27, 2026 at 5:36=E2=80=AFAM Enzo Adriano
-<enzo.adriano.code@gmail.com> wrote:
->
-> From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
->
-> Add the device tree for the Radxa Cubie A7Z, an Allwinner A733
-> board with LPDDR4, a microSD slot and a 40-pin header.
->
-> Enable the UART0 console, AXP318W PMIC on R-I2C0, MMC0, RTC and
-> green user LED, and describe the board regulators and pin bank supplies.
->
-> The device tree is based on Enzo Adriano's Cubie A7S board description
-> and has been tested on A7Z v1.11 hardware.
->
-> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-> [enzo: use regulator-ps-output to satisfy the DT schema unit-suffix check=
-]
+Hi Enzo,
+
+On 11/26/26 21:33, Enzo Adriano wrote:
+> A733 uses two-bit voltage-mode fields, but the handlers selected when
+> v7.4-rc1 added A733 support program them as one-bit fields. The R-PIO
+> handler also writes an A523 control register absent on A733.
+> 
+> Add BIAS_VOLTAGE_PIO_POW_AUTO to select auto (01) in every field of
+> POW_MOD_SEL at controller init and skip per-pin voltage setup. Use it
+> for both A733 controllers: the A733 User Manual v1.00 documents 01 as
+> auto in sections 18.14.6.1 and 18.14.7.20. Give A733-R a separate
+> descriptor so A523-R keeps its existing voltage handling.
+
+Thanks for the changes, that looks good to me now.
+I did run some tests on A733, A523 and H616, but nothing that really 
+would affect this code, I think this requires eMMC or Ethernet on A733.
+But others have reported that this fixes Ethernet.
+
+Linusw: from my point of view this is good to be taken into 
+pinctrl/fixes, for v7.4 still.
+
+> On Orange Pi 4 Pro, the one-bit handler leaves bank H in 1.8 V mode
+> while supplied at 3.3 V, breaking RGMII Gigabit TX. Alastair D'Silva
+> reported that selecting auto mode restores TX.
+> 
+> Fixes: 0535bfbfa97b ("pinctrl: sunxi: add support for the Allwinner A733")
+> Fixes: 31d68e10381c ("pinctrl: sunxi: a523-r: add a733-r compatible string")
+> Link: https://lore.kernel.org/r/20261107000135.6b684277@ryzen.lan
+> Reported-by: Alastair D'Silva <alastair@d-silva.org>
+> Closes: https://lore.kernel.org/r/20261125115703.3724690-1-alastair@d-silva.org
+> Suggested-by: Andre Przywara <andre.przywara@arm.com>
+> Suggested-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+> Tested-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com> # Radxa Cubie A7Z
+> Tested-by: Norman Herms <dockseed@proton.me> # Radxa Cubie A7S (A733)
 > Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
+
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+
+Cheers,
+Andre
+
 > ---
-> Changes since the DT series v5:
-> - Bring in the standalone Cubie A7Z v2 patch. Rename the PS supply
->   node to regulator-ps-output because the -ps suffix is matched as
->   a picosecond unit by the DT schema. The regulator properties and
->   connections are unchanged. The hardware report is in the cover.
->
-> Link: https://lore.kernel.org/r/20261125131435.33190-1-vinicius.eduardo.p=
-edrosa@gmail.com
->
->  arch/arm64/boot/dts/allwinner/Makefile        |   1 +
->  .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 349 ++++++++++++++++++
->  2 files changed, 350 insertions(+)
->  create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.d=
-ts
->
-> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts=
-/allwinner/Makefile
-> index 9d1e740ff19e..62fab1d727d0 100644
-> --- a/arch/arm64/boot/dts/allwinner/Makefile
-> +++ b/arch/arm64/boot/dts/allwinner/Makefile
-> @@ -70,3 +70,4 @@ dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-h728-x96qpro+.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-avaota-a1.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-orangepi-4a.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7s.dtb
-> +dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7z.dtb
-> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/ar=
-ch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-> new file mode 100644
-> index 000000000000..049e6b67c23a
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-> @@ -0,0 +1,349 @@
-
-A couple more.
-
-> +&mmc0 {
-> +       bus-width =3D <4>;
-> +       cap-mmc-highspeed;
-> +       cap-sd-highspeed;
-> +       /* v1.11 has an external 10k pull-up on PF6, v1.10 does not. */
-> +       cd-gpios =3D <&pio 5 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
-
-Add /* PF6 */ comment after this for easy reading.
-
-> +       disable-wp;
-> +       vmmc-supply =3D <&reg_swout2>;
-> +       status =3D "okay";
+> Changes in v4:
+> - Rebase onto pinctrl fixes after the EINT-mux fix (context only).
+> - Carry Vinicius' and Norman's Tested-by tags from v3 (code unchanged),
+>    and credit Alastair's report.
+> 
+> v3: https://lore.kernel.org/r/20261109-a733-pinctrl-v3@gmail.com
+> v2: https://lore.kernel.org/r/20261104-a733-pinctrl-v2@gmail.com
+> Replaces Andre's RFT: https://lore.kernel.org/r/20261013142351.771229-1-andre.przywara@arm.com
+> 
+> Tests: arm64 defconfig and W=1 sunxi build. Vinicius tested v3 on A7Z.
+> Norman tested on Cubie A7S with v7.3.6 plus A733 patches, this patch
+> and Pablo's IRQ-bank series backported, with his voltage-mode patches
+> removed. POW_VAL matched the schematic; 3.3 V SD High Speed and GPIO
+> IRQs on PK0, PB0 and PJ24 worked.
+> Not tested: v4 on hardware, 1.8 V SD switching, A523, pad voltages.
+> 
+>   drivers/pinctrl/sunxi/pinctrl-sun55i-a523-r.c | 19 +++++++++++++++----
+>   drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c   |  2 +-
+>   drivers/pinctrl/sunxi/pinctrl-sunxi.c         |  7 ++++++-
+>   drivers/pinctrl/sunxi/pinctrl-sunxi.h         |  2 ++
+>   4 files changed, 24 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523-r.c b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523-r.c
+> index cffc1e53eef1..006754c0645f 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523-r.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523-r.c
+> @@ -30,17 +30,28 @@ static struct sunxi_pinctrl_desc a523_r_pinctrl_data = {
+>   	.pin_base = PL_BASE,
+>   };
+>   
+> +static struct sunxi_pinctrl_desc a733_r_pinctrl_data = {
+> +	.irq_banks = ARRAY_SIZE(a523_r_irq_bank_map),
+> +	.irq_bank_map = a523_r_irq_bank_map,
+> +	.io_bias_cfg_variant = BIAS_VOLTAGE_PIO_POW_AUTO,
+> +	.pin_base = PL_BASE,
 > +};
-
-[...]
-
-> +                       reg_bldo4: bldo4 {
-> +                               regulator-name =3D "vcc18-codec";
-> +                               regulator-min-microvolt =3D <1800000>;
-> +                               regulator-max-microvolt =3D <1800000>;
-> +                       };
-
-This is unused. vcc18-codec leads nowhere. Drop all the properties
-andthe label and just keep an empty node here.
-> +                       };
 > +
-> +                       reg_bldo5: bldo5 {
-> +                               regulator-name =3D "vcc-pg";
-> +                               regulator-min-microvolt =3D <1800000>;
-> +                               regulator-max-microvolt =3D <1800000>;
-> +                       };
+>   static int a523_r_pinctrl_probe(struct platform_device *pdev)
+>   {
+> +	struct sunxi_pinctrl_desc *desc;
 > +
-> +                       reg_cldo1: cldo1 {
+> +	desc = (struct sunxi_pinctrl_desc *)of_device_get_match_data(&pdev->dev);
+>   	return sunxi_pinctrl_dt_table_init(pdev, a523_r_nr_bank_pins,
+> -					   a523_r_irq_bank_muxes,
+> -					   &a523_r_pinctrl_data,
+> +					   a523_r_irq_bank_muxes, desc,
+>   					   SUNXI_PINCTRL_NCAT2_REG_LAYOUT);
+>   }
+>   
+>   static const struct of_device_id a523_r_pinctrl_match[] = {
+> -	{ .compatible = "allwinner,sun55i-a523-r-pinctrl", },
+> -	{ .compatible = "allwinner,sun60i-a733-r-pinctrl", },
+> +	{ .compatible = "allwinner,sun55i-a523-r-pinctrl",
+> +	  .data = &a523_r_pinctrl_data },
+> +	{ .compatible = "allwinner,sun60i-a733-r-pinctrl",
+> +	  .data = &a733_r_pinctrl_data },
+>   	{}
+>   };
+>   
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> index 456d9170c2a2..c66f57385075 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> @@ -23,7 +23,7 @@ static const u8 a733_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
+>   
+>   static struct sunxi_pinctrl_desc a733_pinctrl_data = {
+>   	.irq_banks = 10,
+> -	.io_bias_cfg_variant = BIAS_VOLTAGE_PIO_POW_MODE_SEL,
+> +	.io_bias_cfg_variant = BIAS_VOLTAGE_PIO_POW_AUTO,
+>   };
+>   
+>   static int a733_pinctrl_probe(struct platform_device *pdev)
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> index bf4ec4665e2b..e54ed9e0b403 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> @@ -732,7 +732,8 @@ static int sunxi_pinctrl_set_io_bias_cfg(struct sunxi_pinctrl *pctl,
+>   	u32 val, reg;
+>   	int uV;
+>   
+> -	if (!pctl->desc->io_bias_cfg_variant)
+> +	if (pctl->desc->io_bias_cfg_variant == BIAS_VOLTAGE_NONE ||
+> +	    pctl->desc->io_bias_cfg_variant == BIAS_VOLTAGE_PIO_POW_AUTO)
+>   		return 0;
+>   
+>   	uV = regulator_get_voltage(supply);
+> @@ -1655,6 +1656,10 @@ int sunxi_pinctrl_init_with_flags(struct platform_device *pdev,
+>   	if (IS_ERR(clk))
+>   		return PTR_ERR(clk);
+>   
+> +	/* Select auto (01) for every bank, including shared VCC-IO. */
+> +	if (desc->io_bias_cfg_variant == BIAS_VOLTAGE_PIO_POW_AUTO)
+> +		writel(0x55555555, pctl->membase + pctl->pow_mod_sel_offset);
+> +
+>   	/*
+>   	 * Seed the output latch shadow from the hardware so pins the
+>   	 * bootloader left in output mode keep their state; see
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.h b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> index 7c2f29e75519..7b36c5c2263e 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> @@ -130,6 +130,8 @@ enum sunxi_desc_bias_voltage {
+>   	 */
+>   	BIAS_VOLTAGE_PIO_POW_MODE_CTL,
+>   	BIAS_VOLTAGE_PIO_POW_MODE_CTL_INV,
+> +	/* Two-bit PIO_POW_MOD_SEL fields set to automatic voltage detection. */
+> +	BIAS_VOLTAGE_PIO_POW_AUTO,
+>   };
+>   
+>   struct sunxi_desc_function {
+> 
+> base-commit: 721850a3086d109c7ea5841673766a393747e4f1
 
-If there is no reference to it, drop the label. Generally don't add
-unused labels.
-
-
-ChenYu
