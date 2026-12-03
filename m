@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796288659;
-	b=41MRdqEtTvrrcdjdp9NPZqwMKB7RRVnnjpUbSL0PA+tZjmZw0XtJjFhNe5ZWbuNZxktR
-	 gav3MG+isQU+VGlysiTKX47/SSiV3V5MFLPBz1Ua/pu3NEg8o7RS1cr5H9KoR6iHxuYPT
-	 Nlbf57F4Wf9WpaevFDCb3TerIu7rR1lxVCb9943g83XCQ9DSLM+b3B9MaR0Kk6kHpo9A4
-	 H/SrwyOJkyYcPT7u8skzqnweFR7Zw8WqvGBZUo1nJorl5fljltSq/VfmhoIxA8ybJZr6y
-	 YnqHSiKf2m1zmfm1nrzUg/0wYa0n6Bz7N+DT0ch9EiUfjtOIJZufqn860O+0lmvUH7A==
+	b=ZvpHk+WXLwBOWG0WYxhcsYENywEQF/z2iFz42DU92P/QXNdK+XM7CoGQRsqW5iVz1LrN
+	 XruAai7OcGHHjhC49WNkJtLoAXSjP6pqA3jK9AU7f5bRC72eJZzcH9O77PQW9vjV3D60q
+	 jm3J1DjClC5T8NfNkuyG1mx/dgq2GsXWRodCRgWeSiaGPNCAQNcGWAbRSHhgHoX23nJMU
+	 5pquZHA5xTaC5/zNwybBJSjXyvhs7v/kLvrwgX6dCJkje2MiL+KQpS04eQ1i0uMXAXo7C
+	 4KS5hDeNIUgnt4fYgS9eDpLV0PQe3X2Xj2I9cBz86O2M/Ut7b+t3v8yodG1efME51Hg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796288659;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=0vjKiOOzCQaAeaTAhL8OYytDUZ/zGB36SW85G2eUoK8=;
-	b=yEeAUN0FOwkiV/BWMtI37HK8Gh1ioyZqhPOl8g90XEqClHKbPC6ofyeb1rNmfESwkIal
-	 WcZVVCmplwp952+syaAP0vSGp+mc2QIPdmhrowjoBo7Osr6Js1H69Qb9BkqsouMuD4euA
-	 GwbIMNF6Fp5qdGLa6MyijCDHhiQd69enAcTdx9TAIcmQ2ktJSUOeF0m+EK2oCGHWqjsOJ
-	 7vT09DrbaP0lPgfiQAID9e6iyUeNLwqQGC/vE4/ytBp6pkZVQatc40s1U/wBD4ELYrbs1
-	 3n5OwRxkw5V+Igtv/U3DZcM2cdnukUvSMMab6FgBTXn/ZeCTkFURbFUgoeuFggPA9wg==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ReSKIQyD4kd6aveHBLUUpUYt/ehQrycWq3lZUB4WYMQ=;
+	b=oqlEA0Oe3ua5c5CepCX08D+T9az9TozV92p3WnLjRi6sVQ3MiTN6uzdE+536/EM1oCA0
+	 nrxOu6qy35G0LYi2OBNRX6CLqjLv8WuQnb3WFoQIvhR/c7+751ebKNkOEjjVzVomYuRT6
+	 8Oc/5xD8YhWWlbxXCLG8F2eVGpCN0XiK96FYtlLFSGpueeFSZ3uAgAkLC1ivyAWcM7OwK
+	 k1sYlbPLss3+ereVO+JwJMwlkZUTzsRtv9rHMvlgDn/dNU4ViPNdBzaJR+sX49juRK3xW
+	 MS4Q1/KzJF1CP4J96pk4t1s8+psa3d7MkrDiGXuBJpiivCJbPS1WvaQuq9AiUgv0c/g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YikSjoLh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elVTaDCp;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 036E9606A322;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03796606A32F;
 	Thu,  3 Dec 2026 09:04:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YikSjoLh
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elVTaDCp
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796288658;
-	b=vNsYYRFZ9qKBFCY2lOTSkmNtzWdcK+pUGUis/n70JL7vmKkVt+ogXTo5oXKGZBkf6mjl
-	 Pkt5spJpGgYztagXt/vsohL/TbmF0fdHo1Q4yp90s2200WU8Nr8ZZwSgaWHekf5nRynN2
-	 UGqtH+70yi+b6lg6QpnUGOBXUuhgDaN2xpXpyol+U1UorqRAD7A+nQ0i51sWqERb1pPAn
-	 fKrz8jhbdRlMc0rCf4Fovm+mLNEtGgX4QG4rmtmas+bHNyB2cHxxN3jSHWIfofbqcAK1Y
-	 FhZUpmIc9aW8S//r7rXuUPxidFiS1IzrBuQ8MR+Dp0QQ0UdegP1/mFFTmZMvPFCy6EA==
+	b=au/LS+woopleU2FAVa5yjjdcVjBVEpTGiuTL9aEWPB0AiYX+Vuc5yLPXxasFdRJajJIF
+	 ICDHcP/zBOFtzHk4bRmkjkqL+gFIaCpn3H0T/wmgD9hT5+FJVKlBSxdVYGQVuoaE5Rqv7
+	 9UWCMSmTwAjO46ePDRrWnK4MUwYLvryPEyTc/UpIcHcHoG1DqYEAGk9CSLwej5hwq1f/4
+	 dz7n0D6hBhJRZ6N9CQdEiKFo3+tDTdmiEpwXiSVckOOiIsv0iWxbVuMkwuiW7B5c5lgwC
+	 0UT0JZ0fUdVlAOmIFNWl/A0a3KCQzVyx9S9IylX3UUeK6juD2UTOCS0Wr9hhPSJr+Qg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796288658;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=0vjKiOOzCQaAeaTAhL8OYytDUZ/zGB36SW85G2eUoK8=;
-	b=CsnHccj+GHP9W7Bt3aIIhY8oy8y5ASw8iWjVhbQE0GSalicLGejTQdeO9enKRqhNRiBX
-	 Eb3WU/2hnL1U2ipS8axqX2KuQ2+x4DyQVftJMX5GNg4CuhQeEMlU1y6uPqaffR/mWf1Nv
-	 ZG9C4WVv4fmSdF9H9sOpVj9eN30UyFL8Uve/UXJK6hLEKUq3YV3xGmyT8Per4VX4v92uG
-	 xsAE8iwoj15JUYtlYhcsJsaHF2O1SKghRGw848YzwwtneM4vhSFcbVBPFe6E+Lz28cD/o
-	 dUVXulgge30wZT8FvdqdJc81JvAs6MIN6qQG3/LKx+tlrR+tEIyaN1WCBEaAYW10+GA==
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ReSKIQyD4kd6aveHBLUUpUYt/ehQrycWq3lZUB4WYMQ=;
+	b=m+hgBSeTRGcedDbXQTDyfP83J+JZURojdBm2w7iCBr9TX/xRcA6z13i4j/39drydxLh0
+	 kdAOh9B/sTRhpWFFH0+RYuuE7v9n6f/6x6LU7ylNBXb20JP3DCGwXN020Aj7bELVLWY02
+	 YPOOnDlOVbyeifNbYrYnncmp6Blj2N6vlPv5gVN2GmW33iaAtfeWaT0SvaZupXKp4xZiZ
+	 Cmuwuu1dP+RlbXHIMVxQ2F3NBFGbZJyTcX+1pvlQZnV4epV7PzcQNCAgVEgI6sSeevBQr
+	 LNRjqlBrcZkH2TMu8/7mddfLqL93jIC221Ac7ZJ+E03f2MMzN6VE2Z1QG7VcQKlFwkg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2096D1F00893;
+	by smtp.kernel.org (Postfix) with ESMTPS id ABD511F00923;
 	Thu,  3 Dec 2026 09:04:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796288658;
-	bh=0vjKiOOzCQaAeaTAhL8OYytDUZ/zGB36SW85G2eUoK8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=YikSjoLhfTJophXmusYwa31f13M9SSIkcDfOVsqocHFgnOAt/8xTzasoeVVcfABBO
-	 6CDcILszxt6Wu8yBnsuqeZlIN24o394alAEYWckQXKakevPbMR7Qfk6i7nCfMzZLN+
-	 2TX1Zi+Mwu6qU9nDFuFwopoNUqvncPmaYZxuejM0dDMaGP8BcaMHmbpB3QupKDoFgo
-	 GDnhv8jzo0F+hvOhhU/YKnBCnLs9WVbE1JZ9wx1mEIsyfy/tRWiuryLnLUPiWqDL60
-	 MtnA9gsSB8DCtd7JrgmC005jsTZXm7wcS1ckpIMXhkuWdcHzAxkbXuZSpYJKz2zpRW
-	 sc4AP8YXGdB8g==
+	bh=ReSKIQyD4kd6aveHBLUUpUYt/ehQrycWq3lZUB4WYMQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=elVTaDCpHGiFrLKkF4PuHqPMAReyECHbuhfD9RheYT1ywWSZIG326cszZZr3dmPxY
+	 srtRwtEgzoCzPEL7WoH3CQaboqQEaKfE8Dy73Jv5g2B3VLT5Vk5E1RyGMwesUOZo9O
+	 RUm1zPVioG8cpT4N/y1/yK3PtTf/oIPWskSaKbajwsqKWbmw4ZFe8vSUJ1Hl1AOHAm
+	 PmRIjg1S12HG2M4EV9SSiCUNTSiWvYCk64XcJAeWSaJNTqMr/1xeRHEI4/I0IzEioN
+	 JlcLYUFo00XJ1JI6xuFfnIvRQxtRgCzR7rqe5lQooHKZHE0uIaqdD/xnQ9d0LRmeWq
+	 +B3Z/auhtRQPg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 904AA4F898;
-	Thu,  3 Dec 2026 09:04:16 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3860F4F8A3;
+	Thu,  3 Dec 2026 09:04:17 +0000 (UTC)
 From: Ivan Pfarher via B4 Relay <devnull+ipfarher.gmail.com@kernel.org>
-Subject: [PATCH v2 0/4] ARM: dts: allwinner: orangepi-zero-plus2: Fix
- Bluetooth and USB gadget
-Date: Thu, 03 Dec 2026 10:04:14 +0100
-Message-Id: <20261203-orangepi-zero-plus2-fixes-v2-0-286df6b782f4@gmail.com>
+Date: Thu, 03 Dec 2026 10:04:18 +0100
+Subject: [PATCH v2 4/4] ARM: dts: allwinner: orangepi-zero-plus2: Add
+ AP6212 Bluetooth
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -85,11 +84,9 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAI4wEWsC/42NQQ6CMBBFr0Jm7Zh2EsS68h6EBZYpTAKUtNqoh
- LtbOIHL93/e/ytEDsIRbsUKgZNE8XMGOhVgh3buGaXLDKToojUp9GFPF8EvB4/L+IqETt4c0VD
- Hylj9KF0J2V8CH0XW6ybzIPHpw+e4SnpP/1lNGhWy7SpD+mocVfd+amU8Wz9Bs23bD4UL5ijCA
- AAA
+Message-Id: <20261203-orangepi-zero-plus2-fixes-v2-4-286df6b782f4@gmail.com>
+References: <20261203-orangepi-zero-plus2-fixes-v2-0-286df6b782f4@gmail.com>
+In-Reply-To: <20261203-orangepi-zero-plus2-fixes-v2-0-286df6b782f4@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
  Jernej Skrabec <jernej.skrabec@gmail.com>, 
@@ -98,81 +95,105 @@ Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
  Ivan Pfarher <ipfarher@gmail.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796288655; l=3336;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796288655; l=3306;
  i=ipfarher@gmail.com; s=20261120; h=from:subject:message-id;
- bh=wumvV2luISlz5eoEWMGoiXYv4NYPyJuNDFKlhQFX8wc=;
- b=SRUcZayJ2GWgR2Zdw5ueSHC6PqPT6dZ/EYY4oj1FM2p7syrl35zSD4nOBVPz5xH+6JXDwEtUu
- fwGGaHj6ix0AzFlVqHAEQUV+cmbBjT50nk6yPn9m91J2PtSQ119Fmgy
+ bh=2Y6sD/OD+xEH27pxgQeNTucmmxSxKR6w/Q0GX5oauYY=;
+ b=xKJ4kxdSXqeLkYDfnn8AAJABCce+n9hDcS73BNPIqMPmZ7gT6d1aEhX/sfpsnFuKLOTGC8vNd
+ eMwHOtJDyo3BsYbtqYp3zlaYo6z/xpsMJWS51+VYMgjYJKYukuvoZnD
 X-Developer-Key: i=ipfarher@gmail.com; a=ed25519;
  pk=3DMYyz/xl+KRAx2TNGJpheG+5QUm7lqHhKXFqVu2TmY=
 X-Endpoint-Received: by B4 Relay for ipfarher@gmail.com/20261120 with
  auth_id=1582
 X-Original-From: Ivan Pfarher <ipfarher@gmail.com>
 Reply-To: ipfarher@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On the Orange Pi Zero Plus2, neither the Bluetooth part of the AP6212
-module nor the micro USB port in peripheral mode work with the current
-device trees. The board exists with an H3 and with an H5; it is the same
-board, only the SoC differs. The H5 fixes from v1 have been applied
-(bfa27cff7430, 4fb04f870eb6 in sunxi/dt-for-7.5). This series does the
-same for the H3 version, moves the common parts to a shared dtsi and
-then adds Bluetooth there:
+From: Ivan Pfarher <ipfarher@gmail.com>
 
-1.   H3: the AP6212 needs the RTC 32.768 kHz clock (osc32k-out) as LPO.
-     It is not referenced, so it gets disabled as unused, and the BT ROM
-     then answers nothing but HCI_Reset.
-2.   H3: EHCI0/OHCI0 share USB PHY 0 with the MUSB controller; when they
-     register, the USB core switches the PHY to host mode, so the
-     peripheral-only micro USB port never enumerates as a gadget.
-3.   Move the common parts to sunxi-orangepi-zero-plus2.dtsi. No
-     functional change.
-4.   Describe the Bluetooth controller on UART1 (BT_RST_N on PA10,
-     BT_WAKE on PA20, BT_HOST_WAKE on PL2), so hci_bcm can power it,
-     load its firmware and use it at 1.5 Mbaud.
+UART1 is connected to the Bluetooth part of the AP6212 module, but the
+controller itself is not described, so nothing powers it up and the
+kernel never registers it.
 
-Testing: the H5 version was tested running Linux 6.6.160 with the same
-DT content: Bluetooth comes up with firmware loaded, runtime-suspends
-when idle and wakes up for scans, and the g_cdc gadget enumerates on a
-PC. The H3 version was not tested on hardware. Against sunxi/dt-for-7.5
-the series is build-tested only: dtc gives no warnings and dt-validate
-reports nothing for both DTBs.
+Add it as a serdev child of UART1 in the shared board dtsi, so both
+the H3 and the H5 version get it; UART1 was so far only enabled for
+the H5 version. Per the board schematic, BT_RST_N
+(BT_REG_ON) is connected to PA10, BT_WAKE (net AP-WAKE-BT) to PA20 and
+BT_HOST_WAKE (net BT-WAKE-AP) to PL2, which is used as the host-wakeup
+interrupt. The controller uses the same RTC LPO clock as the WiFi part.
 
-The issues were found and the patches drafted with the help of an AI
-coding assistant (Claude by Anthropic), which also ran the diagnostics
-on the board (raw HCI commands over the UART, GPIO and clock
-experiments, USB PHY state). I reviewed and tested the changes.
+Tested on the H5 version of the board running Linux 6.6.160 with this
+change applied: hci_bcm powers the controller, loads
+brcm/BCM43430A1.hcd, switches the UART to 1.5 Mbaud and the adapter
+works with BlueZ:
 
-Changes in v2:
-- Rebased on sunxi/dt-for-7.5; dropped the H5 LPO and USB fixes, which
-  were applied from v1.
-- Describe the BT_WAKE (PA20) and BT_HOST_WAKE (PL2) lines from the
-  schematic, as suggested in review; tested runtime suspend and
-  wake-up on the board.
-- The H3 and H5 versions are the same board, as pointed out in review:
-  add the LPO and USB fixes for the H3 version too (patches 1-2), move
-  the common parts to a shared dtsi (patch 3), and add Bluetooth there
-  (patch 4) instead of to the H5 file.
-- Drop the MMC aliases patch: sunxi does not use MMC aliases; root
-  devices should be given by UUID or PARTUUID.
-- Link to v1: https://lore.kernel.org/r/20261120-orangepi-zero-plus2-fixes-v1-0-ecd792189f27@gmail.com
+  Bluetooth: hci0: BCM43430A1 'brcm/BCM43430A1.hcd' Patch
+  Bluetooth: hci0: BCM43438A1 26MHz AP6212A1_CL1 BT4.0 OTP-BD-0034
 
+With the wake-up lines the controller runtime-suspends when idle (PA20
+deasserted) and resumes for scans, and the host_wake interrupt on PL2
+fires on controller activity. Classic inquiry and LE scans find nearby
+devices both from the suspended state and with runtime PM disabled.
+Not tested on the H3 version. Build-tested only against current
+mainline.
+
+This problem was investigated, and the patch drafted, in an interactive
+session with an AI coding assistant (Claude by Anthropic). The submitter
+reviewed the change and ran the tests described above.
+
+Signed-off-by: Ivan Pfarher <ipfarher@gmail.com>
 ---
-Ivan Pfarher (4):
-      ARM: dts: allwinner: orangepi-zero-plus2: Add LPO clock for AP6212
-      ARM: dts: allwinner: orangepi-zero-plus2: Fix USB peripheral mode
-      ARM: dts: allwinner: orangepi-zero-plus2: Share common board parts
-      ARM: dts: allwinner: orangepi-zero-plus2: Add AP6212 Bluetooth
+ .../dts/allwinner/sunxi-orangepi-zero-plus2.dtsi    | 21 +++++++++++++++++++++
+ .../dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts |  6 ------
+ 2 files changed, 21 insertions(+), 6 deletions(-)
 
- .../dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts | 127 +-----------------
- .../dts/allwinner/sunxi-orangepi-zero-plus2.dtsi   | 147 +++++++++++++++++++++
- .../allwinner/sun50i-h5-orangepi-zero-plus2.dts    | 125 +-----------------
- 3 files changed, 149 insertions(+), 250 deletions(-)
----
-base-commit: 7b78b5603bb6fa10848aa607d4298c7558765b1f
-change-id: 20261120-orangepi-zero-plus2-fixes-92de09c1b5f5
+diff --git a/arch/arm/boot/dts/allwinner/sunxi-orangepi-zero-plus2.dtsi b/arch/arm/boot/dts/allwinner/sunxi-orangepi-zero-plus2.dtsi
+index 763aaffaf..d468e188b 100644
+--- a/arch/arm/boot/dts/allwinner/sunxi-orangepi-zero-plus2.dtsi
++++ b/arch/arm/boot/dts/allwinner/sunxi-orangepi-zero-plus2.dtsi
+@@ -110,6 +110,27 @@
+ 	status = "okay";
+ };
+ 
++&uart1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
++	uart-has-rtscts;
++	status = "okay";
++
++	bluetooth {
++		compatible = "brcm,bcm43438-bt";
++		max-speed = <1500000>;
++		clocks = <&rtc CLK_OSC32K_FANOUT>;
++		clock-names = "lpo";
++		vbat-supply = <&reg_vcc3v3>;
++		vddio-supply = <&reg_vcc3v3>;
++		shutdown-gpios = <&pio 0 10 GPIO_ACTIVE_HIGH>; /* PA10 */
++		device-wakeup-gpios = <&pio 0 20 GPIO_ACTIVE_HIGH>; /* PA20 */
++		interrupt-parent = <&r_pio>;
++		interrupts = <0 2 IRQ_TYPE_EDGE_RISING>; /* PL2 */
++		interrupt-names = "host-wakeup";
++	};
++};
++
+ &usb_otg {
+ 	/*
+ 	 * According to schematics CN1 MicroUSB port can be used to take
+diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts b/arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts
+index 10463ee6c..8c3425616 100644
+--- a/arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts
++++ b/arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts
+@@ -14,9 +14,3 @@
+ &mmc0 {
+ 	disable-wp;
+ };
+-
+-&uart1 {
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+-	status = "okay";
+-};
 
-Best regards,
 -- 
-Ivan Pfarher <ipfarher@gmail.com>
+2.43.0
 
 
