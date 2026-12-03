@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305813;
-	b=OLxmYRH0MFSszA/CPjrZtQSH1bFcINb4M+iMqqyVo30BIbtIjpfJrH+DklXpDZgWQCrp
-	 x7QOl88fKjsathzr15Bu3nq2uHRRmIjgLA1gr9+ClOpWqgmb26OU37l4mYYLvbydnzceH
-	 uthW2TpQbHZU4C54vYv98yl5WTbYONDYgFiDKe7e2N1OO5/EPrsuD8RYez5rybsX6/JAU
-	 oREG9UlzXU1qwYvYa/qiF5F3HoiFo681/M48QQ9Gkyy9fhhGyKjl5hF7+/Rcpu2HWNtUW
-	 5NgPw+htTG0LeDdVSNKBtDoocrbYSnXKMdflxgudPnmFkUKbNqISBwTV9qblp5BPFEg==
+	t=1796305972;
+	b=X1FFrS+mMih85eM/VothAfrdw+BzFU71nP1s9/p5BCWEebnLMtykAI5geDPtNtP37DCg
+	 LXOS4i7JWFmR42qyxVsNXhA/Cwy3yFIEEGsHR5e4HZop3uH0gbntyr/Nbz7koKIW1Ufpn
+	 jIEZgQAVSXH6ebiaIB7SzRCe4kTEWPSj0fXGntfacZocKENHjp8QzzqHzjmPT/zMdO4fI
+	 kc+hdaBVlYe2H0i0mUFdmNjNjnuxUgx7QvZVLTYsE5Q7tKC3RgQ2Uvm/w/Pso7ltUxb85
+	 bi7kcswCFHkrH502CPhGmmRcrPUJXO92kyvi5BpW2jt8FYcTndZmB4lFieIvT4AesOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305813;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=DsUXcDsSy3cp1igH3vSD2pL2xcP9J6eLVaM1lQ2nzYk=;
-	b=rGpR6IST29LoX+mPEwGnlom8rkhc2BqyczbZm8cFFKM5W/mSpTM/SeKb3svXZ7NpGmBk
-	 0a3fTqdMGomqeVb4j5DjZbZ/eWmMLrtQ29yJ48pjBiJ1+LKRrBzRSIpUFirnzgP9lp+dG
-	 G5XcKp7ci4b7lfwP+TuAJbzzs17wStuKuZUsZIVjMudXC7OOfK+JRNKlPXMiMpPMiRXzA
-	 QPCh7vkqltwXyQczQlq6jcokZI5kkwoRnYWD0efb6WrT5rVXz+GKgO9NQ9llkkMpvY73v
-	 nFm2tjg1l7Voij1MBa2ZPLbc1qn+K1Tl/8ttTL5zO9T0db4A5o/WWhsZoxeWR65eKpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305972;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=2PjFr70K5g8FX3zQEOIFU4GBxcBrTxpT627EwK4D1H8=;
+	b=Dk/HZP52g68zjtdAtofFnxGfAcXTZPbfmnQytKX9MTpR7SSWzCBPdMCtk7fvuhrh70b+
+	 odKH1ao/p1/OBDbxQUJg+wlVDZP0BsqB/vFQjsedCeeStbMSRHJ4gEouBPBTQ85Uu+DYA
+	 kapvTu2sfiODs8ub5P8xpzOEQtv/rCRb6MLSV4SLSNi2YWmYJQqqHXiB7SHjqUE8gGhWG
+	 rYKf7cOeMDuT47XtjYBqxTIgUgLs1VzFl9MSAfGtooC8DQ1eOLcM1jcKBZKzPEawh7aH6
+	 VCuL49G7PcCusyuWEu7pcIYIND7wG1QyspLi7yaWyV0zXpXIrk32DGKyTaGt4Rdq6ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXlzvuXV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNeXx1Eb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4524C606A330
-	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 13:50:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD1F9606A32C;
+	Thu,  3 Dec 2026 13:52:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXlzvuXV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E69BE1F00896
-	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 13:50:12 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNeXx1Eb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 206F81F00898;
+	Thu,  3 Dec 2026 13:52:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305812;
-	bh=DsUXcDsSy3cp1igH3vSD2pL2xcP9J6eLVaM1lQ2nzYk=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=aXlzvuXV7Iv2gMZlwdah+HLIfCx3aWwOcHf89Ynwp9lNPSk1fKv6LC+CdXq6R6wXm
-	 sWynP4hlx2DNX2JRNNguavTf4iRUzdkQmPJ5hC4a8U2Gl2xA2ghDXQGiIjWbX7GiSk
-	 5e4/v6r49yEeDD480Oyyi1vTaC/g/hKKo4ioOmOda7BmDNTce9Oce9y1aTYwwEsWh8
-	 mVQbLEF2mEQ529WQK6clf0lxNsVk/RErHOWamMviM0a0AmTjoz0Xc/GaqukL+Vkx8P
-	 b7RnTVnZcN4T4FKe+Bm2gYRImezZ1vm2WWO05HzCxVnh5hS08FNBcq+gY7XCnl0xq5
-	 vBkE/0zVn8DZA==
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3afecb19877so6182001fa.2
-        for <linux-sunxi@lists.linux.dev>; Thu, 03 Dec 2026 05:50:12 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErENSO7diMahMetfZI2dlEVPsdk/6imHBo3ugzsxcXuPlTelDLrj1c91qezhM0qq9FEP+CEFk0aYT0LnHQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+z5RBqeECFCQ+swNVftrF6m6zl+4kWT0W6Y9yvvcyFxH/FygKH
-	u1hx7j4nQogHG52BLLp15eRdN6s2swqGunyZTGlPKxX+mBDkwznCYw3tfFiss/bwjorsAo+L2vG
-	T5VEAcE+pm4od6NG377hgcujU0Y000Y4=
-X-Received: by 2002:a05:651c:991:b0:3ae:25c8:dc80 with SMTP id
- 38308e7fff4ca-3ae7f9e0d68mr131543791fa.14.1796305811427; Thu, 03 Dec 2026
- 05:50:11 -0800 (PST)
+	s=k20260515; t=1796305972;
+	bh=2PjFr70K5g8FX3zQEOIFU4GBxcBrTxpT627EwK4D1H8=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=XNeXx1EbXVW//mGUdCOi1hppR0Bd1KTFtzaSvcezOoMzzgNVFsg7wz+866ZoEkFFV
+	 0oZanbYcYE6Hiz/WVSfFKU9zvHG/tIchpqQs/1nrmmCjaVWV9vU2AHwXykjiP+vNBt
+	 c4h258HfrUtMAsDXs1ZDiYO0qcDeD5AJj/bJNEpry81nSn9RFzh0rTHpWRwmeshLy7
+	 ziJ0mr80Ujb1WnjYeTf7IjHMpeBbSI8dIBcwPVY8sFvjB7HFbD25okC2g3sjF5XJIr
+	 uf+WPK+g5SJ8pa02gOkkU+/37YzVC4AHGfV4WCa/pJckemwQE9EHz+ZNexuxH/ROx+
+	 ycjN++ZjdB2Fg==
+From: Chen-Yu Tsai <wens@kernel.org>
+To: jernej.skrabec@gmail.com, samuel@sholland.org, 
+ Tim Douglas <me@timdoug.com>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev
+In-Reply-To: <20261201025741.74939-1-me@timdoug.com>
+References: <20261201025741.74939-1-me@timdoug.com>
+Subject: Re: [PATCH] ARM: dts: sun8i: a33: Add the Cortex-A7 PMU
+Message-Id: <179630597089.296772.11586749523783079461.b4-ty@kernel.org>
+Date: Thu, 03 Dec 2026 21:52:50 +0800
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,40 +60,26 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1796286447.git.lee@kernel.org> <3de6323c3365658d81976170b9ea1460d9033f39.1796286447.git.lee@kernel.org>
-In-Reply-To: <3de6323c3365658d81976170b9ea1460d9033f39.1796286447.git.lee@kernel.org>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Thu, 3 Dec 2026 22:49:59 +0900
-X-Gmail-Original-Message-ID: <CAGb2v66811iCcVvaZHQQohBj7O4djyeZUkwH4DTwYC34GoB0Dw@mail.gmail.com>
-X-Gm-Features: Aa3M54oPOpeb7RtINRoUbH2xoGlDrHJgob7WfEMziYOa02wEpy2VLMiX4c96U1g
-Message-ID: <CAGb2v66811iCcVvaZHQQohBj7O4djyeZUkwH4DTwYC34GoB0Dw@mail.gmail.com>
-Subject: Re: [PATCH 08/10] mailbox: sun6i-msgbox: Synchronise IRQ during
- channel shutdown
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Jassi Brar <jassisinghbrar@gmail.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Samuel Holland <samuel@sholland.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.14.2
 
-On Thu, Dec 3, 2026 at 5:28=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
->
-> sun6i_msgbox_shutdown() disables the channel receive interrupt and
-> immediately flushes the receive FIFO and returns to mbox_free_channel()
-> without waiting for an already-executing sun6i_msgbox_irq() on another
-> CPU.  Both contexts can concurrently read MSG_DATA_REG(n) and underflow
-> the FIFO, and the ISR can invoke mbox_chan_received_data() after the
-> client is torn down.
->
-> Call synchronize_irq(mbox->irq) after disabling the channel receive
-> interrupt and before flushing the FIFO.
->
-> Fixes: 25831c44b0b7 ("mailbox: sun6i-msgbox: Add a new mailbox driver")
-> Closes: https://sashiko.dev/#/bug/linux-bdac10dc-aab3-41b2-a13a-eb012e1fd=
-2f9
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+On Mon, 30 Nov 2026 21:57:41 -0500, Tim Douglas wrote:
+> Add the Cortex-A7 PMU with one interrupt per core, GIC SPI 120-123.
+> These match the arm-pmu IRQ resource (152-155) in the vendor 3.4 kernel
+> and the PMU node in sun8i-h3.dtsi.
+> 
+> Tested on a Miyoo A30 (R16) with perf stat.
+> 
+> 
+> [...]
 
-Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
+Applied to sunxi/dt-for-7.5 in sunxi, thanks!
+
+[1/1] ARM: dts: sun8i: a33: Add the Cortex-A7 PMU
+      https://git.kernel.org/sunxi/linux/c/75daf142cf8a
+
+Best regards,
+-- 
+Chen-Yu Tsai <wens@kernel.org>
+
