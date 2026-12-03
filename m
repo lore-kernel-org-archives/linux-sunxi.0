@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796305972;
-	b=X1FFrS+mMih85eM/VothAfrdw+BzFU71nP1s9/p5BCWEebnLMtykAI5geDPtNtP37DCg
-	 LXOS4i7JWFmR42qyxVsNXhA/Cwy3yFIEEGsHR5e4HZop3uH0gbntyr/Nbz7koKIW1Ufpn
-	 jIEZgQAVSXH6ebiaIB7SzRCe4kTEWPSj0fXGntfacZocKENHjp8QzzqHzjmPT/zMdO4fI
-	 kc+hdaBVlYe2H0i0mUFdmNjNjnuxUgx7QvZVLTYsE5Q7tKC3RgQ2Uvm/w/Pso7ltUxb85
-	 bi7kcswCFHkrH502CPhGmmRcrPUJXO92kyvi5BpW2jt8FYcTndZmB4lFieIvT4AesOA==
+	t=1796306289;
+	b=ac0xZqRndCnViW6qjsUBWe304aO2n7YjYmFjMuyEVfbRGSWfp5qF2uN5WMam8nYgw9KX
+	 v1TvFoGD7AHoiUXnh0/ge9zMgcpdrv9xZU5s8XtcHaOaj2fiCkNIXEikj+fIJsIowKnmj
+	 PC5zbtfuJOGvLEjh5wn+SqBOqe7yx9ku7GpBrzTtg5wUTQfpkGzjb7Ye2T002LeqVGFOC
+	 83f1rCf060p/GIyU8nLWwS9f7TGBKqFgxJ8M0iC0ASxb16ja5xpAct/QHogb2UEYMDwuk
+	 wu0Gh8kg6Ungkr73CihhTcYsmCAXhmgBBKiLGhkn3iGFC4ZWa57G2Upk3ZZ/ct2bToA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796305972;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=2PjFr70K5g8FX3zQEOIFU4GBxcBrTxpT627EwK4D1H8=;
-	b=Dk/HZP52g68zjtdAtofFnxGfAcXTZPbfmnQytKX9MTpR7SSWzCBPdMCtk7fvuhrh70b+
-	 odKH1ao/p1/OBDbxQUJg+wlVDZP0BsqB/vFQjsedCeeStbMSRHJ4gEouBPBTQ85Uu+DYA
-	 kapvTu2sfiODs8ub5P8xpzOEQtv/rCRb6MLSV4SLSNi2YWmYJQqqHXiB7SHjqUE8gGhWG
-	 rYKf7cOeMDuT47XtjYBqxTIgUgLs1VzFl9MSAfGtooC8DQ1eOLcM1jcKBZKzPEawh7aH6
-	 VCuL49G7PcCusyuWEu7pcIYIND7wG1QyspLi7yaWyV0zXpXIrk32DGKyTaGt4Rdq6ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796306289;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gl++RR2K3R+VbYoVvJvOMg7/zRMgpNjSrkU/x8sSgtc=;
+	b=bKbGCh4FTFgR9v0GbfzznI0+HdDj4GKHZZ13smdR57x2eAYMUFJoySvxVy2XVVqmZ1fC
+	 06zoZfFwCvbg/eL+VZkIVS9v1iZnr7DC8wEA6e70qBr3278QAlzi9YFat7zJu8fAP376+
+	 xTVuqOAZ2HfurDYWaOzWf9jgw93XwdmhdHUOnEn8GC5lRiVY6sV4E0a7Bbd260XT1wM/F
+	 STaX8Bj3eaH0G643zH1jVMt6yeZfrwis2AHmWaNp7DVhQ269HOLP47RCKffJdg01dQz43
+	 8dG4ISElWyvccIstWbYS4wK6IMHgnNTe5AAszMX4Fu5bK4VH8qi+K8mnDKUVjM4kaIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNeXx1Eb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDXJOp+8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD1F9606A32C;
-	Thu,  3 Dec 2026 13:52:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15D46606A333
+	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 13:58:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNeXx1Eb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 206F81F00898;
-	Thu,  3 Dec 2026 13:52:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDXJOp+8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC0B61F0089A
+	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 13:58:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796305972;
-	bh=2PjFr70K5g8FX3zQEOIFU4GBxcBrTxpT627EwK4D1H8=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=XNeXx1EbXVW//mGUdCOi1hppR0Bd1KTFtzaSvcezOoMzzgNVFsg7wz+866ZoEkFFV
-	 0oZanbYcYE6Hiz/WVSfFKU9zvHG/tIchpqQs/1nrmmCjaVWV9vU2AHwXykjiP+vNBt
-	 c4h258HfrUtMAsDXs1ZDiYO0qcDeD5AJj/bJNEpry81nSn9RFzh0rTHpWRwmeshLy7
-	 ziJ0mr80Ujb1WnjYeTf7IjHMpeBbSI8dIBcwPVY8sFvjB7HFbD25okC2g3sjF5XJIr
-	 uf+WPK+g5SJ8pa02gOkkU+/37YzVC4AHGfV4WCa/pJckemwQE9EHz+ZNexuxH/ROx+
-	 ycjN++ZjdB2Fg==
-From: Chen-Yu Tsai <wens@kernel.org>
-To: jernej.skrabec@gmail.com, samuel@sholland.org, 
- Tim Douglas <me@timdoug.com>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev
-In-Reply-To: <20261201025741.74939-1-me@timdoug.com>
-References: <20261201025741.74939-1-me@timdoug.com>
-Subject: Re: [PATCH] ARM: dts: sun8i: a33: Add the Cortex-A7 PMU
-Message-Id: <179630597089.296772.11586749523783079461.b4-ty@kernel.org>
-Date: Thu, 03 Dec 2026 21:52:50 +0800
+	s=k20260515; t=1796306288;
+	bh=gl++RR2K3R+VbYoVvJvOMg7/zRMgpNjSrkU/x8sSgtc=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=gDXJOp+8TmZ463RNTIJIBX7YUq3KtEkWZPPqRCHIvRmNZrPL56LLHVue/Th8HaZbk
+	 x5VhBhiNvzed6XeA5vAJU+RQdcvEBhOrNA+jVhLPW6noPhEKxYFGuNbASEyvRWSh8+
+	 VTJYEWnvyzr+SLf/tenmlhnWhVIEmNFZcyMkNuTjptFCVLcJ4u9fa0y0Mk4VYjnSDZ
+	 MELc92l/PAy6U28+Pz/lIoJKeZNcQEtWTh8rddnijAEfIRtQIQN959rbnhU8SxIopd
+	 90ni+hoRhbxiZDxfsHt/1K5EkcU7sDW5mDTlXohodL8Cp0vXyjBaURCpmgm+ltPTW8
+	 U40ZE3HNZswPw==
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3ae6a0ffb55so141690331fa.2
+        for <linux-sunxi@lists.linux.dev>; Thu, 03 Dec 2026 05:58:08 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG0vVJOBW+ZPseevBKyPmhZfEkCcr5qWC4jTaJ9iM04N9dWtS2W8lHEL0BQcVfGUjm2P7woWe93nX3vQw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/rAfGYNrBFqHmkwjyVblMtMe1sSGjvKhjgiEVkjmmVH6xByybM
+	EnyWh1zD9hNVVxabb7I7knPzFaGGgKJhHHVg23hjBYhaGS8+z47S2v2/2lk93YHc6QViM4TYWiJ
+	FMOEuzJdcwl1rKa2u/t2OfUTCbYYCHDs=
+X-Received: by 2002:a05:6512:1107:b0:5bf:c17e:a63a with SMTP id
+ 2adb3069b0e04-5c1bc7fb7a7mr11971840e87.28.1796306287107; Thu, 03 Dec 2026
+ 05:58:07 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -60,26 +59,80 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.14.2
+References: <20261001022415.913959-1-iuncuim@gmail.com> <20261001022415.913959-4-iuncuim@gmail.com>
+In-Reply-To: <20261001022415.913959-4-iuncuim@gmail.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Thu, 3 Dec 2026 22:57:55 +0900
+X-Gmail-Original-Message-ID: <CAGb2v67XbFm4AbxLouQ4YBuq-XJe_1cYgEpQgRMTHHS0cDZGSg@mail.gmail.com>
+X-Gm-Features: Aa3M54p9vnyQ1KIRoo01iV-VUUn9m0duFydJGk7vFvNOXYSPRBSFYQMQwLfsdHI
+Message-ID: <CAGb2v67XbFm4AbxLouQ4YBuq-XJe_1cYgEpQgRMTHHS0cDZGSg@mail.gmail.com>
+Subject: Re: [PATCH v2 3/4] arm64: dts: allwinner: sun55i-a523: add I2C0 and
+ I2C1 pin groups
+To: Mikhail Kalashnikov <iuncuim@gmail.com>
+Cc: Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Andre Przywara <andre.przywara@arm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 30 Nov 2026 21:57:41 -0500, Tim Douglas wrote:
-> Add the Cortex-A7 PMU with one interrupt per core, GIC SPI 120-123.
-> These match the arm-pmu IRQ resource (152-155) in the vendor 3.4 kernel
-> and the PMU node in sun8i-h3.dtsi.
-> 
-> Tested on a Miyoo A30 (R16) with perf stat.
-> 
-> 
-> [...]
+On Thu, Oct 1, 2026 at 11:24=E2=80=AFAM Mikhail Kalashnikov <iuncuim@gmail.=
+com> wrote:
+>
+> Add the pin groups for the I2C0 (PH0/PH1) and I2C1 (PH2/PH3) controllers
+> that used on some A523 boards.
+>
+> Assisted-by: OpenCode:DeepSeek-V4.1-Flash
+> Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+> Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
+> ---
+>  arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi | 18 ++++++++++++++++++
+>  1 file changed, 18 insertions(+)
+>
+> diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/=
+boot/dts/allwinner/sun55i-a523.dtsi
+> index 85ef492ff..0ec5d19f7 100644
+> --- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+> +++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+> @@ -147,6 +147,24 @@ pio: pinctrl@2000000 {
+>                         interrupt-controller;
+>                         #interrupt-cells =3D <3>;
+>
+> +                       /omit-if-no-ref/
+> +                       i2c0_pins: i2c0-pins {
+> +                               pins =3D "PH0", "PH1";
+> +                               function =3D "i2c0";
+> +                               allwinner,pinmux =3D <2>;
 
-Applied to sunxi/dt-for-7.5 in sunxi, thanks!
+> +                               drive-strength =3D <10>;
+> +                               bias-pull-up;
 
-[1/1] ARM: dts: sun8i: a33: Add the Cortex-A7 PMU
-      https://git.kernel.org/sunxi/linux/c/75daf142cf8a
+Drive strength and pull-ups are board level properties. One board might
+have external pull-ups and thus don't need or want the internal ones.
 
-Best regards,
--- 
-Chen-Yu Tsai <wens@kernel.org>
+Please move these two properties to the board level.
 
+> +                       };
+> +
+> +                       /omit-if-no-ref/
+> +                       i2c1_pins: i2c1-pins {
+> +                               pins =3D "PH2", "PH3";
+> +                               function =3D "i2c1";
+> +                               allwinner,pinmux =3D <2>;
+> +                               drive-strength =3D <10>;
+> +                               bias-pull-up;
+
+Same here.
+
+
+ChenYu
+
+> +                       };
+> +
+>                         /omit-if-no-ref/
+>                         i2s2_pi_pins: i2s2-pi-pins {
+>                                 pins =3D "PI2", "PI3", "PI4", "PI5";
+> --
+> 2.55.0
+>
