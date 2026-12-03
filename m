@@ -1,49 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313544;
-	b=MMiKICvsBaIQKD0ByNPrlWUxKCsP7GpWf4BPuHd0XxWPSy20lTcVzL3IHakX5FzqdoP2
-	 uHHMzQtj7OQ9tvNLYlmLtv1lB8oPWhko7Ncu3CG8OzXkQ7ZDvNSdh+zv8d+8nLwIQF2K3
-	 r7Twh0vVv1WR5/vm6L+J7wsfH0hxrwteAMZFK9Gcxi24qIzZHLAZCHxQe4tynVJfyOvl4
-	 1BuLsQSm7Hy8kxjyH2bLg2u1/cHocGOEucdS7L0efA/Th0YBe/6wnBSjXagWN2ywlFrQm
-	 9U6aFaa7e8sNkBUiRI+LvAkTzkJ1mlP5+rZp70Ly8g2RYwhgsK+rl5xcTV8nbZlF6kA==
+	t=1796315096;
+	b=fcEg1cUmcOk3hBf9efJ2qyexes2bcEAJ7oU+IDik2naDHdQdkal/IDv60CaR0LGsaTzH
+	 VjQS/H8VtEn3a9biQ3QEzpqKXTXT1/R2c7s4xdVVL8OzZQYSyKuKPMJTB64XVlJwUvD/z
+	 kWIMMbPhJ3PeZWw01dXnKoB5kKbdkK/XM6WxikCMMxhQeiPCwdXSbQIndyg75sthoyugW
+	 dHcE+O/4Bzrb0akrF2jU3xC/PLT2jQcBrUiWjnDrTy8oI9XwQUG8eXBq0lDJAIdUTuEba
+	 kujPAkPkt7zRnyu6VzY/f3PGQlSvKFumi6bdHWslzYkkWKWk9jPuAYx4IzmThd/RjlA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313544;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=77qCDvzQ4+32n4FI+YA66PMAUhT7x2dkE14Vh1MozsI=;
-	b=hvBjsFSl+27SjGnCpmiGr9gUjJaTJMDvmev8tAmVK4XG619xQ49PYMZjPsWs+u84hGNG
-	 FgwzkciMhQ9sJ0LjMWBGQMwsS2QNAXryF2oaRPPp5wLq/C+BDJJcDOJWq70eRm4FJ0iO9
-	 o75Uugw3JECtny2ggFK4hdHDSi5nJLvJJLUgpqssIGKMp3YVM719AuccFiAEiTC4K1UhS
-	 6jU+bLeoe50eI+62ZoC7pwu9b1yNr7FVfsuYp6ZV61dw7kn69B8KtZRv2xf+re0ivNMYb
-	 xJAYpDQ/xv6u8pTQYZ0Q88HTiU0Vm/J02J49ITTagFY1cBs7dRqBslu893S40jrjvDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796315096;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pExQHCQ9zm8xNjEsInn2Tf6EeMHXpl1f+VbOX1ZboW0=;
+	b=hEXxNbSFn9jkvEwvVcVELUEKudxyQtzDedIDTmyZs06OVhziuyhxwgsuwoyeSPTx3WjE
+	 Du4uJ64IeEt1sdEbtS+BizSEfD3foOZiIH7babmYk27Es5x+2hi/CuQSHEnvtybvL3Jtt
+	 4bAU1UkSTKZehw1oGs3rU3IIU++Arb+NYDhnK3z6/e2lO6QslAMe+A2VUwSeHJVY27cd0
+	 MBWxezWzz5aXnOW3rTHQ1lN6mvx5S26z6l39XqVjYHtRSpQM7GAZVVgLIHwrijyLC9n/a
+	 B4ON5Re8f55d1YwmgxTtlgFuvJTuLr7Fy1NAtMhrkbpT/BKUxZ83j4bvs6677OvKu6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SOCHI8LN;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 64CE4606A32D
-	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 15:59:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64CE4606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WZFqZBas;
+	arc=none smtp.remote-ip=209.85.221.182
+Received: from mail-vk1-f182.google.com (mail-vk1-f182.google.com [209.85.221.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE33606A32C
+	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 16:24:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EE33606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SOCHI8LN
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E24AE1477;
-	Thu,  3 Dec 2026 07:58:59 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 86F693F99C;
-	Thu,  3 Dec 2026 07:58:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796313542; bh=YK1wS9tQaVF2cAVCPoDryvY5pGg+7J24l3plDfQXV1I=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=SOCHI8LNyIyMDAX9gF9sJhmonvFJf8mU7VsKROo9Hq2M1Ufafnw9AexDDj8c09BxP
-	 AiIZTmZGRnl065RUp5AP5jWWWRYSXfmNGNAqqqyBiYRrh6Pcwe97PxuVB/cbN5l40M
-	 stdm0C+in+mEJWnb0sT7PUtRmISvaoGcYV0Ogbw0=
-Message-ID: <143a6606-266c-4778-ae21-4289054d2e40@arm.com>
-Date: Thu, 3 Dec 2026 16:58:58 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WZFqZBas
+Received: by mail-vk1-f182.google.com with SMTP id 71dfb90a1353d-5edf97136aaso8528896e0c.2
+        for <linux-sunxi@lists.linux.dev>; Thu, 03 Dec 2026 08:24:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796315094; x=1796919894; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pExQHCQ9zm8xNjEsInn2Tf6EeMHXpl1f+VbOX1ZboW0=;
+        b=WZFqZBast0eChytQ9xWT4/VlTD2DaRZjQqMpo0NqozQijn7bm379oz5Y4GpSoyFfiO
+         7ru/Bvtpdlp9ynXf+T+F5bINljB5beqm3s+8BZV9fylHE+PVgpEvqmNM93dRiXf7gYwj
+         yY+ZzGGIHQMCVuCoK3Xv+aTKqiHH/mcDV51sD/5JHlE68iGoJ3qT1rBCCkytjLwQKVcJ
+         idIbS6rGCLT1nHmTPKYyN/9N5q0GirLH8nGxZkWk8hnU8ezCr2GLbWQe26h4DO+6Tefv
+         ePJJFZQgdKsEp4Me7cNyBSZsaxNad/+CL6PFnvlfqamPaidBm/LdKuF93xfX9hqeIkm0
+         R8XA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796315094; x=1796919894;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pExQHCQ9zm8xNjEsInn2Tf6EeMHXpl1f+VbOX1ZboW0=;
+        b=aWk8KfOMC1zBBFBN5mSPuge/B0eTPpTTkkpBPS6q8wxIdQcqWOjP+t5+KaK8MuDa3W
+         G04uCUGTGPgI/SNK8ONDzrfV+Mjdsl12ri1rev/t3nnypPIeN2pLtUesqADbGULytOv2
+         15J88PVszarggxbCUifeK+OedLT3Ur+VPqqx3vawQv2GjvWPaAk+XjZlcNi3muvcFsDQ
+         p3re5mD9F0ySx+taMvsKZ9egkW/O/1WrRcmsOLC8jbQ8hKInxi0/Qtbcsv5hpbzJSFZ8
+         +TheYQX34M84r4X6KsNa6N+EYdNUuoFo+gJ7ve6FH1T8HLfk0nysQKUaM0gkdW4JrI9t
+         TDKg==
+X-Forwarded-Encrypted: i=1; AL+hErHXBF/E2fRQiMxpSdR4CFBDPZ4RhO2Z+0CfW3DjMrFiVcOmFp5D7UV3JdrMAdRAiofqv6IZxerthSYm1w==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+GWJh+7HCH1QcALZY/e/xOQDUKuqIRnQ44hmi8KzlqnxIP3cEv
+	MEzKXzi8Z5UKnAoAquUOerLg+7IXPxfHfIWGrvuin146e3WnA1acyLhl
+X-Gm-Gg: AZFdTZdfA8XZqGi8KQ3lmBs99+ML1ZylN8uJ9YLCO0DW5Ais7Y8ulD41g27LD2NP6FQ
+	myKvFSPFYpBN3T2RPF10UH/fyGm5U7YGlOdm3kI2OVIJRwx0aGfhct7nKLcVx1xm4lf0WZbzEGI
+	8AhjvrNBKB9nlrCAPQWrL96xfYOBQwo8segF694oNCtrmthbjNHtHlWKBbr3y1by++Fj8cYvNv5
+	lM4raG+cP3GRGxcOh7pwZQ4OdbdS+sPahlh+i9y+XZfUOhcx67hV920FhnGYYBqxnG1VIYNT/4b
+	l/eeQ2zU1ZJF+L8mccgCWDy0CJyvowki4yQ60SzEmbCPhxbuGRW207BRDbHq+4sfIlVwvthiZCK
+	WimakaNkMVKbNWfvF6gBidXL+Ks29KVdTmLXMW+ubOleca7uKTM8nKLmedBvHsFlTsq7nGfO5ye
+	I+C9ojZtnepWijxbKMiHA2t5SccOjDqCzNlW+0KZ6MeClEqhjooREATFgQI+gO28qCpSiOBc9rA
+	Rv3Sf7qaspZjbDWpO9xCUPKhh8ZiuGKxuNxZhwtHv/Gf5tYn9N31n8iaFv9E/pqWWLPhmcY66zI
+	L6V/cGrjmewHPAd6NVltm78KZlo5Pgn2sdufO0RSdB63G2oGf6DPOMV3KtpnjjjR1qOpue/h9gc
+	JAyYO
+X-Received: by 2002:a05:6122:3b84:b0:5c9:a60b:e5a6 with SMTP id 71dfb90a1353d-5ee8af7690fmr31390313e0c.17.1796315094269;
+        Thu, 03 Dec 2026 08:24:54 -0800 (PST)
+Received: from AMD.home.internal (dhcp-9-244-10-60.gobrightspeed.net. [9.244.10.60])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5eff2c9b4c5sm10286939e0c.10.2026.12.03.08.24.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 08:24:53 -0800 (PST)
+From: Enzo Adriano <enzo.adriano.code@gmail.com>
+To: andre.przywara@arm.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org
+Cc: Maxime Ripard <mripard@kernel.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Junhui Liu <junhui.liu@pigmoral.tech>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Pablo Mazzini <pmazzini@gmail.com>,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+	Alexander Sverdlin <alex@sverdlin.org>,
+	Jun Yan <jerrysteve1101@gmail.com>,
+	Lukas Schmid <lukas.schmid@netcube.li>,
+	Cristian Filipescu <filipescu.cristian@gmail.com>,
+	Norman Herms <dockseed@proton.me>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH v7 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7 support
+Date: Thu,  3 Dec 2026 11:24:50 -0500
+Message-ID: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -53,312 +115,89 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
-To: wens@kernel.org, Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- jernej.skrabec@gmail.com, samuel@sholland.org,
- Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>,
- Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>,
- Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
- Alexander Sverdlin <alex@sverdlin.org>, Jun Yan <jerrysteve1101@gmail.com>,
- Lukas Schmid <lukas.schmid@netcube.li>,
- Cristian Filipescu <filipescu.cristian@gmail.com>,
- Norman Herms <dockseed@proton.me>
-References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com>
- <20261126-a733-cubie-a7s-dt-v6-5@gmail.com>
- <CAGb2v667t-rGNaJJP5vS=EPryjOQ08nJ+XWpu3jjsODv+p26Eg@mail.gmail.com>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <CAGb2v667t-rGNaJJP5vS=EPryjOQ08nJ+XWpu3jjsODv+p26Eg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Hi Chen-Yu,
+Add the common Allwinner A733 device tree and initial Radxa Cubie A7A,
+A7S and A7Z support. V7 collects the v6 review, including the LPDDR5
+VDD2L (ELDO1) range, the eMMC PC0/PC1 pins and the DTS coding style.
 
-thanks for devoting some of your precious time on this!
+Base: sunxi/for-next (e100b2aed274024be7608900fafdc59a386edb3e).
+V6: https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
 
-On 12/3/26 16:30, Chen-Yu Tsai wrote:
-> On Fri, Nov 27, 2026 at 5:36 AM Enzo Adriano
-> <enzo.adriano.code@gmail.com> wrote:
->>
->> From: Andre Przywara <andre.przywara@arm.com>
->>
->> The Radxa Cubie A7A is a single board computer using the Allwinner A733
->> SoC. It features:
->>    - Allwinner A733 SoC (6*Arm Cortex-A55 + 2*Arm Cortex-A76)
->>    - Imagination BXM-4-64 MC1 GPU and 3 TOPS NPU
->>    - 2-16 GiB LPDDR5 DRAM
->>    - AXP318W PMIC
->>    - eMMC and UFS socket
->>    - single lane PCIe 3.0 via FPC connector
->>    - microSD card slot
->>    - bootable SPI NOR flash
->>    - HDMI 2.0 and MIPI-DSI connector
->>    - MIPI-CSI camera connector
->>    - GBit Ethernet socket, with optional POE support
->>    - unknown Bluetooth and WiFi
->>    - USB-C 2.0 OTG port (also primary power supply)
->>    - USB-A 3.1 host port
->>    - 3* USB-A 2.0 host ports (via hub)
->>    - 40 pin GPIO connector
->>
->> Add initial support for the peripherals we have DT bindings for so far,
->> including UART, PMIC, SD card, some EEPROM and an external RTC chip.
->> The PMIC rails assignment has been determined by the schematic.
->>
->> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
->> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
->> ---
->> Changes since the DT series v5:
->> - Add Andre's posted Cubie A7A board patch. It now gets its R-I2C1
->>    pin group from the common DTSI. The board DTS is identical to the
->>    posted version. The Makefile context includes the A7Z entry.
->>
->> Link: https://lore.kernel.org/r/20261126172253.1097838-3-andre.przywara@arm.com
->>
->>   arch/arm64/boot/dts/allwinner/Makefile        |   1 +
->>   .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 385 ++++++++++++++++++
->>   2 files changed, 386 insertions(+)
->>   create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
->>
->> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts/allwinner/Makefile
->> index 62fab1d727d0..cdeb966031ee 100644
->> --- a/arch/arm64/boot/dts/allwinner/Makefile
->> +++ b/arch/arm64/boot/dts/allwinner/Makefile
->> @@ -69,5 +69,6 @@ dtb-$(CONFIG_ARCH_SUNXI) += sun55i-a527-cubie-a5e.dtb
->>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-h728-x96qpro+.dtb
->>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-avaota-a1.dtb
->>   dtb-$(CONFIG_ARCH_SUNXI) += sun55i-t527-orangepi-4a.dtb
->> +dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7a.dtb
->>   dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7s.dtb
->>   dtb-$(CONFIG_ARCH_SUNXI) += sun60i-a733-cubie-a7z.dtb
->> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
->> new file mode 100644
->> index 000000000000..9017cadf6c6a
->> --- /dev/null
->> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
->> @@ -0,0 +1,385 @@
->> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
->> +/*
->> + * Copyright (c) 2026 Arm Ltd.
->> + */
->> +
->> +/dts-v1/;
->> +
->> +#include "sun60i-a733.dtsi"
->> +
->> +#include <dt-bindings/gpio/gpio.h>
->> +#include <dt-bindings/leds/common.h>
->> +
->> +/ {
->> +       model = "Radxa Cubie A7A";
->> +       compatible = "radxa,cubie-a7a", "allwinner,sun60i-a733";
->> +
->> +       aliases {
->> +               serial0 = &uart0;
->> +       };
->> +
->> +       chosen {
->> +               stdout-path = "serial0:115200n8";
->> +       };
->> +
->> +       leds {
->> +               compatible = "gpio-leds";
->> +
->> +               power-led {
->> +                       function = LED_FUNCTION_POWER;
->> +                       color = <LED_COLOR_ID_GREEN>;
->> +                       /*
->> +                        * The LED is connected between VCC and GND, so it
->> +                        * turns on as soon as the board gets power. But a
->> +                        * transistor allows to pull down the anode to GND,
->> +                        * so the LED can be turned off.
->> +                        */
->> +                       gpios = <&pio 9 26 GPIO_ACTIVE_LOW>; /* PJ26 */
->> +                       default-state = "on";
->> +               };
->> +
->> +               status-led {
->> +                       function = LED_FUNCTION_STATUS;
->> +                       color = <LED_COLOR_ID_BLUE>;
->> +                       gpios = <&pio 9 27 GPIO_ACTIVE_HIGH>; /* PJ27 */
->> +               };
->> +       };
->> +
->> +       osc32k: osc32k-clk {
-> 
-> Name needs to be changed to match the current expected pattern, and
-> then the node moved accordingly.
+Schema check: arm/sunxi.yaml and all three DTBs with arm64 defconfig
+and W=2 CHECK_DTBS=y. The three schema prerequisites, in apply order:
 
-Sure, Enzo did this already (at least the rename).
+  AXP318W PMIC v9, 3/5
+  https://lore.kernel.org/r/20261127-axp318-regulator-v9-3-986b68f3c4a0@baylibre.com
+  Pinctrl IRQ-bank v4, 2/3
+  https://lore.kernel.org/r/20261203024338.13729-3-pmazzini@gmail.com
+  A733 UART binding v3
+  https://lore.kernel.org/r/20261201105034.19895-1-vinicius.eduardo.pedrosa@gmail.com
 
-> 
->> +               compatible = "fixed-clock";
->> +               #clock-cells = <0>;
->> +               clock-frequency = <32768>;
->> +       };
->> +
->> +       /* discrete SY8089A DC/DC step-down regulator */
->> +       reg_vcc2v4: regulator-2v4 {
->> +               compatible = "regulator-fixed";
->> +               regulator-name = "ldo-input";
->> +               regulator-min-microvolt = <2400000>;
->> +               regulator-max-microvolt = <2400000>;
->> +               regulator-always-on;
-> 
-> regulator-always-on on an uncontrollable fixed regulator can be dropped.
-> 
->> +               vin-supply = <&reg_vcc5v>;
->> +       };
->> +
->> +       /* board wide 5V supply from the USB-C connector */
->> +       reg_vcc5v: regulator-5v {
->> +               compatible = "regulator-fixed";
->> +               regulator-name = "vcc-5v";
->> +               regulator-min-microvolt = <5000000>;
->> +               regulator-max-microvolt = <5000000>;
->> +               regulator-always-on;
-> 
-> Same here.
-> 
-> [...]
-> 
->> +&mmc0 {
->> +       bus-width = <4>;
->> +       cap-sd-highspeed;
->> +       cap-mmc-highspeed;
->> +       cap-sdio-irq;
-> 
-> No SDIO.
-> 
->> +       cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>;   /* PF6 */
->> +       disable-wp;
->> +       vmmc-supply = <&reg_swout2>;
->> +       status = "okay";
->> +};
->> +
->> +&hosc {
->> +       clock-frequency = <26000000>;
->> +};
-> 
-> References by label should be ordered by the label name. So this goes above
-> &i2c0.
+The A733 CCU support is in the base. The remaining runtime dependencies
+are the full PMIC and IRQ-bank series, the UART driver patches, firmware
+clocks for warm reboot with vendor firmware, and automatic pinctrl
+voltage detection:
 
-Ah yes, this got renamed, and I missed moving it.
+  https://lore.kernel.org/r/20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com
+  https://lore.kernel.org/r/20261203024338.13729-1-pmazzini@gmail.com
+  https://lore.kernel.org/r/cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
+  https://lore.kernel.org/r/20261112-a733-fwclk-v2@gmail.com
+  https://lore.kernel.org/r/20261125-a733-pinctrl-v4@gmail.com
 
->> +
->> +&pio {
->> +       vcc-pb-supply = <&reg_swout2>;  // via VCC-IO
-> 
-> Use C style (/* ... */) comments.
-> 
->> +       vcc-pc-supply = <&reg_cldo5>;
->> +       vcc-pd-supply = <&reg_swout1>;
->> +       vcc-pe-supply = <&reg_bldo1>;
->> +       vcc-pf-supply = <&reg_swout2>;  // via VCC-IO
-> 
-> Same here.
-> 
->> +       vcc-pg-supply = <&reg_aldo1>;
->> +       vcc-ph-supply = <&reg_swout2>;  // via VCC-IO
-> 
-> And here.
+Card-detect interrupts on the A7S also need Vinicius' "pinctrl: sunxi:
+a733: do not switch the mux to read IRQ lines", in pinctrl fixes as
+a256b8c8083e, outside the stated sunxi base.
+https://lore.kernel.org/r/20261110130157.112155-1-vinicius.eduardo.pedrosa@gmail.com
 
-Ack.
+Boot: the v7 DTBs have yet to run on hardware. The DTB changes from v6
+are listed in each patch.
 
-> 
->> +       vcc-pj-supply = <&reg_swout1>;
->> +       vcc-pk-supply = <&reg_aldo1>;
->> +};
->> +
->> +&r_i2c0 {
->> +       pinctrl-names = "default";
->> +       pinctrl-0 = <&r_i2c0_pl_pins>;
->> +       status = "okay";
->> +
->> +       axp318w: pmic@36 {
->> +               compatible = "x-powers,axp318w";
->> +               reg = <0x36>;
-> 
->> +               interrupt-parent = <&nmi_intc>;
->> +               interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
-> 
-> Use interrupts-extended.
+- Norman tested v6 1-3 on A7S with his own firmware. The PMIC rails
+  read back inside the v7 bounds. PMU counting and overflow on all
+  CPUs, MMC reads and write/readback, EEPROM reads, warm reboot and
+  power-off worked. Card hotplug worked with the EINT-mux fix.
+  https://lore.kernel.org/r/z51JFKDjnRGxR5v8f-2sigY7Ih39S9_hQJF-C7-0jwRzGvAZcyniqmAsBFOyj_Vci0JDoXGMbuWcop6uSGRMUon5bqjJFMIjMk9jN8TbaLU=@proton.me
+- Alastair booted the v6 DTSI on an Orange Pi 4 Pro.
+  https://lore.kernel.org/r/20261127112608.2586434-1-alastair@d-silva.org
+- Vinicius tested the v5 DTSI on A7Z v1.11, and Andre tested A7A with
+  the board file in 5/5, as described in the v6 cover.
 
-Will do.
+Still untested: physical rail voltages, EL2 interrupts, ITS/MSI,
+stimulated PMIC/NMI interrupts, suspend, 1.8 V SD signalling, EEPROM
+writes and write protection, the MMC2 eMMC pins, A7Z v1.10 pull-up
+behaviour and A7Z v2.00.
 
-> 
->> +               interrupt-controller;
->> +               #interrupt-cells = <1>;
->> +
-> 
-> Drop the empty line.
+Jernej asked for the board MMC0 supply to come from a Port F regulator
+provided by the pin controller. That needs a pinctrl binding and driver
+first, so v7 still uses SWOUT2.
+https://lore.kernel.org/r/Z0TCXVcTQNqeYPeVJpqj-w@gmail.com
 
-Oh yeah, copy & pasted ...
+Andre Przywara (1):
+  arm64: dts: allwinner: add Radxa Cubie A7A board
 
-> 
->> +               aldo156in-supply = <&reg_vcc5v>;
->> +               aldo234in-supply = <&reg_aldo1>;
->> +               bldoin-supply = <&reg_vcc2v4>;
->> +               cldoin-supply = <&reg_vcc2v4>;
->> +               dldoin-supply = <&reg_vcc5v>;
->> +               eldoin-supply = <&reg_dcdc9>;
->> +               ips-supply = <&reg_vcc5v>;
->> +               vin19-supply = <&reg_vcc5v>;
->> +               vin23-supply = <&reg_vcc5v>;
->> +               vin45-supply = <&reg_vcc5v>;
->> +               vin678-supply = <&reg_vcc5v>;
->> +
->> +               regulators {
->> +                       reg_dcdc1: dcdc1 {
->> +                               /* VCC3V3 on GPIO connector and power LED */
->> +                               regulator-name = "vcc-wifi-hub-pci-gpio-led";
->> +                               regulator-min-microvolt = <3300000>;
->> +                               regulator-max-microvolt = <3300000>;
->> +                               regulator-always-on;
->> +                       };
->> +
->> +                       reg_dcdc2: dcdc2 {
->> +                               regulator-name = "vdd-sys-dram-ve-combo";
->> +                               regulator-min-microvolt = <800000>;
->> +                               regulator-max-microvolt = <800000>;
->> +                               regulator-always-on;
->> +                       };
-> 
-> Child nodes should be in alphabetical order when there are no addresses
-> involved. I know we didn't do this in the past, but the coding style
-> says so. So please fix the order of all the regulator nodes.
+Enzo Adriano (3):
+  dt-bindings: arm: sunxi: document Radxa Cubie A7A, A7S and A7Z
+  arm64: dts: allwinner: add A733 SoC description
+  arm64: dts: allwinner: add Radxa Cubie A7S board
 
-Uh, OK.
+Vinicius Pedrosa (1):
+  arm64: dts: allwinner: add Radxa Cubie A7Z board
 
-> [...]
-> 
->> +                       reg_swout2: swout2 {
->> +                               /* SoC VCC-IO and USB 3.3V supply #2 */
->> +                               regulator-name = "vcc-io-sd-emmc-ph-usb";
-> 
-> [...]
-> 
->> +&r_i2c1 {
->> +       pinctrl-names = "default";
->> +       pinctrl-0 = <&r_i2c1_pl_pins>;
->> +       status = "okay";
->> +
->> +       rtc@51 {
->> +               compatible = "haoyu,hym8563";
->> +               reg = <0x51>;
->> +               #clock-cells = <0>;
->> +               interrupt-parent = <&r_pio>;
->> +               interrupts = <0 3 IRQ_TYPE_EDGE_FALLING>;       /* PL3 */
-> 
-> Should be IRQ_TYPE_LEVEL_LOW. And please switch to interrupts-extended.
+ .../devicetree/bindings/arm/sunxi.yaml        |   8 +
+ arch/arm64/boot/dts/allwinner/Makefile        |   3 +
+ .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 378 ++++++++++
+ .../dts/allwinner/sun60i-a733-cubie-a7s.dts   | 328 +++++++++
+ .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 340 +++++++++
+ .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 671 ++++++++++++++++++
+ 6 files changed, 1728 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
 
-Ah, good point. There are examples with both trigger types in the tree, 
-and I just copied from the wrong one. I just checked the datasheet, the 
-description in there reads like level triggered indeed (write-to-clear).
 
-Thanks,
-Andre
+base-commit: e100b2aed274024be7608900fafdc59a386edb3e
+-- 
+2.53.0
+
