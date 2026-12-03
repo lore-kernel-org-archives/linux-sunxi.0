@@ -1,89 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310515;
-	b=hiCZd+SiBFqIrgsRmp5A/TLmSEWDPdmYPOh1xjAjrc98bZJtYxrujwIQVj0A2YgJgr0v
-	 jNav/ODIQyzsKphYK6yVVpLq64aZXCk90FFG28N+QhzZei40h5MA2yj5z2i0Czz5XJK7O
-	 2e91a6PI3aw2EFarcEpnIZFjxQ+eGq+X/oc9O/n3yqhWjvinNGk4EviNbhLjSS2ES6C30
-	 MHxCAz0mh6j2O0mBJJkpBMhKMSkMcHzKvSYqfHGaH4Y9H2f6gYHkKWDKtm7pRYSmD0Bca
-	 at3DliHqZ53JLzrkCWC1SxF7xRs/6BayQsmQ6sXMPBVtG15UeAD7oyeK1bhSVy2EEZg==
+	t=1796310845;
+	b=rwMJfPDTyFIAXq/ay+gJMqP65mV9NuiVLqhD6lFgolm/0xAgLXamwzVVOPJBbOz/xBUQ
+	 G3Ju4uVbNFXDDeVZS2eZpf2XBkP/LNMvXIwEUDH6FiUJKxWg8AFD5brRfPt5nOeJQkSZr
+	 dZ31iWJXA+CDX/XGXeBUJx2iK7zjEK/j9xNHtV2VQcYRs/EsVp8tPkhcKRO6aDBWBgOBq
+	 bAIpRB0+Ycp2B2bt9nx3AiRdWl+tmkE/FOvXdhE4OgjMGjk7GlzIGQYM6erNaaMCuKNG5
+	 VtBye8P2T8I+krziVl7p3JekwPRzIjE7PMSzDzh8bpm1sM+ycDV76KvloTpIvCXEQyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310515;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nBCZZut6NEJtyIAHdK8MnPE19tpv1rASBocwU2Y+ZVM=;
-	b=uoyGecYBG0mhmjpnF7jw5ncMY8KC1WkR4MXFKEF8QhOVRMeHXZiIhkq/oZANcKK7kvhI
-	 xXjt9xtIDM1jjidg/K2axMX7TvAwBVe7HDTC/V6BFRWZsTlnc9sJaGud1LyVXWMQaJ/u1
-	 mEAmkkyBsAM662nlXmtLdE/hB9i6ue5AxUC0KgmjFCmcZWAq/JIH2rJ3VxDNEAGcb5zM1
-	 itt8iM7dQIps475Ze279vaxeF4i3h5XR4qNV0els8CuvMDhGxS3R4WhDcXzxg8Ta+TjDN
-	 Go0YE207EbcksR/5FWdMqJn/sexLu5dN6DjB10gZ4UHjwr4H5jCsLlTsK0Eb1OoODWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310845;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=XaWA2rlm2RJ5Ed0hp8ls+0jIr4YGHA/qPDPdicAqszE=;
+	b=hktxFelik2TLAtmHhUb9LgjZhL5lDjIGyFNFnvo01a7Iemt3i/6tOIBQXIqaBCJhvapN
+	 V0KDD2COfmm2ZiyEmI4btuGElNTSirkAjrpwdJAmYqQ3ns9j0XU8l5l5Odio3OFXxkVal
+	 Ll5VR2jY5unoGs8iaROyLdOUWTsq6ldiLdr5OPMcLPzodUd/wFVQA/jmIhG6X8CTmv4BS
+	 XRcnl8+NXUGOqjForinYvv+Kf4RoSNBsKcYHWqUCixH4XfRO5wnovuonhF9RbmfGDtWRl
+	 eJYPXM/ME7iFi9sCkYGHgTUyFT0GIrvkBEn8AZeYHC8+/7ua7pQU5sK1sFCRUWiAw7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbpR1a+2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuzNxooQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0139606A32D;
-	Thu,  3 Dec 2026 15:08:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73CE8606A32D
+	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 15:14:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IbpR1a+2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 608D11F0089A;
-	Thu,  3 Dec 2026 15:08:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iuzNxooQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8D51F0089A
+	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 15:14:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796310515;
-	bh=nBCZZut6NEJtyIAHdK8MnPE19tpv1rASBocwU2Y+ZVM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IbpR1a+2jAAUy1PhGCGsWEzIvHUTd8PGp9nSywm20ogxLmTkuKJcz9t5A0FG+N4Td
-	 uPloTjPpEwKu8aoOvq6xKuP/UCfQaQsyN1D4VY4/m6DCrn96fP5I7TgENlh/xSZsX9
-	 nXsl+lbsvNJYaydp3FNyAO7fg4g0vSxBuOCqYcAYcycL2Cafqq/CB5YTeUvk/VtWLD
-	 b7rU9fkYVG0jinRIhMNyC+VhGvtsA16sBqDiES5zVtcNJp4dwAPrAcarFu+d/zqzod
-	 uj387fH+ApsoS27eWRj/W7qbE2LCIdHkefovO1EgXdl/KPwSBt0hjWNPhf76/toDmQ
-	 gEBx8Y/zncZzg==
-Date: Thu, 3 Dec 2026 15:08:33 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>
-Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	David Rientjes <rientjes@google.com>, Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, "Liam R. Howlett" <liam@infradead.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Andrew Ballance <andrewjballance@gmail.com>, 
-	Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, 
-	Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, Robin Murphy <robin.murphy@arm.com>, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	linux-security-module@vger.kernel.org, Richard Weinberger <richard@nod.at>, 
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>, Johannes Berg <johannes@sipsolutions.net>, 
-	Eric Dumazet <edumazet@kernel.org>, maple-tree@lists.infradead.org, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, Jason Xing <kerneljasonxing@gmail.com>, 
-	Willem de Bruijn <willemb@google.com>, Mina Almasry <almasrymina@google.com>, 
-	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
-	Niklas Schnelle <schnelle@linux.ibm.com>, Matthew Rosato <mjrosato@linux.ibm.com>, 
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, iommu@lists.linux.dev, 
-	linux-s390@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-um@lists.infradead.org, 
-	cgroups@vger.kernel.org
-Subject: Re: [PATCH slab/for-next v2 00/14] mm/slab: mandate SLAB_MAY_ACCOUNT
- for __GFP_ACCOUNT allocations to avoid wasting memory for slab metadata
-Message-ID: <axGErSYXcGHW7dTh@thinkstation>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
+	s=k20260515; t=1796310844;
+	bh=XaWA2rlm2RJ5Ed0hp8ls+0jIr4YGHA/qPDPdicAqszE=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=iuzNxooQdMmGxriUM4sRUzrEdfQ+zixM7gx4ciHmyDw7lAsd1oQpyq0HeZkZ8xkOG
+	 gCJtTGBSEeUZr77CHBuMyAlYiGqvL9B9uEbyesseQcCEThzw15SfjGSn4j0gW+ObBu
+	 RblPkqBgpYt1DwSa2vlRFMmfAUnFAthSsWeJT9XLPQvBOkpKXzxpa4EAX6oZzzFy+Q
+	 Io+kfYqDRsWF4iN5WEkWV9hLP3ENdjcl4PmiRFnNsObdQ8yIa414m+IK+08zQy1syj
+	 v3IT0AEdZXNY4UEAu0ljHtEaaSmRDc8VikY9PCgm6/0d4OwVzybQWjM5obwaX511wp
+	 dctdv8XG5Tj4w==
+Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3adfcafaabbso142968001fa.3
+        for <linux-sunxi@lists.linux.dev>; Thu, 03 Dec 2026 07:14:04 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHhTvtofttct0t+SI+wDNbQLpSAGI1c/cQMLj6unFIcO7dQ7vew4n0Ja/BkUhaxY5ZvLUy/9No/gBnwiA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9eeNjA0WMULk2jv+i+uiXl424hrFK911BfTjJLSWCkkZpKAtsf
+	ddigkA0FVWDS42kClPdjYQYhbS9tlkAMZFfXqRXLmMCyVwYIPqP++OnKBCVmqLHKpDv+DJ6s5E9
+	uC39DTDg4oRlAVQTjXVIY7y+W3qU+6tY=
+X-Received: by 2002:a05:651c:2214:b0:3ac:4854:9701 with SMTP id
+ 38308e7fff4ca-3ae7f9da09dmr123673631fa.13.1796310843414; Thu, 03 Dec 2026
+ 07:14:03 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -93,114 +59,118 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
+References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-4@gmail.com>
+In-Reply-To: <20261126-a733-cubie-a7s-dt-v6-4@gmail.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Fri, 4 Dec 2026 00:13:49 +0900
+X-Gmail-Original-Message-ID: <CAGb2v66W29xPZaktoiTCnRoMU1JA0B1L962Z+4zoqjUViY0yHw@mail.gmail.com>
+X-Gm-Features: Aa3M54qet7BYshPoCHeXQPd0203JW05TY8e3c57X4jfHbztj1QRGp-ZJjgZPosk
+Message-ID: <CAGb2v66W29xPZaktoiTCnRoMU1JA0B1L962Z+4zoqjUViY0yHw@mail.gmail.com>
+Subject: Re: [PATCH v6 4/5] arm64: dts: allwinner: add Radxa Cubie A7Z board
+To: Enzo Adriano <enzo.adriano.code@gmail.com>
+Cc: andre.przywara@arm.com, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
+	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, 
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin <alex@sverdlin.org>, 
+	Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid <lukas.schmid@netcube.li>, 
+	Cristian Filipescu <filipescu.cristian@gmail.com>, Norman Herms <dockseed@proton.me>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for the all ACKs and reviews, folks!
-
-I feel this is almost ready for mainline but given that we're already
-reaching -rc6 soon I guess it should target v7.6. I will give it a
-couple of weeks and post v3.
-
--- 
-Cheers,
-Harry / Hyeonggon
-
-On Wed, Nov 25, 2026 at 09:37:01PM +0000, Harry Yoo (Meta) wrote:
-> TL;DR
-> -----
-> 
-> The purpose of this series is to convert existing slab users that
-> specify __GFP_ACCOUNT on allocations to specify SLAB_MAY_ACCOUNT on
-> cache creation, to reduce memory waste for slab metadata with
-> CONFIG_MEMCG=y && CONFIG_MEM_ALLOC_PROFILING=y.
-> 
-> Longer version of the cover letter
-> ----------------------------------
-> 
-> Currently, there are two ways to charge slab objects to memory
-> cgroups: 1) specify SLAB_ACCOUNT during cache creation, or 2) specify
-> __GFP_ACCOUNT on allocation. The latter method made it impossible to
-> assume that certain slab caches are never charged to memory cgroups.
-> 
-> Since commit d4404b0f5b8b ("mm/slab: stop allocating objcg pointers when
-> unnecessary"), slabobj_ext allocates the space for the objcg pointer
-> only for caches with SLAB_MAY_ACCOUNT. However, kmem_cache_create() sets
-> the flag on every cache, because any cache may be used with
-> __GFP_ACCOUNT.
-> 
-> As a result, sizeof(struct obj_cgroup *) bytes are wasted for each
-> unaccounted slab object when both memalloc profiling and memcg are
-> enabled. This is suboptimal when memalloc profiling is used to
-> profile memory allocations on production.
-> 
-> So, let's make memcg charging opt-in and stop wasting memory!
-> 
-> New rule for slab users: a cache must specify SLAB_MAY_ACCOUNT
-> (explicitly or implied by SLAB_ACCOUNT) for its objects to be charged
-> to a memcg. Otherwise __GFP_ACCOUNT is ignored and triggers a warning on
-> debug kernels (CONFIG_DEBUG_VM=y).
-> 
-> The approach is quite straightforward, but converting all caches that
-> may pass __GFP_ACCOUNT without SLAB_ACCOUNT at once is not.
-> As a best-effort approach, I swept the whole tree (with help of an
-> LLM) for paths that pass __GFP_ACCOUNT into slab allocations either
-> directly or indirectly.
-> 
-> While I tried to make sure the sweep is exhaustive, there can be a
-> missing conversion. However that is not a correctness problem:
-> the objects are just no longer charged to memcgs. Patch 13 adds
-> VM_WARN_ON_ONCE in __memcg_slab_post_alloc_hook() to catch such a
-> missing conversion.
-> 
-> Patch 1 allows passing SLAB_MAY_ACCOUNT to kmem_cache_create(),
-> patches 2-12 specify SLAB_MAY_ACCOUNT for the caches found by
-> the sweep, and patch 14 stops setting SLAB_MAY_ACCOUNT on all caches.
-> 
-> Memory savings and testing
-> --------------------------
-> 
-> On an idle x86 VM with both memalloc profiling and memcg enabled,
-> slabobj_ext memory (the alloc_slab_obj_exts entry in /proc/allocinfo)
-> drops from 1,280KB to 910KB (-29%) after boot. The savings are expected
-> to be larger on real workloads, which allocate far more unaccounted slab
-> objects (8 bytes per unaccounted slab object).
-> 
-> Each tested cache was verified with the warning in patch 13:
-> I confirmed that 1) the warning is triggered without the conversion,
-> and 2) specifying SLAB_MAY_ACCOUNT resolves it. However I could not test
-> io-pgtable_armv7s_l2 and sun50i's pt_pool caches due to lack of the
-> hardware and emulation support. So they are compile-tested only.
-> 
->   cache                  tested  environment
->   ---------------------  ------  -----------------------
->   radix_tree_node        yes     x86
->   maple_node             yes     x86
->   buffer_head            yes     x86
->   skbuff_head_cache      yes     x86
->   fanotify_*_event       yes     x86
->   smack_rule             yes     x86
->   io-pgtable_armv7s_l2   no      compile-tested only
->   thread_stack           yes     ppc64le (64K pages)
->   pgd_cache (arm64)      yes     arm64 (64K pages)
->   PGT_CACHE (powerpc)    yes     ppc64le
->   PCI_DMA_*_tables       yes     s390x (zPCI + vfio)
->   hostfs_inode_cache     yes     UML
->   sun50i pt_pool         no      compile-tested only
-> 
-> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+On Fri, Nov 27, 2026 at 5:36=E2=80=AFAM Enzo Adriano
+<enzo.adriano.code@gmail.com> wrote:
+>
+> From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+>
+> Add the device tree for the Radxa Cubie A7Z, an Allwinner A733
+> board with LPDDR4, a microSD slot and a 40-pin header.
+>
+> Enable the UART0 console, AXP318W PMIC on R-I2C0, MMC0, RTC and
+> green user LED, and describe the board regulators and pin bank supplies.
+>
+> The device tree is based on Enzo Adriano's Cubie A7S board description
+> and has been tested on A7Z v1.11 hardware.
+>
+> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+> [enzo: use regulator-ps-output to satisfy the DT schema unit-suffix check=
+]
+> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
 > ---
-> Changes in v2:
-> - Rebased onto the latest slab/for-next.
-> - Collected Acked-by from Jakub and Reviewed-by from Casey. Thanks!
-> - Patch 1
->   - Resolve "sysfs: cannot create duplicate filename" warning by
->     encoding SLAB_MAY_ACCOUNT in create_unique_id() (kernel test robot,
->     Sashiko).
->   - Define SLAB_MAY_ACCOUNT in tools/include/linux/slab.h to fix
->     the build of tools/testing/{radix-tree,vma} (Mike, Sashiko).
-> - Swept the tree again on the new base. No new cache needs
->   SLAB_MAY_ACCOUNT.
-> - Re-tested all the conversions on the new base.
-> - Link to v1: https://patch.msgid.link/20261021-memalloc-prof-dont-waste-slabobj-ext-metadata-v1-0-096800aa3330@kernel.org
+> Changes since the DT series v5:
+> - Bring in the standalone Cubie A7Z v2 patch. Rename the PS supply
+>   node to regulator-ps-output because the -ps suffix is matched as
+>   a picosecond unit by the DT schema. The regulator properties and
+>   connections are unchanged. The hardware report is in the cover.
+>
+> Link: https://lore.kernel.org/r/20261125131435.33190-1-vinicius.eduardo.p=
+edrosa@gmail.com
+>
+>  arch/arm64/boot/dts/allwinner/Makefile        |   1 +
+>  .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 349 ++++++++++++++++++
+>  2 files changed, 350 insertions(+)
+>  create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.d=
+ts
+>
+> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts=
+/allwinner/Makefile
+> index 9d1e740ff19e..62fab1d727d0 100644
+> --- a/arch/arm64/boot/dts/allwinner/Makefile
+> +++ b/arch/arm64/boot/dts/allwinner/Makefile
+> @@ -70,3 +70,4 @@ dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-h728-x96qpro+.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-avaota-a1.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-orangepi-4a.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7s.dtb
+> +dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7z.dtb
+> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/ar=
+ch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+> new file mode 100644
+> index 000000000000..049e6b67c23a
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+> @@ -0,0 +1,349 @@
+
+A couple more.
+
+> +&mmc0 {
+> +       bus-width =3D <4>;
+> +       cap-mmc-highspeed;
+> +       cap-sd-highspeed;
+> +       /* v1.11 has an external 10k pull-up on PF6, v1.10 does not. */
+> +       cd-gpios =3D <&pio 5 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+
+Add /* PF6 */ comment after this for easy reading.
+
+> +       disable-wp;
+> +       vmmc-supply =3D <&reg_swout2>;
+> +       status =3D "okay";
+> +};
+
+[...]
+
+> +                       reg_bldo4: bldo4 {
+> +                               regulator-name =3D "vcc18-codec";
+> +                               regulator-min-microvolt =3D <1800000>;
+> +                               regulator-max-microvolt =3D <1800000>;
+> +                       };
+
+This is unused. vcc18-codec leads nowhere. Drop all the properties
+andthe label and just keep an empty node here.
+> +                       };
+> +
+> +                       reg_bldo5: bldo5 {
+> +                               regulator-name =3D "vcc-pg";
+> +                               regulator-min-microvolt =3D <1800000>;
+> +                               regulator-max-microvolt =3D <1800000>;
+> +                       };
+> +
+> +                       reg_cldo1: cldo1 {
+
+If there is no reference to it, drop the label. Generally don't add
+unused labels.
+
+
+ChenYu
