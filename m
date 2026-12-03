@@ -1,56 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796321033;
-	b=LhP3Q3gNSROqvJrVT66PkY0lJOsLrORJfhNKGm+tkjms/Z1hYeNAf/0d/w1GT2O9onn3
-	 qGuEZ8NV8cILrpz6sY0l6RJSwoMIZqVBEqiLSxwYF/9wV6KnFmBxcimLae89WM2UYSZiA
-	 oz/hGEUvsQgll/9XabCysiQmOMvmH9fdCLBZsPlxJUamvVKe9P9LWIEq3G4qcPF0HqlNY
-	 Nr0PXvM4Qp9rPikdAvccs1g39fHyfK9Qdgw5sfDwoTQWtIKjDcqhXuAAVU47IQol9YOVq
-	 quvHOusjs54c3sQcIgH5l+ArmI2lKuaM5y1n32q9yibH1UGWW06/eKJzb1KzlIdB+/Q==
+	t=1796322664;
+	b=PF6HOzcV02FzIVa2C+1FjRDSyXKsuemU+H64QIIGvCTSrEWVAddxDcM1VcOT7r3V4dwP
+	 2UGr8US6QTe4Whzo+4pUxeBV7uzVICRwinlgCqN3mnJB5VztjwFC/Z0hBbRS5Bk9hKeOC
+	 iV95+qJ5Dk+R0s5ifGXVW+YXDm45IfZbsHP3jZdQuKRBYd2m63QpyyGnZeCrTHDmhtyE7
+	 47c8nvd5htbCs1IgXi4068Oq06U8yZAvzk1BlTUGot0AMzeZg6iYBXk2xyorGRdks8242
+	 Z/9vSy5K1nqgh0higxdsGmfZEjqmOecXQfVb2jXgxOY9V1rb1tnIhpRx9aGQRGXH+xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796321033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322664;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=awJoZ9O0QJs3whnv5Ic4GBl6cjkuH1lzsyamQVD+RHs=;
-	b=WFcTKAoDzSQgnGWlpIve8o2WWacCgktIPo0JjXl/x08SELdl7N1rjSwB/ky8oPCPED54
-	 WVpJ30yOtvle0jb633zMKAi07KsuPIMaixBGa+8s8MTKesX+Wx+mNlccHpIl4x4mSwXDD
-	 58ZKGoP1jkAuwXCUCFp5aHTq8pXCwNPuEIcic4noXLQ78appveJMfoJlv5Tk2MqkZ2nn4
-	 c1iyHNbMDD2W3mORhlbn4VNSlY4KKhdFxtidjQ/Qc1zYZWrC2/9T4pS7SVjLBNqIQtTD2
-	 ez2zHADguUXt/oI4htn3cU+BzMw+VrFogVxWR354Rn3pEtfVvAVOIBRVEgoeiLbdEWg==
+	bh=NZc1P7XMlFUe+IVAe8dH1oU56C4NjvgWDkAzNhgL3Fg=;
+	b=LwMmERFqbNe2ayZ1zUTsUYwBBxiu4xUJ8MzC828FLuU10xpzoU99EOeVzzuUl9GGmKos
+	 RdzzpMgEgfSHJG/ZL2SlGaFuh4WN7/9gQ1/xU+LA72sE+llQqG5Dz+hmduTR5EW/xDIa7
+	 f7tK4xqao00BEzN1HYjSasdci72Rkqmx+yRmttbHahZRPgg3MqfJ6rdrXVZ8+kcsxXvo2
+	 VAJarHmiW1uZWyDXbwE/pkrHNXrRzJrWYPIXHyNPv1K/VVqOiNQJnRB4xY4ZTU0WW4CD+
+	 p19srv2D357A5t2gd+eywJ0beB+9F8or5ndqebZx3kjIVOhAVvNi+DZTdQ7TxRYx6ZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJmM48Td;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="oAjMPy6/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83731606A33C;
-	Thu,  3 Dec 2026 18:03:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88C13606A322;
+	Thu,  3 Dec 2026 18:31:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJmM48Td
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8A4B1F000C1;
-	Thu,  3 Dec 2026 18:03:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oAjMPy6/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D6151F000C1;
+	Thu,  3 Dec 2026 18:31:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796321033;
-	bh=awJoZ9O0QJs3whnv5Ic4GBl6cjkuH1lzsyamQVD+RHs=;
+	s=k20260515; t=1796322664;
+	bh=NZc1P7XMlFUe+IVAe8dH1oU56C4NjvgWDkAzNhgL3Fg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NJmM48TdgS2i6s8722YVvTDaYshX0yu9vfTcMOsOdTYtzdjy9J/2M9xcZ5WjMGbB0
-	 ziYz9XWJOAN0idFGj/KpNRcqyMDsTiY3dWVtwmz/8GrCkEE37yi8wS+BsueflRVYxm
-	 BcZcF/9bcPvtUDW35VJlYAR379wpI4eC1xpnhTWgioSjq2hy8W5EP65HQ7flRqIYLS
-	 IBkwWuWRKNkS7EGbi2vm2DRV2UPWybZpk5V+AX8zPluiSvTy9xJeI5Oi+gm7o+HI/b
-	 GNq7mwmWuanT7cnXtS/yo3Rjez+VGiLM7NBwDS4YKouV3kBSdA6OtJLOafz5qSLy+E
-	 6G9M1zGSGaJjg==
-Message-ID: <sashiko-outbox-248333@kernel.org>
+	b=oAjMPy6/WTlL8GmYGGYWNvH1aQytRb986n6RrWs0ko4ZJUuwelzNDj+kfAp48r8+G
+	 AXeg02LdOTyKy1h2FY1v5+UR/Np1GhRyVLpEmVwJH928Kw8hmLIZdR05nSjTrWEzCw
+	 QjvfRHvVil6ILgK/d6gI9b2n7iB2Wb1fiN1Uv786Bh63HpcZ98Hve9nyw7sKvhXY43
+	 DozH8K/vppapcQBSseziCbE4X1kgcGRDLxZxRF3CfqVpz07eyT90E+8uzBdyTxyNCp
+	 A+wlaaeJKV4XJjKv/a/YTgeDeHIVbaNV8wlgjeitp3NRSY6NNuSdypCYJy/rvfPp1r
+	 ArT31ywHNgmWQ==
+Message-ID: <sashiko-outbox-248393@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 4/5] arm64: dts: allwinner: add Radxa Cubie A7Z board
+Subject: Re: [PATCH v7 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Enzo Adriano" <enzo.adriano.code@gmail.com>
 Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-a733-cubie-a7s-dt-v7-4@gmail.com>
+In-Reply-To: <20261203-a733-cubie-a7s-dt-v7-5@gmail.com>
 References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
- <20261203-a733-cubie-a7s-dt-v7-4@gmail.com>
+ <20261203-a733-cubie-a7s-dt-v7-5@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 18:03:52 +0000
+Date: Thu, 03 Dec 2026 18:31:03 +0000
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -62,61 +62,29 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [High] arm64: dts: allwinner: undocumented axp318w PMIC breaks
-  dtbs_check and boot
-- [Medium] arm64: dts: allwinner: pio interrupts count mismatches
-  11-item A733 binding
+- [High] arm64: dts: allwinner: missing binding and driver for
+  x-powers,axp318w PMIC
+- [Medium] arm64: dts: allwinner: cubie-a7a dcdc7 max voltage capped at
+  1.10 V
 --
 
-commit ad298953ae3f0bb2c7041b75d56f31578ed245d0
-Author: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+commit d676df2104285190d09fdb2d7c1b8086a0cae5b8
+Author: Andre Przywara <andre.przywara@arm.com>
 
-arm64: dts: allwinner: add Radxa Cubie A7Z board
+arm64: dts: allwinner: add Radxa Cubie A7A board
 
-This commit adds the devicetree for the Radxa Cubie A7Z board using the
-Allwinner A733 SoC and enables UART0, the AXP318W PMIC on R-I2C0, MMC0,
-RTC, and the green user LED.
+This commit adds the initial devicetree for the Radxa Cubie A7A board,
+describing its UART, AXP318W PMIC, microSD slot, EEPROM, and external RTC,
+and adds the DTB to the Allwinner Makefile.
 
-> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/ar=
-ch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts b/ar=
+ch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
 > new file mode 100644
-> index 0000000000000..7db69cb83ddc0
+> index 0000000000000..e1e1db00bada9
 > --- /dev/null
-> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
 
 [ ... ]
-
-> +&pio {
-> +	/* VCC-IO */
-> +	vcc-pb-supply =3D <&reg_swout2>;
-> +	vcc-pc-supply =3D <&reg_cldo5>;
-> +	vcc-pd-supply =3D <&reg_swout1>;
-> +	vcc-pe-supply =3D <&reg_bldo1>;
-> +	/* VCC-IO */
-> +	vcc-pf-supply =3D <&reg_swout2>;
-> +	vcc-pg-supply =3D <&reg_bldo5>;
-> +	/* VCC-IO */
-> +	vcc-ph-supply =3D <&reg_swout2>;
-> +	vcc-pj-supply =3D <&reg_swout1>;
-> +	vcc-pk-supply =3D <&reg_bldo1>;
-> +};
-
-[Severity: Medium]
-Does the included pio node in sun60i-a733.dtsi fail dtbs_check on its
-interrupts property?
-
-Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml
-requires 11 interrupts for allwinner,sun60i-a733-pinctrl to cover the
-unimplemented Port A slot plus PB through PK, as established in commit
-11f25ac56372 ("dt-bindings: pinctrl: sun55i-a523: increase IRQ banks number=
-").
-
-Because pio: pinctrl@2000000 in arch/arm64/boot/dts/allwinner/sun60i-a733.d=
-tsi
-lists only 10 interrupts (matching .irq_banks =3D 10 in
-drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c), make dtbs_check fails on
-sun60i-a733-cubie-a7z.dtb and the interrupt array is shifted by one bank
-relative to the 1..10 register layout expected by sunxi_irq_base_reg().
 
 > +&r_i2c0 {
 > +	pinctrl-names =3D "default";
@@ -129,35 +97,55 @@ relative to the 1..10 register layout expected by sunxi_irq_base_reg().
 > +		interrupts-extended =3D <&nmi_intc 0 IRQ_TYPE_LEVEL_LOW>;
 > +		interrupt-controller;
 > +		#interrupt-cells =3D <1>;
-> +		aldo156in-supply =3D <&reg_ps>;
+> +		aldo156in-supply =3D <&reg_vcc5v>;
 > +		aldo234in-supply =3D <&reg_aldo1>;
-> +		/* v1.10: BLDOIN from SWOUT2 and CLDOIN from PS */
-> +		bldoin-supply =3D <&reg_ldo_input>;
-> +		cldoin-supply =3D <&reg_ldo_input>;
-> +		dldoin-supply =3D <&reg_ps>;
+> +		bldoin-supply =3D <&reg_vcc2v4>;
+> +		cldoin-supply =3D <&reg_vcc2v4>;
+> +		dldoin-supply =3D <&reg_vcc5v>;
 > +		eldoin-supply =3D <&reg_dcdc9>;
-> +		ips-supply =3D <&reg_ps>;
-> +		vin19-supply =3D <&reg_ps>;
-> +		vin23-supply =3D <&reg_ps>;
-> +		vin45-supply =3D <&reg_ps>;
-> +		vin678-supply =3D <&reg_ps>;
+> +		ips-supply =3D <&reg_vcc5v>;
+> +		vin19-supply =3D <&reg_vcc5v>;
+> +		vin23-supply =3D <&reg_vcc5v>;
+> +		vin45-supply =3D <&reg_vcc5v>;
+> +		vin678-supply =3D <&reg_vcc5v>;
 
 [Severity: High]
-Does x-powers,axp318w fail dtbs_check and leave uart0, mmc0, and led-0
-stuck in probe deferral?
+Does x-powers,axp318w have an in-tree DT binding and driver yet?
 
-Documentation/devicetree/bindings/mfd/x-powers,axp152.yaml does not define
-x-powers,axp318w, its aldo156in/aldo234in/vin*-supply properties, or the
-dcdc8, dcdc9, swout1, and swout2 regulator subnodes, so make dtbs_check
-fails on sun60i-a733-cubie-a7z.dtb.
+Documentation/devicetree/bindings/mfd/x-powers,axp152.yaml does not document
+x-powers,axp318w, its supply properties (such as aldo156in-supply and
+vin19-supply), or regulator subnodes like dcdc8, dcdc9, swout1, and swout2,
+so make dtbs_check fails on pmic@36.
 
-drivers/mfd/axp20x-i2c.c also has no match entry for x-powers,axp318w, so
-pmic@36 never binds and none of its regulators register.  Because pio
-wires vcc-pb-supply and vcc-pf-supply to reg_swout2 and r_pio wires
-vcc-pm-supply to reg_aldo1, sunxi_pmx_request() -> regulator_get() ->
-of_regulator_dev_lookup() returns -EPROBE_DEFER permanently, preventing
-the serial console, microSD slot, and user LED from probing.
+drivers/mfd/axp20x-i2c.c also does not match x-powers,axp318w, so none of
+the PMIC regulators register.  Because pio bank supplies and mmc0
+vmmc-supply reference them, of_regulator_dev_lookup() returns -EPROBE_DEFER
+and sunxi_pmx_request() permanently defers uart0, mmc0, and other devices.
+
+[ ... ]
+
+> +			dcdc7 {
+> +				/* Voltage set by DRAM init routine */
+> +				regulator-name =3D "vcc-dram";
+> +				regulator-min-microvolt =3D <1050000>;
+> +				regulator-max-microvolt =3D <1100000>;
+> +				regulator-always-on;
+> +			};
+
+[Severity: Medium]
+Should regulator-max-microvolt on dcdc7 be raised to 1120000 uV to avoid
+clamping the bootloader's LPDDR5 voltage?
+
+When both regulator-min-microvolt and regulator-max-microvolt are specified,
+of_get_regulation_constraints() sets apply_uV =3D true, so
+machine_constraints_voltage() lowers the live rail to max_uV if firmware
+programmed a higher voltage.
+
+In commit "arm64: dts: allwinner: add Radxa Cubie A7S board", dcdc7 is
+widened to 1050000-1120000 uV because Radxa's boot0 programs 1.12 V on
+DCDC7.  If Cubie A7A's boot0 also sets 1.12 V, capping dcdc7 at 1.10 V will
+drop the DRAM rail during PMIC probe and risk memory corruption or hangs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-a733-cubie=
--a7s-dt-v7-0@gmail.com?part=3D4
+-a7s-dt-v7-0@gmail.com?part=3D5
