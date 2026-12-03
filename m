@@ -1,49 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294671;
-	b=EVAIXWz+pe3nCE4tJNgAdJnM0C8jz3sIB9xjBYDC1g0GrgxMANYdvZ4NeJsdTbi8Wo++
-	 KxGMdAWG9KHLMTYrE5AZgm8UzVqjYPmKWvE8GTlVxnwcfnULoX2CmFaV3N7m8LdYafF02
-	 rzwquwmFmX2NNAsHSCQpFV4BIe2oRsVgWyDjgGfVX0rQvw75nbl8urzvRUERRAonBX6gX
-	 +MJck97ggMyaBd/MlNcQxOP0IegSK6dUbZnu6379ciMp7YJEVO6CbZhaBcetAgpvocAh5
-	 pFblxZrHlZhku9dasc+e9LxVmWT6XrSFXW3mTCvrlx1GRCy0IO+LUnpujzdSJrMRK4Q==
+	t=1796294808;
+	b=gh6iwzdrAUgjtZ2wZCe8kxRzdMZbY1Gi5Jp76TfG3fQGqxAeA5IDmM/rh+B4/BAnxq2E
+	 tnwBUf2lGQ4SvfHqjXYfDKONzxOoDGpAL3rg001VTTajAQXcfkwRzOYTip+u/c1iwYq8M
+	 7Haj8KxaAduTdhXBOIHg1HJRRWDFJnn0J8vhjTeSyay2YMwF4JPiOtr10gXbFnFoxKK4r
+	 HSVAudEwMFM1sa/mpLhjxzx+J7otZoIkNN4nss1Fn/u9htug5P3NkfTt2PziCyEnrM+a2
+	 muNun7ZUbOh/eYJZR7+gFrVM8xIg5yOBq6pCoTpNPB3uBMQb2u6EBIWuq0FXWb2/iuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294671;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=dwXkarPhfASMGcFfSHOuqLvy2L+KqebhZAGQ62R1ijU=;
-	b=2qEMo6HKkwiFaZKtDQTnFrbO8FNNyzN1GmdWMyJBcAQp60+pu5xgdgDjjIZxpKZOq2Yy
-	 R9X7qdg/bwDLVmdiCD6ujz+ManvqByLNYFIRk4T1HoxYnQzyLj6JhcVsCL6br5sYFnTts
-	 No9FDPSgmFkV7p2uistguvTZjuXG0nhH05piDxj+svaz0iDqDpX+Ikq6YTc9rwagsQk+h
-	 rnhy6rciCjVPY88TaGVaRMSj8A9708GhEM+JOgJmcRTv73Y3MUQvwMI4WVqds0YUJL5LX
-	 BeuY+3Im/1eU1jcEcZDhGVTmCcwgeAN+a+9dlnAu8mGRTxDudr6zITfbRo2LCJuMNrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294808;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=FXFIt1ZcNiolGFAfGp2fXz1N2/eeEFstnTi03NpC18A=;
+	b=4uuH6w/wUgKLNVL/plH7ynlIS1Kj8K5xyaKQwBY468EBz4ziyRAqBCU2ImnCCNwtMCxk
+	 mDhib44GnkYZiJfJmqPLVELE20r3K1gy4Bi6r0Y/Eweul8EadBZbAAxxOSisAl/FPVjlQ
+	 z874h344RIdzY6AKyiNxE9WqhYPp3qKdTwz2LMpNe2SiYfrUCXnrQPvSreXbmBx6yJAHu
+	 29n9SWFxP5L+TntvpcZaAWm0586kS1kJ1vbCnpaWf75TPzi/MSRS8b94Ke00UVkAH37hj
+	 XUMQ1xokhKwk675GyzgkcDTcDsMOhXadnAN9SX10SSX2SmZl5jOv1HLxK5dq6Ov7v0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qStIbhXF;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BA37C606A338
-	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 10:44:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA37C606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UybTi4ef;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93A3606A32D
+	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 10:46:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D93A3606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qStIbhXF
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D22141477;
-	Thu,  3 Dec 2026 02:44:26 -0800 (PST)
-Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 91DE03FA21;
-	Thu,  3 Dec 2026 02:44:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796294669; bh=yXOS00dy6jZ2ce9aNdIF+lJmHV4nZa1dRhhQn8sgFY0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=qStIbhXFT3vc7n0e6uDdv88lorhsx02iZJrsUirHIH8KSH9/aiUfIYfN8nNzbjdVt
-	 Obc5CLcR2VELdjY176Y/2BFOU840pZzQPr6Br4AtXzyhoecctLthA3drwBoqnEvihC
-	 +oXOAIaX7bYMwLkK8JP8gBsUnU6m8SmvnszJqH2M=
-Message-ID: <6dfbd47d-d676-46d9-bebf-c71d71dd4afe@arm.com>
-Date: Thu, 3 Dec 2026 11:44:20 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UybTi4ef
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id AE0AB4E4185D;
+	Thu,  3 Dec 2026 10:46:45 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 665A660767;
+	Thu,  3 Dec 2026 10:46:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CC87211EA04BD;
+	Thu, 03 Dec 2026 11:46:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796294801; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=FXFIt1ZcNiolGFAfGp2fXz1N2/eeEFstnTi03NpC18A=;
+	b=UybTi4eflF4xsfECjYh6vCkjYLQITA5rta8x3XuKmefafr+0DD8i3a5/1hP5waYHwFfSXB
+	zh7uzunl54rxPvCZPlhu5/GvAMJ0nK0nr56uWH5rqLB8DEbhXHiB19T8b/f7JnOx+E13jx
+	KwWYuOyQS+zAwP1GD/yLI6eQIbP+gJVQUE1/9w88M6IGhkmE5cNJbV6N9l6pGpl4H0qH9b
+	LUpbIkJU2J0EtIGjjYyoWZCEOfVUl/fA+xi/y8MdkamEfi18CXqWNGJI80bI74Q+GkRgus
+	qM+dK7QcFIgUlLQ/NV2+tS+6OtPaNb/iPe8yR2voeFPEnHvVS0Npmn/rzFbPDA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>,  Srinivas Kandagatla <srini@kernel.org>,
+  Tze Yee Ng <tze.yee.ng@altera.com>,  Richard Cochran
+ <richardcochran@gmail.com>,  Jonathan Lemon <jonathan.lemon@gmail.com>,
+  Vadim Fedorenko <vadim.fedorenko@linux.dev>,  Yuqiang Sun
+ <izaiahsun@gmail.com>,  Amit Kumar Mahapatra
+ <amit.kumar-mahapatra@amd.com>,  Luca Ceresoli
+ <luca.ceresoli@bootlin.com>,  Bernhard Frauendienst
+ <kernel@nospam.obeliks.de>,  "Gustavo A. R. Silva"
+ <gustavoars@kernel.org>,  Kees Cook <kees@kernel.org>,
+  linux-hardening@vger.kernel.org,  Arseniy Krasnov
+ <AVKrasnov@sberdevices.ru>,  Boris Brezillon <bbrezillon@kernel.org>,
+  Brian Norris <computersforpeace@gmail.com>,  Jernej Skrabec
+ <jernej.skrabec@gmail.com>,  linux-arm-kernel@lists.infradead.org,
+  linux-sunxi@lists.linux.dev,  Samuel Holland <samuel@sholland.org>,
+  Chen-Yu Tsai <wens@kernel.org>,  David Woodhouse <dwmw2@infradead.org>,
+  Thomas Gleixner <tglx@kernel.org>,  Vitaly Wool <vitalywool@gmail.com>,
+  David Woodhouse <David.Woodhouse@intel.com>,  Russell King
+ <rmk+kernel@arm.linux.org.uk>,  Mike Rapoport <rppt@kernel.org>,
+  Alexandre Torgue <alexandre.torgue@foss.st.com>,  Christophe Kerello
+ <christophe.kerello@st.com>,  Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+  Jason Roberts <jason.e.roberts@intel.com>,  Boris Brezillon
+ <boris.brezillon@collabora.com>,  Michal Simek <michal.simek@amd.com>,
+  Mason Yang <masonccyang@mxic.com.tw>,  Ramuthevar Vadivel Murugan
+ <vadivel.muruganx.ramuthevar@linux.intel.com>,  Lucas Stach
+ <dev@lynxeye.de>,  Dmitry Osipenko <digetx@gmail.com>,  Jonathan Hunter
+ <jonathanh@nvidia.com>,  linux-tegra@vger.kernel.org,  Stefan Agner
+ <stefan@agner.ch>,  Thierry Reding <thierry.reding@kernel.org>,
+  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+  Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
+  linux-mediatek@lists.infradead.org,  Matthias Brugger
+ <matthias.bgg@gmail.com>,  Heiko Stuebner <heiko@sntech.de>,
+  linux-rockchip@lists.infradead.org,  Yifeng Zhao
+ <yifeng.zhao@rock-chips.com>,  Alexandre Belloni
+ <alexandre.belloni@bootlin.com>,  Claudiu Beznea
+ <claudiu.beznea@tuxon.dev>,  Nicolas Ferre <nicolas.ferre@microchip.com>,
+  Keguang Zhang <keguang.zhang@gmail.com>,  linux-mips@vger.kernel.org,
+  Shan-Chun Hung <schung@nuvoton.com>,  Jacky Huang <ychuang3@nuvoton.com>,
+  Fabio Estevam <festevam@gmail.com>,  Frank Li <Frank.Li@nxp.com>,
+  imx@lists.linux.dev,  Pengutronix Kernel Team <kernel@pengutronix.de>,
+  Sascha Hauer <s.hauer@pengutronix.de>,  Han Xu <han.xu@nxp.com>,
+  linux-renesas-soc@vger.kernel.org,  Wolfram Sang
+ <wsa+renesas@sang-engineering.com>,  Jerome Brunet <jbrunet@baylibre.com>,
+  Kevin Hilman <khilman@baylibre.com>,  Liang Yang
+ <liang.yang@amlogic.com>,  linux-amlogic@lists.infradead.org,  Martin
+ Blumenstingl <martin.blumenstingl@googlemail.com>,  Neil Armstrong
+ <neil.armstrong@linaro.org>,  linux-arm-msm@vger.kernel.org,  Manivannan
+ Sadhasivam <mani@kernel.org>,  Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,  Kamal Dasu
+ <kamal.dasu@broadcom.com>,  Piotr Wojtaszczyk
+ <piotr.wojtaszczyk@timesys.com>,  Vladimir Zapolskiy <vz@mleia.com>,
+  Harvey Hunt <harveyhuntnexus@gmail.com>,  Paul Cercueil
+ <paul@crapouillou.net>,  Maxim Levitsky <maximlevitsky@gmail.com>
+Subject: Re: [PATCH v5 00/58] mtd: rawnand: retain chip and controller state
+ across removal
+In-Reply-To: <CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
+	(James Hilliard's message of "Sat, 21 Nov 2026 13:41:14 -0700")
+References: <20261115-submit-rawnand-retained-handle-lifetime-v1-v5-0-cbc49c5c5e74@gmail.com>
+	<87v75tc7i5.fsf@bootlin.com>
+	<CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 03 Dec 2026 11:46:07 +0100
+Message-ID: <878q26k5g0.fsf@bootlin.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -53,120 +127,63 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7
- support
-To: Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>,
- Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>,
- Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
- Alexander Sverdlin <alex@sverdlin.org>, Jun Yan <jerrysteve1101@gmail.com>,
- Lukas Schmid <lukas.schmid@netcube.li>,
- Cristian Filipescu <filipescu.cristian@gmail.com>,
- Norman Herms <dockseed@proton.me>, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, wens@kernel.org, jernej.skrabec@gmail.com,
- samuel@sholland.org
-References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Enzo,
+Hi,
 
-On 11/26/26 21:35, Enzo Adriano wrote:
-> Add the common Allwinner A733 device tree and initial Radxa Cubie A7A,
-> A7S and A7Z support. V6 adds the tested A7A and A7Z board descriptions
-> and their shared pin and binding updates. The A7S ELDO1 voltage range
-> remains open pending Chen-Yu's answer on LPDDR5 VDD2L.
+>> Maybe the problem is MTD refcounting? Maybe the problem is the devm_
+>> orderging? I don't know, I haven't looked in depth at all the
+>> patches. But the current approach is clearly not acceptable.
+>
+> The issue is what the MTD reference owns. The change in [1] defers MTD
+> core cleanup until the last reference is dropped. In raw NAND, though,
+> the mtd_info is embedded in the nand_chip. An MTD reference doesn't
+> keep the driver's allocation containing that chip alive. Reordering
+> devres cleanup can't protect a close that happens after detach.
+>
+> One way to keep the fix in the core would be to give consumers an MTD
+> object whose storage is separate from the chip. At unregister, the core
+> could disconnect that object from the driver and drain operations that
+> already have access to it, much like NVMEM does for provider operations
+> [2]. The driver could then free its private state. Reads and writes on
+> the old file would return -ENODEV, and close would drop the reference
+> without calling the driver. The main change for raw NAND is that it
+> could no longer recover the chip from the consumer's mtd_info by
+> assuming one is embedded in the other.
 
-Can you please send out a v7 with all the fixes that you have so far? We 
-need something up-to-date on the list now, since the deadline for the 
-next merge window is within the next days.
+We already have helpers (nand_to_mtd, mtd_to_nand) doing that, so the
+transition could be rather smooth. But storing the framework device in
+the driver data is very common practice, so there must be another way to
+handle the problem.
 
-Many thanks!
-Andre
+> The other way to free the chip at removal is to keep the current layout
+> and have every consumer drop its MTD pointer at unregister.
 
-> Base: sunxi/for-next (abcb290978fbfddb56fc77171918dd8b8ef3e81b).
-> V5: https://lore.kernel.org/r/20261121-a733-cubie-a7s-dt-v5-0@gmail.com
-> 
-> Schema check: arm/sunxi.yaml and all three DTBs with arm64 defconfig
-> and W=2 CHECK_DTBS=y. The three schema prerequisites, in apply order:
-> 
->    AXP318W PMIC v8, 3/5
->    https://lore.kernel.org/r/20260910-axp318-regulator-v8-3-e906a61a7f3d@baylibre.com
->    Pinctrl IRQ-bank RESEND v3, 2/3
->    https://lore.kernel.org/r/20261124215048.42074-3-pmazzini@gmail.com
->    A733 UART binding v2, 3/4
->    https://lore.kernel.org/r/09f3a181436e6f19317224e583c2fdaa787797d7.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
-> 
-> The A733 CCU support is in the base. The remaining runtime dependencies
-> are the full PMIC, IRQ-bank and UART series, firmware clocks for warm
-> reboot with vendor firmware, and automatic pinctrl voltage detection:
-> 
->    https://lore.kernel.org/r/20260910-axp318-regulator-v8-0-e906a61a7f3d@baylibre.com
->    https://lore.kernel.org/r/20261124215048.42074-1-pmazzini@gmail.com
->    https://lore.kernel.org/r/cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
->    https://lore.kernel.org/r/20261112-a733-fwclk-v2@gmail.com
->    https://lore.kernel.org/r/20261125-a733-pinctrl-v4@gmail.com
-> 
-> The card-detect EINT-mux fix is in pinctrl fixes as a256b8c8083e.
-> It is outside the stated sunxi base.
-> https://lore.kernel.org/r/20261110130157.112155-1-vinicius.eduardo.pedrosa@gmail.com
-> 
-> Boot: the v6 DTBs have yet to run on hardware.
-> 
-> - A7S v5 booted with vendor firmware and the runtime dependencies.
->    Console, PMIC readback, MMC enumeration, LED and EEPROM probe,
->    and warm reboot worked. A follow-up with the EINT-mux fix read
->    a matching 16 MiB MMC prefix at 50 MHz and 3.3 V. An earlier read
->    from a different offset returned an unexplained digest mismatch.
-> - Norman tested A7S v5 with his own firmware and a 2 MiB RAM
->    reservation. He verified PMIC readback, PMU counting and overflow
->    on all CPUs, MMC reads and write/readback, EEPROM reads, visible
->    LEDs, warm reboot and power-off.
->    https://lore.kernel.org/r/CqGMQaDysL6l016qtEM8oOEnYUMKACgmwLUbb0wruVAzPcwiqrz00WCOhTrhkVEaZt1YB3xfucXdEc-ZFi-sCPgn69RNqtW0v4Gn_HjQZXs=@proton.me
-> - Vinicius tested A7Z v1.11 with a local 16 MiB RAM reservation
->    and a subset of the dependencies. Eight CPUs, PMU counting
->    and overflow, PMIC probe, MMC readback and the LED worked. He
->    tested card hotplug on the preceding DTS with the EINT-mux fix.
->    https://lore.kernel.org/r/20261125131435.33190-1-vinicius.eduardo.pedrosa@gmail.com
-> - Andre tested A7A with pinctrl and PMIC patches. MMC and its
->    card-detect IRQ, LEDs and EEPROM reads worked. The external RTC
->    probed and reported an invalid calendar format.
->    https://lore.kernel.org/r/20261126172253.1097838-1-andre.przywara@arm.com
-> 
-> Still untested: physical rail voltages and CPU/cache topology, EL2
-> interrupts, ITS/MSI, stimulated PMIC/NMI interrupts, suspend, 1.8 V
-> SD signalling, A7S card hotplug, EEPROM writes and write protection,
-> A7Z v1.10 pull-up behaviour and A7Z v2.00.
-> 
-> Andre Przywara (1):
->    arm64: dts: allwinner: add Radxa Cubie A7A board
-> 
-> Enzo Adriano (3):
->    dt-bindings: arm: sunxi: document Radxa Cubie A7A, A7S and A7Z
->    arm64: dts: allwinner: add A733 SoC description
->    arm64: dts: allwinner: add Radxa Cubie A7S board
-> 
-> Vinicius Pedrosa (1):
->    arm64: dts: allwinner: add Radxa Cubie A7Z board
-> 
->   .../devicetree/bindings/arm/sunxi.yaml        |  15 +
->   arch/arm64/boot/dts/allwinner/Makefile        |   3 +
->   .../dts/allwinner/sun60i-a733-cubie-a7a.dts   | 385 ++++++++++
->   .../dts/allwinner/sun60i-a733-cubie-a7s.dts   | 333 +++++++++
->   .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 349 +++++++++
->   .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 671 ++++++++++++++++++
->   6 files changed, 1756 insertions(+)
->   create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
->   create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
->   create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
->   create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-> 
-> 
-> base-commit: abcb290978fbfddb56fc77171918dd8b8ef3e81b
+There is already an mtd_unregister* call, so that would be pretty self
+contained.
 
+> That could
+> work for mtdchar, but it would also have to cover in-kernel consumers
+> such as UBI. Fixing the close path alone wouldn't be enough.
+>
+> A shared allocation helper or a per-provider reference, as proposed for
+> SPI NOR [3], would keep the allocation until the last put. That's not a
+> permanent leak, but an idle file could still pin driver-private memory
+> indefinitely.
+
+What's the problem? Isn't that normal behavior? If there is an user,
+there is an user. I don't get why that's a problem.
+
+> Waiting for the last put during removal would instead let
+> the same file block removal indefinitely.
+>
+> Would it make sense to pursue the core-owned MTD object, so an open
+> file can survive removal without keeping any driver-private memory
+> alive?
+
+You can try, but I will definitely discard v1's idea.
+
+Thanks,
+Miqu=C3=A8l
