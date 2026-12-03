@@ -1,57 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796279364;
-	b=W78sGKR8c1lb4vtaS6JebLl9oY5QpTMo0Uk3JHlWrgkcWc4mXY6esWvXwaZiBAmrOIu3
-	 ImG0tq8NYU4zP3JwXegbp2fdLJOjoa509ho94KSseQ3IZqx553J2Bo693MwM/GpMV6lnC
-	 plKhiFaGxgcii0WZwU1T0j/EmhMvfAQ7pEMLIs1FMjO+NEtD4pAyG5fh1uWwvN/vfdvr1
-	 c/2IUCVESsYRGwKNgVWHkK9B4CCc0FxdYFkUzh8UFb7zFLDwNzpaa+GTAtQnxTCcyI3ct
-	 JvYIT+mg5wnAroDTtJ+j5Pp61pEUtJkuYPKxQXCcGG/jbN83yzWI/nZi6dMoW5cn70g==
+	t=1796281308;
+	b=fFEIdjy6ZCEEgEoeBPrrqHPIlNXY8c7E7sNo7Od55vMMWfT6EwdPBzFFfdfdhtDlG2OE
+	 S/fjwrA1vHzxQEg+kicvSPnB9cBa6vlpqQ5rRnO9c7D6vxhL3nwRvAyBV3NNo1SRajOIW
+	 lrLnIyzqDbIi6u08Hf6WGPtJHzW3OM2NFc3MqNfwB63tAjblIacy3OhYUPdq6fW3r4soM
+	 bT7Mzqxr+/kRib33wr0TolsTfMKYokfEW2O8GAK/2Iwybxt7FJBGz82DrrTeLEyV+ZMvV
+	 eC3VFsuzyxo10bQQplTLf1IxKCmfCYGNxfFSZkhXjFrUc9p/GIaLH4TYSw+vOJbAtZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796279364;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=dFDYU29onZTF70edmCFZsY8Lu+g4/gmxnLM6o2i4fK0=;
-	b=PifcW8n602jnwgR0g490GpO8lOojcVA0CWFcTVhjVk4/+FW2EfDB0js7PNoWkTILOUUK
-	 I5J2PcpcgpPUF+hKFiP4mUPhZ3kV8iRrBhp9MTzgZw66mrBfx5sd6nCbrssl3KnJKBMff
-	 GtnvrUS6d+60t9NeiRaeD9IB92HS5rPpKrqrcMq6B7NzhfvyZV7FdYFwC/rsxO5bqZgDP
-	 xTJ7jTwISrFUj8Mg4d2Z/+GfC06b1QFfG96m+Qu4mZ6AlyZpcfaADFWLheSrKVnCpkcNV
-	 5L7uavu0bw20oXu3wNlnHEc+zMYBQWA7cCmLRj8W/h3YA6pk8bpKbRlZvXKnVKfv6eQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281308;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=jQUuJzD/D44TBT20qjYLVKOU+AbfnsZXBap4Zu8TcE8=;
+	b=FXIKFP22PY4guBfeH7za/UCWUFWQAR7NGPZIEhZNstSkbYrUu7eQelwxXzLrGG0EPkyw
+	 dL/QplRpX25f1SC8w34tVISMdpBFetXgadj7IYjQgiIVYLgAIY9XdtO3h6r7g+Wa+iUkG
+	 4wRhF8FOPZu/cPhjfSfZN2jqE4RBmRL4w2O3AQmrBGnTPp2aQIKUTGIkxfC87Lektu8cd
+	 h0KlpxKFyoNm+VSJA1S/fAZ2p3TFpkrAu00Gg7ze187zCZiBo/TfCjCJPhewMov7/GZJa
+	 aDtbvff3kZvYbj3unrtgMJFQqzDMASs0rO4yOGRKHnFqkBL7ZD05FIy5umm+51Vfs7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwJmWElU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="en/6Drz6";
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB297606A322
-	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 06:29:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40FA1606A322
+	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 07:01:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40FA1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bwJmWElU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 415DC1F000C1;
-	Thu,  3 Dec 2026 06:29:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796279364;
-	bh=dFDYU29onZTF70edmCFZsY8Lu+g4/gmxnLM6o2i4fK0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bwJmWElUL+8+OtX0CbJ2DL/JrGIDHWp7lpJ7/xFnX2NOUg9L4t26kNeaFcear9Csg
-	 gwaGe0GngzFKvcQ2NxRf632fAVDz6oRjA+WU55gCNlXZamRwlqGy+vpKYlelX1O3Ys
-	 hj+V5x2yYbQWzwWDpwnd9UBOahHR/X5ZcbMOF+3kPfmGYmxD2zOMXc2d4fQfvw1xBv
-	 VlaKqMwWxpOXZPfkVTok40n3FfguJcaTcwfT+GsuTu6WTpUnLf0Yk67GUeG7CcSlA0
-	 NLNSkmfzJeM0M2XVCmWCBBNDn1109o/7cy5h/MXGMSXjkqijc7hXt5prrSPUmA5ODW
-	 NzstFD0pjAJow==
-Message-ID: <sashiko-outbox-247233@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v3 4/4] net: stmmac: dwmac-sun8i: support
- ethtool rx-all
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: linux-sunxi@lists.linux.dev
-In-Reply-To: <20261201-submit-sun8i-rxall-v1-v3-4-01aa6280e6ae@gmail.com>
-References: <20261201-submit-sun8i-rxall-v1-v3-0-01aa6280e6ae@gmail.com>
- <20261201-submit-sun8i-rxall-v1-v3-4-01aa6280e6ae@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 06:29:23 +0000
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=en/6Drz6
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id E96C8403AD;
+	Thu,  3 Dec 2026 18:01:35 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796281296;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=jQUuJzD/D44TBT20qjYLVKOU+AbfnsZXBap4Zu8TcE8=;
+	b=en/6Drz6DTt5A913PUpwoy5hdanKTugzkObzZSRbj5T2hWEAFkyq/lsW4fmNu9G81s5suf
+	5ASrTVoul3sr8x5eMjUCv9IZMkGTNj21bDzSxZSBVqDs1m7RxkE6IZBTpnFhxAn6fd5bvf
+	N8gqSYZwLlX1Tjl+5BuQsRTOirQ+D57a1n8FMvuVpRIXRYPfzO6FYqjqNjqjgmb867Rjlh
+	nvB0VeslLh8UyjpZnJOeGZdbpPwDuS34/bRpAmqg1Qub3+Xdpj/sVYq6MMm+b3hd2GFVov
+	XB6TkfbD1J7shK3zIgOW0PEvIy97Dtw2hQ618bqjbmDtvMv5NagiDHAgVNLJbg==
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Norman Herms <dockseed@proton.me>,
+	Alastair D'Silva <alastair@d-silva.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH v4 1/3] pinctrl: sunxi: dt: number the IRQ banks from the first one that has IRQs
+Date: Thu,  3 Dec 2026 18:01:35 +1100
+Message-ID: <20261203070135.3740142-1-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261203024338.13729-2-pmazzini@gmail.com>
+References: <20261203024338.13729-1-pmazzini@gmail.com> <20261203024338.13729-2-pmazzini@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -60,97 +75,116 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] net: stmmac: dwmac-sun8i: EMAC_RX_CTL1 RMW race in
-  sun8i_dwmac_set_rx_all()
---
-
-commit 39ced794d174f2d3a44a86ff63330a2f1a439467
-Author: James Hilliard <james.hilliard1@gmail.com>
-
-net: stmmac: dwmac-sun8i: support ethtool rx-all
-
-This commit adds NETIF_F_RXALL support for dwmac-sun8i by controlling
-EMAC_RX_RUNT_FRM in EMAC_RX_CTL1 and returning rx_error_frame | csum_none
-for runt and wire-errored frames.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/=
-net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-> index 8377dc7985377..c1c5ab38022ac 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-
-[ ... ]
-
-> @@ -655,7 +656,21 @@ static void sun8i_dwmac_core_init(struct mac_device_=
-info *hw,
->  	writel(v, ioaddr + EMAC_BASIC_CTL1);
-> =20
->  	/* Forward checksum failures to software before starting RX. */
-> -	writel(EMAC_RX_ERR_FRM, ioaddr + EMAC_RX_CTL1);
-> +	v =3D EMAC_RX_ERR_FRM;
-> +	if (dev->features & NETIF_F_RXALL)
-> +		v |=3D EMAC_RX_RUNT_FRM;
-> +	writel(v, ioaddr + EMAC_RX_CTL1);
-> +}
+On Thu,  3 Dec 2026 02:43:35 +0000, Pablo Mazzini <pmazzini@gmail.com> wrote:
+> prepare_function_table() starts counting the IRQ banks at bank 0, so
+> on SoCs without PortA the first IRQ bank gets number 1. On the A523
+> and A733 this numbers PB to PK as 1 to 10, and PK is written past the
+> end of irq_array. Start counting at -1 instead, so that the IRQ banks
+> match the interrupts in the DT.
+>
+> irq_bank_map then maps them to the hardware, and both SoCs need one
+> for different reasons. The A523 does not implement PortA, but has IRQ
+> registers for it, which its map skips. The A733 uses the NCAT3 layout,
+> where the IRQ registers are part of the GPIO bank registers, so its
+> map gives the GPIO bank. Apply the map to that layout too, which so
+> far ignored it.
+>
+> Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+> Tested-by: Norman Herms <dockseed@proton.me> # Radxa Cubie A7S (A733)
+> Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
+> Tested-by: Alastair D'Silva <alastair@d-silva.org> # OrangePi 4 Pro
+> ---
+>  drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c | 6 +++++-
+>  drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c | 6 +++++-
+>  drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c    | 4 ++--
+>  drivers/pinctrl/sunxi/pinctrl-sunxi.h       | 7 ++++---
+>  4 files changed, 16 insertions(+), 7 deletions(-)
+>
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+> index 001bd42afa3e..9ebe0136d736 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+> @@ -17,7 +17,11 @@ static const u8 a523_nr_bank_pins[SUNXI_PINCTRL_MAX_BANKS] =
+>  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+>  	{  0, 15, 17, 24, 16,  7, 15, 20, 17, 28, 24 };
+>  
+> -static const unsigned int a523_irq_bank_map[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
+> +/*
+> + * The A523 does not implement PortA, but has IRQ registers for it, so
+> + * the map has to skip them.
+> + */
+> +static const unsigned int a523_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+>  
+>  static const u8 a523_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
+>  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> index 456d9170c2a2..1540a8420e13 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+> @@ -21,8 +21,12 @@ static const u8 a733_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
+>  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+>  	{  0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14};
+>  
+> +/* Maps from the interrupts in the DT to the GPIO banks. */
+> +static const unsigned int a733_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
 > +
-> +static void sun8i_dwmac_set_rx_all(struct stmmac_priv *priv, bool enable)
-> +{
-> +	u32 v =3D readl(priv->ioaddr + EMAC_RX_CTL1);
+>  static struct sunxi_pinctrl_desc a733_pinctrl_data = {
+> -	.irq_banks = 10,
+> +	.irq_banks = ARRAY_SIZE(a733_irq_bank_map),
+> +	.irq_bank_map = a733_irq_bank_map,
+>  	.io_bias_cfg_variant = BIAS_VOLTAGE_PIO_POW_MODE_SEL,
+>  };
+>  
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+> index aeaf5534cf80..ea90eb28d9e7 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+> @@ -208,8 +208,8 @@ static int prepare_function_table(struct device *dev, struct device_node *pnode,
+>  	 * Assign the function's memory and fill in GPIOs, IRQ and a sentinel.
+>  	 * The extra functions will be filled in later.
+>  	 */
+> -	irq_bank = 0;
+> -	last_bank = 0;
+> +	irq_bank = -1;
+> +	last_bank = -1;
+>  	for (i = 0; i < npins; i++) {
+>  		struct sunxi_desc_pin *pin = &pins[i];
+>  		int bank = (pin->pin.number - pin_base) / PINS_PER_BANK;
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.h b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> index 7c2f29e75519..09ebf67767c0 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+> @@ -257,12 +257,13 @@ static inline u32 sunxi_irq_hw_bank_num(const struct sunxi_pinctrl_desc *desc,
+>  
+>  static inline u32 sunxi_irq_base_reg(const struct sunxi_pinctrl *pctl, u16 bank)
+>  {
+> +	u32 hw_bank = sunxi_irq_hw_bank_num(pctl->desc, bank);
 > +
-> +	if (enable)
-> +		v |=3D EMAC_RX_RUNT_FRM;
-> +	else
-> +		v &=3D ~EMAC_RX_RUNT_FRM;
-> +	writel(v, priv->ioaddr + EMAC_RX_CTL1);
+>  	if (pctl->flags & SUNXI_PINCTRL_NCAT3_REG_LAYOUT)
+> -		return pctl->bank_offset + bank * pctl->bank_mem_size +
+> +		return pctl->bank_offset + hw_bank * pctl->bank_mem_size +
+>  		       A733_IRQ_REGS_OFFSET;
+>  
+> -	return IRQ_REGS_OFFSET +
+> -	       sunxi_irq_hw_bank_num(pctl->desc, bank) * IRQ_MEM_SIZE;
+> +	return IRQ_REGS_OFFSET + hw_bank * IRQ_MEM_SIZE;
 >  }
+>  
+>  static inline u32 sunxi_irq_cfg_reg(const struct sunxi_pinctrl *pctl,
+> -- 
+> 2.52.1
+>
 
-[Severity: Medium]
-Can sun8i_dwmac_set_rx_all() race with sun8i_dwmac_flow_ctrl() on
-EMAC_RX_CTL1?
+Re-tested v4 on Xunlong OrangePi 4 Pro V1.3.2 (Allwinner A733):
+- Both pinctrl controllers (2000000.pinctrl and 7025000.pinctrl) probe.
+- MMC0 card-detect on PF6 (sunxi_pio_edge 134) fires on card insertion
+  and hot-probes mmcblk0.
+- Bridged PL6 -> PL7 on the 40-pin header via /sys/class/gpio with
+  edge=both on PL7; toggling PL6 0 -> 1 -> 0 -> 1 fired 3 interrupts on
+  sunxi_pio_edge 7.
 
-stmmac_set_features() calls set_rx_all() under rtnl_lock(), whereas
-sun8i_dwmac_flow_ctrl() also updates EMAC_RX_CTL1 from phylink_resolve()
-workqueue context under pl->state_mutex without holding rtnl_lock():
-
-drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c:sun8i_dwmac_flow_ctrl() {
-    ...
-	v =3D readl(ioaddr + EMAC_RX_CTL1);
-	v &=3D ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
-	       EMAC_RX_FLOW_CTL_TH_DEACT);
-	if (fc & FLOW_TX)
-		v |=3D EMAC_RX_FIFO_FLOW_CTL |
-		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT,
-				EMAC_RX_FLOW_CTL_TH_2K) |
-		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT,
-				EMAC_RX_FLOW_CTL_TH_4K);
-	writel(v, ioaddr + EMAC_RX_CTL1);
-    ...
-}
-
-If an ethtool rx-all toggle overlaps with link-up resolution, the two
-read-modify-write sequences can interleave:
-
-CPU0                                  CPU1 (kworker)
-stmmac_set_features()                 phylink_resolve()
-  sun8i_dwmac_set_rx_all()              ...
-    v =3D readl(... + EMAC_RX_CTL1)         stmmac_mac_link_up()
-                                            ...
-                                              sun8i_dwmac_flow_ctrl()
-                                                v =3D readl(... + EMAC_RX_C=
-TL1)
-                                                v |=3D EMAC_RX_FIFO_FLOW_CT=
-L...
-                                                writel(v, ... + EMAC_RX_CTL=
-1)
-    v |=3D EMAC_RX_RUNT_FRM
-    writel(v, ... + EMAC_RX_CTL1)  <-- overwrites flow control bits
-
-Depending on which write finishes last, either the RX FIFO flow-control
-settings or EMAC_RX_RUNT_FRM is lost.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-submit-sun=
-8i-rxall-v1-v3-0-01aa6280e6ae@gmail.com?part=3D4
+Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
+Tested-by: Alastair D'Silva <alastair@d-silva.org> # OrangePi 4 Pro
