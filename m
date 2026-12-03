@@ -1,102 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796328594;
-	b=n2L/tS3kCtyoYa4os3/PYZ70XlZSwrI9M/KldpG7PcMSPF2qEV1JaK0GHjCD22lLmOmL
-	 q/Fen9iLWYWBigKwyIfW5mZG8Od+cuTc6pPROjSeOTo9EW8rvWvWR5naGJYWhIG7eyIoI
-	 yraVF3OEWxdcRhzlyOAzPPd63MCx/C81ASQy7yV+nFfAibeCMLOhUFNCTIyXrtEpt0Dga
-	 ygNu62s1btiD63z0JYk98PSEvSfCrQAVxSqlV2V0n+oiBJWBwLrEvj47Y5KtkrwTd5Sq/
-	 jzb0ZAennB2wamF/YhRkiq4+bnz/PXNWON5lQhX6O9JM4+sZeGGTMu8gm8MW6fg1Jdw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328594;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=eMDKQqFW0bXdwpM28sYfX9nSPbbNGY21X3O4G+kqcm0=;
-	b=MzMPRMCIb5hlnfGPF2EW3eC6uvnXko1ihmk4bQjdL26/3NH18taedcJ9jnUkIotZ4x5Y
-	 vqz3R7CGnbzvPiTWUTShP+Wd9zwW11UuoOOKbsKm+ruPQ9WNNSDYG9/vVHVbOBEldPiLL
-	 hsHgu9qZaR7jVCFQyOqUSSjxEjqvEKxdwc/dqpqWVei7gv4LEUXsxD4g8WJ88bb9Qw1sK
-	 DZwEPtbwMAm1tfURtH2UWKmuMAJxe1jzNaThUHL5k7U0DIUAEmkk5YYzIn0g/a7RAeqAh
-	 NHpaBWlKtiVeiLHqWOqkT7geHIUgWR2w08mqEU0CYN8ETOdohnO9ITIVZJC2BcqgRMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EJ6r8qGM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.48
-Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796333147;
+	b=NFFIfjrPJO5w6SQv4X2IJuVbkEixmO+5E9RlvyaUq9K0MEMrtMVuywzu3N50Z3U8x5GK
+	 8SoXNc7pHc60Lt1kG5SwaB5MkQkRo8rXc9gXclwd9s+8m9cq0amyIo72HJ0yRq1x46p/7
+	 X0ArCofxDFG/f6huiFRFR3JEIX+vjhGipwoNFI+iRiaJ+xBKfIlNM3wT8dWGOEdzEBzLy
+	 59u93KoH121Nk5VRTIIHznte7q3Wlr63aR11s5UZC7z0gFEqXCyeCX4sZqwPuL1X1lmW+
+	 nltkmyhcjsbLzfVvip5RNXVYLzJW5nb5aqwHitue7W0jCviNWu+vwfWZBoN8bWT6OdQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796333147;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=S2f9nzSGSMkgXMD7aT+3ZiqJGDSrpQx4yt0sBz5choA=;
+	b=q5G4CUthsy+CwhvOcBVYwEcJD+PMQE4eUzoABdflR6+xQwHBCjlMoV05rPonjYazfbe3
+	 QrTCKstWY7aVXHYDDyiEi3ujo2TDl+Qp42KGTh27iBoxR7fG7D0nuUShMD56REkNSjXEV
+	 TwQnxty5hM4wqYDm85Jol+oKxfym+USvAgEnf/dKEEAtMNSf2rWqgGzpg1GpLFvz530tY
+	 5NT3A8faNZ8YCyTk3vTsq6PEEUoWRkXo3P29JYqCzLR2ED14ND+fbQFkjtkFJIOJ9BXG9
+	 UK9YoeVrV/6QDpt+bVA5pCnE9aHcRAx3NmXOOFMb+/Q63HVPdK0w8hdOT9gSeVrHjkg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lFzMTmW0;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FWiCzX9f;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C4F5606A333
-	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 20:09:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C4F5606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEA78606A336
+	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 21:25:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEA78606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EJ6r8qGM
-Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-996eeadfbeaso40189241.3
-        for <linux-sunxi@lists.linux.dev>; Thu, 03 Dec 2026 12:09:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796328593; cv=none;
-        d=google.com; s=arc-20260327;
-        b=JO5TCAOMIngqsPBoQCjXZjcI0gus7keocQz7okWSZNMT41V8Hm+09U3Smyxn7ZVLxt
-         iGYk3y1DQoR0IzTuPH/bnTDTWoLHKlvlJF+7I/wkJdPjCJJHAv2HMtxv1O83rpGu7mX5
-         /oO9a5tiV5zrcD4YtsTves3mpSV53SSgy+wQkONml+KsVarPWc2B7vVCEc/2GDJtkVCX
-         sbmNOi2pt0et5RD4LINbtMbocKkQJZQnEloWFG1PLP4ldhQ4tCpT1YSUd371zJmcorEP
-         sBXbBPZTxDocZHYOE5gfcJKdpzrCPQhE+p50yTUSTrd4A78Q3rwKEduD7XnMpR/RUsFr
-         vRJw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=eMDKQqFW0bXdwpM28sYfX9nSPbbNGY21X3O4G+kqcm0=;
-        fh=CSSzNaUOs+Z0ifOg0JUObLfZoX7bfODqtn/ZV/09YNQ=;
-        b=Kk4oMwtZotDzjFBelYq//4T8CdC+T6om4PHiZAyo4CU2zal1x5mxMBrAWZBNZQA1ay
-         jmAruZt0MRijnuF/EsujqnTe7okbbbhgzT6apZRw1L3NwKkCSMjG5jYHEDdGMuTv+mTH
-         p0DYCrKcDHi5ZL8Q+LIaHO8l8fpbxVz5iNvzWX5tf0RkO36HGwO6QZ+KSGYmyWPWisfF
-         tgJ0HCEwzXZmDMlBb+WJfJ5JoFifwzS931jBquQIjObyL8E/r9DgKQp5vjRtb6NmoHa8
-         gQ2WruFx0f8Z95+oHtuxoQFtqHxMaE1df6j+OGRwyVllFuQPVA7lBQuBy4RY+SoORSXa
-         guLQ==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=lFzMTmW0;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FWiCzX9f
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3L6M0I989205
+	for <linux-sunxi@lists.linux.dev>; Thu, 3 Dec 2026 21:25:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=S2f9nzSGSMkgXMD7aT+3Zi
+	qJGDSrpQx4yt0sBz5choA=; b=lFzMTmW0vajbud/vt3mnjgxbwHkuzV88PgEoYj
+	tGOORJxJw/5ljy988eQOabbpfliBfVkSNrCSHUwZA2BKouaro4sl4ntPx7/W6C5L
+	WWuVv39kHiwVVeuyD20hsbFDMnDu8N0N3gLyRhrC8p6n981W9AGrAt3g6GFFfgjw
+	9OXiAtbJZkLNVLzS9aTekSHCdez1IwOtb0wSk53AKiTHZ/aXa69M/lY0xJ8JXSIq
+	e28iRIAGGdyChII0Tb/kBwyYk5SAuGddULBDXFghHYP2x7UT1Bh3lldV5vFaUCX6
+	gEXfwdsa8wD0bXprneDZgeelczdgCdTkPAXUXd6y6bqrvehg==
+Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg20r20x-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-sunxi@lists.linux.dev>; Thu, 03 Dec 2026 21:25:45 +0000 (GMT)
+Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7d2ca2a4489so86432137.3
+        for <linux-sunxi@lists.linux.dev>; Thu, 03 Dec 2026 13:25:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796328593; x=1796933393; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=eMDKQqFW0bXdwpM28sYfX9nSPbbNGY21X3O4G+kqcm0=;
-        b=EJ6r8qGMa3vxmusYhZL1V1eU/yS7px6tJeYNaFdXC+AwHQrWGGErgqs0TMc9mLaHQG
-         2l0o4sYYsNj3Yf0nUdOxAEfmnB2G6hxpDt1yRnchg2wiv8G3GfWlxphxE0fzyDqZ5+Z9
-         pa/U0iP6f2huq2D1EBwgP82gZOOa9rwv3PvRFaHFmnVnSyZkoNUIXjXM3LO4ocMUk1fF
-         pkFeVmj+le91ft8+CMaCdSCTyudqF1OmAULOZ+JmY7D6ZZ5Dl47B65241NiOqy9QAMaB
-         WQO4JRofVCDPX70x+8mZXRWPQupmUowlm22ec8w/MuOUWyyEyORjqKKhwf3Vb2PokLOW
-         gIGw==
+        d=oss.qualcomm.com; s=google; t=1796333145; x=1796937945; darn=lists.linux.dev;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=S2f9nzSGSMkgXMD7aT+3ZiqJGDSrpQx4yt0sBz5choA=;
+        b=FWiCzX9fM+8EacM6sUlF11Jp0VXEX/ApEkXbQjWPV2H4RT8buvW/KU0PgcHCW47k0z
+         9SChoQ9NXKmaWzUltRnLAyp69sNRVhk8fI6vaqzCI095hMgA7HLXKR9mMDceiYGpdhW3
+         NRE3gj65qIGPo0miUaAieJDVJWM3iCn0HvY/0TcXfiewUNrJnhe2Xx6ekQ+/ngOxXGtp
+         CI9zGXRSXN7hdruMgscpE4GW/CFQW2qRPT/RSC8Jcj6l1/CjOus7rUIQqNk3oCYFtvDK
+         3/p6kPa0fjK0MFxIYj5oNQYVHo6LlY+y1E7WxxEdlG5YUWVkghbqrygg2gnK0wdAOB9H
+         cY2g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796328593; x=1796933393;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eMDKQqFW0bXdwpM28sYfX9nSPbbNGY21X3O4G+kqcm0=;
-        b=iJns6puy7A6yRZImcJvnpILck66HtbSGbAAWXxREnByWtRa6sthF55ycJx9k213ad1
-         mfg82hN8ir+DegHLN+oBeOWGAShQWAuFTEAVtsrSSPiU00VWPM9YnjB004s9nRnLOwk4
-         Q8WzeN8cCcZqE8sNrydPD5D4+vuu+p67MlNTHMPk6duiOcmf3/45QO9XYG/9BqirIEbS
-         gKtrVaEyuZ2yUGRnheshyBiy7GjAbhcynrW9d6jQ+84u19c1uFZGqqN+hCG6rHkMNq3F
-         GfEKI690anYsOUfAsl8LQT0s3pELOz0olpTe0ii+FREjvODjhf0XnEQN7a+wJe/1+WRK
-         IxKw==
-X-Forwarded-Encrypted: i=1; AL+hErH2HOSYlhBbb8uoBx0KDVi5XdA1toywnGgf72xOvJLbKgBhJF3O9nSwKBUBvPjQnf9GKOwy5724GOmQBw==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/g0Z9CYB0GwF2Ccr5JHVgiQCJsAAdIWjIjuZTvDIk9USXC7nJ4
-	KjmZwJkiAg1vrYBymCZ7sFmz0wVxEN1V+BTS19Qxfbmh7SnUx523+kb2OnM8KWXI9NmMslGrQTv
-	eZvLEDfZ7JBGmTokFEjXItnWcNkKDhz0=
-X-Gm-Gg: AZFdTZeiX0WYiT3L1iCMdy6cp7a21MW06WdW+V9it8bDdCPMjgMviYyepT2EPY0IyuM
-	ugtq3M4IH1JtwLIZyOOtjG/ZIcxA8TcZ8A9KuPiV/wo0kBtk32tPP8xsyNdFgD0E2IJE7Le9z58
-	LJ7f05fcsOfhsSYm6QlJoNHfhziInLLJiZDwNA1ZyrwKduBa3ExW3L+CskBTFYw8pcTCH9tHAJE
-	1UCXiVYZtpu8U33Z72zvheMrH8nbqBj0PASOoMTazd6aynqR7zpI+MMdlNUfhG6dlOnhWck5F8D
-	KJKe6JNJOVx8DpWk6mPZwW9gnOwPeSAZRzwUOA1kXvJXa6wrrP+jAMbhdypElKSMhzs3loRYNiD
-	hux2w6y9bDCyyrFinvH8XuC4MmZYMwSA7Yb7Dl6e+bTB+wQKgutbEOZ2X+dxbU9rNoN5I5xPeRw
-	KwKcqPXIjSywxHkgjbxZBDHAyPFZVxCJ8r+HdxVU/RdDmXpmPkiTfj58TxelBe9Zze8HCVU3q7C
-	g563I9DXW2gMYDx3g5w1KeqiVPBvCFd/l61Sr2hahDpq/42Ri6s
-X-Received: by 2002:a05:6102:688c:b0:7cc:2086:34c9 with SMTP id
- ada2fe7eead31-7d72b362702mr33150218137.2.1796328592908; Thu, 03 Dec 2026
- 12:09:52 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796333145; x=1796937945;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=S2f9nzSGSMkgXMD7aT+3ZiqJGDSrpQx4yt0sBz5choA=;
+        b=SjE8Jqsg4T3EDK9upUjulXhZJZUP/M82KZXwWExZ8L/kAMQtuuw3aHuH7OSKjkkGhh
+         di8Gg6GKCOzJKIgqFAEnkNJEbVbL4iFfhsmTwoIiGhx5RUZfMIDBP+I/7iR5wn+3h+5g
+         f980le8LeLMpIb9UgRpX2Rx9XWGznL9IEa0OmdqpjWUsTNcrdHybN2lL4QmOVpB4QYLK
+         HKfGbm7NoeXP1FjvVgHE5ezyefnUYpHpmpigV8JFLIheCYnU9H4IUMkGV2EH2m2P6hOU
+         oYhPpr776mEgwqgVYNFOno3LHVTv7Odxel24+Pno3LZORZr2B+5QM0788iHLsFNQired
+         JakA==
+X-Forwarded-Encrypted: i=1; AL+hErGFK1x0Um58QDQcdTs/e0UnJrkjs0VRtQbGLB/Ueq5iYKRFfNZB1zr6xiolsQda/uUTLRDlPLaFSM1f/w==@lists.linux.dev
+X-Gm-Message-State: APuU4Z9NuvmWdOx4R/D7yokTW9dCNiC169S/+QUmPwK0bE5xGTz8uaOw
+	RofzxL9QoL/JUzGbq3BjRFFr7xBMj/8kuydGKODBaYVJtsqK8tUstKUtLCGtPJilPkAnVmpJruK
+	g77EcEtJkq3OxuL/8PvyruLJ5qTDeOSV6gfgrMbBHLUTrTN+kcGoaxA5D1EftF6kbLQ==
+X-Gm-Gg: AZFdTZfI/OMxAp7btUwQuqb5Sjn04qqocxhmBxaNUWuj7SpMsJD8K5I1hcoSKpE/N4g
+	N2IwLrBTHF66wrOuO/qDEEJcpfRtYl2eESxpH4pbkxuLyFnZ18XrJuZ6AgsOFr3VsDGRHAgQnm4
+	HAk/V6ONdJ3r+obGpOqjJZZ8vO7hX39/Vv9KgUVttYw4e7g1ttCN0TTAcf4GgbTWGDfA2KIJP62
+	hMnq1pMJbA/qXGhIa/9ldDJ0Y80UZ/iKlI50vGVv9h2dPn5xyjDrLurWRo6buKJSrK3ABoubMtA
+	CZax9ZUl4R5a8sebURLHCdoqFCr3sOevUKeKuiIfT7YbWVH8uBs4oYdUyf72rgO9k8iOwkdy8/+
+	lapDk+NpHcLCvzWvRy1fXQOHHpALacxbuOqbnlf4ce8kl8tboWR24Bbmoxw==
+X-Received: by 2002:a05:6102:5813:b0:7b2:508e:3d57 with SMTP id ada2fe7eead31-7d72b3688c2mr30160747137.4.1796333144781;
+        Thu, 03 Dec 2026 13:25:44 -0800 (PST)
+X-Received: by 2002:a05:6102:5813:b0:7b2:508e:3d57 with SMTP id ada2fe7eead31-7d72b3688c2mr30160726137.4.1796333144200;
+        Thu, 03 Dec 2026 13:25:44 -0800 (PST)
+Received: from [127.0.1.1] ([86.121.170.103])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173e9514csm1383440f8f.43.2026.12.03.13.25.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 13:25:43 -0800 (PST)
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Date: Thu, 03 Dec 2026 23:25:26 +0200
+Subject: [PATCH] ARM: dts: allwinner: nanopi-neo-air: Add LPO clock to WiFi
+ pwrseq
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -106,142 +114,115 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261115-submit-rawnand-retained-handle-lifetime-v1-v5-0-cbc49c5c5e74@gmail.com>
- <87v75tc7i5.fsf@bootlin.com> <CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
- <878q26k5g0.fsf@bootlin.com>
-In-Reply-To: <878q26k5g0.fsf@bootlin.com>
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 3 Dec 2026 13:09:40 -0700
-X-Gm-Features: Aa3M54qHvYpFHYQIjNc5ceWZrbPYnHT48Se0p15z3IHlqBKj54D8I5FNO--Xvro
-Message-ID: <CADvTj4pTU2MKhv5Wzg98hQ73ksnXDTa7gOs+moOqdL-pfPci4Q@mail.gmail.com>
-Subject: Re: [PATCH v5 00/58] mtd: rawnand: retain chip and controller state
- across removal
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, linux-mtd@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Srinivas Kandagatla <srini@kernel.org>, Tze Yee Ng <tze.yee.ng@altera.com>, 
-	Richard Cochran <richardcochran@gmail.com>, Jonathan Lemon <jonathan.lemon@gmail.com>, 
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>, Yuqiang Sun <izaiahsun@gmail.com>, 
-	Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
-	Bernhard Frauendienst <kernel@nospam.obeliks.de>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
-	Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org, 
-	Arseniy Krasnov <AVKrasnov@sberdevices.ru>, Boris Brezillon <bbrezillon@kernel.org>, 
-	Brian Norris <computersforpeace@gmail.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	Samuel Holland <samuel@sholland.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	David Woodhouse <dwmw2@infradead.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vitaly Wool <vitalywool@gmail.com>, David Woodhouse <David.Woodhouse@intel.com>, 
-	Russell King <rmk+kernel@arm.linux.org.uk>, Mike Rapoport <rppt@kernel.org>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Christophe Kerello <christophe.kerello@st.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Jason Roberts <jason.e.roberts@intel.com>, Boris Brezillon <boris.brezillon@collabora.com>, 
-	Michal Simek <michal.simek@amd.com>, Mason Yang <masonccyang@mxic.com.tw>, 
-	Ramuthevar Vadivel Murugan <vadivel.muruganx.ramuthevar@linux.intel.com>, Lucas Stach <dev@lynxeye.de>, 
-	Dmitry Osipenko <digetx@gmail.com>, Jonathan Hunter <jonathanh@nvidia.com>, linux-tegra@vger.kernel.org, 
-	Stefan Agner <stefan@agner.ch>, Thierry Reding <thierry.reding@kernel.org>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>, linux-mediatek@lists.infradead.org, 
-	Matthias Brugger <matthias.bgg@gmail.com>, Heiko Stuebner <heiko@sntech.de>, 
-	linux-rockchip@lists.infradead.org, Yifeng Zhao <yifeng.zhao@rock-chips.com>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
-	Nicolas Ferre <nicolas.ferre@microchip.com>, Keguang Zhang <keguang.zhang@gmail.com>, 
-	linux-mips@vger.kernel.org, Shan-Chun Hung <schung@nuvoton.com>, 
-	Jacky Huang <ychuang3@nuvoton.com>, Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
-	imx@lists.linux.dev, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Han Xu <han.xu@nxp.com>, 
-	linux-renesas-soc@vger.kernel.org, 
-	Wolfram Sang <wsa+renesas@sang-engineering.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Kevin Hilman <khilman@baylibre.com>, Liang Yang <liang.yang@amlogic.com>, 
-	linux-amlogic@lists.infradead.org, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, linux-arm-msm@vger.kernel.org, 
-	Manivannan Sadhasivam <mani@kernel.org>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
-	Kamal Dasu <kamal.dasu@broadcom.com>, Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
-	Vladimir Zapolskiy <vz@mleia.com>, Harvey Hunt <harveyhuntnexus@gmail.com>, 
-	Paul Cercueil <paul@crapouillou.net>, Maxim Levitsky <maximlevitsky@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-arm-dts-nanopi-neo-air-wifi-lpo-v1-1-e768313a9e9e@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3NQQrCMBBG4auUWfvDNJUqXkVcpM1UB3QSJqJC6
+ d0bXH6b91aq4iqVLt1KLh+tmq2hP3Q0P6LdBZqaKXAY+8ADor+Q3hUWLReFSUZUx1cXxbNkpOk
+ 8Hiee+RSYWqW4LPr7H663bdsBGLhtmXEAAAA=
+X-Change-ID: 20261203-arm-dts-nanopi-neo-air-wifi-lpo-db864b0c0720
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+        Jernej Skrabec <jernej.skrabec@gmail.com>,
+        Samuel Holland <samuel@sholland.org>,
+        Maxime Ripard <mripard@kernel.org>, Martin Kelly <mkelly@xevo.com>,
+        Jelle van der Waa <jelle@vdwaa.nl>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-sunxi@lists.linux.dev, Abel Vesa <abel.vesa@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1907;
+ i=abel.vesa@oss.qualcomm.com; h=from:subject:message-id;
+ bh=9HtrGrcrTJInwtOsHCSklhENHjFgPeCtjUTaAOPP+5o=;
+ b=owEBbQKS/ZANAwAKARtfRMkAlRVWAcsmYgBrEd5VlqPya+dT6NaxkAB62UOhzkJMZUiHCppdE
+ UzqxtCu+mGJAjMEAAEKAB0WIQRO8+4RTnqPKsqn0bgbX0TJAJUVVgUCaxHeVQAKCRAbX0TJAJUV
+ VkjIEACstXKstnH5rdvEJeURBbBf7V7lSjokLbIpSlk2D/tm4NglxCVHGkNL2xyMrqtRJoO8fh/
+ DEGQZgwnxKj/Yj/Pczmmb27qLWPPD5UIEq+u2AGwytZwC2jUDbe+H6cYyWLq4y56UpahXamno6U
+ o0QOGAJXUDKR8QgswVSo51DWsXSCiKIuN26YqGtTnWlZU9mNRKZJggLAZTw8JepJFHmMoIjh9wn
+ UTZNhOaLv9tGS4h2fffH2qO/3Xt5eFTkAVFqlzTHsMgSH4LN4aapXpuWg0x9k4cI3DjaeI1VJPg
+ GtKUrmJrJJ1DnFsSCEYGOvNGdB8Mu2rW2qts46Eejjr3qo0G0vRgkvO1rSqFGTaCTaDPSTsglek
+ 41Hmic0ssZ/Ec0eC7BSosuVGH3sWGCL2Am1rnG8UPjl9z+7IFzT/cLrECglWRJ4ZDul8gqb1qzN
+ Fk55Ca94VDDvgg6SolMjUzT16ZLN2R49O5t2YBCzCDDiT8pWTtMkRDntT++WOWPEvzBFVICLjie
+ RVDibOyV2kxRCNMUq3IMQqxYqzbZ/oblAp1LHGjpNUQfQAegkGSqBtfnWAkrgA/zRQpJR89+a5X
+ /+NXvE9ejaQOYm00IUN467LhMOz59ITgMxaXGnTneQRY2y1MuSB59wKQyKg2URYx59kB1Swy2BW
+ nYQF/BZJ7FQaeEg==
+X-Developer-Key: i=abel.vesa@oss.qualcomm.com; a=openpgp;
+ fpr=6AFF162D57F4223A8770EF5AF7BF214136F41FAE
+X-Authority-Analysis: v=2.4 cv=YYIodARf c=1 sm=1 tr=0 ts=6b11de59 cx=c_pps
+ a=P2rfLEam3zuxRRdjJWA2cw==:117 a=bG8cwxxhOAmPmBb1SQcX1Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
+ a=EUspDBNiAAAA:8 a=DdMHk8KXRaCAtrCsSC8A:9 a=QEXdDO2ut3YA:10
+ a=ODZdjJIeia2B_SHc_B0f:22
+X-Proofpoint-GUID: PmIHS-6NHzYY5d3RJOij5Iz_aCvO_bhs
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA4NSBTYWx0ZWRfXz13BbKU/ILz5
+ 8NvQXIpcxw+UD8aHuye7Z/k0HKcrZbt1TgoR0cAM1GSGFLgSbFwJmT8EiQGf8qwVW2NDFzBzkaj
+ 8ljOcrnLfMn671Cjhj8XLruj4dutz4Y=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA4NSBTYWx0ZWRfX7eHSDp73Fjyz
+ RhZTH9+RlMemq1Jp2XyVhIPQ66eZ/wMxWqTfa1kStlG0zwDayQW+zZvfKTpDxMTVAVz5ha4ytAh
+ bkPK3OlhJVZXpbgOQJfb0o9Epcq0oIOx8q9PryO8YZhP3VnstXaLMMpFjOHyidjkAtwf5nBGx6s
+ p8o1+B5TezOYj7T3OuAO0VQoWI+utlZ2B6mE27ETZhEkM1HqFPjSXjRaBjJXa0kclKgpT5QuY8X
+ ZjGp/qrwmN5mF1iO/Ht/sWeETJ74GN/jrpBDg5NVf+68yfha8UqVO2ENT1JkY92eM4MBe0ZJUYT
+ Dy//YGd4htbBg3V0gAWzlnt831VrHOrHNju+Ds5Jpmd5RmfKcZoRvDQ0hkUMGqceWVKiJdErF6k
+ +26inl5PnaZnrlF4i9x1Vg9iGVq3i9oMxhh5z3SO0qAG4LS688bQrB0/9IxrS4VR5m+ofqTDTrU
+ 4IxSrvDHX7MCNSAkwYg==
+X-Proofpoint-ORIG-GUID: PmIHS-6NHzYY5d3RJOij5Iz_aCvO_bhs
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 impostorscore=0 phishscore=0 adultscore=0 malwarescore=0
+ priorityscore=1501 lowpriorityscore=0 spamscore=0 suspectscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612030085
 
-On Thu, Dec 3, 2026 at 3:46=E2=80=AFAM Miquel Raynal <miquel.raynal@bootlin=
-.com> wrote:
->
-> Hi,
->
-> >> Maybe the problem is MTD refcounting? Maybe the problem is the devm_
-> >> orderging? I don't know, I haven't looked in depth at all the
-> >> patches. But the current approach is clearly not acceptable.
-> >
-> > The issue is what the MTD reference owns. The change in [1] defers MTD
-> > core cleanup until the last reference is dropped. In raw NAND, though,
-> > the mtd_info is embedded in the nand_chip. An MTD reference doesn't
-> > keep the driver's allocation containing that chip alive. Reordering
-> > devres cleanup can't protect a close that happens after detach.
-> >
-> > One way to keep the fix in the core would be to give consumers an MTD
-> > object whose storage is separate from the chip. At unregister, the core
-> > could disconnect that object from the driver and drain operations that
-> > already have access to it, much like NVMEM does for provider operations
-> > [2]. The driver could then free its private state. Reads and writes on
-> > the old file would return -ENODEV, and close would drop the reference
-> > without calling the driver. The main change for raw NAND is that it
-> > could no longer recover the chip from the consumer's mtd_info by
-> > assuming one is embedded in the other.
->
-> We already have helpers (nand_to_mtd, mtd_to_nand) doing that, so the
-> transition could be rather smooth. But storing the framework device in
-> the driver data is very common practice, so there must be another way to
-> handle the problem.
+The AP6212 module on the NanoPi NEO Air needs the 32.768 kHz LPO clock,
+which comes from the RTC clock fanout (CLK_OSC32K_FANOUT). That clock is
+currently only referenced by the Bluetooth node on UART3, so nothing
+enables it when brcmfmac probes the SDIO function. The WiFi probe then
+fails with:
 
-Those helpers give us a place to change the layout if needed. Embedding
-mtd_info is fine as long as an MTD reference keeps the enclosing
-allocation alive. With a devm-allocated nand_chip, unbind can free the
-chip while an open file still holds a reference to its mtd_info.
+  brcmfmac: brcmf_sdio_htclk: HT Avail timeout (1000000): clkctl 0x50
 
-> > The other way to free the chip at removal is to keep the current layout
-> > and have every consumer drop its MTD pointer at unregister.
->
-> There is already an mtd_unregister* call, so that would be pretty self
-> contained.
+and no wlan interface shows up, since the Bluetooth driver only enables
+the shared clock later on.
 
-Unregister already notifies MTD users, but it doesn't disconnect the
-pointer saved by mtdchar_open(). Even a writable fd that never issued a
-write calls mtd_sync() on close. On raw NAND that takes the chip and
-controller locks. Skipping the sync alone wouldn't fix it either:
-put_mtd_device() still needs a valid MTD object.
+Describe the clock as the pwrseq ext_clock, as is already done for the
+same module on the NanoPi Duo2, so the clock is enabled before the
+chip is taken out of reset.
 
-> > That could
-> > work for mtdchar, but it would also have to cover in-kernel consumers
-> > such as UBI. Fixing the close path alone wouldn't be enough.
-> >
-> > A shared allocation helper or a per-provider reference, as proposed for
-> > SPI NOR [3], would keep the allocation until the last put. That's not a
-> > permanent leak, but an idle file could still pin driver-private memory
-> > indefinitely.
->
-> What's the problem? Isn't that normal behavior? If there is an user,
-> there is an user. I don't get why that's a problem.
+Fixes: 88c23c05ef18 ("ARM: dts: nanopi-neo-air: Add WiFi / eMMC")
+Signed-off-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+---
+WiFi on the NanoPi NEO Air does not come up with mainline, because the
+LPO clock needed by the AP6212 is only enabled by the Bluetooth driver,
+after brcmfmac has already given up. Add the clock to the WiFi pwrseq.
 
-It is normal. By "indefinitely" I meant that userspace decides when to
-close the fd, not that retaining the memory is a leak. For r852, it's
-fine for an fd to keep some memory for an ejected card. What matters is
-that it can be closed safely and can't read or write a replacement card.
+Tested on a NanoPi NEO Air with v7.4-rc5 (multi_v7_defconfig): wlan0
+comes up and associates, Bluetooth still works.
+---
+ arch/arm/boot/dts/allwinner/sun8i-h3-nanopi-neo-air.dts | 2 ++
+ 1 file changed, 2 insertions(+)
 
-> > Waiting for the last put during removal would instead let
-> > the same file block removal indefinitely.
-> >
-> > Would it make sense to pursue the core-owned MTD object, so an open
-> > file can survive removal without keeping any driver-private memory
-> > alive?
->
-> You can try, but I will definitely discard v1's idea.
+diff --git a/arch/arm/boot/dts/allwinner/sun8i-h3-nanopi-neo-air.dts b/arch/arm/boot/dts/allwinner/sun8i-h3-nanopi-neo-air.dts
+index 9a2742363cd0..ec9f986ded7e 100644
+--- a/arch/arm/boot/dts/allwinner/sun8i-h3-nanopi-neo-air.dts
++++ b/arch/arm/boot/dts/allwinner/sun8i-h3-nanopi-neo-air.dts
+@@ -76,6 +76,8 @@ led-1 {
+ 	wifi_pwrseq: pwrseq {
+ 		compatible = "mmc-pwrseq-simple";
+ 		reset-gpios = <&r_pio 0 7 GPIO_ACTIVE_LOW>; /* PL7 */
++		clocks = <&rtc CLK_OSC32K_FANOUT>;
++		clock-names = "ext_clock";
+ 	};
+ };
+ 
 
-The reason to try a core-owned MTD object is to keep the controller
-drivers' existing devm_ cleanup. Unregister could stop new operations
-from reaching the driver and drain those already in progress. The old
-fd could then keep the disconnected object until close, without making
-removal wait for that close.
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261203-arm-dts-nanopi-neo-air-wifi-lpo-db864b0c0720
 
->
-> Thanks,
-> Miqu=C3=A8l
+Best regards,
+-- 
+
+Abel
+
