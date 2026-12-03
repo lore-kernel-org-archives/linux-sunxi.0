@@ -1,103 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796265962;
-	b=sg2eRI8qE78jt88EEwwWK/fImNJ6+eiVzDd5dzsHJVIp9vM9CuISfFIqx9BrigKJuxXq
-	 lnNWoKkWmaAbVPqCeJd1CS0mNeYOonT+FWM/crOiEpcKXjgWaFHAm2bybnf7L93RDeazB
-	 tDnAQHRo/iWzOE6L9MPiFH6Oz/2J6NOgeQOMgRekuf3b37a43yRb3gJvbyTBTsK/+jxFx
-	 nTuYUksh8WlfFFL+EhNAH35DYGjFxki/WL2yF/H1qBN5sw1pMhFpZJMBRFYjMgn1YzKTj
-	 I29v2iVR5SjyF9WcHw6BhBsEoWX7q5lbp2XyI8lRKVxh2gAA/BtTsKudnWQkKf34ksA==
+	t=1796265965;
+	b=lXXGE77Fd/lPd7HsonDuqbGOgh6INsyUbtS0Fb4nST3hf0dA/NeFCnYmHowJjD/i2sRi
+	 9DFIz1iRI/qvdtIkreUdL6KhJhIuTiRBWQWKNLzOq2TJMLCBRMo1blQzqGsHAzB794UIY
+	 QG//wWlRwb8yIZlqAXmmBMbR0DeCMOEsEKxNKomf7AOjzX0RM8z925O5E0+WXWHhedd2Q
+	 SWsNhSWWKHSlfdD6BA80dYXw8hgwD/q+OpRDDFEzoXkljaz9FlzoJft0bEY4PUaREIInx
+	 qxxf/4+Ac63e7VeRtcUKDhDkYbsrUWwRhMakXn83wk2wZNaXufEmTlFM5V3DxcRt7aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796265962;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796265965;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=sfonlJfdd8SqIYCFkZbXSVH2NFN+YOgaRb68OR9Hsyk=;
-	b=BGvetYXrcTOVI5bf2Ar0TFKEu51j1e+ZJrSVkkUumWypLIY226eNGYvsKAiZsAAc7k9h
-	 ZklpInFcrvQ3VNSZHP6jjpapj5t372fGXrRmKnovWO2CUSFSQIoOaBQR6DzxLZdZgUYpz
-	 prapOUK0hwwgWKNj+a5kNiC2OoNbXWo/URDxqnrDUupTFz7/+sKDGnM8DrCGvtYsIqRtD
-	 nBf5F85d+kRFvwZxlFAOkHuTBh+mLqQORXYYg442+3zAt77dPW3iGknliZ72d432qXsUv
-	 BmN9Sbs22fL7SP4IxzW2+3Ja+vbIDGLiJxlFPBXCRkZpymL+ocJwn1jYG0shFDeHotw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=qL1i4/VKoGVTNAQBPOS1eFnaiHZ5on+P8ArADRSDVfQ=;
+	b=pESQUQ4LsH8Rsbkqu3UYbDSLM7KFeJZ58Fi6mg5ZQVxrfKY5G6G36fzeVEmSbi19h0Bt
+	 RBM4vr0Np/PRvQ3BX86t4t1h/Q8jFh+vkAZyrfZIf//mJBhg9yHqIwpNs4sWCR6dy0skK
+	 VD1EyQ5FhTL++sMJyEOhfp3Qjoo3oxc7PQ9Arm217f4qkD4b4+lTpWF69jcElbb0GAmxB
+	 miUFdc/H4yWjK3M/MFPkva9T76bgSUQfrm+i+hAKbv+qRE+ar/zmrzVmBKa/2mNubmQNJ
+	 VIVvLD6k++vBYqfXyvrE8CMqHYsP7CmCn3oYv8UdZRQZHNO4LDYwKCB2AT2j1jnd4yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DmmDs+1R;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vGJiZK0W;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E8F606A330
-	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 02:46:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28E8F606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A708B606A333
+	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 02:46:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A708B606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DmmDs+1R
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso10714999eec.0
-        for <linux-sunxi@lists.linux.dev>; Wed, 02 Dec 2026 18:46:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vGJiZK0W
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b563e32936so9495786c88.1
+        for <linux-sunxi@lists.linux.dev>; Wed, 02 Dec 2026 18:46:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796265961; x=1796870761; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sfonlJfdd8SqIYCFkZbXSVH2NFN+YOgaRb68OR9Hsyk=;
-        b=DmmDs+1RigifwNM7ANeRxMZ7geYmEC2lZO8xGYWegvnyhvYAH6SdnQVdHla72F830D
-         uoJuqEr0Ja3seiUErWQ8A06TEZAMKy66pP9oQkqlGoLkgQAJuvzkBbasO5XxTcpkJdQt
-         O68A3vxZ8vC6Tbw5pFyAkWB/Yek/HLKAZ20biLjsmzNE0ZRjoC5F1XCjdnYgv0tUqykc
-         epVdY0BnlQbZDlurH9xHQXS8BrY3c69/YAhZhzeGP1ZtgjsaKmQdwK/217YXpdZ5hRlt
-         Yc+fpW2yITLaIfxqOByF/t++hayBYLaFjj2fhwG7DYBoi3LBqjXxFDQiV61pwE4kFE1k
-         UruQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796265961; x=1796870761;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796265964; x=1796870764; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sfonlJfdd8SqIYCFkZbXSVH2NFN+YOgaRb68OR9Hsyk=;
-        b=SPGJrDRDZE7CxaaRPC57fOA6Z1WMndldKr4VPJDICNFqgljnVHKc7KHCwZ1o+9XMwY
-         mgdkw0q8L9XrhCfXuaWAgR47G18ylrgrous8AA1priDH/XSeQqdmnd6pypSrA4nY3/ra
-         Ns7iaqdRYdYE3YyuU+dh3boH6ggS9kAJem8bnkKCwvxWI28JJTXb8/biZT7HxRucKSPK
-         BDJe6gF46eMtv815oIpiqmNuylJEIoUhyveAYg0VuwH0i9LBQt3TpYtQCLlAhzDlvod+
-         Hdzfy8GznjvuFwoloTb9JfUIGezrJKs9sB+2lI5NDc/uq/qPTWJQqkYRZd1UozuCeAh/
-         6oJA==
-X-Forwarded-Encrypted: i=1; AL+hErHNxarDEsvb7B4zYi9f1tlG17DiXY+1Vaq07v89zL/jNzhZPVEABQ2G+wDFQv6PLWvEq9TvFiIt1b5+AQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/NffNxgc/rz4YBAxhOqk5GNDo6uemmdH7FfLFo1xa8moGVwlnY
-	cMMqAfmNkjqF1ZXmv7mJsvyoRX0v0fW+l2NWNqBZoQfTGRQmzcQ542OK9GFy/Q/LY6XU3Q==
-X-Gm-Gg: AZFdTZfljjBKaJoLzc4D5DxAd4I4lYdSd0rTmc8073B8ncHVLGAPE9AYp3vZOYIAsAP
-	HZkoRk851CyMUkMfWew4CKDTBSNSwWJ0widuJqrw4PSusIYqTLCFifxCwodzSO7qBHarLDfmEVR
-	uMle/KH1TiJQH570uuaA6VBYqVDHR8pMppr3s/iRQTlTpUmSdCGD68caTVKk2qG6x2awSWg9ei4
-	T3c2yLkv/IAyuGIePg1L9byY8Akd1QQgdqR+eUaCCwZPb2YkJIi1OJDICdE1OkVbzCVbUWnbk1S
-	iQ9Hx5pwLEec96VN+R66yqHe22DvnjE1JBrYN2+mSNYmPiVjMN0DIKLLjPxUlf0PH29ZzyTA0Il
-	lviNUzs6WNJcuiD5BCa5pyyAobLh53Vu6Vl2nSbLg4UW8eonRubBCA7DPTIcD6cJDOVT2BePA1E
-	kBGnz+YE1ZBcgt1ehh3p5RQq5xyKkNcQgx3/mTQOVitPd0VTzlO1zN28U+FH1uESiCyuw3C+kVU
-	/dFkLOCL4dZy8fzOvSzG/6oPQ5ElUp1UutKc9ML7y88gu49xOkqbnpJSGJ/A2N9RylZszWqdZUW
-	TMys+OxfbG4J8jhBQHbGLQ6Tp59NCxwSxPMhlqjRz8/8QncwP6yE51E=
-X-Received: by 2002:a05:693c:415c:20b0:386:c4f1:bbdb with SMTP id 5a478bee46e88-386c4f1d23dmr34056237eec.21.1796265961242;
-        Wed, 02 Dec 2026 18:46:01 -0800 (PST)
+        bh=qL1i4/VKoGVTNAQBPOS1eFnaiHZ5on+P8ArADRSDVfQ=;
+        b=vGJiZK0WvyNB2QIPf8moUSnw+1jXOej1kR9FZN60AQq2/0BHeIzcBLHfuWWunSVspn
+         3onGJUppVZ5V6cBQ+eJiNuRHafRrOiKszgp7yu6j1vLiUg9TblxUn17h1UXlk3zC7R4H
+         eOr9MrHK9YqCFTOHUmvbq5Q7NdsplCXdseZjSkOr4DB1r+Kfkgvcva3dPOhbGJzy1BXq
+         r2Xd5jMvkFn9Oijxw0fgihHciD7JjWp0xrB2BLmCTIKMR1jasUHii6uGed68WLucveo4
+         FLkwhDi2hwR9JrunE6keKFyzuN0Dx4yvwP4naAciHlWfqgGQ5DSR/UvtXCQ/dkchpxV6
+         gTSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796265964; x=1796870764;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qL1i4/VKoGVTNAQBPOS1eFnaiHZ5on+P8ArADRSDVfQ=;
+        b=Uf5jZ/yfRdr1ZujG9iQv8xxo/DgE5LayX0Ybvi/9/HIY1Q4ee0FW30meziAgwMBF2g
+         XxI0efyXNaPDLN5Jb1yhzF4E5Y+icoZy+sqD9O0X14dVXNRUj8WJD11i4r+nMuXHLZvu
+         cvebTuBogTp6ptxY5teMQIwOiJrosGIr/ors5idxqcl1eLBKGfBE4Brtu6OnpdNKWP2r
+         aji+cdfP7AoeKZ+igxq8r/m3BAQwnNYY4J642gSGaONEEKZoq3xGbHNOaTKnE+2mmPJJ
+         BUXUsTsj9Zl2AocMTkDot73FdV/tGSyHayxOHzODJf06rs6Rsc05BqvPCbsm3nBxQ7QO
+         j6lQ==
+X-Forwarded-Encrypted: i=1; AL+hErFM/TbmgtbzjR3Uomr2IKaSCVvAWNUYy1FEvXMkxrwhZxe327F7zsPlhVxVAHhG8KRxfouCvBi05qVKow==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+sTVatAEm2msWV/KH02h6V/JYJqmhhDBwIpDRrFV2YGMj3Hgnm
+	1ue05udyjl5dLCHPpEfaCOEH5Lz1AJDUKjE/MKINQVYWtoG8W2JoY12g
+X-Gm-Gg: AZFdTZcUoVk05lLlrjUPhYilYA920TSpjkUYfJfD5lRsYFmwgfMssTTBnI2J1/zLbrj
+	9i9i2tN+7Yt2u6wE92croD/eRrtsMJ27xx2vywzDysI+EBLLpodo2fBUOcCM4Pw2g8Zrl32jXyO
+	YWMySNAiyu+LfVVD9YcLOoPSPd90ACKTJr9A2L8zxZwTvQQ/sbTwg9AdDFrITC2ZfTkwiXLSIEu
+	EQ5w7WF4hXfSvJhw8sK60M7zt5GyYt8Acr4nvurXRgnxJw/H7Xjs3+J9gwpCi7sraKIyfjUjqp9
+	preGED1phIl040WRVrU0GAerEfBfXohx1OmkyCPsSFHxqaOijkm6dt/qRwwAyiuBET6AglYyO3k
+	HMcuWyRb/rWfEArjpp1GhcoWFwCyzEJp2o4aMXSLWBp5mVo7Ebek2mzyQ4Dv+10t0Bfs8oHfKnA
+	Fsc9zqmQy55DWEqrNeef3WUd1nBPl5hiAinJCUvsbBtsiVgnFeuhjxMxsG7y1NNvGaQWBedZigU
+	TLsNzuazMbutdIdKx+hlvRqdbDmQtwWs5LSqQ2kOuVww9wInPGvIhqg+1bfY6c6JnlL4CYJpCzB
+	/CQHEdpHVefyE6U+uylA+t3ufWX50r41iXQycN20AmQCrPaH9M3BURRrh9WLZFFXIFOWMzD0e1W
+	g
+X-Received: by 2002:a05:701b:4583:10b0:185:33ab:4d55 with SMTP id a92af1059eb24-1b5569101fdmr38952711c88.29.1796265963724;
+        Wed, 02 Dec 2026 18:46:03 -0800 (PST)
 Received: from debian.tfbnw.net ([2620:10d:c090:400::5:6099])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567ea2cc5sm110161104eec.29.2026.12.02.18.46.00
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567ea2cc5sm110161104eec.29.2026.12.02.18.46.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 18:46:00 -0800 (PST)
+        Wed, 02 Dec 2026 18:46:03 -0800 (PST)
 From: Pablo Mazzini <pmazzini@gmail.com>
 To: Linus Walleij <linusw@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
 	Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
 	Samuel Holland <samuel@sholland.org>
 Cc: Pablo Mazzini <pmazzini@gmail.com>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Alastair D'Silva <alastair@d-silva.org>,
 	Norman Herms <dockseed@proton.me>,
-	devicetree@vger.kernel.org,
+	Alastair D'Silva <alastair@d-silva.org>,
+	Andre Przywara <andre.przywara@arm.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-gpio@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-sunxi@lists.linux.dev
-Subject: [PATCH v4 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
-Date: Thu,  3 Dec 2026 02:43:34 +0000
-Message-ID: <20261203024338.13729-1-pmazzini@gmail.com>
+Subject: [PATCH v4 1/3] pinctrl: sunxi: dt: number the IRQ banks from the first one that has IRQs
+Date: Thu,  3 Dec 2026 02:43:35 +0000
+Message-ID: <20261203024338.13729-2-pmazzini@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261203024338.13729-1-pmazzini@gmail.com>
+References: <20261203024338.13729-1-pmazzini@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -109,51 +109,101 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The DT pinctrl helper numbers the first IRQ bank 1 on SoCs without
-PortA. The A523 got a DT interrupt for its unimplemented PA bank to work
-around that, the A733 would need the same, and on both PK is written
-past the end of irq_array.
+prepare_function_table() starts counting the IRQ banks at bank 0, so
+on SoCs without PortA the first IRQ bank gets number 1. On the A523
+and A733 this numbers PB to PK as 1 to 10, and PK is written past the
+end of irq_array. Start counting at -1 instead, so that the IRQ banks
+match the interrupts in the DT.
 
-Number the IRQ banks from the first one that has IRQs, map them to the
-hardware with irq_bank_map on the A523 and A733, and drop the PA
-interrupt from the binding and the A523 DT. The B288 (IRQ banks on PB,
-PD, PF and PG) then needs no made-up interrupt.
+irq_bank_map then maps them to the hardware, and both SoCs need one
+for different reasons. The A523 does not implement PortA, but has IRQ
+registers for it, which its map skips. The A733 uses the NCAT3 layout,
+where the IRQ registers are part of the GPIO bank registers, so its
+map gives the GPIO bank. Apply the map to that layout too, which so
+far ignored it.
 
-v4:
-- rebased on the pinctrl fixes branch, where the A733 no longer sets
-  irq_read_needs_mux
-- 1/3: only start counting the IRQ banks at -1, comment the A523 and
-  A733 maps, and explain both in the commit message (Andre)
-- 2/3, 3/3: add Fixes tags, reword 3/3 (Andre)
-- add the review and test tags
+Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+Tested-by: Norman Herms <dockseed@proton.me> # Radxa Cubie A7S (A733)
+Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
+Tested-by: Alastair D'Silva <alastair@d-silva.org> # OrangePi 4 Pro
+---
+ drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c | 6 +++++-
+ drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c | 6 +++++-
+ drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c    | 4 ++--
+ drivers/pinctrl/sunxi/pinctrl-sunxi.h       | 7 ++++---
+ 4 files changed, 16 insertions(+), 7 deletions(-)
 
-v3 RESEND:
-- rebased on v7.4-rc1, no changes
-- add Rob's ack on 2/3
-
-v3:
-- apply irq_bank_map to the A733 register layout too (Sashiko)
-
-v2:
-- give the A523 and A733 an irq_bank_map, and drop the PA interrupt
-  from the binding and the A523 DT
-
-Pablo Mazzini (3):
-  pinctrl: sunxi: dt: number the IRQ banks from the first one that has
-    IRQs
-  dt-bindings: pinctrl: sun55i-a523: one interrupt per implemented bank
-  arm64: dts: allwinner: a523: drop the PA GPIO interrupt
-
- .../bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml   | 8 ++++----
- arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi            | 3 +--
- drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c               | 6 +++++-
- drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c               | 6 +++++-
- drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c                  | 4 ++--
- drivers/pinctrl/sunxi/pinctrl-sunxi.h                     | 7 ++++---
- 6 files changed, 21 insertions(+), 13 deletions(-)
-
-
-base-commit: 5ae02132d8038b5290a21e05c0fa5376472c191a
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+index 001bd42afa3e..9ebe0136d736 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+@@ -17,7 +17,11 @@ static const u8 a523_nr_bank_pins[SUNXI_PINCTRL_MAX_BANKS] =
+ /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+ 	{  0, 15, 17, 24, 16,  7, 15, 20, 17, 28, 24 };
+ 
+-static const unsigned int a523_irq_bank_map[] = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 };
++/*
++ * The A523 does not implement PortA, but has IRQ registers for it, so
++ * the map has to skip them.
++ */
++static const unsigned int a523_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+ 
+ static const u8 a523_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
+ /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+index 456d9170c2a2..1540a8420e13 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+@@ -21,8 +21,12 @@ static const u8 a733_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
+ /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+ 	{  0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14};
+ 
++/* Maps from the interrupts in the DT to the GPIO banks. */
++static const unsigned int a733_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
++
+ static struct sunxi_pinctrl_desc a733_pinctrl_data = {
+-	.irq_banks = 10,
++	.irq_banks = ARRAY_SIZE(a733_irq_bank_map),
++	.irq_bank_map = a733_irq_bank_map,
+ 	.io_bias_cfg_variant = BIAS_VOLTAGE_PIO_POW_MODE_SEL,
+ };
+ 
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+index aeaf5534cf80..ea90eb28d9e7 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+@@ -208,8 +208,8 @@ static int prepare_function_table(struct device *dev, struct device_node *pnode,
+ 	 * Assign the function's memory and fill in GPIOs, IRQ and a sentinel.
+ 	 * The extra functions will be filled in later.
+ 	 */
+-	irq_bank = 0;
+-	last_bank = 0;
++	irq_bank = -1;
++	last_bank = -1;
+ 	for (i = 0; i < npins; i++) {
+ 		struct sunxi_desc_pin *pin = &pins[i];
+ 		int bank = (pin->pin.number - pin_base) / PINS_PER_BANK;
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.h b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+index 7c2f29e75519..09ebf67767c0 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sunxi.h
++++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+@@ -257,12 +257,13 @@ static inline u32 sunxi_irq_hw_bank_num(const struct sunxi_pinctrl_desc *desc,
+ 
+ static inline u32 sunxi_irq_base_reg(const struct sunxi_pinctrl *pctl, u16 bank)
+ {
++	u32 hw_bank = sunxi_irq_hw_bank_num(pctl->desc, bank);
++
+ 	if (pctl->flags & SUNXI_PINCTRL_NCAT3_REG_LAYOUT)
+-		return pctl->bank_offset + bank * pctl->bank_mem_size +
++		return pctl->bank_offset + hw_bank * pctl->bank_mem_size +
+ 		       A733_IRQ_REGS_OFFSET;
+ 
+-	return IRQ_REGS_OFFSET +
+-	       sunxi_irq_hw_bank_num(pctl->desc, bank) * IRQ_MEM_SIZE;
++	return IRQ_REGS_OFFSET + hw_bank * IRQ_MEM_SIZE;
+ }
+ 
+ static inline u32 sunxi_irq_cfg_reg(const struct sunxi_pinctrl *pctl,
 -- 
 2.52.1
 
