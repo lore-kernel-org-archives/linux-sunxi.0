@@ -1,91 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307743;
-	b=gQJ7dolgFxkNY/D4pc/D/vbbalfwU7S0pN0VqX/YWkFSvih87dysoC+IJZjo1Enp+RV5
-	 1rF8y3qkmEYlimOv6NQIQCKR9Z4e47lc0tEGedAcfSsxC8TKHldKqhGI6Jhwi9nuV5b65
-	 aUaB6gq50rjvMYqPo70S6ugs9zfH6jthqB5VJOM4rp2tdXi8DLsQa9KQbToQ5MPjieB2F
-	 PS1t3bE+ZxQISCYRcwMw/ayrLIxmkOL4E/haUoD67yyvGR+3dDcp7no/MupYA8zBO+2kd
-	 w6fU/4+nu/rgt5ziyfx7HMAnv4cMerWeH4akgDQgxXrMVUF5qbfbC85MXAx8FoWqHlA==
+	t=1796308361;
+	b=nCzwMuZjwJtFk+Y7igDSg1JpUW0vdSrzyQZONueqiSfwsdlwkwFwYW52KvXOSRRSEKbG
+	 EBTzkovRHHE7RBI0CKbXewRjek8FfcmLgpBKIh4oMRKA2gC0Yu8NPqklUEzmofK9a0toH
+	 dSbvnVjBoYex1JFqgWSe70JoNjdjcT9vjN5XpTwYB7hD6Zr1ii6bxfLRRbpr9gQLyqapL
+	 z6hLxCtmAvEGpmNxsSJKHlkkS5us3W8k4593NEzpbikOzPZszrMFwlUPEkdHXf/xnwKS4
+	 5JjKD6TgsVenmIb8isczuDiUhaZ/x98MJWm62bRLexXQ8U9VBsuq01tVKNKrn2z6wyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307743;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yEU1lfl6KrHU049Hk+SPDs9T5gXGuA6VdF118whOtkw=;
-	b=Ehg8PcGLdLV9AdBzExzdIozcyW101j2WwYoyU50PRspJEv819e9MJRAkZkbJ8ar8kF8F
-	 laiMgpk5uqyY1YkBokovxGeRbZEt6dbHca5mkWFNf1f5U9i0rFaKmsC78WV94Q4xZh6pY
-	 F6GdTe0Ie4mO+izM7+tpORonjjl/QFTHKKltk2+gySjunmAX9m7fjy0SypdpYARErlWDY
-	 eZqbKbzVZSTEBWhBURLFnrILvmfXSgWqpktDH9DrQAq7eKr1v2Po9Dyz7chM2xpYXyqkT
-	 w2h9bVpFLg0O2yVJ8tVnTHlgLPY+1jvYnCyUN8g7CxqXAZDWhsy72Ws1si5hm0ChxlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308361;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=f4qznPJCSIcK9auB8IAaT3BHLOjMPQYhGqHh8ikzEVY=;
+	b=lGpAJQJ/KfGnW+W63E7gj7iP4H/QrS5Y87KWGyaG/syuXGsz2RVTuFpDQA/SCO1UX2Xz
+	 KEe8gKDpfS9Rb6tc6/R4xbTJCBospbJbDSWq6+2fIiMX2ftK4SUGhcbiKuFlGlE+23Rw9
+	 WITmmpVRkXCMxodvAPYR+mMfIF3rSRk/nteVDKnsPkfCz05zdomp160JD2dVtg/X+oI4y
+	 0trhjNpYcvzRvTCrdn8gPoheqYWB8KkFXiIGue/UO3uBatnnQvV/tIh1259MSX+MKY1N+
+	 dNDIC5glpe8/AnfrPDwGoTLZ8yF/Ejunym5Prvuf8M/pFSZo/WNRIsv7Q84elSpa9jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUDavRdK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvuTLkL1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E853E606A32C;
-	Thu,  3 Dec 2026 14:22:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B764E606A32D
+	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 14:32:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nUDavRdK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F5521F00893;
-	Thu,  3 Dec 2026 14:22:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QvuTLkL1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7ED0D1F00933
+	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 14:32:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307742;
-	bh=yEU1lfl6KrHU049Hk+SPDs9T5gXGuA6VdF118whOtkw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nUDavRdKohh20T9ylgZbeJcsnbDm62XSOUv+i0AJNYSzodj894BgW+3l+vmzuBhf9
-	 7ddJnzxAQzHdPwzP4zT5zjcxnHjiQpe63l4/b4hP8do6I3B2mjYEOUvfrZnRFDkeLm
-	 mJUlOHcyrzaNFZldBqBU3lloxQGHy9/Jy9vV0FobbgzjEHisSuuzbTMcDBcAqwrMvN
-	 fkgFH0mUma34BeNPktSwjm1HR/e5DJWrObdgJyNYfwbGmCBGhLkYbp6eN76i4lRDIC
-	 kjWJrVJXsrN7baYhynZLxx/Dgjq+J+mfRZ4D0uNqtf2xvKrzMCbgjeTqq1q1kwtGfT
-	 KPbst79UBWB7Q==
-Date: Thu, 3 Dec 2026 14:22:20 +0000
-From: Harry Yoo <harry@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	David Rientjes <rientjes@google.com>, Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, 
-	Pedro Falcato <pfalcato@suse.de>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	kernel-team@meta.com, "Liam R. Howlett" <liam@infradead.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Andrew Ballance <andrewjballance@gmail.com>, 
-	Matthew Wilcox <willy@infradead.org>, linux-fsdevel@vger.kernel.org, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, 
-	Kees Cook <kees@kernel.org>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, Robin Murphy <robin.murphy@arm.com>, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Amir Goldstein <amir73il@gmail.com>, 
-	Casey Schaufler <casey@schaufler-ca.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	linux-security-module@vger.kernel.org, Richard Weinberger <richard@nod.at>, 
-	Anton Ivanov <anton.ivanov@cambridgegreys.com>, Johannes Berg <johannes@sipsolutions.net>, 
-	Eric Dumazet <edumazet@kernel.org>, maple-tree@lists.infradead.org, Paolo Abeni <pabeni@redhat.com>, 
-	Simon Horman <horms@kernel.org>, Jason Xing <kerneljasonxing@gmail.com>, 
-	Willem de Bruijn <willemb@google.com>, Mina Almasry <almasrymina@google.com>, 
-	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Anshuman Khandual <anshuman.khandual@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org, 
-	Niklas Schnelle <schnelle@linux.ibm.com>, Matthew Rosato <mjrosato@linux.ibm.com>, 
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, iommu@lists.linux.dev, 
-	linux-s390@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-um@lists.infradead.org, 
-	cgroups@vger.kernel.org
-Subject: Re: [PATCH slab/for-next v2 00/14] mm/slab: mandate SLAB_MAY_ACCOUNT
- for __GFP_ACCOUNT allocations to avoid wasting memory for slab metadata
-Message-ID: <axF6WzWBZpoTnpXA@thinkstation>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <awu1LR649K_1PMrJ@chrisdown.name>
+	s=k20260515; t=1796308361;
+	bh=f4qznPJCSIcK9auB8IAaT3BHLOjMPQYhGqHh8ikzEVY=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=QvuTLkL1qcpsqylOVQQxqTrwB6UsI+5JuJdTJXqvFBDPNEf4F4IbC38jmIMK1Ak6e
+	 9Xjguz1pm0cgLBO096gZOGhviW77cRWZhs6W7g1vdRFNJbP/MMgvVEdJa+YjNurOsO
+	 AMLmHoOqGwWqnEJsa9MxHvws8UjLyEjUfBXud5dsgNc/Le6uG43oFVzx0u7+umvR8J
+	 mAm0Wxbxzy3BdeC+tUpKNBd5/1Zz6k5ba4LDj+AunOes4aiSAN/RFEtys4SYi8PfgJ
+	 Q5NA7Cq492GkD0BH5rlS7PCmw+nmaGHTmOPRQ3W0zz9SsaB2SdoUOZdfO93O9ArGVh
+	 OmSrOnODQzmPA==
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5be4b61fd3dso13229942e87.3
+        for <linux-sunxi@lists.linux.dev>; Thu, 03 Dec 2026 06:32:41 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE90Fc/5G9WlAt4y0LLBvwH8UAzzPjpX3sgeqJZtqMZrSqFWESTrou873EbWNZTPkxlf5uGuupLng9Mww==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/PuL17te3vX0nVy+OmKBnvViU4P9ud/78vuvpC9FSn9Uyl0XZG
+	dGLn7fLzk/Ba3haJKGVKNF6JzMC7e8Ge9L80V+QLVkEZmRrvrWvLaGpVRqG3ABL0d4QcuntBrQK
+	pboLHVqdfvavLvdfuMhj5odiqzytjxog=
+X-Received: by 2002:a05:6512:3093:b0:5c1:595f:b370 with SMTP id
+ 2adb3069b0e04-5c1bc6d253fmr12708597e87.3.1796308359720; Thu, 03 Dec 2026
+ 06:32:39 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -95,55 +59,139 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awu1LR649K_1PMrJ@chrisdown.name>
+References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-2@gmail.com>
+In-Reply-To: <20261126-a733-cubie-a7s-dt-v6-2@gmail.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Thu, 3 Dec 2026 23:32:26 +0900
+X-Gmail-Original-Message-ID: <CAGb2v64mVirAfEPLLCBGF8pUem_fuLLTpvBoGVv-z8yHCocHdA@mail.gmail.com>
+X-Gm-Features: Aa3M54rsFdVUfsWhP3tYL1HTmI9rV70oUBEe_OuNQxwN5lAtH0r_P9DkPRj9Ggk
+Message-ID: <CAGb2v64mVirAfEPLLCBGF8pUem_fuLLTpvBoGVv-z8yHCocHdA@mail.gmail.com>
+Subject: Re: [PATCH v6 2/5] arm64: dts: allwinner: add A733 SoC description
+To: Enzo Adriano <enzo.adriano.code@gmail.com>
+Cc: andre.przywara@arm.com, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
+	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, 
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin <alex@sverdlin.org>, 
+	Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid <lukas.schmid@netcube.li>, 
+	Cristian Filipescu <filipescu.cristian@gmail.com>, Norman Herms <dockseed@proton.me>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Nov 28, 2026 at 09:16:29PM -0800, Chris Down wrote:
-> Hi Harry,
+On Fri, Nov 27, 2026 at 5:35=E2=80=AFAM Enzo Adriano
+<enzo.adriano.code@gmail.com> wrote:
+>
+> The Allwinner A733 combines six Cortex-A55 and two Cortex-A76 cores.
+> Add the common device tree for the first Cubie A7A, A7S and A7Z board
+> DTS files. Describe the CPUs, PSCI, architectural timers, GIC, RTC,
+> main and always-on clock/reset and pin controllers, UART, I2C and
+> MMC. The preceding revision booted on the A7S and A7Z.
+>
+> The A7S schematic, sheets 7 and 16, shows the EEPROM wired to I2C0
+> on PG8/PG9. Use mux 6 as documented in the A733 Datasheet v1.00,
+> section 4.2.6, table 4-36. The A7A schematic shows the external RTC
+> on S_TWI1. Add its R-I2C1 pin group on PL12/PL13, mux 3.
+>
+> The GIC maintenance PPI 9 and ARMv8.2 EL2 virtual-timer PPI 12 follow
+> the A733 User Manual v1.00, section 12.2.3. The GICD/GICR/ITS windows
+> and noncoherent attributes follow Andre Przywara's A733 reference
+> and the A523 precedent. The CPUX interconnect diagram in section
+> 5.1.2 supports the noncoherency inference. Leave the ITS disabled
+> pending clock/reset and MSI integration.
+>
+> Describe the single DynamIQ unit and shared L3 shown in section
+> 5.1.2, figure 5-1. Partition PPI 7 (section 12.2.3, table 12-1)
+> between the Cortex-A55 and Cortex-A76 PMUs so each probes its own
+> core type. Defer capacity-dmips-mhz until it is measured on A733.
+>
+> Link: https://gist.githubusercontent.com/apritzel/60fd7379b9560a15b8b3529=
+86b69d39f/raw/efd9cdf8f26ba5b0c7e138f093af44a1cf322469/sun60i-a733.dts
+> Link: https://lore.kernel.org/r/20261126172253.1097838-2-andre.przywara@a=
+rm.com
+> Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+> Tested-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com> # Radxa =
+Cubie A7Z V1.11
+> Tested-by: Norman Herms <dockseed@proton.me> # Radxa Cubie A7S (A733)
+> Co-developed-by: Andre Przywara <andre.przywara@arm.com>
+> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
+> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
+> ---
+> Changes since v5:
+> - Mark the I2C0 PG8/PG9 group /omit-if-no-ref/, as requested. This
+>   satisfies Andre's review condition.
+> - Move the RTC clock include after the A733 clock headers and cite
+>   the A733 datasheet and A7S schematic for the I2C0 pins.
+> - Fold in Andre's R-I2C1 pin group for A7A. A7S and A7Z leave
+>   it unused. A7S still references the I2C0 group.
+> - Vinicius tested the v5 DTSI with his A7Z v1.11 board DT. Norman
+>   tested the v5 series on A7S. Their tags here cover the SoC DTSI.
+>
+>  .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 671 ++++++++++++++++++
+>  1 file changed, 671 insertions(+)
+>  create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+>
+> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/=
+boot/dts/allwinner/sun60i-a733.dtsi
+> new file mode 100644
+> index 000000000000..e062b08006da
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+> @@ -0,0 +1,671 @@
 
-Hi Chris,
+Just a couple more comments.
 
-> Harry Yoo (Meta) writes:
-> >While I tried to make sure the sweep is exhaustive, there can be a
-> >missing conversion. However that is not a correctness problem:
-> >the objects are just no longer charged to memcgs. Patch 13 adds
-> >VM_WARN_ON_ONCE in __memcg_slab_post_alloc_hook() to catch such a
-> >missing conversion.
-> 
-> This series looks good, thank you. But in terms of documentation, I
-> think we are a little bit light on where the SLAB_MAY_ACCOUNT
-> requirement is written down. Right now it's only written next to
-> SLAB_MAY_ACCOUNT in slab.h, but with that it's likely that people
-> adding __GFP_ACCOUNT won't see it.
+[...]
 
-Good point!
+> +               cpu0: cpu@0 {
+> +                       compatible =3D "arm,cortex-a55";
+> +                       device_type =3D "cpu";
 
-> Could you also perhaps put it in
-> the __GFP_ACCOUNT comment in gfp_types.h and in
-> Documentation/core-api/memory-allocation.rst, which both still describe
-> __GFP_ACCOUNT as enough on its own? The comment above kmem_cache_charge()
-> also still says that only KMALLOC_NORMAL objects are skipped, so that
-> could be fixed in patch 14 as well.
+The upstream dts coding style doc says "device_type" should be the first
+property when it is present. Please fix it so we have a clean start.
 
-Ack, I'll adjust the docs part.
+Same for the other cores.
 
-> I wouldn't block on that, but it would be good to improve this. I've
-> looked through these and am happy with them, and have tested where
-> possible so you can add:
-> 
-> Reviewed-by: Chris Down <chris@chrisdown.name>
+> +                       reg =3D <0x0>;
+> +                       enable-method =3D "psci";
+> +               };
 
-(Assuming this is for all patches 1-14)
+[...]
 
-> For patches 1, 13 and 14:
-> 
-> Tested-by: Chris Down <chris@chrisdown.name>
-> 
-> Chris
+> +                       mmc0_pins: mmc0-pins {
+> +                               pins =3D "PF0", "PF1", "PF2", "PF3", "PF4=
+", "PF5";
+> +                               function =3D "mmc0";
+> +                               allwinner,pinmux =3D <2>;
 
-Thanks a lot for reviewing and testing, Chris!
+Vendor-prefixed properties come after common properties, so this should
+go after bias-pull-up.
 
--- 
-Cheers,
-Harry / Hyeonggon
+> +                               drive-strength =3D <30>;
+> +                               bias-pull-up;
+> +                       };
+> +
+> +                       mmc1_pins: mmc1-pins {
+> +                               pins =3D "PG0", "PG1", "PG2", "PG3", "PG4=
+", "PG5";
+> +                               function =3D "mmc1";
+> +                               allwinner,pinmux =3D <2>;
+
+Same here.
+
+> +                               drive-strength =3D <30>;
+> +                               bias-pull-up;
+> +                       };
+> +
+> +                       mmc2_pins: mmc2-pins {
+> +                               pins =3D "PC5", "PC6", "PC8", "PC9", "PC1=
+0", "PC11",
+> +                                      "PC13", "PC14", "PC15", "PC16";
+> +                               function =3D "mmc2";
+> +                               allwinner,pinmux =3D <3>;
+
+And here.
+
+[...]
