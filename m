@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796288659;
-	b=ZvpHk+WXLwBOWG0WYxhcsYENywEQF/z2iFz42DU92P/QXNdK+XM7CoGQRsqW5iVz1LrN
-	 XruAai7OcGHHjhC49WNkJtLoAXSjP6pqA3jK9AU7f5bRC72eJZzcH9O77PQW9vjV3D60q
-	 jm3J1DjClC5T8NfNkuyG1mx/dgq2GsXWRodCRgWeSiaGPNCAQNcGWAbRSHhgHoX23nJMU
-	 5pquZHA5xTaC5/zNwybBJSjXyvhs7v/kLvrwgX6dCJkje2MiL+KQpS04eQ1i0uMXAXo7C
-	 4KS5hDeNIUgnt4fYgS9eDpLV0PQe3X2Xj2I9cBz86O2M/Ut7b+t3v8yodG1efME51Hg==
+	b=4UMPTi1HUnDQXz/r04gyXZIsoTgPWe8m7sC2XuQTMT0XIiQ2BizYFbGlXhmvebEp1+M4
+	 OcoDZN6EpWVAkwwVOhc0XwjfHuZOoT4yHY/S5tLhhoU4fJ7ENgwqzNzvQpNzA7BQTXV+7
+	 yM/q7NUapUEfemiKwRVRFOGmBXf/NN7/26IrNRcfRJn6r+4BazyhzgmxzuL46ldYBnw6S
+	 lcfRUo2May3lRH/8gqgy09Hlj81xL3B0td1OunP0Soqqy2/Vh80Xqoo//pvErv4pFUILn
+	 piBuSfbT1LZV0Wixbg1p50QPU/n7QDSg7sXL0XmwUmIY4EJuuQZfyp78+/ufht9FiEQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796288659;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ReSKIQyD4kd6aveHBLUUpUYt/ehQrycWq3lZUB4WYMQ=;
-	b=oqlEA0Oe3ua5c5CepCX08D+T9az9TozV92p3WnLjRi6sVQ3MiTN6uzdE+536/EM1oCA0
-	 nrxOu6qy35G0LYi2OBNRX6CLqjLv8WuQnb3WFoQIvhR/c7+751ebKNkOEjjVzVomYuRT6
-	 8Oc/5xD8YhWWlbxXCLG8F2eVGpCN0XiK96FYtlLFSGpueeFSZ3uAgAkLC1ivyAWcM7OwK
-	 k1sYlbPLss3+ereVO+JwJMwlkZUTzsRtv9rHMvlgDn/dNU4ViPNdBzaJR+sX49juRK3xW
-	 MS4Q1/KzJF1CP4J96pk4t1s8+psa3d7MkrDiGXuBJpiivCJbPS1WvaQuq9AiUgv0c/g==
+	bh=PGqNHR1C++iP4GJrDUUQ7+PkU7022B03rCMIBKy+kVg=;
+	b=ypBuVj3VoEdWv5I1CWqfgrw7eUZYkhb8X/Aulxz1kW+nDnmu6Adrq742QHEGyrcu7Xn/
+	 21AzDdMd8OvcWE8sG4LdAsEfQMvICa7/ievustJMqAGRPRMCOhBFS6kffb5rHji3rs939
+	 H0dLkYmlquMGBOiIIz5gzItTcVIouWgzTm7maBrTeBoT8tT+Yu8C/4eFf6Fyrs6+DGw2E
+	 D62P45rMV4szNKQbvwFgMCBlHR/buXL/9ssHMdr6PQbqhEISNZtkAHrZc6nwQ/y5wW+Bj
+	 NHNRzgfmVUUE3UTueSQ+xlm2SdHeWMZ6z0hYb3j4F/cf5eKz4wR48pKX9X80c1vN7qg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elVTaDCp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1eNz7be;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03796606A32F;
-	Thu,  3 Dec 2026 09:04:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38494606A339;
+	Thu,  3 Dec 2026 09:04:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=elVTaDCp
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1eNz7be
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796288658;
-	b=au/LS+woopleU2FAVa5yjjdcVjBVEpTGiuTL9aEWPB0AiYX+Vuc5yLPXxasFdRJajJIF
-	 ICDHcP/zBOFtzHk4bRmkjkqL+gFIaCpn3H0T/wmgD9hT5+FJVKlBSxdVYGQVuoaE5Rqv7
-	 9UWCMSmTwAjO46ePDRrWnK4MUwYLvryPEyTc/UpIcHcHoG1DqYEAGk9CSLwej5hwq1f/4
-	 dz7n0D6hBhJRZ6N9CQdEiKFo3+tDTdmiEpwXiSVckOOiIsv0iWxbVuMkwuiW7B5c5lgwC
-	 0UT0JZ0fUdVlAOmIFNWl/A0a3KCQzVyx9S9IylX3UUeK6juD2UTOCS0Wr9hhPSJr+Qg==
+	t=1796288659;
+	b=HU/tjQFb4u87EkMRqjfzSZXsyam433bI6Nr1VbkEk8NQwYKj0vnfSHVA6v5U4EOfHU2P
+	 9wcPxDVQ22NZes3qmF7kiwX7M+OOIffQd+mm85NthiEPMuof+ND4AY+kVSlz+iHbUY3vC
+	 O2o7VYRhfCKFhmYsRgl5P2VDA04WkBBKf/kbf7+KU70BxTUVLOqmh3WmCSGjpZT09ELGA
+	 OnwalnswJoFIyHYTehbLwwRmzsnCaiMK3db7Qw2SrwLygpx4MoJfylNdC54Y87eycK7c5
+	 FIxTuowMei9CD5MiKZUQFOOW9YReN3vcpLK/wwpk+e43Kp190b2/pl6+EacHSN1jXMA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796288658;
+	c=relaxed/relaxed; t=1796288659;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ReSKIQyD4kd6aveHBLUUpUYt/ehQrycWq3lZUB4WYMQ=;
-	b=m+hgBSeTRGcedDbXQTDyfP83J+JZURojdBm2w7iCBr9TX/xRcA6z13i4j/39drydxLh0
-	 kdAOh9B/sTRhpWFFH0+RYuuE7v9n6f/6x6LU7ylNBXb20JP3DCGwXN020Aj7bELVLWY02
-	 YPOOnDlOVbyeifNbYrYnncmp6Blj2N6vlPv5gVN2GmW33iaAtfeWaT0SvaZupXKp4xZiZ
-	 Cmuwuu1dP+RlbXHIMVxQ2F3NBFGbZJyTcX+1pvlQZnV4epV7PzcQNCAgVEgI6sSeevBQr
-	 LNRjqlBrcZkH2TMu8/7mddfLqL93jIC221Ac7ZJ+E03f2MMzN6VE2Z1QG7VcQKlFwkg==
+	bh=PGqNHR1C++iP4GJrDUUQ7+PkU7022B03rCMIBKy+kVg=;
+	b=EXK1jNxygNrUu/u2i/wT9vqGZeseFsDbuUlAsZVmxgIW1mD2IgXUaAU61k8YiafDo7tP
+	 zVGpxKcjoe1tCs/yneyZRiPjy45OZdCv53C/ViVLb6bYK84sQJDCTFA5G/N3Iq7KKEIZr
+	 LcgwVFQgA7O1H4XQjyN6DulYObfrQmwB1heVRsM3xn02zeNPVpaVUsNpPFlx1RtXv+c67
+	 y5oUHlR4tnANwekxsEzEeZFQ/OSLwEq46xQm6vxbj8F784uT4NYZxcir2V4IuYfShicEZ
+	 owBFlgNdsJC5AZFFF8BBsBN4UletvC1Di5rPc0++3EjuCiSKDerY4U4wiCbBW6j6AaQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ABD511F00923;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8605F1F0089A;
 	Thu,  3 Dec 2026 09:04:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796288658;
-	bh=ReSKIQyD4kd6aveHBLUUpUYt/ehQrycWq3lZUB4WYMQ=;
+	bh=PGqNHR1C++iP4GJrDUUQ7+PkU7022B03rCMIBKy+kVg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=elVTaDCpHGiFrLKkF4PuHqPMAReyECHbuhfD9RheYT1ywWSZIG326cszZZr3dmPxY
-	 srtRwtEgzoCzPEL7WoH3CQaboqQEaKfE8Dy73Jv5g2B3VLT5Vk5E1RyGMwesUOZo9O
-	 RUm1zPVioG8cpT4N/y1/yK3PtTf/oIPWskSaKbajwsqKWbmw4ZFe8vSUJ1Hl1AOHAm
-	 PmRIjg1S12HG2M4EV9SSiCUNTSiWvYCk64XcJAeWSaJNTqMr/1xeRHEI4/I0IzEioN
-	 JlcLYUFo00XJ1JI6xuFfnIvRQxtRgCzR7rqe5lQooHKZHE0uIaqdD/xnQ9d0LRmeWq
-	 +B3Z/auhtRQPg==
+	b=U1eNz7be+F44zest7KDCkPriHGPKmxJK//OMZDlsbQg+eE2Wpj8+0kZFvEgdc0T+K
+	 VOWYd5k3zgFUWeDx9VhElDZtr4i+rdHysiaKr0rl2Xof6s1JsBR9KH14TfnW/gjQiB
+	 49ZgTxnCQ+Oa/VKaI3NVtQVciq+KQxkg+tn8RErp0yR2Y0p33or83FrXJy8islblgb
+	 jhb8tvxOfAvNb0H+6n4o6ggRqs5DWG+2D5ob8FIGGcr2DecnkpagxDvjLqwMBNd34l
+	 d87uXT6xT4CwU0YaScM/wfAJOb+12/cQxWh499TLo2/7k4VcjYCvfMvkjBAz46B1eA
+	 X0xgRhN5pbuhA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3860F4F8A3;
+	by lkml.kernel.org (Postfix) with ESMTP id 10DAA4F89F;
 	Thu,  3 Dec 2026 09:04:17 +0000 (UTC)
 From: Ivan Pfarher via B4 Relay <devnull+ipfarher.gmail.com@kernel.org>
-Date: Thu, 03 Dec 2026 10:04:18 +0100
-Subject: [PATCH v2 4/4] ARM: dts: allwinner: orangepi-zero-plus2: Add
- AP6212 Bluetooth
+Date: Thu, 03 Dec 2026 10:04:17 +0100
+Subject: [PATCH v2 3/4] ARM: dts: allwinner: orangepi-zero-plus2: Share
+ common board parts
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-orangepi-zero-plus2-fixes-v2-4-286df6b782f4@gmail.com>
+Message-Id: <20261203-orangepi-zero-plus2-fixes-v2-3-286df6b782f4@gmail.com>
 References: <20261203-orangepi-zero-plus2-fixes-v2-0-286df6b782f4@gmail.com>
 In-Reply-To: <20261203-orangepi-zero-plus2-fixes-v2-0-286df6b782f4@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -95,11 +95,11 @@ Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
  Ivan Pfarher <ipfarher@gmail.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796288655; l=3306;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796288655; l=10179;
  i=ipfarher@gmail.com; s=20261120; h=from:subject:message-id;
- bh=2Y6sD/OD+xEH27pxgQeNTucmmxSxKR6w/Q0GX5oauYY=;
- b=xKJ4kxdSXqeLkYDfnn8AAJABCce+n9hDcS73BNPIqMPmZ7gT6d1aEhX/sfpsnFuKLOTGC8vNd
- eMwHOtJDyo3BsYbtqYp3zlaYo6z/xpsMJWS51+VYMgjYJKYukuvoZnD
+ bh=vKIngS4deCF4DtnekUXrLJc/hTkhmv/q+ri3BzPs8qI=;
+ b=bs7NyHYEV759xhzFXNb+bUHfk4kvfEcQOJtKOoQui5b5/oZVKv6U/XAGiFP9MkXZe5QKaPS9v
+ S7mmNLU4rgDBeF8Osaw4+yZfMbHnv3sA3q0UuhnidluUt2I3JozQ+oA
 X-Developer-Key: i=ipfarher@gmail.com; a=ed25519;
  pk=3DMYyz/xl+KRAx2TNGJpheG+5QUm7lqHhKXFqVu2TmY=
 X-Endpoint-Received: by B4 Relay for ipfarher@gmail.com/20261120 with
@@ -110,86 +110,443 @@ Content-Transfer-Encoding: 7bit
 
 From: Ivan Pfarher <ipfarher@gmail.com>
 
-UART1 is connected to the Bluetooth part of the AP6212 module, but the
-controller itself is not described, so nothing powers it up and the
-kernel never registers it.
+The H3 and H5 versions of the Orange Pi Zero Plus2 are the same board;
+H3 and H5 are pin compatible, so only the SoC differs. Move the common
+parts to sunxi-orangepi-zero-plus2.dtsi and include it from both board
+files, as done for the Bananapi M2 Plus and the Libre Computer
+ALL-H3-CC.
 
-Add it as a serdev child of UART1 in the shared board dtsi, so both
-the H3 and the H5 version get it; UART1 was so far only enabled for
-the H5 version. Per the board schematic, BT_RST_N
-(BT_REG_ON) is connected to PA10, BT_WAKE (net AP-WAKE-BT) to PA20 and
-BT_HOST_WAKE (net BT-WAKE-AP) to PL2, which is used as the host-wakeup
-interrupt. The controller uses the same RTC LPO clock as the WiFi part.
+The H3 board file keeps the audio routing, the H5 board file keeps
+disable-wp for the microSD slot and UART1, which only it enables.
 
-Tested on the H5 version of the board running Linux 6.6.160 with this
-change applied: hci_bcm powers the controller, loads
-brcm/BCM43430A1.hcd, switches the UART to 1.5 Mbaud and the adapter
-works with BlueZ:
+No functional change: the H3 DTB is byte-identical, and the H5 DTB has
+the same nodes and properties (decompiled with dtc -s, the output is
+identical).
 
-  Bluetooth: hci0: BCM43430A1 'brcm/BCM43430A1.hcd' Patch
-  Bluetooth: hci0: BCM43438A1 26MHz AP6212A1_CL1 BT4.0 OTP-BD-0034
-
-With the wake-up lines the controller runtime-suspends when idle (PA20
-deasserted) and resumes for scans, and the host_wake interrupt on PL2
-fires on controller activity. Classic inquiry and LE scans find nearby
-devices both from the suspended state and with runtime PM disabled.
-Not tested on the H3 version. Build-tested only against current
-mainline.
-
-This problem was investigated, and the patch drafted, in an interactive
-session with an AI coding assistant (Claude by Anthropic). The submitter
-reviewed the change and ran the tests described above.
+The patch was drafted with an AI coding assistant (Claude by Anthropic)
+after review feedback that the two boards should share a .dtsi; the
+submitter reviewed it.
 
 Signed-off-by: Ivan Pfarher <ipfarher@gmail.com>
 ---
- .../dts/allwinner/sunxi-orangepi-zero-plus2.dtsi    | 21 +++++++++++++++++++++
- .../dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts |  6 ------
- 2 files changed, 21 insertions(+), 6 deletions(-)
+ .../dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts | 122 +-------------------
+ .../dts/allwinner/sunxi-orangepi-zero-plus2.dtsi   | 126 +++++++++++++++++++++
+ .../allwinner/sun50i-h5-orangepi-zero-plus2.dts    | 119 +------------------
+ 3 files changed, 128 insertions(+), 239 deletions(-)
 
-diff --git a/arch/arm/boot/dts/allwinner/sunxi-orangepi-zero-plus2.dtsi b/arch/arm/boot/dts/allwinner/sunxi-orangepi-zero-plus2.dtsi
-index 763aaffaf..d468e188b 100644
---- a/arch/arm/boot/dts/allwinner/sunxi-orangepi-zero-plus2.dtsi
-+++ b/arch/arm/boot/dts/allwinner/sunxi-orangepi-zero-plus2.dtsi
-@@ -110,6 +110,27 @@
- 	status = "okay";
+diff --git a/arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts b/arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts
+index 0ca7d8a9d..91ec10998 100644
+--- a/arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts
++++ b/arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts
+@@ -44,62 +44,11 @@
+ /dts-v1/;
+ 
+ #include "sun8i-h3.dtsi"
+-
+-#include <dt-bindings/clock/sun6i-rtc.h>
+-#include <dt-bindings/gpio/gpio.h>
++#include "sunxi-orangepi-zero-plus2.dtsi"
+ 
+ / {
+ 	model = "OrangePi Zero Plus2 H3";
+ 	compatible = "xunlong,orangepi-zero-plus2-h3", "allwinner,sun8i-h3";
+-
+-	aliases {
+-		serial0 = &uart0;
+-	};
+-
+-	chosen {
+-		stdout-path = "serial0:115200n8";
+-	};
+-
+-	connector {
+-		compatible = "hdmi-connector";
+-		type = "a";
+-
+-		port {
+-			hdmi_con_in: endpoint {
+-				remote-endpoint = <&hdmi_out_con>;
+-			};
+-		};
+-	};
+-
+-	leds {
+-		compatible = "gpio-leds";
+-
+-		led-0 {
+-			label = "orangepi:green:pwr";
+-			gpios = <&r_pio 0 10 GPIO_ACTIVE_HIGH>;
+-			default-state = "on";
+-		};
+-
+-		led-1 {
+-			label = "orangepi:red:status";
+-			gpios = <&pio 0 17 GPIO_ACTIVE_HIGH>;
+-		};
+-	};
+-
+-	reg_vcc3v3: vcc3v3 {
+-		compatible = "regulator-fixed";
+-		regulator-name = "vcc3v3";
+-		regulator-min-microvolt = <3300000>;
+-		regulator-max-microvolt = <3300000>;
+-	};
+-
+-	wifi_pwrseq: pwrseq {
+-		compatible = "mmc-pwrseq-simple";
+-		clocks = <&rtc CLK_OSC32K_FANOUT>;
+-		clock-names = "ext_clock";
+-		reset-gpios = <&pio 0 9 GPIO_ACTIVE_LOW>; /* PA9 */
+-		post-power-on-delay-ms = <200>;
+-	};
  };
  
-+&uart1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
-+	uart-has-rtscts;
-+	status = "okay";
+ /*
+@@ -115,72 +64,3 @@
+ 		"Mic",  "MBIAS";
+ 	status = "disabled";
+ };
+-
+-&de {
+-	status = "okay";
+-};
+-
+-&hdmi {
+-	status = "okay";
+-};
+-
+-&hdmi_out {
+-	hdmi_out_con: endpoint {
+-		remote-endpoint = <&hdmi_con_in>;
+-	};
+-};
+-
+-&mmc0 {
+-	vmmc-supply = <&reg_vcc3v3>;
+-	bus-width = <4>;
+-	cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>;
+-	status = "okay";
+-};
+-
+-&mmc1 {
+-	vmmc-supply = <&reg_vcc3v3>;
+-	vqmmc-supply = <&reg_vcc3v3>;
+-	mmc-pwrseq = <&wifi_pwrseq>;
+-	bus-width = <4>;
+-	non-removable;
+-	status = "okay";
+-
+-	brcmf: wifi@1 {
+-		reg = <1>;
+-		compatible = "brcm,bcm4329-fmac";
+-		interrupt-parent = <&r_pio>;
+-		interrupts = <0 7 IRQ_TYPE_LEVEL_LOW>;	/* PL7 */
+-		interrupt-names = "host-wake";
+-	};
+-};
+-
+-&mmc2 {
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&mmc2_8bit_pins>;
+-	vmmc-supply = <&reg_vcc3v3>;
+-	bus-width = <8>;
+-	non-removable;
+-	cap-mmc-hw-reset;
+-	status = "okay";
+-};
+-
+-&uart0 {
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&uart0_pa_pins>;
+-	status = "okay";
+-};
+-
+-&usb_otg {
+-	/*
+-	 * According to schematics CN1 MicroUSB port can be used to take
+-	 * external 5V to power up the board VBUS. On the contrary CN1 MicroUSB
+-	 * port cannot provide power externally even if the board is powered
+-	 * via GPIO pins. It thus makes sense to force peripheral mode.
+-	 */
+-	dr_mode = "peripheral";
+-	status = "okay";
+-};
+-
+-&usbphy {
+-	status = "okay";
+-};
+diff --git a/arch/arm/boot/dts/allwinner/sunxi-orangepi-zero-plus2.dtsi b/arch/arm/boot/dts/allwinner/sunxi-orangepi-zero-plus2.dtsi
+new file mode 100644
+index 000000000..763aaffaf
+--- /dev/null
++++ b/arch/arm/boot/dts/allwinner/sunxi-orangepi-zero-plus2.dtsi
+@@ -0,0 +1,126 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++// Copyright (C) 2017 Jagan Teki <jteki@openedev.com>
++// Copyright (C) 2018 Diego Rondini <diego.rondini@kynetics.com>
 +
-+	bluetooth {
-+		compatible = "brcm,bcm43438-bt";
-+		max-speed = <1500000>;
++#include <dt-bindings/clock/sun6i-rtc.h>
++#include <dt-bindings/gpio/gpio.h>
++
++/ {
++	aliases {
++		serial0 = &uart0;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++
++	connector {
++		compatible = "hdmi-connector";
++		type = "a";
++
++		port {
++			hdmi_con_in: endpoint {
++				remote-endpoint = <&hdmi_out_con>;
++			};
++		};
++	};
++
++	leds {
++		compatible = "gpio-leds";
++
++		led-0 {
++			label = "orangepi:green:pwr";
++			gpios = <&r_pio 0 10 GPIO_ACTIVE_HIGH>;
++			default-state = "on";
++		};
++
++		led-1 {
++			label = "orangepi:red:status";
++			gpios = <&pio 0 17 GPIO_ACTIVE_HIGH>;
++		};
++	};
++
++	reg_vcc3v3: vcc3v3 {
++		compatible = "regulator-fixed";
++		regulator-name = "vcc3v3";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++	};
++
++	wifi_pwrseq: pwrseq {
++		compatible = "mmc-pwrseq-simple";
 +		clocks = <&rtc CLK_OSC32K_FANOUT>;
-+		clock-names = "lpo";
-+		vbat-supply = <&reg_vcc3v3>;
-+		vddio-supply = <&reg_vcc3v3>;
-+		shutdown-gpios = <&pio 0 10 GPIO_ACTIVE_HIGH>; /* PA10 */
-+		device-wakeup-gpios = <&pio 0 20 GPIO_ACTIVE_HIGH>; /* PA20 */
-+		interrupt-parent = <&r_pio>;
-+		interrupts = <0 2 IRQ_TYPE_EDGE_RISING>; /* PL2 */
-+		interrupt-names = "host-wakeup";
++		clock-names = "ext_clock";
++		reset-gpios = <&pio 0 9 GPIO_ACTIVE_LOW>; /* PA9 */
++		post-power-on-delay-ms = <200>;
 +	};
 +};
 +
- &usb_otg {
- 	/*
- 	 * According to schematics CN1 MicroUSB port can be used to take
++&de {
++	status = "okay";
++};
++
++&hdmi {
++	status = "okay";
++};
++
++&hdmi_out {
++	hdmi_out_con: endpoint {
++		remote-endpoint = <&hdmi_con_in>;
++	};
++};
++
++&mmc0 {
++	vmmc-supply = <&reg_vcc3v3>;
++	bus-width = <4>;
++	cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>;
++	status = "okay";
++};
++
++&mmc1 {
++	vmmc-supply = <&reg_vcc3v3>;
++	vqmmc-supply = <&reg_vcc3v3>;
++	mmc-pwrseq = <&wifi_pwrseq>;
++	bus-width = <4>;
++	non-removable;
++	status = "okay";
++
++	brcmf: wifi@1 {
++		reg = <1>;
++		compatible = "brcm,bcm4329-fmac";
++		interrupt-parent = <&r_pio>;
++		interrupts = <0 7 IRQ_TYPE_LEVEL_LOW>;	/* PL7 */
++		interrupt-names = "host-wake";
++	};
++};
++
++&mmc2 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&mmc2_8bit_pins>;
++	vmmc-supply = <&reg_vcc3v3>;
++	bus-width = <8>;
++	non-removable;
++	cap-mmc-hw-reset;
++	status = "okay";
++};
++
++&uart0 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&uart0_pa_pins>;
++	status = "okay";
++};
++
++&usb_otg {
++	/*
++	 * According to schematics CN1 MicroUSB port can be used to take
++	 * external 5V to power up the board VBUS. On the contrary CN1 MicroUSB
++	 * port cannot provide power externally even if the board is powered
++	 * via GPIO pins. It thus makes sense to force peripheral mode.
++	 */
++	dr_mode = "peripheral";
++	status = "okay";
++};
++
++&usbphy {
++	status = "okay";
++};
 diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts b/arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts
-index 10463ee6c..8c3425616 100644
+index acef0e242..10463ee6c 100644
 --- a/arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun50i-h5-orangepi-zero-plus2.dts
-@@ -14,9 +14,3 @@
+@@ -4,117 +4,15 @@
+ /dts-v1/;
+ 
+ #include "sun50i-h5.dtsi"
+-
+-#include <dt-bindings/clock/sun6i-rtc.h>
+-#include <dt-bindings/gpio/gpio.h>
++#include <arm/allwinner/sunxi-orangepi-zero-plus2.dtsi>
+ 
+ / {
+ 	model = "OrangePi Zero Plus2";
+ 	compatible = "xunlong,orangepi-zero-plus2", "allwinner,sun50i-h5";
+-
+-	aliases {
+-		serial0 = &uart0;
+-	};
+-
+-	chosen {
+-		stdout-path = "serial0:115200n8";
+-	};
+-
+-	connector {
+-		compatible = "hdmi-connector";
+-		type = "a";
+-
+-		port {
+-			hdmi_con_in: endpoint {
+-				remote-endpoint = <&hdmi_out_con>;
+-			};
+-		};
+-	};
+-
+-	leds {
+-		compatible = "gpio-leds";
+-
+-		led-0 {
+-			label = "orangepi:green:pwr";
+-			gpios = <&r_pio 0 10 GPIO_ACTIVE_HIGH>;
+-			default-state = "on";
+-		};
+-
+-		led-1 {
+-			label = "orangepi:red:status";
+-			gpios = <&pio 0 17 GPIO_ACTIVE_HIGH>;
+-		};
+-	};
+-
+-	reg_vcc3v3: vcc3v3 {
+-		compatible = "regulator-fixed";
+-		regulator-name = "vcc3v3";
+-		regulator-min-microvolt = <3300000>;
+-		regulator-max-microvolt = <3300000>;
+-	};
+-
+-	wifi_pwrseq: pwrseq {
+-		compatible = "mmc-pwrseq-simple";
+-		clocks = <&rtc CLK_OSC32K_FANOUT>;
+-		clock-names = "ext_clock";
+-		reset-gpios = <&pio 0 9 GPIO_ACTIVE_LOW>; /* PA9 */
+-		post-power-on-delay-ms = <200>;
+-	};
+-};
+-
+-&de {
+-	status = "okay";
+-};
+-
+-&hdmi {
+-	status = "okay";
+-};
+-
+-&hdmi_out {
+-	hdmi_out_con: endpoint {
+-		remote-endpoint = <&hdmi_con_in>;
+-	};
+ };
+ 
  &mmc0 {
+-	vmmc-supply = <&reg_vcc3v3>;
  	disable-wp;
+-	bus-width = <4>;
+-	cd-gpios = <&pio 5 6 GPIO_ACTIVE_LOW>;
+-	status = "okay";
+-};
+-
+-&mmc1 {
+-	vmmc-supply = <&reg_vcc3v3>;
+-	vqmmc-supply = <&reg_vcc3v3>;
+-	mmc-pwrseq = <&wifi_pwrseq>;
+-	bus-width = <4>;
+-	non-removable;
+-	status = "okay";
+-
+-	brcmf: wifi@1 {
+-		reg = <1>;
+-		compatible = "brcm,bcm4329-fmac";
+-		interrupt-parent = <&r_pio>;
+-		interrupts = <0 7 IRQ_TYPE_LEVEL_LOW>;	/* PL7 */
+-		interrupt-names = "host-wake";
+-	};
+-};
+-
+-&mmc2 {
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&mmc2_8bit_pins>;
+-	vmmc-supply = <&reg_vcc3v3>;
+-	bus-width = <8>;
+-	non-removable;
+-	cap-mmc-hw-reset;
+-	status = "okay";
+-};
+-
+-&uart0 {
+-	pinctrl-names = "default";
+-	pinctrl-0 = <&uart0_pa_pins>;
+-	status = "okay";
+ };
+ 
+ &uart1 {
+@@ -122,18 +20,3 @@
+ 	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+ 	status = "okay";
  };
 -
--&uart1 {
--	pinctrl-names = "default";
--	pinctrl-0 = <&uart1_pins>, <&uart1_rts_cts_pins>;
+-&usb_otg {
+-	/*
+-	 * According to schematics CN1 MicroUSB port can be used to take
+-	 * external 5V to power up the board VBUS. On the contrary CN1 MicroUSB
+-	 * port cannot provide power externally even if the board is powered
+-	 * via GPIO pins. It thus makes sense to force peripheral mode.
+-	 */
+-	dr_mode = "peripheral";
+-	status = "okay";
+-};
+-
+-&usbphy {
 -	status = "okay";
 -};
 
