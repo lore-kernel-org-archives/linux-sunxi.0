@@ -1,56 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317929;
-	b=du80DeOZIifAqeyufv8S8Rt2vrWCd0KCXW5fYI+tIv/73ngHpr03CUDbS1BgkQYZY2z6
-	 GZoMwkrXhXrVCgoXUbP9VVqMZ9jXvNaCH8kINwT0uLLHr9paabB/rZdevtdikRGv2WSye
-	 ZryljHaPuqPDCi2lTH0kXAw6CD6a20+nawXGdnIvPuFwmf4LMEoY38q7Tgk+rClNQw8L0
-	 Doe2tQrlv52r4m38TgIYP8187p78W3xn9Q3LRDMtyNoilw7fksjGRzUlZdOrhLZKPLp1q
-	 POgIEKrX/3ipKTwWeVa/qquE6yGB0zlXXgmKa93GBzFWDF/hbc0DZKjgA4HMTss48fA==
+	t=1796318203;
+	b=Tf9K/vhi72gO50hZBfxU0OCDmzsSwLck/49RbifZ7Pdkh/uJcEMIjxkAjKKstAbhmknI
+	 Jr8ve6cDT8kK+2iYdDDe/kIzTSERrANrP53QRlODTolFpE49zrPMiU/89BHiEtnC8/2eT
+	 mgiFcN7su0d3vd8IrUFFw7Wj4OewIsuonrVBDak7eJZV5fje2BDnfM2RJKoZ2Zx6tYzWN
+	 leSBzKtx7j2NWwlyN86QmvuL/KFRPVKD/ImWXKwbv8P1TA//CNGodDvGGmzz9CGbSChOD
+	 ulFgmUa/gjkm+4y0LXOj7fnNk4OkJOw8TjKh8asYvTVpBNbcLik25luOszAtVjAc6SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317929;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=zhtuo73hBTtdrameMTLMaBRmcYKL9QrJEi0W1DFfF+k=;
-	b=qxqHhnhuo1rOwPAeVbybTLL9I8ZxuEuykN+WLHU6gzgcPCE6DrDLgGKKTffLFFBqsDE1
-	 vl53iHoJ3804u7L535QLJmI9DBS5y0uIrnffu3KTQ6aXZRL4R30PqcfOIrqoZ4vgPe4KM
-	 XIedmQy427eFCeMBIcERrdPE4/qLlu6lWQbTUJOlufgAXGbsGuIU5I7m3h+2HiMVGsNsb
-	 EbQduUQWy8R4gQZzT6130Pa4TSsV0oU0KA9gvWHofsblnywRbPACfsQXF4tgxBDnvGjWW
-	 zqnnHKIfRQxk6dQb57UL+G4ZMHhTOH4uxXLPXMNRnRe+i0OyV7oWBlSqWtXbaEqWIXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318203;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=9JyOfV7nB8iT2OrULnvWpZgKw5TBg31+IihyauEKbb8=;
+	b=iUzxlcRh41yvPf4UZBh0Lyv0G8VKyU6MPXKgsUKfs2tQ430itQEAdak0PH4eUQfsakWP
+	 sW6ANFApl2mFgEpIypvaBK7DOtIR4U75jmqdapIoo8P+blfmIwnYaya8ZG4y0wBsFoYLP
+	 gKuIymRHrDRe1UwR93A56sVsUmiLIRuuf5H3/ZDyGAN1/KWmNDmpj+5bN2FiCmvOjFzHA
+	 Wx8JrKG8PY4EkUJdPZxuUP8CFQnuFFkJ08EUVB+RLL+r2hPNOVa4neXUPN+wIGpQLdk0t
+	 01pj/UL3vvYyjeKik7LOTMV75jrFxwlkFX/R4vSIHGt3B9jS8t4cjRctdUFCjGU84Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RkRNFnlo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Nr+yGaiH;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB212606A680;
-	Thu,  3 Dec 2026 17:12:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55E82606A690
+	for <linux-sunxi@lists.linux.dev>; Thu,  3 Dec 2026 17:16:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55E82606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RkRNFnlo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF3561F0092C;
-	Thu,  3 Dec 2026 17:12:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796317929;
-	bh=zhtuo73hBTtdrameMTLMaBRmcYKL9QrJEi0W1DFfF+k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=RkRNFnlo32d2EZqTPa0bJ4W5fm1JJmD16t8n1qjCGGE2jL9TAXaZCG+4VeCywXaLI
-	 /uc/MBi/68+dO3xQG1aaUNp39/yF0/4oTKAmluESKR7jK22FQIlbN7S9dey7xj8CEs
-	 93my740MpeaLbWTA9w0aDhBZbNXtGmznCrKEha+ijPE32o/p13KkMgFE598RqJkAvi
-	 kdnbUox74GnNbp5KvDM7VEgBnzjqCg4hNGguQFXjB0pSpkIYbMFCpkKYa37rj3wooI
-	 WQT3wU+PUD5ms3Ngw7Lr8LedWOJwFe+T58B7oLmlh2BQJuavHznTPGCCPYKpl3Il5r
-	 +AfVgXRNdieWg==
-Message-ID: <sashiko-outbox-248244@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v7 2/5] arm64: dts: allwinner: add A733 SoC description
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Enzo Adriano" <enzo.adriano.code@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261203-a733-cubie-a7s-dt-v7-2@gmail.com>
-References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
- <20261203-a733-cubie-a7s-dt-v7-2@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 17:12:08 +0000
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Nr+yGaiH
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-33713e5e6daso21371344eec.0
+        for <linux-sunxi@lists.linux.dev>; Thu, 03 Dec 2026 09:16:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796318201; x=1796923001; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9JyOfV7nB8iT2OrULnvWpZgKw5TBg31+IihyauEKbb8=;
+        b=Nr+yGaiH6WM/t2C0hLgugY234S+lWNZNCTjs9TpKSel4aN78gOMWzKaf1l3pWkZI+a
+         By+WueiQNJqQZzPFiVjSN88CTxyo38f1FM7HaaCcwo0xqulwqMMl0vXReuczTNWKMkJp
+         aX3BWguZI53LV8Uk+wn5Lqv5GlFn9H4oH0bvrNAk7vWQJZDtsMHnyOg5tg0EM6tLZ399
+         +Os+HXkLsK4Nnt/imWJZRJ3PzM3sVZX6LzrwNSSLeHteT/bngKJYAgzVz47KyjKtuCIK
+         6q7R3AtJufG87WzDAPamELiGQw1skyE5CsD9JIsM0bmiIoDUi/FGv/BMK87F89Acuahh
+         tDAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796318201; x=1796923001;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9JyOfV7nB8iT2OrULnvWpZgKw5TBg31+IihyauEKbb8=;
+        b=GoMyZx9wELJGP+kWr4hF1aTgnDV4OgLa+gpQ5DEV1pj7J6XLRarZmNOzGBcYYayPJR
+         u8/FEPSW7squ3NuSYc09kWhQmHOGrVnLpqQy5CM7KoeJTq9/vBeci9B38CsvEGQKxwXR
+         ddd77PD7TUslH6D5xPv1XfjClFh6khVtkgLQ5rRH34nbJKFwbip1+8mEttLaLThwzkL7
+         vBUuMX4xM3InLrrHL+vAvbc77+WKqTSpd8GmGCr/MtnioRHqFqk24khnHRdL+qOV9D/z
+         wcsEcUrA0lPwwU1bmwkFyEvFcwdpEucyCN0bhMcyLVAzx5qOmoc7jkuTd7fWDjoCtxml
+         wGSQ==
+X-Forwarded-Encrypted: i=1; AL+hErEdAsXz/N05LzvKgvlqooAd8Cx2CkE4v1/5Vbh61CEg8gz007/edrTW5CTfQQo6hMTKdKjF3y6sSEkbUQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/VagPXSAs4Dv7pIDK4KYik1DPp4Er1uqjts0e7tRAa234bLgbU
+	XUUuo0OVgniaGqg/5znAMf9r5TpmC1+Jp+q3G/a3LXZKrC5+mSWWMRKsSLqdBFTIyfz8bSjeZ1S
+	IppcV1KidfA==
+X-Received: from dycnn11.prod.google.com ([2002:a05:7301:140b:b0:386:33c7:a7cb])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:6908:b0:381:1926:dba3
+ with SMTP id 5a478bee46e88-3856983c0ccmr36340898eec.0.1796318201003; Thu, 03
+ Dec 2026 09:16:41 -0800 (PST)
+Date: Thu,  3 Dec 2026 09:15:47 -0800
+In-Reply-To: <20261203171549.438355-1-irogers@google.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,87 +78,50 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
+Mime-Version: 1.0
+References: <20261203171549.438355-1-irogers@google.com>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261203171549.438355-6-irogers@google.com>
+Subject: [PATCH 5/5] media: sunxi: a83t-mipi-csi2: Set .owner = THIS_MODULE in phy_ops
+From: Ian Rogers <irogers@google.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
+	Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+Cc: Nathan Chancellor <nathan@kernel.org>, linux-media@vger.kernel.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Paul Kocialkowski <paul.kocialkowski@bootlin.com>, 
+	Maxime Ripard <mripard@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] arm64: dts: allwinner: missing Port A interrupt in A733 pio
-  node
-- [Low] arm64: dts: allwinner: undocumented allwinner,sun60i-a733-uart
-  compatible
---
+phy_get() and of_phy_get() call try_module_get(phy->ops->owner) to pin
+the PHY provider module while the PHY is in use, and of_phy_put() calls
+module_put(phy->ops->owner). sun8i-a83t-mipi-csi2 can be built as a
+module (CONFIG_VIDEO_SUN8I_A83T_MIPI_CSI2), so omitting .owner leaves
+phy->ops->owner NULL.
 
-commit a6cf968129b840c012594c8362ce55be24457ecb
-Author: Enzo Adriano <enzo.adriano.code@gmail.com>
+Set .owner = THIS_MODULE in sun8i_a83t_dphy_ops, found with Clang's
+require_explicit_initialization attribute.
 
-arm64: dts: allwinner: add A733 SoC description
+Fixes: 576d196c522b ("media: sunxi: Add support for the A83T MIPI CSI-2 controller")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ .../media/platform/sunxi/sun8i-a83t-mipi-csi2/sun8i_a83t_dphy.c  | 1 +
+ 1 file changed, 1 insertion(+)
 
-This commit adds the base Devicetree include file for the Allwinner A733
-SoC, describing its CPUs, PSCI, timers, GIC, RTC, clock/reset and pin
-controllers, UARTs, I2C controllers, and MMC controllers.
+diff --git a/drivers/media/platform/sunxi/sun8i-a83t-mipi-csi2/sun8i_a83t_dphy.c b/drivers/media/platform/sunxi/sun8i-a83t-mipi-csi2/sun8i_a83t_dphy.c
+index 24bbcc85013d..b14982df5f25 100644
+--- a/drivers/media/platform/sunxi/sun8i-a83t-mipi-csi2/sun8i_a83t_dphy.c
++++ b/drivers/media/platform/sunxi/sun8i-a83t-mipi-csi2/sun8i_a83t_dphy.c
+@@ -47,6 +47,7 @@ static const struct phy_ops sun8i_a83t_dphy_ops = {
+ 	.configure	= sun8i_a83t_dphy_configure,
+ 	.power_on	= sun8i_a83t_dphy_power_on,
+ 	.power_off	= sun8i_a83t_dphy_power_off,
++	.owner		= THIS_MODULE,
+ };
+ 
+ int sun8i_a83t_dphy_register(struct sun8i_a83t_mipi_csi2_device *csi2_dev)
+-- 
+2.56.1.839.g22a8290db9-goog
 
-Link: https://gist.githubusercontent.com/apritzel/60fd7379b9560a15b8b352986=
-b69d39f/raw/efd9cdf8f26ba5b0c7e138f093af44a1cf322469/sun60i-a733.dts
-Link: https://lore.kernel.org/r/20261126172253.1097838-2-andre.przywara@arm=
-.com
-
-> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/=
-boot/dts/allwinner/sun60i-a733.dtsi
-> new file mode 100644
-> index 0000000000000..63f5322cce883
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-
-[ ... ]
-
-> +		pio: pinctrl@2000000 {
-> +			compatible =3D "allwinner,sun60i-a733-pinctrl";
-> +			reg =3D <0x02000000 0x800>;
-> +			interrupts =3D <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH 0>,
-> +				     <GIC_SPI 71 IRQ_TYPE_LEVEL_HIGH 0>,
-> +				     <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH 0>,
-> +				     <GIC_SPI 75 IRQ_TYPE_LEVEL_HIGH 0>,
-> +				     <GIC_SPI 77 IRQ_TYPE_LEVEL_HIGH 0>,
-> +				     <GIC_SPI 79 IRQ_TYPE_LEVEL_HIGH 0>,
-> +				     <GIC_SPI 81 IRQ_TYPE_LEVEL_HIGH 0>,
-> +				     <GIC_SPI 83 IRQ_TYPE_LEVEL_HIGH 0>,
-> +				     <GIC_SPI 85 IRQ_TYPE_LEVEL_HIGH 0>,
-> +				     <GIC_SPI 87 IRQ_TYPE_LEVEL_HIGH 0>;
-
-[Severity: High]
-Is pio missing the Port A interrupt entry at index 0?
-
-Documentation/devicetree/bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml
-requires 11 interrupts for allwinner,sun60i-a733-pinctrl, so listing only
-10 interrupts (GIC_SPI 69 through 87) fails dtbs_check.
-
-In pinctrl-sunxi, prepare_function_table() assigns irqbank 1..10 to Ports
-B..K and sunxi_irq_base_reg() maps bank 0 to Port A.  Because
-sunxi_pinctrl_init_with_flags() indexes pctl->irq[] from 0, omitting the
-Port A slot shifts every main-domain GPIO bank interrupt off by one.
-
-When a GPIO interrupt fires (such as microSD card-detect on PF6),
-sunxi_pinctrl_irq_handler() reads the preceding bank's status register and
-dispatches the wrong hwirq, leaving the level-triggered GIC SPI unhandled.
-
-[ ... ]
-
-> +		uart0: serial@2500000 {
-> +			compatible =3D "allwinner,sun60i-a733-uart",
-> +				     "snps,dw-apb-uart";
-
-[Severity: Low]
-As reported by Chen-Yu Tsai on v5 [1], is allwinner,sun60i-a733-uart
-documented in Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yam=
-l?
-
-That schema does not include allwinner,sun60i-a733-uart, so dtbs_check fails
-on all nine UART nodes (uart0..uart6, r_uart0, r_uart1).  Either document
-the compatible in the binding or use bare snps,dw-apb-uart like other
-Allwinner arm64 DTSIs.
-
-[1] https://lore.kernel.org/r/CAGb2v64c5oirvfq7R3a1CWQCydfOOipcRD7dhSFAb=3D=
-zczRdTHw@mail.gmail.com
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-a733-cubie=
--a7s-dt-v7-0@gmail.com?part=3D2
