@@ -1,121 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796397058;
-	b=5ZlBm+pbtPKEbLpiPbHUBN3JHRbiRwKm9Vv6gxUnTW9xY0KX8aafliLIGLLdfxJBEcuo
-	 JhPpS/mWCgmPDdRBZ0irR5+Fi+okdk2FxjcAvVlktpN/m8l06LoAfeEIkloln2keCkIUu
-	 XcD/Yk/rDHkuGyf5o/m8L+C6QHq7DDSgmkOLaTCC58Sy1qjD4iV8OuMqpJbX1XsUwxBJr
-	 by1IW9QNCNnjo4HlZoarZie1LT07aXlbr2MV9mOJdYSlr2abPfd5ao3R8P86ccEG70tuk
-	 vwmLeNGLoZa13LzVQwflavFVGggBLGo7dkx6PawMWTCd8kpIaKTlVhaTMuZg6uVOpiw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796397058;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=GTERB4ZQQ8G6FU23oW976SCIWUpoevtrJw7BMMjIkKk=;
-	b=BsFo3iDmYda7YqRbrirtZwlka07RJZd6YTNdBZCfrnua6aOnMQdFVMCnsCaQiPxS+vkF
-	 u60IVtbyzaF8xv1/fZZB5F5Xq8zXcesBvM+dooaafLSp2xj5aIPugvy8hCUfIVhfJda0G
-	 7RfrsjksdCrr5jOygkLYoZf8vgk/woUpcmDQhme2UFn6Bxxsj1Dw6zLgmzcYQgNUlJ9Cr
-	 bSmOP7utWPhhWvPn8fvkt1IyRUYkkabHD7OvMZwElReaDYSToelqD1C1+DX2ghkRpi+/E
-	 mbSORe3J6Mgu/7ySBgruS2Xue4YgScFgD/OBAIjuP9vXETj7nM3YcbNe3SBjMPt0f0Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=EV3kx8bM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.44
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011044.outbound.protection.outlook.com [40.107.130.44])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796397445;
+	b=5Kys3ZnxD7xrepi+9ARdesonIOSk5cPZbjqeeB9Ga5kRO16A8qDDvrt3WbYzAidGDXun
+	 7dQdN+f81QRjzVf40SvHu8FflxIHvhc15wAYKGOKlRYXYH/UflPBAUBG6NLNHeHQYBYCI
+	 u9L1USsQLV4mydApNp2TwAOlUfVGeguK6WWJsheEIcvjXxWXLYIJpyL10X3mcN7LgcpeI
+	 chB081aAD+Ajfe3VchW/laaGg+sxTxG2M3t8CHlrPLrnBQJZ1JcY8D5LbSUko2vTy+DFu
+	 9QHfb0xMutbSLyzuOeDwpzoiU6hhkHgH3XzUu5xKMQjRnVLsAQ8AQBbRwyvj1mcwfmA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796397445;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0pelI8RzYn7DAZZJRPLo2wv7DYdkYijIjAkI5FlFlrI=;
+	b=sc07IgBQ6stQ+7z7ROxoogNEkB5IjFRASkw0GWpexMe0gslTOKizjoqvS4fINcXLyVG3
+	 aCrEs7KN1Phmn0p+34jayxGknYU1RiGs5kTxbJQiifXDYXxH4lXsTcrkhEe8I2be/4ZvK
+	 w6qJlApdo3NiuSkjHC5rYXfDGkb4ORK4EUrWlN1RUiUuCj1qQgi3PuDs0Z3/XW0W4SJy5
+	 3Gn9MFpF7O/wqmFGKRWbXyD3av04JfhOsbI/q9tzXGwRg1XzwUNud6LkC+vdhnBG99pTo
+	 08X4i+zADA6xu0NOtNEiRJE7ZibOaRQWR0bNGQKPxKRo0gWtkfws8wHKz2eM0iTCMXQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zovh5l1a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E15DE606A32C
-	for <linux-sunxi@lists.linux.dev>; Fri,  4 Dec 2026 15:10:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E15DE606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A2B606A32F;
+	Fri,  4 Dec 2026 15:17:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=EV3kx8bM
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=M43VuheZi6oQwj7IyXcr8FR9PYXZTYCrLXoE5F2CxqGewFQ6kIkKXLQh/VSI2hwP49zj3nkKI0dKC2Cf1DMnbJ87rtGVoduqRsAO/L7eElxcIut49EGNV/foQFRw0O6AG6tvGMkOiIVjZeephiHNQ3WtZAYQOHQuIST/3UV7Yi1ywbu32kJEBGkPokQbaqgTRcjYdcApAhkZd3exXkLtMVZWCeWD5gnFNuFoXKjOogdbVzUtNZfHTpEFmE8+MSALd1zpMhyE7U3R0RvU7TTgliRlHOyg+bku7rzxKbT2xbMpAMTT83p2/u3ZqldS1toBTsNdGY3FL0IbFfNj+2U4Gw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=GTERB4ZQQ8G6FU23oW976SCIWUpoevtrJw7BMMjIkKk=;
- b=AW2Ogw9Yr3s7IAKoG+6KkWd7y+GLBuzKCiL0W6AhLcOcyUl4SBEv8OMiI3SjnsrLrphLpvpzn2bkMUzrhINcEM91J9M2OcBmSVU1M4s7SX8n5gWLdIYS/9MTdChtXzMU8WataNpTAW0mRT867OuOcFAZOoYVq33naaxMUPjTaXvQRpGyE8/doaJ8xIpCpE+ybJqINdi6sK2qAx8JwXdxqFOaFo/HCDjNgxMmM48JQcX0C+YfTCHZtgfrVUwPlRpeuWZxXkHqFEVaujSDMYjplf/cPP4mWmFjBbW9ms3HSGYR7lk3Y4uK5IHDLY3z0J4jpWnUkfMxXp8USaDStVhaWQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=oss.qualcomm.com smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GTERB4ZQQ8G6FU23oW976SCIWUpoevtrJw7BMMjIkKk=;
- b=EV3kx8bMZ75/OwHzy0Uitsq2kH/2wXwn8P6f3ztcLMGDLzx7An4MD2RSJZgL96kY4+gr4Z4vk0ppFNPZtg27lwrAZdVRoy3SaAEm82Gm16hpj0HyLDt9gyzV7j01sYg1HNh1LrxxJ5APD+0QdozyeBPV3uSJ+b+cs5vZ+HefXiwbQHKHIEYtQaXifLUnD3dw7Ikdfz4y53XTO87+YTNUL09hbjWsJ2ri3/3sxetpUdJ4vrzb7EA6KlZSA5atSUOXIf3DBMMma+PcrPyJ3rsIW724CIcqhI2Gn+G7hhmU3bJBtNrQrj6N6ZftrNeuusyEGW3lfxBC1nH6HY3qwef2Dw==
-Received: from DB9PR06CA0013.eurprd06.prod.outlook.com (2603:10a6:10:1db::18)
- by PAVPR10MB7444.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:2f4::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.6; Fri, 4 Dec 2026
- 15:10:49 +0000
-Received: from MA3PEPF00000403.eurprd04.prod.outlook.com
- (2603:10a6:10:1db:cafe::68) by DB9PR06CA0013.outlook.office365.com
- (2603:10a6:10:1db::18) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 15:10:49 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- MA3PEPF00000403.mail.protection.outlook.com (10.167.241.148) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.3 via Frontend Transport; Fri, 4 Dec 2026 15:10:48 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 16:11:56 +0100
-Received: from [192.168.8.15] (10.252.31.122) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
- 2026 16:10:46 +0100
-Message-ID: <c867217f33de853d5df137238286ebde814e4c99.camel@foss.st.com>
-Subject: Re: [PATCH 3/3] drm/panel-mipi-dbi: drop
- GPIOD_FLAGS_BIT_NONEXCLUSIVE
-From: Antonio Borneo <antonio.borneo@foss.st.com>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Russell King
-	<linux@armlinux.org.uk>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Chen-Yu Tsai
-	<wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, "Samuel
- Holland" <samuel@sholland.org>, Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>, Linus Walleij <linusw@kernel.org>, "Bartosz
- Golaszewski" <brgl@kernel.org>
-CC: <linux-arm-kernel@lists.infradead.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>, <linux-kernel@vger.kernel.org>,
-	<linux-sunxi@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
-	<linux-gpio@vger.kernel.org>
-Date: Fri, 4 Dec 2026 16:10:45 +0100
-In-Reply-To: <20261103-panel-mipi-non-exclusive-gpios-v1-3-aa862c1d71e3@oss.qualcomm.com>
-References: <20261103-panel-mipi-non-exclusive-gpios-v1-0-aa862c1d71e3@oss.qualcomm.com>
-	 <20261103-panel-mipi-non-exclusive-gpios-v1-3-aa862c1d71e3@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.48.4 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zovh5l1a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5BBB41F000C2;
+	Fri,  4 Dec 2026 15:17:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796397444;
+	bh=0pelI8RzYn7DAZZJRPLo2wv7DYdkYijIjAkI5FlFlrI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Zovh5l1aD+ivajbMlg3lkEfNbM7ZsUNwP40uKrLGWWg+h4g4amKQBtI27SGb3Z87q
+	 mBu9I72MLeLmoNavQZstaYGU1k7ZcHXX49xfSpOADjukNZuTkcgNJoC0T2DvbQnCof
+	 vSmXGGATw3VyJ1iz190Vnw1o1MK68qjsMtyBkdLdqYSGjbQbJbdVBCfAU38dhfa+L8
+	 2OAtLjdKAe96IALepJ6uOeyNR9+innJdw61HkRlLkgTYJ8PlWU1TXF1y+y+RQxzLKA
+	 eJ9cZicAKqS5xqCIFgQc4q1wAJb1Z7Qf4u2pD75JFeCyQRWiiINYFk6aXoOUJGmLR8
+	 U/7rB78lDulSw==
+Date: Fri, 4 Dec 2026 09:17:22 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Enzo Adriano <enzo.adriano.code@gmail.com>
+Cc: Cristian Filipescu <filipescu.cristian@gmail.com>,
+	Jerome Brunet <jbrunet@baylibre.com>, linux-kernel@vger.kernel.org,
+	Lukas Schmid <lukas.schmid@netcube.li>, samuel@sholland.org,
+	wens@kernel.org, Daniel Golle <daniel@makrotopia.org>,
+	Alexander Sverdlin <alex@sverdlin.org>, linux-sunxi@lists.linux.dev,
+	Norman Herms <dockseed@proton.me>,
+	Junhui Liu <junhui.liu@pigmoral.tech>,
+	linux-arm-kernel@lists.infradead.org, andre.przywara@arm.com,
+	Maxime Ripard <mripard@kernel.org>,
+	Jun Yan <jerrysteve1101@gmail.com>, conor+dt@kernel.org,
+	devicetree@vger.kernel.org, Alastair D'Silva <alastair@d-silva.org>,
+	jernej.skrabec@gmail.com, Pablo Mazzini <pmazzini@gmail.com>,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+	krzk+dt@kernel.org
+Subject: Re: [PATCH v7 1/5] dt-bindings: arm: sunxi: document Radxa Cubie
+ A7A, A7S and A7Z
+Message-ID: <179639744236.3263934.1743619792647968431.robh@kernel.org>
+References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
+ <20261203-a733-cubie-a7s-dt-v7-1@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -125,74 +70,31 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MA3PEPF00000403:EE_|PAVPR10MB7444:EE_
-X-MS-Office365-Filtering-Correlation-Id: 4dd5d039-84e4-41dc-a07f-08df5218c77c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|36860700016|7416014|376014|1800799024|4143699003|18002099003|22082099003|921020|11063799006|10067099003|56012099006|261028144727099003|261026140227099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	9mfAURxm0jHQP/rgYSG5iYPgykpncoZPqIyEj5tYv3cTtn6R6CLxp6A+/xVN1oKpSL8dHKp+INsWgQDapopbve2YvQFpP4GYpLXkG6K3yAW1HBnIzvY9sEQYoYYPbUKXn/d2w5W26xVKGe4MtEFdoMIzMhhWACJCS4tcN293i3X0k7buwoz4JcVcEVcC8vFA5tOaeNBKR8s3j1Rlq7B4dXJfbXgCqauCoKUeP1qNS6aYVOATn+f27A6TkryDdJV1AntZig6TNaV976d//JPk4P62m+NncG3lvJBx1Ww3uip6UXDAXOqS+EC2GRqLB9YhM+ihnRjGdgmAmQOwT87QhryZn8qLRtm87yCnOJJ5bfzblepSkAOIWvXkq+bQp10mRqy74+qv8tfeg82Gfnr3HF4Rl/HYLg95axnVTUo+K08Ur4WIjhQoLHfZnP01Zfq47zwpOuStMxFVl9wMYrVaC13S9OsRBfcijsS8aGFnu2NG22oGuaY5ilaNMSqC4TTJyaikqc9J8tCW/qLrsDtScHDkYq6thwsu/mONpsPsFe0UgxO0wy7Svfgj92M1NkXAGlytQhp2r6BhMqRzIOHNbn5BQK4TpxVmr8/4J0VEey6d6c5W+9uRE3nJJzgkL4/C1sAlfymhbZM247tF9Pc307IvO4taWdr/alwpFUun1tsmvPlfx/jAhfcgE9L+xItmOhWVKoGWPRsWrE6MPIJYwlt7VAiyO8d6+x4uEwKaUASXrBe2GzhnVEpx5oFUiey5
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(7416014)(376014)(1800799024)(4143699003)(18002099003)(22082099003)(921020)(11063799006)(10067099003)(56012099006)(261028144727099003)(261026140227099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	s6ajCx1AxFM3Sdui43/3C3s0Sk33zjySDAb7z2+xKvo32VYeAwOpwV3JT4TOIzerrBEf0VrW61bFhTc+DPLYPH+4Cc3YYRGnZsn2D6FSqzNWmXI2c32r2KdLoxaR2QkvbtWD24746T4YpTFNWD+/U70M0DE3YTQdICcrzoxCZdKi/IqD+5LVWZl4VacUHZM9jQIUy+qKTXWuONRNTH4Sx9JGcVoAjaaSidVkbjSwucnLaCy40i3Wdk/liIcos6p+AXKyUf2ZYoPI/EHq2Tq2Un5uKeCrVOBzVBa6wU9TGTiam6CTdsO7cubY+RWNkxXtyfPU0SEbTaisL0X0t7qyXdQcD4tLrzhsYFFRe92VWF24ijaPGvMQZ/8E59hMVHhyvH2jB0SQrlSVHtzopLHp3lGRcSNG88WfhpwqIZWIPcOYrUPz7317z0pQvDBSOXZL
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 15:10:48.8290
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4dd5d039-84e4-41dc-a07f-08df5218c77c
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MA3PEPF00000403.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR10MB7444
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-a733-cubie-a7s-dt-v7-1@gmail.com>
 
-On Tue, 2026-11-03 at 14:33 +0100, Bartosz Golaszewski wrote:
-> GPIOD_FLAGS_BIT_NONEXCLUSIVE is deprecated and will be removed. The
-> preferred way of sharing of GPIO pins is relying on the GPIO shared
-> proxy provided by GPIOLIB. There are only two users of this driver in
-> upstream DT sources and both now select HAVE_SHARED_GPIOS so we can
-> safely drop the non-exclusive acquisition of dc-gpios.
->=20
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+
+On Thu, 03 Dec 2026 11:24:58 -0500, Enzo Adriano wrote:
+> The Radxa Cubie A7A, A7S and A7Z are single board computers based on
+> the Allwinner A733 SoC.
+> 
+> Add their board compatibles to the Allwinner platform binding.
+> 
+> Link: https://lore.kernel.org/r/20261111134919.90264-2-vinicius.eduardo.pedrosa@gmail.com
+> Co-developed-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+> Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
 > ---
-> =C2=A0drivers/gpu/drm/tiny/panel-mipi-dbi.c | 3 +--
-> =C2=A01 file changed, 1 insertion(+), 2 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/tiny/panel-mipi-dbi.c b/drivers/gpu/drm/tiny=
-/panel-mipi-dbi.c
-> index 60cd65cae41d8d4f4f6e5fbc57d5d34058ca4d38..6f09b723cd7c352b0a1ea9f11=
-a2e58052978cf0d 100644
-> --- a/drivers/gpu/drm/tiny/panel-mipi-dbi.c
-> +++ b/drivers/gpu/drm/tiny/panel-mipi-dbi.c
-> @@ -418,8 +418,7 @@ static int panel_mipi_dbi_spi_probe(struct spi_device=
- *spi)
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0if (IS_ERR(dbi->reset))
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0return dev_err_probe(dev, PTR_ERR(dbi->reset), "Fai=
-led to get GPIO 'reset'\n");
-> =C2=A0
-> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0/* Multiple panels can share t=
-he "dc" GPIO, but only if they are on the same SPI bus! */
-> -=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0dc =3D devm_gpiod_get_optional=
-(dev, "dc", GPIOD_OUT_LOW | GPIOD_FLAGS_BIT_NONEXCLUSIVE);
-> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0dc =3D devm_gpiod_get_optional=
-(dev, "dc", GPIOD_OUT_LOW);
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0if (IS_ERR(dc))
-> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0return dev_err_probe(dev, PTR_ERR(dc), "Failed to g=
-et GPIO 'dc'\n");
-> =C2=A0
->=20
+> Changes in v7:
+> - Use one items list with an enum for the three boards, as requested.
+> - Rewrite the commit message without the vendor link and add Andre's
+>   Reviewed-by, which was conditional on that.
+> 
+>  Documentation/devicetree/bindings/arm/sunxi.yaml | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
 
-Reviewed-by: Antonio Borneo <antonio.borneo@foss.st.com>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
-Thanks,
-Antonio
