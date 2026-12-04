@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381707;
-	b=IuQer6OwocQEHqluVTRYq09Ibzhc2w4LvkQdBMa6XzNKSR63eCHPcCas45T/SjJVkgTZ
-	 CWCXPI8xET+aokC1VPyAKyW6au5VZ40ONfgEtINrQV3H1VgTZPJbkx37Lgnq64+bdmX2K
-	 FcZ3sLJbsB04HtYenHYkzud2gEIwGdJ41DI2D0iGp1cLSQaovsUMkGVd2XVRNZEXmpFIO
-	 DCmgyHn1x5rIcLntTGc8csamp+yqHGeG0dn+/gfcgwlUbNQEwSDikX0MVkkNwfaMHDkUn
-	 rFVZN6BbJMyYxA3jjb06rdB3iUNtFLlT8VLWjT2Xv8wPNft72f4zE83U3raqmEvw4FQ==
+	t=1796381937;
+	b=QR3c9j+Sewh15VzLUeawJZ6Kj9D/IxOu++9cfqdkGt/R14+d7hrkowLvqGNUx3LcOSSm
+	 qUIa1dXOaPf7FdRtXfTF6sq9DRewweB6f6iT2Jpqyqzu5b0wMLNr7RS32ZopAOD8Ky8d5
+	 q9kOLGWIJ8lWdZ+RFIjD0FIqmP3UqCUfDMA8gUCbztDJ9LtGGhfJE8fG/moCIl8nBpxXx
+	 7+QFNLaywQ1oHUIejKVftjz6i3WaBi+iUEHSIhB1ly/da/MSWf/rEy/lL9FO46PeXHXMY
+	 LyNwzOPsAAMmlZLJ2/9Ct6pjL/cvhIC3H4G6N0KW67S/rzzPaCnqQJeaSalS2A3iwDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381707;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381937;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=WsPl+7BzgTTtZzPughsMp/4fAFEDXVqQ9kB/RnWVehE=;
-	b=tFrnDC/1sk6LUeGBlAjrND5ICUh0dULyz4pu8H/Jrj4pjFbg6Su5I+/CFBFOSfiOFBaS
-	 7OaeqhnpAwuJ73+K4qiDwmTlcN/aV6NLxuIb5eSccvwfNzMaQjrYfsFTvT82dmBQus2RX
-	 gxIMascqp+y00de10hnJQ6y6IV4D2ZayyWfvPUTPC6BPVZdQzQZHlUycTwsZaqqlixzqR
-	 xzaQPMzYKUMH34iwUMCbO5hbxi+xxptIQYMTLams7gcuyRudmFphiz3eE7qoozuX7A2Hg
-	 SzaisPLvj+a1Uav+DF61fxY6rgEGarcRKz/fUCkZTokZ9t5QsRKMntHaFTD2f7GB4hA==
+	bh=yBQx8odNckpQrm9foY6y5EmwFFb2sU0z5iiwFh9FvFA=;
+	b=E2HzXhSc6S9WbzqW78H0ev0hlPYGE7QNwdL15KcQSeD7QRK1oHPeDebAyKrKVPCOZcNl
+	 YtBEgQ3TtgLNGNuWLXVEf+kxcXl3Q6gJsebwQOyvRr4UZUCPzSF9s31MPF+pwEguu96Vo
+	 HoSQxKNLnB8C1Vh3aCKnpSxY28ICf8b0WLZvdVbi5L3/BPJ5XWvg8RTU+1A4yyyddw4Xs
+	 zqp+eIKOfnuoWPKxUqjiWV3TCSObbgWIT3r8xcjG7aGtBp/bsrTmGcRcLNVLNZ+mZxgM8
+	 BZTs7kKZXyjQSWDoFRDWtBN/6nVPwG+RianpBKekvvxrrEbCPcVnen7T6NWY0zSFdog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCIL2nNV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMGbP4Mk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA68E606A322
-	for <linux-sunxi@lists.linux.dev>; Fri,  4 Dec 2026 10:55:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3AAF606A322;
+	Fri,  4 Dec 2026 10:58:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aCIL2nNV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56BDE1F000CE;
-	Fri,  4 Dec 2026 10:55:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMGbP4Mk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 622931F000C2;
+	Fri,  4 Dec 2026 10:58:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796381707;
-	bh=WsPl+7BzgTTtZzPughsMp/4fAFEDXVqQ9kB/RnWVehE=;
+	s=k20260515; t=1796381937;
+	bh=yBQx8odNckpQrm9foY6y5EmwFFb2sU0z5iiwFh9FvFA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=aCIL2nNVH3Wp5Trc4ZTL2+Vmic+ZfX7P+u6FzJpw35o7GdQuTjgPaFAGQUzpYvCz0
-	 sQuy+v4OevyL9NZmp7vLa0hDXf0kxT18DkqVYL7Hudg/XjQurYE3BQ6qyQv3jSzYCj
-	 m/WmHfXIOyBsPTbGD55mOZ6wVsCMLYKmrCnsOSY5l6Ep6+jOw7Y+q2UAWw8xr/ELbu
-	 dlbTypJn8dF84mE1/v0imgpSyPSt+eulZ7n2E90RpIf9X7pW2hnw8u/QIzPzzIOyNX
-	 g4Ctx/3nZYci89XedA9NMwVh3DO/jZU2eVtOIkaEvcld5Gwy7AYgrqoMomTStNEfYm
-	 RpMaDGDz6hEsw==
-Message-ID: <sashiko-outbox-249642@kernel.org>
+	b=ZMGbP4MkISYTml+ZYn/qnL5jzmuRD4ayeKkj9HLUrYUpnr3OLXSsQwF7VSz+1tBd1
+	 vxB3INODJea+vBiGcQNbFye8hyn9N28m7xW6J+60SKkjyPaXk+s+BYpsZWLramlaJn
+	 nJb2HDLoYgl76qebb58oXfO//arCyZ4yuMmukIzYfB7vNNHxjdVlfBvESNwiir096/
+	 uyJ2XepyR+B7NLRP4AUS23FiKU62gmQkl6DtrOf81J+LcjAQXmHjgI0uVQxMVF0ET/
+	 o72Un5lpjkY9YB/D8OX/02VzUI4Y24y3bSy+963xT3QkKAnIHDnSd5zo2gSqSUn2X1
+	 wsO4tAt4Bnlrg==
+Message-ID: <sashiko-outbox-249647@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v1 RESEND 3/3] media: sun6i-csi: bridge: Remove
- duplicate mbus format entries
+Subject: Re: [PATCH v7 3/5] thermal/drivers/sun8i: get calibration data from
+ two nvmem cells
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Arash Golgol" <arash.golgol@gmail.com>, linux-sunxi@lists.linux.dev
-Cc: media-ci@linuxtv.org
-In-Reply-To: <20261204105114.23758-4-arash.golgol@gmail.com>
-References: <20261204105114.23758-1-arash.golgol@gmail.com>
- <20261204105114.23758-4-arash.golgol@gmail.com>
+To: "Mikhail Kalashnikov" <iuncuim@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <883618c8962e1457a9dbefe500ac9ceefc4cc67b.1796378254.git.iuncuim@gmail.com>
+References: <cover.1796378254.git.iuncuim@gmail.com>
+ <883618c8962e1457a9dbefe500ac9ceefc4cc67b.1796378254.git.iuncuim@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Fri, 04 Dec 2026 10:55:06 +0000
+Date: Fri, 04 Dec 2026 10:58:56 +0000
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -63,33 +63,57 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] media: sun6i-csi: missing Fixes trailer for duplicate mbus
-  format fix
+- [Low] thermal/sun8i: dead nvmem_cell_put() at out label in
+  sun8i_ths_calibrate()
 --
 
-commit 850b1e10a5f40c70aa0ec931f64f3f8c9b5c9f03
-Author: Arash Golgol <arash.golgol@gmail.com>
+commit 868b0257ac69107a99481c39419164e961cf6b23
+Author: Mikhail Kalashnikov <iuncuim@gmail.com>
 
-> media: sun6i-csi: bridge: Remove duplicate mbus format entries
->
-> The driver reports MEDIA_BUS_FMT_UYVY8_2X8 and
-> MEDIA_BUS_FMT_UYVY8_1X16 twice when enumerating supported media bus
-> codes.
->
-> Remove the duplicated entries from sun6i_csi_bridge_formats[].
->
-> Signed-off-by: Arash Golgol <arash.golgol@gmail.com>
-> Reviewed-by: Paul Kocialkowski <paulk@sys-base.io>
+thermal/drivers/sun8i: get calibration data from two nvmem cells
+
+This commit updates sun8i_ths_calibrate() to iterate over all entries in
+the nvmem-cell-names property and concatenate their calibration data into
+a single buffer.
+
+> diff --git a/drivers/thermal/sun8i_thermal.c b/drivers/thermal/sun8i_ther=
+mal.c
+> index 1412bce630c0c..3606548801f02 100644
+> --- a/drivers/thermal/sun8i_thermal.c
+> +++ b/drivers/thermal/sun8i_thermal.c
+> @@ -300,43 +300,68 @@ static int sun50i_h6_ths_calibrate(struct ths_devic=
+e *tmdev,
+> =20
+>  static int sun8i_ths_calibrate(struct ths_device *tmdev)
+>  {
+> -	struct nvmem_cell *calcell;
+> +	struct nvmem_cell *calcell =3D NULL;
+
+[ ... ]
+
+> +		caldatapart =3D nvmem_cell_read(calcell, &len);
+> +		nvmem_cell_put(calcell);
+> +		calcell =3D NULL;
+> +		if (IS_ERR(caldatapart)) {
+> +			ret =3D PTR_ERR(caldatapart);
+> +			goto out;
+> +		}
+
+[ ... ]
+
+>  out:
+> -	if (!IS_ERR(calcell))
+> +	if (!IS_ERR_OR_NULL(calcell))
+>  		nvmem_cell_put(calcell);
+>  	return ret;
+>  }
 
 [Severity: Low]
-This fixes a bug where sun6i_csi_bridge_enum_mbus_code() reports
-duplicate media bus codes to userspace.  Those duplicate entries were
-originally added when the bridge subdev was introduced.  Should this
-include:
-
-  Fixes: 0d2b746b1bef ("media: sun6i-csi: Add bridge v4l2 subdev with port =
-management")
+Can this nvmem_cell_put() at the out label ever run?  Every successful
+of_nvmem_cell_get() is immediately followed by nvmem_cell_put() and
+calcell =3D NULL, so calcell is always NULL or an ERR_PTR on reaching out,
+making this cleanup branch dead code.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204105114.2375=
-8-1-arash.golgol@gmail.com?part=3D3
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796378254.gi=
+t.iuncuim@gmail.com?part=3D3
