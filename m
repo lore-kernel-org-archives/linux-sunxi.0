@@ -1,63 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796385896;
-	b=dLstXYJzhlVmNxszD4i3RyXgcZgOlkGJjpO6DOdScZ972YdDnF5le6T5pN5cTrOkj69y
-	 2AFk9IB38Vtk/03duzkkrbUMZsayJhSTO5FPNlQWlI2M7oYD9R2bCrv35LAiw/Tv4+oo9
-	 XyYmkpaDjb8sXou8VbI/nyj4xmDJtAYMyyAYRRfynSKMbHkCKU8KfMi+tobPvUlCgn16N
-	 Tl83IUq8JFbrKasOODZDLRaT5zE6GJkaf1H0LTgcNttAV3bzXhiWBjjEUv2SndgqLF/lE
-	 5D6e9zOdW3jzoynbAW7fHZMPKZD5YbNYVaM+zwaNx/SSeRphTGg8iPkDjOxJaR8UTHA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796385896;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:User-Agent:X-stable:X-Patchwork-Hint:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=8ZjeeycwQJ0n669DnRrnQfTUxLGRbQvdlloMsujTNck=;
-	b=PPQmhTn79SHy9ODMgT3LE8XNzwMz+3lXY4g6qOL1UgODNhnzxVW8LocTc/uEaOLJYpPO
-	 Uo8Qxwf8KtBdly45LglymRdg3zI1WzAMxqfWL98nKPD4kKtgrxF4IpQjioD/exBDneJ4P
-	 +nor8A4ckHUn+fx0PWVik44O6DO5eWYi4auqazRVaJrFKv+wrgcGERvh6Lw0jwiL4lhLn
-	 JpzF8GG8r2SQrfEZ9m4rZuv7wlQWTj49uS7EuTcBadVc+4Syy/NncjUPUc6e+VW9shbn3
-	 7GF47hnAHSoR8WFMPCJyJOfMRDSvPYQM6q54JQHBYK5PdyioFRQHj+MQXTR+Edx0AKw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0WUe4wrf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796396977;
+	b=cUD9a9gJ7qjEF7HMM+EXytVGF0L9iMt/fWPZwZ2u1bNF5JusdlRCi+GIIhJQ73s92LO5
+	 BZOkL/IgfAMG0HGd8uW7dqoNMQPHUH9j1j/DqQ/sn5XTCe0GYHPq94rQTKnMSfnMpuobh
+	 jhZmXVVeXy1NM8qwQbOnBu9m7P1RqyZ0q1oEijPaHQWXyTif7qDtXurJPui3+9sBCfF8r
+	 Kc2idlFFDiQUREBbv2B1h4yPwzlobT/BBHbFkNXLqWZnp262S5G5VvPn0sphE9RA/SdUz
+	 meEgqmbJyic8IYhl9uE+Au3xP64/fcEOQUQojFS4gG+2i+ogsTt/AnAgi+hLCXyMN2A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796396977;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=IF7ziiuE9RvWm84LZtQscVCi2Jjh2978KcBnnnBnpgg=;
+	b=K6Kpk61JRNlY7MLDQjTumUN278dZiI+R7+EJ+VUEkmRKIdp2nMI/RjMM94kC0OvJoun5
+	 NmMQ97b1QFS5OBhiIiGY3TIWzf6L3+cRyaitfamhEmkh2MCQ0UssDvykBXWscGLX0LoVF
+	 y2hlK7OWiRAviQAU8yO7SBRmoZM/thjaLl5rzruHzcFqlqfYvSBE/MULGxZNEFSrfoAfn
+	 FuoAlwJxwXTyRsxofRYKE22msILjAxLalRWnaBcymiLoB7Wo76j5qdKJCLuMgcwIPd9Yd
+	 bDRudmzPkZasNXxdke88iWLnIHXQuFEJLIi8pmNM6P5qHZHJVTWMcmsBkKStdokYqDA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foss.st.com;
+	spf=pass smtp.mailfrom=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=oZGM1nix;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.13
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011013.outbound.protection.outlook.com [40.107.130.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA10606A322;
-	Fri,  4 Dec 2026 12:04:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AFA5606A32C
+	for <linux-sunxi@lists.linux.dev>; Fri,  4 Dec 2026 15:09:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AFA5606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=0WUe4wrf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CD991F00935;
-	Fri,  4 Dec 2026 12:04:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796385895;
-	bh=8ZjeeycwQJ0n669DnRrnQfTUxLGRbQvdlloMsujTNck=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=0WUe4wrfSMRgq5Ql8x92bJrhCB/554KAoOYjZZCo+LGa7ntgSZmxrbhWaPaqyBJZe
-	 xIDCpRFd3+0Op0TkRIEcS243mxdIDEgV/qYFUdVaCyHI4kEZgiu/hUTn3Z3uovWCoY
-	 cIjDVWo9uhwjGK2pwZRHqTG4eEqb4QWNtzzIC8yA=
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: stable@vger.kernel.org
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	patches@lists.linux.dev,
-	Chen-Yu Tsai <wens@csie.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	linux-sunxi@lists.linux.dev,
-	Huacai Chen <chenhuacai@loongson.cn>,
-	Binbin Zhou <zhoubinbin@loongson.cn>,
-	Ulf Hansson <ulf.hansson@linaro.org>,
-	Sasha Levin <sashal@kernel.org>
-Subject: [PATCH 6.6 0737/1167] mmc: sunxi: Use devm_mmc_alloc_host() helper
-Date: Fri,  4 Dec 2026 19:02:44 +0900
-Message-ID: <20261204100721.266745746@linuxfoundation.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261204100702.047403948@linuxfoundation.org>
-References: <20261204100702.047403948@linuxfoundation.org>
-User-Agent: quilt/0.69
-X-stable: review
-X-Patchwork-Hint: ignore
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=oZGM1nix
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=FSdRZIApza00Ucn3zQAJAQLVlB7jtRc0PUlH4/6oMyC79OHFLdV9GtLYm42wdZRqMihqhRCVcIXf/U2RmHNnqSGNuT8NjiJEtxmgFoZrSRJCuQO3SPr3xHN6bM/G9vDB+gpe5YafZVNRVIckg5adEi0iPF6/1xzX0EymyI5xO6nCY3d/MEGlPVmH5+W5VckZ+KwM444MxCGQLpk2mAM3O1A5D0gbvaKrYfDbkBo7kI/CSM6lUw/xmDJA8jQfygIQ/XTnkhwbabs6837+XuBrfqZ8Le4hPuqyWqy1WkUjifDpEqc1hF98NgqFNdon2Bx1POF4NEWGZJjPvVvIX/bA1g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=IF7ziiuE9RvWm84LZtQscVCi2Jjh2978KcBnnnBnpgg=;
+ b=vjZxoRQm6AF20BcCBXbd0jd/b2EpBp681tmxaTQuaL9bqF18Uh2l553wrAoW8ewAhdp84rwVdYs6aGrh1PrKfWa7tCxUYOuXVrdc2k5MpxLq+GkihMvogYVSa2XYGzjciMjLgsvehQYyYILmYcAoMACyb0rvo+DaTKLCVGICDonuAwy7bGotuNcwiLe/GltByEI9G+hZf0Ki9a0Iozja7rlGj6+1nNj3SNcrErA7DSBp3nfF9kELlqLlPD5fAbUPkFPaOjv2b/Kp2zdLRFMDwn4EcZktD6YMddDexyEDEc8XyfB2Hbfxv+uyT4lrrju2Ef3iImttXTO3Qfx8xbrJdA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
+ 164.130.1.60) smtp.rcpttodomain=oss.qualcomm.com smtp.mailfrom=foss.st.com;
+ dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=IF7ziiuE9RvWm84LZtQscVCi2Jjh2978KcBnnnBnpgg=;
+ b=oZGM1nix7maQEM+RueMXOnDd9W1VJNy7DZM6335Pq0NnHFitpUn9AUOzY3QxvEGxvE6//Lgi0WurAWva0fL/fW4/s6filBPzfhVooDjtljsJeupuON6YtVyFxtpIf1yNPhEceV3/wHAcpvVfGzy6HT3gqSifhEVjF4/xZj0UnMANVW/TqfudfNY5nHZpoJOSUzl8Kl80Sp66Uz1THOR+OlYHAwqaWHFL8DrbQvlq2+74NgqsVsI60foShv76SpdA/5UFK8CjfnB/tSfGhVQZfm/f4W2Nrd3QMhtP/Nf9It7EkWATuF2E/xTzMS4Mpz4X7/iD8TNYZIQVbIpUlSCH3A==
+Received: from AS4P251CA0003.EURP251.PROD.OUTLOOK.COM (2603:10a6:20b:5d2::9)
+ by AS8PR10MB7452.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:5ac::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.5; Fri, 4 Dec 2026
+ 15:09:32 +0000
+Received: from AM2PEPF00070CF3.eurprd02.prod.outlook.com
+ (2603:10a6:20b:5d2:cafe::54) by AS4P251CA0003.outlook.office365.com
+ (2603:10a6:20b:5d2::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
+ Dec 2026 15:09:32 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ AM2PEPF00070CF3.mail.protection.outlook.com (10.167.242.5) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 15:09:31 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
+ 2026 16:10:41 +0100
+Received: from [192.168.8.15] (10.252.31.122) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 4 Dec
+ 2026 16:09:18 +0100
+Message-ID: <c48155add16c4e0f3d9d411e22df02eb31ac9c60.camel@foss.st.com>
+Subject: Re: [PATCH 1/3] ARM: stm32: select HAVE_SHARED_GPIOS
+From: Antonio Borneo <antonio.borneo@foss.st.com>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Russell King
+	<linux@armlinux.org.uk>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Chen-Yu Tsai
+	<wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, "Samuel
+ Holland" <samuel@sholland.org>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>, Linus Walleij <linusw@kernel.org>, "Bartosz
+ Golaszewski" <brgl@kernel.org>, Leonard =?ISO-8859-1?Q?G=F6hrs?=
+	<l.goehrs@pengutronix.de>, Chris Morgan <macromorgan@hotmail.com>
+CC: <linux-arm-kernel@lists.infradead.org>,
+	<linux-stm32@st-md-mailman.stormreply.com>, <linux-kernel@vger.kernel.org>,
+	<linux-sunxi@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+	<linux-gpio@vger.kernel.org>
+Date: Fri, 4 Dec 2026 16:09:16 +0100
+In-Reply-To: <20261103-panel-mipi-non-exclusive-gpios-v1-1-aa862c1d71e3@oss.qualcomm.com>
+References: <20261103-panel-mipi-non-exclusive-gpios-v1-0-aa862c1d71e3@oss.qualcomm.com>
+	 <20261103-panel-mipi-non-exclusive-gpios-v1-1-aa862c1d71e3@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.48.4 
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -67,91 +125,101 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AM2PEPF00070CF3:EE_|AS8PR10MB7452:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4373dd12-2597-48a9-39f3-08df5218996b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|32650700020|82310400026|376014|7416014|18002099003|22082099003|921020|56012099006|261102123227099003|261021135927099003|261022075727099003|261026140227099003|261022105027099003|10067099003|261028144727099003|261021121427099003|261009223027099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	GzHlJ8rm/ln/PjWjqWJ1naFL/CZ9cU+QOtOHGrrCbRpdod0KljG0QyheL2yGwlsHkVU4t3LM4TYYWcm9dJySd71gNdZwyr90yk9ioWNpbbkZDkKYFuGZvsRoMGoFTq+dx9cjzNwvnfma5YMa/VdkdSf5iS7VXCeFXYuBMvQKofU56P1rc2rKHBUC723ubtnhg31RAz+y25ppps5Ilz+jxmbqwbyAn+wEsjADW7Np/kr1xfB5NrCWXgkVsuUyjZiZmpq2Vjb1IItK5uzkz0tFgp8ioV7xTB+3aYb9G0Z2ccg6rjfU5fp5dOseZE/M4eXQDvz2o84CUjYlLa4zIuP9HY+JcoosDgTjxDuWiJSOGGNBq8Xq9VssGav7472dPGNJJFHS9TG3OPtQk2e/nSuTXEIV602kb1rU99nUVLkwgFM1Xz5BGpGBSB9fKbAZw0j/VZfDlKMs9elem5HEa03stgRb9J5Pfy+ZdOwAFrz3fD4X/OdPZ33csMge0Pf4N+96mbRTSbY8wYTdTFqMqJbXUg6LusGbF7zNbYw/qKbfQRI9E37wb1ZaTrXu0eJlEI1x0uXNBmg0PG67NwR3QEHHkKUjEXy3b8bNX6g/g4IDMUrJqJUstUZBZMuas18ZrubASsSRe2NcbyISRJr0p8Zi4Z2aEKwKC7VLie7SZvHUITC5DadI9pb//fEsC0lltIXfS6n4epzyoesTkflkhO5Ke/lWhXJNkREaV6bQdReHfp3Eijy44LNi/LSFZpY7pSUV
+X-Forefront-Antispam-Report:
+	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(32650700020)(82310400026)(376014)(7416014)(18002099003)(22082099003)(921020)(56012099006)(261102123227099003)(261021135927099003)(261022075727099003)(261026140227099003)(261022105027099003)(10067099003)(261028144727099003)(261021121427099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	ZWEuynOhxfWmB2O/HGMiiX7HmBH8wAvF3kEEHMiPOzfPk5O78n/xockWSqUe1yeW7vzZSwEPQ27Yu30nflmJsVtNyDXMH7ldZTDojZtj1eGm47qa8NYQ0f+DSmQ+rADYweaBDxJ+lDxle1E032cQ8JMmwU4exLehuwkvQoSNGNm/8OhGkt6aB37bZWA7pmNXg3SKjZMo0OSsdHu9yxL49lEo4lW1meGvJsAPWLoz1kRNjY3Vh4Fei6EVmrKoumuj4PxaJFVHdQj7oNQp5tS37ID5xJuQ98vtFquO1Lbgne7amQs1tOaGcByWyhqkafu5SGgicmrkHyHuDLKWKtUfWLrnNR1nl++r19D1Gwv77SNnPLHfhqE6YHNyqlEWyzL6s9275S1knCHuTj6AypKLGYUV/z9ow9Hblnat/mR9pDvtp9KFhpZzjksbjFo/vZ6j
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 15:09:31.5733
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4373dd12-2597-48a9-39f3-08df5218996b
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	AM2PEPF00070CF3.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR10MB7452
 
-6.6-stable review patch.  If anyone has any objections, please let me know.
+On Tue, 2026-11-03 at 14:33 +0100, Bartosz Golaszewski wrote:
+> Enable automated management of shared GPIOs provided by the GPIO shared
+> proxy module for stm32 platforms.
+>=20
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> ---
+> =C2=A0arch/arm/mach-stm32/Kconfig | 1 +
+> =C2=A01 file changed, 1 insertion(+)
+>=20
+> diff --git a/arch/arm/mach-stm32/Kconfig b/arch/arm/mach-stm32/Kconfig
+> index 4ac3384e397aabd86e4843d6a6326cd22a2dd66e..ecb6b35610f4988b4fca3fa10=
+defc260a149f7c1 100644
+> --- a/arch/arm/mach-stm32/Kconfig
+> +++ b/arch/arm/mach-stm32/Kconfig
+> @@ -9,6 +9,7 @@ menuconfig ARCH_STM32
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0select ARM_AMBA
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0select ARCH_HAS_RESET_CON=
+TROLLER
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0select CLKSRC_STM32
+> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0select HAVE_SHARED_GPIOS
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0select PINCTRL
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0select RESET_CONTROLLER
+> =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0select STM32_EXTI if ARM_=
+SINGLE_ARMV7M
+>=20
 
-------------------
+Hi Bartosz,
 
-From: Binbin Zhou <zhoubinbin@loongson.cn>
+ARCH_STM32 is enabled by default in multi_v7_defconfig and in the deprecate=
+d
+stm32_defconfig.
+ARCH_SUNXI is enabled by default in multi_v7_defconfig, multi_v5_defconfig
+and sunxi_defconfig.
 
-[ Upstream commit 5a8af27596118f3e6a121059ac7ac8c299bee164 ]
+My concern is about all the other platforms that use these defconfig and
+will then embed the extra shared gpio code, while not using it.
 
-Use new function devm_mmc_alloc_host() to simplify the code.
+The driver "panel-mipi-dbi" has the feature to share "dc-gpio", but none of
+the upstream DT needs nor uses it.
 
-Cc: Chen-Yu Tsai <wens@csie.org>
-Cc: Jernej Skrabec <jernej.skrabec@gmail.com>
-Cc: Samuel Holland <samuel@sholland.org>
-Cc: linux-sunxi@lists.linux.dev
-Reviewed-by: Huacai Chen <chenhuacai@loongson.cn>
-Signed-off-by: Binbin Zhou <zhoubinbin@loongson.cn>
-Link: https://lore.kernel.org/r/ee7726b1ea37084258a5d8cec67cad12473152c2.1748933789.git.zhoubinbin@loongson.cn
-Signed-off-by: Ulf Hansson <ulf.hansson@linaro.org>
-Stable-dep-of: e35e360bd668 ("mmc: sunxi: fix clock and runtime PM leaks on probe failure")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
- drivers/mmc/host/sunxi-mmc.c | 22 ++++++++--------------
- 1 file changed, 8 insertions(+), 14 deletions(-)
+Looking for the compatible "panel-mipi-dbi-spi", I see that:
 
-diff --git a/drivers/mmc/host/sunxi-mmc.c b/drivers/mmc/host/sunxi-mmc.c
-index e0ab5fd635e6c..cc7c8594a6cac 100644
---- a/drivers/mmc/host/sunxi-mmc.c
-+++ b/drivers/mmc/host/sunxi-mmc.c
-@@ -1369,11 +1369,10 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
- 	struct mmc_host *mmc;
- 	int ret;
- 
--	mmc = mmc_alloc_host(sizeof(struct sunxi_mmc_host), &pdev->dev);
--	if (!mmc) {
--		dev_err(&pdev->dev, "mmc alloc host failed\n");
--		return -ENOMEM;
--	}
-+	mmc = devm_mmc_alloc_host(&pdev->dev, sizeof(*host));
-+	if (!mmc)
-+		return dev_err_probe(&pdev->dev, -ENOMEM,
-+				     "mmc alloc host failed\n");
- 	platform_set_drvdata(pdev, mmc);
- 
- 	host = mmc_priv(mmc);
-@@ -1383,15 +1382,13 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
- 
- 	ret = sunxi_mmc_resource_request(host, pdev);
- 	if (ret)
--		goto error_free_host;
-+		return ret;
- 
- 	host->sg_cpu = dma_alloc_coherent(&pdev->dev, PAGE_SIZE,
- 					  &host->sg_dma, GFP_KERNEL);
--	if (!host->sg_cpu) {
--		dev_err(&pdev->dev, "Failed to allocate DMA descriptor mem\n");
--		ret = -ENOMEM;
--		goto error_free_host;
--	}
-+	if (!host->sg_cpu)
-+		return dev_err_probe(&pdev->dev, -ENOMEM,
-+				     "Failed to allocate DMA descriptor mem\n");
- 
- 	if (host->cfg->ccu_has_timings_switch) {
- 		/*
-@@ -1481,8 +1478,6 @@ static int sunxi_mmc_probe(struct platform_device *pdev)
- 
- error_free_dma:
- 	dma_free_coherent(&pdev->dev, PAGE_SIZE, host->sg_cpu, host->sg_dma);
--error_free_host:
--	mmc_free_host(mmc);
- 	return ret;
- }
- 
-@@ -1498,7 +1493,6 @@ static void sunxi_mmc_remove(struct platform_device *pdev)
- 		sunxi_mmc_disable(host);
- 	}
- 	dma_free_coherent(&pdev->dev, PAGE_SIZE, host->sg_cpu, host->sg_dma);
--	mmc_free_host(mmc);
- }
- 
- #ifdef CONFIG_PM
--- 
-2.53.0
+- arch/arm/boot/dts/allwinner/sun8i-v3s-anbernic-rg-nano.dts
+    dc-gpios =3D <&pio 2 0 GPIO_ACTIVE_HIGH>;
+  has no other references to "pio 2 0"
 
+- arch/arm/boot/dts/st/stm32mp153c-lxa-fairytux2.dtsi and
+  arch/arm/boot/dts/st/stm32mp15xc-lxa-tac.dtsi get included by board DTs:
+  - stm32mp153c-lxa-fairytux2-gen1.dts
+  - stm32mp153c-lxa-fairytux2-gen2.dts
+  - stm32mp153c-lxa-tac-gen3.dts
+  - stm32mp157c-lxa-tac-gen1.dts
+  - stm32mp157c-lxa-tac-gen2.dts
+  all using the same GPIO:
+    dc-gpios =3D <&gpiod 10 0>;
+  and none has other references to "gpiod 10".
 
+My conclusion is that neither STM32 nor SUNXI arch need HAVE_SHARED_GPIOS,
+at least not on current upstream DTs.
+
+I have added in copy Leonard G=C3=B6hrs and Chris Morgan, the developers th=
+at
+added the panel's node in the above DTs, to get their feedback.
+
+Patch 3/3 could be merged independently, dropping 1/3 and 2/3.
+
+Best Regards,
+Antonio
 
