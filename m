@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381508;
-	b=oUZcZwA8WVhhPgMd54bJHVgMalNwb7KkCyQU92jmXkkWt4tjhakS3QJb+8m2Nhmjbblw
-	 1oGra1wEwWFg+AU7BQ7+h3LXbEHHJK6tZ4Ar5o5PXkUQewGMor+d8O/NyjqYn6k96AMgS
-	 76OP9o7dz5tYE3Ydwb/tc1BtQy/HbYEy/BpKIpJDMVqarHeECnWetdi02Pf1EJiFgkmgH
-	 zykcgMaXjH2LijkdfsYKz1cWQDFTms3hTzn05gmCeTOq9jbPwS5OKOXUO/332X4KxVDqP
-	 6SM2QaYoeZb0tDDllYfViljpnH2zhV6c+fa5ghQYurzG1c1QyyPZPjLeQscmfKxnkYw==
+	t=1796381574;
+	b=i+djp568ZNnlNHONxFGf0HMmT3LTcatys+86HQt8qeWgtcp7DFHIwQwz3rp2wzu7z06N
+	 HH3/IpwrSnLq/wq+ZxJZtnVimomvHcsFK/nLGbjXFApM41c3QNikLsVAq+2P3KBezrfUI
+	 Hj+Thj2IW7zwBhJP43EZA6sQDklS/WAR+70RQ5yAvVtCYQIcHmmk4pMPbUg8wCuiGQfAa
+	 XPY74k4w2nECBvab7s76EDJS8L53LzzzmDEZlCZEt1nN540eBp5JnL7Xho68CMjNFPI8r
+	 8JU9A5BFamNNPr3U81DlbslYYzspHlArrIGodBaKeOX3VPv82znLaJ0vL5Xd680bt7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381508;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=hgmnL8mkzlZYj6mWZA/tchnETE3V3TFCY3ed+26L7nQ=;
-	b=2rp98NSgEJAxZw3uxSkPJL2CUwxms565p7+uhCaKH932gnmcst66Wfjo3h97vkUKzjlZ
-	 QRa0cNPtpV15eEyjCgtCyoJ+2oqBb9JIfKAj9TMm9xTI15NMIzt2SMMKSOfMm83sDVZ4l
-	 6GmwY9Xae2puzMPYc0uhM8jG4mj84vl/C1nG8OfWxhtOBD6InuUZYb7e88Htq6yaxAIvo
-	 +yV4k3uojafykFozcRauwVt3YfNRHNf0VoBn2fQlGlRwVt/9ZOVX1bKLjvXBKw5iueJul
-	 jjSAwK+zM1vfCRDfn3/zsvGr+frDgkVWMpMR9PO+tVmnm1oJ1Vs82R0qXOV8tf3ilIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381574;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=fty7FWXqPDD9Y2ZogYbYW4I8lJXXEH4Et7bURFZQ6rE=;
+	b=c/9ozgFpVQQjwpHu5Asnz39tTYGwTHxyHOdY5eCoG1dgf3r/eQEIGC+xEXPwWOoxW3WN
+	 wR3nX1LvW4uNgFWuiNCTM8RxQ921TTyfXR1PDZ4BVB/Sog8wavcyQ3WyL8u3rdwhEgGWt
+	 JazUxPjE6C6SsHCN1+TBqRSJVluUPFeWuig00XE0NKY3Mo6V4eQ2IlJVT9oGFo9JiLk1M
+	 pdjhxBRHpnHrsMvhL6HNB4+DwbPgWnh+U8f4uBFiDWAwabdbUIb0O7MiaG4vAKTEy54s4
+	 7Zak5ilDh9nwFP/xYKa0Uu15Qb79AioEfARtDXXOuNmGHGWtEyrcyq/ZbLiOsLLE67A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b3wW4tzM;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEX1wF3B;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EDBA606A683
-	for <linux-sunxi@lists.linux.dev>; Fri,  4 Dec 2026 10:51:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EDBA606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92152606A322;
+	Fri,  4 Dec 2026 10:52:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b3wW4tzM
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso7473565e9.0
-        for <linux-sunxi@lists.linux.dev>; Fri, 04 Dec 2026 02:51:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796381503; x=1796986303; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hgmnL8mkzlZYj6mWZA/tchnETE3V3TFCY3ed+26L7nQ=;
-        b=b3wW4tzMm2CTAyNhO8oEdRs4FOYjRAa2Jd/bma6KmV/zWpj21nlJmnUpMSy4qijVK/
-         XFwtmUGgjz1fKwNkQph6Bi/zeaoV1oDYauZOcxfAxQy6NdpioWOyQG0ElxGzRPVJibi5
-         /7DsdsifTqReQogU8S/RkYJz0dsIacRvUUnFkizJOZWYhF6Rb6l9237wYA8s6T4wXr83
-         /+3SoKL5iGDBlzkfNsk29YBkC+RU8szJW4Usz5OZZLAEMbGCwmqGQUED8H/Zq19JqfTc
-         xjv278NIF6nIYKMoWcvs6dZe5+CNriVlPJk6RsRlVKDdugNXNxN4s71jwsTQTZjltfjK
-         Rw1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381503; x=1796986303;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hgmnL8mkzlZYj6mWZA/tchnETE3V3TFCY3ed+26L7nQ=;
-        b=bATyLbKyVyHKColY17Mal7UGyh2HzSKb09kF4ieZTVkOKPUquJ77MuYmXQaSAL5OVI
-         vh9gB9KW+NJ6eQNbZ+s8rvRB+46HBn58m9ARYldSQOVl2dVZ0iIEo6VTmxIpL0xCmJnB
-         FqajKKlkGNFC5DRbSywqLASOq/LKtlK1vxi/9cb8P+T3FHKKrfpiR1J+5YgpJxLrPJ12
-         5Lk4iRcrDBHJvBFH2ydMT5aIPguF0WYwYYpvt2LgJBbVPm2N9TsqXnpsPigVX502BGiI
-         +Gfai/8LHPFqIuIgawxdLWUuGfqsPGWm+djgpEC0sipKOxSdVlbT6K+MI4fbhLnUvWWK
-         VldQ==
-X-Forwarded-Encrypted: i=1; AL+hErGZMo4XTUZ7cLneRBGQRLSczD+7DXFWTmmcnOkmUb+Ouf2ixgLxLPxCOh/KprOTo1JoHhAp32bJ0Jj3lA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+vQQmpaTpH7Pxvs7/cTAf0ckM6vu0nC6/wP33QmuLSBKD+0Xn8
-	1/cvWgsAgwPULg8BxVS1320eAUq6Ht54uQS7kbgMNG9mLfyJRpS9dWcS
-X-Gm-Gg: AZFdTZdXIJzhPB5dB0Ath6/IlATIOZQ6ikEX6GUQI1q3gX2kovsMA92IPRk8RSyGWp6
-	tVGyiyj5zR1HBWO0lJ2RW8k0lrBfCqOey6y+JVwRV0Sy8Ipjyd3Zm4jMCDucRPQBNLkPiLjcli8
-	3wo5JKxBe5IBDp4ezeIp4Byrxz9bT0IBAqvLeh4O+526W5EXt1yVV43BUd5v5PHqGLCvuzFhvvB
-	4fDCGkIqUsqAFSBf8wnVCcALqjZhsOENUKAHADNb6g3fHe4ZI96aaa623GOoHQYPeGxsdKpLRLH
-	a6Bk9n7D5zmZMynIO1V095ERVEj3AipGuk+E9x5WvvO1sJS13KLfOFY5o+8lVYEAdMApFOmR3kT
-	9iRb2KZXVnWnC2nLFm7uHEzf8Sio9h0NRYl7J5kicp2pXgJF8lD2kn+fzZXZHsm1EmqYHQIbylO
-	szyyE2fHkrMBIQs7MsYretJzm5Syt3DpWJeOoO3NrYdK9B2zJ6jUNM9WbAQjqP1ilxDm51yj/Uy
-	NkzA3MlJyjjPRMjQkgN4TGSV/MdcgSmuyUE9Og7zMbpWCBpMNfgktDDGlphojwgNXsuhZ/ZeSao
-	dJyMYwnoW/YUAQcrk5aISZ5K0zYFa44u3Iv50fqVhCXwPV7hk/W+uBkSQzSN/XLDdQ2lP6mAog1
-	s7so4vJ9au5w=
-X-Received: by 2002:a05:600c:3b24:b0:4bb:685e:cc41 with SMTP id 5b1f17b1804b1-4bbeb879732mr31463265e9.8.1796381502900;
-        Fri, 04 Dec 2026 02:51:42 -0800 (PST)
-Received: from thinkpad ([5.211.179.92])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17445284esm4902321f8f.44.2026.12.04.02.51.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:51:42 -0800 (PST)
-From: Arash Golgol <arash.golgol@gmail.com>
-To: linux-media@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev
-Cc: yong.deng@magewell.com,
-	paulk@sys-base.io,
-	mchehab@kernel.org,
-	wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	Arash Golgol <arash.golgol@gmail.com>
-Subject: [PATCH v1 RESEND 3/3] media: sun6i-csi: bridge: Remove duplicate mbus format entries
-Date: Fri,  4 Dec 2026 14:21:14 +0330
-Message-Id: <20261204105114.23758-4-arash.golgol@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261204105114.23758-1-arash.golgol@gmail.com>
-References: <20261204105114.23758-1-arash.golgol@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEX1wF3B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 240911F000C2;
+	Fri,  4 Dec 2026 10:52:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796381574;
+	bh=fty7FWXqPDD9Y2ZogYbYW4I8lJXXEH4Et7bURFZQ6rE=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=aEX1wF3BSLSp/dZlSqxdD/zZTFN6za8wM96QLsJkQhAbGsXP4UsD58ogfdPdfUCwK
+	 A+Ve4K+Zkc1awtbjOt7gD8m7OmxjoMsCmB8gmxZe+6WvBhrdUzSXcftBW76ID3DYA2
+	 o1hyIk5KeXA5z1bcajmFUeLBMBhbinAWPB9CwLW2vfarSBv1Cp9i/oEFn6DlfG4aWx
+	 7L7LE/Aqs+w3nD+sj74UTNaXdxiXYXSlALfEcgd4TPylrDH+HIJh+RJjVbw0/ks1UZ
+	 Jmhhah/vi4X5y4u1y4j0Wrgw4WzR0/orylkQIWQYhOgakHq/ej0BYyZmxWYqGGQAGZ
+	 bwzo0qqeBTKLA==
+Message-ID: <sashiko-outbox-249637@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v10 06/11] serial: 8250_dw: derive RX trigger thresholds
+ from the FIFO depth
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Hilliard" <james.hilliard1@gmail.com>
+Cc: linux-serial@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261204-submit-h616-uart-fifo-v1-v10-6-1a9fb4f79635@gmail.com>
+References: <20261204-submit-h616-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com>
+ <20261204-submit-h616-uart-fifo-v1-v10-6-1a9fb4f79635@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 10:52:53 +0000
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -104,51 +60,93 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-The driver reports MEDIA_BUS_FMT_UYVY8_2X8 and
-MEDIA_BUS_FMT_UYVY8_1X16 twice when enumerating supported media bus
-codes.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] serial: 8250_dw: PM_RUNTIME_ACQUIRE_IF_ENABLED() fails in
+  dw8250_probe()
+--
 
-Remove the duplicated entries from sun6i_csi_bridge_formats[].
+commit 145c679556b4e6a2b08dcfe78019d88beee1eeb1
+Author: James Hilliard <james.hilliard1@gmail.com>
 
-Signed-off-by: Arash Golgol <arash.golgol@gmail.com>
-Reviewed-by: Paul Kocialkowski <paulk@sys-base.io>
----
- .../platform/sunxi/sun6i-csi/sun6i_csi_bridge.c      | 12 ------------
- 1 file changed, 12 deletions(-)
+serial: 8250_dw: derive RX trigger thresholds from the FIFO depth
 
-diff --git a/drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_bridge.c b/drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_bridge.c
-index f9ee94fc1293..0331b55f489a 100644
---- a/drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_bridge.c
-+++ b/drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_bridge.c
-@@ -93,12 +93,6 @@ static const struct sun6i_csi_bridge_format sun6i_csi_bridge_formats[] = {
- 		.input_yuv_seq		= SUN6I_CSI_INPUT_YUV_SEQ_YVYU,
- 		.input_yuv_seq_invert	= SUN6I_CSI_INPUT_YUV_SEQ_YUYV,
- 	},
--	{
--		.mbus_code		= MEDIA_BUS_FMT_UYVY8_2X8,
--		.input_format		= SUN6I_CSI_INPUT_FMT_YUV422,
--		.input_yuv_seq		= SUN6I_CSI_INPUT_YUV_SEQ_UYVY,
--		.input_yuv_seq_invert	= SUN6I_CSI_INPUT_YUV_SEQ_VYUY,
--	},
- 	{
- 		.mbus_code		= MEDIA_BUS_FMT_VYUY8_2X8,
- 		.input_format		= SUN6I_CSI_INPUT_FMT_YUV422,
-@@ -123,12 +117,6 @@ static const struct sun6i_csi_bridge_format sun6i_csi_bridge_formats[] = {
- 		.input_yuv_seq		= SUN6I_CSI_INPUT_YUV_SEQ_YVYU,
- 		.input_yuv_seq_invert	= SUN6I_CSI_INPUT_YUV_SEQ_YUYV,
- 	},
--	{
--		.mbus_code		= MEDIA_BUS_FMT_UYVY8_1X16,
--		.input_format		= SUN6I_CSI_INPUT_FMT_YUV422,
--		.input_yuv_seq		= SUN6I_CSI_INPUT_YUV_SEQ_UYVY,
--		.input_yuv_seq_invert	= SUN6I_CSI_INPUT_YUV_SEQ_VYUY,
--	},
- 	{
- 		.mbus_code		= MEDIA_BUS_FMT_VYUY8_1X16,
- 		.input_format		= SUN6I_CSI_INPUT_FMT_YUV422,
--- 
-2.34.1
+This commit derives per-port RX trigger threshold tables from the
+discovered FIFO depth in 8250_dwlib and installs get_rxtrig/set_rxtrig
+callbacks for CPR-described FIFOs.
 
+> diff --git a/drivers/tty/serial/8250/8250_dwlib.c b/drivers/tty/serial/82=
+50/8250_dwlib.c
+> index 4a06dec6e263b..6cfb7674ac119 100644
+> --- a/drivers/tty/serial/8250/8250_dwlib.c
+> +++ b/drivers/tty/serial/8250/8250_dwlib.c
+
+[ ... ]
+
+> +static int dw8250_set_rxtrig(struct uart_port *p, u16 bytes)
+> +{
+> +	struct dw8250_port_data *pd =3D p->private_data;
+> +	struct uart_8250_port *up =3D up_to_u8250p(p);
+> +	int fcr, ret;
+> +
+> +	fcr =3D serial8250_bytes_to_fcr(pd->rxtrig_bytes, bytes);
+> +	if (fcr < 0)
+> +		return fcr;
+> +
+> +	guard(mutex)(&p->state->port.mutex);
+> +
+> +	PM_RUNTIME_ACQUIRE_IF_ENABLED(p->dev, pm);
+> +	ret =3D PM_RUNTIME_ACQUIRE_ERR(&pm);
+> +	if (ret)
+> +		return ret;
+
+[Severity: Medium]
+Can PM_RUNTIME_ACQUIRE_IF_ENABLED() fail with -EACCES during initial
+dw8250_probe()?
+
+In dw8250_probe(), pm_runtime_set_active() updates runtime_status to
+RPM_ACTIVE while disable_depth stays 1 and last_status remains
+RPM_INVALID.  The probe path then registers the port and publishes the
+rx_trig_bytes sysfs attribute before calling pm_runtime_enable().
+
+CPU0                              CPU1
+dw8250_probe()
+  pm_runtime_set_active(dev)
+    (disable_depth=3D1,
+     last_status=3DRPM_INVALID)
+  serial8250_register_8250_port()
+    ... (publishes rx_trig_bytes)
+                                  rx_trig_bytes_store()
+                                    dw8250_set_rxtrig()
+                                      PM_RUNTIME_ACQUIRE_IF_ENABLED()
+                                        rpm_resume()  <-- -EACCES
+  pm_runtime_enable(dev)
+
+Because PM_RUNTIME_ACQUIRE_IF_ENABLED() does not set RPM_TRANSPARENT,
+rpm_resume() rejects the call while disable_depth > 0 and last_status is
+not RPM_ACTIVE:
+
+drivers/base/power/runtime.c:rpm_resume() {
+    ...
+	} else if (dev->power.disable_depth > 0) {
+		if (dev->power.runtime_status =3D=3D RPM_ACTIVE &&
+		    dev->power.last_status =3D=3D RPM_ACTIVE)
+			retval =3D 1;
+		else if (rpmflags & RPM_TRANSPARENT)
+			goto out;
+		else
+			retval =3D -EACCES;
+	}
+    ...
+}
+
+A udev rule or userspace write to rx_trig_bytes reacting to the KOBJ_ADD
+uevent in that window fails with -EACCES even though the UART is already
+active and clocked, leaving the trigger threshold unconfigured.  Using
+PM_RUNTIME_ACQUIRE(p->dev, pm) instead passes RPM_TRANSPARENT while still
+holding a usage reference until runtime PM is enabled.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261204-submit-h61=
+6-uart-fifo-v1-v10-0-1a9fb4f79635@gmail.com?part=3D6
