@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404427;
-	b=hCvkV4VguaBKcGZwzBZOc1qTt5rDENZFF/urR56YngFpmN5h3EgmZOFkVhRcOhV8bk7b
-	 T9tw5bttu9fRD+AzVDXZieH13C2raSEVgsVN78vDqI9eywMW9jWc/zZekwJGLngCZ6/M4
-	 Tf7l833wCd8Gly1j00Wcgo6AbI5Bg+G/6665TIfv92zrxFmsQSBTqyiGgZUCt6LqKlZjh
-	 qyl8tLuPvUNtNBNaqOZQBYrS1PDmQgr+jQou7vWWmwvjZ4y33UpozMbyjgDJkZ5prckGs
-	 qeHGnz36TWgtq776dimFAjjT0UtZ2yjyG8HsnKeLpDuusHHsuziz1Zoa+mOfNMXvOkA==
+	t=1796404429;
+	b=OhsZMzXHECJEtRHW7yGA6rsnp8o4LtpDYB+Xd+sQMIRYpnWQ2cP7Q+NcgXSjeyFwO1vr
+	 bQeHGFS2+eSReqO60Ldgw4Z6p9WdgNAosTVggza6Gp+3EhvellFab8VYgNVtxti4ofmA0
+	 6Ha9jM5aYRWKJcvlEJZWRI+dncgg3knIGyGPbWbUBLPeYj2TMd3LHRAEZ4YXzxSRN6aY4
+	 Lt3Cz63nGcTUcIqRLvKqz5hwtX2I/M0HeEfrRI2UQzCNhPDsZ1b4TszMK9FkFNme4YWAu
+	 nbYNW+cACqNx8quYDxnffJUGaYUtvTGHuNbkLZaQa8LAjwYlb77KUfh8nOt0+pqliZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404427;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404429;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=zRihkFdhvVpv74DT4RkGcuOVqa83oyZiHp2v3UGSW+0=;
-	b=H5gMKuS6wS0rMQTUXv+V+E0zU0B3gnFar/MnOXzBVYoznOLCWxgfPDSVSm6dT/twDdVw
-	 1MahKU9tQCZE3fp7OYiRvtMHJEggv3w5dq/rz6DvRYpZ8cMtbAvDTS+MqAeYCotsISW6Y
-	 fLpPFQCoM+rZdkodpm9kVR/ANi2++tL3xu/cm/BbHg80tcESw88Yp13HmsVM34GVXZqAa
-	 2fajKMbSX9XQ23R6A4Tki16mmII0dk8OQ0knnFAzvtYhKnNXsHP/u82Fi1I9FalO6MjC1
-	 /WNbexnyTtLVm7jYc1e+TrBgvcGV0cF9qF4R7+M++/BPOKEiwujrYaQ258YYk+xsMIg==
+	bh=Js1wYoa7LJ4gU7RQV/Rlu4BB2yQI++mBV3QVKVMVR34=;
+	b=QRWDBchpU6jZDvrDXkZxP3WH+LpedI3xuZYHQt1vioJdljx32G89UlUoiXBK9c2nVR1w
+	 FByQtbkkGc3TJ4I0d+XFdW4i3W+8jhD88GozDo3/xMzS43oE6oF0EoseIjW8GGW8LcuAT
+	 qSDsVsQCS2MlT34RsXxthsbSpp759L1aoTLyGeyxGfZqG/AYYTqflQZ3qGv1/t6MhCU2O
+	 C8+rGyz0Fj5ug76E94aTUsKD8uoO1shwf8SxRTUOzIIw9oHuZlRrRSPy2TO4/L+BsMggA
+	 EOpSdqVFN9/oG1dYGdP+CcJoc7364jO0zNL+1G6Jks/iNyG5Ndy2EfcHxV+pOfCfS/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hq4qqqvc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGrNhZqp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2007B606A335;
-	Fri,  4 Dec 2026 17:13:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 820CC606A335;
+	Fri,  4 Dec 2026 17:13:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hq4qqqvc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABD511F00936;
-	Fri,  4 Dec 2026 17:13:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RGrNhZqp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 258641F00A18;
+	Fri,  4 Dec 2026 17:13:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404426;
-	bh=zRihkFdhvVpv74DT4RkGcuOVqa83oyZiHp2v3UGSW+0=;
+	s=k20260515; t=1796404429;
+	bh=Js1wYoa7LJ4gU7RQV/Rlu4BB2yQI++mBV3QVKVMVR34=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hq4qqqvcYrejg3yEaxw1hsJOp/jofg3gNJYgAxzcsO68uCuC+FGn+rEotSwaTugq9
-	 AFtUpUOuSojl7pasVvWjlR6d9EnupfoO8dFkoVn0xgqJ8fWiAB9///I9ABTw2/l2n8
-	 FXaQSQyuzWcUj9rUe42Joyv6wAKtMz9PYxhrOC3KANQ4scRCYL76sfDlee2pJ93njw
-	 XAYLr/48ZJP9LJe46RrE6hYVort+Ebw48+L/EqlwH1vCt2lPvOPhnAfLlwABTtrTXn
-	 5F8q6EJ4strVWTpW34L2zDIgNThpqAncTBWrhdWJ22aw9OzWkJEsvqsjUp1yeeDQqg
-	 9kAiFzYjwq29Q==
+	b=RGrNhZqpa+j0xmebdqbPLeB0wxO/XgWze7pHLIDo01oJz9q8mshFU1MMgQ+4P4fUm
+	 6NFUR8lyHWFJqjMLo6cAeqmN2B3+DIGlFQ4EMHIoYWCoISA/gZ31dLKuCJ+26aL7Gl
+	 y1/ex9WX+u0OpzIWD2YoJMJS8u0Ncq/+ZwnVVzSiQoRu9CwA4yqoQSE3ydeDMf5z9p
+	 KqOantOPCxEZhSLQvEvi94JPk1SykQLHNK3Eub5oiXdRPRzp3dn3JCcxWlL/AI2bl5
+	 Dj6DWqTFwytMWmw+CaZ8d9GO7yHxRgPGNKcYyDNgxWpFOrkmTpscYxQ7aeklKqcprR
+	 eekwbLElaQxdg==
 From: Chen-Yu Tsai <wens@kernel.org>
 To: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej@kernel.org>,
@@ -51,9 +51,9 @@ Cc: Andre Przywara <andre.przywara@arm.com>,
 	=?UTF-8?q?Ond=C5=99ej=20Jirman?= <megi@xff.cz>,
 	=?UTF-8?q?Cl=C3=A9ment=20P=C3=A9ron?= <peron.clem@gmail.com>,
 	Jagan Teki <jagan@edgeble.ai>
-Subject: [PATCH 4/9] arm64: dts: allwinner: h6: orangepi: Move HDMI hvcc-supply to common dtsi
-Date: Sat,  5 Dec 2026 01:12:54 +0800
-Message-ID: <20261204171319.745792-5-wens@kernel.org>
+Subject: [PATCH 5/9] arm64: dts: allwinner: h6: orangepi: Move LED pinctrl to common dtsi
+Date: Sat,  5 Dec 2026 01:12:55 +0800
+Message-ID: <20261204171319.745792-6-wens@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261204171319.745792-1-wens@kernel.org>
 References: <20261204171319.745792-1-wens@kernel.org>
@@ -68,52 +68,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-All four Orange Pi H6 boards (One Plus, Lite 2, 3, and 3 LTS) power
-VCC18-HDMI from AXP805 BLDO2.
+On all four Orange Pi H6 boards (One Plus, Lite 2, 3, and 3 LTS), both
+the red power LED (PL4) and green status LED (PL7) are wired directly
+to ground with no current-limiting series resistors.
 
-Move hvcc-supply into sun50i-h6-orangepi.dtsi and drop the now
-redundant override from sun50i-h6-orangepi-3-lts.dts.
+Move the per-LED pinctrl states selecting the weakest GPIO drive
+strength (10 mA) from sun50i-h6-orangepi-3-lts.dts into the common
+sun50i-h6-orangepi.dtsi.
 
 Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
-3 LTS DTB is identical, and One Plus, Lite 2, and Orange Pi 3 only add
-hvcc-supply referencing bldo2 on the hdmi node.
+3 LTS DTB is identical (aside from phandle numbering), and One Plus,
+Lite 2, and Orange Pi 3 only add the LED pinctrl nodes and references.
 
 This patch and commit message were drafted by Antigravity (AI coding
 assistant) based on the board schematics and user direction.
 
 Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 ---
- arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts | 4 ----
- arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi      | 1 +
- 2 files changed, 1 insertion(+), 4 deletions(-)
+ .../allwinner/sun50i-h6-orangepi-3-lts.dts    | 26 -------------------
+ .../dts/allwinner/sun50i-h6-orangepi.dtsi     | 16 ++++++++++++
+ 2 files changed, 16 insertions(+), 26 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-index 4c500ccc34ba..7e3c8e88d5f4 100644
+index 7e3c8e88d5f4..0d1a899a7446 100644
 --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-@@ -82,10 +82,6 @@ &emac {
+@@ -14,18 +14,6 @@ aliases {
+ 		ethernet1 = &aw859a;
+ 	};
+ 
+-	leds {
+-		led-0 {
+-			pinctrl-names = "default";
+-			pinctrl-0 = <&led_red_pin>;
+-		};
+-
+-		led-1 {
+-			pinctrl-names = "default";
+-			pinctrl-0 = <&led_green_pin>;
+-		};
+-	};
+-
+ 	reg_gmac_3v3: gmac-3v3 {
+ 		compatible = "regulator-fixed";
+ 		regulator-name = "gmac-3v3";
+@@ -121,20 +109,6 @@ &mmc2 {
  	status = "okay";
  };
  
--&hdmi {
--	hvcc-supply = <&reg_bldo2>;
+-&r_pio {
+-	led_green_pin: led-green-pin {
+-		pins = "PL7";
+-		function = "gpio_out";
+-		drive-strength = <10>;
+-	};
+-
+-	led_red_pin: led-red-pin {
+-		pins = "PL4";
+-		function = "gpio_out";
+-		drive-strength = <10>;
+-	};
 -};
 -
- &mdio {
- 	reset-gpios = <&pio 3 14 GPIO_ACTIVE_LOW>; /* PD14 */
- 	reset-delay-us = <15000>;
+ &usb2phy {
+ 	/delete-property/ usb0_id_det-gpios;
+ };
 diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-index 0fe3e417f134..f1ce38fb3e04 100644
+index f1ce38fb3e04..fbf881ccaadc 100644
 --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-@@ -88,6 +88,7 @@ &gpu {
+@@ -46,12 +46,16 @@ leds {
+ 
+ 		led-0 {
+ 			label = "orangepi:red:power";
++			pinctrl-names = "default";
++			pinctrl-0 = <&led_red_pin>;
+ 			gpios = <&r_pio 0 4 GPIO_ACTIVE_HIGH>; /* PL4 */
+ 			default-state = "on";
+ 		};
+ 
+ 		led-1 {
+ 			label = "orangepi:green:status";
++			pinctrl-names = "default";
++			pinctrl-0 = <&led_green_pin>;
+ 			gpios = <&r_pio 0 7 GPIO_ACTIVE_HIGH>; /* PL7 */
+ 		};
+ 	};
+@@ -244,6 +248,18 @@ &r_ir {
+ 
+ &r_pio {
+ 	vcc-pm-supply = <&reg_bldo3>;
++
++	led_green_pin: led-green-pin {
++		pins = "PL7";
++		function = "gpio_out";
++		drive-strength = <10>;
++	};
++
++	led_red_pin: led-red-pin {
++		pins = "PL4";
++		function = "gpio_out";
++		drive-strength = <10>;
++	};
  };
  
- &hdmi {
-+	hvcc-supply = <&reg_bldo2>;
- 	status = "okay";
- };
- 
+ &rtc {
 -- 
 2.47.3
 
