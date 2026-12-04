@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796381496;
-	b=3VGnpl6VJ4Zi/jFu2c5+7V1192ndB4ChsC/DuDYlwTvtJUj3UdmkF4baJQc2w0g2JZHn
-	 rUZ3iooQ3DM5ky2gk0d9mhjYwY2L+ekndP+JF3x3hU913VvZb+a7f2b8cSpehCiGNI6WO
-	 xCOZTMG3Gt6vwpU+CMeyDt1rJTeJ9EHvZzyVy2LAJ+cDi1cAlabG6WZXeT3U4O4oZhvOS
-	 Ef/9HsB2WNlMZl74hRQm8tCYWUAb2/YZOKeRLGebpLwMGIoJlyvrU7eCnwm2lIo9hg6pP
-	 8ZSrG4YeVqYD8CqBXPabKS6ByTS33yZQoj89gcgGgnYuhIJNz+zA53HN56Ae1seNr7Q==
+	t=1796381504;
+	b=E8ykSwOGvLZNRctampmAZnK6aOcrMUjVgvXvH16J0Wps1Lyj4X9X5d8lJwFr27cB0sKD
+	 wiQ37LfWrSzzA4qHn1tfUP/qd1e/rLek+y3UcYLJwkl9U3XZXXLuXR9ZQEKBGeM8+9tqz
+	 fdKL70fxombgP53Hznw8A9mtgXHtXmZfRiG087rHL0mRTczCVEegxIAm65AVHj3UEIycg
+	 Al7kfXgdg9lFnWPL3RmCN59NFYuZTQQkZD0NHc8yE+ptPn7lz9m84JyPZmhENpSCHQ9jh
+	 eTXdibRl/iSwlweLzooF4gYufulpVr02fuRPEDUkqciAtbhlhrTcyS6FeuOwlDEEx9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796381496;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796381504;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=HE4aOaMM6rfgfLxamiGTUaP3vk+wjNz3+/pqgNF8zrA=;
-	b=Jd90ckYnudGFIlC5liTqGlAX5jX+IgGjTkuAsuL/wiJDtuMF4v/kKUWg7Od+PwD/fe35
-	 CRiiY8fkv1Yrocq4/CCU34+vB1BqNg7IZGpK0x1EL+o+NSJ+2s5X6ZmioU1dAYQ6s58PD
-	 DEEhR+/+d6tIhTH5yvU7aOqfX1Ha4C90YPvAbrBlr7QSwzRjtaA8urgCpxiP3yXxVqMQ5
-	 p1l9urdPr6doOAZOofoHXnCN+mCp6bx1R+vm0qOfvqewz1wIKBdDchmmfKS7yK4GK2c63
-	 GLy2S37TRvM8L4O10SS38m44UEEd81GkUNOURIHaJ15Hht4LFgYayP8aDJqYo1Yytfw==
+	bh=RpfLOWvwn4Sw81+kUb+I/pmHrcilS6w6yVVATPuvlIc=;
+	b=vIQ2e22LuSx/hlpqiI0NX1v8G+7Iw2FxSD5TizOiEr0YJ7Y2pAA7im9do2UsmRJY6zAl
+	 ZViK0Mo7rJItLtIO6oZvXtScOd5s6BGA+xyxhHBtODomPX20tShGzy14JeIn0nzOANnsc
+	 CWOPUWKBst3TDChAAX7Xf+kgWJzxP91/hSW996pxfhdBmkx7P5RBjU/5uEj7xPrWp0YnA
+	 UqUdl7x8tTILbcpnhWz+n3DUdLwOJUuU32dLiAVGQkbScqlW3HdrKGSQHbW61fvFbPtff
+	 SlYPYF7ZWc+tG1lYvJPwbMzSHRHHttPvmrEH8uvhmWvHdjpMLvxYJ6cahRsPU6MCcfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FedygEhM;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tNUsg+VW;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B68AB606A681
-	for <linux-sunxi@lists.linux.dev>; Fri,  4 Dec 2026 10:51:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B68AB606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 548D2606A33B
+	for <linux-sunxi@lists.linux.dev>; Fri,  4 Dec 2026 10:51:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 548D2606A33B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FedygEhM
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so652764f8f.3
-        for <linux-sunxi@lists.linux.dev>; Fri, 04 Dec 2026 02:51:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tNUsg+VW
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso5972715e9.1
+        for <linux-sunxi@lists.linux.dev>; Fri, 04 Dec 2026 02:51:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796381494; x=1796986294; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796381499; x=1796986299; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HE4aOaMM6rfgfLxamiGTUaP3vk+wjNz3+/pqgNF8zrA=;
-        b=FedygEhMoZj9yox1w05aVKa99nuh/5PZ8M+g75EVCAaUZdzHC4KBM4KvE1885fzYnJ
-         x7vROzRwND+iQ2PkQjZP2vxSCHjkUS70/sW4aBAvnmZHRgil06luW0Nu0G1P9CXhqhd6
-         ngj2pMuEISHSwCkLYyejmzBzUX7IYjHMQmpz7MUw32GCgKI5nlrs/vxbcEdIjjd4dutr
-         XZYEGKgexViOqimBIo87iLL38pkNG7hOrjkq3DCt31vtFaTfp2w6jD4Go7VR0bTgse6/
-         33HWajNSMlYQVWuFVUEMWmgw01RMe6OzI/4PyhSlWZAE9MayXTUsOzIAxjQlpWN5OFFY
-         fwxw==
+        bh=RpfLOWvwn4Sw81+kUb+I/pmHrcilS6w6yVVATPuvlIc=;
+        b=tNUsg+VWxHfaYVHRFEXPGgDlK8CDM8A3x+dCw6FQPLh4ruyhHbROvKI3NCus+d+XzF
+         dcrsJbB3dZRwrdh13WGZ2mK3eYHhFJcfAXbo8wv7GeaFA6h5/TOdglchWiw73xdSa7ZL
+         y9l3PTzyHLUY2bnEt2gkIk+4fOwLIeEXzjnXx2ykHlatQJGgUQIkmmlKhYsfWl7W842M
+         uizK8lK7sSdjZkj0GKcusyP+4RFIz8YARjM4haFphZWNRXyiAp1QHbSc3tVF5llPq8ov
+         iMfE0UFKkYARpX81KkFP/M6PlQFExiE3Zsezu05tDqFnJY50i8uEUyKqjmmyAcy5qqVQ
+         sK/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796381494; x=1796986294;
+        d=1e100.net; s=20260707; t=1796381499; x=1796986299;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HE4aOaMM6rfgfLxamiGTUaP3vk+wjNz3+/pqgNF8zrA=;
-        b=VINrLNmJwKp01VJhEeJylYbgIRlQEWDRJoX0drMjtFa3K4p48PpjER1C4ZyZco9O5P
-         9m5huRCiEUNouDc7q+3lsNbrOQa69vKGRcHaC4iqiFFtHIMkQtAtuzjYawLRaqOoGS4t
-         4h7eKaRRN4LbUAn0nLWhbIl4/iBkoSXPsTmMg1JLkSivo2HxHi5p5YW0InTWb3NVoT+i
-         7atqGssOebT2B3I5C4FFNXtLKSu5bixha49XwqP7f8/P/RaBdT4yoiLYTPj3Sb5ja75g
-         uZ1eCqDkWvJ0uMHFvA6z21ar254ZFCpeq6/7Kq0vnyIn1MuxC+ve5tQT7JR/tujp/Om9
-         x05w==
-X-Forwarded-Encrypted: i=1; AL+hErFynhvat83A4JCj4KCcKsx8AZ55RdccaAdFGadAANy5UYUoOIqhbzsiCBgVTA7NWrB382gld9Hhlcd8Mg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z/oOVKMkHX9ZeYQtam2n5THkdkJ9FE8okxXYQMgFZu/RBn12gAV
-	rN+pb4CBEsjF7OmU9QRLECz0rOsFQ3s5AsxEtEiyk7ndXoPVBmv7e0kA
-X-Gm-Gg: AZFdTZev9n/oI0c+DQLQo8zvwyJ0F8zJ2yx8HEE+MzdR4OTrtgHeEONw96RF8fxuUTz
-	nzOczt8EOlYT6DJTbj/u9KfeLkeONCzHKa+uD43AG9UzxVzsALOYwCGMw+svV0iQTEPen2+CSFV
-	JjO+v5LyE3lFfF3vnTDxZvMCp9+pWIUBU+qJh+dxWmHTBpOEPqdXmUGfUifGSlE5zdpxuyfrZwI
-	qADQHD9XQV/bRgoaoEKF3rhUm/4eHnCSgd9SORc1L2RPJypH6oU9x/gZstPd7e4ncAqIZ1kBAkk
-	q7LJc0EPJlBfqYtF858jPwXPyNbF5XpC/DRlOh++4v24kSNdFQjaZJPqsiq/Dv2QBDoEC9huPL8
-	y2KCF+Vshwc9qvD9Fx9rjzNyN8OMUw7EIee53/0h31DHW8WJShF3xjabrAbY0iQkNmy+ER5/cI4
-	GHULv/O4nDyQHt9+r54iu5VgHXLad9VbOZEnh6E5TEZNbHPygEIESNEi8WERS4sBCWXEx5eq+H0
-	3hiNDikblw3dHGvF2FqZvXqbYk4x7XyI5IwkqD6H8qoCpwU8+xYwGQMwGuhdVsQFxFAf1ZNwr6H
-	2MMhFeLJPYIsfGHswBa9s6ppxhNgO+Y9sDOqHL+qdlxJ/2pgy0B/h3ksGzH1OiD7ytAid2KkW2N
-	NgC3EJC3+IYppzlqx9cYJo2Qq6Q3wr79G
-X-Received: by 2002:a5d:6f13:0:b0:4be:385b:afde with SMTP id ffacd0b85a97d-4d1ebe8a7bfmr2864880f8f.46.1796381494161;
-        Fri, 04 Dec 2026 02:51:34 -0800 (PST)
+        bh=RpfLOWvwn4Sw81+kUb+I/pmHrcilS6w6yVVATPuvlIc=;
+        b=nF+XMSXOzKSMaCQetxU6OU4A6kPh44vrr0nO2K30R+r1upGjCJo5PmXi6tHixU0ppe
+         lDvjoMReAKc2HGw2Bs8YlKS6lWdidXxUY8tbb9hVc5xCw7RFJI2QbzxQegnZ0IXsCF3a
+         i5oitjygijYrkQzjE5Sz7digFxCtK7bxyGIYfaYd9FzzNZAVltqijYqUC0s4EcGVgOup
+         R7Xe6dbOucthFPUPxbGlO8w1guJZ3tQfOyXp6sZFJTaq2149SsFOHu7+epxjCL7whrWH
+         lvs4NDRk5N+pBaI7PGR5w3vVYUBen2/MGNp7n63/mceoWXiM0afRANly/axa6Fl5gkBO
+         elSg==
+X-Forwarded-Encrypted: i=1; AL+hErEGSyEUfI5zPL28xbyMCC3aTVC3QsOaUGsGw8Mjp0yWqrCB0NwU/+2UMnPVKZCQ44FxMwSFJk0PCRkoxQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+b0K/Ti0ifWEu93M7p4tym6ixaPtH9NcXAC8OkOGiQl0TFO9Mo
+	Nd7V5SBBkqF9rTjLY2eeKLQbdPtHT9CeM0wqmIxcib2otNibh0jvpCEa
+X-Gm-Gg: AZFdTZewCgUvhWeWzAEmq3sEH9m8uBmlY9PkBIe1KhUuRmwTe5BUxYBqyH2UJM9YNfs
+	9/ByA55rZU389vzUUG0r5mrk+WBy+YOe5otoLfuVNT6chV1j3alaqx4UCChuEV1xp+7BNxvichF
+	SG1wKqFKFDdC7DLEl1OAL2qV+V9fWTM5M57mjT25hfSSThbdTAhKHNi1iiXZ3A76B3NrTUpuLRY
+	sFC8BVAgOiRC2PEpYQMPsre1LE6pjEfViFA2mjZvpVpWLw9Of+uC3K8D8S+Sua3u3m44IGoV+DE
+	9NjXfC/GOqJFNtrD9vudhVNzdW4sEchKWkRz2PwjHRZJONxh2nT5dXOrj5aLg987pzB5X9k0UDk
+	RWkSxGhd58ZsUMUIrbskTdMkTyH2bgAy5EybJOEWKew6B4H92/rrtf1SnbRkFIXZlp0iXpXXeWF
+	jGgj9axCsmBIsHPMAbuYV8NJ3MqyE8z5+hVwG0QUln6FCrKe6yXtn9Rl+R9XHlPk+iQj8r53nzC
+	opi2gl9tIXS6oCD4eugcot6bH35uTZ5PgSoFd0oQHYPhJ7lBcPp/wWoINbBmIK+9cMrkrxpsp9x
+	z1VszqNfSPAwCRXq2pfKLvprzy8IkYp0RMu72pUSjr/srK+ePvTTPSluqKRj7KQ9qGvluGqmk0w
+	69PdKzaEoZiWU1rsITqhYUn90oIO28hiR
+X-Received: by 2002:a05:600c:3b04:b0:4bb:d968:7cd6 with SMTP id 5b1f17b1804b1-4bbeb8bc0cfmr30118055e9.8.1796381498808;
+        Fri, 04 Dec 2026 02:51:38 -0800 (PST)
 Received: from thinkpad ([5.211.179.92])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1738cfb63sm4886344f8f.37.2026.12.04.02.51.33
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea09a2e7sm47632935e9.2.2026.12.04.02.51.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:51:33 -0800 (PST)
+        Fri, 04 Dec 2026 02:51:38 -0800 (PST)
 From: Arash Golgol <arash.golgol@gmail.com>
 To: linux-media@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
@@ -90,9 +90,9 @@ Cc: yong.deng@magewell.com,
 	jernej.skrabec@gmail.com,
 	samuel@sholland.org,
 	Arash Golgol <arash.golgol@gmail.com>
-Subject: [PATCH v1 RESEND 1/3] media: sun6i-csi: capture: Align size to 16 for NV12_16L16
-Date: Fri,  4 Dec 2026 14:21:12 +0330
-Message-Id: <20261204105114.23758-2-arash.golgol@gmail.com>
+Subject: [PATCH v1 RESEND 2/3] media: sun6i-csi: capture: Add enum_framesizes support
+Date: Fri,  4 Dec 2026 14:21:13 +0330
+Message-Id: <20261204105114.23758-3-arash.golgol@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261204105114.23758-1-arash.golgol@gmail.com>
 References: <20261204105114.23758-1-arash.golgol@gmail.com>
@@ -107,63 +107,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The NV12_16L16 format is made of 16x16 tiles, so both the width and
-the height must be a multiple of 16. The format preparation always
-aligned dimensions to 2 pixels, whatever the pixel format, which
-allowed sizes covering partial tiles.
-
-Select the alignment from the pixel format, and do so after the
-pixel format fallback so that the final format is the one used.
+Implement VIDIOC_ENUM_FRAMESIZES as a stepwise range from the minimum
+and maximum sizes supported by the hardware. The step follows the
+alignment enforced by try_fmt: 16 for NV12_16L16 and 2 otherwise.
 
 Assisted-by: Claude:claude-sonnet-5-5
 Signed-off-by: Arash Golgol <arash.golgol@gmail.com>
 ---
- .../sunxi/sun6i-csi/sun6i_csi_capture.c       | 20 +++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
+ .../sunxi/sun6i-csi/sun6i_csi_capture.c       | 25 +++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
 diff --git a/drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_capture.c b/drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_capture.c
-index d90abba21309..f55edfd0b174 100644
+index f55edfd0b174..3adb10b62857 100644
 --- a/drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_capture.c
 +++ b/drivers/media/platform/sunxi/sun6i-csi/sun6i_csi_capture.c
-@@ -41,6 +41,12 @@ void sun6i_csi_capture_format(struct sun6i_csi_device *csi_dev,
- 		*field = csi_dev->capture.format.fmt.pix.field;
+@@ -746,6 +746,30 @@ static int sun6i_csi_capture_enum_fmt(struct file *file, void *priv,
+ 	return 0;
  }
  
-+static unsigned int sun6i_csi_capture_format_align(u32 pixelformat)
++static int sun6i_csi_capture_enum_framesizes(struct file *file, void *priv,
++					     struct v4l2_frmsizeenum *fsize)
 +{
-+	/* Returns log2 of the required alignment. */
-+	return pixelformat == V4L2_PIX_FMT_NV12_16L16 ? 4 : 1;
++	unsigned int step;
++
++	if (fsize->index != 0)
++		return -EINVAL;
++
++	if (!sun6i_csi_capture_format_find(fsize->pixel_format))
++		return -EINVAL;
++
++	step = 1U << sun6i_csi_capture_format_align(fsize->pixel_format);
++
++	fsize->type = V4L2_FRMSIZE_TYPE_STEPWISE;
++	fsize->stepwise.min_width  = SUN6I_CSI_CAPTURE_WIDTH_MIN;
++	fsize->stepwise.max_width  = SUN6I_CSI_CAPTURE_WIDTH_MAX;
++	fsize->stepwise.step_width = step;
++	fsize->stepwise.min_height = SUN6I_CSI_CAPTURE_HEIGHT_MIN;
++	fsize->stepwise.max_height = SUN6I_CSI_CAPTURE_HEIGHT_MAX;
++	fsize->stepwise.step_height = step;
++
++	return 0;
 +}
 +
- /* Format */
- 
- static const struct sun6i_csi_capture_format sun6i_csi_capture_formats[] = {
-@@ -665,17 +671,19 @@ static void sun6i_csi_capture_format_prepare(struct v4l2_format *format)
+ static int sun6i_csi_capture_g_fmt(struct file *file, void *priv,
+ 				   struct v4l2_format *format)
  {
- 	struct v4l2_pix_format *pix_format = &format->fmt.pix;
- 	const struct v4l2_format_info *info;
--	unsigned int width, height;
--
--	v4l_bound_align_image(&pix_format->width, SUN6I_CSI_CAPTURE_WIDTH_MIN,
--			      SUN6I_CSI_CAPTURE_WIDTH_MAX, 1,
--			      &pix_format->height, SUN6I_CSI_CAPTURE_HEIGHT_MIN,
--			      SUN6I_CSI_CAPTURE_HEIGHT_MAX, 1, 0);
-+	unsigned int width, height, align;
+@@ -813,6 +837,7 @@ static const struct v4l2_ioctl_ops sun6i_csi_capture_ioctl_ops = {
+ 	.vidioc_querycap		= sun6i_csi_capture_querycap,
  
- 	if (!sun6i_csi_capture_format_find(pix_format->pixelformat))
- 		pix_format->pixelformat =
- 			sun6i_csi_capture_formats[0].pixelformat;
- 
-+	align = sun6i_csi_capture_format_align(pix_format->pixelformat);
-+
-+	v4l_bound_align_image(&pix_format->width, SUN6I_CSI_CAPTURE_WIDTH_MIN,
-+			      SUN6I_CSI_CAPTURE_WIDTH_MAX, align,
-+			      &pix_format->height, SUN6I_CSI_CAPTURE_HEIGHT_MIN,
-+			      SUN6I_CSI_CAPTURE_HEIGHT_MAX, align, 0);
-+
- 	width = pix_format->width;
- 	height = pix_format->height;
- 
+ 	.vidioc_enum_fmt_vid_cap	= sun6i_csi_capture_enum_fmt,
++	.vidioc_enum_framesizes		= sun6i_csi_capture_enum_framesizes,
+ 	.vidioc_g_fmt_vid_cap		= sun6i_csi_capture_g_fmt,
+ 	.vidioc_s_fmt_vid_cap		= sun6i_csi_capture_s_fmt,
+ 	.vidioc_try_fmt_vid_cap		= sun6i_csi_capture_try_fmt,
 -- 
 2.34.1
 
