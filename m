@@ -1,58 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796372108;
-	b=CcrMTGSiyBDC9FyWHMcSWO1Eddv31f8bEWQDyZ5emjZUf2+OD6UWRYOacKYfoTDJJhn/
-	 jQ35I4Bb2tEhg9gwPfB6s95/97B+CpQr3Mz+Qo/G0bSaotTOdHKPPC6acLq8XmEA5Z5tj
-	 cXOT3NjQcZGLqy/R+JDiMy+xjYPsemAZDDCS1wKHGamJFHmWa8yDMvoF585outCS6aGjS
-	 V4+Kugc7bledMdJR4ku9lidossxV/VWaDoaglBJChoXwJ1KJv1hFpN3kWN8/4twG4aquy
-	 JctLZrlRezBw/YqTWGoHAEmLGJt3QA4CKJflP/ByHppM6D5b9cIB2RbrFpOUgkgcPDA==
+	t=1796373584;
+	b=3wnwD5kddRMz0/+2zlNBHVNlSyo8KL75UiGKusv8+6oLVc70VrBYydo1RSF+smCxlYt0
+	 mmENndhg1MhW6NNe5o5ZbYBCCHaNEe7a0daT+MqDy6rfvaaPQbwLmhudTMnIBYoqoX7aB
+	 udn1Kv4NqMmUwMFJgOq4pbydR73X3FErMX+gQ9fqj/fDOUx3p7JnimyG6TCIhDfyqxolW
+	 4srAhICJd8ZsTkPu5aew8E2KQsdDU/vincn2FFSraJI0Z5wUFI40xBpr8lgRN85OsyvYP
+	 hTgsdEgc/4qpjuAb/MwcasWZExnmuXUlr0TcKJB81zCrkqJXZF40HV821YXjSV+sfng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796372108;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=UtVmEK0aF7HWW25dP2lvzGGiMHy8aYUJBkUrBG5jGno=;
-	b=drzHxEkxlhjvgEvfjehKoorKA5KmXoMxtU4aqnIiSVRq9qirMeCh0Iw/NYxlmlNYlRXR
-	 iKdjw20BxEyd/oBsWMnvv1t0+8Bh1aOXf3UyPPfObPrz/vvzVTSJ2QA2IHviykWKCjFpd
-	 jkZbBmmeMWj5Oqc5YEdwU/Pp0LdXJ+7wExRNuOMXadrh3/BQjJewEkyAlnFxNwxY7aEpt
-	 oA0L4oyu9loGpzLcQ1vQf+WFCRHIgxHZeYFLag+ZglcHEEExkpggRLQ/d8bxAQu9ztH3i
-	 MYzni6YosNJFBVGWAwE7in/FXamn60xNrZt9MUwDxxfRLXzn/E2r1HFVQOZ7N3FMTDw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796373584;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=ZsQhEsf0jWMRgcLAIhYbpGhHuj+2rYHyt0S75/ayN+o=;
+	b=O7qoXm0R6TPp2ejiuwVolrPZbLjpX+BcGle2XHxMo31Od007f4ZUahna2AeylN9WgltR
+	 RgN6u2wekykOmkR1nrStxraT+xB3wLnmEJ8UqKJQvalW2mtKXvBxvtJ//JoZhJG8GUJQV
+	 OBB8Xzokz5V5lUpLZ7vv0mmUumU6pRDRsy1pvqukAjI8vEvJDQsnSE6N5TMcGaAny1/nr
+	 MOmNOz8JjuNPbPYHnJcdcvUSYMBzBVR7d26T6rDOAC5+G0NocnOcqOHPGZrJePX+oAXZb
+	 NeX66WfL0KZ7c7X0ezD9YMqw0zNbvL3sTC/dBnwoosvge2haiy+P79DXIZiwibhofIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="lpNbv/H8";
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E96BA606A32C
-	for <linux-sunxi@lists.linux.dev>; Fri,  4 Dec 2026 08:15:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E96BA606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=anWovB0T;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4BC9B606A69D
+	for <linux-sunxi@lists.linux.dev>; Fri,  4 Dec 2026 08:39:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BC9B606A69D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lpNbv/H8
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 34D2DC026CE;
-	Fri,  4 Dec 2026 08:15:17 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 30876607FC;
-	Fri,  4 Dec 2026 08:15:05 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C9FCD11EA187F;
-	Fri, 04 Dec 2026 09:14:45 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796372103; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=UtVmEK0aF7HWW25dP2lvzGGiMHy8aYUJBkUrBG5jGno=;
-	b=lpNbv/H8yAhgvMXepn1h7VVttOHLfin889vOJlBxx84KE0ULO3bjYJ1BdWgbNEKLWGGe5Z
-	YVRAKDR1e1vEmkdBVxM9qc+o9bCEm7ONyZthy/3VizwCuSfCyXV6X5isQvYaF8EXGtfO0U
-	nNJhOgw81o4R89ytCSGpQ0lSSSlmlHmIYoVUKhevemVc6KFLQVR3THP3/Sd0vIH/LuYds8
-	+ZCDFWo/1XPpJvykWRNqsjGIfUFw5uX+W+FPiiornB9CtBP8HADDCI4BBluxXrkKGq+xKy
-	VzXkXJLPHFLRblKDJp3qTcjmFHAXemH7Bp6riIuAI7iULkoQ2ach1+xbwMQh7g==
-Message-ID: <2cd00a15-ab7e-43bc-8b87-7ebd6428e586@bootlin.com>
-Date: Fri, 4 Dec 2026 09:14:44 +0100
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=anWovB0T
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6600C14BF;
+	Fri,  4 Dec 2026 00:39:38 -0800 (PST)
+Received: from [192.168.178.24] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 298833F86F;
+	Fri,  4 Dec 2026 00:39:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796373581; bh=k/04+FTH1C+YUaJnTp8taCAwJO5Y84D59N+A+Bxos4k=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=anWovB0Tl8ScWjvaErV3XJ3yBprRZllSSYeEK4Y5wOMjb+3ORlNgrxxcuKzYB4Xhe
+	 G/9Eo863oiGeN9BZZgiGhi2Al6ZS9f/HBjLuLKrBteWb6ApMXpsMGSvXp4vi3ZKLfm
+	 osPstFF4RMshtEQklv9Pd9rZsAO1VPYkuzyNL35w=
+Message-ID: <7d9eb9dd-7c37-45f3-aaec-70356e080cc8@arm.com>
+Date: Fri, 4 Dec 2026 09:39:35 +0100
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -63,156 +54,136 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow
- control in the RX mode setup
-To: netdev-bot+sashiko@kernel.org
-Cc: andrew+netdev@lunn.ch, kuba@kernel.org, davem@davemloft.net,
- edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org,
- willemb@google.com, wens@kernel.org, jernej.skrabec@gmail.com,
- samuel@sholland.org, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, linux@armlinux.org.uk,
- lorenzo.bianconi@oss.qualcomm.com, nb@tipi-net.de,
- thomas.petazzoni@bootlin.com, alexis.lothore@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-References: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
- <179637103775.3146.6270261810238093842@kernel.org>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <179637103775.3146.6270261810238093842@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH v7 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
+To: wens@kernel.org, Enzo Adriano <enzo.adriano.code@gmail.com>
+Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ jernej.skrabec@gmail.com, samuel@sholland.org,
+ Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>,
+ Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>,
+ Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+ Alexander Sverdlin <alex@sverdlin.org>, Jun Yan <jerrysteve1101@gmail.com>,
+ Lukas Schmid <lukas.schmid@netcube.li>,
+ Cristian Filipescu <filipescu.cristian@gmail.com>,
+ Norman Herms <dockseed@proton.me>, Daniel Golle <daniel@makrotopia.org>,
+ Alastair D'Silva <alastair@d-silva.org>
+References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
+ <20261203-a733-cubie-a7s-dt-v7-5@gmail.com>
+ <CAGb2v643D+5GhVyNSfXS94VLsOufM65--WSspg=RYsvgKMvUaQ@mail.gmail.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <CAGb2v643D+5GhVyNSfXS94VLsOufM65--WSspg=RYsvgKMvUaQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
+Hi,
 
+On 12/4/26 04:18, Chen-Yu Tsai wrote:
+> On Fri, Dec 4, 2026 at 1:31 AM Enzo Adriano <enzo.adriano.code@gmail.com> wrote:
+>>
+>> From: Andre Przywara <andre.przywara@arm.com>
+>>
+>> The Radxa Cubie A7A is a single board computer using the Allwinner A733
+>> SoC. It features:
+>>    - Allwinner A733 SoC (6*Arm Cortex-A55 + 2*Arm Cortex-A76)
+>>    - Imagination BXM-4-64 MC1 GPU and 3 TOPS NPU
+>>    - 2-16 GiB LPDDR5 DRAM
+>>    - AXP318W PMIC
+>>    - eMMC and UFS socket
+>>    - single lane PCIe 3.0 via FPC connector
+>>    - microSD card slot
+>>    - bootable SPI NOR flash
+>>    - HDMI 2.0 and MIPI-DSI connector
+>>    - MIPI-CSI camera connector
+>>    - GBit Ethernet socket, with optional POE support
+>>    - unknown Bluetooth and WiFi
+>>    - USB-C 2.0 OTG port (also primary power supply)
+>>    - USB-A 3.1 host port
+>>    - 3* USB-A 2.0 host ports (via hub)
+>>    - 40 pin GPIO connector
+>>
+>> Add initial support for the peripherals we have DT bindings for so far,
+>> including UART, PMIC, SD card, some EEPROM and an external RTC chip.
+>> The PMIC rails assignment has been determined by the schematic.
+>>
+>> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
+>> [enzo: use BLDO1 for vcc-pk as Jerome found, constrain ELDO1 to
+>>   0.87-1.12 V as agreed for LPDDR5 VDD2L, rename the 32 kHz clock node,
+>>   drop cap-sdio-irq and always-on from SWOUT2 and the fixed regulators,
+>>   use interrupts-extended and a level-low RTC interrupt, sort nodes and
+>>   drop unused labels]
+>> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
+>> ---
+> 
+> [...]
+> 
+>> +                       dcdc7 {
+>> +                               /* Voltage set by DRAM init routine */
+>> +                               regulator-name = "vcc-dram";
+>> +                               regulator-min-microvolt = <1050000>;
+>> +                               regulator-max-microvolt = <1100000>;
+> 
+> This is vcc-dram on the SoC side and VDD2H on the LPDDR5 DRAM side.
 
-On 12/4/26 08:57, netdev-bot+sashiko@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issue(s) to consider.
+Ah yes, can you put that in the comment, please, while applying?
+
+> There's no given range for the SoC side, but for VDD2H it is 1.01 ~ 1.12V,
+> and nominally at 1.05V.
+
+Yeah, good point, I don't think it's critical, but if you are it, please 
+feel free to adjust.
+
+> At least we should align the max with the other boards at 1.12V? Not sure
+> why the bootloader is pushing it so hard though. If nothing else comes up
+> I can fix it while applying.
 > 
-> Critical: 0 · High: 0 · Medium: 1 · Low: 1
-> 
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwork
-> know by including "pw-bot: cr" as a separate line at the end of your reply
-> (one such reply per series is enough).
-> 
-> - [Medium] The patch changes behaviour without saying so, and the commit
->   message is inaccurate.
-> - [Low] The commit fixes a race that commit 22fc89783468 ("net: stmmac:
->   dwmac-sun8i: emit pause frames when the RX FIFO fills") introduced,…
-> 
-> --
-> 
-> net: stmmac: dwmac-sun8i: set the RX FIFO flow control in the RX mode setup
-> 
-> This patch moves the EMAC_RX_CTL1 RX FIFO flow control threshold setup
-> out of sun8i_dwmac_flow_ctrl() and into
-> sun8i_dwmac_dma_operation_mode_rx(). The flow control path then no longer
-> does a read-modify-write of the register that also holds the RX DMA
-> start/enable bits. The thresholds and EMAC_RX_FIFO_FLOW_CTL are now set
-> unconditionally.
-> 
->> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
->> index 613199da57c1b..5a660d22b219f 100644
->> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
->> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
->> @@ -562,6 +562,12 @@ static void sun8i_dwmac_dma_operation_mode_rx(struct stmmac_priv *priv,
->>  		else if (mode < 128)
->>  			v |= EMAC_RX_TH_128;
->>  	}
+>> +                               regulator-always-on;
+>> +                       };
 >> +
->> +	v &= ~(EMAC_RX_FLOW_CTL_TH_ACT | EMAC_RX_FLOW_CTL_TH_DEACT);
->> +	v |= EMAC_RX_FIFO_FLOW_CTL |
->> +	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT, EMAC_RX_FLOW_CTL_TH_2K) |
->> +	     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT, EMAC_RX_FLOW_CTL_TH_4K);
+>> +                       dcdc8 {
+>> +                               regulator-name = "vcc-ufs-io";
+>> +                               regulator-min-microvolt = <1200000>;
+>> +                               regulator-max-microvolt = <1200000>;
+>> +                       };
+>> +
+>> +                       reg_dcdc9: dcdc9 {
+>> +                               regulator-name = "eldo-input";
+>> +                               /*
+>> +                                * The schematic says 1.25V, but the
+>> +                                * granularity of DCDC9 is 20mV in this range.
+>> +                                */
+>> +                               regulator-min-microvolt = <1240000>;
+>> +                               regulator-max-microvolt = <1260000>;
+>> +                       };
+>> +
+>> +                       dldo1 {
+>> +                               regulator-name = "vcc-efuse";
+>> +                               regulator-min-microvolt = <1800000>;
+>> +                               regulator-max-microvolt = <1800000>;
+>> +                               regulator-always-on;
+>> +                       };
+>> +
+>> +                       dldo6 {
+>> +                               regulator-name = "vcc-ufs";
+>> +                               regulator-min-microvolt = <2500000>;
+>> +                               regulator-max-microvolt = <2500000>;
+>> +                       };
+>> +
+>> +                       eldo1 {
+>> +                               regulator-name = "vcc09-lpddr5";
+>> +                               regulator-min-microvolt = <870000>;
+>> +                               regulator-max-microvolt = <1120000>;
+>> +                               regulator-always-on;
 > 
-> [Severity: Medium]
-> Is this change in behaviour intended?
+> And just FTR, this is VDD2L, which is either 0.87-0.97V, nominally 0.9V,
+> for dual power rail operation, or the same as VDD2H for single rail operation.
 
-There's no change in behaviour.
+Yes, we figured the same in the discussion about the A7S. I used the 
+name given on the schematic.
+And the range is the union of the VDD2H and VDD2L range, to cater for 
+all cases. If you don't mind, feel free to add a comment to that effect.
 
- Before this patch,
-> sun8i_dwmac_flow_ctrl() cleared EMAC_RX_FIFO_FLOW_CTL unless fc & FLOW_TX
-> was set:
-> 
->     v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
->            EMAC_RX_FLOW_CTL_TH_DEACT);
->     if (fc & FLOW_TX)
->         v |= EMAC_RX_FIFO_FLOW_CTL | ...
-> 
-> Now this code always sets the bit, and the clear mask here does not
-> include it. sun8i_dwmac_flow_ctrl() also no longer touches EMAC_RX_CTL1.
-> The only thing that clears the bit is the writel(0, ioaddr + EMAC_RX_CTL1)
-> in sun8i_dwmac_dma_reset(), and stmmac_hw_setup() sets it again right
-> after.
-> 
-> When TX pause is disabled (ethtool -A tx off, or a link partner without
-> pause support), only EMAC_TX_FLOW_CTL_EN in EMAC_TX_FLOW_CTL now gates TX
-> pause.
-> 
-> If the sun8i EMAC does not gate RX FIFO threshold flow control on
-> EMAC_TX_FLOW_CTL_EN, could the MAC now send pause frames in full duplex,
-> or apply back-pressure in half duplex, while TX pause is off?
-> 
-> The other Synopsys cores do set the equivalent bit unconditionally in the
-> rx mode path (DMA_CONTROL_EFC in dwmac1000, MTL_OP_MODE_EHFC in dwmac4,
-> XGMAC_EHFC in dwxgmac2). I couldn't find anything showing that the
-> Allwinner EMAC behaves the same way.
-
-see my reply to Nicolai, "gating TX pause" with EMAC_TX_FLOW_CTL is
-enough.
-
-> 
-> The commit message also says:
-> 
->     Let's move the threshold setup in the DMA configuration path, making it
->     the only piece of code that touches this register. This is OK, as we
->     just set the thresholds, we don't change the FC status.
-> 
-> EMAC_RX_FIFO_FLOW_CTL looks like an enable bit rather than a threshold.
-> 
-> sun8i_dwmac_dma_reset(), sun8i_dwmac_dma_start_rx() and
-> sun8i_dwmac_dma_stop_rx() also still write EMAC_RX_CTL1, for example:
-> 
-> sun8i_dwmac_dma_start_rx() {
->     v = readl(ioaddr + EMAC_RX_CTL1);
->     v |= EMAC_RX_DMA_START;
->     v |= EMAC_RX_DMA_EN;
->     writel(v, ioaddr + EMAC_RX_CTL1);
-> }
-> 
-> Could the commit message say that the flow control path no longer writes
-> EMAC_RX_CTL1, and mention the EMAC_RX_FIFO_FLOW_CTL change?
-> 
-> [ ... ]
-> 
->> @@ -774,17 +780,6 @@ static void sun8i_dwmac_flow_ctrl(struct mac_device_info *hw,
->>  		v &= ~EMAC_RX_FLOW_CTL_EN;
->>  	writel(v, ioaddr + EMAC_RX_CTL0);
->>  
->> -	v = readl(ioaddr + EMAC_RX_CTL1);
->> -	v &= ~(EMAC_RX_FIFO_FLOW_CTL | EMAC_RX_FLOW_CTL_TH_ACT |
->> -	       EMAC_RX_FLOW_CTL_TH_DEACT);
->> -	if (fc & FLOW_TX)
->> -		v |= EMAC_RX_FIFO_FLOW_CTL |
->> -		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_ACT,
->> -				EMAC_RX_FLOW_CTL_TH_2K) |
->> -		     FIELD_PREP(EMAC_RX_FLOW_CTL_TH_DEACT,
->> -				EMAC_RX_FLOW_CTL_TH_4K);
->> -	writel(v, ioaddr + EMAC_RX_CTL1);
->> -
-> 
-> [Severity: Low]
-> This isn't a bug, but this removes the EMAC_RX_CTL1 read-modify-write that
-> commit 22fc89783468 added. The commit message already names that commit
-> as the source of the race. Should this carry a Fixes: tag?
-> 
-> Fixes: 22fc89783468 ("net: stmmac: dwmac-sun8i: emit pause frames when the RX FIFO fills")
-
-it's net-next, I can add it but not super necessary, no need to
-backport or anything.
-
-Maxime
+Cheers,
+Andre
 
