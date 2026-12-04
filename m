@@ -1,62 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354601;
-	b=C0mquOcmqaevO0tuYRHdBCpEExJ5RuloZL75Qt2t+CmABofMDWUu7PWllL+E8RDlGoo2
-	 BwVZpHbRM/4vFnXS3RjMUJUPM4Dx8dziZDuJT0zLrQF/CIrY7BD+4IufqxTLmezPbK0Hk
-	 G22t2shGBTot8VDGteBhu2NDzsL/ISLv3YitQKHq/kHX0aDTE5BCajbIyjUvy326R9f9S
-	 g5xUtaQHNkeuD9ruCtq1tdBkkc9bOYDfy8UnnOJKZz9Qtlg0Eth3D2lncDNjUiQcpkuES
-	 O1ZheIVJNrA3+EAZOC5th5XgXbTiFFI0odwRBXpvd1A15nToF1n0a4upwcL34tUL48Q==
+	t=1796356452;
+	b=TylZ5gBehQHc9mv3DAfKFUSNiQg/+yw9NLniKmhUPu2rdg6u2l3EE8HRY/ugRC6zsm1X
+	 c7E5wZ1ww9JmUUSGAXhuxSITnMSoo8VNFafhOYQ335I6yx627wWYfEXtZbWfEmD2K+wDS
+	 p9GIakCw4vimIhoKxnaBYlf+51cY6aUqr4y9othuyUIk66qlfbDgj2yKuomK3GUANq9zF
+	 ek8zMarCayoQ+XlS/NgtZB7RCgL7c9BTHjX4qbCBx0n+r6ThL7KYkobY/NLBEdCWyF4mQ
+	 EqEulaBQl5BkVqbHo4nsNdIZbeEmOmUA4fyou/djN30Z05dRKtJmehfjNZAFtgEphhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354601;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Dvia8DZymqTwZjNQn4D642W9uXFgkYr5yGNh4lp1IxI=;
-	b=WWbMH8h3+Kw6/OpA0csNbTPfak2bptpngjgOQMxwSV1l1qW+Wihcrweq8nIwcNI+HlEQ
-	 F+Y96ObYhw+8j3718W06NYuU/mhqBg1AgtpzIgbZoFkOHt1dhDH1aUKz6Uqz03z1+v4RC
-	 qH1rRtUjGYNtF4nBWduTPd0sYEJY3D8HH6UcaCx79DPmLZZp0NdNTXno3ZMOMflAd8jrB
-	 I+oZyg4f8+WCdRruRBSJaYBZDH6Roepks5O87sMGzlFyXpcbffy4mKxrnucVpdG42SqK0
-	 S/Zpl+5dnA7nKIk/8765p8GjyIlNEDclQ3Eg9svc+hF0r1kNKxyDbsQPW6785G4d00w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796356452;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=4SgN7Klf9haW3j1qKwnkpnlCIedH735PCBHxdhFOP1A=;
+	b=xSRrQP4tpnu5y3A6fqRNOqJE/LJ7E/49Ad0HPqO9Fmwxe1DLyB8sNmHieBqp73sAvpEu
+	 C9YZal9908wmSKpkdDjFXp1WTKm3ayMuZy5t7LpMSwCsK1HxpQRv/EqsMZ/WNkz/y01yX
+	 4j8Leq+n25gh5U4a6vmaPQyPBr7Uf0jgdPez8qTfhztZrbiNIcWf7IbAAyBUdd61C0Hst
+	 eBw/5Xy7WZz+9A8wX/hpMeN/m9DUIyXVEQ80P4dOeNYs8rhutrVvGrVaawfqokMhSCUWk
+	 KnrLt/0fzTZeu4UnrC6mNwKXMXNtZ2ioirOpfjRBm9epU72p6VXKNeMKCJZ6Its8+vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vw2LFmzX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PEJKMMbg;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 015CF606A32D;
-	Fri,  4 Dec 2026 03:23:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 349A4606A32F
+	for <linux-sunxi@lists.linux.dev>; Fri,  4 Dec 2026 03:54:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 349A4606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Vw2LFmzX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0629A1F000C2;
-	Fri,  4 Dec 2026 03:23:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796354600;
-	bh=Dvia8DZymqTwZjNQn4D642W9uXFgkYr5yGNh4lp1IxI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Vw2LFmzXardasZ97N8qXIxhj8bdjsm5fDtnsKx66H371xsDHuTtXVP+Vvs/uW6gNB
-	 wT/EV1ZkgHwrFCX7S1Jt9Y69Q6TPmdZSg8u7L1eAvH6Andf/MMpSOcEYDwvXdALnIb
-	 M+Szzcw43WctjfriFeiFOXC7ta6tBUhPhcGqAiZk=
-Date: Thu, 3 Dec 2026 18:49:19 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: admin@roadbobek.com
-Cc: Bin Liu <b-liu@ti.com>, Chen-Yu Tsai <wens@kernel.org>,
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PEJKMMbg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=4S
+	gN7Klf9haW3j1qKwnkpnlCIedH735PCBHxdhFOP1A=; b=PEJKMMbgzH6F65y2ID
+	b4Ir+YhOZrCLRqXrpycE5gPaTuQwHnF/QINO2L6wnz+WK6UGSEy5i0MEvIwOdXam
+	grw5E+tQUtMuYfPwDYMUMVtwVPskeItNFTb8yvE6QUTaQqdoXu1fEOmNa5Qjrpuf
+	eE+orh/n4OZxATPnzUD90pqwE=
+Received: from SYPC (unknown [])
+	by gzsmtp3 (Coremail) with SMTP id PigvCgBHxi9FORJrGPCiJw--.8808S2;
+	Fri, 04 Dec 2026 11:53:42 +0800 (CST)
+From: Yang Siyuan <hsyysy@163.com>
+To: Lee Jones <lee@kernel.org>,
+	Linus Walleij <linusw@kernel.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
 	Samuel Holland <samuel@sholland.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Hans de Goede <hansg@kernel.org>, Felipe Balbi <balbi@ti.com>,
-	Kishon Vijay Abraham I <kishon@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>,
 	Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>, linux-usb@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org
-Subject: Re: [PATCH v2 1/3] usb: musb: sunxi: Assert reset before deasserting
- on init
-Message-ID: <2026120358-doorbell-isolation-91c8@gregkh>
-References: <20261123-usb-sunxi-reset-fix-v2-0-4e51d3a64964@roadbobek.com>
- <20261123-usb-sunxi-reset-fix-v2-1-4e51d3a64964@roadbobek.com>
+	linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 10/12] pinctrl: sunxi: Serialise per-bank regulator request and free
+Date: Fri,  4 Dec 2026 11:53:27 +0800
+Message-ID: <20261204035327.482831-1-hsyysy@163.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <9d72e998077256a13f53fa28658a7bc7f6afa84b.1796203691.git.lee@kernel.org>
+References: <9d72e998077256a13f53fa28658a7bc7f6afa84b.1796203691.git.lee@kernel.org>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -66,58 +70,47 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123-usb-sunxi-reset-fix-v2-1-4e51d3a64964@roadbobek.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgBHxi9FORJrGPCiJw--.8808S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zw1UGw13tw4rXrykAr18Zrb_yoW8GrW8pF
+	4YgrWjyr4ktr9agan7Cw1SqryFgw43Aan8CrykCryfGFnIgFsavw1Y9r1YqFyfGFWkGryF
+	vrWqq3Z5ZF1DZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Uov3nUUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7ge+8msSOUf4wwAA3Z
 
-On Mon, Nov 23, 2026 at 06:54:07AM +0000, Bobek Brzeczyszczykiewicz via B4 Relay wrote:
-> From: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
-> 
-> When a bootloader such as U-Boot (for example with
-> CONFIG_USB_MUSB_HOST=y) initializes MUSB and boots Linux without
-> stopping USB first, the controller reset line is already deasserted at
-> probe time.
-> 
-> In that case reset_control_deassert() in sunxi_musb_init() is a no-op
-> and stale MUSB register state persists across boot. On Allwinner A33,
-> MUSB stays wedged in a_wait_bcon with DevCtl=0x99, Power=0xf0, and a
-> frozen Frame counter even across hot-unplug and replug.
-> 
-> Request exclusive reset control via devm_reset_control_get_exclusive()
-> and assert glue->rst briefly before deasserting it when
-> SUNXI_MUSB_FL_HAS_RESET is set so MUSB starts cleanly.
-> 
-> Tested on an Allwinner A33 Q8 tablet (Laser MID-786).
-> 
-> Fixes: 132e23775779 ("usb: musb: sunxi: Add support for musb controller in A31 SoC")
-> Signed-off-by: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
-> ---
->  drivers/usb/musb/sunxi.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/usb/musb/sunxi.c b/drivers/usb/musb/sunxi.c
-> index a17b1c150626..5f63d519237b 100644
-> --- a/drivers/usb/musb/sunxi.c
-> +++ b/drivers/usb/musb/sunxi.c
-> @@ -9,6 +9,7 @@
->   */
->  
->  #include <linux/clk.h>
-> +#include <linux/delay.h>
->  #include <linux/err.h>
->  #include <linux/extcon.h>
->  #include <linux/io.h>
-> @@ -239,6 +240,8 @@ static int sunxi_musb_init(struct musb *musb)
->  		goto error_sram_release;
->  
->  	if (test_bit(SUNXI_MUSB_FL_HAS_RESET, &glue->flags)) {
-> +		reset_control_assert(glue->rst);
-> +		usleep_range(10, 20);
+Hi Lee,
 
-fsleep()?
+On Wed, Dec 02, 2026 at 09:30:04AM +0000, Lee Jones wrote:
+> The pinmux core invokes pmxops->request() and pmxops->free() without
+> holding a controller-wide lock.  When two pins in the same 32-pin bank
+> are requested or freed concurrently, sunxi_pmx_request() and
+> sunxi_pmx_free() race on s_reg->regulator and s_reg->refcount, which can
+> result in duplicate regulator_get()/regulator_enable() calls or
+> addition-on-zero refcount warnings.
+>
+> Serialise per-bank regulator acquisition and release in
+> sunxi_pmx_request() and sunxi_pmx_free() with a mutex.
 
-And check the result of reset_control_assert()?
+The race is real and serialising the two callbacks looks right to me.
 
-thanks,
+One note on merge order: there is an in-flight patch making the per-bank
+supply optional:
 
-greg k-h
+  https://lore.kernel.org/linux-gpio/20261117231807.264348-1-hsyysy@163.com/
+
+With that patch sunxi_pmx_request() can return without taking a reference
+when vcc-pX-supply is absent, so sunxi_pmx_free() must not call
+refcount_dec_and_test() for such a bank, or the refcount underflows.  That
+check has to sit inside reg_lock, after the guard, so it cannot race with
+a concurrent acquisition:
+
+	guard(mutex)(&pctl->reg_lock);
+	if (!s_reg->regulator)
+		return 0;
+
+If this series lands first, I'll rebase the optional-supply patch on top
+of pinctrl/for-next and keep that ordering.
+
+Thanks,
+Yang
+
