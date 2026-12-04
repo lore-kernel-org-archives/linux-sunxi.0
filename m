@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796404422;
-	b=hrHZu9gRNlK+kDuCJK0wb58tXu4ofDpV9mDbMFxWvgG35/FvJXjXupkjJQ400dL34ayz
-	 6UieEEvKpPldKG++yleD2eF8eOFunk2Rk9ebjt5/6QyuTQQxFb92gxmFJlwsth8STTu1R
-	 HOfibHPFgeEikFnL9pFdhX0s3TqLeuDkizR4KaRn5wLayrKS1y9kkT/bafkq1nXeo0z7G
-	 3fFHjyAne7/MO4ZgkeIhdxNyryoA0bMNAr+YBnyremulyCet+lvEVm76tLdknLfD09qN9
-	 sMSsIgwBBtGYeI4Qtn5SYeJV0d2URrYwvG8kpQrXsK1rYeboHChi9ptMGdVbdtFzwIw==
+	t=1796404424;
+	b=zLVf0tOj0GQJCD/ayshaaDRYyzkiHKSBf0sciz+pXryFp/7awj7dM8U6LOMvPhXk7tXo
+	 3LMGWxZvt7KkrWG68hOPBv5kyu87eLNlZfvkEnR4hHI3jfrvBaSMrZYPy0AzUNDymuqlK
+	 L550WS+FPj8RwZdww4oXFXEeBVPsGSEvH3sZXYSvxkVPJG0Uz2Ap3JGC70J9B3BniDo/f
+	 0k87c/UOW4S3oobvlfgah/oa6HEUKMWbW8dFpQO3PL+0Mvh/sYatXqYVL2/9uMl9kfl/P
+	 QUu+N1nGMp2zD0digrvNq7cy/YIDnM8vJyDo0mgBe1ZOoG2SYKf8ERUSmOCGMH/tB2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796404422;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796404424;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=hzEFLoA+DPToEa7zgEEWhtyPClUZ1IjjFj4izL4eiPU=;
-	b=X84mcHjYD+KzhEPb19TLr2lKXvXGixh5uM3Fa4137QpU3DkOZqoa9xciq8a8Wmi+lAR5
-	 enCRq4NOgWR3LOYFdAEE+ExAC0AuPRggTeUmQgB9FjM8wTRmUSV1V990MeVLzhmxwyU0q
-	 uqugbI0JLVT0iAJieR042zHEG0Pd0wpmioAYzi66x1AAJVyutCQR74gtaTntAHH1CnyIZ
-	 yZyTuKaK8ZHlqDSupnnOvqJzckUlXEGSpSuNPfnR3iIEMU05il5BoyqpX45kwJuAxOiYb
-	 xj0ohhRK8U+CsloInFxtR6XDZMZlRt7vXp7QG1HSPEe4KzCDozEC3zYVRpqZBAhA/8g==
+	bh=v5zwC0W0PTPnDx1gGCO+snhMAO26t2jUl+4O7bEIFAw=;
+	b=CecGkqL1UXjQ5ka70gdQjPzZqFmVST1n+U3+YlNPzROuOVwvuHaqUBRQrLXHn76PoZ7z
+	 iclx9rI9P7/xiwCEBcV/bQScb/IL7gTWzYF16k4Qy1/WhWoUOeZHBHyNohGZP+GIinSsz
+	 6gwLVrZdhesVfATl9d77AtQIlisNXwmkfC8E/p9FJ7Db50FEFHIAKPFO3YywKktTRFID4
+	 mfnG7YsFmSn8C5z0QvPkjrY9EY5iWsBGtLoj7MA7GaNUmK5QEoPGm6eon+RwuDSBL/Of+
+	 E+mKIXUmtj9pBPNzsVCJeDTsAPS2EtpDmMppcmw8S4APw7W1z4qIWVwe2bdDIqnK2LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jIzi5TyY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfUjsBBt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0096606A322;
-	Fri,  4 Dec 2026 17:13:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C788606A322;
+	Fri,  4 Dec 2026 17:13:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jIzi5TyY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C28931F00936;
-	Fri,  4 Dec 2026 17:13:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfUjsBBt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D23C1F00936;
+	Fri,  4 Dec 2026 17:13:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796404421;
-	bh=hzEFLoA+DPToEa7zgEEWhtyPClUZ1IjjFj4izL4eiPU=;
+	s=k20260515; t=1796404424;
+	bh=v5zwC0W0PTPnDx1gGCO+snhMAO26t2jUl+4O7bEIFAw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jIzi5TyY1C1n2w0QXFnpsmGTPYgC31f1SoWs0KEW/SzGAyPgJBZ67U3hVi3OZ1bcH
-	 35DkL834D+PjCmFxOC2t5K+vcb2pjiiAjgqz+gC4Zyg8lJoe8KLdWJtc2MvGbI7CIw
-	 cXDb/2eDW5+MNpjxlgZS+EcuJ4xUjbKdHG7/DCZ5wcWZoxi5caqEYV1EgZBKJmuC8P
-	 SmGfd7CDquWNaLo3Vr94ivx3rk9Xlyi8gDKDo9xYONH+CScLnZffsbk6jI7MHEiZBC
-	 ikgQauvwj7TvuPNKNwHjYwRyR2yoTx3gzRgRQpnw4ljSTEZcgXLzF+vBm5jpyCVZGb
-	 nk1xP9nSFhKkQ==
+	b=mfUjsBBtI1StbpxNPtnA4dMyGYVQGTdbPY+kIW1TlT98qyFYCHQgSp8HpK0FuLdZU
+	 IuhY8655hl0Bsq/dSRaET86HzSAAFMJA10M/ip/peYn032Ug3iBU61Cd1tGlGzNtGU
+	 axrxgQIGl4GtsCdDeIiZXsyg0inl22uzJERe3LYG0jwQmx3dzHmvm1rWlw05lOSaZ3
+	 f9ZePGrIrbjvPQGy5OJPLBilzMMHWVHuGXv69+vNfunGKdfn6sOYJmT5ZfSgbMrz3V
+	 CobNF6vJlvJ55yXgsrHQ4W0otL2/njkzRe+p66Vv5Qg/CA1TSzfhfRJWR/nx4zX715
+	 Q0TGIAec7ChGA==
 From: Chen-Yu Tsai <wens@kernel.org>
 To: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej@kernel.org>,
@@ -51,9 +51,9 @@ Cc: Andre Przywara <andre.przywara@arm.com>,
 	=?UTF-8?q?Ond=C5=99ej=20Jirman?= <megi@xff.cz>,
 	=?UTF-8?q?Cl=C3=A9ment=20P=C3=A9ron?= <peron.clem@gmail.com>,
 	Jagan Teki <jagan@edgeble.ai>
-Subject: [PATCH 2/9] arm64: dts: allwinner: h6: orangepi: Move CLDO2/CLDO3 to Lite 2
-Date: Sat,  5 Dec 2026 01:12:52 +0800
-Message-ID: <20261204171319.745792-3-wens@kernel.org>
+Subject: [PATCH 3/9] arm64: dts: allwinner: h6: orangepi: Fix VCC-PG supply in common dtsi
+Date: Sat,  5 Dec 2026 01:12:53 +0800
+Message-ID: <20261204171319.745792-4-wens@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261204171319.745792-1-wens@kernel.org>
 References: <20261204171319.745792-1-wens@kernel.org>
@@ -68,169 +68,56 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Among the Allwinner H6 Orange Pi boards using sun50i-h6-orangepi.dtsi,
-only the Orange Pi Lite 2 actually uses AXP805 CLDO2 and CLDO3 (shorted
-together for Wi-Fi 3.3 V). The One Plus has no Wi-Fi, while the 3 and
-3 LTS use a dedicated SY8089A buck regulator instead.
+According to the schematics, the Orange Pi One Plus, Lite 2, and 3 LTS
+all power VCC-PG (alongside VCC-PM) from AXP805 BLDO3 (1.8 V) rather
+than ALDO1 (3.3 V), while the Orange Pi 3 overrides it to its own 1.8 V
+vcc-wifi-io regulator.
 
-Mark cldo2 and cldo3 as unused in sun50i-h6-orangepi.dtsi, move their
-definitions into sun50i-h6-orangepi-lite2.dts, and drop the now
-unnecessary node/property deletions from the Orange Pi 3 and 3 LTS
-device trees.
+Point pio vcc-pg-supply in sun50i-h6-orangepi.dtsi to BLDO3 so Lite 2
+and One Plus configure Port G for the correct 1.8 V bias, and drop the
+now redundant override from sun50i-h6-orangepi-3-lts.dts.
 
 Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
-Lite 2 and Orange Pi 3 DTBs are identical, One Plus drops the unused
-cldo2/cldo3 regulator properties, and 3 LTS drops the leftover
-vcc-wifi-1/vcc-wifi-2 names.
+Orange Pi 3 and 3 LTS DTBs are identical, and One Plus and Lite 2 only
+change pio vcc-pg-supply from aldo1 to bldo3.
 
 This patch and commit message were drafted by Antigravity (AI coding
 assistant) based on the board schematics and user direction.
 
 Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 ---
- .../allwinner/sun50i-h6-orangepi-3-lts.dts    | 12 -----
- .../dts/allwinner/sun50i-h6-orangepi-3.dts    | 10 ----
- .../allwinner/sun50i-h6-orangepi-lite2.dts    | 46 +++++++++++--------
- .../dts/allwinner/sun50i-h6-orangepi.dtsi     | 12 ++---
- 4 files changed, 32 insertions(+), 48 deletions(-)
+ arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts | 4 ----
+ arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi      | 2 +-
+ 2 files changed, 1 insertion(+), 5 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-index 6dbdba4a8a70..06d872a78ee5 100644
+index 06d872a78ee5..4c500ccc34ba 100644
 --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
 +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-@@ -60,18 +60,6 @@ wifi_pwrseq: wifi-pwrseq {
- &axp805 {
- 	/* ALDO3 is shorted to CLDO1; both inherit regulator-always-on. */
- 	regulators {
--		cldo2 {
--			/* unused */
--			/delete-property/ regulator-min-microvolt;
--			/delete-property/ regulator-max-microvolt;
--		};
--
--		cldo3 {
--			/* unused */
--			/delete-property/ regulator-min-microvolt;
--			/delete-property/ regulator-max-microvolt;
--		};
--
- 		/* DCDCB is polyphased with DCDCA. */
- 		dcdca {
- 			regulator-min-microvolt = <800000>;
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
-index 61ca60614d85..1b2181ce603d 100644
---- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
-@@ -43,20 +43,10 @@ wifi_pwrseq: wifi-pwrseq {
- &axp805 {
- 	regulators {
- 		/delete-node/ bldo3;
--		/delete-node/ cldo2;
--		/delete-node/ cldo3;
- 
- 		bldo3 {
- 			/* unused */
- 		};
--
--		cldo2 {
--			/* unused */
--		};
--
--		cldo3 {
--			/* unused */
--		};
- 	};
+@@ -125,10 +125,6 @@ &mmc2 {
+ 	status = "okay";
  };
  
-diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-lite2.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-lite2.dts
-index 0911c537cc6b..c30137174481 100644
---- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-lite2.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-lite2.dts
-@@ -20,6 +20,34 @@ wifi_pwrseq: pwrseq {
- 	};
- };
- 
-+&axp805 {
-+	regulators {
-+		reg_cldo2: cldo2 {
-+			/*
-+			 * This regulator is connected with CLDO3.
-+			 * Before the kernel can support synchronized
-+			 * enable of coupled regulators, keep them
-+			 * both always on as a ugly hack.
-+			 */
-+			regulator-always-on;
-+			regulator-min-microvolt = <3300000>;
-+			regulator-max-microvolt = <3300000>;
-+			regulator-name = "vcc-wifi-1";
-+		};
-+
-+		reg_cldo3: cldo3 {
-+			/*
-+			 * This regulator is connected with CLDO2.
-+			 * See the comments for CLDO2.
-+			 */
-+			regulator-always-on;
-+			regulator-min-microvolt = <3300000>;
-+			regulator-max-microvolt = <3300000>;
-+			regulator-name = "vcc-wifi-2";
-+		};
-+	};
-+};
-+
- &mmc1 {
- 	vmmc-supply = <&reg_cldo2>;
- 	vqmmc-supply = <&reg_bldo3>;
-@@ -37,24 +65,6 @@ brcm: wifi@1 {
- 	};
- };
- 
--&reg_cldo2 {
--	/*
--	 * This regulator is connected with CLDO3.
--	 * Before the kernel can support synchronized
--	 * enable of coupled regulators, keep them
--	 * both always on as a ugly hack.
--	 */
--	regulator-always-on;
+-&pio {
+-	vcc-pg-supply = <&reg_bldo3>;
 -};
 -
--&reg_cldo3 {
--	/*
--	 * This regulator is connected with CLDO2.
--	 * See the comments for CLDO2.
--	 */
--	regulator-always-on;
--};
--
- /* There's the BT part of the AP6255 connected to that UART */
- &uart1 {
- 	pinctrl-names = "default";
+ &r_pio {
+ 	led_green_pin: led-green-pin {
+ 		pins = "PL7";
 diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-index 57b137755227..a6e9731b4e2b 100644
+index a6e9731b4e2b..0fe3e417f134 100644
 --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
 +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-@@ -192,16 +192,12 @@ reg_cldo1: cldo1 {
- 				regulator-name = "vcc-3v3";
- 			};
+@@ -116,7 +116,7 @@ &ohci3 {
+ &pio {
+ 	vcc-pc-supply = <&reg_bldo2>;
+ 	vcc-pd-supply = <&reg_cldo1>;
+-	vcc-pg-supply = <&reg_aldo1>;
++	vcc-pg-supply = <&reg_bldo3>;
+ };
  
--			reg_cldo2: cldo2 {
--				regulator-min-microvolt = <3300000>;
--				regulator-max-microvolt = <3300000>;
--				regulator-name = "vcc-wifi-1";
-+			cldo2 {
-+				/* unused */
- 			};
- 
--			reg_cldo3: cldo3 {
--				regulator-min-microvolt = <3300000>;
--				regulator-max-microvolt = <3300000>;
--				regulator-name = "vcc-wifi-2";
-+			cldo3 {
-+				/* unused */
- 			};
- 
- 			reg_dcdca: dcdca {
+ &r_i2c {
 -- 
 2.47.3
 
