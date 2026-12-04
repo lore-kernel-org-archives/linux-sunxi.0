@@ -1,103 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796364304;
-	b=JhOWng6WrV9pC8zud3hv8//w75sTbosm2yXhvUtSroIkCR6SZX+QwTSbiHzepUl2xOtq
-	 cJdC5+3pbDtTwoYkjnyfWMBtDs1RyEDWwTaxrhyoJZC7rnGIoAQNt9lbaoNREjzoCeXi/
-	 vybDD5oTtzDeRvmEkjk6jOfXlTrC7ly+ILejzFVbbMfIzBPMDVDhdaOtFsdkt933rCJRH
-	 UW+3BJqd1rCLPjazi/qf8yPriczCZf4B7+9WwoYaR/UBIMoXFyJ2EfKfhfsGYN7J0GaOW
-	 JdTWSQHMFMj6DNWLutO/Syv4TIbTExPnJajYL+0Wu8NwD+9UaRE73vXAVAqlqSqNLjA==
+	t=1796369520;
+	b=y7ix+hdad7OwG9bkV3Q62E/lRfuFYhIKMCXx3efdd+Fa4CZ9I3hbju+NJ0vIF1RO96L/
+	 qq1MuLpk2lieimPNgSqZamy/LExQ2UWb4BEx2eWncPr0x+3OuFwZIgSzkqptuYOCtW0vi
+	 CkYpY8AWCndKNwjl5xXWyC5qa7q11MnQIiMFcyywz+WuM+iZ/sRh06JLnpeUbf9THVy5K
+	 BrlK8ZEnMTsLOpslzHWFLy43xdW8evI2LSr6TFBEdAvj6B3d6ec2jK42FTPWII8ulobBV
+	 FEjrn9t7oI11SgemJvb5KwZSvWAN64nT7ux4A3F9qzR7wCtLX2qnZBJc7NTRdSdyvbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796364304;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=8zeJcCAbJKk/oD/i9AC1YSVgn//g2LQg1U0WZj7bQwA=;
-	b=ueB8nonCh0i77mlaOWR1xfOElqzoUPxSgdrIR9SI0HwbSCcEpkZwuddq92plRnfrtQpn
-	 bMWnAzTeuBTzW6iU6iXO6q33+NHRAUgZrz8iZzkiav1FhkWPk8lLwtNtn5HKthmEnIgv9
-	 sbUCFK1BBZVVpt0mYDxUfJ/gm87KBWNLgOPFBS5Bt6GK4mxWsWhL/t7qb96xVqOHankI2
-	 l3Ps086+ESG52U6KTmbHc0OPrcOY2AA5lAnMiiZyX4yzsBYGDQhlUdjwrckSoZPe3TRrS
-	 XYMpbclInPNMGILxVOgIlmHCfJytnEM5ECPIJJUKJX9INRYVf2dzz/O//boMJaZIlew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796369520;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=MVP98xMSkFF9bdNbb4i8TqHmTKeQLUgNGezIcUNs5lQ=;
+	b=Cb7FP4FcLyMnvDgkukF40lULqZOr7nqLd6gmamV0xSOVEOejWi+OuMXAAHElAL+bq0pG
+	 0/jVPa1lh5U3Wh7xpGYFxaUmkFMVYg+7lrn4T4MAs/Yf1P1n8HGBpHNt/w5qC4OmQcFYd
+	 vVWItL6DME20ZO3KAaMzf234ga/dDlVpQwEAwz6UuHtXIdKL/rCOLijzy/Zw+jiN8L/fe
+	 L2+fudwg8T2e6pD/oZ9Dr0H37u4HJJD1tzYtbsajkqpIZCONGe4dbdUeF9Xyz3ba2RESK
+	 I8zVJ9OC7+i4/pGkLxoYdJ0kfakbCVI9XqGwzZOENpxtM2RSiwNTwYYjc1QgDpGZwKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=DyktfAGp;
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZ3CDVE6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D9B606A32D;
-	Fri,  4 Dec 2026 06:05:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63D9B606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C194D606A32F
+	for <linux-sunxi@lists.linux.dev>; Fri,  4 Dec 2026 07:32:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=DyktfAGp
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=8zeJcCAbJKk/oD/i9AC1YSVgn//g2LQg1U0WZj7bQwA=; 
-	b=DyktfAGpSXdLJyK6YKFLPyd6JxUXzYNgJQ2rfpwVEwvE8uSLF78Uc09XeZaqJTUiy2yfoBlh7JO
-	jULyeGOzc5JyKcBWHeje3Lfj4u3KGGWSU8XO+var8CVHNvTuYy5dTqUkbpoKVHdkHd2oPx5cM7wYY
-	xbNrtukhYpUu03Htp5s7q4bygDW7bYgoVArD6j3wriMBYCBdDSyeT7gNI2p0HjSQmCub3djy21Uag
-	5wNLeOEXsICytbaV0D0Dcf2UiP+usUjktPMTPF3+pfLoy75XE1bn0BW0xlEvZoX8uFI5ZXGQXwiAv
-	uhKT0PlEPUBwuq4NxB6Qa3Dm0uKw9TCJhfyg==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
-	id 1xZMPW-00000005FAK-2jB6;
-	Fri, 04 Dec 2026 14:04:47 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 14:04:46 +0800
-Date: Fri, 4 Dec 2026 14:04:46 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Horia =?utf-8?Q?Geant=C4=83?= <horia.geanta@nxp.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Aleksander Jan Bajkowski <olek2@wp.pl>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Antoine Tenart <atenart@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Bharat Bhushan <bbhushan2@marvell.com>,
-	bui duc phuc <phucduc.bui@gmail.com>,
-	Bulent Abali <abali@us.ibm.com>, Chen-Yu Tsai <wens@kernel.org>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Corentin Labbe <clabbe.montjoie@gmail.com>,
-	Dan Streetman <ddstreet@ieee.org>,
-	Evgeniy Polyakov <johnpol@2ka.mipt.ru>,
-	Haren Myneni <haren@us.ibm.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Kim Phillips <kim.phillips@freescale.com>,
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-sunxi@lists.linux.dev,
-	linuxppc-dev@lists.ozlabs.org,
-	Longfang Liu <liulongfang@huawei.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Meenakshi Aggarwal <meenakshi.aggarwal@nxp.com>,
-	Meng Yu <yumeng18@huawei.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Nicolas Royer <nicolas@eukrea.com>,
-	Pankaj Gupta <pankaj.gupta@nxp.com>,
-	Pascal van Leeuwen <pvanleeuwen@insidesecure.com>,
-	Paul Louvel <paul.louvel@bootlin.com>,
-	Robert Jennings <rcj@linux.vnet.ibm.com>,
-	Sahil Malhotra <sahil.malhotra@nxp.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Seth Jennings <sjenning@linux.vnet.ibm.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Srujana Challa <schalla@marvell.com>,
-	Stanimir Varbanov <svarbanov@mm-sol.com>,
-	Steffen Trumtrar <kernel@pengutronix.de>,
-	Thorsten Blum <blum@kernel.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Weili Qian <qianweili@huawei.com>, Zaibo Xu <xuzaibo@huawei.com>,
-	Zhiqi Song <songzhiqi1@huawei.com>
-Subject: Re: [PATCH 00/10] crypto: Assorted bug fixes across crypto drivers
-Message-ID: <axJX_jhO9JU-kgsp@gondor.apana.org.au>
-References: <20261123151055.2533735-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZ3CDVE6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AA441F000C2;
+	Fri,  4 Dec 2026 07:32:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796369520;
+	bh=MVP98xMSkFF9bdNbb4i8TqHmTKeQLUgNGezIcUNs5lQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KZ3CDVE6rmMjcpf9YIMelJrngGc29erQuqqb0+CsXm0ma5QJTAgVs0nPz7Bp1trEY
+	 +8w5ffimDsw8lPPqVe/ZU3SlD5CuCN+Ks6aui+zZvN0Z7LOLQHTGc1tATtmA0u6Pxm
+	 LiXRzE59U4GI3SheNvjVBtFw6U+LYuSLG1iZwERBI3EsRTWkDkNdixa/HI6eDaVygT
+	 aSSywsGexRi1EkImBuHJ4TZdNTGyN9j0U0LYNQSxrvV5sdBmlXJdLzrQBt8zmtWPVR
+	 ypICNW5Mp830ES4R/SzipjrU3+azKIU5bihQFFw1HxT8b04vEDqRkWdlVYczqAaM3P
+	 M9x39ufrxxL+A==
+Message-ID: <sashiko-outbox-249319@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow
+ control in the RX mode setup
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Maxime Chevallier" <maxime.chevallier@bootlin.com>
+Cc: linux-sunxi@lists.linux.dev
+In-Reply-To: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
+References: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Fri, 04 Dec 2026 07:32:00 +0000
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -106,97 +59,61 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261123151055.2533735-1-lee@kernel.org>
 
-On Mon, Nov 23, 2026 at 03:09:51PM +0000, Lee Jones wrote:
-> These issues were reported by Sashiko.
-> 
-> None of these changes have been tested on physical hardware.
-> 
-> Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-> Cc: "David S. Miller" <davem@davemloft.net>
-> Cc: "Horia Geantă" <horia.geanta@nxp.com>
-> Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-> Cc: Aleksander Jan Bajkowski <olek2@wp.pl>
-> Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
-> Cc: Antoine Tenart <atenart@kernel.org>
-> Cc: Bartosz Golaszewski <brgl@kernel.org>
-> Cc: Bharat Bhushan <bbhushan2@marvell.com>
-> Cc: bui duc phuc <phucduc.bui@gmail.com>
-> Cc: Bulent Abali <abali@us.ibm.com>
-> Cc: Chen-Yu Tsai <wens@kernel.org>
-> Cc: Claudiu Beznea <claudiu.beznea@tuxon.dev>
-> Cc: Corentin Labbe <clabbe.montjoie@gmail.com>
-> Cc: Dan Streetman <ddstreet@ieee.org>
-> Cc: Evgeniy Polyakov <johnpol@2ka.mipt.ru>
-> Cc: Haren Myneni <haren@us.ibm.com>
-> Cc: Herbert Xu <herbert@gondor.apana.org.au>
-> Cc: Jernej Skrabec <jernej.skrabec@gmail.com>
-> Cc: Kim Phillips <kim.phillips@freescale.com>
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: linux-arm-msm@vger.kernel.org
-> Cc: linux-crypto@vger.kernel.org
-> Cc: linux-sunxi@lists.linux.dev
-> Cc: linuxppc-dev@lists.ozlabs.org
-> Cc: Longfang Liu <liulongfang@huawei.com>
-> Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-> Cc: Meenakshi Aggarwal <meenakshi.aggarwal@nxp.com>
-> Cc: Meng Yu <yumeng18@huawei.com>
-> Cc: Michael Ellerman <mpe@ellerman.id.au>
-> Cc: Nicholas Piggin <npiggin@gmail.com>
-> Cc: Nicolas Ferre <nicolas.ferre@microchip.com>
-> Cc: Nicolas Royer <nicolas@eukrea.com>
-> Cc: Pankaj Gupta <pankaj.gupta@nxp.com>
-> Cc: Pascal van Leeuwen <pvanleeuwen@insidesecure.com>
-> Cc: Paul Louvel <paul.louvel@bootlin.com>
-> Cc: Robert Jennings <rcj@linux.vnet.ibm.com>
-> Cc: Sahil Malhotra <sahil.malhotra@nxp.com>
-> Cc: Samuel Holland <samuel@sholland.org>
-> Cc: Seth Jennings <sjenning@linux.vnet.ibm.com>
-> Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
-> Cc: Srujana Challa <schalla@marvell.com>
-> Cc: Stanimir Varbanov <svarbanov@mm-sol.com>
-> Cc: Steffen Trumtrar <kernel@pengutronix.de>
-> Cc: Thorsten Blum <blum@kernel.org>
-> Cc: Tudor Ambarus <tudor.ambarus@linaro.org>
-> Cc: Weili Qian <qianweili@huawei.com>
-> Cc: Zaibo Xu <xuzaibo@huawei.com>
-> Cc: Zhiqi Song <songzhiqi1@huawei.com>
-> 
-> Lee Jones (10):
->   crypto: caam - Fix descriptor buffer overflow in caam_process_blob()
->   crypto: marvell - Fix AEAD key buffer overflow for SHA-384/512 HMAC
->   crypto: nx - Fix bounce buffer copy overflow in decompress()
->   crypto: sun8i-ss - Fix scatterlist array overflow for HMAC requests
->   crypto: hisilicon/hpre - Fix buffer overflow on odd ECDH input size
->   crypto: talitos - Remove duplicate IV unmap in AEAD encrypt path
->   crypto: safexcel - Check scatterlist errors before max() for in-place
->   crypto: qce - Pass mapped scatterlist count to qce_dma_prep_sgs()
->   crypto: qce - Terminate RX DMA channel if TX preparation fails
->   crypto: atmel-tdes - Update output IV before clearing busy flag
-> 
->  drivers/crypto/allwinner/sun8i-ss/sun8i-ss-hash.c  |  7 +++++--
->  drivers/crypto/atmel-tdes.c                        |  7 +++++--
->  drivers/crypto/caam/blob_gen.c                     | 12 ++++++++----
->  drivers/crypto/hisilicon/hpre/hpre_crypto.c        |  5 +++--
->  drivers/crypto/inside-secure/safexcel_cipher.c     |  7 +++----
->  drivers/crypto/marvell/octeontx/otx_cptvf_algs.h   |  2 +-
->  drivers/crypto/marvell/octeontx2/otx2_cptvf_algs.h |  2 +-
->  drivers/crypto/nx/nx-842.c                         |  5 ++++-
->  drivers/crypto/qce/dma.c                           |  8 ++++++--
->  drivers/crypto/qce/sha.c                           |  9 +++++----
->  drivers/crypto/talitos.c                           |  4 ----
->  11 files changed, 41 insertions(+), 27 deletions(-)
-> 
-> -- 
-> 2.56.1.750.gf70dc682cf-goog
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] net: stmmac: dwmac-sun8i: missing Fixes trailer for commit
+  22fc89783468
+--
 
-Patches 2-10 applied.  Thanks.
--- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+commit 213e567f3a047f173c6e0138876f96d1067ef080
+Author: Maxime Chevallier <maxime.chevallier@bootlin.com>
+
+> net: stmmac: dwmac-sun8i: set the RX FIFO flow control in the RX mode set=
+up
+>
+> On dwmac sun8i, the TX pause behaviour is controlled via 2 registers:
+>
+>  - TX_FLOW_CTL_EN, to enable/disable TX pause and set a few extra pause
+>    params,
+>
+>  - EMAC_RX_CTL1, that configures the fifo thresholds to start/stop
+>    sending pause frames
+>
+> EMAC_RX_CTL1 also configures the DMA engine, to enable/disable it as
+> well as start/stop it. There's a chance for a race if we trigger an
+> action that starts the DMA engine at the same time as we configure
+> pause.
+>
+> Let's move the threshold setup in the DMA configuration path, making it
+> the only piece of code that touches this register. This is OK, as we
+> just set the thresholds, we don't change the FC status. That's also
+> what's done in other glues.
+>
+> The thresholds are now configured unconditionnally, that's also OK as
+> it doesn't affect anything else that TX FC, and only if it's enabled in
+> HW.
+>
+> This didn't happen before, as we didn't configure the thresholds up
+> until:
+>
+> commit 22fc89783468 ("net: stmmac: dwmac-sun8i: emit pause frames when th=
+e RX FIFO fills")
+>
+> This was reported by Sashiko when submitting the above patch. I've
+> tested this on Allwinner H2+, but only to make sure FC still works, I
+> haven't tried to reproduce the race.
+>
+> Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+
+[Severity: Low]
+This fixes a register read-modify-write race on EMAC_RX_CTL1 that could
+clobber RX DMA state.  Per Documentation/process/maintainer-netdev.rst,
+should this include a Fixes tag?
+
+  Fixes: 22fc89783468 ("net: stmmac: dwmac-sun8i: emit pause frames when th=
+e RX FIFO fills")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203073137.9585=
+39-1-maxime.chevallier@bootlin.com?part=3D1
