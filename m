@@ -1,80 +1,120 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796420040;
-	b=ZqO+aJ8PJy1EmRwnJi3SRITKRYf/hXBBcUxzYFLco7BKF4kHiygFozsz4LlKc83htsPv
-	 vFiddSmssfLEvXv2SjqTuE7YCB16oQBxWJy+bYOigeQFfrm/jfC4Iub3/4je2gEQi4UOO
-	 qAIh2c2oXMw2KQuMBJ6eOsSCstH3IxQFUHL/nWI8RkNJe691/yNqvaKRgokEP+JQ8yU6n
-	 WlmDI8hm1nRd88ttdH0GUDzduL/H+M6oix9vZNX8owoFPP3x5Nl22+qT3dDwRF5FUVO70
-	 BslKeEX5mXZXKSr2LZDrVCGhBBvJCH/eJDDt+KV2thuAVjQrkVr2z7YTuLmRpg/8jqg==
+	t=1796421059;
+	b=lM1JnsH7OdxQv/LqQm8CiadSRbZHk0IO2XPu7C0dpZmB4nJse/pSiNfIG/iaZg9GJrsh
+	 mNcYJTJR7qiV+cdZsRqhvb7xHRn83VwCMM/eysCyQpSl1U5z+W0Jk4lDNJdqFJDjiaPWT
+	 EIX6rdc3h96ju+oQWbottYHZsM6pqwGr2/X/NIJeLMAqlmaDYvLeNYj0P4XMKPJBZ5l+e
+	 4quT8wKiXuHWmmpnlFRAhcFEcFYaeshgovPpVxTnfcwng9Fg+onsvGYRFi5U2P49KRWUo
+	 oiQOuse4MCgKq5Kj5XfckE345bXjfboy+4uRTmq5cbT9LyQaHJrlEHK7kVSrgZOg0AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796420040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796421059;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
 	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=kH5Dm4A2vsBRZ5yELp+KAhD6BrL46U1hZLG97ttcfx0=;
-	b=E4IjUQRuoX+We9QHV4O9kYRWvvgL3GgykDk32pq5kqmo8mFZ0ekIivD7o1XTxjj6pttv
-	 Jo2czpsQC6mMSNXBiM2gB+ve/kDtqH5HRPS3qx3PqBgk7ExdoxST2pVi7PC+nL94CbiMY
-	 l6ScoHBsEw4iRYhM+VWhdfaacEQx9sOafC97lCyyFTJYoi/mrgbGyot324rAx6R+Vy9fz
-	 A6fUfoZV95aU7PDMGn41Rvmi0379vE2viK2kdeObk7GFEOyQ28Tiqbr+bR7kmkzF2SRVE
-	 Lh/zLgJSEloswtL7hcBUlLtaoza2KQ0WSS0wyWqNq+JY8UPD+2CKxHjpmkCS/SkgEBw==
+	bh=+K813S4tBsCSsmEIiJl2rnnvGfQHeQjzjopntvpNRAc=;
+	b=1FoWIyoxMLCTzktZk5yGWrITZrsI+TFw6IqpNsOqvrMw6yBBPRfC7jBR/DVcUTa1VWzE
+	 U1bygZPJGqPYx+P+z+rXlx/WDk8ecm2fkxyn7T0fPVM9j8nF+U8cA10waaqf88SAqZnP9
+	 nm5Vwz38yOKd85OwWog6OvdAqrZyv/GtZ0ZGE7KGpdGpFONk5Q9r0RICRbgsArH3T9b6U
+	 ZNGFWyUe9EWA+82+6ZJMigU8B+h8e/TbHlrOr7Gy8Lz5QioHXdrgQvqdFbJ0+xcx4li7a
+	 3JpoFvG8Oeul5z1NNDNcZWZRsbaik8n4AB4y7VbSrlNfaXslfM/1Pz3zKCs4iJMMz9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=spL9a5Jx;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=S4okzAcH;
 	arc=none smtp.remote-ip=185.171.202.116
 Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12031606A32F
-	for <linux-sunxi@lists.linux.dev>; Fri,  4 Dec 2026 21:33:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12031606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEB9606A332;
+	Fri,  4 Dec 2026 21:50:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABEB9606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=spL9a5Jx
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=S4okzAcH
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 8EAA2C026DC;
-	Fri,  4 Dec 2026 21:34:09 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 78C46C026E1;
+	Fri,  4 Dec 2026 21:51:08 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8C08F603C4;
-	Fri,  4 Dec 2026 21:33:57 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DF0F211EA0CC9;
-	Fri, 04 Dec 2026 22:33:49 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 5A5106088A;
+	Fri,  4 Dec 2026 21:50:56 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 38CA511EA17C9;
+	Fri, 04 Dec 2026 22:50:30 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796420036; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1796421052; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=kH5Dm4A2vsBRZ5yELp+KAhD6BrL46U1hZLG97ttcfx0=;
-	b=spL9a5Jx7Cu0oY+iLLsadduXbfXscJy4kZTroKAZ0c6Q7TA9zO3BEYmLYIEvXgKx/6Fpbu
-	ucOV9jabrW7UrWDjlFdrf1pDYKuFNb+xpGUNAnWb4pHe4Od+3gayWY52tc+Z4GJupbwfmU
-	uld051E2k4qCpU9aDOhshpt3TePLkMba06osa8GAPw3lYeN3Z+/bIBIWpu6e9Ya1TIF7hu
-	KoppGd/eTNsPHBOR4iHKHMCsvkyXhtUYjDWemndgckU4x4L/aMhUzuUOmOW9K0aA0PuBib
-	DGBEKie9lkn0yqrt6w2FEJDzzeGQAB7c3kbYC0lsZVVgzCb5D8Cf/d8TYfVe5A==
+	bh=+K813S4tBsCSsmEIiJl2rnnvGfQHeQjzjopntvpNRAc=;
+	b=S4okzAcHT2kgZ7xl49UZwpxeYBMaQhiZYwQ2777cgCjS+V5Mj4G9RncYgYJPRVSsDgbTFB
+	vRlVnCRmJgAGqAbMWHdLKb3DF2oDTP4yAIX6zA0KWSIwDU62U7YMIjjB3MZm6IRz8R5nbU
+	Tu/ZozscMyjXqdfoWZDEGg5y0QzkdQoTVYxox9bT8wtbjedYBJCVsdDUhgAjcJQhbaOR7A
+	DeItdRmenJgiMCW+WARaAbgxjNoeZJB3507I7Pd9hIlKX3/3biOdR8UuJ9f0UbFdv/8DGB
+	HYwpY4VGQqPjxRGv9xZiUx9oOzU4oMTglDQGB7hMHHZ+MFp+XGfiD9Uwm7oK8Q==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
 To: Richard Weinberger <richard@nod.at>, 
- Vignesh Raghavendra <vigneshr@ti.com>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
- James Hilliard <james.hilliard1@gmail.com>
-Cc: Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
- Richard Genoud <richard.genoud@bootlin.com>, 
- Boris Brezillon <bbrezillon@kernel.org>, 
- Masahiro Yamada <yamada.masahiro@socionext.com>, 
- Brian Norris <computersforpeace@gmail.com>, linux-mtd@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev, 
- devicetree@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
-In-Reply-To: <20261120-submit-sunxi-nand-vendor-oob-layout-v1-v11-0-9721b1905ef4@gmail.com>
-References: <20261120-submit-sunxi-nand-vendor-oob-layout-v1-v11-0-9721b1905ef4@gmail.com>
-Subject: Re: [PATCH v11 00/26] mtd: rawnand: sunxi: fix page transfers and
- controller error recovery
-Message-Id: <179642002958.1379194.102509484660577348.b4-ty@bootlin.com>
-Date: Fri, 04 Dec 2026 22:33:49 +0100
+ Vignesh Raghavendra <vigneshr@ti.com>, Pratyush Yadav <pratyush@kernel.org>, 
+ Michael Walle <mwalle@kernel.org>, 
+ Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
+ Vladimir Zapolskiy <vz@mleia.com>, Robert Jarzmik <robert.jarzmik@free.fr>, 
+ Alexander Usyskin <alexander.usyskin@intel.com>, 
+ Joern Engel <joern@lazybastard.org>, 
+ Madhavan Srinivasan <maddy@linux.ibm.com>, 
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+ Shrikanth Hegde <sshegde@linux.ibm.com>, 
+ Michal Simek <michal.simek@amd.com>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+ Brian Norris <computersforpeace@gmail.com>, 
+ Kamal Dasu <kamal.dasu@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ William Zhang <william.zhang@broadcom.com>, 
+ Anand Gore <anand.gore@broadcom.com>, 
+ Kursad Oney <kursad.oney@broadcom.com>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
+ Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
+ Han Xu <han.xu@nxp.com>, Paul Cercueil <paul@crapouillou.net>, 
+ Harvey Hunt <harveyhuntnexus@gmail.com>, 
+ Keguang Zhang <keguang.zhang@gmail.com>, 
+ Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
+ Liang Yang <liang.yang@amlogic.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Heiko Stuebner <heiko@sntech.de>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Stefan Agner <stefan@agner.ch>, 
+ Lucas Stach <dev@lynxeye.de>, Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Jacky Huang <ychuang3@nuvoton.com>, 
+ Shan-Chun Hung <schung@nuvoton.com>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, Linus Walleij <linusw@kernel.org>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
+Cc: linux-mtd@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linuxppc-dev@lists.ozlabs.org, imx@lists.linux.dev, 
+ linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+ linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
+ linux-tegra@vger.kernel.org, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+In-Reply-To: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
+References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
+Subject: Re: [PATCH v2 00/10] mtd: use desginated initializers in
+ *_device_id arrays
+Message-Id: <179642103092.1389060.13262569812862664505.b4-ty@bootlin.com>
+Date: Fri, 04 Dec 2026 22:50:30 +0100
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -89,75 +129,42 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri, 20 Nov 2026 18:10:23 -0700, James Hilliard wrote:
-> PIO reuses ECC slot zero for every step, but the protected OOB length
-> belongs to the logical step. In DMA mode the controller can run out of
-> user-data registers partway through a page. In both cases the driver
-> can return or program OOB bytes for the wrong step.
+On Tue, 01 Dec 2026 16:18:46 +0000, Pawel Zalewski wrote:
+> This series is converting lists that contain the *_device_id structs,
+> to make use of named initializers (which they do not use currently).
+> This work is part of the on going effort in the kernel associated with
+> device-ids [1]
 > 
-> A10 and A23 reserve a fixed number of protected OOB bytes per step.
-> H616 can vary that number. The first patch selects the two layouts
-> through controller match data so ECC strength selection and protected
-> byte placement use the same rules. The next two patches compute OOB
-> offsets from chip geometry and share ECC read handling between PIO
-> and DMA.
+> The plan is to convert *_device_id::driver_data to have an anonymous
+> union, like it is currently introduced for PCI and I2C device ID tables
+> and already converted in ieee1394 and zorro tables. The goal is to
+> increase type-safety (most of the existing casts are gone),
+> to improve readability and to make use intent a bit more clear:
 > 
 > [...]
 
-Applied to nand/next, thanks!
+Applied to mtd/next, thanks!
 
-[01/26] mtd: rawnand: sunxi: select the protected OOB layout from match data
-        commit: d0819f70890a49e5e5666c862e7b18d5caf08441
-[02/26] mtd: rawnand: sunxi: compute protected OOB offsets from page geometry
-        commit: 56db1c432a39d431aab0e85b34756c2301ec3e46
-[03/26] mtd: rawnand: sunxi: share ECC read handling between PIO and DMA
-        commit: b2b9e59c8e4a151b7ca8e86a2bf64d833b77df65
-[04/26] mtd: rawnand: sunxi: use the logical step's OOB length in PIO
-        commit: 80c92c70612244f08fa7b3de8b7a6bf5d6a725d4
-[05/26] mtd: rawnand: sunxi: reject ECC layouts that overwrite the bad-block marker
-        commit: c2eb0a72e70d9b2caf4be4deaac980bf10c12acd
-[06/26] mtd: rawnand: sunxi: use page reads to reposition small-page NAND
-        commit: dbc26dd25909cd9c99485b1af772c6bc3d32bb72
-[07/26] mtd: rawnand: sunxi: propagate page-setup and erased-check errors
-        commit: bc8a27ea33d2257888289bb542885769ee301a0a
-[08/26] mtd: rawnand: sunxi: drain interrupts before reusing the completion
-        commit: 13077c9eed5123f28487efd9299d53861034d02b
-[09/26] mtd: rawnand: sunxi: stop failed program operations and disable ECC
-        commit: fac7e7be54ba9b31be236d1e39898248e86c0481
-[10/26] mtd: rawnand: sunxi: select the pattern ID for the current ECC step
-        commit: 4d9119a93c723e25fd723f88d5d0d1712df6017e
-[11/26] mtd: rawnand: sunxi: preserve synthesized zero-pattern data and OOB
-        commit: 4ad7f043bbbe0a27897cb4ba282a66424158be8b
-[12/26] mtd: rawnand: sunxi: handle ECC results in the batch reader
-        commit: 9969e59beea3ecea916846ea64a70fa24bac45f6
-[13/26] mtd: rawnand: sunxi: propagate buffer and column transfer errors
-        commit: 2fa3b4a2950e7a5ab0e339de9ff08f3354c71629
-[14/26] mtd: rawnand: sunxi: avoid a second program confirm for OOB writes
-        commit: cc0caeb9a537186e8ab85782acd819b4747c51fb
-[15/26] mtd: rawnand: sunxi: bound DMA batches by the user-data register bank
-        commit: 3529ca2468a40892c4df857ab5ead6408c293b98
-[16/26] mtd: rawnand: sunxi: limit DMA subpage ECC results to the requested range
-        commit: 7bdaaeefa34888cddcf5ac89b83fe6e882e34c84
-[17/26] mtd: rawnand: sunxi: preserve bad-block markers on erased OOB reads
-        commit: 1e620f1b274fb0b011801380a1134a9cf79a6087
-[18/26] mtd: rawnand: sunxi: send all address cycles in split operations
-        commit: 9b93f6e5f973a90cbcca38dc52d588b8c5c81ef4
-[19/26] mtd: rawnand: sunxi: propagate chip clock setup errors
-        commit: 431b4d47817fd3020efcc3d86eb3bd8cd841e3b1
-[20/26] mtd: rawnand: sunxi: limit buffer transfers to the command byte count
-        commit: 7561747ef3a5f7533c23bfd3ed50db14bac02595
-[21/26] mtd: rawnand: sunxi: skip unavailable NAND child nodes
-        commit: 8a498c04e4d75c5150f285e3b510ee7c7aa82fda
-[22/26] mtd: rawnand: sunxi: scan all chips before registering MTD devices
-        commit: 6eae51c4e867d907b4d27a1d7b4457df318c654e
-[23/26] dt-bindings: mtd: sunxi: require the H616 AHB reset
-        commit: 42af2ba8a1acac901aa152226d3976c5daab25af
-[24/26] mtd: rawnand: sunxi: reset the H616 data path after DMA aborts
-        commit: ed58cff6312729d3676791420e4f21d88c1b4e52
-[25/26] mtd: rawnand: sunxi: reuse ECC status within each transfer
-        commit: 4eabdba1fbb5ba4c1c20365145ef052f28971c79
-[26/26] mtd: rawnand: sunxi: reduce user-data length register accesses
-        commit: 05be7782c6fbf421898ce2a515a341d4597cdf55
+[01/10] mtd: maps: pismo: Use named initializers for i2c_device_id
+        commit: 749734102285f2a974c3ab9b2ff053f05643d0a2
+[02/10] mtd: spi-nor: Use named initializers for spi_device_id
+        commit: 18422f2d11f9061aa7c9c7ecd0f9c2df41ba9a33
+[03/10] mtd: maps: int0800: Use named initializers for acpi_device_id
+        commit: f74b5c5ad88e6c69909b143e444a544ac497dee8
+[04/10] mtd: spi-nor: Unify of_device_id list terminator and padding
+        commit: c6cac3eb1433d8689d295016d0631ca528ae8763
+[05/10] mtd: devices: Unify list terminator for *_device_id lists
+        commit: 848bff8ba71a94f86d9c34cd7607bab92e2684e4
+[06/10] mtd: nand: raw: Unify list terminator for *_device_id lists
+        commit: 7cea719d10fd6f9000b05515ab65f7bce1abdb94
+[07/10] mtd: hyperbus: Unify list terminator for *_device_id lists
+        commit: c27bb0a65dea246f39ee44476dae7d15a10c3ce3
+[08/10] mtd: maps: Unify list terminator for of_device_id lists
+        commit: 26a05d669a55e6b42e5efb0494840ba3e2fac1a7
+[09/10] mtd: nand: Unify list terminator for *_device_id lists
+        commit: 0e339e7eb6ee15bb0a9a070432d2535068f2b0e9
+[10/10] mtd: parsers: Unify list terminator for of_device_id lists
+        commit: f74ef178391e7f3847202b2394a25d335d2073cf
 
 Patche(s) should be available on mtd/linux.git and will be
 part of the next PR (provided that no robot complains by then).
