@@ -1,57 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796438371;
-	b=hgcQeBp+7G0Uw2M5jXdMUIyusgDHHoCpS5eG6wFJJchuuovuTiDOiJQ9IgJzVBamKbhE
-	 23V0DLQIOxVp6B/GuTzfMBR64pbb9bSgIUZ5GXfd/4YMXYRwAbo/+T7zXS7+BT/l0J1mH
-	 oBpxFwnh6K/yx3zBFHpe2EpOGZF6APyf5ehljbqLoPDO2g8CtWsyyXK4GRQDmBeotXVkQ
-	 17PuzbitJ1YtAzjyRBehURItzYjmaesLyvYa7OAkBQR4q4ba+gUu7ODlyQBd7/rczU+Ii
-	 LfPiemx9hL4sNZq+rkpnW/TLu8YEim5ett0ZIPEiy4iI8qNBxKpG6mzaOwP2wdGpd5w==
+	b=zfINhcNHlkePYX3j5jmLmOX3rRMa7B62AHnj8N4JU2vD5kRomHlMOWqsX4bV+wHgFp3u
+	 KWyOp4+3AS7y+2ynpj+e5Inz6J6tinml9YfohfIb+A1Ji68WmXIPsi6ly2aKrQr6lG8Gz
+	 5xjjErqd4xaK6INKqjmrHoKYLAdCwczyoKh2Kxcl0KyF7iXTib6vb9qmIUIJx6LtbeYWV
+	 ggzumNdHS7dgV1fBYaHxPDC9VsHjRRSKaNqnwwTPAg8pFD/ckL2vic+wOvlASPXzKAlCG
+	 KyzR6nGVZPgl1+wg5yaWz8Gabu/GrUzs4JitL+CnPTU2hpvuS/YXC28ihNn16BvI/9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796438371;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=+sfFagT/JxRfxxalcXDmxa1zFtes2aga8YVZaCc0OpA=;
-	b=daany7/muUljCCMz1kzcjiSEACRIvtfTrqHj9S4umj1vp8RdWtRzXd9J+IBXOs4UA6zC
-	 6JIIKio4QhxtglAkyNlw+lKVsdNjGxllsF7BveYuZ4449gNW8N2orR6vcQVlFZbBvCpfM
-	 CIfGWiDuo3wfHXUonGP9ZDxWHkDeW7PxumQSBOQEiyI1gdyFh/lf54vomm+K/5vsKF45C
-	 n2qUySLbc17/2EEMz5nLBgU1deVTX/lXo0grzvv84lBOgJFz04oF2yLtHdmQsCLNX6klL
-	 9N+nGrFBzTTCQKUaVbluXpy2cer3XUttj1VN2KKjdof1yZETTpISRFW0JzH491gK3yQ==
+	bh=n61jVuKE5jsMeKDRAq+JQwnnUSvZUsMY1dxT+3o98tE=;
+	b=HWLFv1WWSiUTqioo3KVEfhvtyO+Qd260tf/RcTKV2yRqE+DdQ/BL+dM0HTxaYnoIrDDF
+	 uF/0sQJWEgeu9TPlTn6rLLCeUZrl+c2qz/rer29EHVRyKtvoe0A7K5noiCViq8khhCx5E
+	 C0fCF2zMxWFGxqoB3/7ZvDDM4uyfdYnz7ak52CCAG40JQjcHPPIdYglCy3qFnS/4EfkP3
+	 YDHzmj230Z0vjE4/xoECmXn4KNPknMgUmAA3AeQ4BRnX8Ar9AvljDTeLuZRdJXcemIzUJ
+	 EKgmgStw1oJbNHsNpSiyEe02MDyrjDauS40tOy+xztg2dfLEZcnNkZDx3g4q8nDa1Ug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3Jb6RN7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1Ozbv+y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B92606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D28A5606A322
 	for <linux-sunxi@lists.linux.dev>; Sat,  5 Dec 2026 02:39:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3Jb6RN7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15BD31F0092B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d1Ozbv+y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9B0D31F0092B;
 	Sat,  5 Dec 2026 02:39:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796438371;
-	bh=+sfFagT/JxRfxxalcXDmxa1zFtes2aga8YVZaCc0OpA=;
+	bh=n61jVuKE5jsMeKDRAq+JQwnnUSvZUsMY1dxT+3o98tE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=M3Jb6RN7s9bDC2uKa6qAs1tW3/Tqi7DGjnMd7OP2Y2zx47AKqq7fK+L6IphiuSN9W
-	 ByNigNavreK94YyR+0iruU2Jmdp1pnwp1NaTj8G07/DO4R4/SKey7cNY3pQaekFFdc
-	 MpQ2zXRGeLO6LemWJHmYKa9xz+RyIBmVKbh+R6woCKT3l/FwVUqtPujSvJ74jt1D5A
-	 CSMYLtsElPT/XZ7chUl/QiQsLgiWQYzXCnr7wrMIk+ntW75wWGk49Y/tU/B7yeJYaR
-	 qgCs3sfV/r2bQxWihaEkT1g6QdE2/byYOAl3olC2w1pDHpfD6Ml4QQSdiHJRtOZSLD
-	 P2EuQ/umMQWkg==
-Message-ID: <sashiko-outbox-250947@kernel.org>
+	b=d1Ozbv+yiYV/G4+nKJptbEX+loJ7Mh4Gs4PfV66Vj6+eXfuD8OrOSpTAXpRtVwscA
+	 0odcq2yybOtVkdyUGA12NiNXhs11YC1v7/c3361W+/Pa0lL4B1h2r6Gv2Fl/5J7cXx
+	 O2iOWVn8v50RYNUAj1VLu8Nd9FSf+DxxGUm/BQPYJnwN+D13aqpB2iwu74QuXX6oq/
+	 QV0QKLP/8SKR4hHcuwZDl5DKN+lL7FgZg8k5CFJoxJE3vw4Kq6K8VtuW5ZNrZm8/Ng
+	 +IN1N1msdaAFwJHFUBerSyIVJT6ehv6obymi7il1FBYNf38ttIVB8EKLTa15yT0ohl
+	 hcRgbJzNqduvQ==
+Message-ID: <sashiko-outbox-250950@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v4 1/5] net: stmmac: dwmac-sun8i: deliver RX
- checksum errors to the stack
+Subject: Re: [PATCH net-next v4 4/5] net: stmmac: add common RXALL handling
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: linux-sunxi@lists.linux.dev
-In-Reply-To: <20261203-submit-sun8i-rxall-v1-v4-1-af22aec6ae13@gmail.com>
+In-Reply-To: <20261203-submit-sun8i-rxall-v1-v4-4-af22aec6ae13@gmail.com>
 References: <20261203-submit-sun8i-rxall-v1-v4-0-af22aec6ae13@gmail.com>
- <20261203-submit-sun8i-rxall-v1-v4-1-af22aec6ae13@gmail.com>
+ <20261203-submit-sun8i-rxall-v1-v4-4-af22aec6ae13@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Sat, 05 Dec 2026 02:39:30 +0000
+Date: Sat, 05 Dec 2026 02:39:31 +0000
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -63,74 +62,57 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] net: stmmac: sun8i_dwmac_rx_status() counts sub-18-byte runts as
-  rx_desc
+- [Low] net: stmmac: common RXALL path omits rx_error_frame from
+  checksum check
 --
 
-commit 705eeeb953f28a50b2a34c3b376c2df9f061f595
+commit ee13ca5b9e68fc92b4d71ee0677c37773ad41461
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-net: stmmac: dwmac-sun8i: deliver RX checksum errors to the stack
+net: stmmac: add common RXALL handling
 
-This commit enables error-frame forwarding on sun8i MACs and adds a
-sun8i-specific RX descriptor status decoder so frames with IP or transport
-checksum errors are delivered to the stack with CHECKSUM_NONE instead of
-being dropped in hardware.
+This commit adds common NETIF_F_RXALL support to stmmac by introducing the
+rx_error_frame status flag, a set_rx_all MAC callback, and shared discard
+and packet-accounting logic in the page-pool and zero-copy RX paths.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/=
-net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-> index 613199da57c1b..a7e4fca50141f 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-
-[ ... ]
-
-> @@ -1081,6 +1078,83 @@ static const struct stmmac_ops sun8i_dwmac_ops =3D=
- {
-
-[ ... ]
-
-> +static int sun8i_dwmac_rx_status(struct stmmac_extra_stats *x, struct dm=
-a_desc *p)
-> +{
-> +	const u32 csum_mask =3D RDES0_IPC_CSUM_ERROR | RDES0_PAYLOAD_CSUM_ERR;
-> +	const u32 dma_errors =3D RDES0_DESCRIPTOR_ERROR | RDES0_OVERFLOW_ERROR;
-> +	const u32 wire_errors =3D RDES0_CRC_ERROR | RDES0_MII_ERROR |
-> +				RDES0_RECEIVE_WATCHDOG | RDES0_COLLISION |
-> +				RDES0_LENGTH_ERROR;
-> +	u32 status =3D le32_to_cpu(READ_ONCE(p->des0));
-> +	u32 len =3D FIELD_GET(RDES0_FRAME_LEN_MASK, status);
-> +	bool runt =3D len < ETH_ZLEN + ETH_FCS_LEN;
-
-[ ... ]
-
-> +	/* One buffer per chain descriptor; the reported length includes FCS. */
-> +	if (unlikely(len < ETH_HLEN + ETH_FCS_LEN ||
-> +		     len > FIELD_GET(RDES1_BUFFER1_SIZE_MASK, le32_to_cpu(p->des1)))) {
-> +		x->rx_desc++;
-> +		return discard_frame;
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
+net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 99252fb836750..842d6d7f82a44 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -5652,10 +5652,12 @@ static void stmmac_dispatch_skb_zc(struct stmmac_=
+priv *priv, u32 queue,
+>  	skb_record_rx_queue(skb, queue);
+>  	napi_gro_receive(&ch->rxtx_napi, skb);
+> =20
+> -	u64_stats_update_begin(&rxq_stats->napi_syncp);
+> -	u64_stats_inc(&rxq_stats->napi.rx_packets);
+> -	u64_stats_add(&rxq_stats->napi.rx_bytes, len);
+> -	u64_stats_update_end(&rxq_stats->napi_syncp);
+> +	if (likely(!(status & rx_error_frame))) {
+> +		u64_stats_update_begin(&rxq_stats->napi_syncp);
+> +		u64_stats_inc(&rxq_stats->napi.rx_packets);
+> +		u64_stats_add(&rxq_stats->napi.rx_bytes, len);
+> +		u64_stats_update_end(&rxq_stats->napi_syncp);
 > +	}
-> +	if (unlikely(runt || (status & wire_errors))) {
-> +		if (runt && !(status & RDES0_LENGTH_ERROR))
-> +			x->rx_length++;
-> +		return discard_frame;
-> +	}
+>  }
 
 [Severity: Low]
-Does combining len < ETH_HLEN + ETH_FCS_LEN with the buffer-size check
-miscount short frames in x->rx_desc?
+Should the checksum offload check in stmmac_dispatch_skb_zc() and stmmac_rx=
+()
+also exclude rx_error_frame?
 
-When EMAC_RX_ERR_FRM forwards a sub-18-byte collision or CRC error fragment
-with RDES0_DESCRIPTOR_ERROR clear, this branch increments x->rx_desc even
-though no DMA descriptor error occurred.  The early return also skips the
-runt check below, so sub-18-byte runts without RDES0_LENGTH_ERROR are omitt=
-ed
-from x->rx_length (exported as rx_length_errors by stmmac_get_stats64()).
+The commit message says rx_error_frame packets are delivered without trusti=
+ng
+their checksum, yet both functions only test (status & csum_none) before
+setting CHECKSUM_UNNECESSARY, and common.h does not document a requirement
+for rx_status() callbacks to set csum_none alongside rx_error_frame.
 
-Splitting the len < ETH_HLEN + ETH_FCS_LEN check from the buffer-size check
-would let those frames increment x->rx_length (when RDES0_LENGTH_ERROR is
-clear) instead of x->rx_desc.
+Commit "net: stmmac: dwmac-sun8i: support ethtool rx-all" avoids this by
+returning rx_error_frame | csum_none, but another MAC relying on the common
+path could deliver errored frames with CHECKSUM_UNNECESSARY.  Testing
+status & (csum_none | rx_error_frame) in both RX paths enforces the policy.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-submit-sun=
-8i-rxall-v1-v4-0-af22aec6ae13@gmail.com?part=3D1
+8i-rxall-v1-v4-0-af22aec6ae13@gmail.com?part=3D4
