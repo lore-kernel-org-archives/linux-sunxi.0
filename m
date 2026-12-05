@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796437077;
-	b=5rvaokYsChLzakugGB4ijkxQ2NceZeTIgQDgvpjjFfHIyvOMio/zGTXJhfJ1W9r0FK03
-	 GJKnVxfWV7tsyO1l/E7U7x2Z3s1kF58tKUEJwpWe961ZJXWHTbBtmLqemYlSGv3UWaV24
-	 FqvGk4etnaMIRR3LwkIma7Bdk99DC2eajDX8HvQjdEi+DsaGxcn6LDs+Lry+ygvxxHund
-	 qFqA7MhPpYJIVhVxGRC/wsdff0C5vZP3qQpNtBIFUPX8eKuhoaRxeJ58UIRQyqX2Nnvj1
-	 rpGc2x9ANwQ4ACS2UpnZZcEu+sXIz7qPbMSNlSVmaDZFdfxZHlqZ4bDtBmQf9wcFuHA==
+	t=1796437673;
+	b=o3po7rkMz438GzZxpB7kl1ph+DUOCfiurHmV2G4ATIDOrGwoa1F5JDu6D3Kc1S6DyYmb
+	 C0GjtoqeyeXbS1T4FulLG/yPJwwRxJsDz59g4josT7y6trQUhHvdm0vc9pxqFRpGzqzee
+	 EsGHkxtfiTjrFx+EUT/g5IrolCQQeg+zjIjVTtVX6GWMexUe1leJvkPgUQNuU7wnbqccD
+	 Cfj9IejJB+zoeR/38OuWEFirPlcpQgZZEFHIB3kGCNerrQV05gvs0aLypuMnz6Flic+h7
+	 kj4LVjb5fvjprmPxli21PSg7uJnmkE//Mlmh+FwQCf66W5Xc8bvgV2YPAL/UAPvvRpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796437077;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=1LLFg+P4HcTmjtd2Kh3wXR0nQ5lvcATR6L3ZUcuPsJs=;
-	b=A/bPKv+Hmp3+Aw/VKsgDZJumn8WIgBXQKWB/R9xzETTSLKYSq9S2zjx6QDt3Z6PXPLpt
-	 WyN77W73/t8HI+nBCto3Xequnf4Pg2roxvxX+3z9OG1QcgHvb3VZn6juuhthhuXtfyKXB
-	 IpjaTsO9tjstk7k0yeZ8xb5TUikiTiWiTaUJ4FWGsx0/FgjY94JjeR8wCz1hZlPSrd0aS
-	 AYozHwe53ZzR0lS8Ic6qfIwjAIhteDhhwNmGCK/E4UDAvMcgI53osoNhPqSk8X7ga/BIa
-	 eATgxrZ4Ln2QcsdDDvDRP2o5MORwwG57RK7pr0U+Vwf45OyLFjMVKhEPwZ8QpZGgcGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796437673;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=p/t+SRSnHiWJtj0PFmilqd8WcdK9DPIAZQMF/WoDsqs=;
+	b=3ITKaYXOccnwt/PyO7IzQzkZrBM8y+YfJvHn7fVuIXWnTBPhKCl5D2TWlVOgrnZKw/wJ
+	 CsKfsd6D/AAiDc63p5WBKPQR8EqtASQdHOb9sRP2jtgOYgVO4OLWmISkU0IHE4CdQZ1I5
+	 Dwxp4fKGv5OpZ+041gzMopmDV6Es45YiSUvPA6aTV/lQzarn4K9bUvDCtaon844vW86nT
+	 mWSBea9VKJ7fmGkX+GZGNYrEqAlPB89wSFESWhJ3ShA8KUvcwzhgStX1qn0tvroKJA4Mp
+	 1BdZMTSliYw93CrMAkq2qY0eMZeRpw0OGaKC8p4eIigGP4JPdV4dBoTltutdGhzcS6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XI0GlVAH;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsbrWA7a;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8BA4606A32F
-	for <linux-sunxi@lists.linux.dev>; Sat,  5 Dec 2026 02:17:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8BA4606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86907606A322
+	for <linux-sunxi@lists.linux.dev>; Sat,  5 Dec 2026 02:27:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XI0GlVAH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=1L
-	LFg+P4HcTmjtd2Kh3wXR0nQ5lvcATR6L3ZUcuPsJs=; b=XI0GlVAHMA+w8TrjkP
-	JkLIuN0Fus5GAFrGtmXpb5miCV5mwXZ+fyQNjoR31U0wca2W+7T37bPaVF5c1BDI
-	S0zqQQI8JZOtC3hGmtES5NYjEoG1dj/wM2Aczj08scTULgIkJhCE6xArIlcFlkDL
-	ArUzrBYI7YB7v+uzYCWmVBgQA=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3X0ZFdBNrpSQsNQ--.37237S2;
-	Sat, 05 Dec 2026 10:17:42 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Chen-Yu Tsai <wens@kernel.org>
-Cc: Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	dri-devel@lists.freedesktop.org,
-	linux-sunxi@lists.linux.dev,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH] drm/sun4i: reject zero-sized layer
-Date: Sat,  5 Dec 2026 10:17:41 +0800
-Message-ID: <20261205021741.44-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OsbrWA7a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC4651F0092B;
+	Sat,  5 Dec 2026 02:27:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796437672;
+	bh=p/t+SRSnHiWJtj0PFmilqd8WcdK9DPIAZQMF/WoDsqs=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OsbrWA7aN5N+faK3z1pg9OF9LzcswnNp8OpX6as8CyCHisg96tQPFy0gIOeMkZfKC
+	 t7rNvvsWyRv/uC5Ehk3Vy7fmMlf93BEJMavT6iSbOSmwVDaMGAwzKM198mSYEAKi6W
+	 5yOCqnF2DTXPGbE/SPORrBhNUlz3TrEII65NDlNKXKhsgjmvKAFXH8yZdmKVsfWNoq
+	 TFghayllkeIFBBJU0ml07G2giKBpeyroKN57tQAqR1mHHP+FSEiJRbi+lgSofWJfYl
+	 NU1eCKLX8vLQV96Yw994emwURzNzjxUU8aisNpvbbdGSPdpmKDXwgegu2eOmKXjMvK
+	 Z+517WC3ZjICw==
+Message-ID: <sashiko-outbox-250944@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/sun4i: reject zero-sized layer
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Shirong Zhao" <shxzhaosr@163.com>
+Cc: dri-devel@lists.freedesktop.org, linux-sunxi@lists.linux.dev
+In-Reply-To: <20261205021741.44-1-shxzhaosr@163.com>
+References: <20261205021741.44-1-shxzhaosr@163.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 02:27:52 +0000
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -63,51 +58,46 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3X0ZFdBNrpSQsNQ--.37237S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KF1UKw48CrW5Ww47tFy7ZFb_yoW8Gw1kpr
-	Z3CFyFkry8JF1Ygrs7Aa4jqrn8Wa18Wrn7Ka4DAan3J3Z8tFyS9ryUKa43KrW5GrWfJw48
-	tw1UCrZ0qas8CaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piEoGDUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7gbNDGsTdEa7tAAA3s
 
-sun4i_frontend_update_coord(), reached through the frontend path, computes
-the scaler factors as
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] drm/sun4i: Fixes trailer cites commit predating frontend
+  divide-by-zero
+--
 
-	(luma_width << 16) / state->crtc_w
-	(luma_height << 16) / state->crtc_h
+commit 38f14c080ffeebc7f15d4cfb56f927a9e17b180b
+Author: Shirong Zhao <shxzhaosr@163.com>
 
-state->crtc_w/crtc_h are the userspace atomic plane destination size.  The
-DRM core only bounds them from above, and nothing in the sun4i backend
-rejects zero, so a commit with a zero destination size divides by zero.
+> drm/sun4i: reject zero-sized layer
+>
+> sun4i_frontend_update_coord(), reached through the frontend path, computes
+> the scaler factors as
+>
+>         (luma_width << 16) / state->crtc_w
+>         (luma_height << 16) / state->crtc_h
+>
+> state->crtc_w/crtc_h are the userspace atomic plane destination size.  The
+> DRM core only bounds them from above, and nothing in the sun4i backend
+> rejects zero, so a commit with a zero destination size divides by zero.
+>
+> Reject zero-sized layers in sun4i_backend_plane_is_supported().
+>
+> Fixes: 9026e0d122ac ("drm: Add Allwinner A10 Display Engine support")
+> Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
 
-Reject zero-sized layers in sun4i_backend_plane_is_supported().
+[Severity: Low]
+Does the Fixes tag point to the right commit?  9026e0d122ac ("drm: Add
+Allwinner A10 Display Engine support") predates the display frontend and
+sun4i_frontend_update_coord(), which misdirects stable backport tracking.
 
-Fixes: 9026e0d122ac ("drm: Add Allwinner A10 Display Engine support")
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
- drivers/gpu/drm/sun4i/sun4i_backend.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+The division by state->crtc_w and state->crtc_h was introduced in
+dd0421f47505 ("drm/sun4i: Add a driver for the display frontend") and
+enabled via 96180dde23b7 ("drm/sun4i: backend: Add a custom atomic_check
+for the frontend").  Should this be:
 
-diff --git a/drivers/gpu/drm/sun4i/sun4i_backend.c b/drivers/gpu/drm/sun4i/sun4i_backend.c
-index f01ab79..0b6505d 100644
---- a/drivers/gpu/drm/sun4i/sun4i_backend.c
-+++ b/drivers/gpu/drm/sun4i/sun4i_backend.c
-@@ -442,6 +442,13 @@ static bool sun4i_backend_plane_uses_frontend(struct drm_plane_state *state)
- static bool sun4i_backend_plane_is_supported(struct drm_plane_state *state,
- 					     bool *uses_frontend)
- {
-+	/*
-+	 * sun4i_frontend_update_coord() divides by crtc_w/crtc_h, and the DRM
-+	 * core does not reject a zero destination size.
-+	 */
-+	if (!state->crtc_w || !state->crtc_h)
-+		return false;
-+
- 	if (sun4i_backend_plane_uses_frontend(state)) {
- 		*uses_frontend = true;
- 		return true;
--- 
-2.53.0
+  Fixes: 96180dde23b7 ("drm/sun4i: backend: Add a custom atomic_check for t=
+he frontend")
 
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205021741.44-1=
+-shxzhaosr@163.com?part=3D1
