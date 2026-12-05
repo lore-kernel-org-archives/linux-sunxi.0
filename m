@@ -1,63 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796438094;
-	b=ey04Tl4X1KtIDSKfsALV9Pj6DHImheHHIXmlrxXD9OUrazkQGm23MlLrY0xRTd0NjVMr
-	 zt/1B0DKcWgL0RneYyISQKPmEfocpswJwqJcE7s6o+vukvytZJpyZZakHzzlPTVnTjOzo
-	 9JwDsmCHSSSe3nqg4IsqLmffC7G0u1gmB+dgcQPVyitZfF6dj1Ruq8Hkt8S/erwcmJuLb
-	 q87kRojyhTLtS+8LdaMuTbNBtrkXiwnP3sLAufWVvHqyh7dP5J4pZYFW+brCk8mCyItew
-	 saZviSavJINycSpuWayw/6vxCPlAtXm+ZwSxmdW9xI9JI8J8DDaANONvoWxhNtrv1gA==
+	t=1796438371;
+	b=hgcQeBp+7G0Uw2M5jXdMUIyusgDHHoCpS5eG6wFJJchuuovuTiDOiJQ9IgJzVBamKbhE
+	 23V0DLQIOxVp6B/GuTzfMBR64pbb9bSgIUZ5GXfd/4YMXYRwAbo/+T7zXS7+BT/l0J1mH
+	 oBpxFwnh6K/yx3zBFHpe2EpOGZF6APyf5ehljbqLoPDO2g8CtWsyyXK4GRQDmBeotXVkQ
+	 17PuzbitJ1YtAzjyRBehURItzYjmaesLyvYa7OAkBQR4q4ba+gUu7ODlyQBd7/rczU+Ii
+	 LfPiemx9hL4sNZq+rkpnW/TLu8YEim5ett0ZIPEiy4iI8qNBxKpG6mzaOwP2wdGpd5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796438094;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=eP/NqupUV4+kBQTgpcKIMo9z+GkPtF5Eb5psTLdWmak=;
-	b=mR4F3jEV9kBzrf7dHpE+KpnfZHSTdJz4IYfiVBihvZYiBwAHfvn1/5WoS/z5QnMUyTro
-	 93xJEt6SsRXDbLkwye/LCJSsho9uKgxKX9/NPmLgr7Wzi6Z6nQOJWeZJL1i4Rv34QTO8K
-	 nYuSR0gTAi6QEeleGDWa/ZkEegKKDDYBepUDW9NTYS0ssrNQoWv9Nqw3k2XFGuPaLWT80
-	 MBhcFueA21DFFyMtXiLtTrcK7qXQMVz/uJPyjeSlmDE0OSbMIvYp/ufB4HBD4If5o042t
-	 TEcBnHddQomYH+50/Uooq+4DGz0LZkwnjcmxfEo5DJN9AzyT4GrFzQrgbaLv3mzGv9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796438371;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=+sfFagT/JxRfxxalcXDmxa1zFtes2aga8YVZaCc0OpA=;
+	b=daany7/muUljCCMz1kzcjiSEACRIvtfTrqHj9S4umj1vp8RdWtRzXd9J+IBXOs4UA6zC
+	 6JIIKio4QhxtglAkyNlw+lKVsdNjGxllsF7BveYuZ4449gNW8N2orR6vcQVlFZbBvCpfM
+	 CIfGWiDuo3wfHXUonGP9ZDxWHkDeW7PxumQSBOQEiyI1gdyFh/lf54vomm+K/5vsKF45C
+	 n2qUySLbc17/2EEMz5nLBgU1deVTX/lXo0grzvv84lBOgJFz04oF2yLtHdmQsCLNX6klL
+	 9N+nGrFBzTTCQKUaVbluXpy2cer3XUttj1VN2KKjdof1yZETTpISRFW0JzH491gK3yQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cJAkL9d8;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3Jb6RN7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1591606A682
-	for <linux-sunxi@lists.linux.dev>; Sat,  5 Dec 2026 02:34:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1591606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77B92606A322
+	for <linux-sunxi@lists.linux.dev>; Sat,  5 Dec 2026 02:39:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cJAkL9d8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=eP
-	/NqupUV4+kBQTgpcKIMo9z+GkPtF5Eb5psTLdWmak=; b=cJAkL9d8F6FEjvRivY
-	mG/6K7kJUpNEfqfyEnhmty0N/K1ZRSJhjBPVuwtlOlZH1qw7M7mnuXhsvi3yaMQk
-	AdPTP0uH/WVVuLNXUPpO3TYjPwoqQSiZG/SWoc/n1dA642/kSXq+mk59VDEI3nbV
-	NYxiFSxfO1fLQVHrqB/hVncCA=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wDnf4Y3eBNrpzvLMA--.20781S2;
-	Sat, 05 Dec 2026 10:34:32 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Chen-Yu Tsai <wens@kernel.org>
-Cc: Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Ripard <mripard@kernel.org>,
-	dri-devel@lists.freedesktop.org,
-	linux-sunxi@lists.linux.dev,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH v2] drm/sun4i: reject zero-sized layer
-Date: Sat,  5 Dec 2026 10:34:30 +0800
-Message-ID: <20261205023430.19-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205021741.44-1-shxzhaosr@163.com>
-References: <20261205021741.44-1-shxzhaosr@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M3Jb6RN7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15BD31F0092B;
+	Sat,  5 Dec 2026 02:39:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796438371;
+	bh=+sfFagT/JxRfxxalcXDmxa1zFtes2aga8YVZaCc0OpA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=M3Jb6RN7s9bDC2uKa6qAs1tW3/Tqi7DGjnMd7OP2Y2zx47AKqq7fK+L6IphiuSN9W
+	 ByNigNavreK94YyR+0iruU2Jmdp1pnwp1NaTj8G07/DO4R4/SKey7cNY3pQaekFFdc
+	 MpQ2zXRGeLO6LemWJHmYKa9xz+RyIBmVKbh+R6woCKT3l/FwVUqtPujSvJ74jt1D5A
+	 CSMYLtsElPT/XZ7chUl/QiQsLgiWQYzXCnr7wrMIk+ntW75wWGk49Y/tU/B7yeJYaR
+	 qgCs3sfV/r2bQxWihaEkT1g6QdE2/byYOAl3olC2w1pDHpfD6Ml4QQSdiHJRtOZSLD
+	 P2EuQ/umMQWkg==
+Message-ID: <sashiko-outbox-250947@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net-next v4 1/5] net: stmmac: dwmac-sun8i: deliver RX
+ checksum errors to the stack
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Hilliard" <james.hilliard1@gmail.com>
+Cc: linux-sunxi@lists.linux.dev
+In-Reply-To: <20261203-submit-sun8i-rxall-v1-v4-1-af22aec6ae13@gmail.com>
+References: <20261203-submit-sun8i-rxall-v1-v4-0-af22aec6ae13@gmail.com>
+ <20261203-submit-sun8i-rxall-v1-v4-1-af22aec6ae13@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sat, 05 Dec 2026 02:39:30 +0000
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -66,51 +60,77 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnf4Y3eBNrpzvLMA--.20781S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KF1UKw48CrW5Ww4xJFWfGrg_yoW8Gw48pr
-	Z3CFyF9ry8JF1YgrZ7Aa4jqr13Ga18Wrn7Kas8Aan3JFn8tFyY9ryUKa43KrW5KrWfJw4x
-	tw1UCrZ8tas8CaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piMKZPUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7hjLCmsTeDhf5QAA31
 
-sun4i_frontend_update_coord(), reached through the frontend path, computes
-the scaler factors as
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] net: stmmac: sun8i_dwmac_rx_status() counts sub-18-byte runts as
+  rx_desc
+--
 
-	(luma_width << 16) / state->crtc_w
-	(luma_height << 16) / state->crtc_h
+commit 705eeeb953f28a50b2a34c3b376c2df9f061f595
+Author: James Hilliard <james.hilliard1@gmail.com>
 
-state->crtc_w/crtc_h are the userspace atomic plane destination size.  The
-DRM core only bounds them from above, and nothing in the sun4i backend
-rejects zero, so a commit with a zero destination size divides by zero.
+net: stmmac: dwmac-sun8i: deliver RX checksum errors to the stack
 
-Reject zero-sized layers in sun4i_backend_plane_is_supported().
+This commit enables error-frame forwarding on sun8i MACs and adds a
+sun8i-specific RX descriptor status decoder so frames with IP or transport
+checksum errors are delivered to the stack with CHECKSUM_NONE instead of
+being dropped in hardware.
 
-Fixes: dd0421f47505 ("drm/sun4i: Add a driver for the display frontend")
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
- drivers/gpu/drm/sun4i/sun4i_backend.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/=
+net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> index 613199da57c1b..a7e4fca50141f 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
 
-diff --git a/drivers/gpu/drm/sun4i/sun4i_backend.c b/drivers/gpu/drm/sun4i/sun4i_backend.c
-index f01ab79..0b6505d 100644
---- a/drivers/gpu/drm/sun4i/sun4i_backend.c
-+++ b/drivers/gpu/drm/sun4i/sun4i_backend.c
-@@ -442,6 +442,13 @@ static bool sun4i_backend_plane_uses_frontend(struct drm_plane_state *state)
- static bool sun4i_backend_plane_is_supported(struct drm_plane_state *state,
- 					     bool *uses_frontend)
+[ ... ]
+
+> @@ -1081,6 +1078,83 @@ static const struct stmmac_ops sun8i_dwmac_ops =3D=
  {
-+	/*
-+	 * sun4i_frontend_update_coord() divides by crtc_w/crtc_h, and the DRM
-+	 * core does not reject a zero destination size.
-+	 */
-+	if (!state->crtc_w || !state->crtc_h)
-+		return false;
-+
- 	if (sun4i_backend_plane_uses_frontend(state)) {
- 		*uses_frontend = true;
- 		return true;
--- 
-2.53.0
 
+[ ... ]
+
+> +static int sun8i_dwmac_rx_status(struct stmmac_extra_stats *x, struct dm=
+a_desc *p)
+> +{
+> +	const u32 csum_mask =3D RDES0_IPC_CSUM_ERROR | RDES0_PAYLOAD_CSUM_ERR;
+> +	const u32 dma_errors =3D RDES0_DESCRIPTOR_ERROR | RDES0_OVERFLOW_ERROR;
+> +	const u32 wire_errors =3D RDES0_CRC_ERROR | RDES0_MII_ERROR |
+> +				RDES0_RECEIVE_WATCHDOG | RDES0_COLLISION |
+> +				RDES0_LENGTH_ERROR;
+> +	u32 status =3D le32_to_cpu(READ_ONCE(p->des0));
+> +	u32 len =3D FIELD_GET(RDES0_FRAME_LEN_MASK, status);
+> +	bool runt =3D len < ETH_ZLEN + ETH_FCS_LEN;
+
+[ ... ]
+
+> +	/* One buffer per chain descriptor; the reported length includes FCS. */
+> +	if (unlikely(len < ETH_HLEN + ETH_FCS_LEN ||
+> +		     len > FIELD_GET(RDES1_BUFFER1_SIZE_MASK, le32_to_cpu(p->des1)))) {
+> +		x->rx_desc++;
+> +		return discard_frame;
+> +	}
+> +	if (unlikely(runt || (status & wire_errors))) {
+> +		if (runt && !(status & RDES0_LENGTH_ERROR))
+> +			x->rx_length++;
+> +		return discard_frame;
+> +	}
+
+[Severity: Low]
+Does combining len < ETH_HLEN + ETH_FCS_LEN with the buffer-size check
+miscount short frames in x->rx_desc?
+
+When EMAC_RX_ERR_FRM forwards a sub-18-byte collision or CRC error fragment
+with RDES0_DESCRIPTOR_ERROR clear, this branch increments x->rx_desc even
+though no DMA descriptor error occurred.  The early return also skips the
+runt check below, so sub-18-byte runts without RDES0_LENGTH_ERROR are omitt=
+ed
+from x->rx_length (exported as rx_length_errors by stmmac_get_stats64()).
+
+Splitting the len < ETH_HLEN + ETH_FCS_LEN check from the buffer-size check
+would let those frames increment x->rx_length (when RDES0_LENGTH_ERROR is
+clear) instead of x->rx_desc.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261203-submit-sun=
+8i-rxall-v1-v4-0-af22aec6ae13@gmail.com?part=3D1
