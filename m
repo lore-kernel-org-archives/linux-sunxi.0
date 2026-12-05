@@ -1,64 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796430025;
-	b=gvBR/h62d1GyzDaOe+M/NXSwkSP5wOSnx00heosELSVDCDSAN4l8LLzsp13V6q9bH78X
-	 uFPC3LPghdClmNUsTMnxQJmdI0mhxEC+YAryjrI7f4UiNw97zHnzd6qqvIzlwBuA9RlN7
-	 EBLOB7c4Smd2bEMHYkoKSfCnoweTLSaDCNpYo61DPEjhXpj0rKRsoFgLf3xPNYgMuctcU
-	 ceb0kIg/xS8e8kzTPHfxP0XJVduDoVztbIuPOPo1iHu92iqvcyelf578QcHmBIc5VGE4U
-	 KeebbIWiFGDJB+QhRHxHZJgdb7i+b2qxrBagnGEUr1NChq41ewcoAj4BobJEOwOPpvQ==
+	t=1796437077;
+	b=5rvaokYsChLzakugGB4ijkxQ2NceZeTIgQDgvpjjFfHIyvOMio/zGTXJhfJ1W9r0FK03
+	 GJKnVxfWV7tsyO1l/E7U7x2Z3s1kF58tKUEJwpWe961ZJXWHTbBtmLqemYlSGv3UWaV24
+	 FqvGk4etnaMIRR3LwkIma7Bdk99DC2eajDX8HvQjdEi+DsaGxcn6LDs+Lry+ygvxxHund
+	 qFqA7MhPpYJIVhVxGRC/wsdff0C5vZP3qQpNtBIFUPX8eKuhoaRxeJ58UIRQyqX2Nnvj1
+	 rpGc2x9ANwQ4ACS2UpnZZcEu+sXIz7qPbMSNlSVmaDZFdfxZHlqZ4bDtBmQf9wcFuHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796430025;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=BD8MbL6HUv9RHzIuT4ngueO1DGd97qjEjsy/dYys3Lw=;
-	b=RVYoBNNwbEMaXJX2pFPDwZ/3Pks3YDiKk8vTDFipp+0lugQTe73E+4f7nkMdm1zjFn9r
-	 bmZT7ZrbWbW61GQUmwz/fmsH3KfkKzoKOwlD4V/8DoxTQBNUzMBlfPaYtktb8s5ndzwPx
-	 5mLSxs42MTuOEmwXDYZkCVYbLll5+oXnsr+luoK9b3m48ggipg9CUPZFIJfYFQTQjE8PT
-	 kfZWOKF7bKi4DzUOGfDcjlbTVFiJFO1RuQvwLciYrdyDXfmnuHPuqPEQjOt3x3VDR16Xs
-	 VlaKEXr8Rvmc/AI/KvQGActFwAR4BdWjqii7FMt3AvjfSH6fuT/agC6ud1WB7mQ6UYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796437077;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=1LLFg+P4HcTmjtd2Kh3wXR0nQ5lvcATR6L3ZUcuPsJs=;
+	b=A/bPKv+Hmp3+Aw/VKsgDZJumn8WIgBXQKWB/R9xzETTSLKYSq9S2zjx6QDt3Z6PXPLpt
+	 WyN77W73/t8HI+nBCto3Xequnf4Pg2roxvxX+3z9OG1QcgHvb3VZn6juuhthhuXtfyKXB
+	 IpjaTsO9tjstk7k0yeZ8xb5TUikiTiWiTaUJ4FWGsx0/FgjY94JjeR8wCz1hZlPSrd0aS
+	 AYozHwe53ZzR0lS8Ic6qfIwjAIhteDhhwNmGCK/E4UDAvMcgI53osoNhPqSk8X7ga/BIa
+	 eATgxrZ4Ln2QcsdDDvDRP2o5MORwwG57RK7pr0U+Vwf45OyLFjMVKhEPwZ8QpZGgcGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YaYLdfgT;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 90D53606A32C
-	for <linux-sunxi@lists.linux.dev>; Sat,  5 Dec 2026 00:20:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90D53606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XI0GlVAH;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8BA4606A32F
+	for <linux-sunxi@lists.linux.dev>; Sat,  5 Dec 2026 02:17:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8BA4606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=YaYLdfgT
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A782814BF;
-	Fri,  4 Dec 2026 16:20:20 -0800 (PST)
-Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id AF0BF3F7D8;
-	Fri,  4 Dec 2026 16:20:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796430023; bh=T+wXMWNRgbLo+uSg3Q5LfCdCIk46gGLZUrSdgMlr4xg=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=YaYLdfgTdlWFRvpvDf9+MjCy4TLiN1LaMK7bacHCx6KjBZxxbxS/7KGGH8sp2Fw0G
-	 Irou1rHmeT9FF7M5DAhtWQP/1oeCJaElyxSJmt2/uUTbSxB87MLPmoQkMu8x5B1E0o
-	 ME1g9QXTgFWGtJVLHYWIfA8lYSmrvIw2ajNwBja8=
-Date: Sat, 5 Dec 2026 01:20:05 +0100
-From: Andre Przywara <andre.przywara@arm.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XI0GlVAH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=1L
+	LFg+P4HcTmjtd2Kh3wXR0nQ5lvcATR6L3ZUcuPsJs=; b=XI0GlVAHMA+w8TrjkP
+	JkLIuN0Fus5GAFrGtmXpb5miCV5mwXZ+fyQNjoR31U0wca2W+7T37bPaVF5c1BDI
+	S0zqQQI8JZOtC3hGmtES5NYjEoG1dj/wM2Aczj08scTULgIkJhCE6xArIlcFlkDL
+	ArUzrBYI7YB7v+uzYCWmVBgQA=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3X0ZFdBNrpSQsNQ--.37237S2;
+	Sat, 05 Dec 2026 10:17:42 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
 To: Chen-Yu Tsai <wens@kernel.org>
-Cc: Jernej Skrabec <jernej@kernel.org>, Samuel Holland
- <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, Cristian
- Filipescu <filipescu.cristian@gmail.com>, =?UTF-8?B?T25kxZllag==?= Jirman
- <megi@xff.cz>, =?UTF-8?B?Q2zDqW1lbnQgUMOpcm9u?= <peron.clem@gmail.com>,
- Jagan Teki <jagan@edgeble.ai>
-Subject: Re: [PATCH 8/9] arm64: dts: allwinner: h6: orangepi: Drop board
- model and compatible from dtsi
-Message-ID: <20261205012005.7cde7879@ryzen.lan>
-In-Reply-To: <20261204171319.745792-9-wens@kernel.org>
-References: <20261204171319.745792-1-wens@kernel.org>
-	<20261204171319.745792-9-wens@kernel.org>
-Organization: Arm Ltd.
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
+Cc: Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	dri-devel@lists.freedesktop.org,
+	linux-sunxi@lists.linux.dev,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH] drm/sun4i: reject zero-sized layer
+Date: Sat,  5 Dec 2026 10:17:41 +0800
+Message-ID: <20261205021741.44-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -68,50 +64,50 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3X0ZFdBNrpSQsNQ--.37237S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KF1UKw48CrW5Ww47tFy7ZFb_yoW8Gw1kpr
+	Z3CFyFkry8JF1Ygrs7Aa4jqrn8Wa18Wrn7Ka4DAan3J3Z8tFyS9ryUKa43KrW5GrWfJw48
+	tw1UCrZ0qas8CaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piEoGDUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7gbNDGsTdEa7tAAA3s
 
-On Sat,  5 Dec 2026 01:12:58 +0800
-Chen-Yu Tsai <wens@kernel.org> wrote:
+sun4i_frontend_update_coord(), reached through the frontend path, computes
+the scaler factors as
 
-Hi,
+	(luma_width << 16) / state->crtc_w
+	(luma_height << 16) / state->crtc_h
 
-> Every board DTS including sun50i-h6-orangepi.dtsi sets its own model
-> and compatible properties. Remove the leftover OrangePi One Plus
-> model and compatible from the common .dtsi file.
-> 
-> Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
-> all four DTBs are identical.
+state->crtc_w/crtc_h are the userspace atomic plane destination size.  The
+DRM core only bounds them from above, and nothing in the sun4i backend
+rejects zero, so a commit with a zero destination size divides by zero.
 
-Yes, all boards define the model and top level compatible string, so
-this patch is fine:
+Reject zero-sized layers in sun4i_backend_plane_is_supported().
 
-> This patch and commit message were drafted by Antigravity (AI coding
-> assistant) based on the board schematics and user direction.
-> 
-> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+Fixes: 9026e0d122ac ("drm: Add Allwinner A10 Display Engine support")
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+ drivers/gpu/drm/sun4i/sun4i_backend.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-
-Cheers,
-Andre
-
-> ---
->  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi | 3 ---
->  1 file changed, 3 deletions(-)
-> 
-> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> index 7e97d72a7bfa..de8f570249d7 100644
-> --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> @@ -11,9 +11,6 @@
->  #include <dt-bindings/gpio/gpio.h>
->  
->  / {
-> -	model = "OrangePi One Plus";
-> -	compatible = "xunlong,orangepi-one-plus", "allwinner,sun50i-h6";
-> -
->  	aliases {
->  		serial0 = &uart0;
->  	};
+diff --git a/drivers/gpu/drm/sun4i/sun4i_backend.c b/drivers/gpu/drm/sun4i/sun4i_backend.c
+index f01ab79..0b6505d 100644
+--- a/drivers/gpu/drm/sun4i/sun4i_backend.c
++++ b/drivers/gpu/drm/sun4i/sun4i_backend.c
+@@ -442,6 +442,13 @@ static bool sun4i_backend_plane_uses_frontend(struct drm_plane_state *state)
+ static bool sun4i_backend_plane_is_supported(struct drm_plane_state *state,
+ 					     bool *uses_frontend)
+ {
++	/*
++	 * sun4i_frontend_update_coord() divides by crtc_w/crtc_h, and the DRM
++	 * core does not reject a zero destination size.
++	 */
++	if (!state->crtc_w || !state->crtc_h)
++		return false;
++
+ 	if (sun4i_backend_plane_uses_frontend(state)) {
+ 		*uses_frontend = true;
+ 		return true;
+-- 
+2.53.0
 
