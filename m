@@ -1,46 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796524945;
-	b=nS4rUSQBW4PWji9mqFYJPyh/i6mf9/Noh2vTyxC8gSSC6IX4XBzY97KIxtzuKueE2k3P
-	 v0o69o/sTwpwgtSzD4/4sE0yHiTDXCeIkt1FfiPsbWWs45G2TflmVdcfbSke6bfM+1xng
-	 E0ssmr3P60hDTjYaX3m3A6MEZ0zfwvYd1CUFEfYSr9ZV7Y7PQgdbPOrXqczroM5wcwzXv
-	 G+mW+KbjLJtoCrfdKiSOrcUSTYiqRViwimJuV/iTWIZj7EemNXSwh5cEoDnBYQ/e1fqmh
-	 5F6Cb1FfYt6mKNwirUOo/NRcjS4j9PilWaCLAXtR0GsqDhGP5ag3Vl9OSJI85ORdQNw==
+	t=1796525296;
+	b=utsKqH4cuyWF8UtUiX2G+aeYY43kVX5YtpKAyJuEVed4acHSTXkPbwkUNntxQC5TXbpo
+	 sJKeREpOM5zN59RdPRi+4ZNA1zDOZ+KV4jb2hVdvDdHCdww8kztv1iJDLLY+gzIT9UHi3
+	 TImdocKiuCba0veF6PJS/F/sLoCf7bOoivu7B319c0XrisI2GzUN//KozOOo1bTFucEp7
+	 vIer20QGGlgu897rqlioXi26QjdmImJCFJ0WmKX+Uav0QHOewhJu9jhYm8Rt8uiHHZ5bK
+	 lFHWgn77LH/K1OLHBDjBG+eUgUnxFRjBVbSpPnSMvemjIUR82ZxeFsFA9021d6GetRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796524945;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796525296;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=JqQTGjqlabMerzV3RDvyEl+iUIpQ89593Xfv9CVH+nw=;
-	b=p6QEYeVEt7ujv5+hr44f42gOQuVFVMq7CM1oReAGy25Qi2kalRH+3EjqpgA7acTfOAyQ
-	 KpmNxX1Dl/BsgQUlOadFU8OeUD7IYNiY+nMLfU2zE+fOFcWdaSiOp3lmfndDfwOV3E71W
-	 ZpZrW70TnyxD6K47RKVNDCs9rSJGl3i05EqkrfDrNU478h1WAZHmsjaCV8R8dZ+MHmCxG
-	 E8JxV3RrvJBsauLT3Npn5Pi8tyCOX+Y/wPrpoSeWFfrT2tTO7chWSWOXF/gJq5kQ1c9Hp
-	 kGC0HpaJNiX3Zeo44gwzPcKVc096pJH8oDxm34eNWiSqKjxRxscoomiJHiy9LsZHBYQ==
+	 Message-Id:X-Mailer:In-Reply-To:References:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=RPo/eTMliYsB85Wd9ybexsAD+l5qdlmVfqIlaxXJUqo=;
+	b=c5zLtUyqieATGk/2vmF1GtiVfC5GorE7+ihVdBvSVZJzPZaQ5UXxIgBSGtp+u2+kbcyd
+	 TbXKNchsjp9Uy65j9xkMFlwTqhiJ3jfndww2CeRdHXKXVFZV72gHlynqdaWyb+pkoXAAs
+	 FQKx4VnceaRu1hjszBsM1ZzcTMC68dy1MEqKyI61BGNeN0D/3VFFNJ1elp+nz/+1PAIgl
+	 R0c/iQDiEUGLuInRoNUHBierxhh+iqECoVfj8eCirGw9CKAQKjm/5a9t2LFXBV2RtkD8b
+	 23iKNf1nkU+/HWBcq6FVH9u3vG+B/wpiYtjYXcrd/NhLp7huHG5PY/AX6Dqffvi8TQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p1Wa99yb;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pEk6Oq+p;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D47A606A31F
-	for <linux-sunxi@lists.linux.dev>; Sun,  6 Dec 2026 02:42:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D47A606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B201606A31F
+	for <linux-sunxi@lists.linux.dev>; Sun,  6 Dec 2026 02:48:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B201606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p1Wa99yb
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=pEk6Oq+p
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id; bh=JqQTGjqlabMerzV
-	3RDvyEl+iUIpQ89593Xfv9CVH+nw=; b=p1Wa99ybLEaUH0QRZareHsULLGy5SY1
-	2MO+mZrvZlyJ0N9u010mS/DtgB5ROo+aBdHQQ/WQ0IQUMPL5Qbt8tTEiM9TGwZXD
-	dDDwD067AccDnBraCCmXRBPjJ0BIrqolYjYOiDuKlE27qi34opqHwTBtiUPxd2Do
-	hyBD4sXm/8cw=
+	s=s110527; h=From:To:Subject:Date:Message-Id; bh=RPo/eTMliYsB85W
+	d9ybexsAD+l5qdlmVfqIlaxXJUqo=; b=pEk6Oq+pZxJdS6LrqreRKZG6cha+lML
+	AgRnx14gnjMXyf2Tb1JCK8U8wbuZ+V7bpW8lqGnyQOh1JxJzIywbGeD/IaDxchaJ
+	yIf7VgRpeQV6NJbIk+sVCpzVcKLgE0j1ZBouAI6/Jq1DWzp9uGX55g2DtBZw5s9Z
+	yj/yI8XTZGh0=
 Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wBHDMx5yxRrHzm6MQ--.31468S2;
-	Sun, 06 Dec 2026 10:42:02 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgB39UDWzBRrBUkfKQ--.57256S2;
+	Sun, 06 Dec 2026 10:47:51 +0800 (CST)
 From: Zunyi Hu <roberhu001@163.com>
 To: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
@@ -53,16 +54,18 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Zunyi Hu <roberhu001@163.com>
-Subject: [PATCH v3 0/2] Add AiLian MR-DHV3 board (Allwinner V3s) with SPI NAND
-Date: Sun,  6 Dec 2026 10:41:58 +0800
-Message-Id: <20261206024158.31959-1-roberhu001@163.com>
+Subject: [PATCH v3 1/2] dt-bindings: arm: sunxi: Add AiLian MR-DHV3 board
+Date: Sun,  6 Dec 2026 10:47:46 +0800
+Message-Id: <20261206024746.6838-1-roberhu001@163.com>
 X-Mailer: git-send-email 2.17.1
-X-CM-TRANSID:_____wBHDMx5yxRrHzm6MQ--.31468S2
-X-Coremail-Antispam: 1Uf129KBjvdXoW7Gw48Ar15Cr48XrWkJFWDArb_yoWxZrc_XF
-	yfuw4rCws0yF4v93W5ZF4DJFW3ArWkXr1DZw1UZ3yIy34UC34fCwsak343Jr15tFWavryx
-	u348Aa1kJ39I9jkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7sRRjg4UUUUUU==
-X-CM-SenderInfo: purev2tkxqiii6rwjhhfrp/xtbC6BrwjGsUy3olPAAA3Z
+In-Reply-To: <20261206024158.31959-1-roberhu001@163.com>
+References: <20261206024158.31959-1-roberhu001@163.com>
+X-CM-TRANSID:PigvCgB39UDWzBRrBUkfKQ--.57256S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7trWxur1xtw4kAF4rXrW5ZFb_yoW8XFW3pF
+	Z3CF1ktFWfXw13W3yxt3WxCrn8XryUua1YkFWDXrnrKwsrCF4FqrsIkwn0v3WUAF4xAFWS
+	gF109w1rtr1qyr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pR_uctUUUUU=
+X-CM-SenderInfo: purev2tkxqiii6rwjhhfrp/xtbC6BdI42sUzNdbKgAA3B
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -72,22 +75,47 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 
-Add DT support for the AiLian MR-DHV3 V1.0 (Allwinner V3s) board
-with onboard W25N01G SPI NAND.
+Add the ailian vendor prefix and document the MR-DHV3 V1.0 board
+compatible string.
 
-Changes in v3:
-- USB is host-only for onboard CM108B audio (mic + line-out); set
-  dr_mode=host, enable ehci/ohci, drop unused ID detect GPIO
-- Replace deprecated sunxi-common-regulators.dtsi with a board-local
-  fixed vcc3v3 regulator
-- Drop redundant mmc1 disabled override; sort nodes by address/label
+The MR-DHV3 V1.0 is a commercial Allwinner V3s OEM/B2B board used in
+China. PCB silkscreen reads "MR-DHV3_V1.0".
 
-Changes in v2:
-- Include board hardware details in the commit messages
-  (PCB silkscreen, SoC, SPI NAND, UART0) as requested by Chen-Yu.
+Signed-off-by: Zunyi Hu <roberhu001@163.com>
+---
+ Documentation/devicetree/bindings/arm/sunxi.yaml       | 5 +++++
+ Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
+ 2 files changed, 7 insertions(+)
 
-Patch 1 adds the ailian vendor prefix and board compatible binding.
-Patch 2 adds the board device tree.
-
-Tested on MR-DHV3 hardware.
+diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Documentation/devicetree/bindings/arm/sunxi.yaml
+index 28437c47ac01..f91c7f6159f0 100644
+--- a/Documentation/devicetree/bindings/arm/sunxi.yaml
++++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
+@@ -579,6 +579,11 @@ properties:
+           - const: allwinner,mk808c
+           - const: allwinner,sun7i-a20
+ 
++      - description: MR-DHV3 V1.0
++        items:
++          - const: ailian,mr-dhv3
++          - const: allwinner,sun8i-v3s
++
+       - description: MSI Primo81 Tablet
+         items:
+           - const: msi,primo81
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 5471a06f93f1..80315fd860b9 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -76,6 +76,8 @@ patternProperties:
+     description: Aeroflex Gaisler AB
+   "^aesop,.*":
+     description: AESOP Embedded Forum
++  "^ailian,.*":
++    description: AiLian
+   "^airoha,.*":
+     description: Airoha
+   "^al,.*":
+-- 
+2.17.1
 
