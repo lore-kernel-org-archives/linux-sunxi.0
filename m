@@ -1,63 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796535053;
-	b=u2G3hLPdDTqOoDZF/kxAHO5Awnwbi++2pARAlSAVtl9WZs20XYNlNcDuXsJyD/6v/Ihi
-	 wzQt5CjMByX8qqM1KOxwPvTYDAi0bf7JGuRl2bDgvS+omrVV2HKCCo0TTDxNlqEw2cZ4Z
-	 A8xQwToGWihJnLyQPhnvNuHUo37koAU7NzGHiSBifvxtF0YONn63Y3beeOZf/oxAuHUYt
-	 D3FE0YWiTDItcuZWN5s3Pkgv/4Bf/Vht8CDUUqzBjgVVlOCDKO+HUZFKXmLTs5+/4Uc8q
-	 ogJTLToJisRV1sbDEQkGHsWfnd8QUz7iez8WSm+y0fV86gaXdNrRL6uwM+6uhJ73Rpw==
+	t=1796536994;
+	b=HBYOPRyZlWjmFm5EWD9jUlUgVWV95iI3rG+RrvNNx88fC3p6XbnRBGQapmyANNmpdTPB
+	 J0FTHGw1Rp31Q39F4FHL5crRrM0W3yoBQMb8tcqV4v/8+11IBd4/rW0QZj4cXAeQ8SxPi
+	 VjmJhacJ/odXl9sAm8GRr/O+8GGXBRmjLCxd4omBs+wjbMuk/EiB7JQ1wNmUmF66Ok5ti
+	 U7394GI+kjKA5T8wY/Ut1LfJf33abKtWXndsm/bptjuRfrgHogo5Hp208yE5U4ewJ7Xkk
+	 n4qK9r5XjrxY4zFGb1yUCbAYw2HIffUmnnZO1mCqifPPB3RkQ38t517vw+87vvpbV0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796535053;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=npEuSUMSrjzh89PJ1whczHZIDV3XXTzt5/fAdFM7Pt4=;
-	b=cu2yCLYwqw35o8Bpv0qlK+sHuF2Pn3+PbsdVs0ZWOF8BS6fk/Q+CNyeNt6Zrsk5AQLs2
-	 bH0C4oxcN1p3V8iTY1jXqIypzoKurg7i/c/nCN1Pfd3j6xGyHJFsFe5F2GQfFuYO0Ix33
-	 31En5hNbAR+rRKAxW115nAaCfpPYp79LiTtFrIsZ8E4AneMA8caReN6jx4xYLAllDx3aL
-	 pOgXG8vEr24MPJpCgqMhnosI/Xr2EfIfVNbpzdGpfeiFGdHX+RDqSkNS7qA98VQihMa9R
-	 jyo9jbfjTtjthbAGy9svT3Qes8FohSRc1DucHisMYoP/oXCEqDFWD3Qu0MstuOmaUiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796536994;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=9LR4gd/qSmEyrWL0VYOyZU32KfMMuTu2BRYAU7CqVHc=;
+	b=alCmxbQBzFCLeWGDh4DbIaSej/uaZoZCo1pH2HWAsuNeX/9/99MIkabPqxMxlIGpnKV8
+	 pkVrJHWCa4ASUMZQceul4ZR40jX7YEaeyi/hRRhGAVlg9XMGME29zRA3Lu9hR+HJQG2gu
+	 as2xDL6lDOv/LwFhALvOnaUwn/Xe+VQcK+4WY9C1zi5HV5VGzH5Oq6HnhqyfK5r52Cfx/
+	 P90d10+g33NS2FmsxRzgoYi/K82/yrhhAAj1Eijc2Pftctt1k3+sasFBn8iBq02CeD7Ee
+	 MBYWpcSvrYpeNMKjhXg8D0iIZ3Ju3Hw+S1yoKq981RufOgkydLBDmpB+5kGDQsAPGZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="QOTjVMQ/";
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eAEu9Vl8;
+	arc=none smtp.remote-ip=209.85.221.180
+Received: from mail-vk1-f180.google.com (mail-vk1-f180.google.com [209.85.221.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A85E606A31F
-	for <linux-sunxi@lists.linux.dev>; Sun,  6 Dec 2026 05:30:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A85E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1088606A31F
+	for <linux-sunxi@lists.linux.dev>; Sun,  6 Dec 2026 06:03:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1088606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QOTjVMQ/
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=np
-	EuSUMSrjzh89PJ1whczHZIDV3XXTzt5/fAdFM7Pt4=; b=QOTjVMQ/uGz7VD7qXk
-	OGwfjG1dqaP17ggWo9rfrCK1yRIasmg3sUOuZGWbYtoEZF8bAGsFi5HLMK+MABoY
-	NeLuQ0TAEwMfmW+hDYK6/YwnqqKp8IQAytJL/t+NW2EfIhr3qreYoHr+V43BGE/h
-	cQKdzjzjgBJ+woluX9h3Y3IHg=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3nx7w8hRritHTMg--.61012S2;
-	Sun, 06 Dec 2026 13:30:25 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>
-Cc: Samuel Holland <samuel@sholland.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eAEu9Vl8
+Received: by mail-vk1-f180.google.com with SMTP id 71dfb90a1353d-5f020b2ebffso1199486e0c.1
+        for <linux-sunxi@lists.linux.dev>; Sat, 05 Dec 2026 22:03:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796536993; x=1797141793; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9LR4gd/qSmEyrWL0VYOyZU32KfMMuTu2BRYAU7CqVHc=;
+        b=eAEu9Vl8yELpioDdHN9RDO887CpeTHugW6w0jMYm6dBu8tW9YlwCttN2D1HtjmuQr0
+         CnyasKPBD66zHO+IWUjlWiOgXdAQBr3TMkinLN3lTu8wjnht8NEd4Jl9VG6r0aEN3+Hy
+         /evY4M7G4kJcaQ8TkgzedbPA5+joNt2SnkJ7owHJSkA/gzG8SilTZ0c4S8oeV7Gsth20
+         ZJNgq3Qx7ln88Jf7L7SskFZs/1ao7VjkypblkkgI4YmWTr1kdEOZXlD/tVL/eyPD7q0S
+         C25+n2+BxubNOy+4kNmkQwU48s7nP83UylllI22gtOON6ERYsp7f2We0wYlvRBqjq6OW
+         ZFsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796536993; x=1797141793;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9LR4gd/qSmEyrWL0VYOyZU32KfMMuTu2BRYAU7CqVHc=;
+        b=MUorUekzLKqorcD8QQe8EMZwWv4/0Qtsyebs3EtV1hRZg1r7Ny/HRa6HAzwY8TaBEH
+         EDSgtPsSbhpSHa7/SrOd0RVdFY6FxcMrjxRM/UuWykItdKJStlusvvGpu5Rziayyxj5S
+         402Ug73ZJ0ZdhNl/McCHwvUiMBotN2eyGe6Bd9/8N0u1SKFeKzuwUqxro4TKUkPBRdfo
+         pVJ/kVsDFaXjSHXSLi2yeQToz+deonXwC9hJn1tO5ihOfR8ra06p+0TK0FKl2+jYWcoC
+         5BhH21QFKUgAMP8JsJs3aKvbJFqJnCAxbyyRU8WTdr/oZANzA0FzGgpb6nC34s7aUAoM
+         IV7A==
+X-Forwarded-Encrypted: i=1; AL+hErHvx3pfZJIjvWEHXn/ZpLzwhYUDmXvpWMFJckAZbmmHl4ab5CoS06BJvXw3E4eWoNYlltkE2KsO5pr48A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEkesljE4HTNbNiTOdW+d2UN84GQeVxFw0MCzXExcmE+tY0xaks
+	ua2JwxztIVilK007gZws/QtVLBUKbkzJYxuM+vofi44/gybIO/sv2r8F
+X-Gm-Gg: AZFdTZf6vnLQu3TnztgX285o8oLQfC94abATNSMbBD2FdbHthBvzPM0ibKsAypni92P
+	cwl8mrazqwSwPvBItUKNVQowXu29Q7owOw4KYe+FwBwHd5tgpzKi8yyBzW9n9nFE/3uEsbaYono
+	Ovw4COil9s8R568ysvRzLp1CIMvxvH6EsiaAd+h/jXeS/33kLafohgwKzZgLZO6lHwcp959t2F3
+	rt4zgceM/jgQ9bjlwWS33HlRsoY95iICwjDvcTwtO3j9Iu6DfFftIoAbI5dxdvVHE5JgzItg62s
+	UHzG7nCsPRx4dalFLUg8LgnK27LnZ8EtNFEz93/7OUjEH2EmCPeMAV+JuX7gGHa4erkmx8OAt1A
+	PCA6eMeFKOepPfv4SaxOaEof31m+MqTBB5s3z40CscKLkUw/OWBr2Kqdgd5/CJ07qk/VEEUOCoA
+	8eN/zMKxvLkDLwgxtlwiTwdAI3aE1SuQGydtC+d1MciXcs0WnChBU0ZIxNyyEf0tDyU/nhKFdOr
+	sBDa8Z6fLy1RylMIoA/YElz/k4uOtP2Un+VH9yn8wYfThrAyg0LtAfmyAvGhpvw/W91D/06C6BE
+	1+jqQ2WyqU2h7RJS5+W5y5b5iCnXQXMdWLTo9cepGddy/0hgm0Eh4cJAGVpMG0sfzGYeOPsXkht
+	SMYue9A==
+X-Received: by 2002:a05:6122:431a:b0:5f0:12b6:1d8e with SMTP id 71dfb90a1353d-5f01ce940e4mr5999029e0c.6.1796536992689;
+        Sat, 05 Dec 2026 22:03:12 -0800 (PST)
+Received: from AMD.home.internal (dhcp-9-244-10-60.gobrightspeed.net. [9.244.10.60])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f0354d5201sm538412e0c.16.2026.12.05.22.03.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 05 Dec 2026 22:03:12 -0800 (PST)
+From: Enzo Adriano <enzo.adriano.code@gmail.com>
+To: wens@kernel.org
+Cc: andre.przywara@arm.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
 	Maxime Ripard <mripard@kernel.org>,
-	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH v3] drm/sun4i: reject zero-sized layer
-Date: Sun,  6 Dec 2026 13:30:23 +0800
-Message-ID: <20261206053023.18-1-shxzhaosr@163.com>
+	linux-kernel@vger.kernel.org,
+	Junhui Liu <junhui.liu@pigmoral.tech>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Pablo Mazzini <pmazzini@gmail.com>,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+	Alexander Sverdlin <alex@sverdlin.org>,
+	Jun Yan <jerrysteve1101@gmail.com>,
+	Lukas Schmid <lukas.schmid@netcube.li>,
+	Cristian Filipescu <filipescu.cristian@gmail.com>,
+	Norman Herms <dockseed@proton.me>,
+	Daniel Golle <daniel@makrotopia.org>,
+	"Alastair D'Silva" <alastair@d-silva.org>
+Subject: Re: [PATCH v7 5/5] arm64: dts: allwinner: add Radxa Cubie A7A board
+Date: Sun,  6 Dec 2026 01:03:09 -0500
+Message-ID: <20261205-a733-dt-v7-11-reply@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261205023430.19-1-shxzhaosr@163.com>
-References: <20261205023430.19-1-shxzhaosr@163.com>
+In-Reply-To: <CAGb2v643D+5GhVyNSfXS94VLsOufM65--WSspg=RYsvgKMvUaQ@mail.gmail.com>
+References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com> <20261203-a733-cubie-a7s-dt-v7-5@gmail.com> <CAGb2v643D+5GhVyNSfXS94VLsOufM65--WSspg=RYsvgKMvUaQ@mail.gmail.com>
+Content-Type: text/plain; charset="us-ascii"
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -68,55 +121,22 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3nx7w8hRritHTMg--.61012S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7KF1UKw48CrW5Ww4xJrW3GFg_yoW8Ar4kpr
-	Z3CFyF9F1kJF1Ygrs7Aa4jqrn8Ga18Wrn7G34DAFs3Jrn8tFyFgryUKa43Kry5GrZ3Jw47
-	tw1UCr98KasIkaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi7GYPUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7hHYF2sU8vFo8gAA3W
 
-sun4i_frontend_update_coord(), reached through the frontend path, computes
-the scaler factors as
+> > +                       dcdc7 {
+> > +                               /* Voltage set by DRAM init routine */
+> > +                               regulator-name = "vcc-dram";
+> > +                               regulator-min-microvolt = <1050000>;
+> > +                               regulator-max-microvolt = <1100000>;
+>
+> This is vcc-dram on the SoC side and VDD2H on the LPDDR5 DRAM side.
+> There's no given range for the SoC side, but for VDD2H it is 1.01 ~ 1.12V,
+> and nominally at 1.05V.
+>
+> At least we should align the max with the other boards at 1.12V? Not sure
+> why the bootloader is pushing it so hard though. If nothing else comes up
+> I can fix it while applying.
 
-	(luma_width << 16) / state->crtc_w
-	(luma_height << 16) / state->crtc_h
+Yes, please. 1.12 V matches the A7S, which uses 1.05-1.12 V for the
+same VDD2H rail.
 
-state->crtc_w/crtc_h are the userspace atomic plane destination size.  The
-DRM core only bounds them from above, and nothing in the sun4i backend
-rejects zero, so a commit with a zero destination size divides by zero.
-
-Reject zero-sized layers in sun4i_backend_plane_is_supported().
-
-Fixes: 96180dde23b7 ("drm/sun4i: backend: Add a custom atomic_check for the frontend")
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
-v3:
- - Point the Fixes tag at 96180dde23b7, which wired the frontend into the
-   atomic check path and made sun4i_frontend_update_coord() reachable from
-   an atomic commit, instead of dd0421f47505, which only added the
-   frontend driver.  Suggested by Sashiko.
-
- drivers/gpu/drm/sun4i/sun4i_backend.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/drivers/gpu/drm/sun4i/sun4i_backend.c b/drivers/gpu/drm/sun4i/sun4i_backend.c
-index f01ab79..0b6505d 100644
---- a/drivers/gpu/drm/sun4i/sun4i_backend.c
-+++ b/drivers/gpu/drm/sun4i/sun4i_backend.c
-@@ -442,6 +442,13 @@ static bool sun4i_backend_plane_uses_frontend(struct drm_plane_state *state)
- static bool sun4i_backend_plane_is_supported(struct drm_plane_state *state,
- 					     bool *uses_frontend)
- {
-+	/*
-+	 * sun4i_frontend_update_coord() divides by crtc_w/crtc_h, and the DRM
-+	 * core does not reject a zero destination size.
-+	 */
-+	if (!state->crtc_w || !state->crtc_h)
-+		return false;
-+
- 	if (sun4i_backend_plane_uses_frontend(state)) {
- 		*uses_frontend = true;
- 		return true;
--- 
-2.53.0
-
+Enzo
