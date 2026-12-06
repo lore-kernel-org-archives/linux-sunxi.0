@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796533156;
-	b=pkPiNfEGIvN0doO4/ldLGeyW5QJ2yveVvcX5K/L9FWS8o3aEqfpYwIOO8PIqn8KDFxwm
-	 eKNmWruqcI57tNLOG0OkXdbw2RXTeP8s/w5sdNrTQwTteky7VOhgGVAVxouuu1AzTMyPc
-	 6pHsacD076HJghTK0aUcYfLZm4kHm5+HG+IytLdbGzEXazIQKgWMPs9T8Zu1Tku0r1WqY
-	 RpzCyjFVvOOndIDplSv+HM+22b+r0Z77j9l//e0ARnuS9nMr1zErj2I1dawv/03+pr6mp
-	 Bx6VJzKJ1ycYuI8BVljiKPD1hGaEG1e3HbF9w6IuLIElaWPcxZC9yyymkIEv522Ih4w==
+	t=1796535053;
+	b=u2G3hLPdDTqOoDZF/kxAHO5Awnwbi++2pARAlSAVtl9WZs20XYNlNcDuXsJyD/6v/Ihi
+	 wzQt5CjMByX8qqM1KOxwPvTYDAi0bf7JGuRl2bDgvS+omrVV2HKCCo0TTDxNlqEw2cZ4Z
+	 A8xQwToGWihJnLyQPhnvNuHUo37koAU7NzGHiSBifvxtF0YONn63Y3beeOZf/oxAuHUYt
+	 D3FE0YWiTDItcuZWN5s3Pkgv/4Bf/Vht8CDUUqzBjgVVlOCDKO+HUZFKXmLTs5+/4Uc8q
+	 ogJTLToJisRV1sbDEQkGHsWfnd8QUz7iez8WSm+y0fV86gaXdNrRL6uwM+6uhJ73Rpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796533156;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ErNjJct+ltDXFX9goK2zxTD1CRYYAaMOLCtcExQ/mKA=;
-	b=fo9rgBtqwmMIqMoQEG82lOaZML++fJMS9Trn4/vA66e1H0mMJFrpOpWnWAfoAiDwXE2B
-	 zRcxUPWhkMt7XsU6nAUcLHau+i+2wm9+2zQL7aLruWCAmBpqGRq0Ef12qb0Ukb18GcRFL
-	 809++841+JnOUeZNTQoiV0ZoerHKJXvyvaY5odezzhAQOpSgHT4mp29caFzqbaswsyCOt
-	 uK3DxbLV8Aaeb8l2QZqc5eie8vgapOGYDC/S4d8cZmekF0SJZnP6CYJ+feoYgF5hyKzUx
-	 h4A+DrUh0e7sODqBKb+pY1lRsg+bFftZcCc+j42gWL4UU8rxQTDLqjP9h7acYpyWA+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796535053;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=npEuSUMSrjzh89PJ1whczHZIDV3XXTzt5/fAdFM7Pt4=;
+	b=cu2yCLYwqw35o8Bpv0qlK+sHuF2Pn3+PbsdVs0ZWOF8BS6fk/Q+CNyeNt6Zrsk5AQLs2
+	 bH0C4oxcN1p3V8iTY1jXqIypzoKurg7i/c/nCN1Pfd3j6xGyHJFsFe5F2GQfFuYO0Ix33
+	 31En5hNbAR+rRKAxW115nAaCfpPYp79LiTtFrIsZ8E4AneMA8caReN6jx4xYLAllDx3aL
+	 pOgXG8vEr24MPJpCgqMhnosI/Xr2EfIfVNbpzdGpfeiFGdHX+RDqSkNS7qA98VQihMa9R
+	 jyo9jbfjTtjthbAGy9svT3Qes8FohSRc1DucHisMYoP/oXCEqDFWD3Qu0MstuOmaUiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KfdCDvAE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b="QOTjVMQ/";
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B7B606A321
-	for <linux-sunxi@lists.linux.dev>; Sun,  6 Dec 2026 04:59:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A85E606A31F
+	for <linux-sunxi@lists.linux.dev>; Sun,  6 Dec 2026 05:30:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A85E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KfdCDvAE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8980A1F0093B;
-	Sun,  6 Dec 2026 04:59:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796533155;
-	bh=ErNjJct+ltDXFX9goK2zxTD1CRYYAaMOLCtcExQ/mKA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KfdCDvAE4qEcohOXG6wk364sDg4d+x7Kf1nQK4NO6XSLpt3JVSu3+0sS2LAGX5g3V
-	 zRtqZfydWHxnz6QVTXDrTBEFluavtjW/qaxWPPtvHsK3QPlGdHNDswD9hQyZuGDQ0H
-	 ecvUMb12bss3ru8atkrOqY09abee77SgXldTvZlDm09+ggtnLuHB39sMZrbAzwv0Ca
-	 K+TpJXAmk7f77fC8Z24/AtPaaGCpBSQ2ysplbAWV7Jv14Uoo7ZoMCS0WROyouvV4DH
-	 MUHpb89PQmxxC4O1j+xwzgH3iwAEKSKtYn4+hdnqg9upbqjVeHRNT8azG2q7UVI4X2
-	 WU88X4q2TDfkQ==
-Message-ID: <sashiko-outbox-252152@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] phy: sun4i-usb: Avoid polling just for ID pin without
- OTG mode
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chen-Yu Tsai" <wens@kernel.org>
-Cc: linux-phy@lists.infradead.org, linux-sunxi@lists.linux.dev, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261206043129.1383610-1-wens@kernel.org>
-References: <20261206043129.1383610-1-wens@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 06 Dec 2026 04:59:15 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=QOTjVMQ/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=np
+	EuSUMSrjzh89PJ1whczHZIDV3XXTzt5/fAdFM7Pt4=; b=QOTjVMQ/uGz7VD7qXk
+	OGwfjG1dqaP17ggWo9rfrCK1yRIasmg3sUOuZGWbYtoEZF8bAGsFi5HLMK+MABoY
+	NeLuQ0TAEwMfmW+hDYK6/YwnqqKp8IQAytJL/t+NW2EfIhr3qreYoHr+V43BGE/h
+	cQKdzjzjgBJ+woluX9h3Y3IHg=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3nx7w8hRritHTMg--.61012S2;
+	Sun, 06 Dec 2026 13:30:25 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>
+Cc: Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	dri-devel@lists.freedesktop.org,
+	linux-sunxi@lists.linux.dev,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH v3] drm/sun4i: reject zero-sized layer
+Date: Sun,  6 Dec 2026 13:30:23 +0800
+Message-ID: <20261206053023.18-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261205023430.19-1-shxzhaosr@163.com>
+References: <20261205023430.19-1-shxzhaosr@163.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,62 +66,57 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3nx7w8hRritHTMg--.61012S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KF1UKw48CrW5Ww4xJrW3GFg_yoW8Ar4kpr
+	Z3CFyF9F1kJF1Ygrs7Aa4jqrn8Ga18Wrn7G34DAFs3Jrn8tFyFgryUKa43Kry5GrZ3Jw47
+	tw1UCr98KasIkaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi7GYPUUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7hHYF2sU8vFo8gAA3W
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] phy: sun4i-usb: data race on dr_mode in sun4i_usb_phy0_poll()
---
+sun4i_frontend_update_coord(), reached through the frontend path, computes
+the scaler factors as
 
-commit 1f5bbdcf708e3a86067fd33d7ce18d68f3e615ce
-Author: Chen-Yu Tsai <wens@kernel.org>
+	(luma_width << 16) / state->crtc_w
+	(luma_height << 16) / state->crtc_h
 
-phy: sun4i-usb: Avoid polling just for ID pin without OTG mode
+state->crtc_w/crtc_h are the userspace atomic plane destination size.  The
+DRM core only bounds them from above, and nothing in the sun4i backend
+rejects zero, so a commit with a zero destination size divides by zero.
 
-This commit updates sun4i_usb_phy0_poll() to skip polling the ID pin GPIO
-when dr_mode is not USB_DR_MODE_OTG.
+Reject zero-sized layers in sun4i_backend_plane_is_supported().
 
-> diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinne=
-r/phy-sun4i-usb.c
-> index e2fbf8ccf99e1..d136e4c0d8a3e 100644
-> --- a/drivers/phy/allwinner/phy-sun4i-usb.c
-> +++ b/drivers/phy/allwinner/phy-sun4i-usb.c
-> @@ -441,8 +441,11 @@ static bool sun4i_usb_phy0_have_vbus_det(struct sun4=
-i_usb_phy_data *data)
-> =20
->  static bool sun4i_usb_phy0_poll(struct sun4i_usb_phy_data *data)
->  {
-> -	if ((data->id_det_gpio && data->id_det_irq <=3D 0) ||
-> -	    (data->vbus_det_gpio && data->vbus_det_irq <=3D 0))
-> +	if (data->dr_mode =3D=3D USB_DR_MODE_OTG &&
-> +	    data->id_det_gpio && data->id_det_irq <=3D 0)
-> +		return true;
+Fixes: 96180dde23b7 ("drm/sun4i: backend: Add a custom atomic_check for the frontend")
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+v3:
+ - Point the Fixes tag at 96180dde23b7, which wired the frontend into the
+   atomic check path and made sun4i_frontend_update_coord() reachable from
+   an atomic commit, instead of dd0421f47505, which only added the
+   frontend driver.  Suggested by Sashiko.
 
-[Severity: Low]
-Can this read of data->dr_mode race with sun4i_usb_phy_set_mode()?
+ drivers/gpu/drm/sun4i/sun4i_backend.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-sun4i_usb_phy0_id_vbus_det_scan() calls sun4i_usb_phy0_poll() after
-releasing phy0->mutex, while switching the MUSB sysfs mode attribute
-updates data->dr_mode under phy0->mutex on another workqueue:
+diff --git a/drivers/gpu/drm/sun4i/sun4i_backend.c b/drivers/gpu/drm/sun4i/sun4i_backend.c
+index f01ab79..0b6505d 100644
+--- a/drivers/gpu/drm/sun4i/sun4i_backend.c
++++ b/drivers/gpu/drm/sun4i/sun4i_backend.c
+@@ -442,6 +442,13 @@ static bool sun4i_backend_plane_uses_frontend(struct drm_plane_state *state)
+ static bool sun4i_backend_plane_is_supported(struct drm_plane_state *state,
+ 					     bool *uses_frontend)
+ {
++	/*
++	 * sun4i_frontend_update_coord() divides by crtc_w/crtc_h, and the DRM
++	 * core does not reject a zero destination size.
++	 */
++	if (!state->crtc_w || !state->crtc_h)
++		return false;
++
+ 	if (sun4i_backend_plane_uses_frontend(state)) {
+ 		*uses_frontend = true;
+ 		return true;
+-- 
+2.53.0
 
-CPU0 (system_percpu_wq)           CPU1 (system_wq)
-sun4i_usb_phy0_id_vbus_det_scan()
-  mutex_unlock(&phy0->mutex)
-                                  sunxi_musb_work()
-                                    phy_set_mode()
-                                      mutex_lock(&phy0->mutex)
-                                      sun4i_usb_phy_set_mode()
-                                        data->dr_mode =3D new_mode
-  sun4i_usb_phy0_poll()
-    if (data->dr_mode =3D=3D ...)     <-- data race
-
-Neither side uses READ_ONCE()/WRITE_ONCE() or a shared lock, so this
-triggers a KCSAN data-race report.  Polling cannot be permanently lost
-because sun4i_usb_phy_set_mode() requeues data->detect, so at worst this
-causes one extra poll iteration.
-
-Using READ_ONCE()/WRITE_ONCE() for data->dr_mode, or evaluating
-sun4i_usb_phy0_poll() while holding phy0->mutex, would avoid the race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261206043129.1383=
-610-1-wens@kernel.org?part=3D1
