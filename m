@@ -1,89 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796537619;
-	b=UYzZtqLl9DuCp3Et3sElO/3T8+OMlhL9xy2MOBCPe8Ke27d9bN12hWqpgSR+Wc4WmBIJ
-	 7jZKO/n2PGIEJul8tNCDE3D0pXP7EjUuwglJGaoWqPIG9t4dXEZzVRgmH1VElBbphWXWB
-	 s9XGb5imZJ/H3hXQYyLaWshCbGr86BGnYaaSXLEYr043BpRLBtcZ3uEOksI0LJpD+vLDG
-	 h0vAWlP1sN/kl2cW5DsaAgZQhGZACIOXh5HP77pg3v09ByJmyl1mjlb99HK+xQogc0E6P
-	 +slUNdAi98dmCzayjW5w8bPxXI7NkJZPdmF7qB9pyZm9W+44Rd6qXWgpf89Mzfbo6Ig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796537619;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796539334;
+	b=A7ISEO0Ex8CAa2BGcIG/hvJ7SyjHAc99Xq5s9EQCQ4SH8taBak4rHDyqnATgrD3cMzbQ
+	 E1DbB+EhvfnPeq+zP74PGvMtPsN902El9+RnIy4Zj1pz7Q66GgMwpAFrmbFTMCCGSUYG1
+	 6EpN+9Ve8v6ExWHqiYBF7LZVH4uiPK7uMHp4NWG0hrld9ieZu4W2WL8PGv0MRCoNmKx4X
+	 skD+dDyns1+spkDR7+kQm/QC19O9GaEuwCu0HtxtCeWhA2h0q4hf/VHe7OzIs5TBSPet6
+	 6BobOxyzV/AltWytaz4gk9xCIn0DcxyjkKO7dQAp8qCxmVzjH0Zaq65xFLkWhLbt66A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796539334;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=inJX4evzyff8F4p8378L0t6UKd4RISdTVxfZXQ2qAN0=;
-	b=NxiaercdthB3vgmvWn6yWiVl4QQir3aRX3IdYxHdkyxf5ipvvGutA8oGelYBMiIx4xnS
-	 cWgrHBQgZBDPBTKMreLjB8LQhQxrn7hLFdPOZUIiQSTQzDblqoY9b02HiiURXlAiYK8WY
-	 xnolEChOyBrJ9UbWrFTtuKSxrAiJjWuURs0OQqPAWzQOCY+RAfhBKdAxIhl4ISDxLcWPp
-	 Ga9zkdaS+54HN29OUlz70w+SHEC9/foqkkdLvA9RcLJlizJBC8KsCetenayDmqMwYzNNl
-	 6P4bOqZSesnPjoL3czUbq6DsSJ2WRYP9LiFx4SnJKs/1Hp9nTDlLunKryPF6fONnoIA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=S806Eg5q+WdrKi1EDp6f/ulvRPFu5vTaZRjlGO+xtII=;
+	b=aTf3iUfEQo2Rxilhpe/2g5I6RlIni/YNDYKAsPP+0e/3XpUUVbKTKhW9EVGeICgg8ctm
+	 y7z1muh/XVIUBW+pm4Vr9yS8jHZPBpVHpKIy6PsnqbiIlvATMHeHkq/hcfrfWKERI88mp
+	 9O67db9sjrX+NtLsnrN+5K+M285KqKTf/rALXkJT99eCwgu72vQpuT1o9elOFDWJ2TbYx
+	 xYILOyLwBNeo0URNZ1kK0odVmNx1qUMZkJ8MElSQ7AHwTV36cboMc6sD5pojP6rrUgw6I
+	 bUHWKpRaRvtcEruOiEkjuCh7gEGj2IhF+Q7QQG6Ce+i+8YwA9oY75gXL5ylCtvwDRKg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HwAqJCUg;
-	arc=none smtp.remote-ip=209.85.167.180
-Received: from mail-oi1-f180.google.com (mail-oi1-f180.google.com [209.85.167.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ANNHKUE1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.50
+Received: from mail-vs1-f50.google.com (mail-vs1-f50.google.com [209.85.217.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4575F606A321
-	for <linux-sunxi@lists.linux.dev>; Sun,  6 Dec 2026 06:13:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4575F606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8194A606A32F
+	for <linux-sunxi@lists.linux.dev>; Sun,  6 Dec 2026 06:42:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8194A606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HwAqJCUg
-Received: by mail-oi1-f180.google.com with SMTP id 5614622812f47-4f14642adb4so1513838b6e.1
-        for <linux-sunxi@lists.linux.dev>; Sat, 05 Dec 2026 22:13:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ANNHKUE1
+Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7d2d18f1bf5so1427238137.0
+        for <linux-sunxi@lists.linux.dev>; Sat, 05 Dec 2026 22:42:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796539332; cv=none;
+        d=google.com; s=arc-20260327;
+        b=d2WPRxadLqWpm8xrw7/ou0L+NZXNjO/4GDeyTcf3ChRFm9YBJptZHHNNmnbF6pBSxx
+         f6vGNLIfLUq0aB6q5NqJ+s7mrdK8sYQeF83Eo5MQTOQiQbcY3fgaFeXP++BXV6qRtad/
+         Qkw3Tk9wnM8ppZx5S3inTH92xoOWRuQKHfL/LtZkvk9x60TJvV76D7XrgHjV1Ewck7Jx
+         nnYy7SIZyNSgW+Szmoi+BPn9m9tV1swOSUZulkpKA/++2NeEYm7dgAqVRILYvBKeFTRS
+         QRG/0IrXU0xeNuY/ZyAX5TRLHwdu7ARK1Ktf4v0oQMuK0niSEm0EIAbtvBc5hIkHKwxl
+         bzFg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=S806Eg5q+WdrKi1EDp6f/ulvRPFu5vTaZRjlGO+xtII=;
+        fh=zj0/0x1lwzpWqgKF4L7kCdcTiiWWYBWrr4LIml4w00Y=;
+        b=DZ3v9G171QCFTzJBz6mxip2ZgmPN62svlNLCKTbrc/IptOpy6WQcM6CzZnqQx4U9kT
+         IRlg2QK2vwkuIdB0eWb4g/bn5xRSq7v8z42XsBAoHoyvtxWONWMDA/+cHihxkwyDCnoW
+         ea+r25DjMi4DOEKyZxZOv0r1q6s+InWPUmiiXd/L+sq2G/QI5nPH2uor/zOUsK4oohER
+         YLHY7CiiG+uZPbWH0OrphS9S5xROQld1QMBBFxvUnZnRqi3t9xVtW79vR1dwqOZMQKdU
+         A7ed6p9l+0x+xM/0gzqs67jESA4S5IdUMwDV8z9xYYNsneEAtlJrhkrV0GyI2B1hIVQM
+         bhlA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796537618; x=1797142418; darn=lists.linux.dev;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=inJX4evzyff8F4p8378L0t6UKd4RISdTVxfZXQ2qAN0=;
-        b=HwAqJCUgEpWdjfwRrU82jqbX3UUZxHSsgeQRPeOzGrbkGVsclNx5sGGZ5SdNM2HGCy
-         eQNju1mxojBCJWW0OTKmzJX1fZyK/zc6OzZqVWHxs82U5i3yI3TS6Llr0I5zhRixQiUh
-         REHNcq+UqhM/2GgtsHwLluSj6H58XxH6NZ6dMaGekT6wcZJNei8Xpu6/zOf+BZbCeTxK
-         HEVyXmTduSra9CpVhOYvhTZD37vx0GU9sj1RnRgjxE7Iee5TYvij84t6rTO3kFa3+d0Y
-         Ecipwr+MVwSNjLT7jkEX+TiU4JChjNXLbBAeHqzSdQHg8T1rhiBabPjrcvcEeAbgthr/
-         psoA==
+        d=gmail.com; s=20260707; t=1796539332; x=1797144132; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=S806Eg5q+WdrKi1EDp6f/ulvRPFu5vTaZRjlGO+xtII=;
+        b=ANNHKUE1RsDp20KX9qUOnDWuIn83o7Z4xAVhD6XgZsiNX0qIMkQglshfsxH/bJ4Z32
+         OO35hnn6ff/1tA3lzw0ha55WHO7koltxIpD4Z2HtXT8+T2KYuozQkRdjT7PzXS+tjZyL
+         8oH1WpipMTjnwlsd5D6Swa28Nk7SIdIdVbbnTmIzD+BLmt2QFiXnhfUtMKCJEuGD+ckK
+         7mSbJpDixmVJRT1tH8ab/5EHrUKZfZw7noh+5cQCgNRYVJ/nLPKWiqLbIhXbf574pPFg
+         v4NOxusxh2DnMjcGeLcZHhKMtRL5w8324X/UX2NLv2G/XSfrEl9cWzUogOvNy08pEVnO
+         IrMg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796537618; x=1797142418;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=inJX4evzyff8F4p8378L0t6UKd4RISdTVxfZXQ2qAN0=;
-        b=pSeBgo7k4CLITsGNSz0aKldwKeSa6EWmMoRitljijNfg1vyi3EnxOdXFEhmvDaKqLU
-         IP5DxRVRkQzeIKpvRUyFl2qQSycg5TZQKraIsXEL/jHWEe47+lZY/366gekHpkvf0fv2
-         Akj9g8Bnfi2lbWaG2eKmuiLiJns1RQKPnEMVnQ7Os3Zd2Zxet3XuZfLgPJ2dgL1B0+Ni
-         23znpm0bfW/myPhV0Bd7wha9RQo+ASDlbD/IFT9sZTv4PjmSRCghtdWNd4PSIvYAno5F
-         sfujY/Gc0U65Hp7xHOGXkjAU+WC/YDeUrGN8B7ROhvM9viQucVJ66tDHM9JllRUjIo60
-         cndQ==
-X-Forwarded-Encrypted: i=1; AL+hErEainOTSjrWEWbYkFtl53GrNm+U32dQFiSrMfvxHFa8IZ6kjeNJhrErTn9KtDfSD6O3Z6GwjobGd6niwQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8heACJB2kLVZHmDAWPpdoa6ApK87+clNBcqySYFWaRNjFecjAs
-	0aEkv9PKtGbh4HLNSCs9WuRvpHIrDsSNNwIROKGrsoe+m026tqw15zjo
-X-Gm-Gg: AZFdTZevS9z6LYnbSizFyyV5brlEwkuNZdpzinrBc5dvStxRygv7/DIcUQdWxETpjtX
-	bTISxJ83wK5mj60uxgFPuiveNEqgKlEOC+q6i+8g7j+r0OkaqqaHgYbPCpSzUvcZMozF4sKPpti
-	iEyhM21c+AS0XkOQbM4uIpsuKtURwP9u8oQVAQDJ0BZHtLJe0b0WS6XzyMTlGKXzExCBDG05BLp
-	Y8wb5LVUfN+GQ7zkGfwxEyNJmBAFL2LbeA6lqMAervW5uFyTL6WyL/Q5nCzM3t2ZtRI7vgdZqqr
-	BjrMrCBsFEIRjIFmW2qlNcdV7ylA6Dz39noMro+Md1C98iPd489Nm6v9mSXyA/SchWW3R/ACr8F
-	4CG7tHJ1CynLhnI6nPMnX385ZPXyLj1UJr/EWwezX9e72zY84m1jX+pJyZEK/WCWzMwHrM/S6Rl
-	JUu9dX2cGcdrlcImRwZIY2yeBJRjMqtof895Qmuj5vAeR+Ge0CU9bHJXwOOsBSC/1506xOVw708
-	ODnEELJZx194Sad7efRaFvoQH4KUhFUAoVYzjsu53MWUpFQNjlGqZY/vcqRxO2pdaPJ50jk8qbZ
-	eIsPbVTBZXN8299ey9B/EBJZDplbjauKKe9l02hFh2ELI3OaV9W1lh+lxMscL5xtN24x0pBDR0s
-	BO+dy2LK0ZhsQfeXqMDw68TQjvKDLq8U7kGbd56Hf95CLyFab/EGSdFzi7wytgrsqZ+A2y719Id
-	JIY/vULbK9Pzxewjoh0Fx3LROBwY+jJsp6ZCYPLBzwrVgo0ysl6m5J5zs=
-X-Received: by 2002:a05:6808:23c8:b0:53a:88c6:96c8 with SMTP id 5614622812f47-57f2080bda6mr7332082b6e.55.1796537618022;
-        Sat, 05 Dec 2026 22:13:38 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f1f6ae158sm4693941b6e.10.2026.12.05.22.13.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 05 Dec 2026 22:13:37 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sat, 05 Dec 2026 23:13:00 -0700
-Subject: [PATCH net] net: phy: xpowers: prevent TX trim wraparound on AC200
- and AC300
+        d=1e100.net; s=20260707; t=1796539332; x=1797144132;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=S806Eg5q+WdrKi1EDp6f/ulvRPFu5vTaZRjlGO+xtII=;
+        b=2VjIJAxWfRZvcEu6ZK9oTGr7kuIlH9zeWU3/Wd96w/Iibmwc783kvnA4s6E/QSLlJO
+         nHJwv5+FpIFKnyRtGLhNO7StbGIxCe25WI+uw493D9uT2eShTaAKy7AE6DSQX0ji9jOD
+         Y9qSqj0D6c7C1gTcd9Z2KNBELwfuPdEyJOLRBWQFl4cW8fD1y4NKOgvh7mQtTr2qhEa3
+         zekzVNdIYobD9+JXscLJ4enEahfx88o3he4Ie7HaD8gpZLtvyS14pcV9I2g4mKF+VMTb
+         NoEI0Es2W+0bFjJ68+QP98a7fbnkHAN9eyMtPSqHREP9AytXMRkfmRg5F6q1YJ7kwBKG
+         z9tQ==
+X-Forwarded-Encrypted: i=1; AL+hErF2cAgGOzLg6sgBJxir36v5pjlCz+gyA2jXvt6e3SIwKR2yxzZU6+Tyu/y3ZqjFDLfAGY1GoP/MtPuEcw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHn6vK75jAFn3HQzZXrAzKKnUOMddZcYP1mmbhFIOleadZVJMFv
+	wIYnfQO7jpOc4bZS58VNwqPRx9U4mPLyBOa7QbLguewGFOWIpmpvUgeYuGeiSsuDjkoz5WGKtjP
+	fWVeWZgda2nBMlQwkIrJJmOfpumdA3VY=
+X-Gm-Gg: AZFdTZcNrOo8S7p3eeNy0EsrFgRWwtX531bz3lvo1xCDQCk/c8aoVIRcOqe8w3xS04w
+	waYz6v+4jVJZACb8zdASxWJxWw0k8CB4L7FRy6F6BAzofNqceHdZUQotcxU1WNfovRngTnVvayF
+	yR6Edt/7tDJQK0bliiPxYupEW0HCUt0OxnOLOlrYVAPt3OPTy/LZAfoUdi/k9esif3vUc8ROUW+
+	NaZRUWZkEq3d6E/8mmahJfPpZnISL6ceiqRKLv+QHYl/vZqSHIgiSwryyodlkYvF1WeI2iTQCBA
+	3WvQyhEVcLUr6YukPrU4PPgdEcYI/XPvuyCEdWczuSZCuVWmcvzugyaT36yIzCncufy5GCTqQir
+	A2Y7mn6g7QIpwCb9aOGLXzA72ztPetpHLYLekZmOkxQeKAz4qF3Ems0iPIHdGJtcjLhGIP/iZSn
+	XF9b7lejQFvyqxnt3/I7Hzlpxr8BjZz11657Gjyqp/YVs0EoaUIWAF5G/SnnD7BnvVt2bvN+GSh
+	uHLpLQvJvvridEFGsSBCjjA25lB7JQ=
+X-Received: by 2002:a05:6102:509f:b0:7d2:cbb5:71fe with SMTP id
+ ada2fe7eead31-7daec868eb9mr6192286137.29.1796539332213; Sat, 05 Dec 2026
+ 22:42:12 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -93,259 +106,254 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261205-submit-acx00-ephy-tx-trim-v1-v1-1-ff8d0f6499cb@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQ7CIBAAv9Ls2Y0LtZr4FeMBcJU1ARvABtP07
- 4IeZzKZFTIn4QznYYXEi2R5xQZqN4DzJj4Y5dYYNOmj0jRhftsgBY2rRMiz/2CpWJIEXBQqonH
- U6sR0mKAt5sR3qb/9BSIXuP5lmzzZlT7umTWZ0SYTne+qhftgJMK2fQGgrtsRoAAAAA==
-X-Change-ID: 20261205-submit-acx00-ephy-tx-trim-v1-10033217e045
-To: netdev@vger.kernel.org, Andrew Lunn <andrew@lunn.ch>, 
- Heiner Kallweit <hkallweit1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- James Hilliard <james.hilliard1@gmail.com>
-Cc: Viktor Lazarev <vaksick@gmail.com>, linux-sunxi@lists.linux.dev
-X-Mailer: b4 0.17-dev
+References: <CAFhCxo26-PhhA8aGoU7hPq=N_yL6DYm-yzCf5x3ArECosAv7Aw@mail.gmail.com>
+In-Reply-To: <CAFhCxo26-PhhA8aGoU7hPq=N_yL6DYm-yzCf5x3ArECosAv7Aw@mail.gmail.com>
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Sat, 5 Dec 2026 23:42:00 -0700
+X-Gm-Features: Aa3M54rxjYYUpPx_qbT5DyorzryinsdqgQdDkyWPQjTDzULO44WIfEU53e0fEyU
+Message-ID: <CADvTj4rJV+EVRpbk87+NhViFiOYTOw6J3J-PXUSs79k4FGr-kg@mail.gmail.com>
+Subject: Re: net: phy: AC300 EPHY: "+3" calibration offset gives the weakest
+ TX drive on H618 (measurements)
+To: =?UTF-8?B?0JLRltC60YLQvtGA?= <vaksick@gmail.com>
+Cc: andrew+netdev@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk, 
+	kuba@kernel.org, wens@kernel.org, 
+	"jernej.skrabec@gmail.com" <jernej.skrabec@gmail.com>, samuel@sholland.org, alastair@d-silva.org, 
+	netdev@vger.kernel.org, linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On an Orange Pi Zero 2W with an AC300 fused at 0x6, the 100BASE-TX
-link to an ASIX AX88179 repeatedly drops when the vendor driver
-programs 0x9. The link stays up with the factory code.
+On Sat, Dec 5, 2026 at 5:27=E2=80=AFAM =D0=92=D1=96=D0=BA=D1=82=D0=BE=D1=80=
+ <vaksick@gmail.com> wrote:
+>
+> Hi James, Alastair, all,
+>
+> While debugging 100 Mbit/s link flapping on Orange Pi Zero 2W (H618,
+> co-packaged AC300 EPHY) we measured how bits 15:12 of AC300 register
+> 0x06 affect the transmitted signal. The results suggest that the
+> calibration formula inherited from the Allwinner BSP,
+>
+>     bgs =3D (0x03 + efuse_nibble) & 0xF;        /* written to 0x06[15:12]=
+ */
+>
+> produces the *weakest* TX drive on our boards, and that using the raw
+> eFuse nibble (no +3) gives a nominal 100BASE-TX level. As far as we can
+> see, the same offset is in the AC200/AC300 EPHY driver now in net-next
+> (AC300_EPHY_BGS_EFFUSE_OFFSET =3D 3) and in the ac300-phy.c series
+> ("(0x0F & (0x03 + caldata)) << 12"), so we would like to share the data.
+>
+> Disclosure: the investigation was done with the help of an AI assistant
+> (an LLM agent driving the board over SSH and analysing data) and a bench
+> oscilloscope. All numbers below come from the instrument; the
+> interpretation is ours and may be wrong -- we have no AC300 register
+> documentation.
+>
+> Setup
+> -----
+> - Boards: Orange Pi Zero 2W (H618 + AC300), Ethernet via the 24-pin
+>   expansion board (RJ45 + magnetics). Vendor BSP kernel 6.12.82 with
+>   sunxi-gmac / sunxi-ephy (same calibration formula as above).
+> - eFuse SID 0x2c (2 bytes): bit 8 =3D AC300, bit 9 =3D 0 ("default" table=
+),
+>   low nibble =3D 5 or 6 on all boards we have:
+>       board 1: 0x0505  board 2: 0x0505  board 3..5: 0x0506 (nibble 6)
+>   -> driver writes 0x8802 (nibble 5) or 0x9802 (nibble 6).
+> - Register writes done at runtime through the BSP sunxi-gmac sysfs
+>   mii_write; only bits 15:12 changed, low 12 bits kept (0x802).
+> - Scope: Hantek DSO5102P (100 MHz, 1 GS/s), x10 probe single-ended on
+>   one wire of the TX pair (patch cord jacket opened, pair not untwisted),
+>   ground on board GND. Link partner: Realtek USB GbE (holds 100 Mbit/s
+>   link at every setting). Short persistence; cursors on the middle of
+>   the MLT-3 plateaus, i.e. without edge overshoot. 100BASE-TX nominal
+>   +-1 V +-5 % differential corresponds to 0.95..1.05 V plateau-to-
+>   plateau on one wire.
+> - Pair identification: auto MDI-X may swap pairs on every link-up, so
+>   before each board we checked that 0x8 -> 0x7 increases the amplitude
+>   by ~0.45 V on the probed pair.
+>
+> Symptom
+> -------
+> With the driver value (0x8/0x9) the link to an ASIX AX88179 USB adapter
+> (and to some routers) comes up at 100/Full and drops after ~1 s, cycle
+> ~3 s ("Link is Up - 100Mbps/Full" / "Link is Down"); BMSR shows link,
+> then it is lost after ~0.75 s (link_fail_inhibit_timer). 10 Mbit/s is
+> stable. No RX errors. A Realtek USB adapter keeps the link at 0x8.
+> Ruled out: cable/port, PWM 24 MHz clock (registers stable), services.
+>
+> Measurements: plateau-to-plateau amplitude on one wire, volts
+> --------------------------------------------------------------
+> 0x06[15:12]   8     9     a     b     c     d     e     f
+> as signed    -8    -7    -6    -5    -4    -3    -2    -1
+> board 2     .576  .608  .640  .672  .712  .736  .776  .816
+> board 3     .560  .584  .624  .656  .704  .720  .768  .800
+> board 4     .576  .608  .624  .664  .696  .728  .760  .784
+> board 5     .592  .616  .624  .656  .696  .736  .776  .800
+>
+> 0x06[15:12]   0     1     2     3     4     5     6     7
+> as signed    +0    +1    +2    +3    +4    +5    +6    +7
+> board 2     .848  .872  .896  .936  .960 1.000 1.030 1.035
+> board 3     .840  .872  .896  .936  .968 1.000 1.040 1.080
+> board 4     .816  .840  .864  .904  .936  .968 1.000 1.020
+> board 5     .840  .864  .896  .912  .928  .968 1.000 1.020
+>
+> (board 2: eFuse nibble 5, driver value 8; boards 3-5: nibble 6,
+> driver value 9.)
+>
+> - The field behaves as a 4-bit two's-complement trim: amplitude rises
+>   monotonically from 0x8 (-8) through 0xf, 0x0 to 0x7 (+7),
+>   ~33 mV/step, chip-to-chip spread <=3D ~4 %.
+> - The driver value gives 0.58..0.62 V, i.e. ~40 % below nominal.
+> - Nominal 1.0 V is reached at +5 (boards 2, 3) or +6 (boards 4, 5).
 
-Mainline copied the vendor driver's +3 offset and four-bit mask for
-both packages. The TX trim field uses four-bit two's complement, so
-adding 3 to factory codes 5, 6 and 7 and keeping the low four bits
-selects -8, -7 and -6. In sweeps of all 16 settings, these gave the
-three weakest outputs: 28-33% below the AC200 test board's own factory
-level and 35-43% below the AC300 board's.
+I swept all 16 codes on two H616 boards, one with an AC200 and one with
+an AC300. On both, 100BASE-TX amplitude rose monotonically in signed
+order, from 0x8 (-8) to 0x7 (+7). Adding 3 to factory codes 5, 6 and 7
+yields the bit patterns 0x8, 0x9 and 0xa. In four-bit two's complement
+those encode -8, -7 and -6, the three weakest settings.
 
-None of 1,705 H616 SID readings contained a negative factory trim.
-The 1,694 AC300 readings covered codes 0 to 7; 865 were 5 through 7.
-The 11 AC200 readings covered codes 0 to 3.
+These are the spans between the outer idle plateaus, in mV at the scope
+input. I probed one PHY-side transformer lead with the same setup on
+both boards; the AC300 was using its normal preset.
 
-Use the factory trim without an offset on AC300. Keep the AC200 offset:
-on the same single-ended scope setup, the 100BASE-TX outer idle-level
-span was 118.80 mV on AC200 (fuse 1, programmed 4), 3.2% above the
-115.15 mV measured on AC300 at its factory code of 6. Without the
-offset, the AC200 span was 109.59 mV, 4.8% below the AC300 span.
+  Code       0x0    0x1    0x4    0x5    0x6    0x7   0x8   0x9   0xa
+  AC200    105.0  109.6  118.8  123.3  126.3  131.2  72.9  77.7  78.9
+  AC300     95.9   99.2  109.6  113.2  115.2  121.7  65.2  69.6  74.9
 
-Decode the factory trim as signed and check it before accepting the
-adjusted value. If either is outside 0 through +7, warn at probe and
-program +7. This also catches an AC200 fuse of 0xd: it encodes -3
-even though adding the offset gives zero. None of the 1,705 H616 SID
-readings would trigger the warning.
+Those three negative settings were 28-33% below the span at the AC200
+board's own factory code (0x1) and 35-43% below the span at the AC300
+board's factory code (0x6).
 
-Fixes: 6cc2fbceb49b ("net: phy: add X-Powers AC200/AC300 EPHY driver")
-Reported-by: Viktor Lazarev <vaksick@gmail.com>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/net/phy/xpowers/ac200.c | 24 ++++++++++--------------
- drivers/net/phy/xpowers/ac300.c | 13 +++++--------
- drivers/net/phy/xpowers/acx00.c | 28 ++++++++++++++++++++++------
- drivers/net/phy/xpowers/acx00.h |  6 ++++--
- 4 files changed, 41 insertions(+), 30 deletions(-)
+>
+> Link test with the sensitive partner (ASIX AX88179), board 5
+> -------------------------------------------------------------
+> value         8   9*  a   b   c   d   e   f   0   1   2   3   4   5   6  =
+ 7
+> flaps/15 s    8   9   10  7   0   0   0   0   0   0   0   0   0   0   0  =
+ 0
+> (* =3D driver value)
+>
+> - Threshold for this receiver is between 0xb (0.656 V) and 0xc
+>   (0.696 V).
+> - At 5, 6 and 7: 3000 pings of 1400 bytes every 10 ms, 0 % loss,
+>   0 link flaps, 0 RX errors on both sides.
 
-diff --git a/drivers/net/phy/xpowers/ac200.c b/drivers/net/phy/xpowers/ac200.c
-index 3718878e3994..9b724a2a4f17 100644
---- a/drivers/net/phy/xpowers/ac200.c
-+++ b/drivers/net/phy/xpowers/ac200.c
-@@ -209,15 +209,14 @@ static int ac200_ephy_ctl_power_on(struct acx00_ephy_control *control,
- struct acx00_ephy_control *
- ac200_ephy_ctl_create(struct phy_device *phydev,
- 		      struct device_node *package_node,
--		      bool has_calibration, u8 calibration)
-+		      bool has_configuration, unsigned int fuse)
- {
- 	struct device *dev = &phydev->mdio.dev;
--	unsigned int internal_calibration;
- 	struct device_node *ac200_node;
- 	struct ac200_ephy_ctl *priv;
- 	struct i2c_client *client;
- 	unsigned long clk_rate;
--	u8 bps_effuse_code;
-+	s8 bps_effuse_code;
- 	struct clk *clk;
- 	int ret;
- 
-@@ -259,21 +258,12 @@ ac200_ephy_ctl_create(struct phy_device *phydev,
- 		goto out_put_client;
- 	}
- 
--	if (!has_calibration) {
--		ret = regmap_read(priv->regmap, AC200_EFUSE_EPHY_REG,
--				  &internal_calibration);
-+	if (!has_configuration) {
-+		ret = regmap_read(priv->regmap, AC200_EFUSE_EPHY_REG, &fuse);
- 		if (ret)
- 			goto out_error;
--		calibration = internal_calibration;
- 	}
- 
--	/* The vendor driver supplies no transfer function beyond this offset. */
--	bps_effuse_code = (calibration + AC200_EPHY_BPS_EFFUSE_OFFSET) &
--			   FIELD_MAX(AC200_EPHY_BPS_EFFUSE_MASK);
--	priv->ephy_ctl =
--		FIELD_PREP(AC200_EPHY_BPS_EFFUSE_MASK, bps_effuse_code);
--	/* EPHY_MODE and BIST_CLK_EN stay clear for normal operation. */
--
- 	clk = clk_get(&client->dev, NULL);
- 	if (IS_ERR(clk)) {
- 		ret = PTR_ERR(clk);
-@@ -297,6 +287,12 @@ ac200_ephy_ctl_create(struct phy_device *phydev,
- 		goto out_put_client;
- 	}
- 
-+	bps_effuse_code = acx00_ephy_tx_trim(phydev, fuse,
-+					     AC200_EPHY_BPS_EFFUSE_OFFSET);
-+	priv->ephy_ctl |= FIELD_PREP(AC200_EPHY_BPS_EFFUSE_MASK,
-+				     bps_effuse_code);
-+	/* EPHY_MODE and BIST_CLK_EN stay clear for normal operation. */
-+
- 	priv->control.power_on = ac200_ephy_ctl_power_on;
- 	priv->control.power_off = ac200_ephy_ctl_power_off;
- 	priv->control.set_interface = ac200_ephy_ctl_set_interface;
-diff --git a/drivers/net/phy/xpowers/ac300.c b/drivers/net/phy/xpowers/ac300.c
-index 37e40c16cece..68534e6f4d19 100644
---- a/drivers/net/phy/xpowers/ac300.c
-+++ b/drivers/net/phy/xpowers/ac300.c
-@@ -15,7 +15,6 @@
- #include "../phylib.h"
- #include "acx00.h"
- 
--#define AC300_EPHY_BGS_EFFUSE_OFFSET	3
- #define AC300_EPHY_CLK_RATE_24_MHZ	24000000
- #define AC300_EPHY_CLK_RATE_25_MHZ	25000000
- #define AC300_EPHY_CLK_RATE_27_MHZ	27000000
-@@ -317,12 +316,12 @@ static void ac300_ephy_clk_put(void *data)
- 
- struct acx00_ephy_control *
- ac300_ephy_ctl_create(struct phy_device *phydev,
--		      struct device_node *package_node, u8 calibration)
-+		      struct device_node *package_node, unsigned int fuse)
- {
- 	struct device *dev = &phydev->mdio.dev;
- 	struct ac300_ephy_ctl *priv;
- 	unsigned long clk_rate;
--	u8 bgs_effuse_code;
-+	s8 bgs_effuse_code;
- 	int ret;
- 
- 	priv = devm_kzalloc_obj(dev, *priv);
-@@ -370,11 +369,9 @@ ac300_ephy_ctl_create(struct phy_device *phydev,
- 	}
- 	priv->sys_control |= AC300_SYS_CONTROL_ENABLE_BITS;
- 
--	/* The vendor driver supplies no transfer function beyond this offset. */
--	bgs_effuse_code = (calibration + AC300_EPHY_BGS_EFFUSE_OFFSET) &
--			   FIELD_MAX(AC300_EPHY_BGS_EFFUSE_MASK);
--	priv->ephy_config =
--		FIELD_PREP(AC300_EPHY_BGS_EFFUSE_MASK, bgs_effuse_code);
-+	bgs_effuse_code = acx00_ephy_tx_trim(phydev, fuse, 0);
-+	priv->ephy_config = FIELD_PREP(AC300_EPHY_BGS_EFFUSE_MASK,
-+				       bgs_effuse_code);
- 	/* EPHY_MODE and BIST_CLK_EN stay clear for normal operation. */
- 
- 	priv->control.power_on = ac300_ephy_ctl_power_on;
-diff --git a/drivers/net/phy/xpowers/acx00.c b/drivers/net/phy/xpowers/acx00.c
-index cee6c7ff0278..5fbf38471013 100644
---- a/drivers/net/phy/xpowers/acx00.c
-+++ b/drivers/net/phy/xpowers/acx00.c
-@@ -24,6 +24,8 @@
- #define ACX00_EPHY_CONFIG_VARIANT_AC300		BIT(8)
- #define ACX00_EPHY_CONFIG_CALIBRATION_LOW	BIT(9)
- 
-+#define ACX00_EPHY_TX_TRIM_MAX			7
-+
- #define ACX00_PAGE_SELECT_REG			0x1f
- #define ACX00_PAGE_SELECT_MASK			GENMASK(12, 8)
- #define ACX00_PAGE_0				0
-@@ -93,6 +95,24 @@ struct acx00_ephy_priv {
- 	bool xmii_rx_clock_inverted;
- };
- 
-+s8 acx00_ephy_tx_trim(struct phy_device *phydev, unsigned int fuse, u8 offset)
-+{
-+	s8 factory = FIELD_GET_SIGNED(ACX00_EPHY_CONFIG_CALIBRATION_MASK, fuse);
-+
-+	/*
-+	 * The four-bit two's complement trim wraps from maximum TX amplitude
-+	 * at +7 to minimum at -8. The offset can also hide a negative fuse
-+	 * value, so check the factory trim as well as the sum.
-+	 */
-+	if (factory >= 0 && factory + offset <= ACX00_EPHY_TX_TRIM_MAX)
-+		return factory + offset;
-+
-+	phydev_warn(phydev, "TX trim fuse %#lx (%d), adjusted %d; using +%d\n",
-+		    fuse & ACX00_EPHY_CONFIG_CALIBRATION_MASK, factory,
-+		    factory + offset, ACX00_EPHY_TX_TRIM_MAX);
-+	return ACX00_EPHY_TX_TRIM_MAX;
-+}
-+
- static int acx00_ephy_read_page(struct phy_device *phydev)
- {
- 	int ret;
-@@ -200,7 +220,6 @@ static int acx00_ephy_init_package(struct phy_device *phydev,
- 	bool selectable;
- 	bool fixed_ac300;
- 	bool has_configuration;
--	u8 calibration;
- 	u32 base_addr;
- 	u16 configuration = 0;
- 	int ret;
-@@ -269,9 +288,6 @@ static int acx00_ephy_init_package(struct phy_device *phydev,
- 		}
- 	}
- 
--	calibration = FIELD_GET(ACX00_EPHY_CONFIG_CALIBRATION_MASK,
--				configuration);
--
- 	priv->use_low_calibration_tuning =
- 		priv->is_ac300 &&
- 		!!(configuration & ACX00_EPHY_CONFIG_CALIBRATION_LOW);
-@@ -282,12 +298,12 @@ static int acx00_ephy_init_package(struct phy_device *phydev,
- 	if (priv->is_ac300)
- 		priv->control =
- 			ac300_ephy_ctl_create(phydev, package_node,
--					      calibration);
-+					      configuration);
- 	else
- 		priv->control =
- 			ac200_ephy_ctl_create(phydev, package_node,
- 					      has_configuration,
--					      calibration);
-+					      configuration);
- 	ret = PTR_ERR_OR_ZERO(priv->control);
- 
- out_put_node:
-diff --git a/drivers/net/phy/xpowers/acx00.h b/drivers/net/phy/xpowers/acx00.h
-index 7df6084c7a77..321949b2be3e 100644
---- a/drivers/net/phy/xpowers/acx00.h
-+++ b/drivers/net/phy/xpowers/acx00.h
-@@ -17,12 +17,14 @@ struct acx00_ephy_control {
- 			     phy_interface_t interface);
- };
- 
-+s8 acx00_ephy_tx_trim(struct phy_device *phydev, unsigned int fuse, u8 offset);
-+
- struct acx00_ephy_control *
- ac200_ephy_ctl_create(struct phy_device *phydev,
- 		      struct device_node *package_node,
--		      bool has_calibration, u8 calibration);
-+		      bool has_configuration, unsigned int fuse);
- struct acx00_ephy_control *
- ac300_ephy_ctl_create(struct phy_device *phydev,
--		      struct device_node *package_node, u8 calibration);
-+		      struct device_node *package_node, unsigned int fuse);
- 
- #endif
+Thanks for testing with the AX88179. My AC300 has the same low 16 fuse
+bits as your board 5 (0x0506). In a separate run the median span fell
+from 116.09 mV at 0x6 to 70.74 mV at 0x9, a 39.1% drop. My Intel I211
+kept the link up at both settings. Your board 5 showed much the same
+drop (1.000 V to 0.616 V), but the AX88179 also exposed the link loss:
+nine flaps in 15 seconds at 0x9 and none at 0x6.
 
----
-base-commit: af61bd1c3715acf0e7f60d77fb06d5f126abdb76
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git main
-change-id: 20261205-submit-acx00-ephy-tx-trim-v1-10033217e045
+> - Board 1 (eFuse 5), earlier test with the same ASIX adapter: 0x8, 0x9,
+>   0xa flap (5..10 per 15 s), every other value is stable.
+>
+> For completeness, an earlier sweep on board 2 measured with the edge
+> overshoot included (persistence envelope, not plateaus) gave
+> 0.888 V at 0x8 ... 1.42 V at 0x7, same monotonic order; overshoot added
+> ~20-25 %, so those numbers should not be compared to the 100BASE-TX
+> level.
+>
+> Hypothesis
+> ----------
+> The "+3" looks like it was carried over from the AC200 (H6) code,
+> where the field sits in a different register (I2C 0x6000) and may have
+> a different meaning/offset. For AC300 on these H618 parts, the raw eFuse
+> nibble alone gives:
+>
+>     board 2 (nibble 5) -> 1.000 V
+>     board 3 (nibble 6) -> 1.040 V
+>     board 4 (nibble 6) -> 1.000 V
+>     board 5 (nibble 6) -> 1.000 V
+>
+> all within 100BASE-TX tolerance, whereas (3 + nibble) wraps to -8/-7.
+> We changed the BSP driver locally to
+>
+>     value |=3D (0x0F & ephy_cali) << 12;
 
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
+The offset was in the vendor's H6 AC200 code. The later vendor AC300
+code used the same formula, and mainline copied it. It may have been
+a bring-up setting, but I found no record of why it was chosen.
 
+On my AC200, keeping the offset (fuse 0x1, programmed 0x4) gave
+118.80 mV. That's 3.65 mV (3.2%) above the AC300 at its factory code
+of 0x6 (115.15 mV). Without the AC200 offset I measured 109.59 mV,
+5.56 mV (4.8%) below the AC300. Keeping the offset on AC200 gave the
+closer match on these two boards.
+
+>
+> What we cannot tell
+> -------------------
+> - The real meaning of the field (your drivers name it BGS, bandgap
+>   select; we only observe that it scales the TX amplitude).
+
+The sweeps show that changing the field scales TX amplitude. They
+don't establish which analog circuit it trims or whether it changes
+an ADC reference.
+
+> - Whether "+3" is right for other nibble values (we only have 5 and
+>   6); a board with nibble 0..4 would discriminate between "raw nibble"
+>   and "constant value" hypotheses.
+
+We collected 1,705 H616 SoC eFuse readings. These are the counts for
+the low nibble at 0x0300622c (SID offset 0x2c), split by PHY variant
+using bit 8:
+
+  Fuse code (hex)    0   1   2    3    4    5    6   7  8-f   Total
+  AC200              2   3   5    1    0    0    0   0    0      11
+  AC300             19  33  81  241  455  464  309  92    0   1,694
+
+On AC300, 829 readings had codes 0..4. The other 865 (51.1%) had
+codes 5..7, where the old formula selects a negative trim. Keeping +3
+and capping at +7 would instead map 1,320 of the 1,694 AC300 readings
+to +7. The survey tells us which codes the factory programmed, not
+what voltage each of those boards produced or how many lost link.
+
+> - Absolute accuracy: single-ended measurement with a 100 MHz scope,
+>   estimated +-5..10 %; relative comparison between settings is
+>   reliable (same setup, same probe point).
+
+The 0.95-1.05 V limit applies to the magnitude of each settled
+differential level [2]. Neither single-ended setup measures that
+directly. A differential measurement across a 100-ohm test load on
+board 5 at codes 6, 7 and 9 would let us compare the factory setting,
+the positive endpoint and the old driver setting against that limit.
+
+> - Whether the BIT(9) "low calibration" table changes the picture.
+
+I selected the alternate preset in software and swept all 16 codes on
+the same AC300. Going from 0x7 to 0x8 dropped the span from 137.5 to
+75.5 mV, compared with 121.7 to 65.2 mV on the normal preset. The
+preset shifted the levels but didn't change their signed ordering.
+
+> - We did not test the mainline driver itself, only the BSP one with
+>   the same formula.
+
+I posted the fix to netdev and Cc'd you [0]. It uses the factory trim
+on AC300, so board 5 gets 0x6 (+6) instead of 0x9 (-7). AC200 keeps
+the +3 offset. On both variants, if either the signed factory trim or
+the adjusted result falls outside 0..+7, the driver warns at probe and
+programs +7. That catches an AC200 fuse of 0xd (-3) even though adding
+3 gives zero. None of the 1,705 readings would trigger the warning,
+and all 11 AC200 readings keep their previous setting.
+
+> If someone has the AC300 documentation or the Allwinner rationale for
+> the +3, it would be great to know. We can run more measurements if that
+> helps.
+
+The AC300 user manual [1] labels register 0x06[15:12] BGS_EFFUSE. I
+haven't found an Allwinner document that explains the offset.
+
+Could you try the posted patch on board 5 with the AX88179 at
+100 Mbit/s and repeat the ping test? A result on the patch thread
+would confirm whether the mainline fix keeps that link up too. If it
+does, a Tested-by would be useful.
+
+[0] https://lore.kernel.org/all/20261205-submit-acx00-ephy-tx-trim-v1-v1-1-=
+ff8d0f6499cb@gmail.com/
+[1] https://github.com/DeciHD/allwinner_docs/blob/main/mfd_xpowers/AC300_Us=
+er_Manual_V1.0.pdf
+[2] https://www.iol.unh.edu/sites/default/files/testsuites/ethernet/CL25_PM=
+D/PMD_Test_Suite_v3.4.pdf#page=3D9
+
+>
+> Thanks,
+> Viktor Lazarev <vaksick@gmail.com>
