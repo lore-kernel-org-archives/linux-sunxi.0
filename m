@@ -1,68 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.181.215.36
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796558054;
-	b=UT5LRYVrapy46MfZHMbYQUxLXSVfD4cFzozhJxgmaM8r2016HpTs9jYIC4u8T11ZYMkM
-	 aGLC4E91DjLygzBbSBHF1yNZg7CjPguImlEtpFCrjxNxpC3N3BB/fhFVf2tK8BxbK0YnG
-	 k7ry88gASFXbnuM0nK9kQS2VjoKgUjsrP/AK44Ywi7bzFDiPXKxTWFHho7kkHRTrjDD9z
-	 i+A/ufcIfTN/NZuslAfNLetsRdNYLAr/8mBbZFqPRlP0uv4Zm5uU4kM9eeFx6Smd8yxo1
-	 XyNjuftNVtW/l9tOJhedNmzD0cLxCddFgW2ooR44AtWNWH3iVDzG+7/ak54wc3vUpkg==
+	t=1796588094;
+	b=HDQa8F0nUyo7e62WrVEmu9ERqW+OuGB4pytJgDAyQxwkDjHQrBbl7NUChS6fdkgaAes/
+	 stVNi6wjkUEq/cMb7t4I2zo8wU5S0qjqb83FHeh0gZaSvaLR502DWi6q7m2KW8g7OIXRj
+	 l1cn6DUS87k05vS2lHjW4fcFqtaW4hoCDCP8ocl+Omgp7JKLZpHDM4bhqxBRKrxKSNZdd
+	 R2tUBrsrDKsTNoJZG21pvV6Umgr80kc+osDzLcC919s63y9pTSUe2QhJ7oEzUGkdyOTJr
+	 KQSPJzd1tL6ZaIe7dIpmdmsAf+P36PEZNvOenQpUZ6mZDhL0FaYs0CXqcWKCNCYtMFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796558054;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:X-My-GPG-KeyId:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=wHtZvXlY9tVwHwNQ5tZKO7c+qsawh7CAe1JgtlISrDc=;
-	b=1in8Uo4AGwSotEFWtu10/8fBONw/VbiLL7vk0mTQWrxB/WL02queUIyhvdioTAd76uMc
-	 Ez6xG4NzApmmP2vQXTPtAwMVK3SFn+NwI4Nioj0IfocNFyI9QpsAe5XxzvPhH8X5ZA2FW
-	 4e/M0oHNlzKTSv9FxVnZn+Z8eeWqDd55psICRPEN45W/KWw0SFrOun+fO5o3xh3rj16nu
-	 OPEo/d01RSmQGCp+WSrzBD6DJkv6bZEt77yRu6J3aDDxvQYnUQT1BLm37sFFKw9hr/MhB
-	 cE6lzBv2lYgdrmqTDF6onk5+VIJR+1FpUE5xyWa7kt9wR6DgFox136Ww565uZtGhCZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796588094;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CEvarbWG9Y+DMvhxVA1yKfMa8eiBpcy1SSNbe6/w/18=;
+	b=o1EMI5mmxavwD6C4ZhlhfQRUoTpOjus4gcl5Zn6i1LU6Ib1zyjOa4lYM41qq00UrsMoW
+	 zPfgrZDZ/NS28Y1+B6MB/bSYtWeHa3n/Oz24UlYVOZtMF3U1EWYHTMGvuDtExq02Fh1Ye
+	 SZVqt4gAW4y1yob5nXaV29U+6fOIUvPD9s8mOpe6kYP0tdWozuR0EwDz71GhJCTZ5NLkx
+	 3nEiUbIHL9kF5Bf44+1srRPWltwhIWjmucO+fZHrjzoKoYqRLpE7zZ/oWgqvTiwjXNbMg
+	 1tYeUVLJKAVT5K6WRDfmpIkMSkEr+jHFMMs4OJY5MFUqigHFfhCBSpxExXCPv9x9q/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xff.cz;
-	spf=pass smtp.mailfrom=xff.cz;
-	dkim=pass header.d=xff.cz header.i=@xff.cz header.a=rsa-sha256 header.s=mail header.b=Z8dpwAMg;
-	arc=none smtp.remote-ip=195.181.215.36
-Received: from vps.xff.cz (vps.xff.cz [195.181.215.36])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Czq8/5K6";
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0246D606A680
-	for <linux-sunxi@lists.linux.dev>; Sun,  6 Dec 2026 11:54:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0246D606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=xff.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xff.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06605606A322
+	for <linux-sunxi@lists.linux.dev>; Sun,  6 Dec 2026 20:14:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06605606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=xff.cz header.i=@xff.cz header.a=rsa-sha256 header.s=mail header.b=Z8dpwAMg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=xff.cz; s=mail;
-	t=1796558049; bh=+K8KmlhcrHpznT5/ANsdL14ksWq6mXhWe/Xj3YmliQ8=;
-	h=Date:From:To:Cc:Subject:X-My-GPG-KeyId:References:From;
-	b=Z8dpwAMgDYOg4g+kqu5bdyACy/64uX5aUdDZkdMt/jRKffin/w7OkiXXPKPldw4rV
-	 hJZ5Pe3FLnOPQvxi8jgB928KhE05UKKiI1xYQqKbuv5GciaxYX90brTYVs+RNMPb5w
-	 NT4IlrMupXK8vO9U4KQUcze6S0/tO1ubuSQEeTc8=
-Date: Sun, 6 Dec 2026 12:54:08 +0100
-From: =?utf-8?Q?Ond=C5=99ej?= Jirman <megi@xff.cz>
-To: Chen-Yu Tsai <wens@kernel.org>
-Cc: Andre Przywara <andre.przywara@arm.com>, 
-	Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>, 
-	linux-sunxi@lists.linux.dev, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Cristian Filipescu <filipescu.cristian@gmail.com>, =?utf-8?B?Q2zDqW1lbnQgUMOpcm9u?= <peron.clem@gmail.com>, 
-	Jagan Teki <jagan@edgeble.ai>
-Subject: Re: [PATCH 7/9] arm64: dts: allwinner: h6: orangepi: Drop unused
- usb0_id_det-gpios
-Message-ID: <oe6wwqygjrlqojwtcgef7htbwcxh5omlqdq2ujxcvu62cmafoy@fltkjoyvvywp>
-Mail-Followup-To: =?utf-8?Q?Ond=C5=99ej?= Jirman <megi@xff.cz>, 
-	Chen-Yu Tsai <wens@kernel.org>, Andre Przywara <andre.przywara@arm.com>, 
-	Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>, 
-	linux-sunxi@lists.linux.dev, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Cristian Filipescu <filipescu.cristian@gmail.com>, =?utf-8?B?Q2zDqW1lbnQgUMOpcm9u?= <peron.clem@gmail.com>, 
-	Jagan Teki <jagan@edgeble.ai>
-X-My-GPG-KeyId: EBFBDDE11FB918D44D1F56C1F9F0A873BE9777ED
- <https://xff.cz/key.txt>
-References: <20261204171319.745792-1-wens@kernel.org>
- <20261204171319.745792-8-wens@kernel.org>
- <20261205120946.6c6c953e@ryzen.lan>
- <dilqs5wma2ep6p6nplqupy7y67gkvw2m33dkjgwmdhlhhoaexk@j7qnzumexm3d>
- <CAGb2v65YcKheodEeAL_Hz3w9Tbu7WrLQWKP3gFdokY3dYgL=cA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Czq8/5K6
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-385c497bf94so778404eec.1
+        for <linux-sunxi@lists.linux.dev>; Sun, 06 Dec 2026 12:14:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796588093; x=1797192893; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CEvarbWG9Y+DMvhxVA1yKfMa8eiBpcy1SSNbe6/w/18=;
+        b=Czq8/5K6HK/M92mTZVO3AIWvzBwlT4rUJBZBY7k3+JFFo2kOQdLeV2P8lKF8eO5ImM
+         942C62llQX7Hiyit22VmUCOD2ZlF+/36i9s4yd4xUyjoqAXpNFiZ/Fmq0plKq062mFE1
+         wtiyRzy85CGych6ujKaxeZa+08OMOgn4fQHcxpU1RISxY8lBuiFuN5TQHMHHJm+9BRSY
+         fJ0TGEA7Cz7PzSpNkmIrtYllE3/zIe/0IltvWSVC6woMhwub/9gX6pI0qI96pn2u3jWy
+         J3LwEi/oCWZCfWu4LdumbZQT1+j3UUNiQmlkiscx00tdOP+jLYuTXvXFRwvFZlHhqeuw
+         mM1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796588093; x=1797192893;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CEvarbWG9Y+DMvhxVA1yKfMa8eiBpcy1SSNbe6/w/18=;
+        b=pbcCVO3HlxuW3lPmPZz+Pv7qQh0XKPuY2jquqA7O4omC65b3Ft1fsgv2b3Fqk+vV4s
+         mN94tkYS+PjYI7tIl+oFF40jY3/NjYkG4QG7h87m7KDmfLDgUGJlp8SGE06EeI/qOGRm
+         Zej/Yh2yP24SiSdvvVJeMo5YsDgZiNeURn4ymnc6dX459YWu/0eaBtpBeK2isqn/TBEG
+         Bk2ZxP4HtgV/0Boyg/xg152DgJJAzmf7XOEqAC7FkUJVI8NL/Fg6z5LwAnClEv4+OIL+
+         PJRfDO6K5681JgvQr59c5lDpH5X1erluMuPeMRTky6POl+ykQBwhYsNIitFLP1KWAYph
+         WRgQ==
+X-Forwarded-Encrypted: i=1; AL+hErFI2iIR0jlR7uNV+y59gm/DIXo3+kLQu+0lXHnAtYnWItEdWMfpU9IW04eXRnvnHURnMHAuvqzfR3McjQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGbTFwyNFEDKR/bUDpb07dpJJj/FfVE3O4e90ZnG6JfWLuGKO/s
+	Dqml6Jw+vQYz/ItxDN7QuQw7wy5u00SpyoKkK0ALrVWj8ZHkCYbJOIVmrchmvsqPBwg=
+X-Gm-Gg: AZFdTZc/rQyxMvNkJgpqwY/OdXYnvO3+LH2jGBL/G0plc9S4h5yewc1PJlPwq19w4bV
+	IoYIb4yap1TBCBvVjZ9k9qotNNOYN5UdlQk4qva7Ggxx9FJAvEcr+q3+v4OirVEcxUC1KwwBjzd
+	rVB62aQwFWh+GeNTyASHqUKldNV369zCBDL1jKZCfa/+GZY27O64w6eoYqOLdfS2O11RPvnwcCB
+	tfvifFAAz+pNamPrmdn9goqmO/ECOsTLvJgrVjy/eRhjk2RDTgKtCYpe+9qow47h89ufTMm13Mq
+	WExyd/al7LcgOe3WYziuuIrf5z8LtMZvZdNMB5DlGKyI8Fryky0SOls+B0MUGxqV5qacAzyAQgm
+	uCpvOXhM0h7950RqsQeLsGXSwFGko2pKXf6yjRv2KnAOD6oRqIFsqM92dMVsN8xcqioorXd/KUR
+	iXG2y+x1RZS4hudutFzi+5FrZRdP5b1T9QgDQoNoLyXRikhxM2zBbJAojMTFlC3bDGVgITC2KzM
+	hvMerAnr2o11WfBMRJvykiKpg2x74Bc8U7UV4MLvUU0BKJUl/tB5TnsLEJYykznub7jlIZWOnn5
+	Pqlf9aNbY5J4plwjULtaVbD4zQ+dPXZWWKtgHrIMxxznD7BtzD3hvAmfV1SCOAC9MjtG/qzEZAU
+	uDnzDhTVIaXkDe97CQlTTsrA=
+X-Received: by 2002:a05:693c:2e85:b0:381:a037:b060 with SMTP id 5a478bee46e88-38752169154mr8554498eec.9.1796588093025;
+        Sun, 06 Dec 2026 12:14:53 -0800 (PST)
+Received: from localhost.localdomain ([177.37.182.162])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38752204591sm39666964eec.21.2026.12.06.12.14.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 12:14:52 -0800 (PST)
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?= <paulojjj@gmail.com>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	netdev@vger.kernel.org
+Cc: Russell King <linux@armlinux.org.uk>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-sunxi@lists.linux.dev
+Subject: [PATCH net] net: stmmac: service DMA channel status from the MAC IRQ in multi-MSI mode
+Date: Sun,  6 Dec 2026 17:14:47 -0300
+Message-ID: <20261206201447.29596-1-paulojjj@gmail.com>
+X-Mailer: git-send-email 2.54.1
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -72,158 +107,61 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAGb2v65YcKheodEeAL_Hz3w9Tbu7WrLQWKP3gFdokY3dYgL=cA@mail.gmail.com>
 
-On Sun, Dec 06, 2026 at 11:53:55AM +0900, Chen-Yu Tsai wrote:
-> On Sat, Dec 5, 2026 at 8:55 PM Ondřej Jirman <megi@xff.cz> wrote:
-> >
-> > On Sat, Dec 05, 2026 at 12:09:46PM +0100, Andre Przywara wrote:
-> > > On Sat,  5 Dec 2026 01:12:57 +0800
-> > > Chen-Yu Tsai <wens@kernel.org> wrote:
-> > >
-> > > > All Orange Pi H6 boards force usb2otg to host-only mode because USB0
-> > > > VBUS is hardwired to 5 V. In host mode, phy-sun4i-usb never reads
-> > > > usb0_id_det-gpios, and because H6 Port C has no interrupt support,
-> > > > specifying PC6 or PC15 only forces unnecessary periodic polling (in
-> > > > addition to conflicting with eMMC on PC6 for boards with eMMC).
-> > > >
-> > > > Drop usb0_id_det-gpios from sun50i-h6-orangepi.dtsi and remove the
-> > > > board-specific override and deletion from Orange Pi 3 and 3 LTS.
-> > >
-> > > Shame that the 5V supply line is hardwired to the micro-B(!) port,
-> > > but that's from the era of micro-USB power supplies. And we indeed
-> > > declare the port as host-only already, so ID-det GPIO is pointless.
-> >
-> > You can use/power Orange Pi 3 from microUSB port and use it in
-> > otg/peripheral mode. ID-det is not pointless. It's how I do recovery without
-> > network. ;)
-> >
-> > I have adbd running on the OTG USB port, and this would break it. I patch
-> > dr_mode via fdtput during install. Having to patch usb0_id_det-gpios back in
-> > would be way more annoying, since it's not just a string.
-> >
-> > Anyway, just saying that there's nothing inherently unsupported about
-> > having otg enabled instead on orange pi 3. Just don't connect anything
-> > else to the board.
-> 
-> OK. Let me rework the phy driver instead to not do needless polls.
-> 
-> > It'd make more sense to just enable dr_mode = "otg" instead. Maybe with
-> > a comment. In any case, connecting power supply while having board powered
-> > from microUSB is risky regardless of dr_mode value.
-> 
-> I'm curious how gadget mode works though, given there is no vbus detection
-> to trigger the gadget to start.
+In multi-MSI mode (DMA_BUS_MODE INTM mode 1) the normal RX/TX completion
+events are signalled on the per-channel interrupts, but abnormal DMA
+channel events can be signalled on the common MAC interrupt. This was
+measured here for RBU; the other abnormal events (RPS, FBE, ...) are
+expected to use the same line. stmmac_mac_interrupt() only handles the
+common MAC events: it neither reads nor clears the DMA channel status, and
+it always returns IRQ_HANDLED. Once such an event is raised, the
+level-triggered MAC interrupt therefore stays asserted and the CPU taking
+it is stuck in an endless interrupt storm.
 
-It's a pretty typical USB device situation. USB host supplies power and mode
-(peripheral) is determined by ID pin being high at boot.
+Commit 1b9707e6f1a9 ("net: stmmac: enable RPS and RBU interrupts") made
+this easy to hit, as RBU is raised whenever the RX ring runs dry. On the
+Allwinner A733 (GMAC210, Radxa Cubie A7A) a bidirectional iperf3 test hangs
+the board within about a minute: right before the hang the eth0:mac count
+jumps from 0 to over 118000 in about 1.4 s while the channel 0 status
+reads 0x44c5 (AIS and RBU set).
 
-Without connection there's no power, so plugin => powerup + boot. Disconnect
-loses power for the whole board, so there's nothing for the drivers to handle.
-Phy driver should be able to see on boot the ID pin status and decide peripheral
-(high) or host (low) mode and leave it at that.
+Service the DMA channel status from the MAC interrupt handler too, as the
+shared interrupt handler does. With this change the same test runs for
+600 s at 912/673 Mbit/s; eth0:mac fires 718 times, matching the
+rx_buf_unav_irq counter, about one per second.
 
-As far as self-powered situation + connecting to a PC. That's explicitely
-forbidden by the spec, so we can perhaps ignore it.
+Fixes: 1b9707e6f1a9 ("net: stmmac: enable RPS and RBU interrupts")
+Signed-off-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
+Assisted-by: Claude:claude-opus-5-5 [Claude Code]
+---
+Tested only on the Allwinner A733 (dwmac-sun55i, GMAC210). The change
+also affects the other users of STMMAC_FLAG_MULTI_MSI_EN (dwmac-intel,
+dwmac-s32, dwmac-loongson, dwmac-motorcomm); testing on that hardware
+would be welcome.
 
-So the only catch is self-powered + plugging in OTG adapter. I did not think it
-through with the dr_mode = "otg" suggestion. The driver would see ID change from
-high to low at runtime but no vbus change.
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-What I set dr_mode to is "peripheral" not "otg" so none of the above is really
-a consideration in that situation and thinking more about removal of usb0_id_det-gpios
-that I reacted to, I think it does not mater to me after all.
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 9ded31150..cda02730f 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -6466,6 +6466,13 @@ static irqreturn_t stmmac_mac_interrupt(int irq, void *dev_id)
+ 	/* To handle Common interrupts */
+ 	stmmac_common_interrupt(priv);
+ 
++	/* With per-channel interrupts, abnormal DMA channel events such as
++	 * RBU can still be signalled on this line: service the DMA channel
++	 * status like the shared interrupt handler does, otherwise the level
++	 * interrupt is never cleared.
++	 */
++	stmmac_dma_interrupt(priv);
++
+ 	return IRQ_HANDLED;
+ }
+ 
+-- 
+2.54.1
 
-With dr_mode = "peripheral" that I use, the phy driver will force id status
-anyway, so it should continue working for me even without usb0_id_det-gpios.
-
-Regards,
-	o.
-
-> 
-> ChenYu
-> 
-> > Thanks,
-> >         o.
-> >
-> > > > Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
-> > > > 3 LTS DTB is identical, and One Plus, Lite 2, and Orange Pi 3 only drop
-> > > > usb0_id_det-gpios from usb2phy.
-> > > >
-> > > > This patch and commit message were drafted by Antigravity (AI coding
-> > > > assistant) based on the board schematics and user direction.
-> > > >
-> > > > Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
-> > >
-> > > Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-> > >
-> > > Thanks,
-> > > Andre
-> > >
-> > > > ---
-> > > >  .../boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts      | 4 ----
-> > > >  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts   | 4 ----
-> > > >  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi    | 9 ++++++---
-> > > >  3 files changed, 6 insertions(+), 11 deletions(-)
-> > > >
-> > > > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-> > > > index 0d1a899a7446..a571fb1adf89 100644
-> > > > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-> > > > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
-> > > > @@ -109,10 +109,6 @@ &mmc2 {
-> > > >     status = "okay";
-> > > >  };
-> > > >
-> > > > -&usb2phy {
-> > > > -   /delete-property/ usb0_id_det-gpios;
-> > > > -};
-> > > > -
-> > > >  &usb3phy {
-> > > >     status = "okay";
-> > > >  };
-> > > > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
-> > > > index 1b2181ce603d..27bba0455093 100644
-> > > > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
-> > > > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3.dts
-> > > > @@ -106,10 +106,6 @@ bluetooth {
-> > > >     };
-> > > >  };
-> > > >
-> > > > -&usb2phy {
-> > > > -   usb0_id_det-gpios = <&pio 2 15 GPIO_ACTIVE_HIGH>; /* PC15 */
-> > > > -};
-> > > > -
-> > > >  &usb3phy {
-> > > >     status = "okay";
-> > > >  };
-> > > > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> > > > index f77a6c496a75..7e97d72a7bfa 100644
-> > > > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> > > > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
-> > > > @@ -286,8 +286,7 @@ &uart0 {
-> > > >
-> > > >  &usb2otg {
-> > > >     /*
-> > > > -    * OrangePi Lite 2 and One Plus, where this DT is used, don't
-> > > > -    * have a controllable VBUS even though they do have an ID pin.
-> > > > +    * OrangePi H6 boards don't have a controllable VBUS on USB0.
-> > > >      * Using it as anything but a USB host is unsafe.
-> > > >      */
-> > > >     dr_mode = "host";
-> > > > @@ -295,7 +294,11 @@ &usb2otg {
-> > > >  };
-> > > >
-> > > >  &usb2phy {
-> > > > -   usb0_id_det-gpios = <&pio 2 6 GPIO_ACTIVE_HIGH>; /* PC6 */
-> > > > +   /*
-> > > > +    * USB0 ID detect (PC6 on One Plus and Lite 2, PC15 on Orange Pi 3;
-> > > > +    * absent on 3 LTS) is not assigned because usb2otg is forced to
-> > > > +    * host-only mode and Port C has no IRQ support (causing polling).
-> > > > +    */
-> > > >     usb0_vbus-supply = <&reg_vcc5v>;
-> > > >     usb3_vbus-supply = <&reg_vcc5v>;
-> > > >     status = "okay";
-> > >
