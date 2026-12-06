@@ -1,58 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796592801;
-	b=Mge9Te4xamb00724iPM3DVMNUVFe3dLwEsxe+uwWExKgXsqMSpkz9Sv40mJy7Qe/lfdO
-	 5rbujOsA5G+idRMKwbrEC0DQtqUBWWiNwVlauZL74eyNHGsfJLRM0leh/K2Z2eIsmB2QC
-	 qFyidhZTWS3K3nSVtx0bKIMQ8LKw7FV3vLoMq4kdOzliao7LPw5cyLfdkPc524cTCfUwX
-	 5h9w+mzYrzNavPYZ2HrFJTHVA/7x2QDHHlxEL84A0IM16J+lw1qL4UPCPHKbelzIWpwhv
-	 LhuVeI75aoVi96KbFEAjHqlOfiXE6R+I9zAvciAorGhTZjX9IKY1cNMDflrUH0E7B9g==
+	t=1796593515;
+	b=HTMuoEo4s7LdDfK1N8TH1ZAqQ7SegeKasxShA2shzJfL0YDAVToEAFpEXRHUbTpe5j8B
+	 JDpe2QHuaOI37aKVlL4UtViymoxnXuZwLShXrl/hqP54t3C+bUHlGyi4x75fDrJLvAn9w
+	 pYMSsHrfUkO3qsXZ1OA7zFaCGdTni/evdtDN0odX11Un674ZULMEzXkcRZZozxnsF+hkt
+	 J9UYN54t//yGEyOaeEbpjBNTGurCv+4JIU1jiHV+svkFXCyQby+Ki3vo45BpD18yA31Yk
+	 yjAVBZjQ1uZigZuy/udBdy8CB/b8wXorGB3KMl5+AsJMxI7lZ2CY9nj/jumOF1jVqWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796592801;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=LtL5BByDScshuZ1WSKHQvvfP6rWfUGRj/zQEBt0vmE0=;
-	b=LYp/DhtDxk92vDwM6bG8RpDnJIcdAaK0FSVM4ZWJjKJWOhS6DD11z5Ik+pyC29Wkj4Jo
-	 O2f2qjGry/SAx+O4AfMk8kPmtndWDp+L2uvMxu7CSjA+un/ykfPTApfvrb7nu09LGMq+q
-	 XkqgHT7VzW2bqVNeQuHm6NHMGwXL+fcvSEAD9CcEYycKlcQkF8YZUs503g4B3wra7a1LE
-	 EwW8s02r23HEIUiXi3LVmxcF/qWJtRq8SafwKVEbzsR/tzAZ+/t15E05rXqjblwF/arQn
-	 ho9RuoRJOh1tuYu6cnCiZrRiwj0CqK4hB6SMYRNPMFQUrUx2alWGpmC8kiVH9rqSosg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796593515;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IhoIkqZT76vDpGg0nGCus6SNLfkwxeoAWqShK0q9Bu0=;
+	b=XignDLp8373TLIHGxCnB2cjTs38FCuFeRNXIGFuuWGVSr8bZN4eQysMnUzLQOqIvwwBj
+	 l7vJE5ihEUjyCjira78j5yEiL5I/B2oCpVQMS2hYLztzv7ZFwGM1LqQONrIK1dJ6t5z6N
+	 oaHKVs+nP9Lx4YwYQUov92tWdHzvf1WMhNcE2hKNr4rmb9KeLckCovSdNxuSY+nB+0m6Y
+	 1Zeq5nvW642oqRmFJjGL3GaxfqKxUHURWfSR5mIyAPSTH+QinCo3DxUVljCUnNy7Qk4id
+	 zsnunboQFYR1uumWxb9iGMbP/BwpKTZz/dkx+gJF8sNv93qaQnzaOMEXzxy01FjGKcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ti+FWGTx;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zlHXnw5g;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C02CE606A332
-	for <linux-sunxi@lists.linux.dev>; Sun,  6 Dec 2026 21:33:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C02CE606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0884606A335
+	for <linux-sunxi@lists.linux.dev>; Sun,  6 Dec 2026 21:45:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0884606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ti+FWGTx
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id C623E4E418E7;
-	Sun,  6 Dec 2026 21:33:16 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7C345601DE;
-	Sun,  6 Dec 2026 21:33:16 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id ACEF111EA1A86;
-	Sun, 06 Dec 2026 22:33:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796592795; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=LtL5BByDScshuZ1WSKHQvvfP6rWfUGRj/zQEBt0vmE0=;
-	b=ti+FWGTxHK43RY8UENj92ANflbaQEauPyB437G9aIc0xvuswaJwqR3M/Cds58lyZThUNjc
-	i5L96Qtal2+8TFbcxqG0uNrIHIXrYLQlp22Rur2RGyx3TfwCQYHQH92zZ3M/Efhly/LMcE
-	eofuwDp9wlc9JbfhRyMknrA61a8iagAN5JULb2tMzyrEoZR85o3Z84WLAAQYFhz+IIif9C
-	bsqEQHwHsgUwLecMqr3R0gV7TXlQ+XcxSFnEcpRq9hqtI8XHZNHAbhkOCFa5sHtnFC04Lk
-	YXA6UenxEEKtXG9iKlaNK62Q7Im+bMH9qXyALBw8tZyerrdvJnHMModv5U6sLA==
-Message-ID: <1eecfe24-5778-408d-b8c6-54d5e53e3a4f@bootlin.com>
-Date: Sun, 6 Dec 2026 22:33:06 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zlHXnw5g
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-387506f230eso91806eec.1
+        for <linux-sunxi@lists.linux.dev>; Sun, 06 Dec 2026 13:45:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796593514; x=1797198314; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IhoIkqZT76vDpGg0nGCus6SNLfkwxeoAWqShK0q9Bu0=;
+        b=zlHXnw5gQ6mw6xlUpnpgN9IlLbFA5OufttGheG2eRNCKfNBdvWua/mcNwzBRRBLJSy
+         gFC3nnb2KKwvpGoHMGIJJLGUJEuYW+EMmjkhR5oxgkbEBQBUJYmriOOcyFgkrRbWVKwj
+         8nXktT6ejitubxIUGK4EkFBGbvtwKz6wSrIwPf8wZOMZR+9/Fz4SythQukCKg+lMNXVc
+         taiZHWMhSrHzpRRyYuK+S/w52K1IO6q29i2oPkWatA/o1Lx5EKlfJuT9cuCZ1wUnmOG8
+         honuUimzx04H/L3ruGA6eFST805qNDnXw1WrENXTdOVDh/1q9CbfehdQxSzgCnhP40Hj
+         HKDg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796593514; x=1797198314;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IhoIkqZT76vDpGg0nGCus6SNLfkwxeoAWqShK0q9Bu0=;
+        b=X/xXPy4a+yfEhvuVMs6XaemFnuX1TviRYXg+sBy02qKyxw+dGZpng80LwGsfY+x1Ez
+         CtO9DjRXEHXNyIDQI6VmCWWNZxoBiAg3jPe19chPwAkiZObZYWIbQui52psI5m/4zxdM
+         H6IoXu01L7jEY64O0zzKV1PQJ3g87hdkxSWLesMaOrC1g4FGQ1u6ZAigMpQU+yDOiT0s
+         Wb7G/4vi3t3e9x1cydBluOTKdUtf3w1ivFfDc/k60LQRUfhZOXL0Tb5xfnDVoprAUfDr
+         NyJRi/4q88qGplJbDyARDryqGbAf/y58AD5ZapoajeEbzBWvzGxZoINPbQ2g/UXM7nmV
+         FQ2Q==
+X-Forwarded-Encrypted: i=1; AL+hErGsr9eox3mj/r+mJLPp+XKuqo7/s8T9a1WNPAtZibbYWcEym7PV2rCdiVjJ9wW27747FqTZepCV0C+P5Q==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/3FcSLkjKIhq0DML/ToBKH5GP60UFcIjaEcsFEZWLKm1eyhsKB
+	wDVD4j5b7FjmnNQvr0xmwRocqX93nvix+aDovJdG1GjlMqaddEg4uXxr
+X-Gm-Gg: AZFdTZdKMG3S3dHhGLp26t7r5ngl8V2RMW/vYF0jWAJPBSvE3JAk26JOs6mz+oHR7qh
+	TuFPljT1+wJfSUGK8WeMDFEUm0i8nG2lvyFau3KUKjFWMcXkksG+cCYmIUIafe9oYmCnyx9TDNP
+	IiRtxiQeAKjrnfGy87ts45va/GL28wSe7XrtHwc9VFdNYAlRJEnHGFoWrqQ65jslBeWpF0XWoF6
+	UYnYiBip6KkTjKTmYfiIDG7rYF+wayNS8Aflmbbu5Of2GrKOSoaj7NSnjroS6UKorTq4aLDz0vW
+	cCf/zUSroYeD/vxqwYYjmrOXo+1jUeCDT0PwlEp3L6L2+ShLaU3Ska5Ttc7ut+UHF1sB7mKofj9
+	H4v4DGu/HiLBKeBz4HtEScdFXQhEl3HO5V9JpUQtakZtWcDeHJklIcjLGZZWMNWPGV2Za0ebOfa
+	ka/YHoIOv1E6cNZKCKXjf+39mji6ALuJVprB6NO9es71ohnK4QltLbcYVZJKxo33qYm0yuqQE+G
+	St8kD/TgEPRRzX052K+j0PqYwIl8nBPTaHljFdMqqGf7rSnuWo/fIMvWFllSpIWfZjSa0gmkCSw
+	/XepUyICpjVfVI6pTnIfhu0HgqwHgEVfpi+/KSjzS5/CXDa8fi8p+D6MS5iGcBLCf9EDnm9IpVR
+	eRIh9L41y2DWm8h941+ROArYNvaGD/L2l4kG6aQ6H8qWYoWvScQUDev0+2IVBjTpy3iGRK8kZTZ
+	eAvaVVPTI+QwwSy38gOMM=
+X-Received: by 2002:a05:7301:9c90:b0:386:9ff1:7f7d with SMTP id 5a478bee46e88-387520914dfmr12409336eec.4.1796593513481;
+        Sun, 06 Dec 2026 13:45:13 -0800 (PST)
+Received: from ethan-latitude5420.. (host-127-24.cafrjco.fresno.ca.us.clients.pavlovmedia.net. [68.180.127.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd32sm33048672eec.9.2026.12.06.13.45.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 06 Dec 2026 13:45:13 -0800 (PST)
+From: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+To: linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev
+Cc: Ethan Nelson-Moore <enelsonmoore@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Subject: [PATCH] pinctrl: sunxi: replace GPLv2 license headers with SPDX-License-Identifier
+Date: Sun,  6 Dec 2026 13:45:04 -0800
+Message-ID: <20261206214510.210859-1-enelsonmoore@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -62,69 +101,426 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: stmmac: service DMA channel status from the MAC
- IRQ in multi-MSI mode
-To: =?UTF-8?Q?Paulo_Jos=C3=A9_Rolim_Braga_Filho?= <paulojjj@gmail.com>,
- netdev@vger.kernel.org
-Cc: Russell King <linux@armlinux.org.uk>, Andrew Lunn
- <andrew+netdev@lunn.ch>, "David S . Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin
- <mcoquelin.stm32@gmail.com>, Alexandre Torgue
- <alexandre.torgue@foss.st.com>, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-sunxi@lists.linux.dev
-References: <20261206201447.29596-1-paulojjj@gmail.com>
-Content-Language: en-US
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-In-Reply-To: <20261206201447.29596-1-paulojjj@gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Paulo,
+Many files in drivers/pinctrl/sunxi contain GPLv2 boilerplate text in
+their header comments. Replace this text with SPDX-License-Identifier
+comments.
 
-On 12/6/26 21:14, Paulo José Rolim Braga Filho wrote:
-> In multi-MSI mode (DMA_BUS_MODE INTM mode 1) the normal RX/TX completion
-> events are signalled on the per-channel interrupts, but abnormal DMA
-> channel events can be signalled on the common MAC interrupt. This was
-> measured here for RBU; the other abnormal events (RPS, FBE, ...) are
-> expected to use the same line. stmmac_mac_interrupt() only handles the
-> common MAC events: it neither reads nor clears the DMA channel status, and
-> it always returns IRQ_HANDLED. Once such an event is raised, the
-> level-triggered MAC interrupt therefore stays asserted and the CPU taking
-> it is stuck in an endless interrupt storm.
-> 
-> Commit 1b9707e6f1a9 ("net: stmmac: enable RPS and RBU interrupts") made
-> this easy to hit, as RBU is raised whenever the RX ring runs dry. On the
-> Allwinner A733 (GMAC210, Radxa Cubie A7A) a bidirectional iperf3 test hangs
-> the board within about a minute: right before the hang the eth0:mac count
-> jumps from 0 to over 118000 in about 1.4 s while the channel 0 status
-> reads 0x44c5 (AIS and RBU set).
-> 
-> Service the DMA channel status from the MAC interrupt handler too, as the
-> shared interrupt handler does. With this change the same test runs for
-> 600 s at 912/673 Mbit/s; eth0:mac fires 718 times, matching the
-> rx_buf_unav_irq counter, about one per second.
-> 
-> Fixes: 1b9707e6f1a9 ("net: stmmac: enable RPS and RBU interrupts")
-> Signed-off-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
-> Assisted-by: Claude:claude-opus-5-5 [Claude Code]
-> ---
-> Tested only on the Allwinner A733 (dwmac-sun55i, GMAC210). The change
-> also affects the other users of STMMAC_FLAG_MULTI_MSI_EN (dwmac-intel,
-> dwmac-s32, dwmac-loongson, dwmac-motorcomm); testing on that hardware
-> would be welcome.
+These changes were largely scripted.
 
-I'm not sure what kernel you're basing this on, but this should already be
-fixed on the net tree :
+Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+---
+ drivers/pinctrl/sunxi/pinctrl-sun4i-a10.c     | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sun50i-a64-r.c  | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sun50i-a64.c    | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sun50i-h5.c     | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sun5i.c         | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sun6i-a31-r.c   | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sun6i-a31.c     | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sun8i-a23-r.c   | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sun8i-a23.c     | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sun8i-a33.c     | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sun8i-a83t-r.c  | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sun8i-a83t.c    | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sun8i-h3-r.c    | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sun8i-h3.c      | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sun8i-v3s.c     | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sun9i-a80-r.c   | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sun9i-a80.c     | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-suniv-f1c100s.c | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sunxi.c         | 5 +----
+ drivers/pinctrl/sunxi/pinctrl-sunxi.h         | 5 +----
+ 20 files changed, 20 insertions(+), 80 deletions(-)
 
-https://lore.kernel.org/netdev/20261113103236.2184751-1-maxime.chevallier@bootlin.com/
-
-Can you give this a try, see if it solves your problem ?
-
-Thanks,
-
-Maxime
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun4i-a10.c b/drivers/pinctrl/sunxi/pinctrl-sun4i-a10.c
+index b2e82bf927b3..8114f44bb3e3 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun4i-a10.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun4i-a10.c
+@@ -1,13 +1,10 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner A10 SoCs pinctrl driver.
+  *
+  * Copyright (C) 2014 Maxime Ripard
+  *
+  * Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/init.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun50i-a64-r.c b/drivers/pinctrl/sunxi/pinctrl-sun50i-a64-r.c
+index 8693cd4877e1..32848e533447 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun50i-a64-r.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun50i-a64-r.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner A64 SoCs special pins pinctrl driver.
+  *
+@@ -14,10 +15,6 @@
+  *
+  * Copyright (C) 2014 Maxime Ripard
+  * Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/of.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun50i-a64.c b/drivers/pinctrl/sunxi/pinctrl-sun50i-a64.c
+index 1c23ce9df52f..052f7036f9d2 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun50i-a64.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun50i-a64.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner A64 SoCs pinctrl driver.
+  *
+@@ -6,10 +7,6 @@
+  *
+  * Based on pinctrl-sun7i-a20.c, which is:
+  * Copyright (C) 2014 Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/module.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun50i-h5.c b/drivers/pinctrl/sunxi/pinctrl-sun50i-h5.c
+index 669793c6578e..fbf108657331 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun50i-h5.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun50i-h5.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner H5 SoC pinctrl driver.
+  *
+@@ -9,10 +10,6 @@
+  * Based on pinctrl-sun8i-a23.c, which is:
+  * Copyright (C) 2014 Chen-Yu Tsai <wens@csie.org>
+  * Copyright (C) 2014 Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/module.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun5i.c b/drivers/pinctrl/sunxi/pinctrl-sun5i.c
+index 6eef314c9377..beba9d589d3e 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun5i.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun5i.c
+@@ -1,12 +1,9 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner sun5i SoCs pinctrl driver.
+  *
+  * Copyright (C) 2014-2016 Maxime Ripard <maxime.ripard@free-electrons.com>
+  * Copyright (C) 2016 Mylene Josserand <mylene.josserand@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/init.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun6i-a31-r.c b/drivers/pinctrl/sunxi/pinctrl-sun6i-a31-r.c
+index c983243cd6fb..992c9139dbe5 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun6i-a31-r.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun6i-a31-r.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner A31 SoCs special pins pinctrl driver.
+  *
+@@ -6,10 +7,6 @@
+  *
+  * Copyright (C) 2014 Maxime Ripard
+  * Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/init.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun6i-a31.c b/drivers/pinctrl/sunxi/pinctrl-sun6i-a31.c
+index 8d8c92ce41cf..cf97ba8f054d 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun6i-a31.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun6i-a31.c
+@@ -1,13 +1,10 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner A31 SoCs pinctrl driver.
+  *
+  * Copyright (C) 2014 Maxime Ripard
+  *
+  * Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/init.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun8i-a23-r.c b/drivers/pinctrl/sunxi/pinctrl-sun8i-a23-r.c
+index de00d3ef5e82..5c5a863c6a6f 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun8i-a23-r.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun8i-a23-r.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner A23 SoCs special pins pinctrl driver.
+  *
+@@ -9,10 +10,6 @@
+  *
+  * Copyright (C) 2014 Maxime Ripard
+  * Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/init.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun8i-a23.c b/drivers/pinctrl/sunxi/pinctrl-sun8i-a23.c
+index f6b01a8a8977..a40f1dc3fefa 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun8i-a23.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun8i-a23.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner A23 SoCs pinctrl driver.
+  *
+@@ -8,10 +9,6 @@
+  * Copyright (C) 2014 Maxime Ripard
+  *
+  * Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/init.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun8i-a33.c b/drivers/pinctrl/sunxi/pinctrl-sun8i-a33.c
+index f48f3e8cbe87..3f1abbb3b440 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun8i-a33.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun8i-a33.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner a33 SoCs pinctrl driver.
+  *
+@@ -6,10 +7,6 @@
+  * Based on pinctrl-sun8i-a23.c, which is:
+  * Copyright (C) 2014 Chen-Yu Tsai <wens@csie.org>
+  * Copyright (C) 2014 Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/init.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun8i-a83t-r.c b/drivers/pinctrl/sunxi/pinctrl-sun8i-a83t-r.c
+index c6a3ab3461ac..042dfc88b3a5 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun8i-a83t-r.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun8i-a83t-r.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner A83T SoCs special pins pinctrl driver.
+  *
+@@ -17,10 +18,6 @@
+  *
+  * Copyright (C) 2014 Maxime Ripard
+  * Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/of.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun8i-a83t.c b/drivers/pinctrl/sunxi/pinctrl-sun8i-a83t.c
+index fd1c65c0180c..c847683fd4a6 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun8i-a83t.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun8i-a83t.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner a83t SoCs pinctrl driver.
+  *
+@@ -6,10 +7,6 @@
+  * Based on pinctrl-sun8i-a23.c, which is:
+  * Copyright (C) 2014 Chen-Yu Tsai <wens@csie.org>
+  * Copyright (C) 2014 Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/init.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun8i-h3-r.c b/drivers/pinctrl/sunxi/pinctrl-sun8i-h3-r.c
+index 45e1531697fb..59a5c2828972 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun8i-h3-r.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun8i-h3-r.c
+@@ -1,11 +1,8 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner H3 SoCs pinctrl driver.
+  *
+  * Copyright (C) 2016 Krzysztof Adamski <k@japko.eu>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/module.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun8i-h3.c b/drivers/pinctrl/sunxi/pinctrl-sun8i-h3.c
+index 1c0823d50250..491ad81af787 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun8i-h3.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun8i-h3.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner H3 SoCs pinctrl driver.
+  *
+@@ -6,10 +7,6 @@
+  * Based on pinctrl-sun8i-a23.c, which is:
+  * Copyright (C) 2014 Chen-Yu Tsai <wens@csie.org>
+  * Copyright (C) 2014 Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/module.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun8i-v3s.c b/drivers/pinctrl/sunxi/pinctrl-sun8i-v3s.c
+index 2e3bd36a4410..f7fd9ad08590 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun8i-v3s.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun8i-v3s.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner V3/V3s SoCs pinctrl driver.
+  *
+@@ -9,10 +10,6 @@
+  * Based on pinctrl-sun8i-a23.c, which is:
+  * Copyright (C) 2014 Chen-Yu Tsai <wens@csie.org>
+  * Copyright (C) 2014 Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/module.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun9i-a80-r.c b/drivers/pinctrl/sunxi/pinctrl-sun9i-a80-r.c
+index 5b4822f77d2a..b071e88d6f89 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun9i-a80-r.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun9i-a80-r.c
+@@ -1,12 +1,9 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner A80 SoCs special pins pinctrl driver.
+  *
+  * Copyright (C) 2014 Maxime Ripard
+  * Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/init.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sun9i-a80.c b/drivers/pinctrl/sunxi/pinctrl-sun9i-a80.c
+index 61137c7f09b6..9a18556ef268 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sun9i-a80.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sun9i-a80.c
+@@ -1,13 +1,10 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner A80 SoCs pinctrl driver.
+  *
+  * Copyright (C) 2014 Maxime Ripard
+  *
+  * Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/init.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-suniv-f1c100s.c b/drivers/pinctrl/sunxi/pinctrl-suniv-f1c100s.c
+index bfc39cc3b3e3..16b6d8a107c9 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-suniv-f1c100s.c
++++ b/drivers/pinctrl/sunxi/pinctrl-suniv-f1c100s.c
+@@ -1,3 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner new F-series F1C100s SoC (suniv) pinctrl driver.
+  *
+@@ -16,10 +17,6 @@
+  * Copyright (C) 2014 Maxime Ripard
+  *
+  * Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/module.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+index bf4ec4665e2b..e88ef1a18ba0 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
++++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+@@ -1,13 +1,10 @@
++// SPDX-License-Identifier: GPL-2.0-only
+ /*
+  * Allwinner A1X SoCs pinctrl driver.
+  *
+  * Copyright (C) 2012 Maxime Ripard
+  *
+  * Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #include <linux/clk.h>
+diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.h b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+index 7c2f29e75519..1bacad8e7d98 100644
+--- a/drivers/pinctrl/sunxi/pinctrl-sunxi.h
++++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+@@ -1,13 +1,10 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
+ /*
+  * Allwinner A1X SoCs pinctrl driver.
+  *
+  * Copyright (C) 2012 Maxime Ripard
+  *
+  * Maxime Ripard <maxime.ripard@free-electrons.com>
+- *
+- * This file is licensed under the terms of the GNU General Public
+- * License version 2.  This program is licensed "as is" without any
+- * warranty of any kind, whether express or implied.
+  */
+ 
+ #ifndef __PINCTRL_SUNXI_H
+-- 
+2.43.0
 
