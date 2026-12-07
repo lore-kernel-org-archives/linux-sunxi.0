@@ -1,68 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796681612;
-	b=Cm4t3OzM9x6Gx2lP7T8PYjxRwWKyQoCGzoXdJ5HYA6y0TxB+ciLTbrYA/swfG1E3tGrW
-	 KrgW1ZO5S3R79kch2yvVYzAEL86ykLHVu6U4RxdAZWUP86nLjQhbTZqi8+tWOvLIjEk8j
-	 1rBSTjF4MPbi9JFDpycUhCAPL9R3KvTc2koWGRt/Pmw2f3kdlIo37aoTfs6MU6XrZWBGw
-	 pMxwIHrM5RN/gpCbzhHGWUqcyRbMJ4oP7U6i8JjopHvlAp9vHH8tBDRW7OVpNGCrjUE89
-	 ALTAa1UZcKa5N8m8i3eGFDSKepPAH4nf+lSuDljOwIgYfmftecNmIj1gGNx3XTMpf/w==
+	t=1796683052;
+	b=SmsBzWkPsNGeLr5kIIDqOvhGx57hhwsACW95Ip0UnBLtvwYSmz9yZoIi71+BcZ7rnPNr
+	 eGlvftXnrL/Wc9sQUtYAKyVMjI0cgspcSLqR7o15b0SHRY1NGheNvYDnMI8hknLAvQaH9
+	 MVw1OPaxSQHtEGGwu47j4HOqWL91DLYgv2B6gKgQbF3KPG1mHlQXWBHNxXZxA7NzV6FxV
+	 Kdbkt+g44HAMcraQ5vcbah0001cIJDBmOrefetofREKyxSj67sQtJeTSEWNhjcG6LCd0G
+	 gYeekflqRIw0RlB9AWHemBkiABg/GptUrKK3XTjRBJLZ5VGYLkW5rwpsT0/qGH+hpXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796681612;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796683052;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7nuB+PSvRyWfQjWWmEKaKj8RUcx072Tnp4PeTsMookM=;
-	b=pZ4piHStmIVUnV2xGwfw9emFKMdRtwcZEkqRTc9AGJaxoWb22dU4ejewzMIrGdc7jt81
-	 Cd4tBdDT30XLbkn8n8mi12P+FiEUvGOEAarR7ChYQD4J1Lo3I0DHo846V5KtFJmgLlQVw
-	 zGOKNDPDkQ3p6lT/P+23WSbczvNUt/pBxcaJnlyxhyga7D9UOz1uP4XQ42+oV41VJdlIT
-	 E6x0p48oUeWgNu1wXNpwuLxud/VP3VSGT1SQKM2AebExHORE3zBVusyOJLol7+T8V5wGT
-	 k0oKOxwoJueP4YymZRTleS0UbW49xqx3Xez8i7Rfp2MQuVG7zdshsJDjkqPlcFfZcEA==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=1yPGqAw1NPOGdYo5WnocIb873JCIP3n2FzWQu4QM2vQ=;
+	b=mOttm9VIdD4NQZFgohaeWpLiKzB1d+hqFv3hAWab6G+oKEKS6/xef6pW1i2lbKxLLI5k
+	 p1+i2JCUfiVBI8+T58oZzxEWlxsakx9Vb8XVAWTKXatqhKA2uhJJuLP85oXUrzOFHLUxN
+	 Z71FL3nUWV71egp2WByAzUuHUXKbfKW3r7x2npkuBATtvWKRih+h+AOISRrg1WZFb1cLA
+	 qfocNlrzljpNqVAc/urQJuoWkyyZ6XIyJObfx3XPNZIlDHdz+QJNagPJeCWeDMlKB/fsu
+	 rp/yxwEJDLZB8fdB4z6UQC67Q/yobTEnJ14EzbPontg+i2J9SVn8+m2usIcfrfg4K8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ckyr0iHF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYaoztxo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E6A6606A334;
-	Mon,  7 Dec 2026 22:13:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF01D606A32F;
+	Mon,  7 Dec 2026 22:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ckyr0iHF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D305B1F00A06;
-	Mon,  7 Dec 2026 22:13:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYaoztxo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 134D21F00936;
+	Mon,  7 Dec 2026 22:37:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796681612;
-	bh=7nuB+PSvRyWfQjWWmEKaKj8RUcx072Tnp4PeTsMookM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=ckyr0iHFPQKfKSo8rlqDeay1tqrzyqXTMv6SctVWIUNCswEWM3CbQEE78RCV5wQ7z
-	 0DT30Pp+LrZp14SPuM8NXTTgPQrwTjURAO0HkLXNJIiyspbnROrOTLrhqnqjFW0OCt
-	 bU/Qo8WtVgrp+QjPVmszaxH4lM/knTDmoteRF1/XweTpnNyc0DGmlmZpwIbaVGH9f1
-	 BITbQQViYZq3U8o+IhATkIly64P+9WAQMe8x6i3nhqIby/xFc6VQbxHbD2h2EHoUez
-	 GSEDew2ifL1ru3wQPg2Uozbx7OWlBjLwiBjDBo7uSIngZomUIONxl+I7f43VQzclEl
-	 t6HvCO+f961tw==
-Date: Mon, 7 Dec 2026 16:13:30 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Rob Herring <robh@kernel.org>
-Cc: Alastair D'Silva <alastair@d-silva.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>, Vinod Koul <vkoul@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
+	s=k20260515; t=1796683052;
+	bh=1yPGqAw1NPOGdYo5WnocIb873JCIP3n2FzWQu4QM2vQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CYaoztxocVX12xR/GD8nIHMLIwURC3cao0OPRuJ7x92IVUS3WJMwlwnYebo0fy7AU
+	 CaN01EFWnusfjpcFCMRIGNSMTyVrjf62zOrytqIFMfwGI/8PaUGdzH/XEr+YDAkwUT
+	 SwD/smsV3tmHD4EW8fY2IfAK0a7MBLsOY5OPYTJKf4ICTQxZdvtL/7SAahAfQ5MxIF
+	 lOsQHLerQuwv1ZotatmOhsiObTrHRiEpwONqWZDgQjM0YUBGa0m+mDt2hspRNDtdjz
+	 gc7y14IgPP5250MMSM/0dM0YGOFDqa8/W3yx0Rx5oU3OYWBlG+Zp9W+UG8HduB//2g
+	 Vhv5OVeMdjP3A==
+Date: Mon, 7 Dec 2026 16:37:30 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Mikhail Kalashnikov <iuncuim@gmail.com>
+Cc: linux-pm@vger.kernel.org, Andre Przywara <andre.przywara@arm.com>,
+	linux-sunxi@lists.linux.dev, Vasily Khoruzhick <anarsoul@gmail.com>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, Lee Jones <lee@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>, devicetree@vger.kernel.org,
+	Lukasz Luba <lukasz.luba@arm.com>,
 	Philipp Zabel <p.zabel@pengutronix.de>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	devicetree@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-phy@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/9] dt-bindings: PCI: allwinner,sun60i-a733-pcie: Add
- binding
-Message-ID: <20261207221330.GA1461221@bhelgaas>
+	Juan Manuel =?iso-8859-1?Q?L=F3pez?= Carrillo <juanmanuellopezcarrillo@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Zhang Rui <rui.zhang@intel.com>, Conor Dooley <conor+dt@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	linux-kernel@vger.kernel.org, Yangtao Li <tiny.windzz@gmail.com>,
+	Chen-Yu Tsai <wens@kernel.org>
+Subject: Re: [PATCH v7 1/5] dt-bindings: thermal: sun8i: Add A523 THS0/1
+ controllers
+Message-ID: <179668304957.3546916.8459088302451954835.robh@kernel.org>
+References: <cover.1796378254.git.iuncuim@gmail.com>
+ <05f62012c04954682f3090459e680de14e6eea37.1796378254.git.iuncuim@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -74,33 +72,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207212820.GA3369152-robh@kernel.org>
+In-Reply-To: <05f62012c04954682f3090459e680de14e6eea37.1796378254.git.iuncuim@gmail.com>
 
-On Mon, Dec 07, 2026 at 03:28:20PM -0600, Rob Herring wrote:
-> On Mon, Nov 30, 2026 at 02:18:16PM -0600, Bjorn Helgaas wrote:
-> > On Mon, Nov 30, 2026 at 04:24:44PM +1100, Alastair D'Silva wrote:
-> > > Add Devicetree binding for the Allwinner A733 (sun60i) DesignWare PCIe
-> > > Root Complex controller.
-> > 
-> > Please structure in a way that allows multiple Root Ports per
-> > controller.  Even if no current devices will have multiple RPs, future
-> > ones might, and it's helpful to use a similar structure across
-> > drivers.  See
-> > https://lore.kernel.org/linux-pci/20250625221653.GA1590146@bhelgaas/
-> > for examples.
+
+On Fri, 04 Dec 2026 18:43:02 +0800, Mikhail Kalashnikov wrote:
+> The A523 has two thermal controllers built from the same register block,
+> but they are wired differently and are not interchangeable in the device
+> tree, so they need separate compatibles:
 > 
-> I agree, but the only thing I see in this that should be moved is 
-> 'vpcie3v3-supply' being a somewhat standard PCI slot signal. 'phys' 
-> might be, but really we don't know for controller specific things 
-> what could be per RP until we have more than one RP. If there is more 
-> than 1 in the future, then that's going to be a new compatible and 
-> binding anyways.
+>   * THS0 has a single sensor (DRAM) and is addressed without a sensor
+>     index, i.e. #thermal-sensor-cells = <0>. It uses CLK_GPADC0 and its
+>     own interrupt.
+>   * THS1 has four sensors (big CPU cluster, little CPU cluster, GPU and
+>     NPU) that are addressed by index, i.e. #thermal-sensor-cells = <1>.
+>     It uses CLK_GPADC1 and its own interrupt.
+> 
+> A single compatible cannot describe both: #thermal-sensor-cells differs
+> between them, and the driver also needs the sensor count to tell which
+> calibration fields in the eFuse belong to which controller.
+> 
+> Both controllers share the bus clock and the reset line, and both take
+> their calibration data from the same two nvmem cells.
+> 
+> The calibration data for both thermal controllers (THS0, THS1) is split
+> across two nvmem cells at different offsets, requiring the two cells
+> to be read and merged. To maintain backward compatibility, the name of
+> the old cell remains "calibration" and the new cell is named
+> "calibration-second-part".
+> 
+> Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
+> Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
+> ---
+>  .../thermal/allwinner,sun8i-a83t-ths.yaml     | 34 +++++++++++++++++--
+>  1 file changed, 31 insertions(+), 3 deletions(-)
+> 
 
-Thanks Rob, I'm not DT-literate enough to really opine here so I meant
-more of a heads-up than anything.  I do see things like
-max-link-speed and num-lanes that seem RP-specific.  A new compatible
-solves the issue, but doesn't it still lead to have two separate paths
-in the driver, i.e., one that looks in the RC stanza and another
-that looks in the RP stanza?
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-Bjorn
