@@ -1,56 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796666695;
-	b=qYhnzjqyydKe3eb7rNB6LWc0P8L1JGYQ70kytTa6a092oJkZt3xYpBjUikgQHu5TZhHH
-	 22oY7jhNWaz2BPA/7XsPRM96jkIZxuHHr0YgOAT62he0zmkBbxWC11ACgmosyV8298Sjk
-	 BIxc8/dbbcTO+yIXYUxQ/y6Btv+ULQ/hq5R/f6nHFw5Ur8C/arhY3HhQECTSaA+32QiAT
-	 kaMQNuiYJgcJd4PuN7NPiIEHfZK7YjM51POC9dQoyn0UHgVHvpnVHK1zgvk6vIWJg+kSh
-	 VEeSts5CoknHsgBmpiZw9KyMEpBFt9eWjLJrdp06nw0MgmyZb68dqCk/8KuB5X0GTBA==
+	t=1796669043;
+	b=DBpIQxL/N2RziybayAwG0lo3KhN7XFRB1gEPl6FEYpyzxqpF4mYSubvBHiUxVR3YptvI
+	 D2nZPnD56rzGZx64YJthk4SX16ln93j1zzHRAyr/5i+zH6muBckAZjOTQwljnWPxllIx6
+	 b3xiGjmSNaZfGzPYPntjJrIVrlfWmxdKAoS3DY30BHc6OqPtAuXaZs9wuIGQ6FQuUIMwt
+	 pY4qLyPdlM4NGJtRY/ZWJuhmo6uKcyuKhJvS3fFODCTGngi6edEq/FHRQnpx5IgKOHZRF
+	 LLIiiRgvk+ucUxFUEnGnewmYJNJRTF9Mhlxw+CLHESKnzz1oOXekwCIGiA/h5kJQdtA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796666695;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=fjwk+hFS+5fqK2EMF3PjXsWsVcxXpf+ShI4YXYBck2o=;
-	b=qG/7zhZaruFv/ojGAEps/Sh68Osej/oBOcZyDjzqUG+9KokhadpLGj5Ng0Bcabp3liQi
-	 TSe4CVLXWl9wlBNqYqVAhYB6J33+v5FS6Hud4/fTL82qpXzbzS6gPEMbxhbIFAKQtCH9I
-	 pN6zGvoIS5enr41BmTS2vSqjAZkgVwB5adSiajk1OYGh2iXytilgNo2otkpv2NOhOexVZ
-	 KWCvwb57VD3xF1pcQvaZu0y5Awzp7oYkbeR98MoxjoGrSmQ74MtkXih5XPUaCbBF0IFj0
-	 GHeZhpqsMv+1ztB15ulpjsU22tN1Eml7zPhblgcAdp7YwQT/fssBuoCR73CMZUcVwEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796669043;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=O94RmvE5qteLGiTRa57QgrU7niDxr/pttDjOtTb6Ok8=;
+	b=LsDLMerX+iNlmJesZ2r6Nzr22Qz53UzA7n2x6YJ9v/U7/7FYq5nOtxby5vpNaS9Wgd79
+	 v4WS09mbt3FylDotdTzJtcCjEaokJguX2bvonsJ8fdfdXL9Ezyoq/V0tcg+a48i2QLfef
+	 fJL8v8vSsMkY++Epg5NpkP83OU8Msx2G+BvK4jBXTs9hqpb9hCHlne+YK6oy8qft5Nubn
+	 P+3Ac0KGW2SSwVAMeBiiTHu63tzHrsiyXkh7gliqzK8GhvDcrAgqicHtGcKuC+/XnIYlf
+	 cVZWX6oaG9ojdby9ZAI6raEeacs5yehhGroGucje9Xi/B2JdT0NQtWteRapsFFLumQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B48tIaam;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUibchSt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5080606A687;
-	Mon,  7 Dec 2026 18:04:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D6DD606A31D;
+	Mon,  7 Dec 2026 18:44:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B48tIaam
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60ED81F00A14;
-	Mon,  7 Dec 2026 18:04:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CUibchSt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B04781F00936;
+	Mon,  7 Dec 2026 18:44:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796666695;
-	bh=fjwk+hFS+5fqK2EMF3PjXsWsVcxXpf+ShI4YXYBck2o=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=B48tIaam+acuFp3Rdt+XdKF/rd4de7DqaPOnF0FZfTyNDVGY1LrQ70lf8Ze2GNRjk
-	 D6iQUADsJC1UYQFAkBbIsfyo5vG4pUk4WWYkMzmg0CbZ4A+tG2qFg1S9l3LOrkbdNm
-	 TIy/GoiExbxwERY9u3jdNOV+FLUGbd88zfvMZuGVVqpYbPSPC7GX4tnCCu+XAqDRvd
-	 pBD3DkWndQOM3pGOJJhlhB7MSGXqN1KbTj54Zg8D/DE4Kf0/jZ31YULfZWt8AGuAtR
-	 DHkNa632MIKO5GgcE5mQmYvTatcwU4IsO6zShqddqL4yENzy3Hn9XQ+2R/nUMWXYIm
-	 +DIFAO3PD7ayA==
-From: Chen-Yu Tsai <wens@kernel.org>
-To: Zhu Jun <zhujun2@cmss.chinamobile.com>
-Cc: jernej.skrabec@gmail.com, samuel@sholland.org, 
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261112023126.118228-1-zhujun2@cmss.chinamobile.com>
-References: <20261112023126.118228-1-zhujun2@cmss.chinamobile.com>
-Subject: Re: [PATCH] soc: sunxi: sram: Release node references when claims
- fail
-Message-Id: <179666669414.1981733.12681055419071794887.b4-ty@kernel.org>
-Date: Tue, 08 Dec 2026 02:04:54 +0800
+	s=k20260515; t=1796669043;
+	bh=O94RmvE5qteLGiTRa57QgrU7niDxr/pttDjOtTb6Ok8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=CUibchStvff6j0/F79OXNN1Fu7f12del45Ykrw2kyCGUoCESTz+f/bIeVTbRocZxs
+	 4+e+KMCyswkZi0rguxI3DmOYoMMc4Jf4uBehKyC6ohvjzpUdiVswpVcihyxI7FOkF2
+	 usCntY2rfWuLO4dXmt6PpuNJQIt1cNPVCJF/qvvFKqVWN3N4nE+5HwxuR58v7GJdcB
+	 8KfE30aq6cXqAEmhXiiJRD4LlQ/Dq5crm8+Kxy4gkN/zkkj7PufIPUW1pMu+SxAWKD
+	 ymsMNjHG+QA17rYNlNT+oZVAhBLDTKIa6kBuIxmnh4rAF2RTBNaKKchp4aPRIGhm0Q
+	 bzOKGTwjl2ayw==
+Message-ID: <sashiko-outbox-254769@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 14/17] riscv: dts: allwinner: add the Allwinner V861
+ SoC
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Han Gao" <gaohan@iscas.ac.cn>
+Cc: linux-rtc@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, "Alexandre
+ Belloni" <alexandre.belloni@bootlin.com>
+In-Reply-To: <20261208-v861-v2-14-5f227d05c20a@iscas.ac.cn>
+References: <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
+ <20261208-v861-v2-14-5f227d05c20a@iscas.ac.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 18:44:02 +0000
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,28 +61,64 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.14.2
 
-On Thu, 12 Nov 2026 10:31:26 +0800, Zhu Jun wrote:
-> When claiming an SRAM region fails, sunxi_sram_claim() leaves the phandle
-> iteration before it can release the current node. The rollback loop also
-> parses each previously claimed region without releasing the returned
-> node reference.
-> 
-> Put the iterator's current node before rollback and release each node
-> after undoing its claim.
-> 
-> [...]
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] riscv: dts: deprecated non-generic node name osc24M-clk for
+  fixed-clock
+- [Low] riscv: dts: unused dt-bindings/reset/sun252i-v861-r-ccu.h header
+  include
+--
 
-Applied to sunxi/drivers-for-7.5 in sunxi, thanks!
+commit 77493f1d353727dc412298aef387ad740383862f
+Author: Han Gao <gaohan@iscas.ac.cn>
 
-[1/1] soc: sunxi: sram: Release node references when claims fail
-      https://git.kernel.org/sunxi/linux/c/0579c829dab1
+riscv: dts: allwinner: add the Allwinner V861 SoC
 
-Best regards,
--- 
-Chen-Yu Tsai <wens@kernel.org>
+This commit adds the devicetree include file for the Allwinner V861 SoC,
+describing its two C907 CPUs, interrupt controllers, timers, clocks, RTC,
+pin controllers, and UART0.
 
+> diff --git a/arch/riscv/boot/dts/allwinner/sun252i-v861.dtsi b/arch/riscv=
+/boot/dts/allwinner/sun252i-v861.dtsi
+> new file mode 100644
+> index 0000000000000..673ce77c62ad3
+> --- /dev/null
+> +++ b/arch/riscv/boot/dts/allwinner/sun252i-v861.dtsi
+> @@ -0,0 +1,295 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
+> +/* Copyright (c) 2026 Han Gao <gaohan@iscas.ac.cn> */
+> +
+> +#include <dt-bindings/clock/sun252i-v861-ccu.h>
+> +#include <dt-bindings/clock/sun252i-v861-r-ccu.h>
+> +#include <dt-bindings/clock/sun6i-rtc.h>
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +#include <dt-bindings/reset/sun252i-v861-ccu.h>
+> +#include <dt-bindings/reset/sun252i-v861-r-ccu.h>
+
+[Severity: Low]
+Is dt-bindings/reset/sun252i-v861-r-ccu.h used here?  None of its reset
+macros (RST_BUS_R_PPU or RST_BUS_R_RTC) are referenced in this file, so
+the include appears to be unused.
+
+[ ... ]
+
+> +	osc24M: osc24M-clk {
+> +		compatible =3D "fixed-clock";
+> +		#clock-cells =3D <0>;
+> +		clock-frequency =3D <24000000>;
+> +		clock-output-names =3D "osc24M";
+> +	};
+
+[Severity: Low]
+Should this node use a generic lowercase name such as clock-24m or
+clock-24000000 instead of osc24M-clk?
+
+Documentation/devicetree/bindings/clock/fixed-clock.yaml prefers
+clock-<freq> (matching ^clock-([0-9]+|[a-z0-9-]+)$) and marks arbitrary
+node names as deprecated.  Renaming the node preserves both the osc24M
+label and clock-output-names.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208-v861-v2-0-=
+5f227d05c20a@iscas.ac.cn?part=3D14
