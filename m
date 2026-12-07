@@ -1,64 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796658318;
-	b=il9aZk2X+pBEuHQO6LlO2BJ08vRnNNF3b+6M0rYnEWjpi6DgUX4yzzT+NQCeFHdo3USH
-	 /4oU0QmiVb3KRiu4720PFk9HyqI5HB8ABUUVLewNWsiflBJlmZ/cNh1HDuaH4aCqwsQwE
-	 v11W/geWj8i5bS2913Zx+EtvhwYo5Bd3wzfNd7EkKbdFaAiHbQgsx9WPxEpz5Dquf5MdF
-	 grACC5/b7bLp/q7XDnVggr0yRE37/uAQAX67lclBzqba9dzZnqMpXx+0OcQkefztqe9pF
-	 qCR/HB/4shdnTSeLim4cvvJGMvWTNaeMsMI/4MvK5luodkiVAKMempVadr0WyPh/uZw==
+	t=1796658727;
+	b=UMDX5LzlJ1ZYIxJL/QhNrDi9kcsRS8L5ycM2qJ4UtqRsVId1yjWSHw1yGQvT/9ce37wz
+	 w4v+nu/QRSqiYtc/zHFkVu/RXPaV0mWgyPVg45Hetfk0l3fBgsio7gVXa5Rsc+RnTskcw
+	 PKw4paWjZJB9Ah2Ui/z0lsnoHdvBOCy87kYiQ7CES9pJJEe5I3j4VtpXfRP4qr5MiEMZq
+	 +PREt3xltzHxN+chyribunvWacTNkvQpWf+kRLsO+bMBGtmqMStk/AEr4cbIkriOokfLk
+	 PcV70H2RPNgViu6e0Cr8BkcCa8dbKrYyjDxyCWiXpvFouARXpYZvXtY5We2bs1PzmuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796658318;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=w/gkgZRk4kFTfSqF3DURHGPOnj3r/57mlaVkNQMHXqA=;
-	b=ejvgovjNhccXdJR2d83FrgZohvD8/EjWJPOBkPdTOjERcPucfquizty/G8aiNStSmp30
-	 lF6jp4QnxHs82xYzNkZCQuSmF3gl1kZiDnSwq4PuPlKIPslhxCC1KQ9oJm9xer0Is0Gxx
-	 svWnjBAu6RG816K77+YbcfCuJWS6OSK3xNTjwxQ9RPv1QmxUEJfwjo0ga83veA/p7w8rg
-	 5ti8vJwm43fOsS8xPxQs0+mE+xHM5UUZY0XjcZlQEiCaG0dekiiIFfe18sfl0T50idDBd
-	 v5HnY/6q12ywHQIAjZ/Uy9qhmlzKM+naAqzCHiSxFHATWAOztrPK6BjsWzbXcl7FGBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796658727;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 References:X-Priority:X-GUID:X-Has-Attach:X-Mailer:Mime-Version:
+	 Message-ID:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=O22Cw8lXSGXlgdm3yMP3JNRdL5QTTtHn0pdojvhY4ro=;
+	b=deweBW+EWL8iDGa84UQ6/Zfl88o9NjVrnYeRPig13P1/Yi3hKZN7Z4YJIJdIo7WEJXlz
+	 MFIcKYI7BiJHKVTmqtbZotp4SnJv9XvOYTS1nkR2S8W2yygsyiFTzcz2XC4srcwkvT2X1
+	 zedsYzZQoplCJmVmWK43fEzyv3tx6AFzCQ5Bb1AeUs1nWax93MZyePjpMSJyojB7QMzsN
+	 o2lbZqvKLuSHfAfrmSjHIJMiZUsrO/tIsbCsM6WRdtRP2h886dX68J9AQL/OkT9sd5ky4
+	 lDTUuAg9ulDMRzZsuKWEO4ELwqtiPOi2aSh/lfy/V2krcBrGWGk9yaU3PXD/oVfkwOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJcMkBJ3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Vkx1gs8d;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC5CE606A326;
-	Mon,  7 Dec 2026 15:45:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B05A606A31D
+	for <linux-sunxi@lists.linux.dev>; Mon,  7 Dec 2026 15:52:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B05A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJcMkBJ3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F96D1F00936;
-	Mon,  7 Dec 2026 15:45:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796658318;
-	bh=w/gkgZRk4kFTfSqF3DURHGPOnj3r/57mlaVkNQMHXqA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SJcMkBJ3Hl++VriUXoEdm25qW6TL7/cNo/GwuSvkM4ZZSWDKWakx6wAagkI3+EDYO
-	 EreB91GMQjwmDXNtogdY+O9O0Jxd+pmyHPzoqO/GclSWtJmT+9dJqfoJ2jL8DXoLit
-	 ZWt5W7+S8gFZKDvPp6LnLFJm/D/lYBEMJRA7qyXW+xsaNFsd/jv36kcDx2CR87nOV1
-	 fJlTRG8SdH7Sd7ajim/f91J/8kioeAg0xpdYiSkbMiFJLHAYZbIOmZSXk0C9C+JLYf
-	 fQOA3O9sXRZ8o/nJeelAn54QnCspJvGTN8U6YCFsD+eKHoNU4Z5B3GCj/HLlaTvyhl
-	 NZo+o3I4gKsNA==
-Date: Mon, 7 Dec 2026 09:45:16 -0600
-From: Rob Herring <robh@kernel.org>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Ripard <mripard@kernel.org>
-Subject: Re: [PATCH 1/5] dt-bindings: net: allwinner,sun8i-a83t-emac: Add
- Allwinner A733 GMAC210
-Message-ID: <20261207154516.GA497239-robh@kernel.org>
-References: <20261125130613.4191841-1-alastair@d-silva.org>
- <20261125130613.4191841-2-alastair@d-silva.org>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Vkx1gs8d
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Mime-Version:Message-ID:
+	Content-Type; bh=O22Cw8lXSGXlgdm3yMP3JNRdL5QTTtHn0pdojvhY4ro=;
+	b=Vkx1gs8deuTCq2KS6eDkmMCLZL+7hs9pJkViGY4C5e1WE1XPtTESLPIoi1gfGD
+	QrNX021h5OIzBMgjW/UiEe9ZRyAwedzu+V3H+GmVnO5oihZ2ZaoG3Hs7nxVwveqy
+	kFt7SNbsMg1LxNgE13HhJiC9gLc/znuNgr1LLy1PiHNio=
+Received: from roberpc1 (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgBXdHYN1hZrELLwKQ--.20046S2;
+	Mon, 07 Dec 2026 23:51:41 +0800 (CST)
+Date: Mon, 7 Dec 2026 23:51:40 +0800
+From: "roberhu001@163.com" <roberhu001@163.com>
+To: "Krzysztof Kozlowski" <krzk@kernel.org>
+Cc: wens <wens@kernel.org>, 
+	jernej.skrabec <jernej.skrabec@gmail.com>, 
+	samuel <samuel@sholland.org>, 
+	robh <robh@kernel.org>, 
+	krzk+dt <krzk+dt@kernel.org>, 
+	conor+dt <conor+dt@kernel.org>, 
+	devicetree <devicetree@vger.kernel.org>, 
+	linux-arm-kernel <linux-arm-kernel@lists.infradead.org>, 
+	linux-sunxi <linux-sunxi@lists.linux.dev>, 
+	linux-kernel <linux-kernel@vger.kernel.org>, 
+	"Krzysztof Kozlowski" <krzk@kernel.org>
+Subject: Re: Re: [PATCH v3 1/2] dt-bindings: arm: sunxi: Add AiLian MR-DHV3 board
+References: <20261206024158.31959-1-roberhu001@163.com>, 
+	<20261206024746.6838-1-roberhu001@163.com>, 
+	<179661770935.531324.15521577899827993978.b4-reply@b4>
+X-Priority: 3
+X-GUID: 9806454F-E3C5-4218-8961-254E4303E41F
+X-Has-Attach: no
+X-Mailer: Foxmail 7.2.25.600[cn]
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -67,35 +73,64 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125130613.4191841-2-alastair@d-silva.org>
+Mime-Version: 1.0
+Message-ID: <202612072351403950840@163.com>
+Content-Type: text/plain;
+	charset="UTF-8"
+Content-Transfer-Encoding: base64
+X-CM-TRANSID:PygvCgBXdHYN1hZrELLwKQ--.20046S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJr4kJFW8Kw47Zr1DKw4DArb_yoW5JrWfpF
+	Z3CFnrtFW8Zw13W397J3WxCr45Zw1kAa1akFWDWr97trsrCF1FqrnIkwn0kFyUAFWxuFWS
+	vF409w1rKr4UA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRdhL5UUUUU=
+X-CM-SenderInfo: purev2tkxqiii6rwjhhfrp/xtbC5w0ZtGsW1g09RwAA3b
 
-On Thu, Nov 26, 2026 at 12:06:09AM +1100, Alastair D'Silva wrote:
-> The Allwinner A733 SoC integrates a Synopsys DWMAC 5.20 (GMAC210)
-> controller. Unlike earlier Allwinner SoCs that configure GMAC in a
-> shared syscon, A733 places the GMAC0 glue registers in a dedicated MMIO
-> region, so model them as a second reg entry rather than inventing a
-> syscon node. A733 also omits a power-domain wrapper, adds a second
-> reset, a PTP reference clock, multi-queue/LPI interrupts, and uses
-> 5-bit MAC delay fields in 180 ps steps (0..5580 ps).
-> 
-> Document allwinner,sun60i-a733-gmac210 with snps,dwmac-5.20 fallback
-> and its schema constraints so A733 device trees validate cleanly.
-> 
-> Assisted-by: LLM
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> ---
->  .../net/allwinner,sun8i-a83t-emac.yaml        | 136 ++++++++++++++++--
->  1 file changed, 126 insertions(+), 10 deletions(-)
+SGkgS3J6eXN6dG9mLAoKVGhhbmtzIGZvciB0aGUgcmV2aWV3LgoKImFpbGlhbiIgaXMgU2hlbnpo
+ZW4gQWlsaWFuIFRlY2hub2xvZ3kgQ28uLCBMdGQuICjmt7HlnLPluILoib7pk77np5HmioDmnInp
+mZDlhazlj7gpLAphbiBPRE0vT0VNIGNvbXBhbnkgYmFzZWQgaW4gU2hlbnpoZW4sIENoaW5hLiBU
+aGUgTVItREhWMyBib2FyZCBpcyBvbmUgb2YKdGhlaXIgQWxsd2lubmVyIFYzcyBPRU0gZGVzaWdu
+czsgdGhlIFBDQiBzaWxrc2NyZWVuIGlzICJNUi1ESFYzX1YxLjAiLgoKSSB3aWxsIHVwZGF0ZSB0
+aGUgdmVuZG9yLXByZWZpeGVzLnlhbWwgZGVzY3JpcHRpb24gaW4gdGhlIG5leHQgcmV2aXNpb24K
+dG8gdXNlIHRoZSBmdWxsIGNvbXBhbnkgbmFtZSBzbyBpdCBpcyBlYXNpZXIgdG8gaWRlbnRpZnku
+CgpUaGFua3MsClp1bnlpIEh1CgoKwqAKCgoKRnJvbTrCoEtyenlzenRvZiBLb3psb3dza2kKCgoK
+RGF0ZTrCoDIwMjYtMTItMDfCoDEyOjI4CgoKClRvOsKgWnVueWkgSHUKCgoKQ0M6wqBDaGVuLVl1
+IFRzYWk7IEplcm5laiBTa3JhYmVjOyBTYW11ZWwgSG9sbGFuZDsgUm9iIEhlcnJpbmc7IEtyenlz
+enRvZiBLb3psb3dza2k7IENvbm9yIERvb2xleTsgZGV2aWNldHJlZTsgbGludXgtYXJtLWtlcm5l
+bDsgbGludXgtc3VueGk7IGxpbnV4LWtlcm5lbDsgS3J6eXN6dG9mIEtvemxvd3NraQoKCgpTdWJq
+ZWN0OsKgUmU6IFtQQVRDSCB2MyAxLzJdIGR0LWJpbmRpbmdzOiBhcm06IHN1bnhpOiBBZGQgQWlM
+aWFuIE1SLURIVjMgYm9hcmQKCgoKT24gMjAyNi0xMi0wNiAxMDo0NyArMDgwMCwgWnVueWkgSHUg
+d3JvdGU6CgoKCj4gQWRkIHRoZSBhaWxpYW4gdmVuZG9yIHByZWZpeCBhbmQgZG9jdW1lbnQgdGhl
+IE1SLURIVjMgVjEuMCBib2FyZAoKCgo+IGNvbXBhdGlibGUgc3RyaW5nLgoKCgo+CgoKCj4gVGhl
+IE1SLURIVjMgVjEuMCBpcyBhIGNvbW1lcmNpYWwgQWxsd2lubmVyIFYzcyBPRU0vQjJCIGJvYXJk
+IHVzZWQgaW4KCgoKPiBDaGluYS4gUENCIHNpbGtzY3JlZW4gcmVhZHMgIk1SLURIVjNfVjEuMCIu
+CgoKCj4KCgoKPiBTaWduZWQtb2ZmLWJ5OiBadW55aSBIdSA8cm9iZXJodTAwMUAxNjMuY29tPgoK
+Cgo+IC0tLQoKCgo+wqAgRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL2FybS9zdW54
+aS55YW1swqDCoMKgwqDCoMKgIHwgNSArKysrKwoKCgo+wqAgRG9jdW1lbnRhdGlvbi9kZXZpY2V0
+cmVlL2JpbmRpbmdzL3ZlbmRvci1wcmVmaXhlcy55YW1sIHwgMiArKwoKCgo+wqAgMiBmaWxlcyBj
+aGFuZ2VkLCA3IGluc2VydGlvbnMoKykKCgoKPgoKCgo+IGRpZmYgLS1naXQgYS9Eb2N1bWVudGF0
+aW9uL2RldmljZXRyZWUvYmluZGluZ3MvYXJtL3N1bnhpLnlhbWwgYi9Eb2N1bWVudGF0aW9uL2Rl
+dmljZXRyZWUvYmluZGluZ3MvYXJtL3N1bnhpLnlhbWwKCgoKPiBpbmRleCAyODQzN2M0N2FjMDEu
+LmY5MWM3ZjYxNTlmMCAxMDA2NDQKCgoKPiAtLS0gYS9Eb2N1bWVudGF0aW9uL2RldmljZXRyZWUv
+YmluZGluZ3MvYXJtL3N1bnhpLnlhbWwKCgoKPiArKysgYi9Eb2N1bWVudGF0aW9uL2RldmljZXRy
+ZWUvYmluZGluZ3MvYXJtL3N1bnhpLnlhbWwKCgoKPiBAQCAtNTc5LDYgKzU3OSwxMSBAQCBwcm9w
+ZXJ0aWVzOgoKCgo+wqDCoMKgwqDCoMKgwqDCoMKgwqDCoCAtIGNvbnN0OiBhbGx3aW5uZXIsbWs4
+MDhjCgoKCj7CoMKgwqDCoMKgwqDCoMKgwqDCoMKgIC0gY29uc3Q6IGFsbHdpbm5lcixzdW43aS1h
+MjAKCgoKPsKgCgoKCj4gK8KgwqDCoMKgwqAgLSBkZXNjcmlwdGlvbjogTVItREhWMyBWMS4wCgoK
+Cj4gK8KgwqDCoMKgwqDCoMKgIGl0ZW1zOgoKCgo+ICvCoMKgwqDCoMKgwqDCoMKgwqAgLSBjb25z
+dDogYWlsaWFuLG1yLWRodjMKCgoKPiArwqDCoMKgwqDCoMKgwqDCoMKgIC0gY29uc3Q6IGFsbHdp
+bm5lcixzdW44aS12M3MKCgoKPiArCgoKCj7CoMKgwqDCoMKgwqDCoCAtIGRlc2NyaXB0aW9uOiBN
+U0kgUHJpbW84MSBUYWJsZXQKCgoKPsKgwqDCoMKgwqDCoMKgwqDCoCBpdGVtczoKCgoKPsKgwqDC
+oMKgwqDCoMKgwqDCoMKgwqAgLSBjb25zdDogbXNpLHByaW1vODEKCgoKPiBkaWZmIC0tZ2l0IGEv
+RG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3ZlbmRvci1wcmVmaXhlcy55YW1sIGIv
+RG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3ZlbmRvci1wcmVmaXhlcy55YW1sCgoK
+Cj4gaW5kZXggNTQ3MWEwNmY5M2YxLi44MDMxNWZkODYwYjkgMTAwNjQ0CgoKCj4gLS0tIGEvRG9j
+dW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3ZlbmRvci1wcmVmaXhlcy55YW1sCgoKCj4g
+KysrIGIvRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL3ZlbmRvci1wcmVmaXhlcy55
+YW1sCgoKCj4gQEAgLTc2LDYgKzc2LDggQEAgcGF0dGVyblByb3BlcnRpZXM6CgoKCj7CoMKgwqDC
+oMKgIGRlc2NyaXB0aW9uOiBBZXJvZmxleCBHYWlzbGVyIEFCCgoKCj7CoMKgwqAgIl5hZXNvcCwu
+KiI6CgoKCj7CoMKgwqDCoMKgIGRlc2NyaXB0aW9uOiBBRVNPUCBFbWJlZGRlZCBGb3J1bQoKCgo+
+ICvCoCAiXmFpbGlhbiwuKiI6CgoKCj4gK8KgwqDCoCBkZXNjcmlwdGlvbjogQWlMaWFuCgoKCsKg
+CgoKCkdvb2dsZSBnaXZlcyBtZSBjb3NtZXRpY3MgY29tcGFueS4gQ29tbWl0IG1zZyB0ZWxscyAo
+aGVscHMpIG5vaHRpbmcuLi4KCgoKwqAKCgoKQmVzdCByZWdhcmRzLAoKCgpLcnp5c3p0b2YKCgoK
+wqAKCgoKLS0KCgoKS3J6eXN6dG9mIEtvemxvd3NraSA8a3J6a0BrZXJuZWwub3JnPgoKCg==
 
-Based on your "dt-bindings: net: allwinner,sun8i-a83t-emac: Add A733 
-MSI-Lite0 clocks" patch, this one is not complete. Though that one looks 
-suspect as your bus or interconnect driver should handle bus clocks 
-other than the ones which go into the h/w block.
-
-Also, I see a v3 from Jerome for the same thing. Please coordinate your 
-work.
-
-Rob
