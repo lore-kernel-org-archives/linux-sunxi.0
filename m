@@ -1,70 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796676217;
-	b=ucieuycytxBOpJyexjEXhoWUElqqkUu6koJz4LoLWDI7ampf+YYD8tFe50ih5rOnAddF
-	 jrDqtfkxVKWBJ5mOecSYPjaah9RTzXfmbWXkakwVSfGtf2W17lkKkSK+e6Df0TPnJiUTK
-	 ykL/ooLRNDqsMTG7LRtrhLHOuXJpnJhe9Yfmp6qnYfudGTIDy17B7aNMf+v7Qw5zJFMXV
-	 C/wL6ybKsZNxdw18nxLFQpQ7gGWS10O4jy5D7uV3XItmPUlOKJvh5r2Dai5AlaR5SZ9jJ
-	 kf2NzOyR7iz1+nECgab6BT7/SXQJouRy/Zy1aCrNSrjkqBf8UUqo3zmszr6J3/P7YLg==
+	t=1796676851;
+	b=O03dYyVbjJqY0CyVcB4zxlWw7ZUG8XyIRXJHZExSsq+df/L3yl/nsSi3buZb//cg70ms
+	 6bSxRne2Q0Ht6OMBmgyGYcu4MwQYNKSXGCeYB0ZQCAYsXVVIL4OxI2ggAofdQaawGdPfJ
+	 6ZI78tN07VmnM66xAny/jEskCmFhEvyzBObascmBfafMkjJ6KrLquDO3+4VgIeXgAI26U
+	 RiWxV/eSRIpUfUiZqgjvk6PnkBIATg0OfUHjKmX+wB5SSAVGtXvA5Eue2sdjJcqwxJTNK
+	 NKdT4/4+ILhj9HO5ECL0EG/OTaGKtv8rMEtnM7Tt8pj84i/6u/gisR1s6PrfracuJ+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796676217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796676851;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=p6Emh/eP40C2l3uvHC2e9y/KifqFpXhpLyrAUf0OxeU=;
-	b=CpRKyeNCCHJNquQ/Dfdiyb34NtvG2qvigSCEHfO+xyIHKONyxQkF5aUjhwWhka+KcEMO
-	 K9ONIM1C/8xn1vV69BxL8/9Ozp4Nf4ORw01bk9JG/j8NV4JRsy5gWNhRv1pKolaJkx3cr
-	 z6Wi+UiYBUf2mvtf1ZZKXDjek9CPZ5ZK4y27x+AxAGKY9A+f3Cs5FzS9C43REbLOxtnNi
-	 g/tS/Xw8B3Dbnc2i62zPuOAfJgnNmwyKrgyf7oo1s7wkarEqF8hDH4rNuVOpxb3pT5kUP
-	 81R30fXezAgQMxfSJtTgks4PCdHmyLvNvVqVOZ0YiX4E4Whg98PUrDVqb2XdgimPYVA==
+	bh=nx5ceanFTCNlyfb2SNv9qrFz+PVUN3//jATyHppXJEw=;
+	b=s92Irglms4shDBLmVOzMR6MkGrRZ4eRvTFiODrxKKzHMX80Ss3pGyRFRzLsy8tDAfqta
+	 kt7+1FNUXFcDiQvX/FT1Xa+cCVj+9Ix1nfB94zvp30wTyoJfQA0IfIs/Q03ZZgUXvGSJE
+	 Sj4tMjxZ2FqBPFh0bCJ1RjM2WqQmp5heezlYpCHqWneSPcReQHUHtFhhGhbdkRDVr+3dR
+	 zAaDbEXGL091LXQSlgEqh72/ruoDDRI5m516LjvM83Cvfq/u0ynpSksuRcXcSLsyfZyzi
+	 f4G25s/lqmHaDmhv10+Dr8EUdOCsn7OP0aHUk47tOV41CvHHsCvAYPscqiULB+Hh/iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJCNcWKv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="RXbV+9u/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95AF9606A685;
-	Mon,  7 Dec 2026 20:43:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CD1B606A33F;
+	Mon,  7 Dec 2026 20:54:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJCNcWKv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643E31F00936;
-	Mon,  7 Dec 2026 20:43:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RXbV+9u/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72C831F0093B;
+	Mon,  7 Dec 2026 20:54:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796676217;
-	bh=p6Emh/eP40C2l3uvHC2e9y/KifqFpXhpLyrAUf0OxeU=;
+	s=k20260515; t=1796676850;
+	bh=nx5ceanFTCNlyfb2SNv9qrFz+PVUN3//jATyHppXJEw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oJCNcWKvylwNGZJJYquhL2fXZaD6DInBfScbQQFYMty0vWT194oWuOE4l6H70OuAI
-	 MT/rpW1Ua7jKSbgfDEXnI7isF05DdR1l24yUKFE4VUbZFYbdLcZxZMsq7g3v+Vqbvr
-	 dmiODXnBAph8lvQyRc1Rz+9fAxaNvRXbGw1RbliC1QsENtG5blcXe6Wt57UZnyhBfd
-	 eDzfiOI4hIAdvDpPrp9RWY172OubnjBB0MTWNcD+K285F+V/GbmR1VqsLxyXERnlDD
-	 JKCwjh0IChrxhnnZy2y3J028B8z9VVntuu+nSZsS5M7bvdLPE8POqGzS63b+dzAA4Y
-	 98Z/4EmHD6Njg==
-Date: Mon, 7 Dec 2026 14:43:33 -0600
+	b=RXbV+9u/vgLCJh4yh03hRQRNTn4Q7MzKe8MEn8v5DbuzuGZJ8Mi2CUDPN8wug2U2e
+	 Ud+eZ5BtsjK20F4K2K3paOotlXAJNF+j14RofoSTRBfGC/eWkCalW+QUll+j1NInJr
+	 Ueiv3eKUIEP7Lr8jMaGhXhWZ5FSUJZgNJUNK3TpgkzwRy2qgpFh2LkMWN/+AHkQUts
+	 0Ur4FEZABx4HcE1tHNptCqpyEttojaBN8naMF6AV3IYZ9P8abEdufraFiKXgCGicJL
+	 XYWlBnWYBhqPEufCzqtmxQo+YZTnoymulTTmk0y17L2PnBimx32zyDZzN/fyhCbHRt
+	 q8tvAu5MoRuXg==
+Date: Mon, 7 Dec 2026 14:54:08 -0600
 From: Rob Herring <robh@kernel.org>
 To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Chen-Yu Tsai <wens@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
 	Samuel Holland <samuel@sholland.org>,
+	Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Richard Cochran <richardcochran@gmail.com>,
 	Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/9] dt-bindings: usb: generic-{ehci,ohci}: Add
- Allwinner A733
-Message-ID: <20261207204333.GA3292921-robh@kernel.org>
-References: <20261130011623.3475209-1-alastair@d-silva.org>
- <20261130011623.3475209-3-alastair@d-silva.org>
+	Jerome Brunet <jbrunet@baylibre.com>, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: Re: [PATCH v2 1/7] dt-bindings: net: allwinner,sun8i-a83t-emac: Add
+ allwinner,rgmii-clk-ext
+Message-ID: <20261207205408.GA3303510-robh@kernel.org>
+References: <20261130013002.3513695-1-alastair@d-silva.org>
+ <20261130013002.3513695-2-alastair@d-silva.org>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -76,44 +75,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130011623.3475209-3-alastair@d-silva.org>
+In-Reply-To: <20261130013002.3513695-2-alastair@d-silva.org>
 
-On Mon, Nov 30, 2026 at 12:16:16PM +1100, Alastair D'Silva wrote:
-> Add the Allwinner A733 EHCI and OHCI compatible strings to the generic
-> EHCI and OHCI bindings.
+On Mon, Nov 30, 2026 at 12:29:56PM +1100, Alastair D'Silva wrote:
+> Boards such as the Orange Pi 4 Pro wire the external PHY's 125 MHz
+> CLK_OUT to the MAC's RGMII TX clock input rather than using the MAC's
+> internal GMII TX clock, and stall on 1 Gbps TX unless the glue register
+> selects external GMII clocking.
 > 
-> The A733 EHCI controller requires 5 clocks (bus EHCI, bus OHCI, OHCI
-> module, AHB USB SYS, and MBUS MSI-Lite2) and the OHCI controller
-> requires 4 clocks. Constrain the clock counts for the A733 compatibles.
+> Add the boolean allwinner,rgmii-clk-ext property so boards can select
+> the external RGMII TX clock while preserving internal GMII clocking as
+> the default.
 > 
+> Assisted-by: LLM
 > Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 > ---
->  .../devicetree/bindings/usb/generic-ehci.yaml   | 17 ++++++++++++++++-
->  .../devicetree/bindings/usb/generic-ohci.yaml   |  5 ++++-
->  2 files changed, 20 insertions(+), 2 deletions(-)
+>  .../devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml  | 6 ++++++
+>  1 file changed, 6 insertions(+)
 > 
-> diff --git a/Documentation/devicetree/bindings/usb/generic-ehci.yaml b/Documentation/devicetree/bindings/usb/generic-ehci.yaml
-> index 908b02d9175e..ae376b8d7c04 100644
-> --- a/Documentation/devicetree/bindings/usb/generic-ehci.yaml
-> +++ b/Documentation/devicetree/bindings/usb/generic-ehci.yaml
-> @@ -21,6 +21,7 @@ properties:
->                - allwinner,sun50i-h616-ehci
->                - allwinner,sun55i-a523-ehci
->                - allwinner,sun5i-a13-ehci
-> +              - allwinner,sun60i-a733-ehci
->                - allwinner,sun6i-a31-ehci
->                - allwinner,sun7i-a20-ehci
->                - allwinner,sun8i-a23-ehci
-> @@ -98,7 +99,7 @@ properties:
+> diff --git a/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml b/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
+> index fa28df89b48e..7ff467dbeab9 100644
+> --- a/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
+> +++ b/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
+> @@ -104,6 +104,12 @@ properties:
+>      description:
+>        Internal RGMII PHY RX clock delay chain value in ps.
 >  
->    clocks:
->      minItems: 1
-> -    maxItems: 4
-> +    maxItems: 5
+> +  allwinner,rgmii-clk-ext:
+> +    type: boolean
+> +    description:
+> +      Use the external 125 MHz RGMII TX clock provided by the PHY instead
+> +      of the internal MAC GMII clock.
 
-No, add your own schema and drop 'generic-ehci'. This binding has no 
-constraints on the clocks and we don't want to add more. And 
-'generic-ehci' is useless because it alone won't work for you. Most of 
-what's here we inherited from before having schemas.
+We already have rmii-clock-ext, starfive,tx-use-rgmii-clk, 
+and st,ext-phyclk properties as well defining a 'clocks' entry as the 
+clock from the phy (fsl,fec). Can we define something common here.
 
 Rob
