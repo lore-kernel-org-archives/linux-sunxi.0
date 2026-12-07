@@ -1,45 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796617713;
-	b=AXonHkHLuMBa64rdG4RQRQcgv8xX4Ny1rADFXkHAiXKP+crzLWLJbisk+Z6z0M3MxvUL
-	 tWzRA98yf3S0Jk0wsBJnaClKLUh4y5YDRwbRuAzU6oxYWWGFn9f7S5hcFBuJgqKR5e24H
-	 MrGR6zgoTaX+W1jWuG2uJu2qiGd23cZ+EQFCC3DSXuAh3Uhi5bAqBqEp5HrSgeEfLxvDk
-	 vO77sxXcjXm4uYNmtlKDVc7VW08WP69SyatOFzkU27i2U/3G6fuufDdZ8r3aSPsjQUyit
-	 T87/q6ALSRgDxUJkNjuR5I2bcQqy4bLj6tfISgcw7ZbhMYg+jQTzoYK+8/Bv5Cnx/jw==
+	t=1796624034;
+	b=D37rrGeolaPSA6gtcc+YqknlrYWwkNesa26z05Oo9ISmN3nB2ijqj1q9eTa+bN8NhOAN
+	 0bJbAYkG9GayThfdStWbf3kwbHwgdcQHxeX/+FwI/QRnMqbUTutSjZJyxf5/jc4bcfkiy
+	 NohIYCM/laU+60htK0nTUuZYjz+bkw2igfX20MIZgbO2GWdDTDuC+ju7j08cjGT1C1Aaj
+	 VlaLTpjXpGRwmyrw83UWObXWanBoXht5s1RNzFfzhbFj25irA+NbR9skZvdVIm6C9/dbP
+	 whJmAjNS4l/abXLjpf1RNP6sCfwta3ESU+CSzjtrTSnwZi0SNqQyi9xe/h2woAVVijA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796617713;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=IW9joBtMKGAuxp0TiO18sVF7renw9P7hv8ShotpQiTE=;
-	b=jHLEG4E6FDmmlzrdaanCTPbERkec3grzKbUQkq6opekPoT0XBOL+aJAkOUlf4m42jjM+
-	 qM9XTcg9Gc0b7Vc0FKEkhr8/RwwbmA839uU7cGv+f5qwHwfoPfY44lEpeSGY42/h/wdX5
-	 VE+QBULca9er6CievH+Fq3iEtmRW43T3hEYBsVZQQrINOFAwLJYFzDtvqKJ6oZHsrA3bH
-	 KndGY3SKYcS0tZFdqUSZdBCk2ROIPQ3//FPoPlZWycC9Atlz/+c3SX4dIzKOmfJhtQ3jW
-	 V2TNXRP2bbd5AKSD687WlZLKZ+Xr3zpBTZubimdwTd6YaOrkiLsY1vdGSY6ngPgF14Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796624034;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=6D9w7rCSynqTrepScdZ2dWpp7TK7kLqJPzjAtV9ximA=;
+	b=d+fOY4cdTWLHjltEPNGiWTHu+N6euulDN/fzdKzPEgrRDVysf8O3yfM/5Se6imai0FR3
+	 oLnCvBi6fCIWhPabl7xL1wAukA3yECRs9VTO02P/J3J6pF05S5XoQsCVqog7qhGEwiukB
+	 8BnCRKGTIzS6Xfbqso3QeaBl5uwaimwl99OTHOHQsyYwrEohCYRg4XO5mM9GVSQOYmGJB
+	 nRS/5hzlRZZkKKdARnQP2G25Q5gfYs7HpPof+NK6KI24zw/wtISD2SMyEEnu7puUZ250x
+	 4v2nGXfCCMOC+2vVCe3b1HyBejFwj6grfFvcNCXyFmT6JirUv1WQ69fY3hLiqpBbT4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZj+DEeh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnpMhEAW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7031D606A31D;
-	Mon,  7 Dec 2026 04:28:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B1D606A31D
+	for <linux-sunxi@lists.linux.dev>; Mon,  7 Dec 2026 06:13:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZj+DEeh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 38BBD1F00936;
-	Mon,  7 Dec 2026 04:28:31 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZnpMhEAW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F08B1F00A07;
+	Mon,  7 Dec 2026 06:13:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796617713;
-	bh=IW9joBtMKGAuxp0TiO18sVF7renw9P7hv8ShotpQiTE=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=oZj+DEehJDM2mu0P1cVSh0zrzjCphuNyhgR69NLjffftYVjkFP82JfM6TAc7knA7K
-	 +15Hxj0JY/DRGsMFCc1k1nxv3EHf+VUK79gcw8ZEc4PKXvnCp+LxjVSOowHkErVPrk
-	 FJn0Iqh0ib1m5MNZgxkrxbytkuSRzBjbJMeT/ld0yhx5iwIzZuX7GSJ1bfq59oizhA
-	 r0h+RsPElGNCGTU6Dxi+i+5O1ZxqOz0KkjkOCvVSN3ZojOlz2/wlhWgPG600Y1jjtB
-	 plJxJIZQCCa5GZgrU9oLVAvFSGyvd8BN0s9dwXcCrus9IJNuZGRuC66lRlv6wXoYhn
-	 u+8pF259dIOfA==
+	s=k20260515; t=1796624034;
+	bh=6D9w7rCSynqTrepScdZ2dWpp7TK7kLqJPzjAtV9ximA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZnpMhEAWz72nhkoIx/1wkDIgpwFnneh3XUYHy9Y0GuGc7YCCDtLXSqQmZ+Ppkp+ku
+	 2+vYvDtHsOq2AickCQMWEh7iU4MAouxKfVVvXHzsshiyPA/f8RSTMUx1jWUal0Xz1k
+	 xOgJbsxamXLSvjNN4PP4l8XFe1JphAUpqNJtK741Z8/1O7zAdNUqS6GwnupjugFs+p
+	 g+a6qWw4UX6/tNx7b1onx6v7RskHcLmYqwlPRbM1+sFJW3IiJW5FZPN0VvDWASbcOz
+	 XPcZ5VxuCa04yoxgKXGglPQDWz++jPiFNZbxp/4aPo2K84svmkyhK1VYpHlawwlNRX
+	 ZY1JREKSsmt/g==
+Message-ID: <sashiko-outbox-253387@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] net: phy: xpowers: prevent TX trim wraparound on
+ AC200 and AC300
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Hilliard" <james.hilliard1@gmail.com>
+Cc: linux-sunxi@lists.linux.dev
+In-Reply-To: <20261205-submit-acx00-ephy-tx-trim-v1-v1-1-ff8d0f6499cb@gmail.com>
+References: <20261205-submit-acx00-ephy-tx-trim-v1-v1-1-ff8d0f6499cb@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 07 Dec 2026 06:13:53 +0000
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -48,71 +59,66 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 1/2] dt-bindings: arm: sunxi: Add AiLian MR-DHV3
- board
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Zunyi Hu <roberhu001@163.com>
-Cc: Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261206024746.6838-1-roberhu001@163.com>
-References: <20261206024158.31959-1-roberhu001@163.com>
- <20261206024746.6838-1-roberhu001@163.com>
-Date: Mon, 07 Dec 2026 05:28:29 +0100
-Message-Id: <179661770935.531324.15521577899827993978.b4-reply@b4>
-X-Mailer: b4 0.17-dev
 
-On 2026-12-06 10:47 +0800, Zunyi Hu wrote:
-> Add the ailian vendor prefix and document the MR-DHV3 V1.0 board
-> compatible string.
-> 
-> The MR-DHV3 V1.0 is a commercial Allwinner V3s OEM/B2B board used in
-> China. PCB silkscreen reads "MR-DHV3_V1.0".
-> 
-> Signed-off-by: Zunyi Hu <roberhu001@163.com>
-> ---
->  Documentation/devicetree/bindings/arm/sunxi.yaml       | 5 +++++
->  Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
->  2 files changed, 7 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Documentation/devicetree/bindings/arm/sunxi.yaml
-> index 28437c47ac01..f91c7f6159f0 100644
-> --- a/Documentation/devicetree/bindings/arm/sunxi.yaml
-> +++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
-> @@ -579,6 +579,11 @@ properties:
->            - const: allwinner,mk808c
->            - const: allwinner,sun7i-a20
->  
-> +      - description: MR-DHV3 V1.0
-> +        items:
-> +          - const: ailian,mr-dhv3
-> +          - const: allwinner,sun8i-v3s
-> +
->        - description: MSI Primo81 Tablet
->          items:
->            - const: msi,primo81
-> diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-> index 5471a06f93f1..80315fd860b9 100644
-> --- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-> +++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-> @@ -76,6 +76,8 @@ patternProperties:
->      description: Aeroflex Gaisler AB
->    "^aesop,.*":
->      description: AESOP Embedded Forum
-> +  "^ailian,.*":
-> +    description: AiLian
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: phy: xpowers: signed left-shift UB in
+  acx00_ephy_tx_trim()
+--
 
-Google gives me cosmetics company. Commit msg tells (helps) nohting...
+commit 6a2453c1f6cd415a4906ecbdf907b3d9db8e1feb
+Author: James Hilliard <james.hilliard1@gmail.com>
 
-Best regards,
-Krzysztof
+net: phy: xpowers: prevent TX trim wraparound on AC200 and AC300
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+This commit drops the +3 TX trim offset on AC300 and adds a helper to
+decode the four-bit trim fuse as signed and clamp out-of-range values to
++7 on both AC200 and AC300.
+
+> diff --git a/drivers/net/phy/xpowers/acx00.c b/drivers/net/phy/xpowers/ac=
+x00.c
+> index cee6c7ff0278e..5fbf384710134 100644
+> --- a/drivers/net/phy/xpowers/acx00.c
+> +++ b/drivers/net/phy/xpowers/acx00.c
+
+[ ... ]
+
+> @@ -93,6 +95,24 @@ struct acx00_ephy_priv {
+>  	bool xmii_rx_clock_inverted;
+>  };
+> =20
+> +s8 acx00_ephy_tx_trim(struct phy_device *phydev, unsigned int fuse, u8 o=
+ffset)
+> +{
+> +	s8 factory =3D FIELD_GET_SIGNED(ACX00_EPHY_CONFIG_CALIBRATION_MASK, fus=
+e);
+
+[Severity: Medium]
+Can FIELD_GET_SIGNED() trigger a signed left-shift overflow here?
+
+FIELD_GET_SIGNED() casts reg to a signed long long before shifting it left
+by __builtin_clzll(mask):
+
+include/linux/bitfield.h:FIELD_GET_SIGNED() {
+    ...
+		 ((__signed_scalar_typeof(mask))			\
+		  (((long long)(reg) << __builtin_clzll(mask)) >>	\
+		   (__builtin_clzll(mask) + __builtin_ctzll(mask))));	\
+    ...
+}
+
+With the four-bit ACX00_EPHY_CONFIG_CALIBRATION_MASK, the shift count is
+60, so any fuse value >=3D 8 overflows the signed left shift.  On AC300,
+acx00_ephy_init_package() passes the full configuration word with BIT(8)
+set to ac300_ephy_ctl_create() -> acx00_ephy_tx_trim().
+
+With CONFIG_UBSAN_SHIFT enabled, this triggers a UBSAN shift-out-of-bounds
+warning (or a trap under CONFIG_UBSAN_TRAP) on every AC300 PHY probe.
+
+Using sign_extend32(FIELD_GET(ACX00_EPHY_CONFIG_CALIBRATION_MASK, fuse), 3)
+here, or fixing FIELD_GET_SIGNED() to shift an unsigned long long before
+casting to signed, would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261205-submit-acx=
+00-ephy-tx-trim-v1-v1-1-ff8d0f6499cb@gmail.com?part=3D1
