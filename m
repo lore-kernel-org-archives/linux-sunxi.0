@@ -1,99 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796639689;
-	b=pA/fMdm6VPJJeKvcDbMhO2RxRQjagQNVMFwlly/8yq0NiOUetA8gNJTg6wizntEz0Ecl
-	 FADyA7WkVZMnXijgby0FkR48kV2U4m/TTxwG+/3KrZajtOqA8K+8q2d+hQJkReta93W5y
-	 m11OaCjMY65g9dmts8spNQpAYXeck4D9cRIm5Qp8cTTiOpRSNGNxQ/K3FAG9rNk344i45
-	 6G+cEivkKs+KPmN9fakLIt2WhCOPdlBAvLyklFetiW98ixLU8FeQtN3pKNfH9ESmypEML
-	 Tk8hBXB5JZXcR7VhmYlrWbX6JbS06MrLSMfLomvthVy+cFEt5/Vo/id07yyGUyAy23w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639689;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=KyaX0DoPvDrXHE2I17tjGRS0U0NcF1qwIHkY6rceKYA=;
-	b=PVYqZYJkQyOfi1yfpc4ul3g0i6xIlnl+LDMNPrUWgtheNFEH2S13lUrymoPzjaks82Ed
-	 zZgglY+3LaagxmVmkdtZcuGk4bk9uSqLudNzXJ2EDEiqy3AG13Yw5YvI9vyxEOSIxJNJ6
-	 gRdkE5iyNYOhZ5ow3fzUBf98oRoz5kpexD8Nqxzr0FkqPRsMuwQzDHdyaXJbWe8/16jdW
-	 EZtx2NQF8DGs5vLRiUKnD4hwt7HZJV5n/gaz/NQ5TrE5oPxOOZunqHMKhiV7DE1JrEw5Y
-	 lPzosUPJsI2nm4RVu+K3h6SkrYKtUbhaoA3898Ui67KW5m4Z49YsYqzKcF5eDpE1peg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qsSUvFJg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796642416;
+	b=xjjySZKt2qxV+n6rIVoatSxF8P6GPOxk73hwiLr4aQgvXkIUVfVq0mXLQVtYiCwhJ2/k
+	 mrw53oBcbltMRYmM7TOB/qrlGY//lASbbjyG+GLY5+4SF0L9d2xE9JAmrpn2jy3ncY2aF
+	 jCt3X/Oqdo0OijhSNsrrmaUwHVoFeyFl3TVFbvkWBCJMZLaFYkPcF1QQWihsUcOcIGF6/
+	 84gAhbOOEObwQ91+iEoH/LaxRi7viiHe0pRJWXZzJAj9UKoeqk7fducLIMgrtdzxkqdDO
+	 ObcbPlbLiJC2y12vjsXU+rIXm5mGIbhU0flmVty+1C0SwN+aMiA/Sv1jc69E3QVzszQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796642416;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=uAmE8mi4itkTns6mcOmbaj3ksLt40uivotv8KobUKyY=;
+	b=trC9Jm/Qhef0qm3SuRQb4a8fVJBAFO7bliO8bSuxGLVoEQ+K1M5PCZGvSspmrXydgPQ+
+	 0bckPvDFWLSQg/VTYDx7+hCNjBKXetbqZwAtD49xPBTpit1xETfqVA/GnbZgy7Abwdu+e
+	 c6a5sEmgYPz6kyZz2BsKDZEdUP/S30CePUuYZWDlXEaEdid0pAVth+4/ahWFjakA0DqXK
+	 ArVvs7+Ej0DKFtO7s35djrZ67FNWuuzcmYL382dvLt+w/hEPRyPKq2t/sZwPkAxWpMSmx
+	 FUAPwRoAvFgBF/ieiYnO06X35Gty2Vg2J0DKqLYPjvB7M8yyIxse/Jvc2qlWdqodxNw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRD7E4GJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4954606A31D
-	for <linux-sunxi@lists.linux.dev>; Mon,  7 Dec 2026 10:34:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4954606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BFE6606A31F;
+	Mon,  7 Dec 2026 11:20:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qsSUvFJg
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so4524099a12.1
-        for <linux-sunxi@lists.linux.dev>; Mon, 07 Dec 2026 02:34:48 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796639687; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GMe7dTJHVi8DjOsiSOXVPQHI1rVKTU0zV5tQNsduojzzRcaIH0pBTiyjBbIUM6m4cL
-         1G0XJDlajWA6uAMuovRQq0Nt2RtLbeo2lARyXb5tud8VPj3mD1B9I2gcJrE01Xd2W+aS
-         safVzpiYZ4arzH0kSSu4zDLOq0OZo1I+Es6Jv/+Wz9/HDhWCvgVa3ItIxeBj099cngGU
-         6aGkbrYSfOYLT/dW0Ekt22t5aOEMXA+zeEx+YBpveeTFEkPMrUKFXA1E4Wir0vPoOp8K
-         G1fIC1UHRC3BF5o6PjCwsi6QZ8sNSTzcvTjZyGpM72Bpf2vYSioANFBbv6wL9fa5iZ5p
-         ua2Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=KyaX0DoPvDrXHE2I17tjGRS0U0NcF1qwIHkY6rceKYA=;
-        fh=PBy7ONnyaPZJJWYOW618+GJfD6TygY5v+5VsSHUmMFU=;
-        b=HYTFN6XzSDHvCkE312QZNxcHQqCTpaci4IEoytIVBS2y/kwIRBfmKcg66/mRQCo7zj
-         DtKapWx/JSmbUZK33OSxpijuLkQtLzGrYmUg6WQFH1P+E3dBZw3or6i/qVmkKNnnSh5z
-         jbiMHGWbN5xb+qzUzihWEjFI8673QtfZx1CjuCMqzB2qdXsaZRnLg88nzL3X3BHHNY1U
-         Kz6/b6/CvVcRwjWkGFUxS36exgc+5rgQkwghzlzZXFklwptnmWqLvBpB6wd8CagKa6JX
-         aMl73YlPU39BwcIYW7IoABFL90GPgKo+Xkv/eYB3feWQHnr8neQm3kM5bv1ZEHm79DPA
-         RRTg==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796639687; x=1797244487; darn=lists.linux.dev;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KyaX0DoPvDrXHE2I17tjGRS0U0NcF1qwIHkY6rceKYA=;
-        b=qsSUvFJgkpCzeB5YjzxwsiQQQVs+PB5IJ0dllhgwMVBejV7/e2ms+HGUjRyk5AX447
-         PIy1M0nS+XmSS2NKJ3119ggDEQvuv82YadtT8z4wOVpE8B6B2Dva46cWhjE/teizCqv8
-         pjKP55KqI9t3jjvvS9ISD0KcJKGozQrInfSDB27eL90ifUbmgtbKgxKRjo/9p42PE4YE
-         pKBaKkqrrcWBqQIQR/mQP79Vx5dmfZViiZLbfiqC04NvKDqyVpbnXgYAcOfZUkTtDg9B
-         z2gkmppHtGjjhv34hqR1RxwTLIV5b+08rDyCOLk2Jikd69Ie6h/PDEQMcxYJfx7Uwppl
-         w8Eg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796639687; x=1797244487;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KyaX0DoPvDrXHE2I17tjGRS0U0NcF1qwIHkY6rceKYA=;
-        b=GI/wNlG5t39K871xipvaekcs7aPrr6+0jk4GD+yQ1BtesE7XApjCjHqpPX+faUeGuS
-         ubTwOz1EKwWHkeIZfWME9gja9E8wI/E2wtET1gQImjclJyW8poiWwrYegWeBe66YiD7m
-         r6Uiypf340Q0WgpH4rvTVR9CTFtiOQi1fQAlvrNVyM7+asoZmjXJTLNMlZkxj1qrrqNJ
-         IBGnlvBtHttNm3156tFbljkKY83H6UMcaf28cMam6P8AAMgNxrgUFqsTtDeEmVE2q9Ao
-         LXKwQrDgAyW61kEOSevR2pr3zL2dmtmkzRz2RyY56oTqUuq3575MK00ui7PUZAINK1Ih
-         k6kw==
-X-Forwarded-Encrypted: i=1; AL+hErHNEBjoo/quZ1hWiU2ZRKJtC/LPzL83rS20HgwHid8PEyIL+UbyLMkue2TSEE3233eCJ4hoC3bFL/1TqQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFnQeTikXhkt1HtyhrunaZValKInBq+1mgcmiZZ89H26lPNQQzp
-	msfQtH/kr91KyL7HzwVHGLPX6ULEJAXKecmJ8KbaqGGCAIHQgjWG0daEZLMgXJnmsqchi+ZnWEu
-	Pn1WGpK2qT9sKE5hxJXkuXnc9Ax+rYog=
-X-Gm-Gg: AZFdTZd+JHUYDTkNe1U4ElwmV0JKaCoknt70sqjo0DkxU8OxkIiPM1CKxtaXid5wDkr
-	kIzRSgr5x8jpEOw/8ZMMZ2dTMzJv7KQV16Nt669vvQENXQKD4qeDiRXmHSdJjg9Dn+FFYCgxnT6
-	h/egne/tYF0w5lMf49/Zi0jeBDZGSO0IhOqTVnJwh5ruBgQzb23WXBVixSOTn10ysA3IBQvWZ0r
-	IXN5ymnneO+1jYz21ZfNhoo+lVOHjyU7vrmILJynLcS0jVQEIZx5dn9Ahu9D1+hugoRToOYZaHB
-	VQWfw4BXa2W7uXYSnobfdd6ZaRgcmJ5rHgwqgQ+0NDR4GEpoMXyqmxc7t3hknrEoiahJQNo85Jf
-	2O0sLIGb+Vw/KQfxOqwIxfNsDh8NraR3hsDSKRbc7h8mcMgOzHs0X8/tr
-X-Received: by 2002:a05:6402:11:b0:6ba:13ce:6165 with SMTP id
- 4fb4d7f45d1cf-6bc9c6b58f8mr5478757a12.15.1796639687186; Mon, 07 Dec 2026
- 02:34:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRD7E4GJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26AB31F00936;
+	Mon,  7 Dec 2026 11:20:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796642416;
+	bh=uAmE8mi4itkTns6mcOmbaj3ksLt40uivotv8KobUKyY=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=HRD7E4GJbCy+uSgx0fHWcVuhDP+K2xaIhXv8iSX9VHipdYQa2kBJrK2j7ldBLjig6
+	 SDgixXMEgqj6Nkm4Tr1vQu3Y9+qRD/GxYrcGPkySR7hRVJ+o8r8HD5JxvtasZ2IxUD
+	 bx9BjI5DFJcwqbhT5PgfA1pDdp9luGOM8zzucldq/3wk9hPXjWTZiiCho5SFdM3DHo
+	 bn+/cZ6aT6vZyfmk0wKZCr8r72c7gNuy60WLT5sN/993fgT1FWPq4bcK0SKnkdJU3t
+	 vvkeiHphqk4A2sWpAERCGhg6cEVzwMkmUFtuDuzZoNTzfhkhctqQuWGLp3H6znHO6Q
+	 eaz33+lmIp/Aw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9D13808236;
+	Mon,  7 Dec 2026 11:20:16 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -103,45 +53,61 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206-submit-acx00-ephy-tx-trim-v1-v2-1-d2c799a52f2b@gmail.com>
-In-Reply-To: <20261206-submit-acx00-ephy-tx-trim-v1-v2-1-d2c799a52f2b@gmail.com>
-From: =?UTF-8?B?0JLRltC60YLQvtGA?= <vaksick@gmail.com>
-Date: Mon, 7 Dec 2026 12:34:35 +0200
-X-Gm-Features: Aa3M54o8YQEqY6S0yh8pQM6i8ihthT3rCYutkiua12PQYgkozhuUH0GV_uqMJAU
-Message-ID: <CAFhCxo258TdNj_AfUWg2MivaHMw480FnkD7tHGCiUFGFWm+xaA@mail.gmail.com>
-Subject: Re: [PATCH net v2] net: phy: xpowers: prevent TX trim wraparound on
- AC200 and AC300
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: netdev@vger.kernel.org, Andrew Lunn <andrew@lunn.ch>, 
-	Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v5 0/6] net: stmmac: dwmac-sun8i: Fix the EPHY
+ and
+ MDIO mux ordering
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179664241464.3586378.8310956802309636817.git-patchwork-notify@kernel.org>
+Date: Mon, 07 Dec 2026 11:20:14 +0000
+References: <20261128-sun8i-emac-mux-uaf-v5-0-0869f2ccdb8b@gmail.com>
+In-Reply-To: <20261128-sun8i-emac-mux-uaf-v5-0-0869f2ccdb8b@gmail.com>
+To: Arun Iyengar <aiyengar1990@gmail.com>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, wens@kernel.org,
+ jernej.skrabec@gmail.com, samuel@sholland.org, p.zabel@pengutronix.de,
+ linux@armlinux.org.uk, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ linux-stm32@st-md-mailman.stormreply.com, linux-kernel@vger.kernel.org
 
-Hi James,
+Hello:
 
-Tested v2 on two Orange Pi Zero 2W boards (H618 + AC300) on top of
-net-next 76c4fde24 (7.4.0-rc5), link partner ASIX AX88179 at
-100 Mbit/s, 3000 pings of 1400 bytes every 10 ms.
+This series was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-Mainline has no H616 PWM driver or EMAC1 DT yet, so for the test I
-added, in a separate local commit, the vendor pwm-sunxi-enhance driver
-(PWM5 in bypass mode providing the 24 MHz AC300 clock), a board DT with
-EMAC1 (RMII), the AC300 package node and the SID cell. Your patch is
-applied unchanged.
+On Sat, 28 Nov 2026 17:36:59 +0000 you wrote:
+> Chen-Yu Tsai pointed out that the probe error path and remove() put the
+> EPHY clock and reset before sun8i_dwmac_exit() uses them (patch 1).
+> Sashiko and Maxime Chevallier pointed out that the EPHY lookup and the
+> mux registration run after register_netdev(), and Maxime suggested
+> registering the mux in the MDIO setup (patches 2, 5 and 6). Patch 2
+> replaces "Defer probe when the EPHY clock is not ready" [1]. Patches 3
+> and 4 make the stmmac probe error path, which a mux failure now takes,
+> undo runtime PM and the resets as remove() does. Patch 4 also asserts
+> the resets only after the MDIO bus is gone, so mdio_exit() runs with
+> the MAC out of reset.
+> 
+> [...]
 
-Board with SID 0x2c = 0x0505 (code 5):
-  - your patch programs 0x06 = 0x5800 (+5); link up, 0 % loss,
-    0 link flaps, 0 RX errors
-  - writing the old value 0x8800 (-8) at runtime: 10 link flaps in
-    20 s; back to 0x5800: 0 flaps in 20 s
+Here is the summary with links:
+  - [net-next,v5,1/6] net: stmmac: dwmac-sun8i: Put the EPHY clock and reset after the MAC
+    https://git.kernel.org/netdev/net-next/c/b842e3e88a5a
+  - [net-next,v5,2/6] net: stmmac: dwmac-sun8i: Get the EPHY clock and reset before the MAC probe
+    https://git.kernel.org/netdev/net-next/c/5a4c05fc5951
+  - [net-next,v5,3/6] net: stmmac: Balance runtime PM when the probe fails
+    https://git.kernel.org/netdev/net-next/c/629dffe918d9
+  - [net-next,v5,4/6] net: stmmac: Assert the resets after unregistering the MDIO bus
+    https://git.kernel.org/netdev/net-next/c/820aa9645ec5
+  - [net-next,v5,5/6] net: stmmac: Add MDIO init and exit platform hooks
+    https://git.kernel.org/netdev/net-next/c/8e6b1d3194a4
+  - [net-next,v5,6/6] net: stmmac: dwmac-sun8i: Register the MDIO mux in the MDIO setup
+    https://git.kernel.org/netdev/net-next/c/8c030d8e6901
 
-Board with SID 0x2c = 0x0503 (code 3):
-  - 0x06 = 0x3800 (+3); link up, 0 % loss, 0 flaps, 0 RX errors
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-No "TX trim" warning on either board.
 
-Tested-by: Viktor Lazarev <vaksick@gmail.com>
-
-Thanks,
-Viktor Lazarev <vaksick@gmail.com>
