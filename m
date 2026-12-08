@@ -1,117 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734390;
-	b=vi5KltSCA6MaJMNB6WAb16P327S/MrBFzrt2gy8Y65hxO+uiKNRSvk6NP8ApbQ9F5ooj
-	 9drTJz18tzudzEJ1WmeZd9P9tZodfZvK6XA0wcBQnpusv+4nYwP000o71tpSQxkhzAmDY
-	 PAGNcSGi9SIkvpAUGt9wFdVVL49hhYgX/4hrp6WRE4GFb/maMrYXsqRHElsuWHlf0lXcA
-	 qOkOgIeoVSOefvrOr3XukLTjNDGA+CF8nNLUAfLv2h5FN+EbmlmdoLYLTW4lWAC9S5h+p
-	 wM2uPNFm3my7onRzsZAJ6LPcVMrwyFdPDuftyWUzjeJ3/hVUb26YhsL4FOpDyK96MtQ==
+	t=1796738026;
+	b=inMWsr1C0aS9HRfn7izc+Rok8917hUqVIv/irW8IXlCFPzTl829eQpp6tkt+nYfyYJWF
+	 laDFt4EHxauU+nQOy5UyOMtzd3HkXtadoIyfGqX4bmW/USFNj/dP8EdRcuBxnq3gFSZQ+
+	 vEYB4rh1+ucuFJSlsYk0LPdUWbRw1pbdgsMiTBIlPPagqKao6XTspEJ3U5sW3Jz8agW3r
+	 HSnD02Xb/IW2FT81XeJTtZrqr6ivNYhP/o3wiKpSGCik5iXVXcnUsmuRpAQ12YCSH8s9g
+	 M0+eVOoS/itJaHSL1kbD2Ct32AJlzKjgv3wPNrx1F4Tm0SuO2hO5vaoHNMtopP/7tag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734390;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738026;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nEXqQpswP4cY/p+k72fDJYsXCNzTqy485jJ/FB8V5dA=;
-	b=s5pMFlyRXPf/NpNDpbuTE654C58w30RKzBtarzdyIQxiljclddEgiU1f8XLEwd1qPQ5B
-	 8vx9WjCu1phQIoCRmhdTCuxXPyKZw4dcXVfLxp0utZM13SGFhBbpPHKZn8D1LWtSTMYZz
-	 x3rMRZomwU7ebqNNcAxajCJW5A0hpZcQlJZzXlUm+r/0doWKpZSVvsHBpJVaPE2z/bPdC
-	 bChckdJkJ0elIefIbW8vP3YipimpDecrdTcCGNIVkUJLBI7iIg1o8mb7W8Jdr46P1fDmH
-	 JOqIADHmOE4CGLfQaqH+pI0wXLaNV++mT75CkdX6CrUujJ6KmO76aXb+H2AADfoJnXg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ikGTaCSzTJAcyYA0eFjWB/T7nd1wSuUwbaVY+csosjo=;
+	b=KKldaXym40lx/8/O5wrCrJhzDdrJ7CT4DQgVi1cj9yK33R552f6mpZJX9rdDjp/cFLM8
+	 6fYPWphiA8YsT/dIzH3s5COsL0tokEbLi/9lDFJ4XeC6XHV/hsTHLRel+FTbZXR1N3D3O
+	 xukBaPrPESSV9WE2fzKdgTpfQ32/lbjZW8cs9NXoyQDn5DXJMh6keijCCzEPRiV/G917Y
+	 7ShzENC3Qtv2QjDghSOM55xmhHc+o6i0GdxZFqkJTrFvEUP/LDCdu5hyxqCX15TJiXTSq
+	 uLgAj2GN6gUqrshPXeGEAdDwB6d4O3zHPE7wGR29ACBScvKk+4OIbZrvgYkXTKrpdNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k9iyhNHJ;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zCZpD5im;
+	arc=none smtp.remote-ip=74.125.82.53
+Received: from mail-dl1-f53.google.com (mail-dl1-f53.google.com [74.125.82.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A7E606A334
-	for <linux-sunxi@lists.linux.dev>; Tue,  8 Dec 2026 12:53:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9A7E606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F7CB606A333
+	for <linux-sunxi@lists.linux.dev>; Tue,  8 Dec 2026 13:53:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F7CB606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k9iyhNHJ
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so7328211c88.1
-        for <linux-sunxi@lists.linux.dev>; Tue, 08 Dec 2026 04:53:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zCZpD5im
+Received: by mail-dl1-f53.google.com with SMTP id a92af1059eb24-1b546061d58so1851874c88.1
+        for <linux-sunxi@lists.linux.dev>; Tue, 08 Dec 2026 05:53:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796734389; x=1797339189; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nEXqQpswP4cY/p+k72fDJYsXCNzTqy485jJ/FB8V5dA=;
-        b=k9iyhNHJp1R3YCkK8GxBZwTDMVSgjsDcCkeFx2yt1qWMBxoqwm/1Vm6dHsPgcnDL6B
-         rja3tJaU8QGJT2gpbmNs0nAPISpSExOvqH1HJRi3U1GVpbpQDFwnZPnkk3hZ4Dyce2E4
-         GkNVjLEPWRfiqziLlzdX80Nz2uBU/9dxxx363nhOiFpOXQbnaOZwb0HNi2hWbbZSUtTR
-         Fb7SBzoZclfzFOT3Nt0BMPPYh+Udxi2qtwsHOyvYN6K7Gm2VW3e2XP6nMbQogziLLSy2
-         b3JU24VmqqeQ1HSsApve44zOIwtYq0eiPOYE2sCEqouHWJKhHnpRWjRUrecTyyGMB71G
-         TdHg==
+        d=gmail.com; s=20260707; t=1796738025; x=1797342825; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ikGTaCSzTJAcyYA0eFjWB/T7nd1wSuUwbaVY+csosjo=;
+        b=zCZpD5imLdkY5pSTgGR57gEAg/bycCAlW8qZZSgFCjddEt2eTocBAFSbcg0FMreUsg
+         FP0TPRfxERYcQUQIwXv11mT0gQ7rpZmM1ttBskPzxlnuJOV9XM1eskGwaDuD9L59LvDI
+         1AR8/Cu60/EFX9hdXkdERLcjfc6Gqc0JSXs6ulcjouCRRb1nG/cLePEAcy3XUnuFOZW4
+         dmkGkZt4JS2uEaP+8qlt19l9Xm68aIcG3DbB5wQQffThl3QYIoU8YbMefuX2DqkzLzML
+         dkAOIyfmtmEZaOAcagtJsB8Zc2Y11g9lOft0lk8DTJ6M5Dc+LmSLZSlF1PeH8YLGBoEc
+         xw3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796734389; x=1797339189;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nEXqQpswP4cY/p+k72fDJYsXCNzTqy485jJ/FB8V5dA=;
-        b=W4fu9z7x5Zh3jb8khuOUV6Au8QRac9hkT39xAz8TS75W+M906FcVAqc+2MnZx41StZ
-         NbKtuLgnzoOP4iuxg32faa5ZgaDxWB/yoHcVTiMXncXdXd9Jsn5Xp+SSp9Zj3h+Sa/5B
-         da2HUNDp6nWO/jN+jgc63kNBmdmPO58U1Xx4TlBrXBBS59oNwwr7Mrt5rWCQmCkVG7XU
-         NoAYQ4lmhwBBkY//EhX3lUfuUgLpevgBHd5jnuHc12ggmZkEQRDmrspty7iZ/B2VsnvW
-         mYEtdgChuq9njNK3qmAr2zjkeZgy1QtSGdDAHf8xPAKf3jk+2jLcoy59vJjCGDICWRKP
-         7LfA==
-X-Forwarded-Encrypted: i=1; AL+hErHvlBwoPELul65wbpG/xtOLkGsenwsOCBXtjJXsjUO6Z4lHii5R8giZ22BqnvTbSw3NkhKZ3/uYP9Rr7w==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+VfSYZQvMl84qu6M7l5Pt0ytX7Q9tyXiTfDv8PRphSgaToJYYo
-	Ufq6w3YtaLHi7dIuBR6ZTIz3f/M+kOMPG4hh6kjXoUPKfyfVMQIu32zV
-X-Gm-Gg: AZFdTZdoiDkitee6fsyFwvtwTcsNZSo6ZqKFpvyhtvUidrq1ENsnaiWMNLG3LSc2sU6
-	QtuIv3fppsPSRl9+q/NIjzDZ2pzY/1CISgej7SVrHu4Oo8jzXgwFAJSeY5ERvyWIz9DLYYGt1Tt
-	zx+z2unkJLWdtsMsPf/Q63LC7R9DBkV93y+piOnN6sLTS8xqSdyDlHcRJ4MT7D2SCCQlVvYdHM3
-	OmRPfApGYt+Q5VB3LkoXZxTgUrCg81cd0mCFJU7v+yNysWgQ3GdWom92X9moEbJrSdlcykW7GEZ
-	p4WkiInWaDERjyLDJ5FiscRsOUeeXaVZPWBJS8ZpbrgFIugUE0I1G2vb6m93ux3EiU4Uh89nOax
-	+izgOS2c7xOs7nO/Fo7Fovfd2RrK2FhfCY2Hm0/+Gfo9A7zk2c+pMAlmc5+Kq4Em5/wBuTFYDRb
-	Sfdyl32JavZZsifa3K2VdkqZ57Xu/a7SAXY0Ws0QlSLM3zXhdG+V4SkF3DUgyRL8V3sebNoFpFK
-	a2MSlIkmQpKcF8ModvLjMlL7okVskxLSm4FJBb7BrltAEFRqlU/xqcBvG7Vwu/GJ6qr7g5NbEBq
-	0qvWdFmhZb2xaBDoZL0u3kQP9Cm2EdMsxDIfv5zUkSZtBvhUtkIxCYm1xDufqGKmQlhN+Ah/++w
-	6vb9MVAiupKng6iR+E9qlY6upNeOfzMDcyuLHpm18r1//7K1qXTby1AKhiWBALXs6+mXYOg==
-X-Received: by 2002:a05:7022:f50c:b0:1b2:42db:8a1d with SMTP id a92af1059eb24-1b5e09740d4mr9291515c88.29.1796734389098;
-        Tue, 08 Dec 2026 04:53:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796738025; x=1797342825;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ikGTaCSzTJAcyYA0eFjWB/T7nd1wSuUwbaVY+csosjo=;
+        b=fE6OtJ374FX62Lgunvr2Wjb57YbfR9Igc5UJlVOxltzjI5XmSgx0cz+d67k5+gCsxl
+         9tjKZzgo1KqlhG/lrzzF/wS7vRAHQypbujkx4t9lguI8bXdZcyUXmYA+u6Pqro8HA2o1
+         w6uYxjEa1fiQCr6HefAJpS9LODt8YoVzymoxPOaOUMCuGRDOdQG0e8M5NasE6ric4oa4
+         Xj66SL9IiBxjt8v2+Zg4lp0+4KGsX27mesG3uNGc+o0d5oz8Hfp88kFdGH61E6O3b3FW
+         mArgung8iNosUxuqTzPfkpBF6aRVtxsUI4Md92CDJlgHb/heu/j8j1e7rj+5HAhV9NT0
+         3KKw==
+X-Forwarded-Encrypted: i=1; AL+hErHkIYYEkpgy1Hvde4ikTQnXRptdghIsvbTp6uqDSusFwO9QU2PGtbp4Mz7FxtWo74vF1ECHviAAQ7QjBw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHOpv0I0w9EFAqimUowrG7S+XrzkPCyW9dDbXW7Tn2c77te+Wch
+	vzoFtWv4UfLJQ9IM/E3LRuTnes5A25UyUF4CKYpEcpcqySzb5rOz5Gt6
+X-Gm-Gg: AZFdTZfmigQpF/cWwOeU9zsLvMYX4lehijcZGnv3H0urlu745FF6XnBw2OukGz3VOPw
+	/gWi+7+7HqjL2gvIVn5B+Aq/0wxllh9AQmTxbEXMJMvqU5bedoWqx5Mhtong/qrg0lQih0PRal2
+	udQX7LrfB+DUtW6kHn8gMuuNTjfwzJHEmPrZ3XH1J0hXbhoqACT5iUVKv52bTeCctfEHudZAzSa
+	Kzh/e2cUitxHxOzeBGlOedp+14g5+SxJC2YNh/4ekgydcPnejzSNQvgyJ2smIwG3Y6Ya8vHYpGr
+	LIHoCqF0/94QkqeCYWU0z+V6mCkaCI6ruPuOvou0ZG/5yX1HafN9rfBtMLBXE98/W4r4PWZ+zAb
+	J7BkUVh9alw+zxCcKJAkiK+7RP6BIGim19NpibgMGvnWvlGBdvKB5GWZzCAwVq3tOV1qyMIKQ+0
+	aZYhZslUVOCOHOPY5gU+Q/rYy8SHKE24LYt4xz3cvbDsAX1Dp63eGU9Z8AAuQ3NooTzd4OnJTIk
+	K013j3au1u1/YfnpdPM2KxjD9iSs7FQUowN71esJF867orz+ZefUvnYt9+rXmXkcyidLBRjKp0e
+	cC7xFp8hAR9LY0fIq61b9JIBai+bMxON3qr+YYcjeL+72lCPL8JYZydPv+R8Mfwzay9JDuerD/S
+	2tL+RRABX52NZ8UTZnTSE5vBJVoM/VPruowPi1VetDMNRJ9bt
+X-Received: by 2002:a05:7300:f40a:b0:387:4409:ad1 with SMTP id 5a478bee46e88-3875217363fmr13009315eec.32.1796738025297;
+        Tue, 08 Dec 2026 05:53:45 -0800 (PST)
 Received: from localhost.localdomain ([2804:1b2:aa43:7765:414c:837c:494c:f447])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642e254sm44886874c88.4.2026.12.08.04.53.01
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875218bd23sm55566540eec.8.2026.12.08.05.53.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 04:53:08 -0800 (PST)
+        Tue, 08 Dec 2026 05:53:44 -0800 (PST)
 From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
 	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
 	Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
 	Samuel Holland <samuel@sholland.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Mathias Nyman <mathias.nyman@intel.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
 	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 06/14] phy: allwinner: Add Allwinner A733 USB 2.0 PHY driver
-Date: Tue,  8 Dec 2026 09:52:50 -0300
-Message-ID: <20261208125251.2004506-1-vinicius.eduardo.pedrosa@gmail.com>
+Subject: [PATCH] phy: sun4i-usb: don't touch PHY0 from the detect work after phy_exit()
+Date: Tue,  8 Dec 2026 10:53:32 -0300
+Message-ID: <20261208135332.2032644-1-vinicius.eduardo.pedrosa@gmail.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261130053428.253765-7-alastair@d-silva.org>
-References: <20261130053428.253765-1-alastair@d-silva.org> <20261130053428.253765-7-alastair@d-silva.org>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -123,44 +104,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi Alastair,
+sun4i_usb_phy0_id_vbus_det_scan() drops the PHY0 mutex before it
+forces the session end, sets the PMU passby bits and re-routes PHY0,
+and doesn't check phy0_init again. phy_exit() takes the same mutex and
+can finish in that window: the work then writes PMU and OTG routing
+registers of a PHY that was already shut down, and sets the passby bits
+sun4i_usb_phy_exit() has just cleared.
 
-On Mon, Nov 30, 2026 at 04:34:01PM +1100, Alastair D'Silva wrote:
-> +	val = readl(u2phy->base + PHY_USB2_PHYCTL);
-> +	val |= OTGDISABLE | VBUSVLDEXT;
-> +	val &= ~SIDDQ;
-> +	writel(val, u2phy->base + PHY_USB2_PHYCTL);
+Do those accesses under the mutex and only while phy0_init is still
+set. The extcon notifications stay outside the lock as before. A
+work that was already running when PHY0 is exited and initialised
+again may still apply one sample taken before the exit, as it did
+before. The run that init queues samples again and corrects it.
 
-I found a possible reset ordering issue here. In v2,
-sun60i_combophy_usb3_bgr_enable() releases USB3P1_USB2P0_PHY_RSTN
-during the combophy probe, before sun60i_u2phy_init() clears SIDDQ.
+This race was found by code inspection while reviewing the PHY0
+clock lifetime. It has not been reproduced on hardware. The change
+was checked with an interleaving model and a W=1 build.
 
-On one of my Cubie A7Z boards, my local driver with the same ordering
-consistently fails the DWC3 soft reset. I replayed the relevant v2
-register sequence through /dev/mem on my 7.3-rc6 lab kernel, including
-SERDES_USB3P1_BGR = 0x00330033, usb2-u3-utmi enabled and the
-phy_calibrate() handover after the probe. In 3/3 runs, DWC3 probed
-without -110, but the high-speed hub appeared as a full-speed device,
-failed enumeration, and xHCI died shortly afterwards:
+Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+---
+ drivers/phy/allwinner/phy-sun4i-usb.c | 34 +++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 13 deletions(-)
 
-    usb 3-1: new full-speed USB device number 2 using xhci-hcd
-    xhci-hcd xhci-hcd.3.auto: xHCI host not responding to stop endpoint command
-    xhci-hcd xhci-hcd.3.auto: xHCI host controller not responding, assume dead
+diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
+index e2fbf8ccf99e..097dcd3e9e75 100644
+--- a/drivers/phy/allwinner/phy-sun4i-usb.c
++++ b/drivers/phy/allwinner/phy-sun4i-usb.c
+@@ -633,21 +633,29 @@ static void sun4i_usb_phy0_id_vbus_det_scan(struct work_struct *work)
+ 	if (id_notify) {
+ 		extcon_set_state_sync(data->extcon, EXTCON_USB_HOST,
+ 					!id_det);
+-		/* When leaving host mode force end the session here */
+-		if (force_session_end && id_det == 1) {
+-			mutex_lock(&phy0->mutex);
+-			sun4i_usb_phy0_set_vbus_detect(phy0, 0);
+-			msleep(1000);
+-			sun4i_usb_phy0_set_vbus_detect(phy0, 1);
+-			mutex_unlock(&phy0->mutex);
+-		}
+ 
+-		/* Enable PHY0 passby for host mode only. */
+-		sun4i_usb_phy_passby(phy, !id_det);
++		/*
++		 * phy_exit() may have run since the unlock above, and it
++		 * holds the same mutex: only touch PHY0 while it is still
++		 * initialised.
++		 */
++		mutex_lock(&phy0->mutex);
++		if (data->phy0_init) {
++			/* When leaving host mode force end the session here */
++			if (force_session_end && id_det == 1) {
++				sun4i_usb_phy0_set_vbus_detect(phy0, 0);
++				msleep(1000);
++				sun4i_usb_phy0_set_vbus_detect(phy0, 1);
++			}
++
++			/* Enable PHY0 passby for host mode only. */
++			sun4i_usb_phy_passby(phy, !id_det);
+ 
+-		/* Re-route PHY0 if necessary */
+-		if (data->cfg->phy0_dual_route)
+-			sun4i_usb_phy0_reroute(data, id_det);
++			/* Re-route PHY0 if necessary */
++			if (data->cfg->phy0_dual_route)
++				sun4i_usb_phy0_reroute(data, id_det);
++		}
++		mutex_unlock(&phy0->mutex);
+ 	}
+ 
+ 	if (vbus_notify)
 
-With the same sequence plus a 100 us pulse on
-USB3P1_USB2P0_PHY_RSTN after clearing SIDDQ, 3/3 runs enumerated
-the hub at high speed, along with the FT232R and USB touchscreen
-(222a:0001). This was a register replay on my kernel, not a test of
-your series.
+base-commit: 6bdfbe223ed4735073c299a6645ebd3faac3f51f
+-- 
+2.43.0
 
-I have access to two Cubie A7Z boards, both revision v1.11, running
-the same kernel and DT. One consistently fails without the reset
-pulse, while the other works without it. I haven't established the
-underlying mechanism.
-
-Could the USB2 PHY reset be released after clearing SIDDQ, or pulsed
-at the end of sun60i_u2phy_init()? I'm using J4 for a USB touchscreen
-and can test your v3 on the affected board and provide a Tested-by.
-
-Thanks,
-Vinicius
