@@ -1,88 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.37
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796744669;
-	b=t3g2tf3EudNsglpDOg9zShHWkCSR0UKjmt9/APKx8amj18X0kR4sE/0Pue4e8G052BbE
-	 MAK4VMSNF/AfeV15Jx/2JKgRMewchG2uCpJypXA9qL7m/d//rQQ95/laKd5Dm/WIVGOxY
-	 4I0L5+T3k064eicDqUa0Gf0GjharLqSx73uevIxTa4gOUXD8AB0kq+aCRTiDSOWjPd81E
-	 V8a/lUXfmXWdCaag3ho0UD6vJnxMz11gEnPHo5SVXMxfUwF3eXTlyuGo6Gj3CjWq4TzT6
-	 ax4fsQbp40oQjWreOiSFJ+c55CzxwxayATTdz//RwWunjg0Cy/RKPtYnuxmknNoKzMQ==
+	t=1796744686;
+	b=PIv5PtvZMX0+C8IboF1O2mva+9rqWDs0LJ5uURPmP0rv0Vcgi8fJZbkQ/Jp5k+YyTMY7
+	 AYC+ah8QqQfqeok8Iv7JYxc5ldjsniFXBFshaL+HwORZkzTt65+jUt4IPiOEE6jrOzK4T
+	 FO1XOQKo/lRO7SCfcLrvBUj87pVc8XlS4KdaMvT3gI1+FZmXBkEqiToKsYbj62pZ1ADwd
+	 4uKRHMhsQr56S9HI9iV7sFYYZqfCwuT49Ppz5Qip0LZpqKxvjygSmGzqAZ7kYwWTtpQj6
+	 C5BMWpVSB+tzNEONlD0b1xiRfk1ob/wqxNBC4W2n4bK9zkeavwjeTjYYCjLVzsERAdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744669;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
-	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
-	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
-	 X-Local-Domain:X-CMAE-Envelope;
-	bh=fWIo26ImMPDm+quwG8uT1QKqWyeYfnqJBr+O5P7idKE=;
-	b=GMYygWTAalL5+uw3Az6Io6AkkCs9QLJ1Vihi5n4CANt3UYQcSkIbfY/Iw2GfF09CxACc
-	 zQp0nrA1ZGcxjBwRNXTW2KLhWO1QUauj8yez9Q5ommQeddcya+0etfLWx5QuCtA9kIL4t
-	 nEwWQRZJhCbIZd9/oGDQ/s186237l7/ajPcCttWAHdhEkqMihdG8vyNiibZXNDLfLB07A
-	 z6JxCnwDSlygSvCIA+rIWIlFLXFo79HGvGCP0dH8DfSPBEyjxn4mOahayhoQ8BxGRAHaS
-	 uYr5MI0TpOA+PkqtA9Bv7wMROX+bv9FLPv+Jv0d/Tp3SDpxpZq3P/9bquHM8OQpXhnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744686;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=E7te3mHHpGo12lDeqg2ko578zfH5mdepXO8sS7sdRjQ=;
+	b=GTuiKuwCFa7+wyH/j/yZccZ7kE+FwW+8TGHLGN/sb95xUjSUI0SYstYa0zFUKAsdiqP3
+	 wnfcOCdhYr1Y5P1rOgkGvsfOj+zeyXbDcvm9vo3qhojMHvFis4SzLqWAo67/vbDvZBD7O
+	 2zFYIs3DeoNgPHKshnOp+Pj9iPKpr5/laM8YIFegC5GHS0NbFdHoLOG1oAXIGHAc+EDbr
+	 nnQcymN5MS69f58wZLzG5dZTYrsChxLHk8yGYLf2Ir9uIm2zy/x99UFm2+y2sgfoDL2Cm
+	 +lSI+qSE9CkuAONMcANRElIu1pPIyJU5A/grB7m1GnCyCYQxlGScg6rpb+AZEJ71jWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZyIdaTKr;
-	arc=none smtp.remote-ip=44.202.169.37
-Received: from omta038.useast.a.cloudfilter.net (omta038.useast.a.cloudfilter.net [44.202.169.37])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaHOznid;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3A11606A687
-	for <linux-sunxi@lists.linux.dev>; Tue,  8 Dec 2026 15:44:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3A11606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AE1E606A330;
+	Tue,  8 Dec 2026 15:44:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ZyIdaTKr
-Received: from eig-obgw-5005b.ext.cloudfilter.net ([10.0.29.189])
-	by cmsmtp with ESMTPS
-	id awznxBTuhV16IaxMixtcn3; Tue, 08 Dec 2026 15:44:28 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id axMhxqStDl0cZaxMhx0TTt; Tue, 08 Dec 2026 15:44:28 +0000
-X-Authority-Analysis: v=2.4 cv=JNI7s9Kb c=1 sm=1 tr=0 ts=6b1825dc
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=VwQbUJbxAAAA:8
- a=pcl_BSsBmK9Co3tdVogA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
-	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
-	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=fWIo26ImMPDm+quwG8uT1QKqWyeYfnqJBr+O5P7idKE=; b=ZyIdaTKrFieYMjsgIrCuTRUBJm
-	XWLHI1FYhdpD8k3UvCD/2nIhBCOgp0M2Rii6uNXF5QOXt8jog6bBpFko3yhCjEipbUDwp1PeFPmoO
-	RO4B2ce9pONzNF6NUDR7hjf2GLytuAmfa7lSVKUG/o3Gl2y6Kf6SJRLmyLKrj53TV2NxW0yQEHr10
-	k9kybGeD9SYLfBqmT1FE6SvplidJgn0vevWCk9xGpWJH25r8EpAwTDH68lFe8G1dMGzN1BEK6VbEx
-	yrusgsAp9cglLvX7MpcXJBqz7JqKtGFKx2gYd6AZNTH+tZ+bzALE4eQOjskq9cIx6jMK6Hvq253Wy
-	Jam6E34g==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:33122 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xaxMg-000000004Kw-1tK6;
-	Tue, 08 Dec 2026 21:14:26 +0530
-Date: Tue, 8 Dec 2026 07:44:25 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	linux-watchdog@vger.kernel.org, Maxime Ripard <mripard@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Andre Przywara <andre.przywara@arm.com>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>
-Subject: Re: [PATCH] dt-bindings: watchdog: sunxi: add Allwinner A733
- compatible string
-Message-ID: <11fe4660-d453-45af-8530-45c0b3b09189@roeck-us.net>
-References: <20261129162118.4157045-1-tien.nguyenminh@embeddedlinux.blog>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OaHOznid
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 857AC1F0092B;
+	Tue,  8 Dec 2026 15:44:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796744685;
+	bh=E7te3mHHpGo12lDeqg2ko578zfH5mdepXO8sS7sdRjQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OaHOznidabr66GUUqivVavokCRWwAzMSsgGrG+0i4e7xiPIio+pQHwsD31BrXFm7O
+	 77iJCzHUKe+6hSLm5DS/dvRkfQmG7Pdm2NwrFvc5I8uozCJnrujGSBsh3nRPEZmU8y
+	 nsPEXaxrYh2ddFltbMfpITyjRhKoRO1DvJMnwqI30Y6NweluudcgbYAcpZoGrg5A48
+	 qe16fx/dzAZuaUTSF95nEtcXk1mrhpSxyZBNrZqQNtHyBG2iFCWJIpBU38+sT7lAeB
+	 1oibmv/Y0LUeqn3W5SOEJw7HYiKHMkzXepTcB9bXLD1i2tf7ZyDnMFt+Csl6LrCqEC
+	 1g7HcqKxzwXlQ==
+Message-ID: <sashiko-outbox-256935@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 01/30] dmaengine: add tasklet-backed channel BH
+ helpers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Allen Pais" <allen.lkml@gmail.com>
+Cc: dmaengine@vger.kernel.org, linux-amlogic@lists.infradead.org, imx@lists.linux.dev, linux-sunxi@lists.linux.dev, vkoul@kernel.org, Frank.Li@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com>
+References: <cover.1796741955.git.allen.lkml@gmail.com>
+ <89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -92,45 +61,127 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261129162118.4157045-1-tien.nguyenminh@embeddedlinux.blog>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.linux.dev
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xaxMg-000000004Kw-1tK6
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:33122
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 43
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfFqrwKiQ59HlzFiIUV9iJvwE+IdAHMTO30ny9GFPw9Y0V1DVQeRazjyMGK72KZRSgVYxmvjOShymETxmFf98CXA/AtZ+tTJT81U8bqWhbfZ/PsOahTeS
- lgxW+Ojiv35Wjxxa5OZtyjZctoikN4DjrHaExRnr+3SZeoe/m3kKTXWVk3SycC4QYMh+evSnVjDZECT37THEntw2i6939lefPwCtcqweI5ZNoyRAOGu0PjpT
+Date: Tue, 08 Dec 2026 15:44:45 +0000
 
-On Sun, Nov 29, 2026 at 11:21:18PM +0700, Nguyen Minh Tien wrote:
-> The Allwinner A733 SoC has a watchdog compatible with the one in the
-> A523: the control, configuration and mode registers sit at the same
-> offsets, with the same key fields and timeout encoding, and the same
-> choice between a clock derived from the high-frequency oscillator and
-> the 32 kHz one.
-> 
-> Add the A733 compatible string, with the A523 one as a fallback. The
-> A523 entry is already in the list of IPs with two clock inputs, which
-> the A733 watchdog has as well.
-> 
-> Signed-off-by: Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>
-> Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] dmaengine: ti: k3-udma: udma_probe() mutates internal
+  dma_chan.bh_work_fn
+- [Low] dmaengine: undocumented locking and lifecycle contracts on new
+  BH helpers
+--
 
-Applied.
+commit e5b9e7d1b8cf4cefab25e28e17fc9f9729a0bdbb
+Author: Allen Pais <allen.lkml@gmail.com>
 
-Thanks,
-Guenter
+dmaengine: add tasklet-backed channel BH helpers
+
+This commit adds tasklet-backed bottom-half helpers (dmaengine_init_bh(),
+dmaengine_schedule_bh(), and dmaengine_kill_bh()) to struct dma_chan,
+converts virt-dma to use them, and updates drivers that directly killed or
+overrode the virt-dma tasklet.
+
+[ ... ]
+
+> diff --git a/drivers/dma/dmaengine.c b/drivers/dma/dmaengine.c
+> index 7eb8d53b48638..cbc1c9192e282 100644
+> --- a/drivers/dma/dmaengine.c
+> +++ b/drivers/dma/dmaengine.c
+> @@ -1466,6 +1466,48 @@ static void dmaengine_destroy_unmap_pool(void)
+>  	}
+>  }
+> =20
+> +static void dma_chan_bh_entry(struct tasklet_struct *tasklet)
+> +{
+> +	struct dma_chan *chan =3D from_tasklet(chan, tasklet, bh_tasklet);
+> +	dmaengine_bh_work_fn fn =3D READ_ONCE(chan->bh_work_fn);
+> +
+> +	if (fn)
+> +		fn(chan);
+> +}
+> +
+> +void dmaengine_init_bh(struct dma_chan *chan, dmaengine_bh_work_fn fn)
+> +{
+> +	if (WARN_ON(!fn))
+> +		return;
+> +
+> +	if (WARN_ON(chan->bh_work_initialized))
+> +		return;
+> +
+> +	chan->bh_work_fn =3D fn;
+> +	tasklet_setup(&chan->bh_tasklet, dma_chan_bh_entry);
+> +	chan->bh_work_initialized =3D true;
+> +}
+> +EXPORT_SYMBOL_GPL(dmaengine_init_bh);
+> +
+> +bool dmaengine_schedule_bh(struct dma_chan *chan)
+> +{
+> +	if (WARN_ON(!chan->bh_work_initialized))
+> +		return false;
+> +
+> +	tasklet_schedule(&chan->bh_tasklet);
+> +	return true;
+> +}
+> +EXPORT_SYMBOL_GPL(dmaengine_schedule_bh);
+> +
+> +void dmaengine_kill_bh(struct dma_chan *chan)
+> +{
+> +	if (!chan->bh_work_initialized)
+> +		return;
+> +
+> +	tasklet_kill(&chan->bh_tasklet);
+> +}
+> +EXPORT_SYMBOL_GPL(dmaengine_kill_bh);
+
+[Severity: Low]
+Should dmaengine_init_bh(), dmaengine_schedule_bh(), and dmaengine_kill_bh()
+have kernel-doc comments documenting their calling context and lifecycle
+contracts?
+
+dmaengine_init_bh() expects a zero-initialized channel, allows only a single
+initialization, runs fn in non-sleeping BH context, and must be paired with
+dmaengine_kill_bh() before freeing the channel.
+
+dmaengine_schedule_bh() is safe from hardirq or atomic context with spinloc=
+ks
+held, and its boolean return value semantics are undocumented.
+
+dmaengine_kill_bh() may sleep (so it cannot run in atomic context or from
+inside the BH callback), is a no-op if uninitialized, and leaves the channel
+BH reusable afterward.
+
+[ ... ]
+
+> diff --git a/drivers/dma/ti/k3-udma.c b/drivers/dma/ti/k3-udma.c
+> index 78a67cb9d6e00..14cf34dbe279c 100644
+> --- a/drivers/dma/ti/k3-udma.c
+> +++ b/drivers/dma/ti/k3-udma.c
+
+[ ... ]
+
+> @@ -5627,8 +5627,8 @@ static int udma_probe(struct platform_device *pdev)
+>  		if (!uc->name)
+>  			return -ENOMEM;
+>  		vchan_init(&uc->vc, &ud->ddev);
+> -		/* Use custom vchan completion handling */
+> -		tasklet_setup(&uc->vc.task, udma_vchan_complete);
+> +		/* Override the default vchan completion handler */
+> +		uc->vc.chan.bh_work_fn =3D udma_vchan_complete;
+>  		init_completion(&uc->teardown_completed);
+>  		INIT_DELAYED_WORK(&uc->tx_drain.work, udma_check_tx_completion);
+>  	}
+
+[Severity: Low]
+Should udma_probe() avoid writing chan->bh_work_fn directly?
+
+Direct assignment reaches into an internal struct dma_chan field, bypasses
+the WARN_ON(!fn) check in dmaengine_init_bh(), and omits WRITE_ONCE()
+matching READ_ONCE(chan->bh_work_fn) in dma_chan_bh_entry().
+
+Providing a dmaengine helper to override the callback, or a vchan_init()
+variant that accepts a custom handler, would keep the BH fields encapsulate=
+d.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796741955.gi=
+t.allen.lkml@gmail.com?part=3D1
