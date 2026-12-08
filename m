@@ -1,56 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796738965;
-	b=b7XYwypMLaTumRKdM0WskoC6XukmX5pBxMX/pcKmV3SYPaB+TUjvncs631zcX9YrXzgs
-	 Wtj7Dmp+YxwN1LJQ76gEha3h/1OH9yEziqByQ9b3d8Q9KKYzV1SMrRiQG3gY+xpZUJ3nM
-	 qDLD+WjY2P72Nk+z9KaUoUtnUwxfwLecIQOb72GL4GJWDSPwTpKCk1xuVUIdt9xT5arC2
-	 1P14N6WsXmAhQlORrkJtbCJFTxYLpHH56c96bXvn6uTYdh2Rh1qiYfVEfpP7kGfI7XDwh
-	 dlU0dhCTbW8uLxOwaEHG0849UjEw5LDWrFWbimcfSrCdlRivi93PbrKtprhVxoQABCg==
+	t=1796740603;
+	b=ozT3UexGVwF5mreFNZBIixTU/x8teSN7oUhzkDDgQP8XtEVBwPkWysbWigfQXN01a9eS
+	 UWoNTKH60JHDQ5Ro1dX28XT/lQ0kckJrykMTIRLJR7I73JQeoQqaeu5tyoMi2x/gwmWIZ
+	 LcX/+42J5EBo8vRthdrZRbbYA/j0S4gAJn07mWIwinb1SOY9X34WVDONbwdzQAKfcxiT3
+	 APQvlCD2PhI3AqSlGi70LfsoT87SeyHFGsx9vFNPAxr28qV+E50FWNzN7qWZY9ASdQrWf
+	 AdtjDClTqFPVsL67XeKA0ZXpO3/xWThC5AD6vA8ND/FgeA4baLOzoa6gYUUNiyD7OTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738965;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=LAWLsXZX6t2QLIprTY0SWZFVTfoRvQ1gmMxhkx3cafA=;
-	b=2/DmdM4PmzglvruFsOdo/x4h3Rx5+2CQIg0FiZFo6ylVWLcFwjJboYu2fwkWx2BgGbz6
-	 h1NydiEoPOEF/7QzVAPBFe7QqEJ6skgeQOuLOaSQcGv073rKyR6RHwpEoSC1sN849AZTN
-	 EMSD+vZCj17jV2PpeiS4iwubpmJrxq9SGqBUkXZ4LRhiJQxuhpDuyz4wDsvZq7NJ16c3Y
-	 hyXx0ewGxh/SKq0sq5XU7zKcnuX7XS1viXWNHa2A1beo08J+FMjl3QbZXa6gcOEoPnRCl
-	 e8KFmraqpSM4NgPhH1Re3crQ/FQ8jfNZOtDse0B4Y7r8BJ5fywsxQgre6Zf8+IQD1iQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796740603;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=P05LIOl6uXCl336nzL0LNt6gSuwbFTuLv16DjQ8kq1Q=;
+	b=f4gbRILHZ21ZB0e17MZ66TDQDWjwDNmbyltWOH2U1Zlodk/gYqvaIlokYTgDNuEFrn8/
+	 83GicP1QuLfaIJ1QNv1VQ04Bv4ZJ0uqzj10Tr+gWlU4aCJ/YCCj+m4wHf1ua3uPSeQSKV
+	 9Mjspk0U73YDKcsaLAKvjYwpcqgu78ZJynyeGnas/Ws6SATwJWElJfN3qbuZEXFu9frZh
+	 Z7OsfhljytnWsfKZaW+3hLqxmSYBiCRN7zaUy+7NAUw8SEcvFuUNzcwRErndIDv3zwHXt
+	 5vmgOxqym6CSdZD7d/OjKmtTUKJ0ap/Lmw5E4e0j5EVBRYijyDEoY1yUNUwh7UIE85w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WIzdbJv/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC4A606A693
-	for <linux-sunxi@lists.linux.dev>; Tue,  8 Dec 2026 14:09:25 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rEJcJ5Yj;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id C20B2606A32D;
+	Tue,  8 Dec 2026 14:36:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C20B2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIzdbJv/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F39931F00A07;
-	Tue,  8 Dec 2026 14:09:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796738965;
-	bh=LAWLsXZX6t2QLIprTY0SWZFVTfoRvQ1gmMxhkx3cafA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WIzdbJv/EcUThmnQKYWq7kZOOr2IyK3gJKawTdpRmGX8Fv8ExyIo2XBMXu26nVc95
-	 BPQ/hwq6AY4gXNI9HRZN7YKaLG7jhSx8OO4q6kQfQdRX7eyxSdYHQOYaUKm70G2xXs
-	 jE1KoZFoAArclMqxPLobHRtCU69opE26oPEnSkncBdJwoIuReFgVFjWdOqTKaL4+I2
-	 iY8DA/rNf3tOrUEDNKnax/pK25pxz8KpPAZKH9uVPOce4KN4aJ92LnNpCZv2IzOOjF
-	 WkZ4PhZ+nzoTRz4rR4WMDrY7OXod5Yzm8XPYVfvzXPji/yGiu2VSPchNAU+NR9dN0W
-	 jG8m29x2DTYKw==
-Message-ID: <sashiko-outbox-256709@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] phy: sun4i-usb: don't touch PHY0 from the detect work
- after phy_exit()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vinicius Pedrosa" <vinicius.eduardo.pedrosa@gmail.com>
-Cc: linux-phy@lists.infradead.org, linux-sunxi@lists.linux.dev, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261208135332.2032644-1-vinicius.eduardo.pedrosa@gmail.com>
-References: <20261208135332.2032644-1-vinicius.eduardo.pedrosa@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rEJcJ5Yj
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4EF971476;
+	Tue,  8 Dec 2026 06:36:39 -0800 (PST)
+Received: from [192.168.178.23] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E04833F632;
+	Tue,  8 Dec 2026 06:36:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796740602; bh=1IXGI+bhfepbUqcjf6aHGhCp5hpZgmwDQ9b6GeNmd3A=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=rEJcJ5YjJXquvFQJUWmy7pMElIjrN4rS3lcyFxeJvlEqJhx6cqt8sgqpAgvHv/lo0
+	 WXnVOdbio97hHILHbDR7FxHQsb55FZPq3fBuBywpX0g9q+rmtcCBZGRLIXg7rg1DqK
+	 psXfO4JjOFXW5GjviH3gdBXV7C7MsulWKuJhGAcM=
+Message-ID: <5467354b-4403-4b60-bb8d-024dda9a5ece@arm.com>
+Date: Tue, 8 Dec 2026 15:36:37 +0100
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -60,49 +53,46 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 14:09:24 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 0/5] regulator: Add X-Powers AXP318W PMIC support
+To: Mark Brown <broonie@kernel.org>, Lee Jones <lee@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ mfd@lists.linux.dev, linux-sunxi@lists.linux.dev,
+ Sashiko <sashiko-bot@kernel.org>, Conor Dooley <conor.dooley@microchip.com>,
+ Jerome Brunet <jbrunet@baylibre.com>, Hans de Goede <hansg@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Liam Girdwood <lgirdwood@gmail.com>
+References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
+ <b3bdec98-95ab-47cb-a42a-c9850c41be81@arm.com>
+ <3b034607-4710-466f-8d38-de4c9068cfd1@sirena.org.uk>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <3b034607-4710-466f-8d38-de4c9068cfd1@sirena.org.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] phy: sun4i-usb: missing Fixes trailers on bug-fix commit
---
+Hi,
 
-commit 4f32bf4c1161c8ef720d687a03b8d07523e30ee6
-Author: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+On 12/7/26 17:41, Mark Brown wrote:
+> On Mon, Dec 07, 2026 at 05:20:23PM +0100, Andre Przywara wrote:
+>> Hi Lee, broonie,
+> 
+>> On 11/27/26 11:37, Jerome Brunet wrote:
+>>> This patch series adds support for the X-Powers AXP318W PMIC, which is
+>>> used recently on new boards with Allwinner SoCs (the A733).
+> 
+>> Is there any chance you could take this series and put it in next?
+>> If I understand correctly, you were fine with it, there was just a conflict,
+>> which Jerome fixed by rebasing on -rc2?
+> 
+> It's a MFD series.
 
-> phy: sun4i-usb: don't touch PHY0 from the detect work after phy_exit()
->
-> sun4i_usb_phy0_id_vbus_det_scan() drops the PHY0 mutex before it
-> forces the session end, sets the PMU passby bits and re-routes PHY0,
-> and doesn't check phy0_init again. phy_exit() takes the same mutex and
-> can finish in that window: the work then writes PMU and OTG routing
-> registers of a PHY that was already shut down, and sets the passby bits
-> sun4i_usb_phy_exit() has just cleared.
->
-> Do those accesses under the mutex and only while phy0_init is still
-> set. The extcon notifications stay outside the lock as before. A
-> work that was already running when PHY0 is exited and initialised
-> again may still apply one sample taken before the exit, as it did
-> before. The run that init queues samples again and corrects it.
->
-> This race was found by code inspection while reviewing the PHY0
-> clock lifetime. It has not been reproduced on hardware. The change
-> was checked with an interleaving model and a W=3D1 build.
->
-> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+So you mean it's purely Lee's decision then?
 
-[Severity: Low]
-This fixes a concurrency bug in sun4i_usb_phy0_id_vbus_det_scan() across
-three post-extcon PHY0 register accesses.  Should this include Fixes
-trailers for the introducing commits?
+Would it be fine if Chen-Yu takes just the binding patch from this 
+series through the sunxi tree, so that he can merge the DTs already? Or 
+would that create more headaches because that might collide at some point?
 
-  Fixes: 1aedf3a7a47b ("phy-sun4i-usb: Add support for boards with broken V=
-usb-detection")
-  Fixes: 3ecc25e12f0e ("phy: sun4i-usb: support automatically switch PHY0 r=
-oute to MUSB/HCI")
-  Fixes: e6f32efb1b12 ("phy: sun4i-usb: Make sure to disable PHY0 passby fo=
-r peripheral mode")
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208135332.2032=
-644-1-vinicius.eduardo.pedrosa@gmail.com?part=3D1
+Cheers,
+Andre
