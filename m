@@ -1,55 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796725808;
-	b=pP9+AMYEHtxX7SzmIUlkKpIS/xtfPF+fy58wfgM42zIbmoiRXAmdcpFjeohg6Xxtc9or
-	 MUM/ygB3dNlcR8PjIXY7IZuzIHxr4QHtoNIrMcTCeUc6pak87mP5idVWcPy65qAxCpCxB
-	 ZOQoB5rlsiu34B7V1K/CPbJE6TdSbVTkXCK07C1KYkcKuafa0Rt8rVA80RqQ8HSncElb3
-	 O9Ti5W81ETKPpOwx3Cpv5+tMDgGYZDgseG41+uSfrfU5I9KfKTWLV1YYFOtE34P4rtGOG
-	 zbZ68FIB+fddv0SDFIYJHE1UN4giHYvigR6RY7bhjhAroUBy/uiV5VwBzo17IIsmTiw==
+	t=1796726583;
+	b=tuAQ0z1ayTpV26E6WewpSw2YzyMG/X7hCelaUak3xkxaFMGxD+7Wj6i2219Zc758E6Ja
+	 wcEwJivNou6TyTErHR0ioVRvEdW5N5RPQZxPlIm0yVbthWQiUUdz1sev4z/nrdVwqTynQ
+	 94pIbvNkMyjQsAQx8WUQ4uMheFn3259xc1fj6CunqiDODwYHCQbigdUqYcL/Ve9mRCuXJ
+	 JfP7KNYuVK6Qv0REjWbR122hEmr7p/yvCLx3BJg3KOF/5p9j5DxHRNwcKpuDmltEv/on7
+	 lCrD9cb/+N4YKimtH+Yt/1mfsDNYqonDkDTnVFn7NE2nDH3lM7lybUGHPJcUl56ekhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796725808;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5eGeK0pscdOJAJZg5b6LqdSwwJcMOdTJR76PAkXsdUk=;
-	b=lryhkBSNrkyL2NuYjSwEJMHvBQFVnRdsXHIkiavVX8HCKtTXUYPQrt3QP3UhXDmRlPk8
-	 1Zf+CpVy+PMcM2nDvwVRWyRpK85tU6p0ZKCYPEnE8KTAe1ZiAVidAt2okEVol67WP2bU2
-	 At3/3Ecn5UN0t+0/aiBa99ERTjwO8fUUsCz7ykTAmzwPxgCtptNGl86jhm/N/Yxw9950c
-	 MUJzrbamskQTQeE5w7hmWKwPkXAvdNQdgiaRVe1ipZmEH9CL5bRmj2Zznh6C/Eg3SFkKi
-	 n+HssecE+ZAz++F6fDga7ROoqSzKnDc8tWSPcLEeyaQz8kzYcaENY8SGhX7uGv1k1qw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796726583;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3VkMz9tV9DuBAmJHJoeOTeP+tQH2UkhHPmaSVn3kDx8=;
+	b=Zv3Up+OwS8fye1Blul/BTexZa/22snBtdLjMyRDqC4IZItTFrKqTgxdZdA2zaxz5aZO6
+	 utnXahDct/PoGKODmuPAkj9n6Xv4TNgGSUONsuBh2vA7iCTLgX2vGDakLaS0lhKeAEiIW
+	 Jlh55EQgviRMk32y4nWGejoobhkEpkHRQMeFtGn/7bCfeXvmnvEhE5f7sJ9hTWElmG7jb
+	 hUpK1bRBczE5/kFcAp4LqspKAfeKpmJhrmBscyMZcR1hsh2aN5lPyYuBA0d1dNAGivxcH
+	 ig4lO3g3tIIe1dK/IDDMd0jJHnZ+xjlhn6gfXKjGMSY/iFYW1+rKQHrH7Q4guUXqttA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAI7EtEj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CqFv6M1D;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A663606A335
-	for <linux-sunxi@lists.linux.dev>; Tue,  8 Dec 2026 10:30:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DE1606A32D
+	for <linux-sunxi@lists.linux.dev>; Tue,  8 Dec 2026 10:43:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35DE1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAI7EtEj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD6DE1F00A17
-	for <linux-sunxi@lists.linux.dev>; Tue,  8 Dec 2026 10:30:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796725807;
-	bh=5eGeK0pscdOJAJZg5b6LqdSwwJcMOdTJR76PAkXsdUk=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=gAI7EtEj/JkUfwJXi827IPloBA9ILCKXYImfR8TybauzzucC7MW5SnR8bORYihsyt
-	 z3hPETkvj3kEMhNGOdfCaAkeJuCidxKEmiybBDsptL1Eh/yLfJiiRjWg71DVZlRnU7
-	 AyXKDGms7Ecl21+CJOY9iOQ2vrnU8Z83/gMjymxFnksSAhmzCHYLnXanStXeuDFNXw
-	 e8vvYIRSlb+DbVjKS6NqnE8vcIHsUippyx4WBj/qprPryMX3lnhiY9w6+zC6nAOjqe
-	 PoGKvDl/r8jI+KJ8X/IVdYDAqMzWbS63amjcts/s2Vi5HNQ+KL9poh8DN2WwIz7SFl
-	 Z3tNw/5PgRwOw==
-Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b03e9a2e78so1919991fa.1
-        for <linux-sunxi@lists.linux.dev>; Tue, 08 Dec 2026 02:30:07 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE6E52p4IeOe2V7cP9YjG3dgi7WYJSJStj5Iu0G03ycxTupTnyS6OXh5HbxMCp/z/yUU1aMWWmqHdTfxw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGEXYSybB0vRmaW9gBjgKM6IdvX8/9wHy7imUOct6e41N32e17D
-	e5APkQhpP1RxgqaWJ3885TVEy2hQpULQH2vCQS2yh5qnxc0gr7aj/lGIV9TgGEIKbAPOX8HRtvv
-	LZ+O7c0kBvv0u/AsCsu14KjEX+2/1hlI=
-X-Received: by 2002:a2e:bea8:0:b0:3b0:1749:a499 with SMTP id
- 38308e7fff4ca-3b0367da4b3mr6610511fa.11.1796725805944; Tue, 08 Dec 2026
- 02:30:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CqFv6M1D
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3874cf7625cso5556305eec.0
+        for <linux-sunxi@lists.linux.dev>; Tue, 08 Dec 2026 02:43:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796726582; x=1797331382; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3VkMz9tV9DuBAmJHJoeOTeP+tQH2UkhHPmaSVn3kDx8=;
+        b=CqFv6M1D51R2B6ZVADzZKbhMczdljafhiEwitvgQn8lx00VnvbXUtgjBcEYHp1zPMH
+         XudkXa/PcQ/wmHYjarCcZTk6mgJjPX1h0MCdJn2rSuBqrucsWMS6GULaLg2ThQxp6loP
+         aKmlcnrXaT9IzvwasqCr8kmFNjSKl2prBgwNmov4ZPzgEwzmiZIpia3X5fd1qK4FULzX
+         NlkSZaGAxhqPeRfQxe7VBd/IqD64uUcux0FRSnJGhZUdCZYP8vm0uVCuuH3PuWiEpJYt
+         lgj06vlVdXuViL0hEK5h8DVWbz9kyZ9CyB0xZ9BCFe+2+R/Cytj3pEnORhwWGHN7ec5L
+         daZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796726582; x=1797331382;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3VkMz9tV9DuBAmJHJoeOTeP+tQH2UkhHPmaSVn3kDx8=;
+        b=O1QmzZT7lplNu8sLzr1hcqGL/6je/hT7SDDp22yzOJc2Xf04zw0gYqr2TLyQjgEZh7
+         G53vlAtTjxBeDurIbQkiky5dPfo7xIHYElq1OthxE+jlBj8h41ans82FMrXPBuSLg4T3
+         p8ORayDIutYWmOuMrdpnThwe/qKTja/QMKKnT6HaLrH/ZTGgwg4y6cHD56HNShb5B8D0
+         YcWnRXkWrIrJRy1GJ8eluMgwhC1Ct6IDEMZyRRDG/D85h/lGYVdzQX2Yru7jOcxYMuUw
+         9BrfwXNHVgezI2sywq8q1tuq4u1F+9geSPw9Ep87/r1iqpuLuNyrNhVHADXhZXDfM6nZ
+         9Mzg==
+X-Forwarded-Encrypted: i=1; AL+hErGViamJyMwYRSbOqpYvF52N+XefV9DkBkXTNTan8WjK7zCuaFUIqXh7jzMpwK9KrRDmmBMTsJK6WoK6eg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFCVLzU13BDZ9ivh8L4VCHH4cdSvPn9xrONdE0EvaO+R0Qs5iaI
+	9TwSpnrq/mpAf12AakNE6ZmIU5xEUaM2LLEzd8IoJfhI2aRI1wRmvAj2
+X-Gm-Gg: AZFdTZd70/NwRBAcmj8I+zgl/JO/d95/JIE6vGE8mqF+actnU+WoNO1bfOzNgODfQ79
+	8m6OWwOSbcgKwHl+muIRbNVL7+kxxUnisaquTiklnO1nej30jF7I6OjVjHuXGF2qR1dNzYbFwJD
+	4448llLGQ7aCY87SroiYQ/4Sl/I1ESsVPyZJXl6t+EfqT54L8H1QW3T/rSYAwY0KWh8ESUc5tB9
+	Yksz4CJKqT6pOc51XIDrBViErKMDOSZnEo4wH9TJWKUAEJO37Wb/uZc9g+SberiitbEHDMULE2/
+	cnfDtO96VSPCy/4o+dWZRbMaERDIcEficdfWxwtLpEM46xY6CJ/A+kR2jLTeozwyFbUl5+25zK4
+	gZR3fzWknkaY/8fZ8JBxmW0+OEAl3rvLskFFVaVO0NcrsSCuO7SRPRyFngcxI0LIwgubwNEr8dJ
+	B1w3CB2k892O8VOUJO3cLEEmyFZ/yETUgniyfvgXNXgYZQP3IFNsahVQZ7M1djFh9iMuAOTN/tR
+	HZDAUfG+BScezgwjImVb9MPAwzZFUwd52Y6RInVNHuzwesrrj+TEchygkUkOBJXTc0FvgpMYNpb
+	lCC4/gT/n6U5UZAfrBM7GaWe2USxMxQniDu1uI1GzTN0NAFfiKGROqQJ45Vuq28p/OsIjs9cEgr
+	Ahfy/qJS9iWVnSNavtE/PSTYgQ1N4pPiXN0hCysWHZfzV7vyq
+X-Received: by 2002:a05:7301:d18a:b0:36a:270:ce76 with SMTP id 5a478bee46e88-387521b6831mr13664355eec.33.1796726582247;
+        Tue, 08 Dec 2026 02:43:02 -0800 (PST)
+Received: from localhost.localdomain ([2804:1b2:aa43:7765:414c:837c:494c:f447])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-387521f1360sm51227157eec.20.2026.12.08.02.42.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 02:43:01 -0800 (PST)
+From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes
+Date: Tue,  8 Dec 2026 07:42:32 -0300
+Message-ID: <20261208104234.386491-1-vinicius.eduardo.pedrosa@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130011623.3475209-6-alastair@d-silva.org>
+References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-6-alastair@d-silva.org>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,58 +117,32 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-submit-stmmac-rx-checksum-capability-v1-v6-1-92458d03b9c9@gmail.com>
-In-Reply-To: <20261207-submit-stmmac-rx-checksum-capability-v1-v6-1-92458d03b9c9@gmail.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Tue, 8 Dec 2026 19:30:00 +0900
-X-Gmail-Original-Message-ID: <CAGb2v65LCHjEvjw1DUmhzf7kR+YgcG1T=bNtqxtAvDFf=1N-OA@mail.gmail.com>
-X-Gm-Features: Aa3M54osHJwoHFEnN6tcYs06ieSzX59coxbhS5pZi0IcHCB5ZlaRtbs08UtGJT4
-Message-ID: <CAGb2v65LCHjEvjw1DUmhzf7kR+YgcG1T=bNtqxtAvDFf=1N-OA@mail.gmail.com>
-Subject: Re: [PATCH net v6] net: stmmac: preserve RX checksum capability when
- offload is disabled
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: netdev@vger.kernel.org, Maxime Chevallier <maxime.chevallier@bootlin.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Giuseppe CAVALLARO <peppe.cavallaro@st.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 8, 2026 at 4:35=E2=80=AFAM James Hilliard <james.hilliard1@gmai=
-l.com> wrote:
->
-> The GMAC, GMAC4 and XGMAC rx_ipc callbacks return whether checksum offloa=
-d
-> is enabled after programming the requested state. A zero return is
-> therefore expected when hw->rx_csum is zero.
->
-> stmmac_hw_setup() treats every zero return as a lack of hardware support
-> and clears plat->rx_coe. Disabling RX checksum offload with ethtool and
-> then reopening the interface loses the saved capability. Subsequent
-> attempts to enable offload are rejected by stmmac_fix_features(), which
-> uses plat->rx_coe to filter NETIF_F_RXCSUM.
->
-> Only clear the capability if offload was requested but could not be
-> enabled. Keep calling rx_ipc when offload is disabled so that the hardwar=
-e
-> is still programmed with the requested state.
->
-> Found while investigating RX checksum offload behavior on H616. Maxime
-> Chevallier reproduced the capability loss on AgileX5, CycloneV and
-> STM32MP1 and verified that this change fixes it.
->
-> Fixes: d2afb5bdffde3 ("stmmac: fix the rx csum feature")
-> Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Hi Alastair,
 
-Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
-Tested-by: Chen-Yu Tsai <wens@kernel.org> # RK3328 and RK3399
+On Mon, Nov 30, 2026 at 12:16:19PM +1100, Alastair D'Silva wrote:
+> +		usbphy: phy@4100400 {
+> +			compatible = "allwinner,sun60i-a733-usb-phy";
 
-Test was done by a coding agent, disabling rx-checksumming via ethtool,
-changing MTU (1500 -> 2000 -> 1500), and verifying rx-checksumming can
-be re-enabled afterward.
+Following Rob's comment on 1/9, I've prepared a revised binding
+(not posted yet) that requires CLK_BUS_OTG for A733 and keeps the D1
+fallback.
+
+Your DTSI already provides the bus clock. You mentioned in your reply
+to 1/9 that you would keep the D1 fallback. The compatible in 5/9
+doesn't have it yet, so could you add it in your next revision?
+
+    compatible = "allwinner,sun60i-a733-usb-phy",
+                 "allwinner,sun20i-d1-usb-phy";
+
+I checked the A7Z and A7S DTBs against the revised binding on top of
+Enzo's A733 tree and your 5/9. Both pass dtbs_check with the fallback
+added, and both fail without it. This was a host check only.
+
+The bus clock part of the revised binding follows your 1/9. Would you
+be happy to be credited with Co-developed-by for it? If so, could you
+also confirm your Signed-off-by?
+
+Thanks,
+Vinicius
