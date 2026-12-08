@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796724145;
-	b=o/PdSjx1sJpfPCX3Np942BV2svuklEYZb3557fVRskk3PeCug5mkxgJsvsWWX79vEg53
-	 xNrhx1xWCu/0qOJz1xCSeqdeQeblBqF4XT4zoUpJ5O1ayFpTNc6a0TQvr2Hic7Il55LkE
-	 pGrw8TEU0m9WMYDTnI1E9UKALZqWtZ7PNHRGCArwLceo9yHx4pimuqntcri2JaPPaLQJg
-	 RqgGSK6GF6OgkIQ2zdQW5dC/3SD5SZ9LO4M9nZp6ycK7oQPVc/nORA0ePzIVZAx0JQ2Rn
-	 8nvsySdcy8mszIQ0va2HeJTGHKUCvqZxODVY3ILHWgb1E1GIGlqqj0LjRT+Nt9pRZ3g==
+	t=1796725808;
+	b=pP9+AMYEHtxX7SzmIUlkKpIS/xtfPF+fy58wfgM42zIbmoiRXAmdcpFjeohg6Xxtc9or
+	 MUM/ygB3dNlcR8PjIXY7IZuzIHxr4QHtoNIrMcTCeUc6pak87mP5idVWcPy65qAxCpCxB
+	 ZOQoB5rlsiu34B7V1K/CPbJE6TdSbVTkXCK07C1KYkcKuafa0Rt8rVA80RqQ8HSncElb3
+	 O9Ti5W81ETKPpOwx3Cpv5+tMDgGYZDgseG41+uSfrfU5I9KfKTWLV1YYFOtE34P4rtGOG
+	 zbZ68FIB+fddv0SDFIYJHE1UN4giHYvigR6RY7bhjhAroUBy/uiV5VwBzo17IIsmTiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796724145;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FtD7xFN/xaSIn3HO8OawzQCrVfiF12ZOMRhhZp1tdM8=;
-	b=bAekIbO5KwSd6DeLaZBz/91KRy6kYogFh4y6CPDpmlfXGTcx1Wp6mO6YO0o9LAQZkg0T
-	 Ig5LonXklbLRdn3kzuuVppGnlHKm+wh4Wlpp5+FExW5k/K0M46hA+ge8YS5QHdKbuBfP7
-	 NdDZZnOpVoZ2Qf9M6TGLl0C29ozB9aRsFE4FN4A3rwHo9fiEslt7E28VT4ibRA0tb6/mz
-	 HoZNkxnrRsOHfk+VOhG9YzVEvEHugwn9FWZ3aEF4Wk/EN9/jYmkJtybm7QyeQM1PxqteW
-	 fbt5wrhihkOfDlFwki9x/w1/Hs0xbPdhfl5C7K684KXXA2/CuPxjLkMeMly76tuPk5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796725808;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5eGeK0pscdOJAJZg5b6LqdSwwJcMOdTJR76PAkXsdUk=;
+	b=lryhkBSNrkyL2NuYjSwEJMHvBQFVnRdsXHIkiavVX8HCKtTXUYPQrt3QP3UhXDmRlPk8
+	 1Zf+CpVy+PMcM2nDvwVRWyRpK85tU6p0ZKCYPEnE8KTAe1ZiAVidAt2okEVol67WP2bU2
+	 At3/3Ecn5UN0t+0/aiBa99ERTjwO8fUUsCz7ykTAmzwPxgCtptNGl86jhm/N/Yxw9950c
+	 MUJzrbamskQTQeE5w7hmWKwPkXAvdNQdgiaRVe1ipZmEH9CL5bRmj2Zznh6C/Eg3SFkKi
+	 n+HssecE+ZAz++F6fDga7ROoqSzKnDc8tWSPcLEeyaQz8kzYcaENY8SGhX7uGv1k1qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mZhuj/sX";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAI7EtEj;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E4E606A31D
-	for <linux-sunxi@lists.linux.dev>; Tue,  8 Dec 2026 10:02:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A663606A335
+	for <linux-sunxi@lists.linux.dev>; Tue,  8 Dec 2026 10:30:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZhuj/sX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D5541F00A04;
-	Tue,  8 Dec 2026 10:02:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gAI7EtEj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD6DE1F00A17
+	for <linux-sunxi@lists.linux.dev>; Tue,  8 Dec 2026 10:30:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796724145;
-	bh=FtD7xFN/xaSIn3HO8OawzQCrVfiF12ZOMRhhZp1tdM8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mZhuj/sXeygVOIWPqjFBcLzPrjJnM6HKFstj9tDR5JJ3P+vLnZPvoiy/6ZNY+9lQP
-	 7/ACkbZNhwTPFk9B1KBXbMRvxEYT6WX5KQT+zl2qM03l1nGYptjc4EHW/Wjr/kMEka
-	 asXInGGyOgIik039RzbWnJzaRiJBgpmYTtM7XEaewMkJ4stCbUK2yaxJSrKiVnsyr7
-	 kKrh9alw2Bj68xTIhBuq6wOp0/pIswbcXGzJ9TPco5ymO2VN8NPemLmqI+iJ6RCEBJ
-	 I84Anqoy/d7/a7WvIkkcPYCuEQvlHJCwoyTg1p3qCRm5qcpEGAYj4UCyJIsJK2L39y
-	 MD9sbWbUP3O1A==
-Message-ID: <sashiko-outbox-256134@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 2/2] net: stmmac: keep RXC running while
- accessing VLAN registers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lorenzo Bianconi" <lorenzo.bianconi@oss.qualcomm.com>
-Cc: linux-sunxi@lists.linux.dev
-In-Reply-To: <20261207-stmmac-rxc-clock-fix-p0-v1-2-9ae54485710b@oss.qualcomm.com>
-References: <20261207-stmmac-rxc-clock-fix-p0-v1-0-9ae54485710b@oss.qualcomm.com>
- <20261207-stmmac-rxc-clock-fix-p0-v1-2-9ae54485710b@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796725807;
+	bh=5eGeK0pscdOJAJZg5b6LqdSwwJcMOdTJR76PAkXsdUk=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=gAI7EtEj/JkUfwJXi827IPloBA9ILCKXYImfR8TybauzzucC7MW5SnR8bORYihsyt
+	 z3hPETkvj3kEMhNGOdfCaAkeJuCidxKEmiybBDsptL1Eh/yLfJiiRjWg71DVZlRnU7
+	 AyXKDGms7Ecl21+CJOY9iOQ2vrnU8Z83/gMjymxFnksSAhmzCHYLnXanStXeuDFNXw
+	 e8vvYIRSlb+DbVjKS6NqnE8vcIHsUippyx4WBj/qprPryMX3lnhiY9w6+zC6nAOjqe
+	 PoGKvDl/r8jI+KJ8X/IVdYDAqMzWbS63amjcts/s2Vi5HNQ+KL9poh8DN2WwIz7SFl
+	 Z3tNw/5PgRwOw==
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3b03e9a2e78so1919991fa.1
+        for <linux-sunxi@lists.linux.dev>; Tue, 08 Dec 2026 02:30:07 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE6E52p4IeOe2V7cP9YjG3dgi7WYJSJStj5Iu0G03ycxTupTnyS6OXh5HbxMCp/z/yUU1aMWWmqHdTfxw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGEXYSybB0vRmaW9gBjgKM6IdvX8/9wHy7imUOct6e41N32e17D
+	e5APkQhpP1RxgqaWJ3885TVEy2hQpULQH2vCQS2yh5qnxc0gr7aj/lGIV9TgGEIKbAPOX8HRtvv
+	LZ+O7c0kBvv0u/AsCsu14KjEX+2/1hlI=
+X-Received: by 2002:a2e:bea8:0:b0:3b0:1749:a499 with SMTP id
+ 38308e7fff4ca-3b0367da4b3mr6610511fa.11.1796725805944; Tue, 08 Dec 2026
+ 02:30:05 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -61,119 +59,58 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 10:02:24 +0000
+References: <20261207-submit-stmmac-rx-checksum-capability-v1-v6-1-92458d03b9c9@gmail.com>
+In-Reply-To: <20261207-submit-stmmac-rx-checksum-capability-v1-v6-1-92458d03b9c9@gmail.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Tue, 8 Dec 2026 19:30:00 +0900
+X-Gmail-Original-Message-ID: <CAGb2v65LCHjEvjw1DUmhzf7kR+YgcG1T=bNtqxtAvDFf=1N-OA@mail.gmail.com>
+X-Gm-Features: Aa3M54osHJwoHFEnN6tcYs06ieSzX59coxbhS5pZi0IcHCB5ZlaRtbs08UtGJT4
+Message-ID: <CAGb2v65LCHjEvjw1DUmhzf7kR+YgcG1T=bNtqxtAvDFf=1N-OA@mail.gmail.com>
+Subject: Re: [PATCH net v6] net: stmmac: preserve RX checksum capability when
+ offload is disabled
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: netdev@vger.kernel.org, Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Giuseppe CAVALLARO <peppe.cavallaro@st.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] net: stmmac: VLAN RXC guards inert due to
-  stmmac_phylink_setup() workaround
-- [Low] net: stmmac: Fixes trailer cites wrong commit 4218647d4556
---
-
-commit e3d5e27cbbc5b4d6acaf50524ce23c0bf6c5eda7
-Author: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-
-> net: stmmac: keep RXC running while accessing VLAN registers
+On Tue, Dec 8, 2026 at 4:35=E2=80=AFAM James Hilliard <james.hilliard1@gmai=
+l.com> wrote:
 >
-> The DesignWare MAC needs the receive clock to be running when the VLAN
-> filter registers (MAC_VLAN_Tag_Filter, MAC_VLAN_Hash_Table and
-> MAC_VLAN_Tag) are accessed. The PHY may stop RXC during EEE LPI, so a
-> VLAN add or delete issued at that point can time out and leave the
-> hardware filter out of sync with the software VLAN state.
+> The GMAC, GMAC4 and XGMAC rx_ipc callbacks return whether checksum offloa=
+d
+> is enabled after programming the requested state. A zero return is
+> therefore expected when hw->rx_csum is zero.
 >
-> The VLAN callbacks were left unguarded (with FIXME comments) because of
-> the assumption that they could not sleep. They are in fact invoked in
-> process context under RTNL - both vlan_vid_add()/vlan_vid_del() and the
-> NETDEV_{C,S}VLAN_FILTER_{PUSH,DROP}_INFO notifiers hold RTNL - so the
-> PHY RXC clock-stop can be blocked there with
-> phylink_rx_clk_stop_block()/unblock().
+> stmmac_hw_setup() treats every zero return as a lack of hardware support
+> and clears plat->rx_coe. Disabling RX checksum offload with ethtool and
+> then reopening the interface loses the saved capability. Subsequent
+> attempts to enable offload are rejected by stmmac_fix_features(), which
+> uses plat->rx_coe to filter NETIF_F_RXCSUM.
 >
-> Block clock-stop around the VLAN hash update, the per-VID filter
-> programming in stmmac_vlan_rx_add_vid()/kill_vid() and the restore done
-> from open/resume. Also hold a single block across the whole
-> stmmac_hw_setup() so that its VLAN, RX parser and RSS register writes are
-> covered, instead of the two narrow windows around the DMA reset and the
-> VLAN mode setup.
+> Only clear the capability if offload was requested but could not be
+> enabled. Keep calling rx_ipc when offload is disabled so that the hardwar=
+e
+> is still programmed with the requested state.
 >
-> Fixes: 4218647d4556 ("net: stmmac: convert to phylink managed EEE support=
-")
-> Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+> Found while investigating RX checksum offload behavior on H616. Maxime
+> Chevallier reproduced the capability loss on AgileX5, CycloneV and
+> STM32MP1 and verified that this change fixes it.
+>
+> Fixes: d2afb5bdffde3 ("stmmac: fix the rx csum feature")
+> Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 
-[Severity: Low]
-Does the Fixes tag point to the right commit?  4218647d4556 ("net: stmmac:
-convert to phylink managed EEE support") did not introduce PHY RXC clock-st=
-op
-or the clock-stop guards modified here.
+Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
+Tested-by: Chen-Yu Tsai <wens@kernel.org> # RK3328 and RK3399
 
-phylink_rx_clk_stop_block() was added in ddf4bd3f7384 ("net: phylink: add
-functions to block/unblock rx clock stop"), and the stmmac guards and VLAN
-FIXME comments came from dd557266cf5f ("net: stmmac: block PHY RXC
-clock-stop").
-
-Pointing Fixes at that commit directs automated stable backports to kernels
-that lack those helpers and stmmac_vlan_restore(), which was added in
-bd7ad51253a7 ("net: stmmac: Fix VLAN HW state restore").  Should this cite
-dd557266cf5f ("net: stmmac: block PHY RXC clock-stop"), or drop Fixes?
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
-net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 3a00e4a01394f..ed60da4d33871 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-
-[ ... ]
-
-> @@ -7129,12 +7122,14 @@ static int stmmac_vlan_rx_add_vid(struct net_devi=
-ce *ndev, __be16 proto, u16 vid)
->  	if (be16_to_cpu(proto) =3D=3D ETH_P_8021AD)
->  		is_svlan =3D true;
-> =20
-> +	phylink_rx_clk_stop_block(priv->phylink);
-
-[ ... ]
-
-> @@ -7201,10 +7195,12 @@ static void stmmac_vlan_restore(struct stmmac_pri=
-v *priv)
->  	if (!(priv->dev->features & NETIF_F_VLAN_FEATURES))
->  		return;
-> =20
-> +	phylink_rx_clk_stop_block(priv->phylink);
->  	if (priv->hw->num_vlan)
->  		stmmac_restore_hw_vlan_rx_fltr(priv, priv->dev, priv->hw);
-> =20
->  	stmmac_vlan_update(priv, priv->num_svlans);
-> +	phylink_rx_clk_stop_unblock(priv->phylink);
->  }
-
-[Severity: Medium]
-Are the new phylink_rx_clk_stop_block() guards in the VLAN paths currently
-no-ops on the PHY?
-
-When CONFIG_VLAN_8021Q is enabled, __stmmac_dvr_probe() sets
-NETIF_F_HW_VLAN_CTAG_RX before stmmac_phylink_setup() runs, where the
-workaround from c171e679ee66 ("net: stmmac: Disable EEE RX clock stop when
-VLAN is enabled") is still in place:
-
-drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:stmmac_phylink_setup() {
-	...
-	if (!(priv->plat->flags & STMMAC_FLAG_RX_CLK_RUNS_IN_LPI) &&
-	    !(priv->dev->features & NETIF_F_VLAN_FEATURES))
-		config->eee_rx_clk_stop_enable =3D true;
-	...
-}
-
-Because config->eee_rx_clk_stop_enable stays false whenever VLAN is enabled,
-phylink_rx_clk_stop_block() and phylink_rx_clk_stop_unblock() skip
-phy_eee_rx_clock_stop(), leaving EEE RX clock-stop permanently disabled and
-the VLAN timeouts described in the commit message unreachable.
-
-When CONFIG_VLAN_8021Q is disabled, the VLAN callbacks are unreachable and
-stmmac_vlan_restore() returns early.
-
-Should the stmmac_phylink_setup() workaround be removed once remaining
-RXC-dependent paths (such as stmmac_set_rxfh() and tc_config_knode()) are
-guarded, or should the commit message note that this change is preparatory?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-stmmac-rxc=
--clock-fix-p0-v1-0-9ae54485710b@oss.qualcomm.com?part=3D2
+Test was done by a coding agent, disabling rx-checksumming via ethtool,
+changing MTU (1500 -> 2000 -> 1500), and verifying rx-checksumming can
+be re-enabled afterward.
