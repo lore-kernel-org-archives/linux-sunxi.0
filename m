@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796724145;
-	b=OTnBoh+vWF4X3fwngWh88DU0AwLTcfOuQboqCLgiXxXaa48w3GemmBCVLA8PjZtYO+pI
-	 0QLOj4ZnGIzj3DyDtICaIfaqd2/kE6F/Ue4ziG2bl6wQv8VOK7kZrkI2XIJ5YkXp1Qrjc
-	 mlHCSmr+IEoPOH9sHmjLYINNbPEXxD5Q5A9EqRVCkxSaoT+yeLpsgv0xhkoHLZBMSqMZ8
-	 X4gOYAdCqEdI1M5ahoG/Nw7HXWoD1zROemvcZfCa9vNQtO73kma4iv+6/t9mHGXCmj0k5
-	 xcrvBx5pkiCE/xNGfB+Cq+pmSFK2IfbCkWmSgDS1zMh9py6ZP85W6B16BPcQ5kldf2w==
+	b=o/PdSjx1sJpfPCX3Np942BV2svuklEYZb3557fVRskk3PeCug5mkxgJsvsWWX79vEg53
+	 xNrhx1xWCu/0qOJz1xCSeqdeQeblBqF4XT4zoUpJ5O1ayFpTNc6a0TQvr2Hic7Il55LkE
+	 pGrw8TEU0m9WMYDTnI1E9UKALZqWtZ7PNHRGCArwLceo9yHx4pimuqntcri2JaPPaLQJg
+	 RqgGSK6GF6OgkIQ2zdQW5dC/3SD5SZ9LO4M9nZp6ycK7oQPVc/nORA0ePzIVZAx0JQ2Rn
+	 8nvsySdcy8mszIQ0va2HeJTGHKUCvqZxODVY3ILHWgb1E1GIGlqqj0LjRT+Nt9pRZ3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796724145;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=3kAK3NFR35AB8vgDh2MFGRsnY2M6jXfaMi9dQlGkSlw=;
-	b=qVn6pmOdnfKnGPny52/uvlQXjOK0+z4xv9MYcaecVsdIIMfMeF36lEJ2lCzV7UyYjuZv
-	 dhhQ7FMPb8l7coH54fT+9xiF8R5zIKrwVvaoTq5iVEoiWC7yh6oJUOaqpNaeRJ8cjyiN/
-	 GwZHh7i17vE4Jj1LKxBUpgdRWqgdSaORRXb/TNTc/AuQmLf6TZx4HIW4qR8YXc39esX7H
-	 Ft9fs60RekezMQD1GNDK5bJjSc+kKv8y592yXXLN2E8kmmdFT6/d8SXtiRye6Wh9up/2t
-	 M/mjLtokS3x2TaJMDGvFVxk4earwQ6yauAPpboKUETDUkZIV752GSvPT7apty76etkg==
+	bh=FtD7xFN/xaSIn3HO8OawzQCrVfiF12ZOMRhhZp1tdM8=;
+	b=bAekIbO5KwSd6DeLaZBz/91KRy6kYogFh4y6CPDpmlfXGTcx1Wp6mO6YO0o9LAQZkg0T
+	 Ig5LonXklbLRdn3kzuuVppGnlHKm+wh4Wlpp5+FExW5k/K0M46hA+ge8YS5QHdKbuBfP7
+	 NdDZZnOpVoZ2Qf9M6TGLl0C29ozB9aRsFE4FN4A3rwHo9fiEslt7E28VT4ibRA0tb6/mz
+	 HoZNkxnrRsOHfk+VOhG9YzVEvEHugwn9FWZ3aEF4Wk/EN9/jYmkJtybm7QyeQM1PxqteW
+	 fbt5wrhihkOfDlFwki9x/w1/Hs0xbPdhfl5C7K684KXXA2/CuPxjLkMeMly76tuPk5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nxV0DOd0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mZhuj/sX";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D380606A31D
-	for <linux-sunxi@lists.linux.dev>; Tue,  8 Dec 2026 10:02:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E4E606A31D
+	for <linux-sunxi@lists.linux.dev>; Tue,  8 Dec 2026 10:02:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nxV0DOd0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD0661F0092B;
-	Tue,  8 Dec 2026 10:02:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mZhuj/sX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D5541F00A04;
+	Tue,  8 Dec 2026 10:02:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796724144;
-	bh=3kAK3NFR35AB8vgDh2MFGRsnY2M6jXfaMi9dQlGkSlw=;
+	s=k20260515; t=1796724145;
+	bh=FtD7xFN/xaSIn3HO8OawzQCrVfiF12ZOMRhhZp1tdM8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=nxV0DOd01qGfUJJ1IBNXBwPC7MTBJWtwIxjBu3JPjgEp5daJVqhsD/jcXHDRZ6xiU
-	 6UAkFRUgQqa0C+F//cpP3QTpcQW5/2X1iQuqBzTvkGNWRIoMQEHLJFaLikGktMXDlj
-	 pa7n/9oZFdB86RD3Im8vuu2obXZ6Hk0ul/hsykQ6h41ICzC6zpUBX0ffs7N6MvuTnT
-	 7ioZ21kT1KRC1m6lUoAp+rB4k0OqhyH8+bSqxVAVrtXOQdsu7WPt86DHkAaZpINkNq
-	 Ng1o+NOXiU9iWsgGGvsSCq9rVYxYpsfCjtBcE7bPH/dtiHJoN35Lh2bvoH50bOL1uL
-	 RsAT0GvcolwFA==
-Message-ID: <sashiko-outbox-256133@kernel.org>
+	b=mZhuj/sXeygVOIWPqjFBcLzPrjJnM6HKFstj9tDR5JJ3P+vLnZPvoiy/6ZNY+9lQP
+	 7/ACkbZNhwTPFk9B1KBXbMRvxEYT6WX5KQT+zl2qM03l1nGYptjc4EHW/Wjr/kMEka
+	 asXInGGyOgIik039RzbWnJzaRiJBgpmYTtM7XEaewMkJ4stCbUK2yaxJSrKiVnsyr7
+	 kKrh9alw2Bj68xTIhBuq6wOp0/pIswbcXGzJ9TPco5ymO2VN8NPemLmqI+iJ6RCEBJ
+	 I84Anqoy/d7/a7WvIkkcPYCuEQvlHJCwoyTg1p3qCRm5qcpEGAYj4UCyJIsJK2L39y
+	 MD9sbWbUP3O1A==
+Message-ID: <sashiko-outbox-256134@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next 1/2] net: stmmac: implement
- ndo_set_rx_mode_async callback
+Subject: Re: [PATCH net-next 2/2] net: stmmac: keep RXC running while
+ accessing VLAN registers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lorenzo Bianconi" <lorenzo.bianconi@oss.qualcomm.com>
 Cc: linux-sunxi@lists.linux.dev
-In-Reply-To: <20261207-stmmac-rxc-clock-fix-p0-v1-1-9ae54485710b@oss.qualcomm.com>
+In-Reply-To: <20261207-stmmac-rxc-clock-fix-p0-v1-2-9ae54485710b@oss.qualcomm.com>
 References: <20261207-stmmac-rxc-clock-fix-p0-v1-0-9ae54485710b@oss.qualcomm.com>
- <20261207-stmmac-rxc-clock-fix-p0-v1-1-9ae54485710b@oss.qualcomm.com>
+ <20261207-stmmac-rxc-clock-fix-p0-v1-2-9ae54485710b@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
@@ -65,92 +65,115 @@ Date: Tue, 08 Dec 2026 10:02:24 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] net: stmmac: ndo_set_rx_mode_async breaks ethtool MAC filter
-  selftests
-- [Low] net: stmmac: inaccurate Fixes trailer citing commit 4218647d4556
+- [Medium] net: stmmac: VLAN RXC guards inert due to
+  stmmac_phylink_setup() workaround
+- [Low] net: stmmac: Fixes trailer cites wrong commit 4218647d4556
 --
 
-commit d0485ef3e149aece51a222a79cb917aa9a28e305
+commit e3d5e27cbbc5b4d6acaf50524ce23c0bf6c5eda7
 Author: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
-> net: stmmac: implement ndo_set_rx_mode_async callback
+> net: stmmac: keep RXC running while accessing VLAN registers
 >
-> The DesignWare MAC requires the receive clock to be running when the MAC
-> address and multicast hash filter registers are written. When EEE LPI is
-> active the PHY may stop RXC, and a filter update issued while RXC is
-> stopped can be lost, leaving the hardware filter out of sync with the
-> software address lists.
+> The DesignWare MAC needs the receive clock to be running when the VLAN
+> filter registers (MAC_VLAN_Tag_Filter, MAC_VLAN_Hash_Table and
+> MAC_VLAN_Tag) are accessed. The PHY may stop RXC during EEE LPI, so a
+> VLAN add or delete issued at that point can time out and leave the
+> hardware filter out of sync with the software VLAN state.
 >
-> ndo_set_rx_mode() runs with bottom halves disabled, so it cannot use
-> phylink_rx_clk_stop_block() to keep RXC running across those register
-> writes (see the FIXME in stmmac_set_rx_mode()).
+> The VLAN callbacks were left unguarded (with FIXME comments) because of
+> the assumption that they could not sleep. They are in fact invoked in
+> process context under RTNL - both vlan_vid_add()/vlan_vid_del() and the
+> NETDEV_{C,S}VLAN_FILTER_{PUSH,DROP}_INFO notifiers hold RTNL - so the
+> PHY RXC clock-stop can be blocked there with
+> phylink_rx_clk_stop_block()/unblock().
 >
-> Switch the driver to ndo_set_rx_mode_async(), which runs in process
-> context under RTNL. The callback blocks PHY RXC clock-stop while it
-> programs the filter. Pass the unicast/multicast snapshots supplied by the
-> core through the mac set_filter op, so the implementations no longer walk
-> the live address lists without netif_addr_lock held.
->
-> Keep stmmac_set_rx_mode() for the direct change_mtu() and resume()
-> callers; it now takes netif_addr_lock_bh() while programming the filter
-> and blocks RXC clock-stop around it too.
+> Block clock-stop around the VLAN hash update, the per-VID filter
+> programming in stmmac_vlan_rx_add_vid()/kill_vid() and the restore done
+> from open/resume. Also hold a single block across the whole
+> stmmac_hw_setup() so that its VLAN, RX parser and RSS register writes are
+> covered, instead of the two narrow windows around the DMA reset and the
+> VLAN mode setup.
 >
 > Fixes: 4218647d4556 ("net: stmmac: convert to phylink managed EEE support=
 ")
 > Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
 [Severity: Low]
-Is the Fixes tag citing 4218647d4556 ("net: stmmac: convert to phylink
-managed EEE support") accurate here?
+Does the Fixes tag point to the right commit?  4218647d4556 ("net: stmmac:
+convert to phylink managed EEE support") did not introduce PHY RXC clock-st=
+op
+or the clock-stop guards modified here.
 
-That commit only migrated the existing phy_eee_rx_clock_stop() call to
-phylink_config.eee_rx_clk_stop_enable; PHY RXC clock-stop during LPI was
-already enabled since d765955d2ae0 ("stmmac: add the Energy Efficient
-Ethernet support").
+phylink_rx_clk_stop_block() was added in ddf4bd3f7384 ("net: phylink: add
+functions to block/unblock rx clock stop"), and the stmmac guards and VLAN
+FIXME comments came from dd557266cf5f ("net: stmmac: block PHY RXC
+clock-stop").
 
-In addition, this patch depends on ndo_set_rx_mode_async from 3554b4345d85
-("net: introduce ndo_set_rx_mode_async and netdev_rx_mode_work"), which is
-absent from older stable trees.  Dropping the Fixes tag would avoid queuing
-broken automated stable backports.
-
-[ ... ]
+Pointing Fixes at that commit directs automated stable backports to kernels
+that lack those helpers and stmmac_vlan_restore(), which was added in
+bd7ad51253a7 ("net: stmmac: Fix VLAN HW state restore").  Should this cite
+dd557266cf5f ("net: stmmac: block PHY RXC clock-stop"), or drop Fixes?
 
 > diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
 net/ethernet/stmicro/stmmac/stmmac_main.c
-> index b3524d46863da..3a00e4a01394f 100644
+> index 3a00e4a01394f..ed60da4d33871 100644
 > --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 > +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 
 [ ... ]
 
-> @@ -7582,7 +7589,7 @@ static const struct net_device_ops stmmac_netdev_op=
-s =3D {
->  	.ndo_change_mtu =3D stmmac_change_mtu,
->  	.ndo_fix_features =3D stmmac_fix_features,
->  	.ndo_set_features =3D stmmac_set_features,
-> -	.ndo_set_rx_mode =3D stmmac_set_rx_mode,
-> +	.ndo_set_rx_mode_async =3D stmmac_set_rx_mode_async,
->  	.ndo_tx_timeout =3D stmmac_tx_timeout,
->  	.ndo_eth_ioctl =3D stmmac_ioctl,
->  	.ndo_get_stats64 =3D stmmac_get_stats64,
+> @@ -7129,12 +7122,14 @@ static int stmmac_vlan_rx_add_vid(struct net_devi=
+ce *ndev, __be16 proto, u16 vid)
+>  	if (be16_to_cpu(proto) =3D=3D ETH_P_8021AD)
+>  		is_svlan =3D true;
+> =20
+> +	phylink_rx_clk_stop_block(priv->phylink);
+
+[ ... ]
+
+> @@ -7201,10 +7195,12 @@ static void stmmac_vlan_restore(struct stmmac_pri=
+v *priv)
+>  	if (!(priv->dev->features & NETIF_F_VLAN_FEATURES))
+>  		return;
+> =20
+> +	phylink_rx_clk_stop_block(priv->phylink);
+>  	if (priv->hw->num_vlan)
+>  		stmmac_restore_hw_vlan_rx_fltr(priv, priv->dev, priv->hw);
+> =20
+>  	stmmac_vlan_update(priv, priv->num_svlans);
+> +	phylink_rx_clk_stop_unblock(priv->phylink);
+>  }
 
 [Severity: Medium]
-Does switching to ndo_set_rx_mode_async break the ethtool MAC filter
-selftests?
+Are the new phylink_rx_clk_stop_block() guards in the VLAN paths currently
+no-ops on the PHY?
 
-With ndo_set_rx_mode_async set, __dev_set_rx_mode() defers filter updates to
-netdev_work instead of programming the hardware synchronously.  When running
-ethtool -t, __dev_ethtool() holds rtnl_lock() across stmmac_selftest_run(),
-so netdev_work_proc() blocks on rtnl_lock() until the selftests return.
+When CONFIG_VLAN_8021Q is enabled, __stmmac_dvr_probe() sets
+NETIF_F_HW_VLAN_CTAG_RX before stmmac_phylink_setup() runs, where the
+workaround from c171e679ee66 ("net: stmmac: Disable EEE RX clock stop when
+VLAN is enabled") is still in place:
 
-Because stmmac_set_rx_mode_async() cannot run under rtnl_lock(),
-dev_mc_add() and dev_uc_add() in stmmac_test_hfilt(), stmmac_test_pfilt(),
-stmmac_test_mcfilt(), and stmmac_test_ucfilt() never reach the hardware
-before __stmmac_test_loopback() runs, so all four fail with -ETIMEDOUT.
+drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:stmmac_phylink_setup() {
+	...
+	if (!(priv->plat->flags & STMMAC_FLAG_RX_CLK_RUNS_IN_LPI) &&
+	    !(priv->dev->features & NETIF_F_VLAN_FEATURES))
+		config->eee_rx_clk_stop_enable =3D true;
+	...
+}
 
-The cleanup deletions and dev_mc_add() in stmmac_test_flowctrl() are also
-deferred until rtnl_lock() is released.
+Because config->eee_rx_clk_stop_enable stays false whenever VLAN is enabled,
+phylink_rx_clk_stop_block() and phylink_rx_clk_stop_unblock() skip
+phy_eee_rx_clock_stop(), leaving EEE RX clock-stop permanently disabled and
+the VLAN timeouts described in the commit message unreachable.
+
+When CONFIG_VLAN_8021Q is disabled, the VLAN callbacks are unreachable and
+stmmac_vlan_restore() returns early.
+
+Should the stmmac_phylink_setup() workaround be removed once remaining
+RXC-dependent paths (such as stmmac_set_rxfh() and tc_config_knode()) are
+guarded, or should the commit message note that this change is preparatory?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-stmmac-rxc=
--clock-fix-p0-v1-0-9ae54485710b@oss.qualcomm.com?part=3D1
+-clock-fix-p0-v1-0-9ae54485710b@oss.qualcomm.com?part=3D2
