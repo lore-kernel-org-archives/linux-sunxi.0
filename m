@@ -1,74 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.86.107.70
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796782143;
-	b=kcLxj3d/67X/0QO30Qv+1NzpTQyC3ZUqAifwYv+CSCeZaziBnaFkndhgFd4y++4GeStM
-	 F5uyEydp52mG+liahf7j8EfwirxtMsTCSy2vikGwVAxLqU8ansdQwpJoRMZNmRUz5XdvM
-	 wS40wUYt4jEEFchDdaXz26fNAQ2/S+tZ2lOlckkA/fDg+fAUVRqNeV+F3snpYH8BBG6sh
-	 K8HDUlvAg0HMPksS4cJThjP0Uw8DPmQiuUuoFOihDsUO0m7JmSLgPA/+6pjY+iIID1nUh
-	 DSjzvccEAcqbs2rZtQyui9LtuzvreyoBCcbMWeCZFGXIKBMGLEo1VYK895IjYDFmvkw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796782143;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=nFq9CamdlU3KNnXMBl/h01h23AeNyYBo0nuLaf1zJ44=;
-	b=gaR3yT1wPqK9SWygVRQxRsuIvdIekbDzLHErIQ9QG/5gyhBic0xr1j+yWVu7u2veEOE2
-	 Q5ilpWCX4J5W449fnDgh4XU1ZeFdyPMQVi2RazhsqxkxwIR6zKHXzYb/oH+lpG43GoorT
-	 QakTxvRYE///G2FchvEW2W/PxlKFx/+HTjlLhy75GimIioj7QH3wR31kYGFGyhC+ShaYJ
-	 BC0ahM11coqynFnJrLqSeTLw9whrzpzM61uS+UZaBdq1JSbKgWahL0q8ICEIAacVFx2so
-	 gS1+p19t6ej4nGNeAuKzBrE2N+p/6vOJy+cPGJOurHWayp50MG0t6FdZowfZywTzTDw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rendec.net;
-	spf=pass smtp.mailfrom=rendec.net;
-	dkim=pass header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=Fc+k2ocH;
-	arc=none smtp.remote-ip=80.86.107.70
-Received: from mail.mindbit.ro (xs1.mindbit.ro [80.86.107.70])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796788042;
+	b=gajWUKzII2Bx02ReDrYGjG8SW5QooZepaQlByy7HYdcrJ21u14JAbYbfk8kU+hfbo+j0
+	 Jy47q2l28yctCx0lKiEJcKOnAwruczTAUmZRySf4OTBcKZxOdK3HH6jErWfli4bMMt/xw
+	 RXiWF5vTiw7jRsQIYKom37QQ5KpMbhmrlDaJYBfUdfe3/JuPMW3UAH+9WYtZQni5uxH8w
+	 SpiNN1ZKOcDxH0W0inR6QqSk5yNw4TBmJD3bxI7+MKuuxVgigB+mFbDMme3zZ5GvuQLZM
+	 D882ETKUrZEKwcxGbGm9Xwegkpqpcz8C2oUbP3/sBzm6k3OVtkCVnA5F5DmT/cJEqGw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796788042;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8x5NfZn5PUtzrsBLPqult+//jr0G5FE8eiy7FqLdM7E=;
+	b=AcHKzPaItRxobKcpyLc9u/h5lU9FGehVY+p8bLh2oe5zLYOWerAR4/Udrg/4XT+U6xUC
+	 1lgAMntXG5Sb0GxxfJg4IHkfUTkiUBFsEctcqB7oB6JfOa+9Qc7ZOwnavUEhucx5hZEPB
+	 JF09rrcQPyKqHlNdFWecpOkrI8Xzl+8Zov6ahoTI52atxSI8796TblfacfQZmJZTTPhkJ
+	 MFyU+X5qYgWCrsMzS6QWtvIMz6geFC0GBGtIPM/alCQ+fCRX1k/e2LkY7l5U6cadO7cyx
+	 e6L7LoteIPe3mxApwAesX6QLyqiuM6U70neZnvmL+8c/26DxHxNzT5AoSKvKPSMQFWw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6LQIirN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82D0F606A336;
+	Wed,  9 Dec 2026 03:47:22 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T6LQIirN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796788042;
+	b=Z9hiEiXkLve4xiQa0U6RpGzLbgtLVNqsXscGfHVorFA8nu9lCysuKTQk3VHQxV/bcTCY
+	 mD2hRjOSumSj+duuueEeQqANUr1XtiiNJ752o/Lr2fPgmz9DwYYF1YxVgLAUOH9sZVRcA
+	 v0jnitxruOIa1v9dRjqwy0FullCBZfyHBI7LajvrAoAUboZdlNBO1DFw3JcgdG3P8VH6g
+	 UPo/zi8PpHLvyfyBeyV5L3yF/R7A/qrWchmrQcMkNbr76LMvwioaLmMAmXLb1BIUT1XMp
+	 2JfZj5yFlKj3A3kSD+vBshog+zCslO0YfPAped2xJIGLycwDfmE5OPWN0lI/yYA3fhw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796788042;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8x5NfZn5PUtzrsBLPqult+//jr0G5FE8eiy7FqLdM7E=;
+	b=iD+bKv/8rzMOY6QMPdPi/do3/HQeA0AXK5OGzOgk6IxtjwHQeM2LKQ6lewiYV8jFOk/v
+	 A1j7Z7MLgAnmoPMySHS9r55qeCK3aXocwCCwHuhuOpRI3hwMW3dqGvtguEpOqTyf1Y0tI
+	 SyEjsUMvh6AOpXC6qXWnYRGqCxAusNPm+XmoosPDcP5AfY7LXl2duja2E4CqhNo5e+p+d
+	 Z4xQQD4P5qXip08ML4J7U6alVpkfeasaI2bynuQ0RyyjBv8RI8EgIVdNJc4oLLP8ne1ow
+	 Wog7Y8gBQ63s1rrTuDE804R3JyNeGWU5K1agB+8X8Wd8PnOQYnhN7Gbu2fvdgckpeyw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AE36606A31D
-	for <linux-sunxi@lists.linux.dev>; Wed,  9 Dec 2026 02:09:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0AE36606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rendec.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rendec.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rendec.net header.i=@rendec.net header.a=rsa-sha256 header.s=default header.b=Fc+k2ocH
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=rendec.net;
-	s=default; t=1796782133;
-	bh=QVTEYBsfSBTJqkTjT43sGvi+Kd11Vc9u5VtHfxt8xcs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References:From;
-	b=Fc+k2ocHQvES5axZivUym1RCJmMRI8GMTT2bF0R+j21G0sf+0MKRoGVyv23/O2QKy
-	 OCIrWjsanTmsuLApezp3vBOvrzS1vFoCyHBNSBlDuPMgvZfNooYxD03ZlsHygK4NQd
-	 nFJpJ6Ug3WcMRlBZb836WxwYY03UwjbMxNRbYfNXhjq9/DJ+RCl2q2GZBT4pXdDVrY
-	 vhqRVPT0On0+z+GagFmBaR2NoTJnDIj2+FZBuitu+3ThABy6C4SGY8B1BQqjyttPBn
-	 tXG8DTF96VWT8/gp7NtY5Shf4LRFRQ6A8FQVpZ9hNyMr8uQRrCDeHghrkap/LXNM57
-	 +Ug8GM2neAm8Q==
-Received: from [172.16.1.1] (pool-174-112-193-187.cpe.net.cable.rogers.com [174.112.193.187])
-	by mail.mindbit.ro (Postfix) with ESMTPSA id 2C0B11C01B6;
-	Wed, 09 Dec 2026 04:08:50 +0200 (EET)
-Message-ID: <679af7fe2792dbbe6f018adf8e2849c3f9659e15.camel@rendec.net>
-Subject: Re: [PATCH] irqchip: replace GPLv2 license headers with
- SPDX-License-Identifier
-From: Radu Rendec <radu@rendec.net>
-To: Ethan Nelson-Moore <enelsonmoore@gmail.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-openrisc@vger.kernel.org, 
-	linux-sunxi@lists.linux.dev
-Cc: Thomas Gleixner <tglx@kernel.org>, Nicolas Ferre	
- <nicolas.ferre@microchip.com>, Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>, Baruch Siach <baruch@tkos.co.il>, Andrew Lunn
- <andrew@lunn.ch>,  Gregory Clement <gregory.clement@bootlin.com>, Sebastian
- Hesselbarth <sebastian.hesselbarth@gmail.com>, Jonas Bonn
- <jonas@southpole.se>, Stefan Kristiansson
- <stefan.kristiansson@saunalahti.fi>,  Stafford Horne <shorne@gmail.com>,
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>
-Date: Tue, 08 Dec 2026 21:08:46 -0500
-In-Reply-To: <20261206215838.253587-1-enelsonmoore@gmail.com>
-References: <20261206215838.253587-1-enelsonmoore@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	by smtp.kernel.org (Postfix) with ESMTPS id 61C681F0092B;
+	Wed,  9 Dec 2026 03:47:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796788042;
+	bh=8x5NfZn5PUtzrsBLPqult+//jr0G5FE8eiy7FqLdM7E=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=T6LQIirNI1W7tcmLY/YXFsLnBE6V5biiyJOSjEkXgU2mK8WOGkbqG4cEn1ojwISc8
+	 PTDY4pzS4SeivEcuTNukUqFvs5xdBjdXdkEqfjws/bh5x+0wdt7I79TtDT5FWTADVM
+	 owyaDqTxGMlksI+D0BtUmh0K6SrbpUne4HkzYMuZdIXAXwj6BiNGl7dCIr7NaYWPy/
+	 xxN+ud+5a37alT4cxZNNSI/JJB1B1JXrRkkSCIA2wcOXhuKfUKiWAcb7E1G8WTPzhS
+	 P1+Ze0LRb3+3kNv31eEvsgxstu+mxKQ9BCVrL8gFPhU4X34K55wBLgO8ACXOkCa1Dd
+	 KYIV8HN7WKZmQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DF4F6516E5;
+	Wed,  9 Dec 2026 03:47:19 +0000 (UTC)
+From: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>
+Date: Tue, 08 Dec 2026 22:47:17 -0500
+Subject: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
+ bindings that use them
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -78,420 +83,540 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+X-B4-Tracking: v=1; b=H4sIAETPGGsC/yWM0Q6CMBAEf4Xcs5dAo2j9FeOD1C2cgUJ6lZAQ/
+ t0Kj5PdmZUUUaB0L1aKmEVlDBmqU0Gue4UWLO/MZEpTV6a8MVKHGJA4zAMGduh75YuzZ99Ye/W
+ 1oaxOEV6WPfug/Ywl0fNY9Nt84NK/Stv2A6O7OsKCAAAA
+X-Change-ID: 20261208-ethernet-nvmem-cells-5c94fb997f62
+To: Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?= <rafal@milecki.pl>, 
+ Vladimir Oltean <olteanv@gmail.com>, 
+ Claudiu Manoil <claudiu.manoil@nxp.com>, Wei Fang <wei.fang@nxp.com>, 
+ Clark Wang <xiaoning.wang@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
+ Heiko Stuebner <heiko@sntech.de>, Yixun Lan <dlan@kernel.org>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, 
+ Inochi Amaoto <inochiama@gmail.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ Frank Li <frank.li@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Maxime Ripard <mripard@kernel.org>, Florian Fainelli <f.fainelli@gmail.com>, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Claudiu Beznea <claudiu.beznea@microchip.com>, 
+ Paul Cercueil <paul@crapouillou.net>, 
+ Gerhard Engleder <gerhard@engleder-embedded.com>, 
+ Po-Yu Chuang <ratbert@faraday-tech.com>, Shawn Guo <shawnguo@kernel.org>, 
+ NXP Linux Team <linux-imx@nxp.com>, 
+ Marcin Wojtas <marcin.s.wojtas@gmail.com>, 
+ Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+ Oleksij Rempel <o.rempel@pengutronix.de>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, David Wu <david.wu@rock-chips.com>, 
+ Vivian Wang <wangruikang@iscas.ac.cn>, 
+ Christophe Roullier <christophe.roullier@foss.st.com>, 
+ Stefan Wahren <wahrenst@gmx.net>, Alexey Charkov <alchark@flipper.net>, 
+ Michal Gorlas <michal.gorlas@9elements.com>, 
+ Marcello Sylvester Bauer <marcello.bauer@9elements.com>, 
+ netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-amlogic@lists.infradead.org, 
+ imx@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org, 
+ spacemit@lists.linux.dev, linux-mediatek@lists.infradead.org, 
+ Joseph Telaak <joseph@telaak.dev>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796788039; l=16775;
+ i=joseph@telaak.dev; s=20261104; h=from:subject:message-id;
+ bh=OUVVWWByQOzm4TqjGIwxa8Kq0N+9ZoSR8NaM+panabs=;
+ b=kz0h+J+0D/c54OEQZWgpx92tK8aKXTv0D4VWfI7QJ/IcWfFsfzCglltxYfNrWwqgxY81DBsRV
+ X5+etRBYhRZA+VWiGrOOLf9wxZ4khNC03w67x9e8USW5Q5npQRcTCNS
+X-Developer-Key: i=joseph@telaak.dev; a=ed25519;
+ pk=oQI+UfddlZ0wK2ac4WKOGNjUl1ZEN8j9ZVFSqEDoNP0=
+X-Endpoint-Received: by B4 Relay for joseph@telaak.dev/20261104 with
+ auth_id=1404
+X-Original-From: Joseph Telaak <joseph@telaak.dev>
+Reply-To: joseph@telaak.dev
+Content-Transfer-Encoding: 7bit
 
-On Sun, 2026-12-06 at 13:58 -0800, Ethan Nelson-Moore wrote:
-> Many irqchip-related files contain GPLv2 boilerplate text in their
-> header comments. Replace this text with SPDX-License-Identifier
-> comments. Also take the opportunity to fix a few formatting issues
-> noticed while reviewing these changes.
->=20
-> These changes were largely scripted.
->=20
-> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+From: Joseph Telaak <joseph@telaak.dev>
 
-Reviewed-by: Radu Rendec <radu@rendec.net>
+ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
+single mac-address cell, and every Ethernet binding includes it. A
+device with a cell of its own, such as the factory calibration of the
+RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
+common schema rejects any other name, and loosening it would let every
+binding that does not narrow the properties accept any cell.
 
-> ---
-> =C2=A0drivers/irqchip/irq-atmel-aic-common.c | 5 +----
-> =C2=A0drivers/irqchip/irq-atmel-aic-common.h | 5 +----
-> =C2=A0drivers/irqchip/irq-atmel-aic.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-atmel-aic5.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-digicolor.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-dw-apb-ictl.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 5=
- +----
-> =C2=A0drivers/irqchip/irq-mvebu-gicp.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-mvebu-icu.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-mvebu-odmi.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-mvebu-pic.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-ompic.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 6 +-----
-> =C2=A0drivers/irqchip/irq-orion.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-sun4i.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-sunxi-nmi.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/irq-ts4800.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/irqchip.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 5 +----
-> =C2=A0drivers/irqchip/spear-shirq.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0 | 6 ++----
-> =C2=A0include/linux/irqchip.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
-=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 5 +----
-> =C2=A018 files changed, 19 insertions(+), 73 deletions(-)
->=20
-> diff --git a/drivers/irqchip/irq-atmel-aic-common.c b/drivers/irqchip/irq=
--atmel-aic-common.c
-> index 7a1d60ee0d51..f9d52436b2e4 100644
-> --- a/drivers/irqchip/irq-atmel-aic-common.c
-> +++ b/drivers/irqchip/irq-atmel-aic-common.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Atmel AT91 common AIC (Advanced Interrupt Controller) code share=
-d by
-> =C2=A0 * irq-atmel-aic and irq-atmel-aic5 drivers
-> @@ -8,10 +9,6 @@
-> =C2=A0 *=C2=A0 Copyright (C) 2014 Free Electrons
-> =C2=A0 *
-> =C2=A0 *=C2=A0 Author: Boris BREZILLON <boris.brezillon@free-electrons.co=
-m>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/errno.h>
-> diff --git a/drivers/irqchip/irq-atmel-aic-common.h b/drivers/irqchip/irq=
--atmel-aic-common.h
-> index 242e62c1851e..0bdd7b985865 100644
-> --- a/drivers/irqchip/irq-atmel-aic-common.h
-> +++ b/drivers/irqchip/irq-atmel-aic-common.h
-> @@ -1,3 +1,4 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> =C2=A0/*
-> =C2=A0 * Atmel AT91 common AIC (Advanced Interrupt Controller) header fil=
-e
-> =C2=A0 *
-> @@ -7,10 +8,6 @@
-> =C2=A0 *=C2=A0 Copyright (C) 2014 Free Electrons
-> =C2=A0 *
-> =C2=A0 *=C2=A0 Author: Boris BREZILLON <boris.brezillon@free-electrons.co=
-m>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#ifndef __IRQ_ATMEL_AIC_COMMON_H
-> diff --git a/drivers/irqchip/irq-atmel-aic.c b/drivers/irqchip/irq-atmel-=
-aic.c
-> index 4a7935e75e4d..dcf5f307536b 100644
-> --- a/drivers/irqchip/irq-atmel-aic.c
-> +++ b/drivers/irqchip/irq-atmel-aic.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Atmel AT91 AIC (Advanced Interrupt Controller) driver
-> =C2=A0 *
-> @@ -7,10 +8,6 @@
-> =C2=A0 *=C2=A0 Copyright (C) 2014 Free Electrons
-> =C2=A0 *
-> =C2=A0 *=C2=A0 Author: Boris BREZILLON <boris.brezillon@free-electrons.co=
-m>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/init.h>
-> diff --git a/drivers/irqchip/irq-atmel-aic5.c b/drivers/irqchip/irq-atmel=
--aic5.c
-> index efc791da5832..f09086752276 100644
-> --- a/drivers/irqchip/irq-atmel-aic5.c
-> +++ b/drivers/irqchip/irq-atmel-aic5.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Atmel AT91 AIC5 (Advanced Interrupt Controller) driver
-> =C2=A0 *
-> @@ -7,10 +8,6 @@
-> =C2=A0 *=C2=A0 Copyright (C) 2014 Free Electrons
-> =C2=A0 *
-> =C2=A0 *=C2=A0 Author: Boris BREZILLON <boris.brezillon@free-electrons.co=
-m>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/init.h>
-> diff --git a/drivers/irqchip/irq-digicolor.c b/drivers/irqchip/irq-digico=
-lor.c
-> index eb5a8de82751..6920c2abc94f 100644
-> --- a/drivers/irqchip/irq-digicolor.c
-> +++ b/drivers/irqchip/irq-digicolor.c
-> @@ -1,13 +1,10 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Conexant Digicolor SoCs IRQ chip driver
-> =C2=A0 *
-> =C2=A0 * Author: Baruch Siach <baruch@tkos.co.il>
-> =C2=A0 *
-> =C2=A0 * Copyright (C) 2014 Paradox Innovation Ltd.
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/io.h>
-> diff --git a/drivers/irqchip/irq-dw-apb-ictl.c b/drivers/irqchip/irq-dw-a=
-pb-ictl.c
-> index b3673bc1205c..b56eb2414d7f 100644
-> --- a/drivers/irqchip/irq-dw-apb-ictl.c
-> +++ b/drivers/irqchip/irq-dw-apb-ictl.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Synopsys DW APB ICTL irqchip driver.
-> =C2=A0 *
-> @@ -5,10 +6,6 @@
-> =C2=A0 *
-> =C2=A0 * based on GPL'ed 2.6 kernel sources
-> =C2=A0 *=C2=A0 (c) Marvell International Ltd.
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/io.h>
-> diff --git a/drivers/irqchip/irq-mvebu-gicp.c b/drivers/irqchip/irq-mvebu=
--gicp.c
-> index 10ff1f49425e..6b7868ffaa4d 100644
-> --- a/drivers/irqchip/irq-mvebu-gicp.c
-> +++ b/drivers/irqchip/irq-mvebu-gicp.c
-> @@ -1,11 +1,8 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Copyright (C) 2017 Marvell
-> =C2=A0 *
-> =C2=A0 * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2. This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/io.h>
-> diff --git a/drivers/irqchip/irq-mvebu-icu.c b/drivers/irqchip/irq-mvebu-=
-icu.c
-> index 74ccf72497e0..e5da7568baf9 100644
-> --- a/drivers/irqchip/irq-mvebu-icu.c
-> +++ b/drivers/irqchip/irq-mvebu-icu.c
-> @@ -1,12 +1,9 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Copyright (C) 2017 Marvell
-> =C2=A0 *
-> =C2=A0 * Hanna Hawa <hannah@marvell.com>
-> =C2=A0 * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2. This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/interrupt.h>
-> diff --git a/drivers/irqchip/irq-mvebu-odmi.c b/drivers/irqchip/irq-mvebu=
--odmi.c
-> index 94e7eda46e81..9cf3e59a5a67 100644
-> --- a/drivers/irqchip/irq-mvebu-odmi.c
-> +++ b/drivers/irqchip/irq-mvebu-odmi.c
-> @@ -1,11 +1,8 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Copyright (C) 2016 Marvell
-> =C2=A0 *
-> =C2=A0 * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#define pr_fmt(fmt) "GIC-ODMI: " fmt
-> diff --git a/drivers/irqchip/irq-mvebu-pic.c b/drivers/irqchip/irq-mvebu-=
-pic.c
-> index b33f08eed98f..b03813ad348f 100644
-> --- a/drivers/irqchip/irq-mvebu-pic.c
-> +++ b/drivers/irqchip/irq-mvebu-pic.c
-> @@ -1,12 +1,9 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Copyright (C) 2016 Marvell
-> =C2=A0 *
-> =C2=A0 * Yehuda Yitschak <yehuday@marvell.com>
-> =C2=A0 * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/interrupt.h>
-> diff --git a/drivers/irqchip/irq-ompic.c b/drivers/irqchip/irq-ompic.c
-> index f0e0b435bb1d..8431ea072715 100644
-> --- a/drivers/irqchip/irq-ompic.c
-> +++ b/drivers/irqchip/irq-ompic.c
-> @@ -1,13 +1,10 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Open Multi-Processor Interrupt Controller driver
-> =C2=A0 *
-> =C2=A0 * Copyright (C) 2014 Stefan Kristiansson <stefan.kristiansson@saun=
-alahti.fi>
-> =C2=A0 * Copyright (C) 2017 Stafford Horne <shorne@gmail.com>
-> =C2=A0 *
-> - * This file is licensed under the terms of the GNU General Public Licen=
-se
-> - * version 2.=C2=A0 This program is licensed "as is" without any warrant=
-y of any
-> - * kind, whether express or implied.
-> - *
-> =C2=A0 * The ompic device handles IPI communication between cores in mult=
-i-core
-> =C2=A0 * OpenRISC systems.
-> =C2=A0 *
-> @@ -55,7 +52,6 @@
-> =C2=A0 *=C2=A0=C2=A0 | ompic=C2=A0 |<=3D=3D=3D/=C2=A0=C2=A0=C2=A0 | Devic=
-e |<=3D=3D=3D/
-> =C2=A0 *=C2=A0=C2=A0 |=C2=A0 IPI=C2=A0=C2=A0 |=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0=C2=A0 +--------+
-> =C2=A0 *=C2=A0=C2=A0 +--------+*
-> - *
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/io.h>
-> diff --git a/drivers/irqchip/irq-orion.c b/drivers/irqchip/irq-orion.c
-> index dddbc05917c0..47bda261f243 100644
-> --- a/drivers/irqchip/irq-orion.c
-> +++ b/drivers/irqchip/irq-orion.c
-> @@ -1,11 +1,8 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Marvell Orion SoCs IRQ chip driver.
-> =C2=A0 *
-> =C2=A0 * Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/io.h>
-> diff --git a/drivers/irqchip/irq-sun4i.c b/drivers/irqchip/irq-sun4i.c
-> index b095d45da75d..54f24c08388c 100644
-> --- a/drivers/irqchip/irq-sun4i.c
-> +++ b/drivers/irqchip/irq-sun4i.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Allwinner A1X SoCs IRQ chip driver.
-> =C2=A0 *
-> @@ -8,10 +9,6 @@
-> =C2=A0 * Based on code from
-> =C2=A0 * Allwinner Technology Co., Ltd. <www.allwinnertech.com>
-> =C2=A0 * Benn Huang <benn@allwinnertech.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/io.h>
-> diff --git a/drivers/irqchip/irq-sunxi-nmi.c b/drivers/irqchip/irq-sunxi-=
-nmi.c
-> index 3a5e81ddcb7c..717bb375e987 100644
-> --- a/drivers/irqchip/irq-sunxi-nmi.c
-> +++ b/drivers/irqchip/irq-sunxi-nmi.c
-> @@ -1,11 +1,8 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Allwinner A20/A31 SoCs NMI IRQ chip driver.
-> =C2=A0 *
-> =C2=A0 * Carlo Caione <carlo.caione@gmail.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#define DRV_NAME	"sunxi-nmi"
-> diff --git a/drivers/irqchip/irq-ts4800.c b/drivers/irqchip/irq-ts4800.c
-> index 1698cd8a43a4..dc4963d07720 100644
-> --- a/drivers/irqchip/irq-ts4800.c
-> +++ b/drivers/irqchip/irq-ts4800.c
-> @@ -1,11 +1,8 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Multiplexed-IRQs driver for TS-4800's FPGA
-> =C2=A0 *
-> =C2=A0 * Copyright (c) 2015 - Savoir-faire Linux
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2. This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/interrupt.h>
-> diff --git a/drivers/irqchip/irqchip.c b/drivers/irqchip/irqchip.c
-> index 689c8e448901..0cbd36eebf3e 100644
-> --- a/drivers/irqchip/irqchip.c
-> +++ b/drivers/irqchip/irqchip.c
-> @@ -1,11 +1,8 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * Copyright (C) 2012 Thomas Petazzoni
-> =C2=A0 *
-> =C2=A0 * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#include <linux/acpi.h>
-> diff --git a/drivers/irqchip/spear-shirq.c b/drivers/irqchip/spear-shirq.=
-c
-> index 576e55569d77..063f256f44a4 100644
-> --- a/drivers/irqchip/spear-shirq.c
-> +++ b/drivers/irqchip/spear-shirq.c
-> @@ -1,3 +1,4 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> =C2=A0/*
-> =C2=A0 * SPEAr platform shared irq layer source file
-> =C2=A0 *
-> @@ -6,11 +7,8 @@
-> =C2=A0 *
-> =C2=A0 * Copyright (C) 2012 ST Microelectronics
-> =C2=A0 * Shiraz Hashim <shiraz.linux.kernel@gmail.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2. This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> +
-> =C2=A0#define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
-> =C2=A0
-> =C2=A0#include <linux/err.h>
-> diff --git a/include/linux/irqchip.h b/include/linux/irqchip.h
-> index bc4ddacd6ddc..b86f8524e32d 100644
-> --- a/include/linux/irqchip.h
-> +++ b/include/linux/irqchip.h
-> @@ -1,11 +1,8 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> =C2=A0/*
-> =C2=A0 * Copyright (C) 2012 Thomas Petazzoni
-> =C2=A0 *
-> =C2=A0 * Thomas Petazzoni <thomas.petazzoni@free-electrons.com>
-> - *
-> - * This file is licensed under the terms of the GNU General Public
-> - * License version 2.=C2=A0 This program is licensed "as is" without any
-> - * warranty of any kind, whether express or implied.
-> =C2=A0 */
-> =C2=A0
-> =C2=A0#ifndef _LINUX_IRQCHIP_H
+Define the properties in each binding that uses them, and drop them
+from the common schema. Those are the 16 bindings with nodes that take
+their MAC address from nvmem, in net-next or queued in linux-next,
+ethernet-switch-port.yaml for the switch ports that do, and four
+bindings that listed the properties as "true", leaving the constraint
+to the common schema. Each allows the single mac-address cell, as
+before. The users were found by running dtbs_check on both trees, on
+arm, arm64, mips and riscv, the only architectures whose device trees
+use nvmem cells, without the properties in the common schema.
+
+A binding that does not list the properties no longer allows them, so a
+board can take its MAC address from nvmem only where its controller's
+binding does.
+
+Suggested-by: Rob Herring <robh@kernel.org>
+Link: https://lore.kernel.org/r/20261208160129.GA411475-robh@kernel.org
+Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+---
+Rob suggested this on the Siflower SF19A2890 GMAC series [1], whose
+binding needs a second nvmem cell for the factory calibration of its
+RGMII delay lines. That series will be based on this patch.
+
+With this patch, dtbs_check with CONFIG_OF_ALL_DTBS on arm, arm64, mips
+and riscv, and dt_binding_check, report nothing new on net-next or on
+next-20261208. One warning goes away: the dm9000 node of ingenic/ci20,
+whose name fails ethernet-controller.yaml, no longer also reports its
+nvmem cells as unevaluated.
+
+Two of the bindings have users only in linux-next so far:
+microchip,lan8650 (imx93-charge-control-y, from the i.MX tree) and
+spacemit,k3-dwmac (the K3 CoM260 boards, from the SpacemiT tree).
+
+Two series in review also use these properties. Alexey Charkov's [2]
+adds a "unique-id" name to the common definition; with this patch, the
+bindings of the controllers that use it would list that name instead.
+Michal Gorlas's HPE GXP UMAC binding [3] uses a mac-address cell in its
+example, so it would list the properties itself. Whichever lands second
+needs the change, and I can rebase on either.
+
+[1] https://lore.kernel.org/r/20261201-sf19a2890-gmac-v2-1-8d2c513db496@telaak.dev
+[2] https://lore.kernel.org/r/20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net
+[3] https://lore.kernel.org/r/20261205-umac-v1-3-0796aa6e51c7@9elements.com
+---
+ .../devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml        | 6 ++++++
+ Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml    | 6 ++++++
+ Documentation/devicetree/bindings/net/brcm,amac.yaml              | 6 ++++++
+ Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml      | 6 ++++++
+ Documentation/devicetree/bindings/net/cdns,macb.yaml              | 6 ++++++
+ Documentation/devicetree/bindings/net/davicom,dm9000.yaml         | 6 ++++++
+ Documentation/devicetree/bindings/net/engleder,tsnep.yaml         | 6 ++++--
+ Documentation/devicetree/bindings/net/ethernet-controller.yaml    | 8 --------
+ Documentation/devicetree/bindings/net/ethernet-switch-port.yaml   | 6 ++++++
+ Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml      | 6 ++++++
+ Documentation/devicetree/bindings/net/fsl,enetc.yaml              | 6 ++++++
+ Documentation/devicetree/bindings/net/fsl,fec.yaml                | 6 ++++--
+ .../devicetree/bindings/net/marvell,armada-370-neta.yaml          | 6 ++++++
+ Documentation/devicetree/bindings/net/mediatek,net.yaml           | 6 ++++++
+ Documentation/devicetree/bindings/net/microchip,lan8650.yaml      | 6 ++++++
+ Documentation/devicetree/bindings/net/microchip,lan95xx.yaml      | 6 ++++--
+ Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml          | 6 ++++--
+ Documentation/devicetree/bindings/net/qcom,ethqos.yaml            | 6 ++++++
+ Documentation/devicetree/bindings/net/rockchip-dwmac.yaml         | 6 ++++++
+ Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml       | 6 ++++++
+ Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml      | 6 ++++++
+ Documentation/devicetree/bindings/net/stm32-dwmac.yaml            | 6 ++++++
+ 22 files changed, 118 insertions(+), 16 deletions(-)
+
+diff --git a/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml b/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
+index 2cae0133b3cd..8698a4135ff6 100644
+--- a/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
++++ b/Documentation/devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml
+@@ -78,6 +78,12 @@ properties:
+       Phandle to the device containing the EMAC or GMAC clock
+       register
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - reg
+diff --git a/Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml b/Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml
+index e769c9bb70d8..c398c06156ab 100644
+--- a/Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml
++++ b/Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml
+@@ -160,6 +160,12 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - reg
+diff --git a/Documentation/devicetree/bindings/net/brcm,amac.yaml b/Documentation/devicetree/bindings/net/brcm,amac.yaml
+index be1bf07985e4..8e01e22de433 100644
+--- a/Documentation/devicetree/bindings/net/brcm,amac.yaml
++++ b/Documentation/devicetree/bindings/net/brcm,amac.yaml
+@@ -75,6 +75,12 @@ properties:
+ 
+   dma-coherent: true
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ unevaluatedProperties: false
+ 
+ examples:
+diff --git a/Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml b/Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml
+index a93d2f165899..7d7d74ad0fa7 100644
+--- a/Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml
++++ b/Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml
+@@ -33,6 +33,12 @@ properties:
+       - const: rx
+       - const: tx
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - reg
+   - interrupts
+diff --git a/Documentation/devicetree/bindings/net/cdns,macb.yaml b/Documentation/devicetree/bindings/net/cdns,macb.yaml
+index 2c8c080a3d88..75f80d8e2869 100644
+--- a/Documentation/devicetree/bindings/net/cdns,macb.yaml
++++ b/Documentation/devicetree/bindings/net/cdns,macb.yaml
+@@ -104,6 +104,12 @@ properties:
+ 
+   local-mac-address: true
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+   phy-mode: true
+ 
+   phy-handle: true
+diff --git a/Documentation/devicetree/bindings/net/davicom,dm9000.yaml b/Documentation/devicetree/bindings/net/davicom,dm9000.yaml
+index 66a7c6eec767..1700b8017ca8 100644
+--- a/Documentation/devicetree/bindings/net/davicom,dm9000.yaml
++++ b/Documentation/devicetree/bindings/net/davicom,dm9000.yaml
+@@ -34,6 +34,12 @@ properties:
+ 
+   vcc-supply: true
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - reg
+diff --git a/Documentation/devicetree/bindings/net/engleder,tsnep.yaml b/Documentation/devicetree/bindings/net/engleder,tsnep.yaml
+index 34fd24ff6a71..9ae1fa44e85d 100644
+--- a/Documentation/devicetree/bindings/net/engleder,tsnep.yaml
++++ b/Documentation/devicetree/bindings/net/engleder,tsnep.yaml
+@@ -45,9 +45,11 @@ properties:
+ 
+   mac-address: true
+ 
+-  nvmem-cells: true
++  nvmem-cells:
++    maxItems: 1
+ 
+-  nvmem-cell-names: true
++  nvmem-cell-names:
++    const: mac-address
+ 
+   phy-connection-type:
+     enum:
+diff --git a/Documentation/devicetree/bindings/net/ethernet-controller.yaml b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+index 30b2a335116e..d07e18c5f321 100644
+--- a/Documentation/devicetree/bindings/net/ethernet-controller.yaml
++++ b/Documentation/devicetree/bindings/net/ethernet-controller.yaml
+@@ -21,14 +21,6 @@ properties:
+     description:
+       Specifies maximum speed in Mbit/s supported by the device.
+ 
+-  nvmem-cells:
+-    maxItems: 1
+-    description:
+-      Reference to an nvmem node for the MAC address
+-
+-  nvmem-cell-names:
+-    const: mac-address
+-
+   phy-connection-type:
+     description:
+       Specifies interface type between the Ethernet device and a physical
+diff --git a/Documentation/devicetree/bindings/net/ethernet-switch-port.yaml b/Documentation/devicetree/bindings/net/ethernet-switch-port.yaml
+index d5cf7e40e3c3..c551610e149c 100644
+--- a/Documentation/devicetree/bindings/net/ethernet-switch-port.yaml
++++ b/Documentation/devicetree/bindings/net/ethernet-switch-port.yaml
+@@ -21,6 +21,12 @@ properties:
+   reg:
+     description: Port number
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ additionalProperties: true
+ 
+ ...
+diff --git a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
+index d14410018bcf..af1c9f0e0b9e 100644
+--- a/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
++++ b/Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml
+@@ -66,6 +66,12 @@ properties:
+     type: boolean
+     deprecated: true
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+   mdio:
+     $ref: /schemas/net/mdio.yaml#
+ 
+diff --git a/Documentation/devicetree/bindings/net/fsl,enetc.yaml b/Documentation/devicetree/bindings/net/fsl,enetc.yaml
+index aac20ab72ace..536dd6e3b49e 100644
+--- a/Documentation/devicetree/bindings/net/fsl,enetc.yaml
++++ b/Documentation/devicetree/bindings/net/fsl,enetc.yaml
+@@ -40,6 +40,12 @@ properties:
+     items:
+       - const: ref
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+   mdio:
+     $ref: mdio.yaml
+     unevaluatedProperties: false
+diff --git a/Documentation/devicetree/bindings/net/fsl,fec.yaml b/Documentation/devicetree/bindings/net/fsl,fec.yaml
+index 24e863fdbdab..fe5033e19c37 100644
+--- a/Documentation/devicetree/bindings/net/fsl,fec.yaml
++++ b/Documentation/devicetree/bindings/net/fsl,fec.yaml
+@@ -131,9 +131,11 @@ properties:
+ 
+   mac-address: true
+ 
+-  nvmem-cells: true
++  nvmem-cells:
++    maxItems: 1
+ 
+-  nvmem-cell-names: true
++  nvmem-cell-names:
++    const: mac-address
+ 
+   tx-internal-delay-ps:
+     enum: [0, 2000]
+diff --git a/Documentation/devicetree/bindings/net/marvell,armada-370-neta.yaml b/Documentation/devicetree/bindings/net/marvell,armada-370-neta.yaml
+index 8814977da024..70875f5ff6e4 100644
+--- a/Documentation/devicetree/bindings/net/marvell,armada-370-neta.yaml
++++ b/Documentation/devicetree/bindings/net/marvell,armada-370-neta.yaml
+@@ -56,6 +56,12 @@ properties:
+     description: Pool ID for packets smaller than the long threshold.
+     $ref: /schemas/types.yaml#/definitions/uint32
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - reg
+diff --git a/Documentation/devicetree/bindings/net/mediatek,net.yaml b/Documentation/devicetree/bindings/net/mediatek,net.yaml
+index 6bbd83c6aaf7..05c51c8efb21 100644
+--- a/Documentation/devicetree/bindings/net/mediatek,net.yaml
++++ b/Documentation/devicetree/bindings/net/mediatek,net.yaml
+@@ -463,6 +463,12 @@ patternProperties:
+       reg:
+         maxItems: 1
+ 
++      nvmem-cells:
++        maxItems: 1
++
++      nvmem-cell-names:
++        const: mac-address
++
+     required:
+       - reg
+       - compatible
+diff --git a/Documentation/devicetree/bindings/net/microchip,lan8650.yaml b/Documentation/devicetree/bindings/net/microchip,lan8650.yaml
+index 1b543ce30763..c7e73ac46691 100644
+--- a/Documentation/devicetree/bindings/net/microchip,lan8650.yaml
++++ b/Documentation/devicetree/bindings/net/microchip,lan8650.yaml
+@@ -40,6 +40,12 @@ properties:
+       Event.
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+   reset-gpios:
+     description:
+       GPIO connected to the active-low RESET_N pin of the MAC-PHY.
+diff --git a/Documentation/devicetree/bindings/net/microchip,lan95xx.yaml b/Documentation/devicetree/bindings/net/microchip,lan95xx.yaml
+index 2bf6be9807a7..7a29c66d0006 100644
+--- a/Documentation/devicetree/bindings/net/microchip,lan95xx.yaml
++++ b/Documentation/devicetree/bindings/net/microchip,lan95xx.yaml
+@@ -46,8 +46,10 @@ properties:
+ 
+   local-mac-address: true
+   mac-address: true
+-  nvmem-cells: true
+-  nvmem-cell-names: true
++  nvmem-cells:
++    maxItems: 1
++  nvmem-cell-names:
++    const: mac-address
+ 
+ required:
+   - compatible
+diff --git a/Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml b/Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml
+index b240c76e7dd5..2fa1c7e9b7ac 100644
+--- a/Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml
++++ b/Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml
+@@ -74,9 +74,11 @@ properties:
+       Should be phandle/offset pair. The phandle to the syscon node which
+       encompases the GPR register, and the offset of the GPR register.
+ 
+-  nvmem-cells: true
++  nvmem-cells:
++    maxItems: 1
+ 
+-  nvmem-cell-names: true
++  nvmem-cell-names:
++    const: mac-address
+ 
+   snps,rmii_refclk_ext:
+     $ref: /schemas/types.yaml#/definitions/flag
+diff --git a/Documentation/devicetree/bindings/net/qcom,ethqos.yaml b/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+index ef520f810577..948d158ae902 100644
+--- a/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
++++ b/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+@@ -89,6 +89,12 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - clocks
+diff --git a/Documentation/devicetree/bindings/net/rockchip-dwmac.yaml b/Documentation/devicetree/bindings/net/rockchip-dwmac.yaml
+index d7b7bb008235..7ebc1f158c89 100644
+--- a/Documentation/devicetree/bindings/net/rockchip-dwmac.yaml
++++ b/Documentation/devicetree/bindings/net/rockchip-dwmac.yaml
+@@ -136,6 +136,12 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - clocks
+diff --git a/Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml b/Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml
+index 500a3e1daa23..fb96a6f7a6d6 100644
+--- a/Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml
++++ b/Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml
+@@ -41,6 +41,12 @@ properties:
+     description:
+       A phandle to syscon with byte offset to control registers for this MAC
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - reg
+diff --git a/Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml b/Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml
+index 9e0fb995327a..38f9dd3d7ade 100644
+--- a/Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml
++++ b/Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml
+@@ -59,6 +59,12 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+   spacemit,apmu:
+     $ref: /schemas/types.yaml#/definitions/phandle-array
+     items:
+diff --git a/Documentation/devicetree/bindings/net/stm32-dwmac.yaml b/Documentation/devicetree/bindings/net/stm32-dwmac.yaml
+index 29b878079ff0..6b57ee5c545c 100644
+--- a/Documentation/devicetree/bindings/net/stm32-dwmac.yaml
++++ b/Documentation/devicetree/bindings/net/stm32-dwmac.yaml
+@@ -124,6 +124,12 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  nvmem-cells:
++    maxItems: 1
++
++  nvmem-cell-names:
++    const: mac-address
++
+ required:
+   - compatible
+   - clocks
+
+---
+base-commit: 32f501970f1d0449b2f30e037de77afc8adc0689
+change-id: 20261208-ethernet-nvmem-cells-5c94fb997f62
+
+Best regards,
+--  
+Joseph Telaak <joseph@telaak.dev>
+
+
