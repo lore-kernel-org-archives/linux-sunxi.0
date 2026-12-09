@@ -1,55 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796826208;
-	b=nSly1HpRDhZDcrwQk+1OI/w4AWSXwj7u2D+KPpJCH3faN2hMx/ru0qBqKXHzqG8zWA9+
-	 i7InZsFVusi+/QvaoNFMSrxZA9KuEIeIkynosgH20MZwa5f8EbwJ21pgcywQObBRA7mOf
-	 O7+AI2EKtOPLfC37n00bSvjVG+37sM9Dz2L2kxO7njzwTgmOC4jffL6I3zWG51MoCfRZ3
-	 5ll2T99i0cF2ZBl8NkbOTcKTSLsux27fyuQNRMogq5QA13jAlZcQo3RrF/7cLK0CKq9qi
-	 6eOfyApKaMgc74kWgEQ7juG6ycyJClgfBqyhJ0ubgCygX1oPhF08ySKntODKiDvCm/Q==
+	t=1796826597;
+	b=rge6EHC/+r2O36d1lrecSU/PE7TFldBHjKrHIkHG5gLqGQvUEq+m/i7U4UY6l9Aoq9+d
+	 N6lx8+U81BqunaVg8USPI09BucThaCdHoLGFpY3CcYLtdqaPR90jrz+5+vEB4uM2KXCfW
+	 VPPaHhaBZWl+Jg5ikWlfxdgUAXZT73NcOF4EQMkrFdGRGT4XVT/p8WoTcj/u3u5jbHMbO
+	 keqgpUeOcYj9XdhIDerxvUqsIxb5TqFbU43IPRyXsvb4EqFIjKW2a0Nm0VzXnbQYyTAnT
+	 PjmZRBLU3coinuDiz2+G82JVpQwmX12bDqiIs2bU+G/W8J/znwKmnTcPDnnG40SXI0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796826208;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XEuilQNF1cL377PgKp+Uj7pLPLw6tmaGhQNt1qFgsUw=;
-	b=YuYcr9ewD3YIQ5RK8RbXsvA+paCWBf77Fak1YgLF/VqYN7Gnjm4bJpeZm6YshRVKh3TO
-	 NQgnn82gjxCePkBrDc5/yydl0vRaugxo6cZ4wY6vbDCdeijjpn1+7SUQBep0A0P7HGcxs
-	 upDJ7mbHPO/AK4lumfXVNDDF2M98iVUz4VaS1KquXCd9/DoufmADVAqD4se8m4dQ+pEiI
-	 DU73HShaeIHSqkEW2cvuuteq2vI8mWNVkbvdWBHRzfumx5t52gpOGNu3tWxDxIQnkss2/
-	 NiY0bedcTmS+f1Sc0VZaSSVQAM81pHN3od+hs8JBNY9hinR8tVJmviDQD7ZUYWQv+DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826597;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=yD6IEa17kUU+UaCu7tq5Pq1OhAGqj/Ab9+MEPgW6SqQ=;
+	b=VrVn8xSegQzYtZdTkhP/i2Rkx1ywPtj8IqnhG1HEA2E6HsqiXPUiyk4wvW1RBUfTkYTB
+	 7fIhk52S5Kz8gb0eSGKQwnxYo5Lx8yCB41Wh4iTrsxt2v+MT8tQo/oX/USUlG2jJw36U2
+	 FbvtMIsxll92XVkxyLi4GSBfDJCHbfctFLC7em4Uytmksz783mTREqEALXBWXfrTPAA0O
+	 2KVQRd3oQ1KBYJyhWB8l/FLw2nUOzZuL/G3hzQE3ez6s2U566pLZS3KGw9DTVXmpKJFd2
+	 jsytQxEe2+4nVvr4RCjvoBc9080d432h9aMqkB/4WXsq54qxbEV/85JPDaYGXP/Kj5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HovEwJGi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F3BE606A32D
-	for <linux-sunxi@lists.linux.dev>; Wed,  9 Dec 2026 14:23:28 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=asxQqudd;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 07E55606A31D
+	for <linux-sunxi@lists.linux.dev>; Wed,  9 Dec 2026 14:29:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07E55606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HovEwJGi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 147051F0092B
-	for <linux-sunxi@lists.linux.dev>; Wed,  9 Dec 2026 14:23:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796826208;
-	bh=XEuilQNF1cL377PgKp+Uj7pLPLw6tmaGhQNt1qFgsUw=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=HovEwJGiY6Y1wzMxYTRfhy5EIG5NSLU8k4lsk1BeUOgbABjaQkgq2ZEHbkjCs7JbE
-	 YyTUKpG2MKn2bBr1U+BGkM8ReJGjEuseuSmRHZyg3RtROoEQmNLJVKBaEERSKi84C6
-	 JZJPKDkp8s3wEFn4mC/aMlCCydgwUaPN7TYhnMl3g7jVHwYdf/SFiZHierjtV3Ml7h
-	 yqZgNY2lqWERmGOYXBj+8uql1ECx6tzcL4sJBzsQSTHc9v0GgogyODdEpTBh7YYQNi
-	 pB1Lzs5V6uhJzCHYjiV0x5Kr2kLFMEcZYJkMzQxJLpRUMm0XC+NaghuorwIiYhoDaU
-	 C2WFsABan+dHA==
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3b0399a8e99so7745381fa.3
-        for <linux-sunxi@lists.linux.dev>; Wed, 09 Dec 2026 06:23:28 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE8dtwLDmL5WT2snsFCqc/C0yMTdwEX6YpKIyw5QLhKDcHL53Qa82DTbhnM1xI0eFw16aRN6y7jN8ynmg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEEREIIVyJ1bFSSDH296KMOWu5dTVB9CDafkselQaMWrsxq2NEp
-	GFFYzcgLejPymzCClZ7RPXyJ43s3xIZX54dHLH7rZEHxMgc4k2OuDtUovT82oJVGGh2cFtQIYvH
-	tWeOEOo0vo2bzTP8dE+7rJcy03QAM8DI=
-X-Received: by 2002:a2e:a99f:0:b0:3a3:3170:5420 with SMTP id
- 38308e7fff4ca-3b044595cf2mr7099541fa.3.1796826206534; Wed, 09 Dec 2026
- 06:23:26 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=asxQqudd
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C8B5B1476;
+	Wed,  9 Dec 2026 06:29:51 -0800 (PST)
+Received: from [192.168.178.23] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 8E4A43F7B4;
+	Wed,  9 Dec 2026 06:29:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796826594; bh=yEQh/M3PPjBOHaNG/GZg3c3jC9Y3gpp0BrYCmy5mqSA=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To:From;
+	b=asxQquddx3UjrPaSL9DGr6x9WAKcvXiDdPc2m4W1ADN0CrylBmHsxuo9Kz8DL+SYd
+	 q3lVR8cSgX9L3qyk8uaWo3Bs+cBFlW5D7AIaMs4BqxaEhuRlgAvxtYAe0Ram9LXuM+
+	 w3XxRCgb+9WcXzbLVo2UI36vakC5lCSFjjZhEu3c=
+Message-ID: <e8eb351f-00ab-4525-91c1-311d77edb776@arm.com>
+Date: Wed, 9 Dec 2026 15:29:51 +0100
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,170 +53,160 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130052956.216825-1-alastair@d-silva.org> <20261130052956.216825-3-alastair@d-silva.org>
-In-Reply-To: <20261130052956.216825-3-alastair@d-silva.org>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Wed, 9 Dec 2026 22:23:12 +0800
-X-Gmail-Original-Message-ID: <CAGb2v67ZSrsgpBojRAE08QWvBeiHY=o2A4Cv=W8JbukRyOhvwQ@mail.gmail.com>
-X-Gm-Features: Aa3M54osC6erGYVgE1Mdo8-Xgbiz3HiPjn6OipQg-pSyh3tsGwXZ7tCc19jtAVI
-Message-ID: <CAGb2v67ZSrsgpBojRAE08QWvBeiHY=o2A4Cv=W8JbukRyOhvwQ@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro board
-To: "Alastair D'Silva" <alastair@d-silva.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
-	Enzo Adriano <enzo.adriano.code@gmail.com>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/3] pinctrl: sunxi: dt: number the IRQ banks from the
+ first one that has IRQs
+From: Andre Przywara <andre.przywara@arm.com>
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: Norman Herms <dockseed@proton.me>, Alastair D'Silva
+ <alastair@d-silva.org>, linux-arm-kernel@lists.infradead.org,
+ linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-sunxi@lists.linux.dev, Linus Walleij <linusw@kernel.org>,
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>
+References: <20261203024338.13729-1-pmazzini@gmail.com>
+ <20261203024338.13729-2-pmazzini@gmail.com>
+ <95d61030-bf40-4508-9836-946333f08211@arm.com>
+Content-Language: en-GB
+In-Reply-To: <95d61030-bf40-4508-9836-946333f08211@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 1:30=E2=80=AFPM Alastair D'Silva <alastair@d-silva.=
-org> wrote:
->
-> Add the initial devicetree for the Xunlong OrangePi 4 Pro board.
->
-> Enable UART0 console, SD card (MMC0), and the AXP318W PMIC on R-I2C0.
-> Omit audio, WiFi, USB, and Ethernet for follow-on series.
->
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> ---
->  arch/arm64/boot/dts/allwinner/Makefile        |  1 +
->  .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 72 +++++++++++++++++++
->  2 files changed, 73 insertions(+)
->  create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-=
-pro.dts
->
-> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts=
-/allwinner/Makefile
-> index cdeb966031ee..199ce022d94d 100644
-> --- a/arch/arm64/boot/dts/allwinner/Makefile
-> +++ b/arch/arm64/boot/dts/allwinner/Makefile
-> @@ -72,3 +72,4 @@ dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-orangepi-4a.d=
-tb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7a.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7s.dtb
->  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7z.dtb
-> +dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-orangepi-4-pro.dtb
-> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts=
- b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-> new file mode 100644
-> index 000000000000..68ad09bb5d3b
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-> @@ -0,0 +1,72 @@
-> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
-> +/*
-> + * Copyright (C) 2026 Alastair D'Silva <alastair@d-silva.org>
-> + */
-> +
-> +/dts-v1/;
-> +
-> +#include "sun60i-a733.dtsi"
-> +
-> +#include <dt-bindings/gpio/gpio.h>
-> +#include <dt-bindings/interrupt-controller/irq.h>
-> +
-> +/ {
-> +       model =3D "Xunlong OrangePi 4 Pro";
-> +       compatible =3D "xunlong,orangepi-4-pro", "allwinner,sun60i-a733";
-> +
-> +       aliases {
-> +               serial0 =3D &uart0;
-> +       };
-> +
-> +       chosen {
-> +               stdout-path =3D "serial0:115200n8";
-> +       };
-> +};
-> +
-> +&hosc {
-> +       clock-frequency =3D <26000000>;
-> +};
-> +
-> +&mmc0 {
-> +       bus-width =3D <4>;
-> +       cd-gpios =3D <&pio 5 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>; /* PF6=
- */
-> +       disable-wp;
-> +       vmmc-supply =3D <&reg_swout2>;
-> +       status =3D "okay";
-> +};
+Hi Pablo,
 
-Add &pio and add all the pin group power supplies.
+On 12/3/26 16:23, Andre Przywara wrote:
+> Hi Pablo,
+> 
+> many thanks for the quick turnaround!
+> 
+> On 12/3/26 03:43, Pablo Mazzini wrote:
+>> prepare_function_table() starts counting the IRQ banks at bank 0, so
+>> on SoCs without PortA the first IRQ bank gets number 1. On the A523
+>> and A733 this numbers PB to PK as 1 to 10, and PK is written past the
+>> end of irq_array. Start counting at -1 instead, so that the IRQ banks
+>> match the interrupts in the DT.
+>>
+>> irq_bank_map then maps them to the hardware, and both SoCs need one
+>> for different reasons. The A523 does not implement PortA, but has IRQ
+>> registers for it, which its map skips. The A733 uses the NCAT3 layout,
+>> where the IRQ registers are part of the GPIO bank registers, so its
+>> map gives the GPIO bank. Apply the map to that layout too, which so
+>> far ignored it.
+>>
+>> Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+>> Tested-by: Norman Herms <dockseed@proton.me> # Radxa Cubie A7S (A733)
+>> Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
+>> Tested-by: Alastair D'Silva <alastair@d-silva.org> # OrangePi 4 Pro
+> 
+> So this looks good to me now, thanks for the changes!
 
-> +&r_i2c0 {
-> +       pinctrl-names =3D "default";
-> +       pinctrl-0 =3D <&r_i2c0_pl_pins>;
-> +       clock-frequency =3D <400000>;
-> +       status =3D "okay";
-> +
-> +       axp318w: pmic@36 {
-> +               compatible =3D "x-powers,axp318w";
-> +               reg =3D <0x36>;
+can you please repost this series, now based on LinusW's pinctrl/for-next:
+https://git.kernel.org/pub/scm/linux/kernel/git/linusw/linux-pinctrl.git/log/?h=for-next
 
-> +               interrupt-parent =3D <&nmi_intc>;
-> +               interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
+And also please add a fixes tag for this patch, and the tags I provided.
 
-Use interrupts-extended.
+Thanks,
+Andre
 
-> +               interrupt-controller;
-> +               #interrupt-cells =3D <1>;
+> I tested this on A523 and A733, where the GPIO IRQs are wrong without 
+> this patch (assuming the original/new A523 DT), and are working with 
+> this change: verified in /proc/interrupts while pushing the buttons. I 
+> also tested on H616, without regressions - as expected the H616 and 
+> others are unaffected by this change.
+> 
+> Reviewed-by: Andre Przywara <andre.przywara@arm.com>
+> Tested-by: Andre Przywara <andre.przywara@arm.com>
+> 
+> LinusW: this is good to go into v7.4 fixes as well, though it conflicts 
+> with the other fixes. The resolution is simple, but please just let us 
+> know how you want to handle this.
+> 
+> Cheers,
+> Andre
+> 
+>> ---
+>>   drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c | 6 +++++-
+>>   drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c | 6 +++++-
+>>   drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c    | 4 ++--
+>>   drivers/pinctrl/sunxi/pinctrl-sunxi.h       | 7 ++++---
+>>   4 files changed, 16 insertions(+), 7 deletions(-)
+>>
+>> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c b/drivers/ 
+>> pinctrl/sunxi/pinctrl-sun55i-a523.c
+>> index 001bd42afa3e..9ebe0136d736 100644
+>> --- a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+>> +++ b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+>> @@ -17,7 +17,11 @@ static const u8 
+>> a523_nr_bank_pins[SUNXI_PINCTRL_MAX_BANKS] =
+>>   /*      PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+>>       {  0, 15, 17, 24, 16,  7, 15, 20, 17, 28, 24 };
+>> -static const unsigned int a523_irq_bank_map[] = { 0, 1, 2, 3, 4, 5, 
+>> 6, 7, 8, 9 };
+>> +/*
+>> + * The A523 does not implement PortA, but has IRQ registers for it, so
+>> + * the map has to skip them.
+>> + */
+>> +static const unsigned int a523_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 
+>> 7, 8, 9, 10 };
+>>   static const u8 a523_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
+>>   /*      PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+>> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c b/drivers/ 
+>> pinctrl/sunxi/pinctrl-sun60i-a733.c
+>> index 456d9170c2a2..1540a8420e13 100644
+>> --- a/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+>> +++ b/drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c
+>> @@ -21,8 +21,12 @@ static const u8 
+>> a733_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =
+>>   /*      PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+>>       {  0, 14, 14, 14, 14, 14, 14, 14, 14, 14, 14};
+>> +/* Maps from the interrupts in the DT to the GPIO banks. */
+>> +static const unsigned int a733_irq_bank_map[] = { 1, 2, 3, 4, 5, 6, 
+>> 7, 8, 9, 10 };
+>> +
+>>   static struct sunxi_pinctrl_desc a733_pinctrl_data = {
+>> -    .irq_banks = 10,
+>> +    .irq_banks = ARRAY_SIZE(a733_irq_bank_map),
+>> +    .irq_bank_map = a733_irq_bank_map,
+>>       .io_bias_cfg_variant = BIAS_VOLTAGE_PIO_POW_MODE_SEL,
+>>   };
+>> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c b/drivers/ 
+>> pinctrl/sunxi/pinctrl-sunxi-dt.c
+>> index aeaf5534cf80..ea90eb28d9e7 100644
+>> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+>> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c
+>> @@ -208,8 +208,8 @@ static int prepare_function_table(struct device 
+>> *dev, struct device_node *pnode,
+>>        * Assign the function's memory and fill in GPIOs, IRQ and a 
+>> sentinel.
+>>        * The extra functions will be filled in later.
+>>        */
+>> -    irq_bank = 0;
+>> -    last_bank = 0;
+>> +    irq_bank = -1;
+>> +    last_bank = -1;
+>>       for (i = 0; i < npins; i++) {
+>>           struct sunxi_desc_pin *pin = &pins[i];
+>>           int bank = (pin->pin.number - pin_base) / PINS_PER_BANK;
+>> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.h b/drivers/pinctrl/ 
+>> sunxi/pinctrl-sunxi.h
+>> index 7c2f29e75519..09ebf67767c0 100644
+>> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+>> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.h
+>> @@ -257,12 +257,13 @@ static inline u32 sunxi_irq_hw_bank_num(const 
+>> struct sunxi_pinctrl_desc *desc,
+>>   static inline u32 sunxi_irq_base_reg(const struct sunxi_pinctrl 
+>> *pctl, u16 bank)
+>>   {
+>> +    u32 hw_bank = sunxi_irq_hw_bank_num(pctl->desc, bank);
+>> +
+>>       if (pctl->flags & SUNXI_PINCTRL_NCAT3_REG_LAYOUT)
+>> -        return pctl->bank_offset + bank * pctl->bank_mem_size +
+>> +        return pctl->bank_offset + hw_bank * pctl->bank_mem_size +
+>>                  A733_IRQ_REGS_OFFSET;
+>> -    return IRQ_REGS_OFFSET +
+>> -           sunxi_irq_hw_bank_num(pctl->desc, bank) * IRQ_MEM_SIZE;
+>> +    return IRQ_REGS_OFFSET + hw_bank * IRQ_MEM_SIZE;
+>>   }
+>>   static inline u32 sunxi_irq_cfg_reg(const struct sunxi_pinctrl *pctl,
+> 
 
-All supplies should be listed.
-
-> +
-> +               regulators {
-> +                       reg_dcdc2: dcdc2 {
-> +                               regulator-name =3D "vdd-cpu";
-> +                               regulator-min-microvolt =3D <500000>;
-> +                               regulator-max-microvolt =3D <1400000>;
-
-The schematic I have (from Orange Pi website) shows this at 0.8V,
-powering VDD-SYS among other things. 0.5V is definitely too low, while
-1.4V is likely too high.
-
-> +                               regulator-always-on;
-> +                       };
-> +
-> +                       reg_swout2: swout2 {
-> +                               regulator-name =3D "vcc-io-card";
-
-And this could be named vcc-3v3. Since it just provides 3.3V to a lot of
-things. And if you have this, then you also need to describe dcdc1, which
-supplies swout2.
-
-> +                               regulator-always-on;
-> +                       };
-
-Please describe all the regulators. Either they are used, for which you
-need to add constraints, or unused, which you add an empty node for.
-
-The schematics should show what output connects to what consumer. For
-the SoC, the datasheet gives recommended voltages ranges for each power
-input.
-
-> +               };
-> +       };
-> +};
-
-Missing 32.768kHz crystal for the RTC. Add it now so the clock tree is
-correct.
-
-And you can consider adding the LEDs and external RTC. Any other additions
-that don't require extra bindings or driver changes that haven't been
-merged, you can fold in directly.
-
-
-ChenYu
-
-> +&uart0 {
-> +       pinctrl-names =3D "default";
-> +       pinctrl-0 =3D <&uart0_pb_pins>;
-> +       status =3D "okay";
-> +};
-> --
-> 2.53.0
->
->
