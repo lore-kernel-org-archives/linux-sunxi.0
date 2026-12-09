@@ -1,103 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796835661;
-	b=shme/9/m/9drC4ixXIShJbwk6n+CW+lGXTd70QuiFfaoTl8r+QHiPaotrlya4PnklxBk
-	 +SDnxrm0Jw4vfoVzE9lQpJ+YFuUSGSqoMZH2bVrSbfYONQp5SRz7uA9z1O7I8Qp35dO4b
-	 GYjGKVIiajP8DaOHSdJjksG7oVtUI7ATLon98lxlSwdTWEPCblWyd6naGeVScnmXBWBcv
-	 mprOLh1hIIA+o1hp9Kki3Z2NWgectKeW91tmYmS0EvsIFinOs47ogLfvV4RhL/JAyINgt
-	 T1zKWhD4tOXh4A9vSgU/I4wWfgvON1UBLGVK/8KxAgxRqzjrqQVBnspVgdbMHmjDirQ==
+	t=1796838153;
+	b=5UaNji83Ub7PEI/sx5ho71y4VnlQstqvbMzuheUITVd6Dczt87D0IQFm5MY5XxlQtQwv
+	 FdqKTJNNmuWw8CLlnUr83/DtiRcp8FKu8ZwjCRxJjIEso5OiRtI8N4Lil9rHlzh1YBH+8
+	 s8EbMXA0ahF+vofCb6VKZytMJ+CxG6FHR2YEHF89kEQZXi5U8NtGxipgxQKovPffR0/EI
+	 JPMqD7+lNp7cysmdgJae14VWCpoloSUTos469yd0wj3mp5iPSvhcraErkO1Mx+WTFrPku
+	 L01jWF8suothnWC1TNiB/SSnUCyu4kcFgWvcVFh56tmeYuhfHCLNTCrgK9WgxklWQjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796835661;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796838153;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=O/TBApe+wRI4XuEEwI/jM7YkdTAydGoDr9GZZbtOJkA=;
-	b=idDTNoX8nG7VhgOfgkd7naeDOAI00pCfCM1NgjGetpm5ljZzVNRrVhgHnLpAc4PsyI9N
-	 P8QMenbSn8HFdReoySGXAyLxw7aM/y6RrOnG+2x348zPM4SKIVvkKKuXMXow5Y6/E+xhU
-	 VoDWi6hNkxdqBwP8AHWgfWwDEY0cSlToGzC4QXAqGQF5sZr+ioyyIvRI8K8IqIa/5Fj3H
-	 Hjd50bXajQUvj02bDBWhkV/q6Z1Bp0yrtH0KHfaDgcLAMkPDb2GTsddw0trfw9VRWNj8k
-	 okqbklSGhtUtRgfc4hFSjPddMvsy18FVMCjwjoTMunoMXuyFc26D2E3cH6tZGTL0+Zg==
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=q0oLC0no+Wf4Zu/esKgEa6baZR/WHhuoMpdsb91oHMI=;
+	b=Zmbqhsw5/jeU2WP7LS5++E+BsJtw84tZJPQZ3p51HuN47++C6iEv8wEffbLk9qUbmYYs
+	 78bE4jv3kXrol7Dmklc83AsypJoGPFw8G5c/HkUpwL34RL80IIimVqHqwgVpQ7mqD7UtD
+	 QL55506l5wosFsdRSc9JhvbPZXkIXibkjLEJZSja0zw+47DvfMFSuggYA0rJMV3ENa1rn
+	 eA5Gv4V50XUwlQYaYYavACs0KOROVUFMHEdsEpV9yxvG5U//v1OQJWf2ZI90F8cqyQQvm
+	 MPxv4IZJ1PeUeA/fIgj6nFoGu0NwBPtwXgQWCNlTEG93czdix6nqYPCBXSImbpW2v2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XVCC9cA8;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tVHSls8F;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97407606A336
-	for <linux-sunxi@lists.linux.dev>; Wed,  9 Dec 2026 17:00:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97407606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C38D2606A31D
+	for <linux-sunxi@lists.linux.dev>; Wed,  9 Dec 2026 17:42:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C38D2606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XVCC9cA8
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce146f2b8f9so487846a12.2
-        for <linux-sunxi@lists.linux.dev>; Wed, 09 Dec 2026 09:00:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tVHSls8F
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso8022315e9.0
+        for <linux-sunxi@lists.linux.dev>; Wed, 09 Dec 2026 09:42:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796835658; x=1797440458; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=O/TBApe+wRI4XuEEwI/jM7YkdTAydGoDr9GZZbtOJkA=;
-        b=XVCC9cA8ARzuoeZa4gdnWwnYZicuM6YF8AKYOn6RPiSpc4UYXqAPZ8QLl5Y9leKUtH
-         8yZeFS0Y1bMjty3/RPe+roc+x4/lZ7xIsf04Nz0eI2lW0bq5dUoJHnsVbyQurBeNAXpr
-         3pGhL1lENZJb7XUuQu3psOIXId8QN8MFv7wXD470NSU48dH8IOfkPuSKTftwFfYHWbca
-         Yx78qjg/Pdeszw0AeFbi5SJtuoHGM+fJMVQai1u+8b++yHW0AkK6IXSFxreABqP1K1WU
-         Yht+SkpfiJ3inWIkqupc+ujO5iftPv9N4mUtpZg523wvTKQuNTFKzEwthMG6BvJCcRek
-         8qoQ==
+        d=gmail.com; s=20260707; t=1796838151; x=1797442951; darn=lists.linux.dev;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=q0oLC0no+Wf4Zu/esKgEa6baZR/WHhuoMpdsb91oHMI=;
+        b=tVHSls8FGViWblsxQxgaNh6wBAlgZ8g0+QuJlzFyGeFFXY9LElRiglr8wC7vSZw7cf
+         n1tqyvu4ggFbGV6Y4n+3DOqU1XI6sE5C6ggOLgyH9qsHx8HQh0zBNif1SkEhLfvBekzA
+         JZbefyIAiSnWrtJszlv2tjbwQ/+ccbdU4Y0RpI/NMZej9PhSW9hSnhadgC9NSS+VgwJL
+         BHkA6s/WKagEq2toOwv8Yl4UlXEvPUyXjGCGbNwQGD3ebw/aZtBd3ChI4WcpqtmCfYdf
+         EIfjYvG3nGLF/4bomxN1fXkMS+CKFt6WfWJw2OfrwfXsLKVcNpQsy8zko+cNn7wv2RhN
+         S2Aw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796835658; x=1797440458;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O/TBApe+wRI4XuEEwI/jM7YkdTAydGoDr9GZZbtOJkA=;
-        b=CNldfx5NjTM7fJneL9ce1becxyfUhWXUrl+X7/o06DCFL2c5dXeg3Moua+0FhnYYOY
-         TvkxQgvgFPSPkAzBqngb5D6hx6Nee2Ebf5yMpEsWmBWreGdmI+sF/gzUWeaCuvCwZ4Va
-         NgaKDVvxssoun/yIFoPsxyyICG7VDOBhsfpDPv27BB1KXjN7fqCwV6HSi7qtZ06UBEa7
-         M9XGl0F7WB8m6yxfKRbekVhzvlXKjySrkB4ejaS2NPsWo37JxhoS4VnEuW0gryiohgbl
-         MLRsSJ3fgOZds3auaqHYFmcGbXW8X7huaBVwmhJdXDaYaMgfqOMQOCMxVETvwtlKhvEd
-         PkRg==
-X-Forwarded-Encrypted: i=1; AL+hErFdKzYnBe/sS4EvJijRoKKGjKjFA3VWi4hL7aVUlslxwm7lBc3S81WVf21+IE+iRRWFfB3NVnxv1RaBcw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHqi4Scs/nh04kBleGM8IRye3FOTROf70MZUrwZJVEPg+QwMxkK
-	kRidTZ2D9WSkHRxoU0T60G2I8D9LgjvXgQDwetaLBG6ahmDPoPx1IsqH
-X-Gm-Gg: AZFdTZcR5cUmmAjvV3WDZM9MEquDIij6YMd3ERF5yVinbsN8Q4rzL4SE5oTYqxeHsC+
-	CfWBAg/MDAhMksZ/cnfM2YnH0aEaeevgQ+lp/LpPKxxo/vGvQCw8r5Fjo6Wygr+CRr4gOVF9pQ3
-	FoIvXIX7R5RMgz7Zo12UmTGt32MN0pF2gN6AqmfwLpmobQdwAHtmW1TPt1Z5gi1dVsoQtcUO1zQ
-	3sk5W8TVDeM/4uqXIT68ptepdzwoNVLYpmOlUiTkacavXhRvEaaFzXBhMyYdvMs9RxQS1ExD5Wc
-	WY0SXaF9ioaYcQSLKbd7odQkDDQsG8ejUbObG+bCv+jifXqsGnmqh0xWAHR2gBNQJGFdzSoS8+Q
-	kp5MyvzZLGhy0y6EmVEY81Z3iTlUTIyhfacEslez68iRYmwNOfzvB3lHzRSZLFUBc9lmBYUkoUk
-	8r/CEBB/BaMEn1cIg3aYU8umFzrjyaVvvN0hYHAtROfcF1tbm4peAaIc4PqHWd/L52te4MccUcD
-	aSEstIaIxiQsKrmfZz84/dQH8twFmfTEfmiOT1GN4FrxMw9POfIL9v4kua4CMiZ8grvO0YtO2+/
-	TwPQH6XKtRkbnB83M0HO0HZRh23gCA==
-X-Received: by 2002:a17:90b:57ed:b0:3b4:409:f173 with SMTP id 98e67ed59e1d1-3b86f0efd8cmr3743133a91.5.1796835656858;
-        Wed, 09 Dec 2026 09:00:56 -0800 (PST)
-Received: from mo-topc ([2001:fb1:da:b0b9:4c8b:9e70:e402:9f6b])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d297c9fsm49991a91.15.2026.12.09.09.00.51
+        d=1e100.net; s=20260707; t=1796838151; x=1797442951;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=q0oLC0no+Wf4Zu/esKgEa6baZR/WHhuoMpdsb91oHMI=;
+        b=gxrkLvAoRBdbVYNj3ElslbZjkHpzDCC6iFn9VkjNJY5RrHfAsGV+ScNBHlZYcW+ngS
+         ZMCfzV3HyDqXLwXbQGPtizOttlnWfi6AZpOu6gcGAF+0D+KOXY5QvbP/V90k5xkloTaG
+         2Y75/DomF89ozb0RxVViXcKBODjGH775EO+YbysNFYcUfw+VIYPJ8Dh6YWHTW9jeS8kM
+         LumHiB5CgkrdZBrFHuylPzFPpXn+FfYz0uxTvPS7abCTG/oSEg3o31G3oVaGO1l8fpJR
+         uOU8wSlO83q9W/2OK9jp2Mqa2n2i0fh4nhawvrmHEOsZ2JkUIJklso+BMC/MX+uNIgpO
+         /XzA==
+X-Forwarded-Encrypted: i=1; AL+hErFDhNdKmklFwXvFZBVQ6E+tnmINs0CTDRsEUdDRZDfZjFLoXggnX8hqzNWz/IXfMLgBrAiTYTVQA0pjVA==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/N3Zm9H//rr3V4gCa2jQmWIb79CrIFqoOGylQaLlhKbYGs/WtF
+	3LiDTmOXzRC1cf16io2JOjipjX0pKbRZsbRtPx7ULsgBn8NYsLjr7jzo
+X-Gm-Gg: AZFdTZc7oNAkwPQNZ5w5BA6Tq95SSdOfmlmQCgVxCpMgExFuCAJGbpD0lhf0skICXxL
+	fwRxCXmi+igd3Pq8WyVCsTrOfw9wf438Dx3io+X84qM8GZtGrgeqVnZUH7jaybGM9NYfBJth8pC
+	PLa5PmxwmwFzqS0xAi/Hj7KR3dlryrKrCtZNn9UwmKnhVzy2CthlNc7QtDsbyaqqh9eLM3ktwd1
+	EZsgxjeY+KGYc9mIOCoRhx8Sjvv9Cg2A2+PuGIUGOaouBJr0LwqczjdOoRRjSYzP/ellWCgSmLd
+	4e6PcJ30v0EzMjkm6Ojrg0rB+97stVnDhcRP/Hvfnh6hZPFDIEeyDiH9PYD7IT54OUpRYE+9yoy
+	610277+9QYqJ4WuIRbcbMgGsraEBY6n3n0npLT9M0hpv8dw6johDqCREI6fvq3+U18kVSecxpty
+	XNDTYI4IgCExBGLkeEYgiYZE2q/cg0e3mHtyZBYWLnbp3uRmfD3OFmEadJf8r5QblvIJfkmDrj/
+	b/hFxDesFe9ixBpZ6o/0kcBFTeqaKvTTbdJTvBSWSkvUrk1bWtxC/UbomGvZlJy8PKG2wIzW1Ic
+	Gz03j9etihMz0yqDo/Kf3rnwcaU9qCui7n95AsiZnrVHou5NGF8lvkgxmpwP+vrdz4+xl/JCws1
+	ZsmabYkpl5EXliJTElvHr5+6Wa5SOR2pCZZriPa3EHkocP8EhQQWvWTWT/I4pfK4VJlBkG/etvt
+	zQIJwv5EqHKPITjVmHEZNjuy7DX37YtglY/UpY/XX4i5B0HdF8U2mJ3WM4L03s3duMwI72yC1e5
+	+RD8XwaVMzhVfY/xKQQQ9OJ2BPY+1FgkE/75vVnPIpxKKkW3WKEZP73RLf2BiZBiw==
+X-Received: by 2002:a05:600c:870c:b0:4a3:5a91:5f61 with SMTP id 5b1f17b1804b1-4bc19d9d881mr3728735e9.14.1796838151055;
+        Wed, 09 Dec 2026 09:42:31 -0800 (PST)
+Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net. [213.161.4.90])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a02e58esm2413235e9.14.2026.12.09.09.42.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 09:00:56 -0800 (PST)
-From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
-To: clabbe.montjoie@gmail.com,
-	herbert@gondor.apana.org.au,
-	davem@davemloft.net,
-	wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org
-Cc: linux-crypto@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	linux-kernel-mentees@lists.linux.dev,
-	shuah@kernel.org,
-	skhan@linuxfoundation.org,
-	me@brighamcampbell.com,
-	jkoolstra@xs4all.nl,
-	woradorn.laon@gmail.com
-Subject: [PATCH] crypto: sun8i-ce - fix comments for struct ce_variant
-Date: Wed,  9 Dec 2026 23:59:42 +0700
-Message-ID: <20261209165942.245898-1-woradorn.laon@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Wed, 09 Dec 2026 09:42:30 -0800 (PST)
+From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+To: wens@kernel.org
+Cc: Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>,
+ Andre Przywara <andre.przywara@arm.com>, linux-sunxi@lists.linux.dev,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Cristian Filipescu <filipescu.cristian@gmail.com>,
+ =?UTF-8?B?T25kxZllag==?= Jirman <megi@xff.cz>,
+ =?UTF-8?B?Q2zDqW1lbnQgUMOpcm9u?= <peron.clem@gmail.com>,
+ Jagan Teki <jagan@edgeble.ai>
+Subject:
+ Re: [PATCH 3/9] arm64: dts: allwinner: h6: orangepi: Fix VCC-PG supply in
+ common dtsi
+Date: Wed, 09 Dec 2026 18:42:29 +0100
+Message-ID: <2mk0OT7mQT2pOBzj9kgIkg@gmail.com>
+In-Reply-To:
+ <CAGb2v66rp4fdPK4JYL=LLbnouf8UdBrrsR6wFoz-zb+baxpTTA@mail.gmail.com>
+References:
+ <20261204171319.745792-1-wens@kernel.org> <2ZP4UpZsRt-e3Z_Y_3EjxA@gmail.com>
+ <CAGb2v66rp4fdPK4JYL=LLbnouf8UdBrrsR6wFoz-zb+baxpTTA@mail.gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -107,33 +110,107 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-Update the document block for struct ce_variant to match the current
-struct definition.
+Dne sreda, 9. december 2026 ob 17:41:10 Srednjeevropski standardni =C4=8Das=
+ je Chen-Yu Tsai napisal(a):
+> On Thu, Dec 10, 2026 at 12:30=E2=80=AFAM Jernej =C5=A0krabec
+> <jernej.skrabec@gmail.com> wrote:
+> >
+> > Dne petek, 4. december 2026 ob 18:12:53 Srednjeevropski standardni =C4=
+=8Das je Chen-Yu Tsai napisal(a):
+> > > According to the schematics, the Orange Pi One Plus, Lite 2, and 3 LTS
+> > > all power VCC-PG (alongside VCC-PM) from AXP805 BLDO3 (1.8 V) rather
+> > > than ALDO1 (3.3 V), while the Orange Pi 3 overrides it to its own 1.8=
+ V
+> > > vcc-wifi-io regulator.
+> > >
+> > > Point pio vcc-pg-supply in sun50i-h6-orangepi.dtsi to BLDO3 so Lite 2
+> > > and One Plus configure Port G for the correct 1.8 V bias, and drop the
+> > > now redundant override from sun50i-h6-orangepi-3-lts.dts.
+> > >
+> > > Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
+> > > Orange Pi 3 and 3 LTS DTBs are identical, and One Plus and Lite 2 only
+> > > change pio vcc-pg-supply from aldo1 to bldo3.
+> > >
+> > > This patch and commit message were drafted by Antigravity (AI coding
+> > > assistant) based on the board schematics and user direction.
+> >
+> > AI attribution should be only in cover letter.
+>=20
+> I'm getting slightly confused by the rules. generated-content.rst states:
+>=20
+>     if a tool was used to find a problem addressed by
+>     a change, that should be noted in the changelog.
+>=20
+> And changelog in this file and submitting-patches.rst seems to refer to
+> the commit message body, not the footer after "---".
 
-Signed-off-by: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
----
- drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+According to https://lwn.net/Articles/1099594/ I understand that
+it should be mostly in cover letter.
 
-diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
-index 468d99bf5bf6..2404f5c9b106 100644
---- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
-+++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
-@@ -127,10 +127,11 @@ struct ce_clock {
-  * @op_mode:	list of supported block modes
-  * @cipher_t_dlen_in_bytes:	Does the request size for cipher is in
-  *				bytes or words
-- * @hash_t_dlen_in_bytes:	Does the request size for hash is in
-+ * @hash_t_dlen_in_bits:	Does the request size for hash is in
-  *				bits or words
-  * @trng_t_dlen_in_bytes:	Does the request size for TRNG is in
-  *				bytes or words
-+ * @needs_word_addresses:	Does the hardware use 34-bit addresses
-  * @ce_clks:	list of clocks needed by this variant
-  * @esr:	The type of error register
-  * @trng:	The CE_ALG_XXX value for the TRNG
--- 
-2.53.0
+However you decides, RB tag stands.
+
+Best regards,
+Jernej
+
+>=20
+>=20
+> ChenYu
+>=20
+> > >
+> > > Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+> >
+> > Patch is correct otherwise:
+> > Reviewed-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+> >
+> > Best regards,
+> > Jernej
+> >
+> > > ---
+> > >  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts | 4 ----
+> > >  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi      | 2 +-
+> > >  2 files changed, 1 insertion(+), 5 deletions(-)
+> > >
+> > > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.d=
+ts b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+> > > index 06d872a78ee5..4c500ccc34ba 100644
+> > > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+> > > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+> > > @@ -125,10 +125,6 @@ &mmc2 {
+> > >       status =3D "okay";
+> > >  };
+> > >
+> > > -&pio {
+> > > -     vcc-pg-supply =3D <&reg_bldo3>;
+> > > -};
+> > > -
+> > >  &r_pio {
+> > >       led_green_pin: led-green-pin {
+> > >               pins =3D "PL7";
+> > > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/=
+arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+> > > index a6e9731b4e2b..0fe3e417f134 100644
+> > > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+> > > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+> > > @@ -116,7 +116,7 @@ &ohci3 {
+> > >  &pio {
+> > >       vcc-pc-supply =3D <&reg_bldo2>;
+> > >       vcc-pd-supply =3D <&reg_cldo1>;
+> > > -     vcc-pg-supply =3D <&reg_aldo1>;
+> > > +     vcc-pg-supply =3D <&reg_bldo3>;
+> > >  };
+> > >
+> > >  &r_i2c {
+> > >
+> >
+> >
+> >
+> >
+> >
+>=20
+
+
+
 
