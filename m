@@ -1,98 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796834341;
-	b=EFx+iUeK/26y5icwogHW8+FWvgKsEzB2xMgPQCkq0AZrHkOBU02nYEwTXQRWV1wHWzuE
-	 m6VLOi2Zwy+GAOKTw/sz1lskXwyEcf/+D7lQoq0FmD7CujPf95YAzgo/300Xvo+o4JIeG
-	 i2VYjchr7lBRJaxtNx3V1Lavp52/7Y/DAWnQfbdBZ2rNspPoYXBnNrAKU2qXeOl/kLevU
-	 bbN+bHlQ9j+DxG8Sez38lrAUQQk7lYeJiICo0AOuCaEwwx2V4l2vosa2Or9iOsf24BtvJ
-	 BvEjm6oSdLKct4LZTrfOoy5hF4GU/aAoapLPIgNVXYbi4PELBTZZcUR8m2gIacyowtQ==
+	t=1796834485;
+	b=1UGshl1z2elToYq7mWLjtLUpk8WQj7QRq+04QBLTIOPlpIXNTyTltdD6qQ1FOVManog8
+	 52DGFcWoZa9HSz0tE7GRrBHu06hObC72vBHvs7u70xy3gmyyoROwQoKpiWHg8fakJCmH9
+	 Vqzsp+U43Lmgj+7qFg/3FEBal+/OAkb5U8kOmmi6x8RmmmP0rrQOPLS6TOaKPNck2MtLx
+	 CKy89FuxvPJsiIjhE48nBcFnoBz6f37Mb7JIrPPNrh4yMIdDLJGvV2nW/94oQki/OeZK5
+	 AqXaN4caQQkW38JCrJjwTiXRfbxm98OCdTAz40KDr2Ntq6fJPqhBPzGKqK4wm/ECkDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796834341;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=igz2mJwVjF615ifDXsgGTyL+nR/+NkxA1F3ZD+5XVaU=;
-	b=VWF+Q5PIsDOUjuNBlEamxEPaMfAIk9k0xjt0/wHv2MaW40ScAqo+lqnRq5ZSup/uvEbn
-	 YkgFORsYKfoGazfbrqlAWby8i5RGzcffzYYJrr4tInFhbpRmQOqsSm5+7cLqBZm3J0sgK
-	 GbOYql/h3M02jJms/CipYvvTrUv8SlnDpz3tnoCQzo0fgbLp0qZyfBIrYwoepoSS1kR94
-	 tYSjugItgmnUA3vzcd0wnGz1CMidrp+HvPDwpfqHNkN58qIJs9BzYe+PVsk8w+4YUnW2j
-	 JwWdFA24HTXvBmd0te4cUIfUT+MpssiVkH7HGFR+e4rx+uPsq/qnyyywgdo6kwbopbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796834485;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=CjU+CJL316zW8OYWqDEEZcKdnXAvNLS7VEKcpDgdg88=;
+	b=mWhMgrlVR1koDngjAmzPUpaze+ofxev2YEqIHFxUP0BaE8Y8Pxfh92/uRZ2gu2mld9F0
+	 0S3G3X1EboDpEtBQkH7saDBZic9pwUVYeW1g/PgHeUnbE7CTTYRlGNfNMxdkQUsox5FEI
+	 BV1PWNGfDIxNrxC2XrK4aq4KmlMR78MNvR0viSOeadFsJzqKMtNQh0gI1aVcqWOfRvo7z
+	 +m9dOT1g31Ucr/QzG73LwuMq7BWmR5oA0cp5sQqPxOn3rgIeKePWa8L/T/pV5uiZLul8Q
+	 v2vvmb2COcy4qWGocPNEMzp1U1z8eBlE/c/n/h3OE8yO+4aZvEnhJk6M09GylVpBEug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XkHBJwnJ;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tw/hnkdG";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E8D9606A6B6
-	for <linux-sunxi@lists.linux.dev>; Wed,  9 Dec 2026 16:39:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E8D9606A6B6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83C0960A2636
+	for <linux-sunxi@lists.linux.dev>; Wed,  9 Dec 2026 16:41:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XkHBJwnJ
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb6c7b6dbdso11534585e9.0
-        for <linux-sunxi@lists.linux.dev>; Wed, 09 Dec 2026 08:39:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796834339; x=1797439139; darn=lists.linux.dev;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=igz2mJwVjF615ifDXsgGTyL+nR/+NkxA1F3ZD+5XVaU=;
-        b=XkHBJwnJT1J5cue9H1l/U6a7fab0A0vCO8nBNChp4mFFB9JCjDdUqFlktaoQWZPZ5u
-         y/Xql6boXHeQ8w/3FN9i5tr17h8swBljK63K5zdP+csENborhbPRlaRPGMpkuaS7DScH
-         /07bVRIx4sJZ/yBKrPmxB5kRpymtieb/N5kIMUASbv9Njs05BKRCfEh4Xz1Ux4UufLQl
-         ztI6iMZ56vdJET+k091B7dsJ5b3WHh1eQIVwxfVQMIh4QAFA3HvI02eMseVaGq4/J0t2
-         NPCXQooJZIa2Vo4tBtvGS4taMRHAEsIbziai3ePe1/2J30C1UfEKVM/ZvuM8XmhSUi89
-         z8wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796834339; x=1797439139;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=igz2mJwVjF615ifDXsgGTyL+nR/+NkxA1F3ZD+5XVaU=;
-        b=LGyIiRbnc1A/IQdjurxltMoiLTHKCl2RTkNJyiVLUgSf0iw37PCjInobBLMFAWi+Te
-         6c5Nk8IckJfA5bOnuWfs5F47yaB6DJj+8nsI9gxQPOrurNmYEGXbj994OxgLs5EPp6rU
-         0lQc2q+/lmJp9TZ+iAkl2kOKo5mKw7NDW0hy9mS07H0mvrNkAJx+Qkw8ogCYDvVuU4rz
-         aLsA1I/uUQge24Cwtwc2vOFAsXROCGf8aLkFvgbuzA1GGYtePbz571SRSxxFfQibx4Hy
-         UMpW2eDgoO6z0GxAJoVBhwHWrtGtauO8OEKBt04VgBXprV2iE8aAccJXJt1fvtFeh+A/
-         4Gug==
-X-Forwarded-Encrypted: i=1; AL+hErFBQu19wMZQ/DQUj/vJvvR0sfEYEWceIYHbHPFH3j0kPY8aA1ETwp6vRB10PmQoQW5f7M4MOKNoRkR4gQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z9pFa4U9MnJzk6Erw57+l1UZpw10zQ7Y1dhY1X8eYJbwbR2jnMN
-	YMBMeAi/luZ/72KWX5XJ9naLca0WpIq4cjVhySkseSlmnc1AUJuQtKku
-X-Gm-Gg: AZFdTZfcBZP3weC1CEBeDA4i4E1mPU6tPRtkOEZWqL3MnlMyfdoFDa0ZuvOuiMXP4TK
-	j7m6vu9t+cqsIPe7Y54eji7B3ff93UT2fEGl1j19q6rcg5Vnmv+MCVIo5Afp/7a9gYCcqCDSSFP
-	QbxL3I7EFzEjJHxZbC6CYHUu4skzK3GNXQZUvTM+qi31CFF6ye3JWqVgmkpdeCknqvceaOtK5PL
-	VY34TCwP4f/ebgibuS8zfoNE1DLQBdIxGtYekjbZI1xSVqPVdGCeJuEwdTXish7EpwTcsYds59O
-	3mDrNON9CGNwIfNeowRnkKM0hsFarFqux4ko6ySxCHlaQKxETdC1y72cWJ1eTz8R2OYmswDNB4y
-	lMQxhdMcqf5k/EaeayQrXJ8s/5wgeVIZxEPz13ly+UlAzTJX8WJIBf3AVerIlTrrYeLqfVaOOpv
-	bKcn2RpB+u7pKhRrDMfhQEDOwOw25h3RHzmGSY7KjnqChFzYVPQkcbIYIacgB/h7upy3AN6YbJZ
-	XHBRx2WLR0WC4BoEZKxn+O9pcw+SnkgylA3K18nFbDDsQqI2e6Ei6CnEVAn8m03P0dmIjjZFYpq
-	QRyE5iirPTpFnPnZBicKv3qSxExr4dDpZygG846Io2Ad/wuhPfajEVPsmU7QgbS0lNqWqNKRwHu
-	0KJWEAwGm733Rw5c0n7VDs5XJK4aezoUs2PLENFVjEkzdgyM8NKqm9MwABo0YyE54KxocWG/593
-	o/8yEEo/Uzw5uL9DYCbz+0aSLzLCfKvuvy/6NBVAWVkZ+J+3kh5UZ3OZxWPUkmPvxDxERf4A5xW
-	JGZ8qOyKtCKW6GvIB5zj22/B3ukHA1Zb4XMDoYmd9mEJJmjiCzvFNRf4byCaqQ0wg==
-X-Received: by 2002:a05:600c:8b56:b0:4bb:875b:3d91 with SMTP id 5b1f17b1804b1-4bc0ed447dfmr66342465e9.30.1796834338563;
-        Wed, 09 Dec 2026 08:38:58 -0800 (PST)
-Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net. [213.161.4.90])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e027be5d60sm7822270f8f.16.2026.12.09.08.38.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 08:38:58 -0800 (PST)
-From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: Linus Walleij <linusw@kernel.org>, Chen-Yu Tsai <wens@kernel.org>
-Cc: Paul Kocialkowski <paulk@sys-base.io>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>,
- linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-gpio@vger.kernel.org, Andre Przywara <andre.przywara@arm.com>
-Subject: Re: [PATCH v2] pinctrl: sunxi: Implement function_is_gpio
-Date: Wed, 09 Dec 2026 17:38:57 +0100
-Message-ID: <cQ-tPVhYRU2bL40NujAbmw@gmail.com>
-In-Reply-To: <20261205114659.1111076-1-wens@kernel.org>
-References: <20261205114659.1111076-1-wens@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tw/hnkdG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F2281F00ACE
+	for <linux-sunxi@lists.linux.dev>; Wed,  9 Dec 2026 16:41:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796834485;
+	bh=CjU+CJL316zW8OYWqDEEZcKdnXAvNLS7VEKcpDgdg88=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=Tw/hnkdGAQ5uMOZvvBThSVJsQ/J+F1i0ssO3ddTMBSC7GiXNiHt6BnUKKmE59nBpm
+	 907TqHJ3/Yhosg8KJoH9SiujqBlSAcH9/0NNDLuTm7apQo6x8exh0tYGVypM4/DVr4
+	 /RoVV9EqTHoBavlIWyQzdRCBiAZmlqJshFVsYBVSwmHuGd7799BWxMbG1xPzxmE2kZ
+	 WeX5XWEEkuoepPOpTvON72T3Skz0Yu7zSOXSkpGHtMKK+IcJ/GL2bmhWbZfW/aBL47
+	 PiTc0Oy7xefnrA8Z1/U4fug7xWPOm3iMpg9AkfTwSYrEGD26ZlSNwXMuQ6R7mK0xsO
+	 XoBNNF/wA4H+Q==
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3aff917a861so9756051fa.2
+        for <linux-sunxi@lists.linux.dev>; Wed, 09 Dec 2026 08:41:25 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHDY0VyZKGAbc1yqF8uCyYbZtBrX5eASEuC+xKpT2i0ebac//hP1q63pzrQBSmKnOBWRqaaahKUO6kytw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEvgN7HXvFdVZgeFaD8wxstg/bqaRJmXkqK9G5jV3wrDWCvVHUr
+	FOWTPhiopo1MSekor2UFR0crvmLRU+0aFnbtfz1Lyb8Aw02vmsULBMraiDVevHw3eXhGHe3Vj7w
+	RukNYfux8TDoq85cXYqHxNuYdXUgw9HM=
+X-Received: by 2002:a2e:be8f:0:b0:3af:af3d:51c3 with SMTP id
+ 38308e7fff4ca-3b04461b91dmr8377781fa.2.1796834483770; Wed, 09 Dec 2026
+ 08:41:23 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -102,73 +59,108 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+References: <20261204171319.745792-1-wens@kernel.org> <20261204171319.745792-4-wens@kernel.org>
+ <2ZP4UpZsRt-e3Z_Y_3EjxA@gmail.com>
+In-Reply-To: <2ZP4UpZsRt-e3Z_Y_3EjxA@gmail.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Thu, 10 Dec 2026 00:41:10 +0800
+X-Gmail-Original-Message-ID: <CAGb2v66rp4fdPK4JYL=LLbnouf8UdBrrsR6wFoz-zb+baxpTTA@mail.gmail.com>
+X-Gm-Features: Aa3M54pqHrqpNSdwJoDE9FGUn3RuvfhWQ8xn46rVXwQ4sjd-gmIkNZAtMhHYhI4
+Message-ID: <CAGb2v66rp4fdPK4JYL=LLbnouf8UdBrrsR6wFoz-zb+baxpTTA@mail.gmail.com>
+Subject: Re: [PATCH 3/9] arm64: dts: allwinner: h6: orangepi: Fix VCC-PG
+ supply in common dtsi
+To: =?UTF-8?Q?Jernej_=C5=A0krabec?= <jernej.skrabec@gmail.com>
+Cc: Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>, 
+	Andre Przywara <andre.przywara@arm.com>, linux-sunxi@lists.linux.dev, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Cristian Filipescu <filipescu.cristian@gmail.com>, =?UTF-8?Q?Ond=C5=99ej_Jirman?= <megi@xff.cz>, 
+	=?UTF-8?B?Q2zDqW1lbnQgUMOpcm9u?= <peron.clem@gmail.com>, 
+	Jagan Teki <jagan@edgeble.ai>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
 
-Dne sobota, 5. december 2026 ob 12:46:58 Srednjeevropski standardni =C4=8Da=
-s je Chen-Yu Tsai napisal(a):
-> From: Paul Kocialkowski <paulk@sys-base.io>
->=20
-> The function_is_gpio pinmux op allows the core to find out whether a
-> GPIO can be safely requested from a pinctrl property and requested as a
-> GPIO at the same time.
->=20
-> This is especially useful to request a GPIO with a particular drive
-> strength, which would otherwise not be possible on strict sunxi pin
-> controllers.
->=20
-> Match the "gpio_in" and "gpio_out" function names explicitly.
->=20
-> Signed-off-by: Paul Kocialkowski <paulk@sys-base.io>
-> [wens@kernel.org: Match explicit function names]
-> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+On Thu, Dec 10, 2026 at 12:30=E2=80=AFAM Jernej =C5=A0krabec
+<jernej.skrabec@gmail.com> wrote:
+>
+> Dne petek, 4. december 2026 ob 18:12:53 Srednjeevropski standardni =C4=8D=
+as je Chen-Yu Tsai napisal(a):
+> > According to the schematics, the Orange Pi One Plus, Lite 2, and 3 LTS
+> > all power VCC-PG (alongside VCC-PM) from AXP805 BLDO3 (1.8 V) rather
+> > than ALDO1 (3.3 V), while the Orange Pi 3 overrides it to its own 1.8 V
+> > vcc-wifi-io regulator.
+> >
+> > Point pio vcc-pg-supply in sun50i-h6-orangepi.dtsi to BLDO3 so Lite 2
+> > and One Plus configure Port G for the correct 1.8 V bias, and drop the
+> > now redundant override from sun50i-h6-orangepi-3-lts.dts.
+> >
+> > Verified by comparing compiled DTBs for all four Orange Pi H6 boards:
+> > Orange Pi 3 and 3 LTS DTBs are identical, and One Plus and Lite 2 only
+> > change pio vcc-pg-supply from aldo1 to bldo3.
+> >
+> > This patch and commit message were drafted by Antigravity (AI coding
+> > assistant) based on the board schematics and user direction.
+>
+> AI attribution should be only in cover letter.
 
-Acked-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+I'm getting slightly confused by the rules. generated-content.rst states:
 
-Best regards,
-Jernej
+    if a tool was used to find a problem addressed by
+    a change, that should be noted in the changelog.
 
-> ---
-> Changes since v1:
-> - Match explicit function names
-> - Link to v1:
->   https://lore.kernel.org/r/20260517171405.3697469-1-paulk@sys-base.io
-> ---
->  drivers/pinctrl/sunxi/pinctrl-sunxi.c | 10 ++++++++++
->  1 file changed, 10 insertions(+)
->=20
-> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunx=
-i/pinctrl-sunxi.c
-> index bf4ec4665e2b..4c37769d4226 100644
-> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-> @@ -828,6 +828,15 @@ static int sunxi_pmx_get_func_groups(struct pinctrl_=
-dev *pctldev,
->  	return 0;
->  }
-> =20
-> +static bool sunxi_pmx_function_is_gpio(struct pinctrl_dev *pctldev,
-> +				       unsigned int function)
-> +{
-> +	struct sunxi_pinctrl *pctl =3D pinctrl_dev_get_drvdata(pctldev);
-> +	const char *name =3D pctl->functions[function].name;
-> +
-> +	return !strcmp(name, "gpio_in") || !strcmp(name, "gpio_out");
-> +}
-> +
->  static void sunxi_pmx_set(struct pinctrl_dev *pctldev,
->  				 unsigned pin,
->  				 u8 config)
-> @@ -974,6 +983,7 @@ static const struct pinmux_ops sunxi_pmx_ops =3D {
->  	.get_functions_count	=3D sunxi_pmx_get_funcs_cnt,
->  	.get_function_name	=3D sunxi_pmx_get_func_name,
->  	.get_function_groups	=3D sunxi_pmx_get_func_groups,
-> +	.function_is_gpio	=3D sunxi_pmx_function_is_gpio,
->  	.set_mux		=3D sunxi_pmx_set_mux,
->  	.gpio_set_direction	=3D sunxi_pmx_gpio_set_direction,
->  	.request		=3D sunxi_pmx_request,
->=20
+And changelog in this file and submitting-patches.rst seems to refer to
+the commit message body, not the footer after "---".
 
 
+ChenYu
 
-
+> >
+> > Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
+>
+> Patch is correct otherwise:
+> Reviewed-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+>
+> Best regards,
+> Jernej
+>
+> > ---
+> >  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts | 4 ----
+> >  arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi      | 2 +-
+> >  2 files changed, 1 insertion(+), 5 deletions(-)
+> >
+> > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts=
+ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+> > index 06d872a78ee5..4c500ccc34ba 100644
+> > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+> > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+> > @@ -125,10 +125,6 @@ &mmc2 {
+> >       status =3D "okay";
+> >  };
+> >
+> > -&pio {
+> > -     vcc-pg-supply =3D <&reg_bldo3>;
+> > -};
+> > -
+> >  &r_pio {
+> >       led_green_pin: led-green-pin {
+> >               pins =3D "PL7";
+> > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi b/ar=
+ch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+> > index a6e9731b4e2b..0fe3e417f134 100644
+> > --- a/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+> > +++ b/arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi.dtsi
+> > @@ -116,7 +116,7 @@ &ohci3 {
+> >  &pio {
+> >       vcc-pc-supply =3D <&reg_bldo2>;
+> >       vcc-pd-supply =3D <&reg_cldo1>;
+> > -     vcc-pg-supply =3D <&reg_aldo1>;
+> > +     vcc-pg-supply =3D <&reg_bldo3>;
+> >  };
+> >
+> >  &r_i2c {
+> >
+>
+>
+>
+>
+>
