@@ -1,79 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796811763;
-	b=bXqGwV/aSnB8prHZEx7Wt1E2nbrAIUZYB/zqDhY66HS9s7Y25slsg4SXoLWqZP/fjyqY
-	 f7xkjw5JMtoGu3HisttyihXRqFtGiSherEylj/BhysSaK0TWh0HNtNKA6g1epDG0aEn8z
-	 vQfQLzB/8rCOLnSQcaTLG7cpDnpnuzi/QK4WJEf10tGXJ57Y8iQCEJ3oV5fHfMmVMa60U
-	 ekxPuqhjW6seQJWV+LGk2bboNwr73jXEr8B7JxWZlRHlSms/9hc7LgA8xliBanxM7x83g
-	 r0nwjUOgyRzutXtQESJvJmOJXJ9BfgihEngn7t0GtYXgX39hAigW5HHN3THohecgEpA==
+	t=1796812865;
+	b=R55r0E7uxFGz6vGq9nG2glsR2TGGpvj/c2/YF/rIJFgklo96DO1XpIvJEEFSQGzTt+SH
+	 4jyPI0Z774kMXVA3OuqGwJHVMsNRjyLGj4TLA2XGoYiOxfiNNprHDKF+Yj4xfh/38gg2U
+	 O523Su7iNSH104bbxQjnrmM9ZVtR3cV8CC4kJ2L1nWD51ssqwfMw+tKs2t/Jo21kb0EES
+	 AHsAdB5piyRH1mN9MLKNQEx/i+DQtnHGJ2MHofuRF+r/pkNMWz3atFn497WcsmYLXZdlh
+	 BN60jRoPJXxL0XO3pVwP61b5hcjGqLufqMFDU5MKYosrSjQrmnSwdh0RGG+W7A+oSXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796811763;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=jT+aK2u19V6zP/iM6mnUTstid+DCeOduBOB+EA2sLbk=;
-	b=vHP7P5PzLi8tIINlKfeZJfPE6bnVu28d40akt5swXHFeQ2tbnoms3S11nlNLj8C7dMD/
-	 OLBP5uk12YlTo1Wk/qK6y2GRe3CjZi4yuGH4WApAi7NaUTn5J5wPBdYUmPDse6+w7vYTC
-	 peMXzuTn1Y7Kj/Ri5VRiDZQJyeEjaGgt/zD9nBGa3dGOhhZDWC70WMMM0gxa709p8m4Xp
-	 FUnZ18i5Ps/3NkMe5Wxuhk6TkoJyPDHvthjsPVirIdmrGM46/MGD9aHZx+iwL1NP0BPd1
-	 myDMrCadLVBaSg/frhRtpV61IJ1nvEm1pQOagcxtYPq1NpI8ikonQzOGWyeu+s4IrRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796812865;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=K7D29y6l9iSfoshGegTlLPhlwpKrlH4XDeSPHgE+QpY=;
+	b=YF2adc3CFoGdzddbYuctyEOM1C+9vMcirSZXc3PeAFJO8cTWqWZB9I2vl3AAs+IH+gLQ
+	 Uz3BAINrw/QO0565zEPxH4n5VA4kl9alLsEOMmtonLfIGP/q3i7gOd95G2KfzYMI8wkoF
+	 RZUfjG0o1HbXhl321Rxc5J/6nyAjwsUpHc9cFiQVlEKxqFHKuHxw1aE1rGUWemA56mC+r
+	 71WQ9pbplKlAGlPNIOLoaTezKhhJ/dKnmcCoHshi0w5f/zATd1X+xv60gbwR74GoaF5yN
+	 SeKxYZH+p802kw/uh2fuCYM9lEeDH1FfPP4LnfX/a0rMV4CTO9HQ10iHn9u3ora5sbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gohDmPgu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XZFOUu0S;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C0689606A31D;
-	Wed,  9 Dec 2026 10:22:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 432BE606A32F
+	for <linux-sunxi@lists.linux.dev>; Wed,  9 Dec 2026 10:41:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 432BE606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gohDmPgu
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5B6541F0092B;
-	Wed,  9 Dec 2026 10:22:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796811763;
-	bh=jT+aK2u19V6zP/iM6mnUTstid+DCeOduBOB+EA2sLbk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gohDmPguMkA0aXgWJkWItxul95YG/5SdpuBQHkwROFsPvgiANEcwgcaUQlj+0B3C0
-	 /USQ3LeY8nT6C0e/Nkss7/lhsxwXoIiC6p6Nm4r5TxPX1JrUAgRpXtUYsgWhwOJsMZ
-	 jxtVfjD08e1xwNuiS8xVuWqzoBbW2AwRC7CKRRQb9W4IvcmmLtc3pnF7VwqJoAc1nW
-	 MdALB0nkNVmkcMgTES4GKWFi+j0RX5hKhG/qKtwWYlrwUuc5IPyOBp/XltqcrRINOq
-	 NzjVcdXI4Vm06tKYeS+qr3iTiNqjLKtXVas0HDV9UhgbQlx29MMJA3FPLYYS+ooBVd
-	 gl7edB0vRWNzA==
-Date: Wed, 9 Dec 2026 11:22:39 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Allen Pais <allen.lkml@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
-	Arnd Bergmann <arnd@arndb.de>, dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Xianwei Zhao <xianwei.zhao@amlogic.com>, Frank Li <Frank.Li@kernel.org>, 
-	Ludovic Desroches <ludovic.desroches@microchip.com>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Lars-Peter Clausen <lars@metafoo.de>, 
-	Paul Cercueil <paul@crapouillou.net>, Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Zhou Wang <wangzhou1@hisilicon.com>, 
-	Longfang Liu <liulongfang@huawei.com>, Andy Shevchenko <andy@kernel.org>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>, 
-	Sean Wang <sean.wang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Andreas =?utf-8?Q?F=C3=A4rber?= <afaerber@suse.de>, 
-	Daniel Mack <daniel@zonque.org>, Haojian Zhuang <haojian.zhuang@gmail.com>, 
-	Robert Jarzmik <robert.jarzmik@free.fr>, Paul Walmsley <pjw@kernel.org>, 
-	Samuel Holland <samuel.holland@sifive.com>, Orson Zhai <orsonzhai@gmail.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>, 
-	Patrice Chotard <patrice.chotard@foss.st.com>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Laxman Dewangan <ldewangan@nvidia.com>, 
-	Jon Hunter <jonathanh@nvidia.com>, Thierry Reding <thierry.reding@kernel.org>, 
-	Vignesh Raghavendra <vigneshr@ti.com>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>, Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>, 
-	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, Guangshuo Li <lgs201920130244@gmail.com>, 
-	Bjorn Andersson <andersson@kernel.org>, linux-amlogic@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rpi-kernel@lists.infradead.org, linux-mips@vger.kernel.org, 
-	imx@lists.linux.dev, linux-mediatek@lists.infradead.org, 
-	linux-actions@lists.infradead.org, linux-arm-msm@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org
-Subject: Re: [PATCH v5 01/30] dmaengine: add tasklet-backed channel BH helpers
-Message-ID: <54ffd7x2xcamgi4n2iufwtvjsk76la5ll4u5k5e5lympoenvse@h7mj56m34nai>
-References: <cover.1796741955.git.allen.lkml@gmail.com>
- <89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XZFOUu0S
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38190551625so1166370eec.1
+        for <linux-sunxi@lists.linux.dev>; Wed, 09 Dec 2026 02:41:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796812864; x=1797417664; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K7D29y6l9iSfoshGegTlLPhlwpKrlH4XDeSPHgE+QpY=;
+        b=XZFOUu0SU9VK2G1q54SoKSmFJet616bEAQPsDYDBS6usIlMf1ZhXYu4N3AlVG+OBmu
+         uoPhl18YLBLbIyKw15G8ES9pzUxCZA1p2Ya50Xp+1jdDEfr8T6ZFRjf1uVX3ytLr+35h
+         5WAv+qiRePnCt89ZgqatMUeAbcW6BZmMnkdL2FGEQFcb7eHQKpJXhplwxiC7RgJCGFr4
+         V6uHjB/tKeOGOvrC173uIeugxCwpX+N+bZ+hQaMzvAdB0os5X/3+t6J2oCK0E5RdmLPC
+         i2zJeqBH4+p3eKG1JCAJ3UmoXHycNYS1RCBPl0sD73HnK4+P2q1idWW/Hg3aIOiW3NmJ
+         Gt0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796812864; x=1797417664;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=K7D29y6l9iSfoshGegTlLPhlwpKrlH4XDeSPHgE+QpY=;
+        b=zVYqoiHDFw57LvDyuR3nnqrMUU1c08qvYd207GpCz5Rzh0qpAlnAbdb00uK6pwAx19
+         lNOoWQLlDMg0c/x2vma4v1psniIFkYA2dcnHuBFXKn5+JijfXOgvZeLXAmFmSNFe7o62
+         a/QNVIADm3cpGLBGyPtCRrt/fGV2NbaRHxe2h3fbOis0w6l+IZ86wsDpsayt1UTQSpk8
+         yERpf0TfUsseczOoCB7K0UfkLT6FLusZmCcnM+ztS0Pe9Am9UwKo53nlK0rbZmWzOglA
+         4ROehUKr4m2ZcHZr45UUyFg546XPkQpjNLvsmOyFMAsMDks1IyVYADj9eUe/s9u9BOVo
+         rTmA==
+X-Forwarded-Encrypted: i=1; AL+hErGm6a2C9i8LUZlbnr0dS7Y7axew9HeUyl+Sh2aRBGX6ZfWpRcvkvvhAqg0ub4wvj3J5rdrktPwPaprahQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z80vSberxnYRl4N9bklXTXqpHLyrx8MWqq6Q5zo8WK7p7kDTig5
+	uK/GlXh1dDNPhr0c3gJJ98DlgdN895nHg7gGvCCdQrbzqxOGYrMOdmUQ
+X-Gm-Gg: AZFdTZdnKfmIvr7uK7Y25JLWanz+RbSG9KExkF2nyLngALcbu4TKBzoOCxJNkzQXW5q
+	xShdV+qifjtkxZJ2bYWnovyxbK93Ciui3EtQiGS99D6M5iPahyiq/gHwJ1U7MiVHRY/nk7dwSXD
+	KV9nxLamDSgJoM7xKISWLaHTO3KQDxaMw/Ft6seev2/JNI1xZGvmiqDTjnw8CljNgUTsMzUK5T6
+	CpGGM/8igvqas6kVHpR8bNrG7qm3RQeJSiG/oKJWCxf42NNEJQCeTSgXBrz7WcgGLMTmSpseb4a
+	3anfed9VtPeP5vSQydFm/LRB1H0piO9QcNRsAjWGQKmzp//66cbqcdfGyd292Ln8W1NKovqvmlu
+	GfPYoep6lolqFuyoNdqNbnWHrMjk++QEczgmhP5zF0964H5J7uI2TeeRGdVAjt7DxOB2Cs5VKl6
+	Py6F9hSdXhmfHWJ5n95ltD/ydyzmq+yZN7zh3ERRQn24WgIO5Ft/6Hk7jz7uBwDcQ/656tq1eDg
+	StVjID33gFsj7sW9wjWkjN6IF6tVVRMyJBjFSI1GNaEQkspd5YABRPrjkmxNnyslwmlYuG6m4X9
+	TGzV7v87F+rPesY2hRfKQJrIfFhCLqvAXK6ocy+AmXxwLSBRGtLiajz52gE29BD5h516p2UOD2W
+	uidbGUrSAY/Grd/cJKk8FOSV6UKQab1EtVwK45mvuvDDix8E=
+X-Received: by 2002:a05:701a:cc84:10b0:1b3:ad63:b9c2 with SMTP id a92af1059eb24-1b5fe84d2b8mr1632112c88.22.1796812864008;
+        Wed, 09 Dec 2026 02:41:04 -0800 (PST)
+Received: from localhost.localdomain ([2804:1b2:aa43:7765:423a:731:7698:85bf])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe6b4e7bsm6933158c88.15.2026.12.09.02.40.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 02:41:03 -0800 (PST)
+From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Alastair D'Silva <alastair@d-silva.org>,
+	devicetree@vger.kernel.org,
+	linux-phy@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/3] phy: sun4i-usb: A733 USB PHY binding and OTG bus clock
+Date: Wed,  9 Dec 2026 07:40:22 -0300
+Message-ID: <20261209104025.84201-1-vinicius.eduardo.pedrosa@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -83,30 +108,55 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 08, 2026 at 07:19:18AM -0800, Allen Pais wrote:
-> DMAengine drivers commonly use a per-channel tasklet to invoke client
-> callbacks. Add helpers that initialize, schedule, and kill a channel
-> bottom half, with an initial tasklet-backed implementation that preserves
-> the existing execution context.
-> 
-> Convert virt-dma to the new API and remove its private tasklet. Update all
-> drivers that directly kill or override that tasklet in the same change so
-> no stale users remain. While touching the completion handler, avoid forming
-> a result pointer from a NULL cyclic descriptor.
-> 
-> This establishes a backend-independent API before changing how channel
-> bottom halves are dispatched.
-> 
-> Signed-off-by: Allen Pais <allen.lkml@gmail.com>
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> ---
+The A733 PHY0 control registers are behind CLK_BUS_OTG. Alastair
+confirmed that accesses to those registers require the gate to be
+enabled. Following Rob's review [1], patch 1 requires a third "bus"
+clock for the A733 compatible while retaining the D1 fallback.
+Patch 3 enables that clock for PHY0 from phy_init to phy_exit.
+Patch 2 is unchanged from v2.
 
-...
+I tested USB1 on a Cubie A7Z using two lab kernel configurations,
+alternating six warm boots of each. The previous configuration was
+the stable lab kernel, which uses the D1 PHY setup with a local SIDDQ
+fix. It is not the v2 series as posted. The new one used the A733
+configuration with the v3 driver changes, adapted to the lab kernel.
+The onboard AIC8800 enumerated at 480 Mbps in all 12 boots, and
+bus-otg remained disabled. No cold boots were performed.
 
->  drivers/dma/qcom/bam_dma.c                    |  4 +-
+These tests used a lab-only DT, not the exact upstream DTSI. It has
+an additional pmu1_clk in the USB PHY node, which isn't in the upstream
+binding, and local PHY tuning. With the required "bus" clock removed
+from the test DT, the PHY probe failed with -ENOENT, as expected. The
+USB1 EHCI and OHCI controllers stayed in devices_deferred because
+their PHY supplier never registered.
 
-Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> # bam_dma
+PHY0 was not exercised on hardware. The PHY0 clock handling has
+been reviewed and compiled, but not tested on the board.
+
+The binding passes dt_binding_check, and the driver builds with
+W=1 without warnings. Alastair's proposed A733 USB DTSI also
+needs the D1 fallback in its compatible to pass validation against
+the revised binding.
+
+While reviewing the PHY0 clock lifetime, I found a pre-existing race
+between the detect work and phy_exit(). I sent a separate fix for it
+[2]. The patches apply in either order, but taking the detect work fix
+first avoids late register accesses after the OTG clock is disabled.
+
+Changes in v3:
+- Require the third "bus" clock for A733 in the binding.
+- Keep the SIDDQ patch unchanged.
+- Add PHY0-specific OTG bus clock management.
+
+v2: https://lore.kernel.org/r/20261116105544.669029-1-vinicius.eduardo.pedrosa@gmail.com
+[1] https://lore.kernel.org/r/20261207203810.GA3287559-robh@kernel.org
+[2] https://lore.kernel.org/r/20261208135332.2032644-1-vinicius.eduardo.pedrosa@gmail.com
+
+Vinicius Pedrosa (3):
+  dt-bindings: phy: document Allwinner A733 USB-2.0 PHY
+  phy: sun4i-usb: clear SIDDQ before the PHY reset on A733
+  phy: sun4i-usb: hold the OTG bus clock for PHY0 on A733
+
+base-commit: 6bdfbe223ed4735073c299a6645ebd3faac3f51f
