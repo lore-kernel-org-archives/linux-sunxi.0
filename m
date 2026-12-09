@@ -1,60 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805197;
-	b=pCi5i4iXCITQRo2PphLKwgnR/DnwE+f7XHDLndeUtWQ/9uiVxhhgOFRY7xza3rUCkJZ4
-	 ff0tGrrAwgqUe1xV9dT6I7KwAfRPYo3yfLLXuzuXDWKUXZhHHItO8ENPd+023CdSOmky2
-	 BUaDAz/hrg4ZoL2xY5JBEKlVf/XhkWkoxjx79wpR35tKYASqrxW8DfVzepanxYH6VjTrg
-	 PaFpnxF01iNlN7FXzkSbM74b24I89k7VFypJkLsEC60B7nNNIx9YdiJNy682Qi2BxkF0B
-	 LnNhx/JelEK/Oq6RV7lj96N0GvrYoVyb+hwugXyLO6OAlxpubZg/g25dzYNvp4n3LZQ==
+	t=1796811763;
+	b=bXqGwV/aSnB8prHZEx7Wt1E2nbrAIUZYB/zqDhY66HS9s7Y25slsg4SXoLWqZP/fjyqY
+	 f7xkjw5JMtoGu3HisttyihXRqFtGiSherEylj/BhysSaK0TWh0HNtNKA6g1epDG0aEn8z
+	 vQfQLzB/8rCOLnSQcaTLG7cpDnpnuzi/QK4WJEf10tGXJ57Y8iQCEJ3oV5fHfMmVMa60U
+	 ekxPuqhjW6seQJWV+LGk2bboNwr73jXEr8B7JxWZlRHlSms/9hc7LgA8xliBanxM7x83g
+	 r0nwjUOgyRzutXtQESJvJmOJXJ9BfgihEngn7t0GtYXgX39hAigW5HHN3THohecgEpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805197;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811763;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=FC77qdhPPw874MRHckM87XHvy0wGOKQjALRTT4Yndow=;
-	b=3osGoju3k+yW5HukoIEAbpV3ynDVj+8U0SSefD0G+WtQy/oRsjpk7HTSXZXxe3ZbMGGp
-	 SafLmcG2+yMC085D1oSjlGGiL2tnL0braglWigDQMVF7pgXj9231YjKlKSLAssqlsSzq+
-	 UKYJ5m1CeMeLjpyqUvvOQFvNnKfwsDs1RciqfiTV5IVdySGvymMh85cGaP2kF2nSXEmyd
-	 IbOJgL7SLC3FzZLRSdp5fOHLVSq2/PBZOR+0aY17jKmoHEKwKp+cQAugJuKO+Zo3CFCGT
-	 V0mveeGD1mFjx5knHF5eMNzyKIY/MKx7k1TgW9Xq21/u0L08Mishv/AfkeIQkqHrVsg==
+	bh=jT+aK2u19V6zP/iM6mnUTstid+DCeOduBOB+EA2sLbk=;
+	b=vHP7P5PzLi8tIINlKfeZJfPE6bnVu28d40akt5swXHFeQ2tbnoms3S11nlNLj8C7dMD/
+	 OLBP5uk12YlTo1Wk/qK6y2GRe3CjZi4yuGH4WApAi7NaUTn5J5wPBdYUmPDse6+w7vYTC
+	 peMXzuTn1Y7Kj/Ri5VRiDZQJyeEjaGgt/zD9nBGa3dGOhhZDWC70WMMM0gxa709p8m4Xp
+	 FUnZ18i5Ps/3NkMe5Wxuhk6TkoJyPDHvthjsPVirIdmrGM46/MGD9aHZx+iwL1NP0BPd1
+	 myDMrCadLVBaSg/frhRtpV61IJ1nvEm1pQOagcxtYPq1NpI8ikonQzOGWyeu+s4IrRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="d/59Hp0Z";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gohDmPgu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4984A606A32F;
-	Wed,  9 Dec 2026 08:33:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C0689606A31D;
+	Wed,  9 Dec 2026 10:22:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d/59Hp0Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7BD71F0092B;
-	Wed,  9 Dec 2026 08:33:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gohDmPgu
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5B6541F0092B;
+	Wed,  9 Dec 2026 10:22:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796805196;
-	bh=FC77qdhPPw874MRHckM87XHvy0wGOKQjALRTT4Yndow=;
+	s=k20260515; t=1796811763;
+	bh=jT+aK2u19V6zP/iM6mnUTstid+DCeOduBOB+EA2sLbk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d/59Hp0Zt+OJXKEvbFzvQ9J0f/rww2zBogRRunzb+pCbmDQjWIsXCfsh0amgU44K7
-	 6hv1vsE4iHQ7oCD3uR+eMXG/RJsq7O7nGyrx5/B82ApofjIGH6gRYxb3iZK1lagWR7
-	 7IXkbf1i6+7Pb280X2pOdjiCbDdO1upg5qdLAUGUklUXxFRby59bQ62Yg2Z+bcGoTf
-	 TK8PUlASNQiIGxIt3ZmeU2XPbie7XxWxLsuUjTGbLXm7fRMUyFpJ8gWeBmxHQD64gp
-	 J5i93exninYdnYz1PBeGZZdq2zCH5XjO6CirgeFiPUc8+IRlyrRxFgOexyfxJrFySZ
-	 ZT5N89NcShMTA==
-Date: Wed, 9 Dec 2026 08:33:10 +0000
-From: Lee Jones <lee@kernel.org>
-To: Jerome Brunet <jbrunet@baylibre.com>, broonie@kernel.org
-Cc: Andre Przywara <andre.przywara@arm.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>, Hans de Goede <hansg@kernel.org>,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev, linux-sunxi@lists.linux.dev,
-	Sashiko <sashiko-bot@kernel.org>,
-	Conor Dooley <conor.dooley@microchip.com>
-Subject: [GIT PULL] Immutable branch between MFD and Regulator due for the
- v7.5 merge window
-Message-ID: <20261209083310.GG12361@kernel.org>
-References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
+	b=gohDmPguMkA0aXgWJkWItxul95YG/5SdpuBQHkwROFsPvgiANEcwgcaUQlj+0B3C0
+	 /USQ3LeY8nT6C0e/Nkss7/lhsxwXoIiC6p6Nm4r5TxPX1JrUAgRpXtUYsgWhwOJsMZ
+	 jxtVfjD08e1xwNuiS8xVuWqzoBbW2AwRC7CKRRQb9W4IvcmmLtc3pnF7VwqJoAc1nW
+	 MdALB0nkNVmkcMgTES4GKWFi+j0RX5hKhG/qKtwWYlrwUuc5IPyOBp/XltqcrRINOq
+	 NzjVcdXI4Vm06tKYeS+qr3iTiNqjLKtXVas0HDV9UhgbQlx29MMJA3FPLYYS+ooBVd
+	 gl7edB0vRWNzA==
+Date: Wed, 9 Dec 2026 11:22:39 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Allen Pais <allen.lkml@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Arnd Bergmann <arnd@arndb.de>, dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Frank Li <Frank.Li@kernel.org>, 
+	Ludovic Desroches <ludovic.desroches@microchip.com>, Florian Fainelli <florian.fainelli@broadcom.com>, 
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Lars-Peter Clausen <lars@metafoo.de>, 
+	Paul Cercueil <paul@crapouillou.net>, Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Zhou Wang <wangzhou1@hisilicon.com>, 
+	Longfang Liu <liulongfang@huawei.com>, Andy Shevchenko <andy@kernel.org>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>, 
+	Sean Wang <sean.wang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Andreas =?utf-8?Q?F=C3=A4rber?= <afaerber@suse.de>, 
+	Daniel Mack <daniel@zonque.org>, Haojian Zhuang <haojian.zhuang@gmail.com>, 
+	Robert Jarzmik <robert.jarzmik@free.fr>, Paul Walmsley <pjw@kernel.org>, 
+	Samuel Holland <samuel.holland@sifive.com>, Orson Zhai <orsonzhai@gmail.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>, 
+	Patrice Chotard <patrice.chotard@foss.st.com>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Laxman Dewangan <ldewangan@nvidia.com>, 
+	Jon Hunter <jonathanh@nvidia.com>, Thierry Reding <thierry.reding@kernel.org>, 
+	Vignesh Raghavendra <vigneshr@ti.com>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>, Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>, 
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, Guangshuo Li <lgs201920130244@gmail.com>, 
+	Bjorn Andersson <andersson@kernel.org>, linux-amlogic@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rpi-kernel@lists.infradead.org, linux-mips@vger.kernel.org, 
+	imx@lists.linux.dev, linux-mediatek@lists.infradead.org, 
+	linux-actions@lists.infradead.org, linux-arm-msm@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org
+Subject: Re: [PATCH v5 01/30] dmaengine: add tasklet-backed channel BH helpers
+Message-ID: <54ffd7x2xcamgi4n2iufwtvjsk76la5ll4u5k5e5lympoenvse@h7mj56m34nai>
+References: <cover.1796741955.git.allen.lkml@gmail.com>
+ <89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -66,59 +85,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
+In-Reply-To: <89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com>
 
-Mark,
+On Tue, Dec 08, 2026 at 07:19:18AM -0800, Allen Pais wrote:
+> DMAengine drivers commonly use a per-channel tasklet to invoke client
+> callbacks. Add helpers that initialize, schedule, and kill a channel
+> bottom half, with an initial tasklet-backed implementation that preserves
+> the existing execution context.
+> 
+> Convert virt-dma to the new API and remove its private tasklet. Update all
+> drivers that directly kill or override that tasklet in the same change so
+> no stale users remain. While touching the completion handler, avoid forming
+> a result pointer from a NULL cyclic descriptor.
+> 
+> This establishes a backend-independent API before changing how channel
+> bottom halves are dispatched.
+> 
+> Signed-off-by: Allen Pais <allen.lkml@gmail.com>
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> ---
 
-The set without the Regulator patch which does not apply to v7.4-rc1.
+...
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+>  drivers/dma/qcom/bam_dma.c                    |  4 +-
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-regulator-v7.5
-
-for you to fetch changes up to d339479e1aa758dd50f1a66f601ee144f6dc1d23:
-
-  mfd: axp20x: Add support for AXP318W PMIC (2026-12-08 18:53:26 +0000)
-
-----------------------------------------------------------------
-Immutable branch between MFD and Regulator due for the v7.5 merge window
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCAAdFiEEdrbJNaO+IJqU8IdIUa+KL4f8d2EFAmsZEbwACgkQUa+KL4f8
-d2GfOA/9ES23QTL7BM0Fv5HC1RXYEewj+Tfsc0dE/z1kMz5COXenqB/yc5RSrQ31
-GO8TQreu1rvu9oSX/isCPxEd7GthnXWaJcA1N/RgvrqOWa8/q9njZ0cIQsqEKXLm
-TZmx2WVP0J8LL79GhuNkkUp690dmA1mhaogekMTT4fTuMRPuB5+nJ04Fn1p+uQkM
-J3uw5hENLPNGP3TyWiyjyv/fDbFSsI+cnidfkcGpYfkaCua7NFdpXyjiMM/FQeMi
-X+gHDRbydBUvL88a/e/FKNeEvOtfMyjQl0ilO7zLBYqXncycfir1UkMrO4ars32r
-khsAjJZePzEEFP7OAchXbrA+DxKacop6dasjNB1PBomw36uukfZ/Ae/fvWOpf2zK
-ghGRB6jQl5bakkH7pgLlGaFKIeNPZTIWCuFW/mPx37TAosgvcBT2NsJI6JMPsCVz
-wn3gHcp0Q4Bdjslsh7y+6MAlgiQlP8XR1kMW1RaeTWPBRueYWEvFhEY+ckdzNIuT
-uLQppSaaoNFLJdcdtt/PXjLu1zpcgnzZDLrXjhKX5pesGjvXhhuwLxEgeXF/tYay
-UUy+QRh2SsxIaD8lQz7Lcrm/4/phX7JkzmAxTko7ITK5/YFd37y7lcb8YzJjls9E
-057Zfh320MnbYd3j5R9h87g+6F/JRe1DUkVVtbdWtoRamghPw70=
-=PRdl
------END PGP SIGNATURE-----
-
-----------------------------------------------------------------
-Andre Przywara (2):
-      dt-bindings: mfd: x-powers,axp152: Document AXP318W
-      mfd: axp20x: Add support for AXP318W PMIC
-
-Jerome Brunet (2):
-      mfd: axp20x: Constify axp313 and axp717 cells
-      mfd: axp20x-i2c: Fix i2c instantiation
-
- .../devicetree/bindings/mfd/x-powers,axp152.yaml   |  29 +++-
- drivers/mfd/axp20x-i2c.c                           |  26 ++--
- drivers/mfd/axp20x-rsb.c                           |   1 +
- drivers/mfd/axp20x.c                               |  93 ++++++++++++-
- include/linux/mfd/axp20x.h                         | 148 ++++++++++++++++++++-
- 5 files changed, 280 insertions(+), 17 deletions(-)
-
-
--- 
-Lee Jones
+Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> # bam_dma
