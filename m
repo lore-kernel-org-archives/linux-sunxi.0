@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796825778;
-	b=QxXaPutL3SOsr0LzmZi8X1aP6HVpXjSV+O7k0sOLSoSVRnGH/oHORjBZuzZvtOyfRDoZ
-	 lO2rd0kkY8x9+TeBbbx9ufjDwm/l64RVHAmPsreLA1xwnaN6KVz/uFluObwZtaIEz4A09
-	 d0rgLJLmuATAnRceEWN2Ubpsk3q/1dLwK2ueTxB267vdf/Akz60bHvNLwluT6xZG7jXQg
-	 T1gDvn8uUtapson+owq1E5ZmS7MKIjIF/p6kgbFVT4BSk/rpixUc4TqD9YAPCv9N5+q81
-	 1d2NhaHElkO/wWZ75YpL95NbuxUkh3yuf6rNrQddC1w3kXT9L7DA0m1ebHCq/GYzWpQ==
+	t=1796826208;
+	b=nSly1HpRDhZDcrwQk+1OI/w4AWSXwj7u2D+KPpJCH3faN2hMx/ru0qBqKXHzqG8zWA9+
+	 i7InZsFVusi+/QvaoNFMSrxZA9KuEIeIkynosgH20MZwa5f8EbwJ21pgcywQObBRA7mOf
+	 O7+AI2EKtOPLfC37n00bSvjVG+37sM9Dz2L2kxO7njzwTgmOC4jffL6I3zWG51MoCfRZ3
+	 5ll2T99i0cF2ZBl8NkbOTcKTSLsux27fyuQNRMogq5QA13jAlZcQo3RrF/7cLK0CKq9qi
+	 6eOfyApKaMgc74kWgEQ7juG6ycyJClgfBqyhJ0ubgCygX1oPhF08ySKntODKiDvCm/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796825778;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=DkRPLHTJu0V0rFKPa2CQZhftFUeouZytXNoahIrJCHg=;
-	b=fg1mTd+ZAspoU+j864949vPYy0yLQmk/tvMtUU2jGgyQZQRpD9laLCtCBk76yznjBbll
-	 dCDb/Ge//UWHtMHufYflp5A/S1OKeGj9wadpjOsqpMTR/neR4rrhcQJeAZui2xk6XoMIU
-	 GcqQ0R6qH10Kvn+P6ktZTD6XS09EI/sT4ASrahglMPyA1W3O+gND4NQTdIAg82o4AeTPz
-	 BmbJaO9DErLXnKWMIzmOjqSwR/soayml+fiYKc3+b2RIAZczfUjM9vQvzgjo39UwBt48w
-	 slYERSzVMMataRQY6MYHpk0qIICT/knG2q5ebJdSabZiWZKoABeHXh7Ud7WM+TsGXHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796826208;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=XEuilQNF1cL377PgKp+Uj7pLPLw6tmaGhQNt1qFgsUw=;
+	b=YuYcr9ewD3YIQ5RK8RbXsvA+paCWBf77Fak1YgLF/VqYN7Gnjm4bJpeZm6YshRVKh3TO
+	 NQgnn82gjxCePkBrDc5/yydl0vRaugxo6cZ4wY6vbDCdeijjpn1+7SUQBep0A0P7HGcxs
+	 upDJ7mbHPO/AK4lumfXVNDDF2M98iVUz4VaS1KquXCd9/DoufmADVAqD4se8m4dQ+pEiI
+	 DU73HShaeIHSqkEW2cvuuteq2vI8mWNVkbvdWBHRzfumx5t52gpOGNu3tWxDxIQnkss2/
+	 NiY0bedcTmS+f1Sc0VZaSSVQAM81pHN3od+hs8JBNY9hinR8tVJmviDQD7ZUYWQv+DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="ZKdMdw/e";
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HovEwJGi;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46892606A31D
-	for <linux-sunxi@lists.linux.dev>; Wed,  9 Dec 2026 14:16:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46892606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F3BE606A32D
+	for <linux-sunxi@lists.linux.dev>; Wed,  9 Dec 2026 14:23:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ZKdMdw/e
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so6861885e9.3
-        for <linux-sunxi@lists.linux.dev>; Wed, 09 Dec 2026 06:16:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796825776; x=1797430576; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DkRPLHTJu0V0rFKPa2CQZhftFUeouZytXNoahIrJCHg=;
-        b=ZKdMdw/eECVNNMILEcNG0EzdEbNHkuSu7aN+JnOPF6Tlczu1SjhMPP5rjmf5EFaWJW
-         vu9W4DCUHGLzqLGRByFMn3FoeMAANfhJ4PUOPD4GNrzBVU/C7QjU6UlsAMA8AqS4W4Du
-         vtD9tuYYrpnoZmsdi7rv85EQOq1aiEEaVBJCjSjU13VxTvwH9+6i8XDgdulYpcH4ltFi
-         J5C5s4qm0IpbRE723zEesHO1uCrC3rNln+/w1FmGbjVIfCwIfQHXd9sYGS0QdM7PSYH5
-         DwdeHlFBoAICJq4fWYsDPh213iZCaPQd52L0J1oQx81ApokuD+HVqgk5iRaDPXh2L8rq
-         BMBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796825776; x=1797430576;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :references:in-reply-to:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DkRPLHTJu0V0rFKPa2CQZhftFUeouZytXNoahIrJCHg=;
-        b=ojoaMCUUPR9pyJZZttA6W1vN2e64JdYjPv0kft1mv2vEg7eQqvuqitYC+67089pzl6
-         myp6HvSNXUPwwHI1CBn8bxdk5jq66RL69wTSj9mLgDFUJk+vzmzVBiV9NIqZE2+ud8sh
-         yaQaqJSY0FSdaAtSlHCGSEpr9jvGoy3Y8HsHpSYEn0BSq19oe8cP33/HoepH03jByJhS
-         ihPi/TTh/2vQxD2gIGHOaBAQskjW2U+xmKcWu5PWiVtRIwSwOK08wguHh3N7TvBR0Lha
-         FenyfZFa9Wb3cbE6fomzfH7VzFumrHQn2Pi2NFszR3mVDvyfBBLOr7EsT4vjl99aOBJH
-         MX7A==
-X-Forwarded-Encrypted: i=1; AL+hErEj6oe9xzyxL/TRgha1TPxqR4xsrHIWWlQg9Jl5fdVYbSinCAtaaWpEY4xDqOhMFp6iLRRLXmpjEHf7ZA==@lists.linux.dev
-X-Gm-Message-State: APuU4Z953c/zjlGdKiLgYlPIMej0FYIsiciqhU2pTsHakdhnteVPmunE
-	7SlLTrYHlBybY5wDZKwbD9AgFNwEQk1o7jnure2K7x+aJUfu7vgBEJq1m9zyxgclDl4=
-X-Gm-Gg: AZFdTZel6OTxEIpSM5ayAEQPmzPbUhAj+bt2anjo1n8AOIebHbjANreZYOLK1mBPYFM
-	y4SuxZI8B/DIOgnv04mkUcrAkyRKYF5cohTO+P79Yi25pK49qr+pupvx5lBxZca35O/jK4KIXGL
-	Sp7wO4VjOr3FcNK4xFzvjEUbertUE10urm2d70XA/AIcyR7rIY+2acOEWh6Gu7qrxNNyw1DoeWM
-	SGEX9FHGN+qHX8IjVGkvsPIsVojoVopCFhyZvNwCtCh//TCzqDN5jcVX0IoXQUjd0r/dxh5HCqy
-	tLMm8+DwqjzlW0sUgFF0rhhApsGZVP+EwXKVHd30hxfFadWXKDH4xDTX5wOBYMYg1gLwWXhbJq0
-	qWCWZrYrNQSWLOIBExjz+JauErh1pHHjyOwTFVpb1GnOMzrCxiDq5t/HXtcKJMwvn9YbzWQ406p
-	1bpr7U6E63rOYJPjftZZXIAlFF4cc4bLkuMR6ygEEOrcoxlnNFLdDP08falMdYgiy0Ox1XzBjmz
-	B+YgkzFaeLIQu1+q1sOxAHdu+FxAgbsa0ykpzAOBjUSmkoTfKtwjbVVSxrwcuvA5ypWcob5+rCp
-	ymHDzzDYP4w7Ntl5Ob1q2wJ/+hiLDpvJ8uEhxPhl17S+1DjC
-X-Received: by 2002:a05:600c:3507:b0:4bb:71c1:3ca6 with SMTP id 5b1f17b1804b1-4bc0ed1d19bmr56245275e9.21.1796825775729;
-        Wed, 09 Dec 2026 06:16:15 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc11ceaa10sm37681055e9.6.2026.12.09.06.16.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:16:15 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Lee Jones <lee@kernel.org>, broonie@kernel.org
-Cc: Andre Przywara <andre.przywara@arm.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, Liam Girdwood
- <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Hans de Goede
- <hansg@kernel.org>, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev,
- linux-sunxi@lists.linux.dev, Sashiko <sashiko-bot@kernel.org>, Conor
- Dooley <conor.dooley@microchip.com>
-Subject: Re: [GIT PULL] Immutable branch between MFD and Regulator due for
- the v7.5 merge window
-In-Reply-To: <20261209083310.GG12361@kernel.org>
-References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
- <20261209083310.GG12361@kernel.org>
-Date: Wed, 09 Dec 2026 15:16:14 +0100
-Message-ID: <1jy09ybkup.fsf@starbuckisacylon.baylibre.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HovEwJGi
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 147051F0092B
+	for <linux-sunxi@lists.linux.dev>; Wed,  9 Dec 2026 14:23:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796826208;
+	bh=XEuilQNF1cL377PgKp+Uj7pLPLw6tmaGhQNt1qFgsUw=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=HovEwJGiY6Y1wzMxYTRfhy5EIG5NSLU8k4lsk1BeUOgbABjaQkgq2ZEHbkjCs7JbE
+	 YyTUKpG2MKn2bBr1U+BGkM8ReJGjEuseuSmRHZyg3RtROoEQmNLJVKBaEERSKi84C6
+	 JZJPKDkp8s3wEFn4mC/aMlCCydgwUaPN7TYhnMl3g7jVHwYdf/SFiZHierjtV3Ml7h
+	 yqZgNY2lqWERmGOYXBj+8uql1ECx6tzcL4sJBzsQSTHc9v0GgogyODdEpTBh7YYQNi
+	 pB1Lzs5V6uhJzCHYjiV0x5Kr2kLFMEcZYJkMzQxJLpRUMm0XC+NaghuorwIiYhoDaU
+	 C2WFsABan+dHA==
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3b0399a8e99so7745381fa.3
+        for <linux-sunxi@lists.linux.dev>; Wed, 09 Dec 2026 06:23:28 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE8dtwLDmL5WT2snsFCqc/C0yMTdwEX6YpKIyw5QLhKDcHL53Qa82DTbhnM1xI0eFw16aRN6y7jN8ynmg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEEREIIVyJ1bFSSDH296KMOWu5dTVB9CDafkselQaMWrsxq2NEp
+	GFFYzcgLejPymzCClZ7RPXyJ43s3xIZX54dHLH7rZEHxMgc4k2OuDtUovT82oJVGGh2cFtQIYvH
+	tWeOEOo0vo2bzTP8dE+7rJcy03QAM8DI=
+X-Received: by 2002:a2e:a99f:0:b0:3a3:3170:5420 with SMTP id
+ 38308e7fff4ca-3b044595cf2mr7099541fa.3.1796826206534; Wed, 09 Dec 2026
+ 06:23:26 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -105,74 +59,170 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+References: <20261130052956.216825-1-alastair@d-silva.org> <20261130052956.216825-3-alastair@d-silva.org>
+In-Reply-To: <20261130052956.216825-3-alastair@d-silva.org>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Wed, 9 Dec 2026 22:23:12 +0800
+X-Gmail-Original-Message-ID: <CAGb2v67ZSrsgpBojRAE08QWvBeiHY=o2A4Cv=W8JbukRyOhvwQ@mail.gmail.com>
+X-Gm-Features: Aa3M54osC6erGYVgE1Mdo8-Xgbiz3HiPjn6OipQg-pSyh3tsGwXZ7tCc19jtAVI
+Message-ID: <CAGb2v67ZSrsgpBojRAE08QWvBeiHY=o2A4Cv=W8JbukRyOhvwQ@mail.gmail.com>
+Subject: Re: [PATCH v3 2/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro board
+To: "Alastair D'Silva" <alastair@d-silva.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, 
+	Enzo Adriano <enzo.adriano.code@gmail.com>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On mer. 09 d=C3=A9c. 2026 at 08:33, Lee Jones <lee@kernel.org> wrote:
+On Mon, Nov 30, 2026 at 1:30=E2=80=AFPM Alastair D'Silva <alastair@d-silva.=
+org> wrote:
+>
+> Add the initial devicetree for the Xunlong OrangePi 4 Pro board.
+>
+> Enable UART0 console, SD card (MMC0), and the AXP318W PMIC on R-I2C0.
+> Omit audio, WiFi, USB, and Ethernet for follow-on series.
+>
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  arch/arm64/boot/dts/allwinner/Makefile        |  1 +
+>  .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 72 +++++++++++++++++++
+>  2 files changed, 73 insertions(+)
+>  create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-=
+pro.dts
+>
+> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts=
+/allwinner/Makefile
+> index cdeb966031ee..199ce022d94d 100644
+> --- a/arch/arm64/boot/dts/allwinner/Makefile
+> +++ b/arch/arm64/boot/dts/allwinner/Makefile
+> @@ -72,3 +72,4 @@ dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-orangepi-4a.d=
+tb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7a.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7s.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7z.dtb
+> +dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-orangepi-4-pro.dtb
+> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts=
+ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+> new file mode 100644
+> index 000000000000..68ad09bb5d3b
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+> @@ -0,0 +1,72 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
+> +/*
+> + * Copyright (C) 2026 Alastair D'Silva <alastair@d-silva.org>
+> + */
+> +
+> +/dts-v1/;
+> +
+> +#include "sun60i-a733.dtsi"
+> +
+> +#include <dt-bindings/gpio/gpio.h>
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +/ {
+> +       model =3D "Xunlong OrangePi 4 Pro";
+> +       compatible =3D "xunlong,orangepi-4-pro", "allwinner,sun60i-a733";
+> +
+> +       aliases {
+> +               serial0 =3D &uart0;
+> +       };
+> +
+> +       chosen {
+> +               stdout-path =3D "serial0:115200n8";
+> +       };
+> +};
+> +
+> +&hosc {
+> +       clock-frequency =3D <26000000>;
+> +};
+> +
+> +&mmc0 {
+> +       bus-width =3D <4>;
+> +       cd-gpios =3D <&pio 5 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>; /* PF6=
+ */
+> +       disable-wp;
+> +       vmmc-supply =3D <&reg_swout2>;
+> +       status =3D "okay";
+> +};
 
-> Mark,
->
-> The set without the Regulator patch which does not apply to v7.4-rc1.
+Add &pio and add all the pin group power supplies.
 
-It is based on v7.4-rc2 to deal with the devm_kzalloc rework that has
-triggered lots of conflict in next.
+> +&r_i2c0 {
+> +       pinctrl-names =3D "default";
+> +       pinctrl-0 =3D <&r_i2c0_pl_pins>;
+> +       clock-frequency =3D <400000>;
+> +       status =3D "okay";
+> +
+> +       axp318w: pmic@36 {
+> +               compatible =3D "x-powers,axp318w";
+> +               reg =3D <0x36>;
 
-Mark please let me know if prefer it rebased on something else.
+> +               interrupt-parent =3D <&nmi_intc>;
+> +               interrupts =3D <0 IRQ_TYPE_LEVEL_LOW>;
 
->
-> The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7=
-e4:
->
->   Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
->
-> are available in the Git repository at:
->
->   https://git.kernel.org/pub/scm/linux/kernel/git/lee/mfd.git ib-mfd-regu=
-lator-v7.5
->
-> for you to fetch changes up to d339479e1aa758dd50f1a66f601ee144f6dc1d23:
->
->   mfd: axp20x: Add support for AXP318W PMIC (2026-12-08 18:53:26 +0000)
->
-> ----------------------------------------------------------------
-> Immutable branch between MFD and Regulator due for the v7.5 merge window
-> -----BEGIN PGP SIGNATURE-----
->
-> iQIzBAABCAAdFiEEdrbJNaO+IJqU8IdIUa+KL4f8d2EFAmsZEbwACgkQUa+KL4f8
-> d2GfOA/9ES23QTL7BM0Fv5HC1RXYEewj+Tfsc0dE/z1kMz5COXenqB/yc5RSrQ31
-> GO8TQreu1rvu9oSX/isCPxEd7GthnXWaJcA1N/RgvrqOWa8/q9njZ0cIQsqEKXLm
-> TZmx2WVP0J8LL79GhuNkkUp690dmA1mhaogekMTT4fTuMRPuB5+nJ04Fn1p+uQkM
-> J3uw5hENLPNGP3TyWiyjyv/fDbFSsI+cnidfkcGpYfkaCua7NFdpXyjiMM/FQeMi
-> X+gHDRbydBUvL88a/e/FKNeEvOtfMyjQl0ilO7zLBYqXncycfir1UkMrO4ars32r
-> khsAjJZePzEEFP7OAchXbrA+DxKacop6dasjNB1PBomw36uukfZ/Ae/fvWOpf2zK
-> ghGRB6jQl5bakkH7pgLlGaFKIeNPZTIWCuFW/mPx37TAosgvcBT2NsJI6JMPsCVz
-> wn3gHcp0Q4Bdjslsh7y+6MAlgiQlP8XR1kMW1RaeTWPBRueYWEvFhEY+ckdzNIuT
-> uLQppSaaoNFLJdcdtt/PXjLu1zpcgnzZDLrXjhKX5pesGjvXhhuwLxEgeXF/tYay
-> UUy+QRh2SsxIaD8lQz7Lcrm/4/phX7JkzmAxTko7ITK5/YFd37y7lcb8YzJjls9E
-> 057Zfh320MnbYd3j5R9h87g+6F/JRe1DUkVVtbdWtoRamghPw70=3D
-> =3DPRdl
-> -----END PGP SIGNATURE-----
->
-> ----------------------------------------------------------------
-> Andre Przywara (2):
->       dt-bindings: mfd: x-powers,axp152: Document AXP318W
->       mfd: axp20x: Add support for AXP318W PMIC
->
-> Jerome Brunet (2):
->       mfd: axp20x: Constify axp313 and axp717 cells
->       mfd: axp20x-i2c: Fix i2c instantiation
->
->  .../devicetree/bindings/mfd/x-powers,axp152.yaml   |  29 +++-
->  drivers/mfd/axp20x-i2c.c                           |  26 ++--
->  drivers/mfd/axp20x-rsb.c                           |   1 +
->  drivers/mfd/axp20x.c                               |  93 ++++++++++++-
->  include/linux/mfd/axp20x.h                         | 148 +++++++++++++++=
-+++++-
->  5 files changed, 280 insertions(+), 17 deletions(-)
->
->
-> --=20
-> Lee Jones
+Use interrupts-extended.
 
---=20
-Jerome
+> +               interrupt-controller;
+> +               #interrupt-cells =3D <1>;
+
+All supplies should be listed.
+
+> +
+> +               regulators {
+> +                       reg_dcdc2: dcdc2 {
+> +                               regulator-name =3D "vdd-cpu";
+> +                               regulator-min-microvolt =3D <500000>;
+> +                               regulator-max-microvolt =3D <1400000>;
+
+The schematic I have (from Orange Pi website) shows this at 0.8V,
+powering VDD-SYS among other things. 0.5V is definitely too low, while
+1.4V is likely too high.
+
+> +                               regulator-always-on;
+> +                       };
+> +
+> +                       reg_swout2: swout2 {
+> +                               regulator-name =3D "vcc-io-card";
+
+And this could be named vcc-3v3. Since it just provides 3.3V to a lot of
+things. And if you have this, then you also need to describe dcdc1, which
+supplies swout2.
+
+> +                               regulator-always-on;
+> +                       };
+
+Please describe all the regulators. Either they are used, for which you
+need to add constraints, or unused, which you add an empty node for.
+
+The schematics should show what output connects to what consumer. For
+the SoC, the datasheet gives recommended voltages ranges for each power
+input.
+
+> +               };
+> +       };
+> +};
+
+Missing 32.768kHz crystal for the RTC. Add it now so the clock tree is
+correct.
+
+And you can consider adding the LEDs and external RTC. Any other additions
+that don't require extra bindings or driver changes that haven't been
+merged, you can fold in directly.
+
+
+ChenYu
+
+> +&uart0 {
+> +       pinctrl-names =3D "default";
+> +       pinctrl-0 =3D <&uart0_pb_pins>;
+> +       status =3D "okay";
+> +};
+> --
+> 2.53.0
+>
+>
