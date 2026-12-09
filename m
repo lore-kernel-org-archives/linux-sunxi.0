@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796813878;
-	b=AuC1v48locks4JQiQxigg74zpdhu24d+UtkRF3AqOT4Fe7KoK35u9PN1Bqq/8dqulvNN
-	 JlJs86tc4lHHbldHZuV+9SqvWYHDZ3BWQeqAgAN272a25oYj16Nt/yXkbtpILjh/P95DF
-	 VMeBJcs96O57ON2/eKapCFuYTLtA8BFhk85vSF60v5HFhKqKp7krDdCjXNzw998IvFvSi
-	 sQNs2oSXgoC9SiFsZbgM3P6U4SUjyGm0wOA3h5wJ853bsoO5A6SE19lWuEcceLfWGjYh1
-	 L39X7Z5dICjqWAtdmp8a4Qo8J9Cd56ID8WIsOBqd6JGOLU9yB3C0Z91vWZ8kcJT0Ggw==
+	t=1796814134;
+	b=WYuqv2McsFvyByjN7zzmZP6ZsbtVTV2BWzqHRTy8eB5QjKq2gAJgWFJplBq1cVCUCwxV
+	 pQa+El5rkM6FSCzhK+9BkLyUP0vVuMroxCQnAg9WzLNGdG2NLdRZ+834PD76ke2dqZgDT
+	 Ev1bgXr81eMYiPKY137qDUND5pPPlLtCDn9VdXiylUWYppA6NEVmY6hoFUmgwISvKPYiT
+	 DpQBBYJ/zZSME8vkTPsCiPe+14urK4euEqMW0n3eq2gym8Uj/SarrJK1VyP/Urv0vRAxx
+	 j7IBkZdWxouysY2vZzvYRI4dpf/fpPu3q+vn38/w3IP3Y3jqrxmVRmzZvv7Nfla8wMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796813878;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FKVP2LP2Xz0tloj/YaWVMH1lAViDlVMBqywpsBEPBxM=;
-	b=BdynYhjKXq8/rsmMr+NSOJJYxY1qAc7dqXIv1X5yRWnf8LY7PCRnLKZjxW7sqLLWQV1o
-	 m57BQOLazzln4yuQQVvODYbxLMmREWb/kk2HfFjhsyVuTtkCWNe7fJTUhZyNwurYcBD6K
-	 PsQPEA5nVhA8sWWScrg7sYz5r9+taTAx34yVMQ1ZQBayBQFwYgegRLt07G6f0jgGVzUAR
-	 xWYaygbkJ3oXVGbkAUjM7mmo2AlhoSsExCb1c2ib1/mlZP8B3n7bJG2N49cLn4RacmOLu
-	 lZ3Cl0t21J57rGZL3oTnbWx9Z9Lrnwhn7Jt6Z8groxmMDAH5nmGDD0tMCMLqlxTancQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796814134;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VE4fplxezRsvjCPuTN/GYl7AJmVj1MwEc18ViRR3HdA=;
+	b=OaDk25Rqy5IQJb0gZBq/ViVDvgV5uQmtuDQxrXgijihBAn++nR0rSD8hUPosQyYZGg7r
+	 ErtQMpulkCPAwpgHhbSERnkhr1IK7ztl9JWwpNotyTR75P1sXevETtb/yfkYdcigVPLfl
+	 q6BwwZzFFduqHq/3X+WKC11s6eJB/B6DCzAsfXdkZxrf/OZIDmw6Mp+cCiXzudsmegH7A
+	 oT4JXNErGi2OEVrOUllOwiPUAD0xESScBBZ6UNSVD66RNiaM0uidWYr1GyLQMRadQ9zt2
+	 gd6E3Ms0swhAU1KHj2E8Zhvap38ytCbROqKuAAuecIa4JmwyJQCJYoRsUggoke977GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyk25MUP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A733606A31D;
-	Wed,  9 Dec 2026 10:57:58 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vyk25MUP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8188B1F0092B;
-	Wed,  9 Dec 2026 10:57:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796813877;
-	bh=FKVP2LP2Xz0tloj/YaWVMH1lAViDlVMBqywpsBEPBxM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Vyk25MUPaATtSPxxcWbB28hj94h1qioT59D2r3DMTxGjY0mBGsY97ZgDhAtCuDs7Q
-	 0M28/i2Q9EGZMQljRTe9YjrV8jghmCr74Gvhng2csTaVtLRvSq+EDMAhJ4BXb+L3SF
-	 E0dVvFa79nnECeKpHtFqZFrweEfJjIgAmNSvZ/WXEJKn/cJk5q29UWq5D+vg9Pj8yO
-	 QQckN/SeN5a8s9KCKI5tWh13RD4GHFQLu1AKJ6GhtScF3Z/dgBtj59FHM5Qeza6EWw
-	 kW/gpiWs8ep1l6IfPy+2njY4BzIsjsnwLtxH7ILFbyqITblzlnMOq/kT3oIK1mo8lD
-	 JLsfIgfbBa9fg==
-Message-ID: <sashiko-outbox-258558@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] phy: sun4i-usb: clear SIDDQ before the PHY reset
- on A733
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Vinicius Pedrosa" <vinicius.eduardo.pedrosa@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-phy@lists.infradead.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261209104025.84201-3-vinicius.eduardo.pedrosa@gmail.com>
-References: <20261209104025.84201-1-vinicius.eduardo.pedrosa@gmail.com>
- <20261209104025.84201-3-vinicius.eduardo.pedrosa@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 019A3606A31D
+	for <linux-sunxi@lists.linux.dev>; Wed,  9 Dec 2026 11:02:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 019A3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xbDq5-000000000KA-35cf;
+	Wed, 09 Dec 2026 11:02:09 +0000
+Date: Wed, 9 Dec 2026 11:01:56 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 2/3] arm64: dts: allwinner:
+ sun60i-a733-orangepi-4-pro: Enable SPI0 NOR flash
+Message-ID: <axk1JHtU1-m1AoXf@makrotopia.org>
+References: <20261130031840.3709230-1-alastair@d-silva.org>
+ <20261130031840.3709230-3-alastair@d-silva.org>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -61,75 +61,52 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 10:57:57 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130031840.3709230-3-alastair@d-silva.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] phy: sun4i-usb: missing readback flush in
-  sun4i_usb_phy_clear_hci_phy_ctl()
---
+Hi Alastair,
 
-commit bc1d0196d5da76c41fa5bf73dbab365a7864cbbd
-Author: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+On Mon, Nov 30, 2026 at 02:18:39PM +1100, Alastair D'Silva wrote:
+> +&pio {
+> +	vcc-pc-supply = <&reg_bldo1>;
+> +};
+[...]
+> +			reg_bldo1: bldo1 {
+> +				regulator-name = "vcc-1v8-io";
+[...]
+> +		vcc-supply = <&reg_bldo1>;
 
-phy: sun4i-usb: clear SIDDQ before the PHY reset on A733
+as far as I can tell port C is not on BLDO1 on this board. The V1.3.2
+schematic has BLDO1 (1.8 V) on the PE, PK and MCSI banks, and the
+1.8 V rail of ports C and F on CLDO5. The vendor device tree agrees:
+it uses BLDO1 for the camera pins (vind0, commented "vcc-pe",
+"vcc-pk", "vcc-mcsi") and for PCIe 1.8 V and the I2C buses, and CLDO5
+as the 1.8 V signalling supply of the SD card on port F
+(vqmmc18sw-supply of sdc0).
 
-This commit adds a siddq_before_reset config flag and an A733-specific
-configuration so sun4i_usb_phy_init() clears SIDDQ in REG_HCI_PHY_CTL
-before deasserting the PHY reset on A733.
+Both rails are 1.8 V and always on, so the flash works either way
+today, but the pin controller and the flash should name the rail that
+actually feeds them:
 
-> diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinne=
-r/phy-sun4i-usb.c
-> index e2fbf8ccf99e1..c918085a92816 100644
-> --- a/drivers/phy/allwinner/phy-sun4i-usb.c
-> +++ b/drivers/phy/allwinner/phy-sun4i-usb.c
+	&pio {
+		vcc-pc-supply = <&reg_cldo5>;
+	};
 
-[ ... ]
+	reg_cldo5: cldo5 {
+		regulator-name = "vcc-1v8-pc-pf";
+		regulator-min-microvolt = <1800000>;
+		regulator-max-microvolt = <1800000>;
+		regulator-always-on;
+	};
 
-> @@ -253,6 +254,19 @@ static void sun4i_usb_phy_passby(struct sun4i_usb_ph=
-y *phy, int enable)
->  	writel(reg_value, phy->pmu);
->  }
-> =20
-> +static void sun4i_usb_phy_clear_hci_phy_ctl(struct sun4i_usb_phy *phy)
-> +{
-> +	struct sun4i_usb_phy_data *data =3D to_sun4i_usb_phy_data(phy);
-> +	u32 val;
-> +
-> +	if (!phy->pmu || !data->cfg->hci_phy_ctl_clear)
-> +		return;
-> +
-> +	val =3D readl(phy->pmu + REG_HCI_PHY_CTL);
-> +	val &=3D ~data->cfg->hci_phy_ctl_clear;
-> +	writel(val, phy->pmu + REG_HCI_PHY_CTL);
-> +}
-> +
->  static int sun4i_usb_phy_init(struct phy *_phy)
->  {
->  	struct sun4i_usb_phy *phy =3D phy_get_drvdata(_phy);
-> @@ -270,6 +284,10 @@ static int sun4i_usb_phy_init(struct phy *_phy)
->  		return ret;
->  	}
-> =20
-> +	/* Some SoCs want SIDDQ cleared while the PHY is still in reset. */
-> +	if (data->cfg->siddq_before_reset)
-> +		sun4i_usb_phy_clear_hci_phy_ctl(phy);
-> +
->  	ret =3D reset_control_deassert(phy->reset);
+with vcc-supply = <&reg_cldo5> on the flash node. The flash's own VCC
+pin I have not traced; if your schematic shows it on another rail,
+that one should go there instead.
 
-[Severity: Low]
-Does sun4i_usb_phy_clear_hci_phy_ctl() need a readback of
-REG_HCI_PHY_CTL before reset_control_deassert()?
+Once the A733 DMA controller has a node, the SPI0 node can take
+dmas = <&dma 23>, <&dma 23> (request line 23 in the vendor DMA map);
+that is what our tree carries.
 
-phy->pmu is mapped with ioremap(), which uses posted Device-nGnRE writes
-on arm64, whereas reset_control_deassert() -> ccu_reset_deassert()
-writes to the separate CCU peripheral.
-
-Without a readback of phy->pmu + REG_HCI_PHY_CTL to flush the posted
-write, the CCU reset release is not ordered after clearing
-PHY_CTL_SIDDQ.  If the write is still buffered in the interconnect, the
-PHY can come out of reset with SIDDQ still set.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209104025.8420=
-1-1-vinicius.eduardo.pedrosa@gmail.com?part=3D2
+Thanks,
+Daniel
