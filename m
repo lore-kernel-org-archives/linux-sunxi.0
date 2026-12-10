@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917723;
-	b=c/ACHGND9ZFLwN0L8GxTDnuwCmERVcNNuLbNXkYmOoW8shEbKbp7O7lwr9ktYwYPog7u
-	 I0K23mm2ltHqLHLb1l9Io3YZwqYl87SoOyIQxHvkQeteCyN4GrCl6N28UyP5Dt28la/VO
-	 ffAEQmC7p/dNVajywQ1tXESHrek83K8wiOyJoLo2Jdq3a23/0M2Mp9A3TDEyAeTY7zOtt
-	 dPZYvnZV/gAIMsr8il/Setko7XtCX4CLwhAb80Dk0oDHeJNpr4u7fjOLsiyrddoXPc/Xo
-	 96g1hkeuEXQ6Ron1GcMk8yAoXSVxxspXmnM7fiWWVuPJ717RSSERoD4VT85wDHVzNOg==
+	t=1796924266;
+	b=ZcPU8kVuFu/9L1D3vRP86CiBHe8qUDoxwWYd0QcpRWGgbsBrP+SXmyi/2P0/8dlpobNq
+	 d8Ir2yO2eW0UIp6523D+LMi1OOljrMbpv5LPJ0Y6i5w+KI6hCKBh7Oqplq7Nxh25MbF+m
+	 clm7W356XEF0Em0WjEA3CbPKMjJsN8PRHAE6mM4WtKO86vLpCNcm+sNg5BuGGG118q3Vi
+	 /hGbRAuIWS/p4Y2VqtjBX4FVfvD4IV4OhaOv3PMJuLDiPwNOdNj/OiV6svhb3wD1QGmI+
+	 n14bKICj4+AvKVqMdBaiWvhQB1EbYUNRk4Qccy6rV0CkvDVKUjxqxugruQ/032IIhYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917723;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=apy/idSyaK/JJPp8FRioURrf6DWj0KQGjHqNwpOwXmg=;
-	b=ZvAGwdDQMWPC5OyWzc295hASJB9fnZJjUbwYffTo+vfYdDhBeiJmZrzCcVl/NT9JooDq
-	 arFi+ZbGB3Zghl4E20RUfxJgw6xLf9yOiQGjA1ukvciwhmW3o0jC2d+cIY2YJRz0USBFn
-	 cz6yeaEomQvKj4RZNn8cfCksuHeftRZWzdcE56kRIO5Ghfyr9JaOhznXBtDb2Ogw9z4aU
-	 tN+EQvIMfvFGvSPrmgzS9uU1bqHH441v9iWXBtmAqqpeImKPfPgwIcLcSjJOmbl4S+BLi
-	 hDzduq3OggA1fMvf21bnFyYV2s23t9hiM97jAazPKZ3CmIHjvhoXSOclX92rseDZ+1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796924266;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=JjiDeir0sJ/0X9nEx9Ay4KUcCqX1Xe1mjYtrFVW8NK4=;
+	b=evy+hsqJ+hNAv3SxqBwDHEJdp9dA7kS4XBL1kE71S2oTrWHrN1lwnj+BxRgC/p6/ZI8P
+	 T4+N8CpQHr3fOmDh6LewhlR4Q05iZjpqXCl5yAERS/2IS569Dwcvi4rpTuTN+1cx67zxl
+	 7OYyshz85OmcSb0HSrxYIMyTi01TlGQTPhQrwAmlNGn712YfVf7YWCfszi+lTH4djCsde
+	 MYjHwl2Gtkl5I85JQK3mHlmcrVl+HqPbwi6g0x7ZtPhWRMQ4ip7Fq5//J9F0fiZjhG2uv
+	 dA9aP3Fu//sDhorCOp7N6HYDWLAVMGrupCYT95X2pabB10KI92KHWV62Rankok8zUyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVid1fja;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC4X8zuw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3A63606A325;
-	Thu, 10 Dec 2026 15:48:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E45606A32E
+	for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 17:37:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hVid1fja
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 544AB1F0092B;
-	Thu, 10 Dec 2026 15:48:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VC4X8zuw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EDEE1F00936
+	for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 17:37:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796917723;
-	bh=apy/idSyaK/JJPp8FRioURrf6DWj0KQGjHqNwpOwXmg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hVid1fja53Z/N9hycicHYnluDCUHv0HhZ6dmTFQM7YWMMl97vTLzgG+1+uXwUvZt+
-	 jyzOItGLlcNFdmV+XYbwnYuiLHp2vDVDkXZfAt+q/LFDjPDaJT/odOIPAMWejRRZ5h
-	 e1bVvg5syJRNIROQVmjRZSCDUi46Zt52oBMz6nXGdTe67FsUF1ES4V/SQLjml9rjz5
-	 GNrUD+ShhJfwt+7UI+hj+SjWG+DIkmOrEwuRO1wzGx6wnSgZg0whsUySBYs297RI8p
-	 KPLhiYiBD2IToVXTxmaMB4saL1b/TC4cOHzLQ0/PihfOxwzzulLsWrtczqeq/D33xy
-	 1C/gL9Ro3bWPw==
-Message-ID: <sashiko-outbox-261508@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 1/3] pinctrl: sunxi: dt: number the IRQ banks from
- the first one that has IRQs
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pablo Mazzini" <pmazzini@gmail.com>
-Cc: linux-gpio@vger.kernel.org, linux-sunxi@lists.linux.dev
-In-Reply-To: <20261210152926.355111-2-pmazzini@gmail.com>
-References: <20261210152926.355111-1-pmazzini@gmail.com>
- <20261210152926.355111-2-pmazzini@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796924266;
+	bh=JjiDeir0sJ/0X9nEx9Ay4KUcCqX1Xe1mjYtrFVW8NK4=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=VC4X8zuwUGtsUtGTLyV6BnvngU9u1ioIdIA3Yizx1J+mGpQQb9abiHsJPn8JTHfvT
+	 +HitjdC3nDbESeaF2iodYGEV8BxQr6T1H2xPtCFiKgtbW2chBfnEfvQ62BzLbjIZHs
+	 fp/Yshw1HctUudqlmvAbzhhSWKOh/DqEgQ+WSz3IdZIk6gWTZAxtRi+d1atlKF+OXp
+	 7DHQq4DaDLT/YvVfz45+P3Em5xFOo3F2ueoeiWUD9VSayJbgp/Az8C5acEbFzDUWBl
+	 yAnoGd6wGi3vWnGDhneiBYPZTrEPESO+t2AV4QsMSIAatvXhIoYSU/cOqY9uLRKWdb
+	 TrGZKa8D4jayw==
+Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3aff917a861so594311fa.2
+        for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 09:37:46 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGfVnZAIv2IjrKC7jiRvve8nZ91mKb1fiFebjwVb5RYRWMWmRufLTFoH7LdX661rfgwI9cvp2gqEPnR7w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGdRuzu2or0oEety2cGn7cxx69AFudwe8m+auR6HmIrOQrXOQ8X
+	InINLM+/SGZzqis3XoGj3cEBUaoovppOtWzdFqcpK0/gHSYIYLsDuXxAoy71ZBTARxVvOzP8Jlq
+	yhaFCBieQBM4XGqNvIPQxkDBJPmh4UMs=
+X-Received: by 2002:a2e:a99b:0:b0:3b0:2810:8c63 with SMTP id
+ 38308e7fff4ca-3b0447fd125mr15219921fa.13.1796924265138; Thu, 10 Dec 2026
+ 09:37:45 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -61,61 +59,71 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 15:48:42 +0000
+References: <20261210152926.355111-1-pmazzini@gmail.com> <20261210152926.355111-4-pmazzini@gmail.com>
+In-Reply-To: <20261210152926.355111-4-pmazzini@gmail.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Fri, 11 Dec 2026 01:37:30 +0800
+X-Gmail-Original-Message-ID: <CAGb2v64f8h56SH2D5JrpdHiczDy1q4=CUW4cyNHeKVT3_P+zEA@mail.gmail.com>
+X-Gm-Features: Aa3M54qePlwOLV0hn080-CwwQ7yzzANRWqwwEDfrnHiW9jEfRpCfGByDq7ZaE3c
+Message-ID: <CAGb2v64f8h56SH2D5JrpdHiczDy1q4=CUW4cyNHeKVT3_P+zEA@mail.gmail.com>
+Subject: Re: [PATCH v5 3/3] arm64: dts: allwinner: a523: drop the PA GPIO interrupt
+To: SoC Team <soc@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, "Alastair D'Silva" <alastair@d-silva.org>, 
+	Andre Przywara <andre.przywara@arm.com>, Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-sunxi@lists.linux.dev, Pablo Mazzini <pmazzini@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] pinctrl: sunxi: sunxi_pinctrl_init_with_flags() ignores 11-IRQ
-  A523 DTB ABI
---
+Dear soc maintainers,
 
-commit ac9e08999eacbcbc44ba067d5d57f9657de5441e
-Author: Pablo Mazzini <pmazzini@gmail.com>
+On Thu, Dec 10, 2026 at 11:29=E2=80=AFPM Pablo Mazzini <pmazzini@gmail.com>=
+ wrote:
+>
+> The binding now lists one interrupt per implemented IRQ bank, and the
+> A523 has no PA IRQ bank. Drop its interrupt.
+>
+> Fixes: 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO inter=
+rupt")
+> Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+> Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
+> Reviewed-by: Andre Przywara <andre.przywara@arm.com>
 
-pinctrl: sunxi: dt: number the IRQ banks from the first one that has IRQs
+Could this patch go through the pinctrl tree together with the two other
+patches?
 
-This commit starts IRQ bank numbering at -1 in prepare_function_table() so
-SoCs without PortA number PB..PK as 0..9, updates a523_irq_bank_map[] and
-adds a733_irq_bank_map[] to map them to hardware banks 1..10, and applies
-irq_bank_map to the NCAT3 layout.
+This series is a DT ABI breaking change, so the three patches need to land
+in the same release. As we're close to the release, having this one go in
+through a different tree adds coordination delays, raising the risk that
+we actually release a broken DT.
 
-> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c b/drivers/pinctr=
-l/sunxi/pinctrl-sun55i-a523.c
-> index 001bd42afa3ef..9ebe0136d736e 100644
-> --- a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
-> +++ b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
-> @@ -17,7 +17,11 @@ static const u8 a523_nr_bank_pins[SUNXI_PINCTRL_MAX_BA=
-NKS] =3D
->  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
->  	{  0, 15, 17, 24, 16,  7, 15, 20, 17, 28, 24 };
-> =20
-> -static const unsigned int a523_irq_bank_map[] =3D { 0, 1, 2, 3, 4, 5, 6,=
- 7, 8, 9 };
-> +/*
-> + * The A523 does not implement PortA, but has IRQ registers for it, so
-> + * the map has to skip them.
-> + */
-> +static const unsigned int a523_irq_bank_map[] =3D { 1, 2, 3, 4, 5, 6, 7,=
- 8, 9, 10 };
+I have no other fixes for the current cycle.
 
-[Severity: High]
-Does this break A523 systems booted with an 11-interrupt DTB?
 
-Commit 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO
-interrupt") put the unimplemented PA interrupt at index 0 in Linux 7.2 and
-7.3 DTBs.  Because sunxi_pinctrl_init_with_flags() always fetches DT
-interrupts 0..9, pctl->irq[0..9] binds PA..PJ and never registers PK.
+Acked-by: Chen-Yu Tsai <wens@kernel.org>
 
-When a PB..PJ GPIO interrupt fires (such as PF6 card detect),
-sunxi_pinctrl_irq_handler() matches it off by one and clears the next port's
-status register via a523_irq_bank_map[bank], leaving the level-triggered
-GIC SPI asserted in an interrupt storm.
-
-Commit "arm64: dts: allwinner: a523: drop the PA GPIO interrupt" later drops
-index 0 in-tree, but shipped 11-interrupt DTBs stay broken, as do bisection
-and separate pinctrl/DTS merges or stable backports.  Detecting 11 DT
-interrupts on A523 and skipping index 0 would support both DTB layouts.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210152926.3551=
-11-1-pmazzini@gmail.com?part=3D1
+> ---
+>  arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
+>
+> diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/=
+boot/dts/allwinner/sun55i-a523.dtsi
+> index 85ef492ffeae..fc4d714a96ea 100644
+> --- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+> +++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+> @@ -129,8 +129,7 @@ gpu: gpu@1800000 {
+>                 pio: pinctrl@2000000 {
+>                         compatible =3D "allwinner,sun55i-a523-pinctrl";
+>                         reg =3D <0x2000000 0x800>;
+> -                       interrupts =3D <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH>,
+> -                                    <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
+> +                       interrupts =3D <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
+>                                      <GIC_SPI 71 IRQ_TYPE_LEVEL_HIGH>,
+>                                      <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>,
+>                                      <GIC_SPI 75 IRQ_TYPE_LEVEL_HIGH>,
+> --
+> 2.53.1
+>
