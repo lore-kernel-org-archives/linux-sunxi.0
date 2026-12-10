@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796928039;
-	b=M4O6vb2zwnIhkQ0hQbLm2X/tNoPoMd2bQne1hMsHIZ6IOG2+OS+UQ2tLH7GBmWVuc2Iz
-	 LpLmbqDL7GhN7ly8JYfSW3aSbBJYeTmmkr4XxgogFRzALOMmq2Pc218tofLlliK7Wz6rh
-	 5RBF0VFg/61xTuyqah/xuXvHZEF5+Hq4HlerxLiDtqf2ON0WkrPoVUVnk1ZHuY4aw0yyU
-	 uWIFnH2WB+Y+NqCAQErDVMcWUnnolSfWvLPwy12k/3/Gmhxj1WK1zlY15RB5aQ3i0UHR+
-	 NuQQ3zSoUquBafrgsG7yaOslAW73MVs2wK1uF6civhyJUXiHKWxWEiKIhUPG6fwTMoA==
+	t=1796928110;
+	b=YsLWeDvoxpLorf+RQ5qsjEvEiiEK68Kf76i1E/NE8v8u23qdllkfp/Tb3juJa9syMPw4
+	 ae5H3w0jNdL+EXI1+S0Pkb62tWcAKW2+whoZdkMo1BprGQP74Y25CsM3GIvQfCLVHdVNK
+	 92qrM0ueznxQvJytYkuWHX7gn1P5Nqqsg0k6CqaLey/crXesVyfPzTVVo0kV1wzuJy6Cx
+	 Bb4K71rv5W/0vw5U6x1/kvZi2VPslD71gc6bpr3KEWAQDyqk1cDYb7ui5HUHXa57yFsC9
+	 lizQj0Ai9xdUGVlXXo4SojBPnUx7U4RNdNejvjMheFC3xVzV8PbiKgwrCy7zELXlLyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796928039;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796928110;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=83b8iSZcp2nGxjGhe+tXFu0+X8RtZcoV3KyNQbQg5eo=;
-	b=IWADxRJKj1TveFxqyZqjpfnefJ0BI6BIoZh9vd+Lk9FwxwVTPPYae/iLY5QhPEC7wEVg
-	 b5XomNykjvWx3S51ZCqdm8AqbAWquo0elX4RwqEYH4Y/3SqFLXDni0tK71bQ4OY+Y9dNY
-	 GL+n2djYEgrFWysYUYl9oChR4ofbMVk8JDVourxESxO1DZT/UKQ3aMKXTZC+Zz7ZvTOQ6
-	 T9H5a6BFCWp+epuAWPbBf/I17hzx7wou2r6gZoOUza3+9z0qB1MgnJwlBtLnusisO+oxt
-	 8X9OTNTTIHjIKNu7iAPEKPt2hw5HQiC8iGfhxBM2ef8yDjUEhyRUSeTBWnVSHr2hTbw==
+	bh=fxD1QIJ18FqoU0MN5uFySo8CFhwso/RMPF0139yLirg=;
+	b=NfK/8nHdss4T/8fqV+d2PMhp0V9f/OhdkbMz//2KWbevvnMrijS1SZGBL+zD55XyHwUE
+	 lQmwOkYz7CcLRIUek7OUyelXLx2CELzeBPSamUNhKxwsc6fY/X/M8tviSzuxBm2h/8pZo
+	 x/D3zqXXYS7CbKd4j9YVCtYIdW1B3ZuD7B7KfvQOeUh9Iyqa8lmJGSEmCTHisRk+AYuzQ
+	 +AI7h+/5ot9GiARb04Nup/BT5ojzl68B9Lth78BnYO7lk5dkpWfMesZU7l6TwGI+ToE0d
+	 QIzufGXWaj3EXGvsBBe/H8LzgssbnqwJVx5YFRHczlcbNhQg3njG4eFGUpvILWES1KA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luW9ppJK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ij6nUbbW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA6C606A31D;
-	Thu, 10 Dec 2026 18:40:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E264F606A31D;
+	Thu, 10 Dec 2026 18:41:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=luW9ppJK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DB851F0092B;
-	Thu, 10 Dec 2026 18:40:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ij6nUbbW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 623A21F00A10;
+	Thu, 10 Dec 2026 18:41:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796928038;
-	bh=83b8iSZcp2nGxjGhe+tXFu0+X8RtZcoV3KyNQbQg5eo=;
+	s=k20260515; t=1796928109;
+	bh=fxD1QIJ18FqoU0MN5uFySo8CFhwso/RMPF0139yLirg=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=luW9ppJKR1LzcuBj3w+H6r01Sl0yN7fk38HWBcrvcEabeWCOrs+PGGQVVlipYFyTX
-	 95u3kR6TNGFPbkw4UuKIUorhoU1x4a/PiayBdfVfz5wI63eOHVTtuGG3hu/JUD+fqY
-	 M8Hn0cEQzkinQ0fcj0bwVMEt2Shm92BWpbajcPKg7R9QLoK6FGu1grnNIGiEGabJE0
-	 JjybK/ASzzzu6jO10PpVLWrm3f0VVq44B5Z1DC4RR75PDYSNWs36cqL09kPGF9btx5
-	 cvzPFHJtCuYQ2rPVZzTS+uhMhkOX0SAjH6tYyuv3afA0WKP6QturXjNznAVJwE9UzT
-	 zCppfNLH5ww7Q==
-Message-ID: <sashiko-outbox-261868@kernel.org>
+	b=ij6nUbbW5+TYoJFTgwI38iu1H/CIjbYgHVqza3bLp2LRbxkjJ7A4es0iIpU+CAZZw
+	 wxRnr5rb6NUKgKMq5jeVnYSjZSBsGU/UCrN2WrXCRf75AwdqggXjNi/Uhrukynjyqq
+	 i8kohJv4OdtXv5Z6unh5cadv0xqd1qPbZlfk7eEyYzIA4El03oT+2prKJWUV5QQEsV
+	 DeTw/Oh68p2XPJls45woQSAz32CwvaLEKzlu0ik54BIFyi6W88vAZ4doOwUE7H/TK9
+	 Udh6u15DFNkUPZRvgjXocvQOZprRP252E9VgHmeSBxmHAY22D/g8HmlMMGuePdO5/S
+	 KY3KZQRJsFXNA==
+Message-ID: <sashiko-outbox-261869@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND v5 3/3] arm64: dts: allwinner: a523: drop the PA
- GPIO interrupt
+Subject: Re: [PATCH RESEND v5 1/3] pinctrl: sunxi: dt: number the IRQ banks
+ from the first one that has IRQs
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Pablo Mazzini" <pmazzini@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261210182619.377618-4-pmazzini@gmail.com>
+Cc: linux-gpio@vger.kernel.org, linux-sunxi@lists.linux.dev
+In-Reply-To: <20261210182619.377618-2-pmazzini@gmail.com>
 References: <20261210182619.377618-1-pmazzini@gmail.com>
- <20261210182619.377618-4-pmazzini@gmail.com>
+ <20261210182619.377618-2-pmazzini@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
@@ -61,66 +61,69 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 18:40:38 +0000
+Date: Thu, 10 Dec 2026 18:41:49 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] arm64: dts: allwinner: a523: Fixes tag risks breaking stable
-  and bisect
+- [High] pinctrl: sunxi: sunxi_pinctrl_init_with_flags() breaks 11-IRQ
+  A523 DTB ABI
 --
 
-commit 98405192a18b1cedf0e2828079cc40d64833ffa0
+commit d0a4be81716dd73eac74db560880dc038c78fa9d
 Author: Pablo Mazzini <pmazzini@gmail.com>
 
-arm64: dts: allwinner: a523: drop the PA GPIO interrupt
+pinctrl: sunxi: dt: number the IRQ banks from the first one that has IRQs
 
-This commit removes the PA GPIO interrupt (GIC_SPI 67) from the A523
-pinctrl node so the interrupts property lists only the 10 implemented IRQ
-banks.
+This commit changes prepare_function_table() to start counting IRQ banks
+from the first bank that supports interrupts, updates the A523 and A733
+IRQ bank maps accordingly, and applies irq_bank_map in
+sunxi_irq_base_reg() for the NCAT3 layout.
 
-> Fixes: 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO inter=
-rupt")
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c b/drivers/pinctr=
+l/sunxi/pinctrl-sun55i-a523.c
+> index 001bd42afa3ef..9ebe0136d736e 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c
+> @@ -17,7 +17,11 @@ static const u8 a523_nr_bank_pins[SUNXI_PINCTRL_MAX_BA=
+NKS] =3D
+>  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
+>  	{  0, 15, 17, 24, 16,  7, 15, 20, 17, 28, 24 };
+> =20
+> -static const unsigned int a523_irq_bank_map[] =3D { 0, 1, 2, 3, 4, 5, 6,=
+ 7, 8, 9 };
+> +/*
+> + * The A523 does not implement PortA, but has IRQ registers for it, so
+> + * the map has to skip them.
+> + */
+> +static const unsigned int a523_irq_bank_map[] =3D { 1, 2, 3, 4, 5, 6, 7,=
+ 8, 9, 10 };
+> =20
+>  static const u8 a523_irq_bank_muxes[SUNXI_PINCTRL_MAX_BANKS] =3D
+>  /*	  PA  PB  PC  PD  PE  PF  PG  PH  PI  PJ  PK */
 
-[ ... ]
+[Severity: High]
+Does shifting a523_irq_bank_map[] to { 1..10 } break compatibility with
+existing 11-interrupt A523 DTBs?
 
-> diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/=
-boot/dts/allwinner/sun55i-a523.dtsi
-> index 85ef492ffeae7..fc4d714a96eaa 100644
-> --- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-> +++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-> @@ -129,8 +129,7 @@ gpu: gpu@1800000 {
->  		pio: pinctrl@2000000 {
->  			compatible =3D "allwinner,sun55i-a523-pinctrl";
->  			reg =3D <0x2000000 0x800>;
-> -			interrupts =3D <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH>,
-> -				     <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
-> +			interrupts =3D <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
->  				     <GIC_SPI 71 IRQ_TYPE_LEVEL_HIGH>,
->  				     <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>,
->  				     <GIC_SPI 75 IRQ_TYPE_LEVEL_HIGH>,
+Commit 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO
+interrupt") put Port A at index 0 of pio's interrupts property, with
+PB..PJ at 1..9 and PK at 10.  Because sunxi_pinctrl_init_with_flags()
+still fetches indices 0..9, pctl->irq[0..9] binds PA..PJ and skips PK.
 
-[Severity: Medium]
-Can carrying Fixes: 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing
-GPIO interrupt") on this standalone DTS change break stable trees?
+When a PB..PJ interrupt fires (such as PF6 card detect),
+sunxi_pinctrl_irq_handler() matches it at bank =3D hw_bank and reads
+a523_irq_bank_map[bank] (the next port's status register), leaving the
+level-triggered GIC SPI unacknowledged and causing an interrupt storm.
 
-This revert applies cleanly on its own to Linux 7.2.y and 7.3.y, while its
-required driver change in commit "pinctrl: sunxi: dt: number the IRQ banks
-from the first one that has IRQs" also touches v7.4-only A733 code
-(pinctrl-sun60i-a733.c and SUNXI_PINCTRL_NCAT3_REG_LAYOUT) and will not.
+Commit "arm64: dts: allwinner: a523: drop the PA GPIO interrupt" later
+reverts sun55i-a523.dtsi to 10 interrupts, but shipped 7.2 and 7.3 DTBs
+stay broken, and in-tree boards regress across git bisect or if this
+driver fix is merged or backported without the DTS patch.
 
-Without the A523 driver fix, GPIO IRQ banks PB through PJ shift off by one,
-breaking SD card detect (PF6) and leaving level-triggered chained GPIO IRQs
-unacknowledged in sunxi_pinctrl_irq_handler() in an interrupt storm.
-
-Also, git bisect landing on commit "pinctrl: sunxi: dt: number the IRQ
-banks from the first one that has IRQs" or commit "dt-bindings: pinctrl:
-sun55i-a523: one interrupt per implemented bank" leaves the driver
-expecting 10 interrupts while sun55i-a523.dtsi still lists 11.
-
-Splitting the A523 driver fix from the A733 changes (or dropping the Fixes
-tag) would avoid the stable backport hazard, and handling both 10- and
-11-interrupt DTBs in the driver would preserve bisection.
+Detecting 11 DT interrupts on A523 and offsetting the DT interrupt (and
+input-debounce) index by 1 would keep both 10-interrupt and 11-interrupt
+DTBs working.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210182619.3776=
-18-1-pmazzini@gmail.com?part=3D3
+18-1-pmazzini@gmail.com?part=3D1
