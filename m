@@ -1,61 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912505;
-	b=GkKzQkcgwG21gEbnDXJ/4zBZ5IXPbBdUyHL3DMqA0+fUClLTl3vB4JVoKbZP29bbyov6
-	 tjVOVkfEQfR2uQbpqC59/rFSjMrOZ4lfRraoQCQFAt1s0+SvUEdiSwohbBp8CRl3RjBbB
-	 wF20Mg+R/65S7TH0HOgqCXh2sImfMGrp/KjhNfDz4yPeyWva41vy2HqgwhIRBuLd4jsS7
-	 xUv+sakMeYkSbemfTim6sAHNIrprIgte64DccSetIFk12FuHm2YhzrnW4QaqkXpJY/c+L
-	 rDhYrYXQPoFEYWIHLYqVs9op6xIHfWyiGDbGyXVX/kN/n0A9a2G9E5p1H4nlN1+eBZg==
+	t=1796912898;
+	b=yEAJeF8DuyKxzQa7TrfCvsccbgVhfuXdtSeySY+6ub1qouhXB6p0sRZImC6/roWglK7w
+	 WhZvjEYNGYyrF8Nc2yTwThAegfJ06qxiqAqlaGzFOBBVPGxHK1zw0mgRLUAXfOP1LL/QL
+	 T19zz4dtGQX0WLfKigynVpuUlfMR62FDe8szYGReHA4c/7zNR3+0oVBlCd4Ex/gcqr5VI
+	 jQEQjhWAapg+uPbI57aDvjxxzqc6beDODmVeJjJ5KMQuVmcyNXyKTFHJ9h3ltRntE6FKa
+	 iwIXOQ+bdJ4dQ9l3Yesf87/SzYuxyaAN7jPJ7Kiw+phbNVfaVsGhzpsere1wUlsjyBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912505;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Dpkwjk+PzU8HXlj3It9cOMu8mH1ZS7pfwOKKKLAwXSI=;
-	b=wlJF220h+UqD86bxlt7wbsTF6ZpxTFOdP1QpbY3376nnaVuIionLoLmJwlicLkI+OHUN
-	 ZFa5ENnLrEi9CRz6ERjp+GaJrLBP4DZ8SiLgQFo+OJjOnSg9RynDy1fqAL3/UrYSYAGo+
-	 +cJRuHHAC7OZavah5YweKuOOWGkA7C4cSPLMuMiyToxvHjMVwaAWtIHbrIMM1D2YNN4v0
-	 ZkhDh/Ppi9O7POvY5OEKOrIveFCO7MRM9QyJJEjfSWP1JRUpTT8kABHNzcs5Gg5nSnKRJ
-	 ELTWrLbdHFGwq5a0opG2Uioietyywvd9lySh9Y1FeL7eR/qxPH7L/cRO1MTr5beJ1bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796912898;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=tJN/htR5sHcEkkb8nvywciemi7D79IuyQh3JKIMOZ4o=;
+	b=It2kNKQjNNAvn8c8/MDd5xMXjZrvkuZkbI84pTt436GOKDuONlntcNVLAtHi3sc6cONd
+	 E6XUTXA6JHN00aeGT7SaFc36CCg4kLNQMygfBWPEV0lTRhxFTYmMmB2kIA6WS60s6tAgU
+	 xK0+HIkTOY9YG0t2m/JkQ1bwrYzlmx4aw6pOnk+whXDqWTttb+aGqBevmTjWgpdHFAgaR
+	 YKbnfD+LB59Bwb+Vj6EyoRZ+Gj1OO2XLXKjp6gaceemU7Bb68TfOhT17FTMKiRL3ul3xe
+	 JJSjc1uik3/ZXhmUHUJ0McSaUwNL6cRdnrR+xv6YdxgzHkwo1EQg+ODRAx9fJkGfiYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRE3Jjpv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OtEo6WaB;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E88B606A6B4;
-	Thu, 10 Dec 2026 14:21:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDC5606A31A
+	for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 14:28:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FDC5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XRE3Jjpv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B11121F00936;
-	Thu, 10 Dec 2026 14:21:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912505;
-	bh=Dpkwjk+PzU8HXlj3It9cOMu8mH1ZS7pfwOKKKLAwXSI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=XRE3JjpvdYGvPfmKbGHWBSWDzxnSPSKDrnjddWVbOUTeN80HIl4nZrQsSh1FaJeHf
-	 2NxFlHJ7wRG6TL6n0CeSIIxPzv8jmlWnysp2W+MC8qqdvtRvyOsNS2dUMnUmjDuQoF
-	 eqUNJoHSYeJaLI82EQqOHyfifvk03SmzdF+z4rF9EZscF+9/VrCgadKjHD05+Erg7G
-	 i4w9yr6RPq3H2LHl09NdUsH2nh3oXD9nLmZ8oKVPRXPxTM4bqinoTUKwFGzFBZcTM5
-	 TMz3A46ufjVnSWn8aPVCwMUoyTw8pWEdYArw4MTujgrH4baR6Sv+JfeUcuD1Cyrzgw
-	 uD9vbIXkFLE0Q==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OtEo6WaB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=tJ
+	N/htR5sHcEkkb8nvywciemi7D79IuyQh3JKIMOZ4o=; b=OtEo6WaB2Gr8nR9VId
+	qZExb6GfP7FGcThKNe5dveZpVxXgwGyE/wWCHPJ9D8ZCGfYoNNoa5LFETBspf39w
+	zajV2P6t0xXCSwx2ybv4zOxf4bDqEDY2+fx5ZuoPH1umJQvHlIBlcHurgYqAPcqF
+	yixQd/ouQwJqCOvrnCPk70/dI=
+Received: from SYPC (unknown [])
+	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3V3HYthpr18b5Nw--.19848S2;
+	Thu, 10 Dec 2026 22:27:37 +0800 (CST)
+From: Yang Siyuan <hsyysy@163.com>
+To: Andre Przywara <andre.przywara@arm.com>,
+	Linus Walleij <linusw@kernel.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
 	Samuel Holland <samuel@sholland.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-kernel@vger.kernel.org,
+	linux-gpio@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev
-Cc: stable@vger.kernel.org
-Subject: [PATCH v2 7/9] mailbox: sun6i-msgbox: Synchronise IRQ during channel shutdown
-Date: Thu, 10 Dec 2026 14:20:29 +0000
-Message-ID: <20261210142101.2525555-8-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210142101.2525555-1-lee@kernel.org>
-References: <20261210142101.2525555-1-lee@kernel.org>
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] pinctrl: sunxi: request the per-bank supply optionally
+Date: Thu, 10 Dec 2026 22:26:57 +0800
+Message-ID: <20261210142657.1084409-1-hsyysy@163.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <fe139625-2482-49d4-870a-71ae80ad491d@arm.com>
+References: <fe139625-2482-49d4-870a-71ae80ad491d@arm.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -66,48 +69,85 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3V3HYthpr18b5Nw--.19848S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJFy5Kr45GrW3trWrCw1kuFg_yoW5tFykpF
+	ZIgrnakr1kAFWxJanYkw43ta4ruwn7JFW8AryFgrW5Cr45WF1xGr4DKr15uF97Gw1kJw1j
+	yrW5Wa4fJFs0v3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRwmRUUUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7hlFeWsattlAhwAA3S
 
-sun6i_msgbox_shutdown() disables the channel receive interrupt and
-immediately flushes the receive FIFO and returns to mbox_free_channel()
-without waiting for an already-executing sun6i_msgbox_irq() on another
-CPU.  Both contexts can concurrently read MSG_DATA_REG(n) and underflow
-the FIFO, and the ISR can invoke mbox_chan_received_data() after the
-client is torn down.
+Hi Andre,
 
-Read back LOCAL_IRQ_EN_REG to flush the posted write and call
-synchronize_irq(mbox->irq) after disabling the channel receive
-interrupt and before flushing the FIFO.
+thanks for the review, and no worries about the delay.
 
-Fixes: 25831c44b0b7 ("mailbox: sun6i-msgbox: Add a new mailbox driver")
-Closes: https://sashiko.dev/#/bug/linux-bdac10dc-aab3-41b2-a13a-eb012e1fd2f9
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+On Thu, Dec 10, 2026 at 02:54:47PM +0100, Andre Przywara wrote:
+> And this in intended: every pin group should have its supply specified. 
+> Missing this was apparently not too critical in previous SoCs, but in 
+> newer SoC we hit issues with the voltage withstand mode being programmed 
+> incorrectly, leading to broken functionality. For instance on A523 
+> boards having the supply for PortC or not makes the difference between 
+> the eMMC working or not, same with some board's Ethernet.
+>
+> So I don't think it's a good idea to just drop the warning: yes, we get 
+> warnings, but this gives an incentive to people to provide the right 
+> supply regulator.
 
-v1 => v2:
- - Read back LOCAL_IRQ_EN_REG after masking interrupts to flush the posted
-   MMIO write before calling synchronize_irq()
- - Drop Chen-Yu Tsai's v1 Reviewed-by tag following the code change
- drivers/mailbox/sun6i-msgbox.c | 4 ++++
- 1 file changed, 4 insertions(+)
+Agreed, I underweighted that when sending v4.
 
-diff --git a/drivers/mailbox/sun6i-msgbox.c b/drivers/mailbox/sun6i-msgbox.c
-index 4c5669035420..3d88b779d59f 100644
---- a/drivers/mailbox/sun6i-msgbox.c
-+++ b/drivers/mailbox/sun6i-msgbox.c
-@@ -146,8 +146,12 @@ static void sun6i_msgbox_shutdown(struct mbox_chan *chan)
- 		spin_lock(&mbox->lock);
- 		writel(readl(mbox->regs + LOCAL_IRQ_EN_REG) & ~RX_IRQ(n),
- 		       mbox->regs + LOCAL_IRQ_EN_REG);
-+		readl(mbox->regs + LOCAL_IRQ_EN_REG);
- 		spin_unlock(&mbox->lock);
- 
-+		/* Wait for any in-flight ISR to finish before flushing. */
-+		synchronize_irq(mbox->irq);
-+
- 		/* Attempt to flush the FIFO until the IRQ is cleared. */
- 		do {
- 			while (sun6i_msgbox_peek_data(chan))
--- 
-2.56.1.987.g2ec0ab4260-goog
+One clarification: the patch does not change the IO-bias behaviour.  With
+regulator_get() and no supply the core hands out a dummy regulator, and
+sunxi_pinctrl_set_io_bias_cfg() already bails out when
+regulator_get_voltage() returns 0 ("Might be dummy regulator with no
+voltage set").  So a missing supply never programmed the voltage
+withstand mode; v4 only removed the warning.  On A523 that does hide a
+real board bug, which is your point.
+
+> PortL is indeed the only problematic one: since that typically drives 
+> the PMIC, and the PMIC provides the voltage, this provides a circular 
+> dependency. We have this in the comments of most DTs.
+
+Right.  I tested this on an RG35XX-SP (H700, 7.3.1):
+
+- vcc-pl-supply = <&reg_cldo3> (the PMIC's 3.3V vcc-io rail): the board
+  does not boot; it deadlocks exactly as the comments in the H6/A64 DTs
+  describe.
+- a dummy fixed 3.3V regulator: boots fine, the warning is gone, and
+  regulator_summary shows 7022000.pinctrl-vcc-pl as a consumer.
+
+So your dummy-regulator suggestion works on this hardware.  Note that the
+H616/H700 R_PIO has no io_bias_cfg_variant at all, so there the supply is
+only used to enable the rail, not to program a voltage.
+
+> So if this somewhat unavoidable message bothers you, can't you simply 
+> provide a dummy fixed regulator with the right voltage, to silence that 
+> message? And document the reason with a comment in the DT? Should we 
+> indeed do this for all boards' DTs?
+
+I see two workable options:
+
+1. Drop v4 and add a fixed vcc-pl regulator to the H616/H700 DTs (SoC
+   dtsi or per board), as you suggest.  This keeps the warning everywhere
+   else, at the cost of a dummy regulator in DT.
+2. Keep the driver change, but only use the optional lookup for
+   controllers without io_bias_cfg_variant (H616/H700 R_PIO), and keep
+   regulator_get() for the rest, so A523/A64 etc. keep the warning.  This
+   needs no DT changes and cannot deadlock.
+
+I am fine with either; which would you and Linus prefer?
+
+> P.S. I just test-booted my OrangePi Zero3 with vcc-pl-supply pointing to 
+> ALDO1, and it worked without complaints, actually, though I don't 
+> understand why. Have you tried supplying a vcc-pl-supply from the PMIC? 
+> Does it really fail probing both the pinctrl and PMIC then, effectively 
+> breaking the system?
+
+Our June attempt on RG35XX used ALDO1 (also a PMIC rail) and failed with
+pinctrl "Error applying setting" followed by MMC probe failures.  That
+ALDO1 node is marked "1.8v - unused" and has no voltage constraints, so
+part of that may have been the missing constraints, but ALDO1 is also
+behind the same PMIC/I2C dependency.  Your Zero3 result suggests the
+ordering can work there; on H700 the CLDO3 test above deadlocks.
+
+Thanks,
+Yang
 
