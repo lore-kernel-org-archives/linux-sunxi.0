@@ -1,104 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916597;
-	b=CjgY4uTNKwH8LyPmEIMF0uLWWGlE9JklpSmcPdqp7fpBnPI0+zF5KxyRsGbQx7X8TOiT
-	 /uOVuM3TP14S3JVPrVtSzZU/d/A7evevOxdMT3ollaWtcpPBboURFDsHim0MF9AFC7pzY
-	 KOdiPk8fOn3DDoCbUiA1oFkOvAKEypLZ2EEx94V4JkjO+4u7IYd2hQzFyRoNmZ8OhaU4q
-	 JCMdW1nmKU6fvnDp89mXowens/msQjn/83kQdilW5Y8/Bc0N4RG8arZ8k/6fROMBo7gPj
-	 cNFsC/fR+Gh55Cr6R0nWxq/l8KZTWA3U3bdf2qMY6a5ObPMaUisGSHFKhOJUrjei6RQ==
+	t=1796917473;
+	b=xKDBsJnECki6wl6E3JqmeyuF1RarOvF2xYSasrilQlKOifBS4nL3/3+KUH9kpyd47bTb
+	 RZbGVLVelzjgj/Ew2F8RX6P8vr9QrTynBN2B9+lWEUa1sCd0W6EHT0l2wVVincWzR77nA
+	 9gxAMv82TcmUh1PIMrcPdtRto+hXZxLQMV2hxMYgqnyNef+V4+pPVoOKBfl9DOF1C2D4D
+	 yUHSJtC5bRBrV9ax1k230jA0Ikad920bw5X3r4ZRitWkBRagfVBX/RGelfU0iCDDZJCmb
+	 LUU3Vw2Yhd3zoc1aZ04NQc6EpiXH9gbTCTW9IApVN+gIQAL4KOCl11U5c4iiTOI0dMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916597;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=w3RH2Dl7djaxYT1LxLXrHfbCiMctAOFemhy7XXd4/CA=;
-	b=k8+tXR0RVbs9edCQ5ZuwOePcdQHlZldoZTTiVzFxMpoXtHJBHCJnbAL9JcLS9spMYW1L
-	 d6dc+jnX02Hk3loA7O/wHdoOz+82qgoorT6e57GVijryveEkZjzHqEenWyvX/2AMwxNFr
-	 8DFR540yPdVhLbpsZGsIZ9802ZqDjGSnvsEsDtH9So6+6dap/q90yd8r+bTgIrQMTNB4U
-	 6Qx6g6eVMqLHUKZFuk5jE4amR94omyMpi6ldD7aZHHyrCmDKE8AZ5kxu/dJJ9GY0gOzIA
-	 S9FfvttVd/kqNRLj3oH19JJ0j86AaOBaBnCgOD7Yr6EdQBPUtv/Uw4JhW6VKfvdT7QQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796917473;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=Nacs7ZZQKaws9Yf+YPSOTOlaqKy5Z0sD2PMKo6L8gzc=;
+	b=Jw6caKyG6JSkfOE6qHDrm/kl9cwgbuVLhxB6JAQWxb97Dmif3ZtkSjIfzcccxz6BH3jj
+	 JG6DO9OQQ1izGpRCRZOOd8Muotu6pBOdif39Kmoo9IKv13l455k3aQv+i1zNKxl4vbiho
+	 kkZfeWuZ+yIYtV1y3pF2J98Vs6rvc/8Qd1kQxbDNMzBKHoPFXlgo2sV5A2K0i1cwTYlib
+	 cAeI8NycNdBCACDKDKSqwYZjucXXQctEHYhbv2zy/2JKgaCNpTNJCxtQZgLiAeutkxHXz
+	 xUUc2Ou9TQluTFS3PKHLjGIzdEwP4T5d1WgFE6wgVupT6h9AqyACuCK98Cmu/qDwGlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="phdwp2/c";
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTzebf5r;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ADB9606A327
-	for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 15:29:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8ADB9606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2639F606A31A;
+	Thu, 10 Dec 2026 15:44:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=phdwp2/c
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so17861935e9.0
-        for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 07:29:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796916595; x=1797521395; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=w3RH2Dl7djaxYT1LxLXrHfbCiMctAOFemhy7XXd4/CA=;
-        b=phdwp2/cKNXQ/TY4Zyemk7ZGosyXX4Pap3+jwZHlzsjRFiyzMDtFPpDQByF3gdlsWM
-         yo1n0hfTmZjYL3hzEOMmxykRSEx72mPxWTfRvSrDllkwCuLKfi7hsfbCjhWkBXYoQbYK
-         4DN9zrdUrge23cEdBlujQVx1bMSlZ4veaCuqaHG7WLvEHdp2vC/Ss3GQiUH1nfLT6eam
-         hZ67BYoEIdWlXcg25CVF9a33OrUSwRKJMpkBMTHh+nheHYl+PdKd6/qInXXthlq7hPKx
-         WlqpGmKhad4aqKdIuStJ9NlH+mIe/mg9EhqZh6igLp+SpssVKKKwmJV9be/KuCyLSrKJ
-         xBzQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796916595; x=1797521395;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=w3RH2Dl7djaxYT1LxLXrHfbCiMctAOFemhy7XXd4/CA=;
-        b=XE8ARBixtXmH6CfRiTe0I52ZHWrLn6qkkVExmn5QnhbzVTnTrnLzyYvUJOQlY5Iob3
-         26dnoHEDNw+mnTxBnkgFHvVBgxHzxVqOqpJW4SD47nhlANvIWe6JOSTtgib9pHIMEv+w
-         ohEAZw+IgnkSqkONRtUuIswCiNhm7UEqej+9kOJccjQeCYaVvu0EKj47MjzcAurSrWMU
-         0D8eVBvGHrrzcF5y111JCLSg4mf2gY6RzIizsf8oDDrL7F+jD9SGCrqEa3D9EhGpkrlU
-         q4/A2rXOklRZMFcAiFqmFethQgywGHhWQWEdpuKL4a/99TwqbpimDPy9LsQ33d6AlNCG
-         xZGA==
-X-Forwarded-Encrypted: i=1; AL+hErFwXNNG7YHY4S4IV0nIYPaecVJvWRs/xQ0IUS78Ox0XiX9IFPbfVmob0Yh9cQP2Cp9wQJAFhrJFHgRK/g==@lists.linux.dev
-X-Gm-Message-State: APuU4Z87tdkPXBkcwH4wBpCKxgyKjqkYUevyoYgoUDY2+o9pmYrnPhDt
-	ddcoiopJMmO9mqwFXS0TLPAtDI75hTxSh90lwXE0vR0QOpOA/8bRGO5S
-X-Gm-Gg: AZFdTZedLDofbtUFYRo63dFQTWX1ANA2PrI8pG35muTvDeQBvvuu5k8PeCOvoH+XMwH
-	hcwtuOWn8KdFSq2AhIRTPSOeKONRC5IAJzdzUU87ZOc2X1pE/UQnNeoK2GyrfEFVBvM7ub/tJpU
-	u8s2jYv0/rGtcoqqOGhSn6vWLVNJWNAS8fMLjlViWvMsbjBk6oase4tN+fEBJg8mNN6UY7VAdTa
-	UZsmsek5zzXqjqxACVzH6bMejUpxxojfCVslSZhmDO19L5AvY+b3a8klfYSZ/Q0TFRcqakDtRDM
-	plLpfcmqqJR1Cd/H6OwbDIXU3tomaFtW0DS1TR0o/qAxSxmLnaRTcPwZdlYNcN+xoGIy82nuTmh
-	F/QXye2VveR3NL+sQcxpD8vwI8nKwmujRHZ5Guc8k/J+WwDrquqTx6/dyjzfs6ijHHR1bppqIJ0
-	4d/7GJynV5xNkqCLKOxaAS6vNWnH7QtLNG4UDvT0DKlDnfDl0nuSc6a6HkVSYSjPIkVu9K8LgUH
-	lQIPG5OFV/Z9QND+JY8G2K5PypzI2R5G/NZG29EaIvbidJH0T2oNL9aFegJULC+ndTQf+W3AZMG
-	eln4hqsywUdFH++/xWZyHnm+5SzGGd1NoTeokEKHDAvgF4l2TXFP1A==
-X-Received: by 2002:a05:600c:524f:b0:4bb:a5f1:fb56 with SMTP id 5b1f17b1804b1-4bc0ed53394mr120446075e9.26.1796916594904;
-        Thu, 10 Dec 2026 07:29:54 -0800 (PST)
-Received: from debian.tfbnw.net ([2620:10d:c092:400::5:7cd8])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1aadb107sm53997405e9.3.2026.12.10.07.29.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 07:29:54 -0800 (PST)
-From: Pablo Mazzini <pmazzini@gmail.com>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Pablo Mazzini <pmazzini@gmail.com>,
-	Alastair D'Silva <alastair@d-silva.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Norman Herms <dockseed@proton.me>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-sunxi@lists.linux.dev
-Subject: [PATCH v5 3/3] arm64: dts: allwinner: a523: drop the PA GPIO interrupt
-Date: Thu, 10 Dec 2026 15:29:26 +0000
-Message-ID: <20261210152926.355111-4-pmazzini@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261210152926.355111-1-pmazzini@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LTzebf5r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C1D1F1F00A06;
+	Thu, 10 Dec 2026 15:44:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796917473;
+	bh=Nacs7ZZQKaws9Yf+YPSOTOlaqKy5Z0sD2PMKo6L8gzc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=LTzebf5rgNlLo4rVLKjfBXMjxEfjrcA9EMfhKATpuOABzA4QDIQwMjGBUQykyhan8
+	 FEWQQ3k9BYajAuJSXQpvllK5N1BeX+RiksiBeV9xtx82JJy707QuDJ/d1GWG21afwI
+	 E7yCkEkaNQ8dCnZhIR+HyYwTPexrpykEP/lSGWME7M9zC0EhraAw6Valf6+9/U2ECj
+	 5cLybXIxeGxxB7on8LYlgbLvYd3GXjq87xCWhLlaaoAlYe4ItUf7Ts6nHvt7bMcMNJ
+	 RsiB64hIpICF/Rs4rWitw2MU+oarTTpGVlpAEJSuABuJF6xLHzYxAnwx2ABdjv2/80
+	 b5XhPQ+JL/ZuA==
+Message-ID: <sashiko-outbox-261491@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 3/3] arm64: dts: allwinner: a523: drop the PA GPIO
+ interrupt
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Pablo Mazzini" <pmazzini@gmail.com>
+Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261210152926.355111-4-pmazzini@gmail.com>
 References: <20261210152926.355111-1-pmazzini@gmail.com>
+ <20261210152926.355111-4-pmazzini@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -108,33 +61,84 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 10 Dec 2026 15:44:32 +0000
 
-The binding now lists one interrupt per implemented IRQ bank, and the
-A523 has no PA IRQ bank. Drop its interrupt.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] arm64: dts: allwinner: a523: DT ABI break shifts GPIO IRQs off
+  by one
+- [Medium] arm64: dts: allwinner: a523: Fixes tag risks breaking stable
+  and bisect
+--
 
-Fixes: 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO interrupt")
-Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
-Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
-Reviewed-by: Andre Przywara <andre.przywara@arm.com>
----
- arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+commit e0d75a67b7d424531cf80e6eea2118e1e19fe1e7
+Author: Pablo Mazzini <pmazzini@gmail.com>
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-index 85ef492ffeae..fc4d714a96ea 100644
---- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-@@ -129,8 +129,7 @@ gpu: gpu@1800000 {
- 		pio: pinctrl@2000000 {
- 			compatible = "allwinner,sun55i-a523-pinctrl";
- 			reg = <0x2000000 0x800>;
--			interrupts = <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH>,
--				     <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
-+			interrupts = <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 71 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>,
- 				     <GIC_SPI 75 IRQ_TYPE_LEVEL_HIGH>,
--- 
-2.53.1
+arm64: dts: allwinner: a523: drop the PA GPIO interrupt
 
+This commit removes the GIC_SPI 67 interrupt entry from the pio pinctrl
+node in the Allwinner A523 devicetree, leaving 10 interrupts for the
+implemented GPIO IRQ banks.
+
+> Fixes: 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO inter=
+rupt")
+
+[Severity: Medium]
+Could this Fixes: tag cause stable trees to silently regress A523 GPIO
+interrupts?
+
+This two-line revert applies cleanly on its own to v7.2.y and v7.3.y
+stable trees carrying 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add
+missing GPIO interrupt").
+
+However, it depends in lockstep on commit "pinctrl: sunxi: dt: number
+the IRQ banks from the first one that has IRQs".  That patch also
+modifies pinctrl-sun60i-a733.c and SUNXI_PINCTRL_NCAT3_REG_LAYOUT, which
+do not exist before v7.4, so it fails to apply cleanly to stable.
+
+If stable picks up this DTS revert alone, A523 GPIO interrupts shift off
+by one and trigger level-triggered interrupt storms.  The same lockstep
+dependency also breaks git bisect between the driver and DTS patches, or
+out-of-order pinctrl and sunxi DT merges.
+
+> diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/=
+boot/dts/allwinner/sun55i-a523.dtsi
+> index 85ef492ffeae7..fc4d714a96eaa 100644
+> --- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+> +++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+> @@ -129,8 +129,7 @@ gpu: gpu@1800000 {
+>  		pio: pinctrl@2000000 {
+>  			compatible =3D "allwinner,sun55i-a523-pinctrl";
+>  			reg =3D <0x2000000 0x800>;
+> -			interrupts =3D <GIC_SPI 67 IRQ_TYPE_LEVEL_HIGH>,
+> -				     <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
+> +			interrupts =3D <GIC_SPI 69 IRQ_TYPE_LEVEL_HIGH>,
+>  				     <GIC_SPI 71 IRQ_TYPE_LEVEL_HIGH>,
+>  				     <GIC_SPI 73 IRQ_TYPE_LEVEL_HIGH>,
+>  				     <GIC_SPI 75 IRQ_TYPE_LEVEL_HIGH>,
+
+[Severity: High]
+Does dropping GIC_SPI 67 break DT ABI compatibility with existing Linux
+7.2 and 7.3 DTBs and kernels?
+
+Commit 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO
+interrupt") shipped 11 interrupts under allwinner,sun55i-a523-pinctrl.
+sunxi_pinctrl_init_with_flags() reads platform_get_irq(pdev, i) for 0..9
+without checking platform_irq_count(pdev).
+
+Booting a new kernel with an 11-interrupt DTB shifts PB..PJ off by one,
+drops PK, and misaligns input-debounce in sunxi_pinctrl_setup_debounce().
+
+When PF6 (MMC0 card detect) asserts GIC_SPI 77,
+sunxi_pinctrl_irq_handler() reads PG's status register instead of PF's,
+leaving the level-triggered SPI in an interrupt storm.  Booting a 7.2 or
+7.3 kernel with this 10-interrupt DTB shifts banks the other way.
+
+Could the driver check platform_irq_count(pdev) for
+allwinner,sun55i-a523-pinctrl (as sun50i_h5_pinctrl_probe() does in
+drivers/pinctrl/sunxi/pinctrl-sun50i-h5.c) and offset the interrupt and
+input-debounce lookups by one when 11 entries are present?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210152926.3551=
+11-1-pmazzini@gmail.com?part=3D3
