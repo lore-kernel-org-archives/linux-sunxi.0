@@ -1,48 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796909031;
-	b=HNO4gZxU7FZKyqYfu2zbD8ADRYLxST9e4qBWnhQOzcbVOWuInucoclV2wZQlF/Rfy0mU
-	 929btiS4+COv5884QQIVRplL7cgeh7lQJpRe3G2LYFPUZLB99gxwCVsORW0m177l0HRGR
-	 LmtMF4je82+CZ4OZr35Io0kQ5M/nyzEru1mMccbCzCWR7zNNW8HYb3LLMgV8+7czekc9n
-	 Vd2WzRXw9ApDfSoa7rxKtFZnpgr/qohKEZSmfVTvVZaV8gBH0EXv74xdJmy0KM5+cki2z
-	 yuTqPm0CwSY9IpwzkyPnG1YSCRQvp6oPfUVtpcrFyv5SsAYjEzI9wml0cEOCggl1JNQ==
+	b=bNMpN9N2xXaLbzx78XE6vawwnMkAIAS5PjGVsiOZ2SGPYODqKDmFGUjjjjlL2LgU35o3
+	 7GRYIjsjUB7IUeWl50pAvfxwHcq6brTy2QnTwlMlcaey6N/0WfKbG5t9vjv+jm+COfBox
+	 BLuBR4UCo84ol4jJ1Nes8vdiTXX7QaPUKeIqIhdLpvVi5KuelPsjhS9I4ftEkequpaEF2
+	 hbp8DaK+jZHBUq429RXuXZ6s8zKWGUVcJAHAtXLiawX24pHnRi8YsFXl86OfOL7fTHdLZ
+	 Zp6WT3Gm13hqOlVm2Gc98JwMTBrGelAfVPoknLRNiQwS7/nfLMZh2BeVJDK7A5Y+6Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796909031;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=2XiawxssXXv44CNWTaqQT2qKQdjrgp5aUYtmWBVrWtk=;
-	b=0onOqPbbGHd8ydaG73S+TWyILJ8ol9jFq/gD1SnaJUIF2fXBA4REhp7cWXhOHSQrtvT1
-	 uQq0S5iV654v0wpdZGYBEJbUb26vQ/XOKH3XTu2I460lkhAbsJqxyOlrAXt8KGEvK+3Ul
-	 EgKc5GXXK6V6ht8ZQvhctV5wvCJb+Q5x6aZjjRArE98t1vPZ5163wxPLWs2fIDhL72Qjn
-	 9qQg91VdSoAxBrN8CRDs2yHKTg1CLKEocdIB7lMkgp1aPxkFZKMA65XvNK4nSBV39q/hT
-	 YEGJDOeieNBFodC87b1exwg+JIgRAnFAlgkk1WIa5sWBGBQQ82hjqsMY0UP3FadQrhQ==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=iIGCznXhTjwwAbtISLd9zxt6KkpRGg6tsCKG2gaFg90=;
+	b=eTKvnIc6JDklPCEB97ZWXSnb2orDQENTtlFQmfpfI4/RzQPHmp+r4J2InPeAPDsfh/iu
+	 yszhXqP1sSgfeJZxMd6N8ukbUj5Lfn2t52ETAi+EbQRpEQTFLviXjRQnAxLZgcumwI2UU
+	 3GLSETVeFoasHrP11jG52Tf0NWn3h6cTeqvoPt4iGm2uEDNVMHruzar8RX8rqOYw7o2TH
+	 NTnFaoTAzQ1JYJaqWKVUg/McHWWgcjxdHqjKSKgDdG1PUC1RWi1n/a5ZSfv4wNfzGdd9S
+	 Q8KXjCTq/7VL36g/H8C2kJGVkx8kHC5F+u9ChYt7sx/RVP81lL06Txbh9chqRNaXqHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kkHNQtp5;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p5asnNVU;
 	arc=none smtp.remote-ip=117.135.210.3
 Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC468606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 905EC606A31A
 	for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 13:23:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC468606A31D
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 905EC606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kkHNQtp5
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=p5asnNVU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2X
-	iawxssXXv44CNWTaqQT2qKQdjrgp5aUYtmWBVrWtk=; b=kkHNQtp5aE/QSLVKrl
-	qSbAjKNrgYPeqvD1tdXwX4eI69fGE88j1YIoEQ6ZUD8iQn3w0//pZtoQ3Zp1dpGw
-	4JNmP8wGLAFhL404PJwCFgFHvVgEi5+u4yLH6qkucSCh8v+ty3SNYS6Utl8AhOY/
-	aAATOke+O3I0+u8x8CCuUvaWs=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=iI
+	GCznXhTjwwAbtISLd9zxt6KkpRGg6tsCKG2gaFg90=; b=p5asnNVUXAb7L1Wmab
+	3MJiZzoXZcGnjvPf+tA1BLdLzYIiJAbQlGkuPg0mxVsg62MdIrInPoCIba2k1zU1
+	WYVBEdPUi2ayC38FtIdlk8ddDHeQvpNMzK1kDnqctnsmMrqB5dInxgpNt4Z/w5NQ
+	VPHZdwU/MrnHXTa3u88QxT4KM=
 Received: from SYPC (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgD3X7SwpxprKiQALA--.6948S4;
-	Thu, 10 Dec 2026 21:22:58 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgD3X7SwpxprKiQALA--.6948S2;
+	Thu, 10 Dec 2026 21:22:56 +0800 (CST)
 From: Yang Siyuan <hsyysy@163.com>
 To: Chen-Yu Tsai <wens@kernel.org>
 Cc: Jernej Skrabec <jernej.skrabec@gmail.com>,
@@ -55,12 +54,10 @@ Cc: Jernej Skrabec <jernej.skrabec@gmail.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH RESEND v2 2/2] drm/sun4i: backend: report coverage blending for alpha-capable planes
-Date: Thu, 10 Dec 2026 21:22:16 +0800
-Message-ID: <20261210132216.1032735-3-hsyysy@163.com>
+Subject: [PATCH RESEND v2 0/2] drm/sun4i: report coverage blending for alpha-capable planes
+Date: Thu, 10 Dec 2026 21:22:14 +0800
+Message-ID: <20261210132216.1032735-1-hsyysy@163.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261210132216.1032735-1-hsyysy@163.com>
-References: <20261210132216.1032735-1-hsyysy@163.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -71,48 +68,40 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgD3X7SwpxprKiQALA--.6948S4
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw4DWFyrGF1xuFWrKr1Utrb_yoW8GrykpF
-	4kGayUK3W8Crs0qayxAa4UZr13Wa1rGFyIgF9xX3s3Xwn0qFnxC3s8G3Wa9FyUJrs7Cr4U
-	tw15WFZF9FnrC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j4_M3UUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7hJ3q2sap7JszQAA3l
+X-CM-TRANSID:QCgvCgD3X7SwpxprKiQALA--.6948S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7KrW8ZFy3Zw1rAw15ZFWUJwb_yoW8Jw18pF
+	WrG3Z8G34kGr4av3WfJa47XFy3ua1fGFWrWrnxJ3Z3Aw1DAFy5Gryjk3Wa9FWDJr4Ikw47
+	tws8ur9IkFyDC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j0GQDUUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7hF3q2sap7FssQAA3Z
 
-The DE1 backend planes expose ARGB8888, ARGB4444 and ARGB1555, but the
-driver does not create a blend mode property for them, so the new
-validate_blend_mode_for_alpha_formats() also warns on A10, A20, A31 and
-A33:
+Linux 7.3 added validate_blend_mode_for_alpha_formats(), which warns once
+per plane that exposes a pixel format with an alpha channel but has no
+blend mode property.  Neither the DE2+ mixer planes nor the DE1 backend
+planes create one.
 
-  sun4i-drm display-engine: [drm] [PLANE:31:plane-0] pixel format with
-  alpha exposed but blend mode not setup. Please fix.
+Both engines blend a layer with its own alpha channel and do not
+premultiply, which is the DRM "coverage" equation, so advertise exactly
+DRM_MODE_BLEND_COVERAGE and leave the register programming unchanged.
 
-The backend blends a layer onto the pipe below with the layer's own alpha
-channel and has no premultiply control, which is the DRM "coverage"
-equation.  Advertise DRM_MODE_BLEND_COVERAGE for these planes as well.
+Changes in v2:
+- Drop the Fixes: tag.  860e748bddcc only added the generic check; it did
+  not change this driver.
+- Drop the code comments; they only restated the commit message.
+- Handle the DE1 backend planes too, in a separate patch, since they
+  expose alpha formats as well and still warned on A10/A20/A31/A33.
+- Link to v1: https://lore.kernel.org/dri-devel/20261117091932.12063-1-hsyysy@163.com/
 
-Signed-off-by: Yang Siyuan <hsyysy@163.com>
----
- drivers/gpu/drm/sun4i/sun4i_layer.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+Yang Siyuan (2):
+  drm/sun4i: mixer: report coverage blending for alpha-capable planes
+  drm/sun4i: backend: report coverage blending for alpha-capable planes
 
-diff --git a/drivers/gpu/drm/sun4i/sun4i_layer.c b/drivers/gpu/drm/sun4i/sun4i_layer.c
-index d65587d..0e6e0d1 100644
---- a/drivers/gpu/drm/sun4i/sun4i_layer.c
-+++ b/drivers/gpu/drm/sun4i/sun4i_layer.c
-@@ -228,6 +228,13 @@ static struct sun4i_layer *sun4i_layer_init_one(struct drm_device *drm,
- 	drm_plane_create_zpos_property(&layer->plane, layer->id,
- 				       0, SUN4I_BACKEND_NUM_LAYERS - 1);
- 
-+	ret = drm_plane_create_blend_mode_property(&layer->plane,
-+						   BIT(DRM_MODE_BLEND_COVERAGE));
-+	if (ret) {
-+		dev_err(drm->dev, "Couldn't add blend mode property\n");
-+		return ERR_PTR(ret);
-+	}
-+
- 	return layer;
- }
- 
+ drivers/gpu/drm/sun4i/sun4i_layer.c    | 7 +++++++
+ drivers/gpu/drm/sun4i/sun8i_ui_layer.c | 7 +++++++
+ drivers/gpu/drm/sun4i/sun8i_vi_layer.c | 9 +++++++++
+ 3 files changed, 23 insertions(+)
+
+base-commit: 091b06388b117fefdcb63336ac09956a4914b961
 -- 
 2.56.1
 
