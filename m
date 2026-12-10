@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796931859;
-	b=NyE2UH+mDl5nFA4hBSahGc9cpvokuEdZhvTeM65NdpGCbEgswWJMIRv3GKCdQjR8ucM8
-	 DWVLDsolPibGCeZBxVPC2z0LD/YbgmDnq88y8fzQpNmRKftoNHfQc0xSFsQJKWQNSuZwy
-	 fxjiosAcgxEHG/opRz7fVDT2hUv9R1Yi/fxf9p3/kTXlQE4trQIvNafK8fYsERz2CH1jZ
-	 FfinGTpGjAraZPfb1S61z/JuSAYztH5KuY4MaXtPGNW9HKOcCDqI3OqSFAnMJi6q3IVub
-	 +v0DS+himXomw9S3irWM81i1jUUkQMl0EOPZIdWdVY4uevrkCaLRHbJ9lQJp1dk4qvA==
+	t=1796932125;
+	b=44OuU2KxUcFJs4tXfBNZ//XYc/SXaHmfRUcXfPz8/2h9Ro4SuJIZe2/fYyAJA7D+Mc9l
+	 t8970LXL8FnSvwRxrxpcUYYD6sLLR6kRIqOVsLEPrl834R664jDpjf0jWpW6lQMo7buUN
+	 FjtTC4HSKi4XMeXNdTWe6z62wyTwphrVaXXw1xlsLT/8kIjzdiflZEWpK0KWpMeOelVPZ
+	 bzbRlWfpELco1uQRVOyG1WqaUm68ANKXb3XFFAFSAg1we1ono0wXpMxa+LSg/i8Owxz7A
+	 tIt3mpVxnF8ipaflJn9tTQ0FTl66R3ga/spAq3kgcj5ki335M1e9ioKKFqmycP1D0KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796931859;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796932125;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=j6YgRjE8LW52mGV3LNDFb2owsAPwRmOTxhe9jTm1mUE=;
-	b=YKf64sb3c6jL8Vi1DD6lqVuljyQILTA77WJ9YeuWzli00hAlAWI/ak75Z685hE7g9yaF
-	 B/nzAPlWHwkHOP+LhDeug//OFI4F27mqQdflm/BMiDrAKYcM3KWVwuBHOKZ33rmEwwirP
-	 ReMjjyUQVOwGmQt6iDu4gMjxYtg4eVjwvmz1+pSWsbNhrGPr1sk3S7hitBrbfyKFjqWy2
-	 4B9pBph6e4HiToWO/d9MUW3t/o7nY+jJ0cquLHD84/W8KG6HP+L1ukwdaG/s8qYuCinqR
-	 69cJgi8oTN4B8qSjpCi4YkcFERQ+JSFXFZEE8LoY2mHSxGBoydHsODV4E7En/63+Vhg==
+	bh=iP2bHNjdLcZXjTuLFtdklPJ+dpoqlR/27Gb/k964GrI=;
+	b=3TUJoqpjxpaJnegi46E7f9AnX3s9An5BjDDo2BtZ02r4VZHF4cTHZbjmA4tonCcCtfQV
+	 cgYM7SbfAz4MGVjEDQPMVzn2OEkYlNy6HGxaqjYFfLLFboXg5m3YDaF5+UcdawHdWZYXC
+	 Dy6+wbBpHVltQe+SBTM/SzY9MPuz1/ZEcBb7FnXgS7t7Yu2XeoMSmUcJEDHrpae+NhTvk
+	 kG6yXt2yf3X1bgpjLYWpA0hHp1cRUbt+Ny4Xorj0bIgYO618o6z1IYak/xA1J8L03QH76
+	 y+ziASMuYQrqtCyKk/XMzqrb/FwmDGqtj4Hu3jmDoEOy+blJcwUljp2nHkQ5EjYIVzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VYItCprl;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pVBsDbbw;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD918606A325
-	for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 19:44:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD918606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E732606A31D
+	for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 19:48:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E732606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VYItCprl
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-498f5fa5103so69268f8f.2
-        for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 11:44:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pVBsDbbw
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a9be758734so98983f8f.1
+        for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 11:48:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796931857; x=1797536657; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1796932123; x=1797536923; darn=lists.linux.dev;
         h=content-type:content-transfer-encoding:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=j6YgRjE8LW52mGV3LNDFb2owsAPwRmOTxhe9jTm1mUE=;
-        b=VYItCprlTHj6RHhXMFiqfUO/vW4V9Y8P9AEEQfDdo22XrFoQrvWBaEyp8AFxCdo45w
-         q87dlq1z55pTuZxQiNfSbgbzwCDSQGISLUgR0OporUEjBWWB1zOxT52LbgOvpb4xL4yQ
-         GsJRG4feIi98fUPgE1mcz5FCzO4ukqSfPEME3ZB1diJvTx9jHODmGJd9w075cjiP/BTm
-         u7k1a1jGTVgJfPzrDg9cgofHkhTLTQ8gQG5JtsHbczjAA8pO1Hfl6G/zRY0L3JKt7O2B
-         awI2lnqSo4llxr1xPEXA/hTBI59VwiQVOv4s5FSb4KjA3weDJUAObv63+sbDN+xhg4xs
-         h/Aw==
+        bh=iP2bHNjdLcZXjTuLFtdklPJ+dpoqlR/27Gb/k964GrI=;
+        b=pVBsDbbwuTXnIr9k53VKvBI9+4N5pUSUt4arFoPTVPt7Y/BFhrBHztjcYoZZRVcbkr
+         OHiE6qFs5TefMwTzrYOYxkiC4HFzJzIgw2ueAsylRQuTHaix3hDYupa+QMGCUR1RV6cM
+         7lFxA5gtdFJ8NVyHY040iNE9O/yfibUrY2yxbiZ2EWH5/NlnQGnpcmR5tC9WDN+3ic16
+         BbrxlXL075ezRDbN2un2enPky1MtD3H6Tj1R1JTM2WD7Dz4lFWga/zX0i4kcofo1m7wm
+         p3O0mAAh7kAc7jTS0y3uKRRlhAQ4VhIGLUl5KdotTf9lofxB33PUm7C+6wz0f32HVv3S
+         csGA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796931857; x=1797536657;
+        d=1e100.net; s=20260707; t=1796932123; x=1797536923;
         h=content-type:content-transfer-encoding:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=j6YgRjE8LW52mGV3LNDFb2owsAPwRmOTxhe9jTm1mUE=;
-        b=phMdY89sN2Dds8pgkwSFDnvpRr0VLL0CMv1TFPr82aY2jbD1L/HQTr0ZmT1EEj59nL
-         0CyXG+2q3oSAKLE7LOfSzKLEtCRjw5Fou0SLl6EWFewrrKZElED7vD4XkFyCS4GT/lLo
-         fQb0mWTSkMGa6duXBn9RFVGsEKZ1h0nERDsw0ao7eamtvpnExVgW0/NCX9UVlo9vMP3K
-         dhMDmtQoTyM+NvILObuVHDAaqRa69fY/KdzTZObiJwqTHIVE8ThDsasCqCxRGS7kc3+e
-         XBL3UZCMXQWidhqwXJgo0u48Ji/G78XSiYy60uBUhuhDeuFdmtNoJa+pbvWPYGYc+kO1
-         0Bbg==
-X-Forwarded-Encrypted: i=1; AL+hErHrRAUjDxydrEVD4jJlAXOZTGv5JxaCdZzsWWt9/b32PMztcjtmgukKNH+Quf342FIytF/5hgm4OJsbIA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGzTFolCOXHsmwG0+GpkCnErXgY/61dPhNm9IOeWuV24Udhtnja
-	dW2/AHB7y6kRnFLyV5XuczmdCITL8e0/RJ1QcdDx+I8JTX0oi9TeIB+q
-X-Gm-Gg: AZFdTZc1ICuS+bLByR9QVLr3ghqoMhX1lwScEP7+Qr+jR59WHqkbCl98gqaIKgjBE1K
-	m7iTcH1MHLjket4DEmrCnwsQdBGmZeXrC3U3OekIw+QXjfBatP+lsvhrxXAiKanBzAXLZsFfggd
-	N/sh1P5We25cDhdFjn9gNGwXXAtx30aS6E2yTL0LmMzu7mcy6G7BW4TxIeWpjC2qRHfqp6ht2ur
-	jvruM7b3A6WBDIg50WxcSAUPJCat/PzRdpOomdlW3kZWAPy7Hqqdb2u+eCOsiLIHRVT82l0djNj
-	8HuNg0rc2s5cCwTUthXdwKC9yQlUpLgtgK7S/gEkS7dqAdnTm16G5EkH7M9QwV8QnWOfn6w7611
-	JiEI/LCVXjnhnTZ3FE8RBqh7s3RNgQunQxIfNYjIz06JU9SGDdaEmu6C/Hs8J7hAnUtJsMRd0cp
-	H2dpCMFnBL4pM/uzH8sh6Nu3ekoVRE/ZI+RN6R/BOHhOiOgVTtsVcPmg349qlLX4rIOiPz+Ek5d
-	zSbC2xLj7+KJZy3CdYLW+Jp+YXOOKKZ0+sDDCYi0WIwFla4I8VB175ilsXYWl45+VlWydmYffLf
-	gyAGgSuZ1N5ia+OWR5Riz8y1T1+5Q942vDuaMJixOiXlElDTZ7UB9K7ctSltEt3H/bcPraOdk0X
-	rtHQBgje7pGcAp66s0M9sylFGPMTZ/HquXVmw8TsE7Xb6xT9hSlDoOz6NNpDYpaSVbndLpOGu3d
-	O6k+RtTp/fE+arHtlJvuXyCSJoAfxXwotTC8Hx4hFg3vZUX0x37Y37dYoGjDCzJkh3uyHIo1p2W
-	GE/06rPua7wrudtPtL74++Mzt9l4tSIF9ynJfoFcnLs6VAAhvbWRbGk4EIOUkgPIw==
-X-Received: by 2002:a05:6000:22c2:b0:48e:5e20:1371 with SMTP id ffacd0b85a97d-4e33abe66f7mr498079f8f.4.1796931856990;
-        Thu, 10 Dec 2026 11:44:16 -0800 (PST)
+        bh=iP2bHNjdLcZXjTuLFtdklPJ+dpoqlR/27Gb/k964GrI=;
+        b=vMrhLbCTT+DSyttb+w7ULUTRA4YNwbCCoBYY0irTCJzXeQMaR2sm6oyBEOBAMlIITH
+         4tKMU0/Vqys7BWxfEcy7MiaumaqrUPXGnlxc59z04N2npJZfgFTBcgCyjUY7TiHvL38a
+         qwkWRI0voqebvQ3p83pszNYEm8PqDSA5JztD/7GDv4KqNW8VcWl8aMAEjKIfZmhxLK7L
+         /NXG5SoFB530PwsxpZVTdtfPerpftnnq8hR6EWSWLmFEEJXpoIroccEB8hZQLcaW5dfp
+         DpGLfEhR+qRr9Gl2ILp1yW1h8F9gOHZOy8TzHW1GRpdk9NEGo1cUpodvlAu2SV8HpCW+
+         r3tw==
+X-Forwarded-Encrypted: i=1; AL+hErGHXZrzWzhu1gJ44l9DAtHKgL/j6iLsLxjY0LPYlSfAJRWIDYreFMENEdcqWSm8S1UJoTDHAOsbf3tlGw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uG2wy643ukpFcGVt+ttu0noyShhIH4KJaky5XJmYFFL+Tcvx1Mo
+	lAXMU0WNR+WNYB5f3CmroknULYvgupeaEd+3sTyMriSZe0TCGQtLbNz7
+X-Gm-Gg: AZFdTZcfzpFxiixxwka6F4Yzqgn13ZKnxCifa6+3ye45sAl2XF4lYQZaPt8GYpxGltR
+	vQNO3EGBD7JvwQhyoOyGewrThyO5t2gfU9+LVWf9foKvMLO1BcTkSSKDwkviAtfnsyCUu+QLyN2
+	9xbhSV9YSKaoFRf+0TPayQVzR66UyRjZVs8hBJgsi5eFqgFrolq8pkqD2CiT8EPYxNUBz8hk63t
+	xYvXlwDeujCj23d7K98br3C16jT/SWuBHCkaj0GOYifzfDlHrD/nhRPrhohYEMHqm1BnVDHV8fm
+	SqhNGEzoFqYZJs61n19hADhJEXigrOOJtqOHknuDUaIWtM6tf33IOI3buqb7wzvcaN78mY2RU1Q
+	SHwLbx0bZm5aM2J12246JwKXtiifA4x+pxX2IQUTingtLnACyGXezthhUvviEjjSgnQjY3BZd3S
+	73o7Qy/08LJId1kHu3+MavczPMOEXdwvKBJsBf2W7n1TZStss0YmOOlR+XlykrMUBl2FxdVjA5b
+	+qdxY6n71CFPMiQZlvTYBZhVOV0E6zFBP0nnsRj4efFE0JjcOBLNxdk/i2y6z2pCu6p/+2WlfMZ
+	7INrLWxlw3BQqe2Fn1j2V3xYksQKXNw8TPXm5dgxTBXuVwYToE+WmfZDSFRiwdzFRilfX5xMUZ7
+	W/8K7Qbs4nBO2onErLXuzEIUD76MWC9MBZrkycIvHpjxGbjd/1Q+s5p/ldGRk4UqvlDEhJqb+pp
+	CobTFdiyNKXAcCqMv01C58iAnuLJqcsrlmbp6wTu8pqyUHv83F63wtLneNhkXmvJ5bYROL9QAzj
+	ko/pUdaLy0htZI1wkiT6wp2xkK4EEesJZZfAdQByfCuFZRD/Qgp7PNK6O5YxUNDQg==
+X-Received: by 2002:a05:6000:2212:b0:4ac:84c:70df with SMTP id ffacd0b85a97d-4e33dc028bbmr444997f8f.45.1796932123307;
+        Thu, 10 Dec 2026 11:48:43 -0800 (PST)
 Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net. [213.161.4.90])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b8aa4sm457227f8f.55.2026.12.10.11.44.15
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b75afsm375172f8f.53.2026.12.10.11.48.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 11:44:16 -0800 (PST)
+        Thu, 10 Dec 2026 11:48:42 -0800 (PST)
 From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
 To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
  Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
@@ -105,14 +105,13 @@ Cc: linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org,
  linux-rtc@vger.kernel.org, Icenowy Zheng <uwu@icenowy.me>,
  Han Gao <rabenda.cn@gmail.com>
 Subject:
- Re: [PATCH v2 10/17] clk: sunxi-ng: add support for the Allwinner V861 PRCM
- CCU
-Date: Thu, 10 Dec 2026 20:44:14 +0100
-Message-ID: <LDlagQycS_uzTCwPiIXOYw@gmail.com>
-In-Reply-To: <20261208-v861-v2-10-5f227d05c20a@iscas.ac.cn>
+ Re: [PATCH v2 14/17] riscv: dts: allwinner: add the Allwinner V861 SoC
+Date: Thu, 10 Dec 2026 20:48:40 +0100
+Message-ID: <go_MdTLvQB2J29lX9w1LtA@gmail.com>
+In-Reply-To: <20261208-v861-v2-14-5f227d05c20a@iscas.ac.cn>
 References:
  <20261208-v861-v2-0-5f227d05c20a@iscas.ac.cn>
- <20261208-v861-v2-10-5f227d05c20a@iscas.ac.cn>
+ <20261208-v861-v2-14-5f227d05c20a@iscas.ac.cn>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -125,189 +124,330 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
 
-Dne ponedeljek, 7. december 2026 ob 17:09:49 Srednjeevropski standardni =C4=
+Dne ponedeljek, 7. december 2026 ob 17:09:53 Srednjeevropski standardni =C4=
 =8Das je Han Gao via B4 Relay napisal(a):
 > From: Han Gao <gaohan@iscas.ac.cn>
 >=20
-> Add the PRCM CCU driver for the V861. It provides the R-AHB and R-APB0
-> bus clocks and the PPU and RTC gates and resets.
+> Add the V861 SoC with its two C907 harts, PLIC, ACLINT devices, clock
+> controllers, RTC, pin controllers and UART0.
+>=20
+> The cache geometry, PMU events and ISA extensions come from the V861 and
+> C907 manuals. The C907 is RVA22 compatible.
 >=20
 > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
 > ---
->  drivers/clk/sunxi-ng/Kconfig              |  10 +++
->  drivers/clk/sunxi-ng/Makefile             |   2 +
->  drivers/clk/sunxi-ng/ccu-sun252i-v861-r.c | 110 ++++++++++++++++++++++++=
+>  arch/riscv/boot/dts/allwinner/sun252i-v861.dtsi | 295 ++++++++++++++++++=
 ++++++
->  3 files changed, 122 insertions(+)
+>  1 file changed, 295 insertions(+)
 >=20
-> diff --git a/drivers/clk/sunxi-ng/Kconfig b/drivers/clk/sunxi-ng/Kconfig
-> index 890a0cbb45b6..0c591b24f085 100644
-> --- a/drivers/clk/sunxi-ng/Kconfig
-> +++ b/drivers/clk/sunxi-ng/Kconfig
-> @@ -32,6 +32,16 @@ config SUN252I_V861_CCU
->  	  reset lines of most peripherals, so it is required on boards
->  	  based on this SoC.
-> =20
-> +config SUN252I_V861_R_CCU
-> +	tristate "Support for the Allwinner V861 PRCM CCU"
-> +	default ARCH_SUNXI
-> +	depends on RISCV || COMPILE_TEST
-> +	help
-> +	  Support for the PRCM clock control unit of the Allwinner V861
-> +	  SoC. It provides the bus clocks and reset lines of the always-on
-> +	  blocks, such as the RTC and the power management unit, so it is
-> +	  required on boards based on this SoC.
-> +
->  config SUN50I_A64_CCU
->  	tristate "Support for the Allwinner A64 CCU"
->  	default ARCH_SUNXI
-> diff --git a/drivers/clk/sunxi-ng/Makefile b/drivers/clk/sunxi-ng/Makefile
-> index 01869330dc4e..851c5ae6dc21 100644
-> --- a/drivers/clk/sunxi-ng/Makefile
-> +++ b/drivers/clk/sunxi-ng/Makefile
-> @@ -28,6 +28,7 @@ obj-$(CONFIG_SUNIV_F1C100S_CCU)	+=3D suniv-f1c100s-ccu.o
->  obj-$(CONFIG_SUN20I_D1_CCU)	+=3D sun20i-d1-ccu.o
->  obj-$(CONFIG_SUN20I_D1_R_CCU)	+=3D sun20i-d1-r-ccu.o
->  obj-$(CONFIG_SUN252I_V861_CCU)	+=3D sun252i-v861-ccu.o
-> +obj-$(CONFIG_SUN252I_V861_R_CCU)	+=3D sun252i-v861-r-ccu.o
->  obj-$(CONFIG_SUN50I_A64_CCU)	+=3D sun50i-a64-ccu.o
->  obj-$(CONFIG_SUN50I_A100_CCU)	+=3D sun50i-a100-ccu.o
->  obj-$(CONFIG_SUN50I_A100_R_CCU)	+=3D sun50i-a100-r-ccu.o
-> @@ -57,6 +58,7 @@ suniv-f1c100s-ccu-y		+=3D ccu-suniv-f1c100s.o
->  sun20i-d1-ccu-y			+=3D ccu-sun20i-d1.o
->  sun20i-d1-r-ccu-y		+=3D ccu-sun20i-d1-r.o
->  sun252i-v861-ccu-y		+=3D ccu-sun252i-v861.o
-> +sun252i-v861-r-ccu-y		+=3D ccu-sun252i-v861-r.o
->  sun50i-a64-ccu-y		+=3D ccu-sun50i-a64.o
->  sun50i-a100-ccu-y		+=3D ccu-sun50i-a100.o
->  sun50i-a100-r-ccu-y		+=3D ccu-sun50i-a100-r.o
-> diff --git a/drivers/clk/sunxi-ng/ccu-sun252i-v861-r.c b/drivers/clk/sunx=
-i-ng/ccu-sun252i-v861-r.c
+> diff --git a/arch/riscv/boot/dts/allwinner/sun252i-v861.dtsi b/arch/riscv=
+/boot/dts/allwinner/sun252i-v861.dtsi
 > new file mode 100644
-> index 000000000000..9c8de9643722
+> index 000000000000..673ce77c62ad
 > --- /dev/null
-> +++ b/drivers/clk/sunxi-ng/ccu-sun252i-v861-r.c
-> @@ -0,0 +1,110 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Copyright (c) 2026 Han Gao <gaohan@iscas.ac.cn>
-> + *
-> + * Based on the A523 PRCM CCU driver:
-> + *   Copyright (C) 2024 Arm Ltd.
+> +++ b/arch/riscv/boot/dts/allwinner/sun252i-v861.dtsi
+> @@ -0,0 +1,295 @@
+> +// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
+> +/* Copyright (c) 2026 Han Gao <gaohan@iscas.ac.cn> */
+> +
+> +#include <dt-bindings/clock/sun252i-v861-ccu.h>
+> +#include <dt-bindings/clock/sun252i-v861-r-ccu.h>
+> +#include <dt-bindings/clock/sun6i-rtc.h>
+> +#include <dt-bindings/interrupt-controller/irq.h>
+> +#include <dt-bindings/reset/sun252i-v861-ccu.h>
+> +#include <dt-bindings/reset/sun252i-v861-r-ccu.h>
+> +
+> +/ {
+> +	#address-cells =3D <2>;
+> +	#size-cells =3D <2>;
+> +
+> +	cpus {
+> +		#address-cells =3D <1>;
+> +		#size-cells =3D <0>;
+> +		timebase-frequency =3D <24000000>;
+> +
+> +		cpu0: cpu@0 {
+> +			compatible =3D "csky,c907", "riscv";
+> +			device_type =3D "cpu";
+> +			reg =3D <0>;
+> +			d-cache-block-size =3D <64>;
+> +			d-cache-sets =3D <64>;
+> +			d-cache-size =3D <16384>;
+> +			i-cache-block-size =3D <64>;
+> +			i-cache-sets =3D <64>;
+> +			i-cache-size =3D <16384>;
+> +			mmu-type =3D "riscv,sv39";
+> +			next-level-cache =3D <&l2_cache>;
+> +			riscv,isa-base =3D "rv64i";
+> +			riscv,isa-extensions =3D "i", "m", "a", "f", "d", "c", "b", "v",
+> +				"zic64b", "zicbom", "zicbop", "zicboz",
+> +				"ziccamoa", "ziccif", "ziccrse",
+> +				"zicntr", "zicond", "zicsr", "zifencei",
+> +				"zihintntl", "zihintpause", "zihpm", "za64rs",
+> +				"zawrs", "zfa", "zfbfmin", "zfh", "zca", "zcb",
+> +				"zcd", "zba", "zbb", "zbc", "zbkc", "zbs",
+> +				"zkt", "zvfbfmin", "zvfbfwma", "zvfh",
+> +				"sscofpmf", "sstc", "svade", "svinval",
+> +				"svnapot", "svpbmt";
+> +			riscv,cbom-block-size =3D <64>;
+> +			riscv,cbop-block-size =3D <64>;
+> +			riscv,cboz-block-size =3D <64>;
+> +
+> +			cpu0_intc: interrupt-controller {
+> +				compatible =3D "riscv,cpu-intc";
+> +				interrupt-controller;
+> +				#interrupt-cells =3D <1>;
+> +			};
+> +		};
+> +
+> +		cpu1: cpu@1 {
+> +			compatible =3D "csky,c907", "riscv";
+> +			device_type =3D "cpu";
+> +			reg =3D <1>;
+> +			d-cache-block-size =3D <64>;
+> +			d-cache-sets =3D <64>;
+> +			d-cache-size =3D <16384>;
+> +			i-cache-block-size =3D <64>;
+> +			i-cache-sets =3D <64>;
+> +			i-cache-size =3D <16384>;
+> +			mmu-type =3D "riscv,sv39";
+> +			next-level-cache =3D <&l2_cache>;
+> +			riscv,isa-base =3D "rv64i";
+> +			riscv,isa-extensions =3D "i", "m", "a", "f", "d", "c", "b", "v",
+> +				"zic64b", "zicbom", "zicbop", "zicboz",
+> +				"ziccamoa", "ziccif", "ziccrse",
+> +				"zicntr", "zicond", "zicsr", "zifencei",
+> +				"zihintntl", "zihintpause", "zihpm", "za64rs",
+> +				"zawrs", "zfa", "zfbfmin", "zfh", "zca", "zcb",
+> +				"zcd", "zba", "zbb", "zbc", "zbkc", "zbs",
+> +				"zkt", "zvfbfmin", "zvfbfwma", "zvfh",
+> +				"sscofpmf", "sstc", "svade", "svinval",
+> +				"svnapot", "svpbmt";
+> +			riscv,cbom-block-size =3D <64>;
+> +			riscv,cbop-block-size =3D <64>;
+> +			riscv,cboz-block-size =3D <64>;
+> +
+> +			cpu1_intc: interrupt-controller {
+> +				compatible =3D "riscv,cpu-intc";
+> +				interrupt-controller;
+> +				#interrupt-cells =3D <1>;
+> +			};
+> +		};
+> +
+> +		l2_cache: l2-cache {
+> +			compatible =3D "cache";
+> +			cache-block-size =3D <64>;
+> +			cache-level =3D <2>;
+> +			cache-sets =3D <128>;
+> +			cache-size =3D <131072>;
+> +			cache-unified;
+> +		};
+> +	};
+> +
+> +	osc24M: osc24M-clk {
+> +		compatible =3D "fixed-clock";
+> +		#clock-cells =3D <0>;
+> +		clock-frequency =3D <24000000>;
+> +		clock-output-names =3D "osc24M";
+> +	};
+> +
+> +	pmu {
+> +		compatible =3D "riscv,pmu";
+> +		riscv,event-to-mhpmcounters =3D
+> +			<0x00003 0x00006 0x0007fff8>,
+> +			<0x00008 0x00009 0x0007fff8>,
+> +			<0x10000 0x10003 0x0007fff8>,
+> +			<0x10008 0x10009 0x0007fff8>,
+> +			<0x10019 0x10019 0x0007fff8>,
+> +			<0x1001b 0x1001b 0x0007fff8>,
+> +			<0x10021 0x10021 0x0007fff8>,
+> +			<0x10028 0x10029 0x0007fff8>;
+> +		riscv,event-to-mhpmevent =3D
+> +			<0x00003 0x00000000 0x000000a5>,
+> +			<0x00004 0x00000000 0x000000a6>,
+> +			<0x00005 0x00000000 0x00000036>,
+> +			<0x00006 0x00000000 0x00000038>,
+> +			<0x00008 0x00000000 0x00000027>,
+> +			<0x00009 0x00000000 0x00000028>,
+> +			<0x10000 0x00000000 0x0000000c>,
+> +			<0x10001 0x00000000 0x0000000d>,
+> +			<0x10002 0x00000000 0x0000000e>,
+> +			<0x10003 0x00000000 0x0000000f>,
+> +			<0x10008 0x00000000 0x00000001>,
+> +			<0x10009 0x00000000 0x00000002>,
+> +			<0x10019 0x00000000 0x000000a4>,
+> +			<0x1001b 0x00000000 0x000000a3>,
+> +			<0x10021 0x00000000 0x00000003>,
+> +			<0x10028 0x00000000 0x00000036>,
+> +			<0x10029 0x00000000 0x00000038>;
+> +		riscv,raw-event-to-mhpmcounters =3D
+> +			<0x00000000 0x00000001 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000002 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000003 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000005 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000006 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000007 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000008 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000009 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x0000000b 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x0000000c 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x0000000d 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x0000000e 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x0000000f 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000016 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x0000001b 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x0000001c 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x0000001d 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x0000001f 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000020 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000021 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000023 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000025 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000027 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000028 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000029 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x0000002a 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000030 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000036 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x00000038 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x0000009b 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x0000009c 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x0000009e 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x000000a3 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x000000a4 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x000000a5 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x000000a6 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x000000a7 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x000000a8 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x000000a9 0xffffffff 0xffffffff 0x0007fff8>,
+> +			<0x00000000 0x000000aa 0xffffffff 0xffffffff 0x0007fff8>;
+> +	};
+> +
+> +	soc {
+> +		compatible =3D "simple-bus";
+> +		#address-cells =3D <2>;
+> +		#size-cells =3D <2>;
+> +		interrupt-parent =3D <&plic>;
+> +		ranges;
+> +		dma-noncoherent;
+> +
+> +		pio: pinctrl@2000000 {
+> +			compatible =3D "allwinner,sun252i-v861-pinctrl";
+> +			reg =3D <0 0x02000000 0 0x400>;
+> +			interrupts =3D <67 IRQ_TYPE_LEVEL_HIGH>, <71 IRQ_TYPE_LEVEL_HIGH>,
+> +				     <73 IRQ_TYPE_LEVEL_HIGH>, <75 IRQ_TYPE_LEVEL_HIGH>,
+> +				     <77 IRQ_TYPE_LEVEL_HIGH>, <79 IRQ_TYPE_LEVEL_HIGH>,
+> +				     <81 IRQ_TYPE_LEVEL_HIGH>;
+> +			clocks =3D <&ccu CLK_APB0>, <&osc24M>, <&rtc CLK_OSC32K>;
+> +			clock-names =3D "apb", "hosc", "losc";
+> +			gpio-controller;
+> +			#gpio-cells =3D <3>;
+> +			interrupt-controller;
+> +			#interrupt-cells =3D <3>;
+> +
+> +			uart0_ph_pins: uart0-ph-pins {
+> +				pins =3D "PH9", "PH10";
+> +				function =3D "uart0";
+> +				allwinner,pinmux =3D <5>;
+> +				bias-pull-up;
+> +			};
+> +		};
+> +
+> +		r_pio: pinctrl@2000540 {
+> +			compatible =3D "allwinner,sun252i-v861-r-pinctrl";
+> +			reg =3D <0 0x02000540 0 0x60>;
+> +			interrupts =3D <85 IRQ_TYPE_LEVEL_HIGH>;
+> +			clocks =3D <&ccu CLK_APB0>, <&osc24M>, <&rtc CLK_OSC32K>;
 
-That's not really needed, as all these drivers are similar. But anyway:
-
-Acked-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+shouldn't be apb clock <&r_ccu CLK_R_APB0>?
 
 Best regards,
 Jernej
 
-> + */
+> +			clock-names =3D "apb", "hosc", "losc";
+> +			gpio-controller;
+> +			#gpio-cells =3D <3>;
+> +			interrupt-controller;
+> +			#interrupt-cells =3D <3>;
+> +		};
 > +
-> +#include <linux/clk-provider.h>
-> +#include <linux/module.h>
-> +#include <linux/platform_device.h>
+> +		ccu: clock-controller@2001000 {
+> +			compatible =3D "allwinner,sun252i-v861-ccu";
+> +			reg =3D <0 0x02001000 0 0x1000>;
+> +			clocks =3D <&osc24M>, <&rtc CLK_OSC32K>, <&rtc CLK_IOSC>;
+> +			clock-names =3D "hosc", "losc", "iosc";
+> +			#clock-cells =3D <1>;
+> +			#reset-cells =3D <1>;
+> +		};
 > +
-> +#include <dt-bindings/clock/sun252i-v861-r-ccu.h>
-> +#include <dt-bindings/reset/sun252i-v861-r-ccu.h>
+> +		uart0: serial@2500000 {
+> +			compatible =3D "snps,dw-apb-uart";
+> +			reg =3D <0 0x02500000 0 0x400>;
+> +			interrupts =3D <2 IRQ_TYPE_LEVEL_HIGH>;
+> +			reg-shift =3D <2>;
+> +			reg-io-width =3D <4>;
+> +			clocks =3D <&ccu CLK_BUS_UART0>;
+> +			resets =3D <&ccu RST_BUS_UART0>;
+> +			status =3D "disabled";
+> +		};
 > +
-> +#include "ccu_common.h"
-> +#include "ccu_reset.h"
+> +		r_ccu: clock-controller@7010000 {
+> +			compatible =3D "allwinner,sun252i-v861-r-ccu";
+> +			reg =3D <0 0x07010000 0 0x400>;
+> +			clocks =3D <&osc24M>, <&rtc CLK_OSC32K>, <&rtc CLK_IOSC>,
+> +				 <&ccu CLK_PLL_PERIPH0_200M>;
+> +			clock-names =3D "hosc", "losc", "iosc", "pll-periph";
+> +			#clock-cells =3D <1>;
+> +			#reset-cells =3D <1>;
+> +		};
 > +
-> +#include "ccu_gate.h"
-> +#include "ccu_mp.h"
+> +		rtc: rtc@7090000 {
+> +			compatible =3D "allwinner,sun252i-v861-rtc",
+> +				     "allwinner,sun50i-r329-rtc";
+> +			reg =3D <0 0x07090000 0 0x400>;
+> +			interrupts =3D <138 IRQ_TYPE_LEVEL_HIGH>;
+> +			clocks =3D <&r_ccu CLK_BUS_R_RTC>, <&osc24M>,
+> +				 <&r_ccu CLK_R_AHB>;
+> +			clock-names =3D "bus", "hosc", "ahb";
+> +			#clock-cells =3D <1>;
+> +		};
 > +
-> +static const struct clk_parent_data r_ahb_apb_parents[] =3D {
-> +	{ .fw_name =3D "hosc" },
-> +	{ .fw_name =3D "losc" },
-> +	{ .fw_name =3D "iosc" },
-> +	{ .fw_name =3D "pll-periph" },
+> +		plic: interrupt-controller@30000000 {
+> +			compatible =3D "allwinner,sun252i-v861-plic", "thead,c900-plic";
+> +			reg =3D <0 0x30000000 0 0x4000000>;
+> +			interrupts-extended =3D <&cpu0_intc 11>, <&cpu0_intc 9>,
+> +					      <&cpu1_intc 11>, <&cpu1_intc 9>;
+> +			riscv,ndev =3D <150>;
+> +			interrupt-controller;
+> +			#interrupt-cells =3D <2>;
+> +			#address-cells =3D <0>;
+> +		};
+> +
+> +		aclint_mswi: interrupt-controller@34000000 {
+> +			compatible =3D "allwinner,sun252i-v861-aclint-mswi",
+> +				     "thead,c900-aclint-mswi";
+> +			reg =3D <0 0x34000000 0 0x4000>;
+> +			interrupts-extended =3D <&cpu0_intc 3>, <&cpu1_intc 3>;
+> +		};
+> +
+> +		aclint_mtimer: timer@34004000 {
+> +			compatible =3D "allwinner,sun252i-v861-aclint-mtimer",
+> +				     "thead,c900-aclint-mtimer";
+> +			reg =3D <0 0x34004000 0 0x8000>;
+> +			reg-names =3D "mtimecmp";
+> +			interrupts-extended =3D <&cpu0_intc 7>, <&cpu1_intc 7>;
+> +		};
+> +
+> +		aclint_sswi: interrupt-controller@3400c000 {
+> +			compatible =3D "allwinner,sun252i-v861-aclint-sswi",
+> +				     "thead,c900-aclint-sswi";
+> +			reg =3D <0 0x3400c000 0 0x1000>;
+> +			#interrupt-cells =3D <0>;
+> +			interrupt-controller;
+> +			interrupts-extended =3D <&cpu0_intc 1>, <&cpu1_intc 1>;
+> +		};
+> +	};
 > +};
-> +
-> +static SUNXI_CCU_MP_DATA_WITH_MUX(r_ahb_clk, "r-ahb", r_ahb_apb_parents,=
- 0x000,
-> +				  0, 5,		/* M */
-> +				  8, 2,		/* P */
-> +				  24, 3,	/* mux */
-> +				  0);
-> +static const struct clk_hw *r_ahb_hws[] =3D { &r_ahb_clk.common.hw };
-> +
-> +static SUNXI_CCU_MP_DATA_WITH_MUX(r_apb0_clk, "r-apb0", r_ahb_apb_parent=
-s,
-> +				  0x00c,
-> +				  0, 5,		/* M */
-> +				  8, 2,		/* P */
-> +				  24, 3,	/* mux */
-> +				  0);
-> +static const struct clk_hw *r_apb0_hws[] =3D { &r_apb0_clk.common.hw };
-> +
-> +static SUNXI_CCU_GATE_HWS(bus_r_ppu_clk, "bus-r-ppu", r_apb0_hws, 0x1ac,
-> +			  BIT(0), 0);
-> +static SUNXI_CCU_GATE_HWS(bus_r_rtc_clk, "bus-r-rtc", r_ahb_hws, 0x20c,
-> +			  BIT(0), 0);
-> +
-> +static struct ccu_common *sun252i_v861_r_ccu_clks[] =3D {
-> +	&r_ahb_clk.common,
-> +	&r_apb0_clk.common,
-> +	&bus_r_ppu_clk.common,
-> +	&bus_r_rtc_clk.common,
-> +};
-> +
-> +static struct clk_hw_onecell_data sun252i_v861_r_hw_clks =3D {
-> +	.num	=3D CLK_BUS_R_RTC + 1,
-> +	.hws	=3D {
-> +		[CLK_R_AHB]		=3D &r_ahb_clk.common.hw,
-> +		[CLK_R_APB0]		=3D &r_apb0_clk.common.hw,
-> +		[CLK_BUS_R_PPU]		=3D &bus_r_ppu_clk.common.hw,
-> +		[CLK_BUS_R_RTC]		=3D &bus_r_rtc_clk.common.hw,
-> +	},
-> +};
-> +
-> +static const struct ccu_reset_map sun252i_v861_r_ccu_resets[] =3D {
-> +	[RST_BUS_R_PPU]		=3D { 0x1ac, BIT(16) },
-> +	[RST_BUS_R_RTC]		=3D { 0x20c, BIT(16) },
-> +};
-> +
-> +static const struct sunxi_ccu_desc sun252i_v861_r_ccu_desc =3D {
-> +	.ccu_clks	=3D sun252i_v861_r_ccu_clks,
-> +	.num_ccu_clks	=3D ARRAY_SIZE(sun252i_v861_r_ccu_clks),
-> +
-> +	.hw_clks	=3D &sun252i_v861_r_hw_clks,
-> +
-> +	.resets		=3D sun252i_v861_r_ccu_resets,
-> +	.num_resets	=3D ARRAY_SIZE(sun252i_v861_r_ccu_resets),
-> +};
-> +
-> +static int sun252i_v861_r_ccu_probe(struct platform_device *pdev)
-> +{
-> +	void __iomem *reg;
-> +
-> +	reg =3D devm_platform_ioremap_resource(pdev, 0);
-> +	if (IS_ERR(reg))
-> +		return PTR_ERR(reg);
-> +
-> +	return devm_sunxi_ccu_probe(&pdev->dev, reg, &sun252i_v861_r_ccu_desc);
-> +}
-> +
-> +static const struct of_device_id sun252i_v861_r_ccu_ids[] =3D {
-> +	{ .compatible =3D "allwinner,sun252i-v861-r-ccu" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, sun252i_v861_r_ccu_ids);
-> +
-> +static struct platform_driver sun252i_v861_r_ccu_driver =3D {
-> +	.probe	=3D sun252i_v861_r_ccu_probe,
-> +	.driver	=3D {
-> +		.name			=3D "sun252i-v861-r-ccu",
-> +		.suppress_bind_attrs	=3D true,
-> +		.of_match_table		=3D sun252i_v861_r_ccu_ids,
-> +	},
-> +};
-> +module_platform_driver(sun252i_v861_r_ccu_driver);
-> +
-> +MODULE_IMPORT_NS("SUNXI_CCU");
-> +MODULE_DESCRIPTION("Support for the Allwinner V861 PRCM CCU");
-> +MODULE_LICENSE("GPL");
 >=20
 >=20
 
