@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796861656;
-	b=G9wHSKwIf+RYY35MonseZhCfYldarKGi0oSElCSpRyK3QrRfrPOpg4Zq2qL4+a0LvoJ9
-	 1znXoTzMvYnUiRwYhQS24dI8rqt7mHjwF6Kv84w2vZSAgcKBPLlz6n7tCgevNQskPWD1u
-	 IQ6v8dnqD9sJ/L9Lh9F9M/gHLYpPsJzYmjzVFs/EJNtzY4Bg8iC49zkeVwtlBwF07Qv6f
-	 KoIRF1dnMEOB1tZryh9X/6srnSdqXnqqbn77OFD0QDXyOIucPmPNomeYoa+jN+OZSlz6g
-	 p/ZvUmiO7oTyewMhFhiaivgm6rFx/nnC6K/3tBO8/IfljhxIPrEhHXR0cYU74sCse/Q==
+	t=1796864676;
+	b=YB2kb2X20r4NEeeNhnaRtC3GQJV4FAeiYM61iUEeyb5Tqnp23sFu/thloLrxEBJIfL+X
+	 OHexx3UX+hh6vP5jZOfjiBHSgzscx/lGhk32ZReeMVPOOT/wNbwOZ0gNPuPko/Obh82KL
+	 fT8CnjyCxbFQBQRCsxYkYm6kNnHubNBr+Pue0NT9/UIXf2hL/H26RBoEYga/ON/fOVtL7
+	 qUiFKcE4ySVzjdvN0+sMTYGuiQ6eDujT9TmxqQWMoAhGjVFEzHibxVDIYaemCKg7WxBLx
+	 lcTbS7yVXjZUeo7w9MNJLjrxS0uVnpZsDckUTQ0NYLwHUjrC8986Du3kXNIpVtSN6Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796861656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796864676;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=2i2gjvvQQOGBH4idL3uCKGynqwhytmo+7kx2JH3ryR0=;
-	b=c2b7Xsp+CtV952Ml4pwBMGjh4ht1/P5xnNwg22iwUqFuFA93iCeczkug9z7Mrwo4K76B
-	 a/I/iK5AsfH92LMGgZtWkiLBykEELe52IvHi7BKl5Ql460ogP7v4XP6/RpMgI5ItdHgTt
-	 vQtbOUg/dIfzT+rYanzqWmTg+DXPcdZTh+pY/vBcpFS4o/86Om/hUbaJN1aybSourGpsI
-	 CcN3PrQ5VXfM3s5koxquLYZpMWqyhUDkHE35AgxrAppb8/de9AUkBhRspIQ13jZdqvr/g
-	 K15eIA74LYADFoMHk7RsC+yD4MZrTQFQnODsOSt+F7epxtUBxctidv9JOFFSEt2yBvg==
+	bh=iGnkto7ua/lzIuIOCxzHh5VdsZXcHaTSUQnfiYSQDr0=;
+	b=S0BagEtQXj4bEE8J0tzFynlFa3MejnVRZ8HEESN5tbpbOiyjNUzKs/Od0+T3F5jiKmvh
+	 i1plm27+lLB4BNAlyWivPS6iYtKZY/SRBdXx8Rri5jGoHs0PTIlRhDxcYlZ/bJ3EBn79y
+	 ofDYRzE1YdJbt60uTmFCoryTIVzduFFksuE384/pGL1U3yW0/TK87jDo68kmlgm2j3Nat
+	 GP3rCLBcaaq9aGY6IYAhinb+Snun4mQc35z5LrLvOlW25GEhxwmP+4/hwm/q/489UdBS8
+	 5wFt5KQafiKXyG/nKWMVbdiD79kFgO8eTxBmgwgZp9ixFjOIXx1KhMYo7kAUZ2KpHmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtoF3xsm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+IHQoSs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE44606A31A;
-	Thu, 10 Dec 2026 00:14:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 223E0606A31A;
+	Thu, 10 Dec 2026 01:04:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtoF3xsm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE45D1F0092B;
-	Thu, 10 Dec 2026 00:14:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+IHQoSs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B46BC1F0092B;
+	Thu, 10 Dec 2026 01:04:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796861656;
-	bh=2i2gjvvQQOGBH4idL3uCKGynqwhytmo+7kx2JH3ryR0=;
+	s=k20260515; t=1796864675;
+	bh=iGnkto7ua/lzIuIOCxzHh5VdsZXcHaTSUQnfiYSQDr0=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HtoF3xsmwGI/C2snmQF5KrozUM2n1Nodca+GIbQN/eHKAx92jQniM/D+MhNiHCSOJ
-	 jPqiI5DY0TUhVoBa9nNGdkFmKue3HoLb0h9LNH05yJ9Wf8aoKddjkquOEFPUhEY2WE
-	 CAy0n1dUXG/CVY2k9ZscCHSRm8zLGVkDgOteHpKsonB1jPksyEKkJlDCxunBjRBRV5
-	 opOt7iICCsZ2BdAxxerSLKVdZVuoPbYTy+uK2g8PgY0UEquw6xIQZKC0gDCOqtgChX
-	 xW2TGRNTsTJz7zhC/7MZTanHUnog7gkp3UEwVXhHLPEONXWL4s5g17ITjo2Sc2VGKW
-	 rPJc/rrnWXdIw==
-Subject: Re: [PATCH net] net: phy: xpowers: prevent TX trim wraparound on
- AC200 and AC300
+	b=b+IHQoSsia9OafPSLV6y11CL2d6MP3iiWsVZm4n45DfqcHtdRHI0kbEBJqMbZW0tF
+	 AIfax82uE2zOhQNWENUiysSHZUWGBpg/nBanblKC0jBj/f6rcAM8SkuVubyffe8JbF
+	 UfLOXuAoMKjhpk1FXPfJln3fssM05Q39tKl422k8/bsKRpWUiLeFHgAg4/vYLo2vrx
+	 aeWA07B2SEDHrFQvCObIRLGXfVnBMvFirDrprJ9l24YvcJy7nDoNvvyl/9tQui8Mwz
+	 NRIChpvwwB3PTfxtXOkJip1/j6Iy5/gfWSHBtJT5BwaibMHi3rL8Gv1se88uzjvKqi
+	 R8KwvYag+WX8g==
+Subject: Re: [PATCH net-next 1/2] net: stmmac: implement ndo_set_rx_mode_async
+ callback
 From: netdev-bot+sashiko@kernel.org
-To: james.hilliard1@gmail.com
-Cc: netdev@vger.kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, vaksick@gmail.com,
- linux-sunxi@lists.linux.dev
-Date: Thu, 10 Dec 2026 00:14:15 +0000
-Message-ID: <179686165523.3148.5258650109280079462@kernel.org>
-In-Reply-To: <20261205-submit-acx00-ephy-tx-trim-v1-v1-1-ff8d0f6499cb@gmail.com>
-References: <20261205-submit-acx00-ephy-tx-trim-v1-v1-1-ff8d0f6499cb@gmail.com>
+To: lorenzo.bianconi@oss.qualcomm.com
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, wens@kernel.org,
+ jernej.skrabec@gmail.com, samuel@sholland.org, rmk+kernel@armlinux.org.uk,
+ jacob.e.keller@intel.com, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
+Date: Thu, 10 Dec 2026 01:04:34 +0000
+Message-ID: <179686467423.3148.4449783753922969804@kernel.org>
+In-Reply-To: <20261207-stmmac-rxc-clock-fix-p0-v1-1-9ae54485710b@oss.qualcomm.com>
+References: <20261207-stmmac-rxc-clock-fix-p0-v1-1-9ae54485710b@oss.qualcomm.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -76,129 +78,105 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The patch is titled and tagged (Fixes: 6cc2fbceb49b) as a fix
-  for TX trim wraparound.
-- [Low] acx00_ephy_tx_trim() replaces every negative factory trim with
-  ACX00_EPHY_TX_TRIM_MAX (+7, maximum TX amplitude).
+- [Medium] Four stmmac ethtool self-tests now fail every time:
+  stmmac_test_hfilt, stmmac_test_pfilt, stmmac_test_mcfilt and…
+- [Low] The patch has a Fixes: 4218647d4556 tag, which marks it for
+  stable trees back to that commit.
 
 --
 
-net: phy: xpowers: prevent TX trim wraparound on AC200 and AC300
+net: stmmac: implement ndo_set_rx_mode_async callback
 
-This patch moves the AC200/AC300 EPHY TX trim calculation into a shared
-acx00_ephy_tx_trim() helper, which decodes the fuse as a four-bit two's
-complement value. Any result outside 0..+7 falls back to +7 with a warning.
-The patch also drops the +3 offset on AC300 and keeps it on AC200.
+The driver moves from ndo_set_rx_mode() to ndo_set_rx_mode_async(). The
+new callback runs in process context under RTNL, so it can block PHY RXC
+clock-stop while the MAC filter registers are written. The mac set_filter
+ops now take the uc/mc address list snapshots supplied by the core.
 
-> diff --git a/drivers/net/phy/xpowers/ac300.c b/drivers/net/phy/xpowers/ac300.c
-> index 37e40c16cece6..68534e6f4d194 100644
-> --- a/drivers/net/phy/xpowers/ac300.c
-> +++ b/drivers/net/phy/xpowers/ac300.c
-
-[ ... ]
-
-> @@ -370,11 +369,9 @@ ac300_ephy_ctl_create(struct phy_device *phydev,
->  	}
->  	priv->sys_control |= AC300_SYS_CONTROL_ENABLE_BITS;
->  
-> -	/* The vendor driver supplies no transfer function beyond this offset. */
-> -	bgs_effuse_code = (calibration + AC300_EPHY_BGS_EFFUSE_OFFSET) &
-> -			   FIELD_MAX(AC300_EPHY_BGS_EFFUSE_MASK);
-> -	priv->ephy_config =
-> -		FIELD_PREP(AC300_EPHY_BGS_EFFUSE_MASK, bgs_effuse_code);
-> +	bgs_effuse_code = acx00_ephy_tx_trim(phydev, fuse, 0);
-
-[Severity: Medium]
-Could this lower TX amplitude on AC300 parts that never wrapped?
-
-AC300 parts fused 0..4 used to be programmed 3..7, which matches the vendor
-driver. With an offset of 0 they are now programmed 0..4, three trim steps
-lower.
-
-The commit message says 865 of the 1,694 AC300 readings were 5..7. That
-leaves 829 readings in 0..4, roughly half the parts.
-
-acx00_ephy_tx_trim() already clamps to +7. Wouldn't keeping the +3 offset
-with that clamp be enough to fix the reported failure? Fuse 6 would program
-+7 instead of wrapping to -7, and codes 0..4 would keep their current
-settings.
-
-The only AC300 evidence in the commit message is one board at factory code
-6, compared against a different AC200 board. There is no measurement or
-link test on an AC300 fused 0..4.
-
-The commit message also doesn't say whether the measured AC300 board had
-ACX00_EPHY_CONFIG_CALIBRATION_LOW set. That bit changes the TX level in
-__acx00_ephy_config_init():
-
-	if (priv->is_ac300 && priv->use_low_calibration_tuning) {
-		afe_eq_rx_detect =
-			ACX00_PAGE6_AFE_EQ_RX_DETECT_LOW_CAL_VALUE;
-		tx_level_value = ACX00_PAGE6_TX_LEVEL_LOW_CAL_VALUE;
-	}
-
-So one board may not cover both calibration populations.
-
-This is tagged as a Fixes: for the wraparound. Would it make sense to move
-the AC300 offset removal into a separate calibration change?
-
-> +	priv->ephy_config = FIELD_PREP(AC300_EPHY_BGS_EFFUSE_MASK,
-> +				       bgs_effuse_code);
->  	/* EPHY_MODE and BIST_CLK_EN stay clear for normal operation. */
-
-[ ... ]
-
-> diff --git a/drivers/net/phy/xpowers/acx00.c b/drivers/net/phy/xpowers/acx00.c
-> index cee6c7ff0278e..5fbf384710134 100644
-> --- a/drivers/net/phy/xpowers/acx00.c
-> +++ b/drivers/net/phy/xpowers/acx00.c
-
-[ ... ]
-
-> @@ -93,6 +95,24 @@ struct acx00_ephy_priv {
->  	bool xmii_rx_clock_inverted;
->  };
->  
-> +s8 acx00_ephy_tx_trim(struct phy_device *phydev, unsigned int fuse, u8 offset)
-> +{
-> +	s8 factory = FIELD_GET_SIGNED(ACX00_EPHY_CONFIG_CALIBRATION_MASK, fuse);
-> +
-> +	/*
-> +	 * The four-bit two's complement trim wraps from maximum TX amplitude
-> +	 * at +7 to minimum at -8. The offset can also hide a negative fuse
-> +	 * value, so check the factory trim as well as the sum.
-> +	 */
-> +	if (factory >= 0 && factory + offset <= ACX00_EPHY_TX_TRIM_MAX)
-> +		return factory + offset;
-> +
-> +	phydev_warn(phydev, "TX trim fuse %#lx (%d), adjusted %d; using +%d\n",
-> +		    fuse & ACX00_EPHY_CONFIG_CALIBRATION_MASK, factory,
-> +		    factory + offset, ACX00_EPHY_TX_TRIM_MAX);
-> +	return ACX00_EPHY_TX_TRIM_MAX;
+> Fixes: 4218647d4556 ("net: stmmac: convert to phylink managed EEE support")
 
 [Severity: Low]
-Is +7 the right fallback for a negative factory trim?
+Can this be backported to the trees the Fixes tag points at?
 
-With a non-negative offset, a factory value in -8..-1 can't wrap. On AC300
-(offset 0) the sum is the factory value itself. On AC200 (offset 3) it
-lands in -5..+2. The only case that actually wraps is factory + offset > 7.
+The fix depends on the core ndo_set_rx_mode_async infrastructure:
+netif_rx_mode_run(), the address-list snapshot and reconcile code,
+netdev_work, and the netdev_hw_addr_list snapshots passed into
+set_filter. ndo_set_rx_mode_async is not in include/linux/netdevice.h at
+4218647d4556.
 
-The commit message says an AC200 fuse of 0xd "encodes -3". Under the same
-two's complement model, -3 on AC300 and 0 on AC200 are both in-range
-settings.
+There is no prerequisite note or stable annotation in the commit message.
+Stable trees could pick up a patch that won't build, and backporters get
+no hint that those trees need a different fix.
 
-Here they are replaced by +7, the maximum amplitude. That is 10 steps above
-the fused value for AC300 at -3, and up to 15 steps for -8.
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index b3524d46863da..3a00e4a01394f 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 
-The comment says the offset "can also hide a negative fuse value". That
-doesn't apply on AC300, where the offset is 0.
+[ ... ]
 
-Would a saturating min(factory + offset, ACX00_EPHY_TX_TRIM_MAX) handle the
-wraparound case without overriding negative fused trims?
+> @@ -7582,7 +7589,7 @@ static const struct net_device_ops stmmac_netdev_ops = {
+>  	.ndo_change_mtu = stmmac_change_mtu,
+>  	.ndo_fix_features = stmmac_fix_features,
+>  	.ndo_set_features = stmmac_set_features,
+> -	.ndo_set_rx_mode = stmmac_set_rx_mode,
+> +	.ndo_set_rx_mode_async = stmmac_set_rx_mode_async,
 
-> +}
+[Severity: Medium]
+Does this break the filter tests in stmmac_selftests.c?
+
+With the async op set, __dev_set_rx_mode() in net/core/dev_addr_lists.c
+no longer calls the driver inline. It only queues the update:
+
+	if (ops->ndo_set_rx_mode_async || ops->ndo_change_rx_flags ||
+	    netdev_need_ops_lock(dev)) {
+		netif_rx_mode_queue(dev);
+		return;
+	}
+
+The queued work runs from netdev_work_proc(), which calls
+netdev_lock_ops_compat(dev). stmmac is not ops-locked, so that becomes
+rtnl_lock().
+
+For ETHTOOL_TEST, __dev_ethtool() sets need_rtnl because
+!netdev_need_ops_lock(dev) is true. It then holds RTNL for the whole of
+stmmac_selftest_run().
+
+stmmac_test_hfilt() then does:
+
+	ret = dev_mc_add(priv->dev, gd_addr);
+	if (ret)
+		return ret;
+
+	attr.dst = gd_addr;
+
+	/* Shall receive packet */
+	ret = __stmmac_test_loopback(priv, &attr);
+
+The hash entry won't be in hardware until RTNL is released after the test
+run. Won't the "Shall receive packet" loopback time out with -ETIMEDOUT
+and set ETH_TEST_FL_FAILED?
+
+The same pattern appears in stmmac_test_pfilt() and stmmac_test_mcfilt()
+after dev_uc_add(), and in stmmac_test_ucfilt() after dev_mc_add().
+Promiscuous mode can't mask this, because stmmac_filter_check() returns
+-EOPNOTSUPP when IFF_PROMISC is set.
+
+Before this patch, the legacy branch of __dev_set_rx_mode() called
+stmmac_set_rx_mode() inline, so the filter was programmed before
+dev_uc_add() or dev_mc_add() returned. The later patch in the series,
+"net: stmmac: keep RXC running while accessing VLAN registers", doesn't
+touch the selftests, so the regression is still there at the end of the
+series.
+
+Could the selftests sync the rx mode after dev_uc_add() and dev_mc_add(),
+or program the filter directly? netif_rx_mode_sync() does this, but it is
+currently declared only in net/core/dev.h.
+
+>  	.ndo_tx_timeout = stmmac_tx_timeout,
+>  	.ndo_eth_ioctl = stmmac_ioctl,
+>  	.ndo_get_stats64 = stmmac_get_stats64,
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-submit-acx00-ephy-tx-trim-v1-v1-1-ff8d0f6499cb%40gmail.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207-stmmac-rxc-clock-fix-p0-v1-0-9ae54485710b%40oss.qualcomm.com
