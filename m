@@ -1,64 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796912898;
-	b=yEAJeF8DuyKxzQa7TrfCvsccbgVhfuXdtSeySY+6ub1qouhXB6p0sRZImC6/roWglK7w
-	 WhZvjEYNGYyrF8Nc2yTwThAegfJ06qxiqAqlaGzFOBBVPGxHK1zw0mgRLUAXfOP1LL/QL
-	 T19zz4dtGQX0WLfKigynVpuUlfMR62FDe8szYGReHA4c/7zNR3+0oVBlCd4Ex/gcqr5VI
-	 jQEQjhWAapg+uPbI57aDvjxxzqc6beDODmVeJjJ5KMQuVmcyNXyKTFHJ9h3ltRntE6FKa
-	 iwIXOQ+bdJ4dQ9l3Yesf87/SzYuxyaAN7jPJ7Kiw+phbNVfaVsGhzpsere1wUlsjyBA==
+	t=1796913262;
+	b=QiHUf1yaEilh/LeveRXb7oE7gB3a0EqpR9hNzMlyGZaQ8y0yxrA65oFkAc5EVFMoZ/A6
+	 ZVE+y23wp49ltxmGuI2aBb1IszaKLGj9HzzEPP9i0WHw1ckIC14Mu2nkEBLcynvxM2lkb
+	 WHogAovUsCeJ5ob7FWXicrbUdmWitwGe40EdpcoGMULtcbsAw3drFq6l1wh7OmY4jNk1g
+	 KYRSe6Q09gjB+Bt1kMVvpTd48psZPA+StZHi0i8VBL7JPH5XggK9GgD8VnaZAStrZw0UJ
+	 BcGU2xIJ/rpWG0zy5GHVs2og2VPXPWKGDNpMkpH2DhXZLJ+RHZUeoBzvCZEITuWEJew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912898;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=tJN/htR5sHcEkkb8nvywciemi7D79IuyQh3JKIMOZ4o=;
-	b=It2kNKQjNNAvn8c8/MDd5xMXjZrvkuZkbI84pTt436GOKDuONlntcNVLAtHi3sc6cONd
-	 E6XUTXA6JHN00aeGT7SaFc36CCg4kLNQMygfBWPEV0lTRhxFTYmMmB2kIA6WS60s6tAgU
-	 xK0+HIkTOY9YG0t2m/JkQ1bwrYzlmx4aw6pOnk+whXDqWTttb+aGqBevmTjWgpdHFAgaR
-	 YKbnfD+LB59Bwb+Vj6EyoRZ+Gj1OO2XLXKjp6gaceemU7Bb68TfOhT17FTMKiRL3ul3xe
-	 JJSjc1uik3/ZXhmUHUJ0McSaUwNL6cRdnrR+xv6YdxgzHkwo1EQg+ODRAx9fJkGfiYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796913262;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=nIIxWid//xouNM+/0w8Udt+x8p7EWH0YZofejguhnPY=;
+	b=iDQb2gjjakBo/Cbjp9dXRGLTcTOcAkAJSn31FgX9IY47GHnBBovWwTbyeGhWhFM259HQ
+	 8q9ikzrwpb22CK9V+X5140NyFQF5wbwzNGg1UhuSSrK83Rmtem7sP9uwVk+e0YZ2J4evP
+	 mbODSP6Lyv66rJ1OJzRBdRoGHNJW98dQPSkRbcGRhLWEm2VBixtilzfQRtvk+ai+yW6JE
+	 kYE4UG0INLFN9AO/D3jmdsbRA7IH+DiKgGgxDDHXEU478k2h8EjC12k8Eu8ZJPrRmDM9d
+	 1bOfVLce6v7hyosVvbi4/UfupTBvmRuU5du+j0OlXMt41dBa8ZfmmHHNYLjQysTlPsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OtEo6WaB;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X/wCAcN/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDC5606A31A
-	for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 14:28:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FDC5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C890606A31D
+	for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 14:34:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OtEo6WaB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=tJ
-	N/htR5sHcEkkb8nvywciemi7D79IuyQh3JKIMOZ4o=; b=OtEo6WaB2Gr8nR9VId
-	qZExb6GfP7FGcThKNe5dveZpVxXgwGyE/wWCHPJ9D8ZCGfYoNNoa5LFETBspf39w
-	zajV2P6t0xXCSwx2ybv4zOxf4bDqEDY2+fx5ZuoPH1umJQvHlIBlcHurgYqAPcqF
-	yixQd/ouQwJqCOvrnCPk70/dI=
-Received: from SYPC (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3V3HYthpr18b5Nw--.19848S2;
-	Thu, 10 Dec 2026 22:27:37 +0800 (CST)
-From: Yang Siyuan <hsyysy@163.com>
-To: Andre Przywara <andre.przywara@arm.com>,
-	Linus Walleij <linusw@kernel.org>
-Cc: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	linux-gpio@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4] pinctrl: sunxi: request the per-bank supply optionally
-Date: Thu, 10 Dec 2026 22:26:57 +0800
-Message-ID: <20261210142657.1084409-1-hsyysy@163.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <fe139625-2482-49d4-870a-71ae80ad491d@arm.com>
-References: <fe139625-2482-49d4-870a-71ae80ad491d@arm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X/wCAcN/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E66931F00936
+	for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 14:34:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796913261;
+	bh=nIIxWid//xouNM+/0w8Udt+x8p7EWH0YZofejguhnPY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=X/wCAcN/odkOfCrpB7Lkm8kYCNCEVWelATZIXXhkWjJD4YW/cPZvVeyiUW9faZ014
+	 WBX0LMv9jGedGjR0ZN7hvv8cAEthqDGKeNUdxKvqzbwT/9QSQeYbudL87K+Phi8UQX
+	 u7apMbcoFffV7i0cBF3R3ZOMlokeWlliO99yfyqQeOKdNbw3GLQmJRKTp3MNY+Dhe5
+	 c+3dtFSFXcrJL23kvvczYG7Z2ZfPyBy5ihHAgESYVtqGYZlEsHKZNxBrU5B95Zadcb
+	 zvunoIkderPIea/C1+f0b8V88s0v+IO0VEeNfco929Qf2Gck3T59YOAQ4dh4Ko6Ulx
+	 b19jpPycokNRw==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5be3cff0f6cso658750e87.0
+        for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 06:34:21 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErECy7h+CBuGizdSBjE/O8wvGaoxT+H4KuW9ARvm/y1e+jvk4Rx2Cak9gcbMQ227DMAeNtI0G/KL5Qiq2A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHPFvnn+RlgvvHmAklRkd7U7WhUNTiuyGRHBqCNlBo7h0GuqJ9p
+	rxcGskuktDRe48Ny76CGOTzMZEQNVniiFtTRME0/GzMAQLvB/HZvxSEv9rsqbZV5iKpEh1TqWDI
+	R/VTcJ/qPlXPyfepb7ebZaohZ/MSg5GQ=
+X-Received: by 2002:ac2:57cc:0:b0:5c4:fead:5f44 with SMTP id
+ 2adb3069b0e04-5c4fead6019mr407714e87.57.1796913260742; Thu, 10 Dec 2026
+ 06:34:20 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -68,86 +59,33 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3V3HYthpr18b5Nw--.19848S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJFy5Kr45GrW3trWrCw1kuFg_yoW5tFykpF
-	ZIgrnakr1kAFWxJanYkw43ta4ruwn7JFW8AryFgrW5Cr45WF1xGr4DKr15uF97Gw1kJw1j
-	yrW5Wa4fJFs0v3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRwmRUUUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7hlFeWsattlAhwAA3S
+References: <20261206214510.210859-1-enelsonmoore@gmail.com>
+In-Reply-To: <20261206214510.210859-1-enelsonmoore@gmail.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 15:34:08 +0100
+X-Gmail-Original-Message-ID: <CAD++jLn-kbMddYzPr7wnhhG74QPtDth2tOW6nuLiL+N6moRi9A@mail.gmail.com>
+X-Gm-Features: Aa3M54qK0_byadrDm7gznQctwxPqwjeffRZjV77u7bK8n6TtOpDmv7LrQnySw50
+Message-ID: <CAD++jLn-kbMddYzPr7wnhhG74QPtDth2tOW6nuLiL+N6moRi9A@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: sunxi: replace GPLv2 license headers with SPDX-License-Identifier
+To: Ethan Nelson-Moore <enelsonmoore@gmail.com>
+Cc: linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Andre,
+On Sun, Dec 6, 2026 at 10:45=E2=80=AFPM Ethan Nelson-Moore
+<enelsonmoore@gmail.com> wrote:
 
-thanks for the review, and no worries about the delay.
-
-On Thu, Dec 10, 2026 at 02:54:47PM +0100, Andre Przywara wrote:
-> And this in intended: every pin group should have its supply specified. 
-> Missing this was apparently not too critical in previous SoCs, but in 
-> newer SoC we hit issues with the voltage withstand mode being programmed 
-> incorrectly, leading to broken functionality. For instance on A523 
-> boards having the supply for PortC or not makes the difference between 
-> the eMMC working or not, same with some board's Ethernet.
+> Many files in drivers/pinctrl/sunxi contain GPLv2 boilerplate text in
+> their header comments. Replace this text with SPDX-License-Identifier
+> comments.
 >
-> So I don't think it's a good idea to just drop the warning: yes, we get 
-> warnings, but this gives an incentive to people to provide the right 
-> supply regulator.
+> These changes were largely scripted.
+>
+> Signed-off-by: Ethan Nelson-Moore <enelsonmoore@gmail.com>
 
-Agreed, I underweighted that when sending v4.
+Patch applied.
 
-One clarification: the patch does not change the IO-bias behaviour.  With
-regulator_get() and no supply the core hands out a dummy regulator, and
-sunxi_pinctrl_set_io_bias_cfg() already bails out when
-regulator_get_voltage() returns 0 ("Might be dummy regulator with no
-voltage set").  So a missing supply never programmed the voltage
-withstand mode; v4 only removed the warning.  On A523 that does hide a
-real board bug, which is your point.
-
-> PortL is indeed the only problematic one: since that typically drives 
-> the PMIC, and the PMIC provides the voltage, this provides a circular 
-> dependency. We have this in the comments of most DTs.
-
-Right.  I tested this on an RG35XX-SP (H700, 7.3.1):
-
-- vcc-pl-supply = <&reg_cldo3> (the PMIC's 3.3V vcc-io rail): the board
-  does not boot; it deadlocks exactly as the comments in the H6/A64 DTs
-  describe.
-- a dummy fixed 3.3V regulator: boots fine, the warning is gone, and
-  regulator_summary shows 7022000.pinctrl-vcc-pl as a consumer.
-
-So your dummy-regulator suggestion works on this hardware.  Note that the
-H616/H700 R_PIO has no io_bias_cfg_variant at all, so there the supply is
-only used to enable the rail, not to program a voltage.
-
-> So if this somewhat unavoidable message bothers you, can't you simply 
-> provide a dummy fixed regulator with the right voltage, to silence that 
-> message? And document the reason with a comment in the DT? Should we 
-> indeed do this for all boards' DTs?
-
-I see two workable options:
-
-1. Drop v4 and add a fixed vcc-pl regulator to the H616/H700 DTs (SoC
-   dtsi or per board), as you suggest.  This keeps the warning everywhere
-   else, at the cost of a dummy regulator in DT.
-2. Keep the driver change, but only use the optional lookup for
-   controllers without io_bias_cfg_variant (H616/H700 R_PIO), and keep
-   regulator_get() for the rest, so A523/A64 etc. keep the warning.  This
-   needs no DT changes and cannot deadlock.
-
-I am fine with either; which would you and Linus prefer?
-
-> P.S. I just test-booted my OrangePi Zero3 with vcc-pl-supply pointing to 
-> ALDO1, and it worked without complaints, actually, though I don't 
-> understand why. Have you tried supplying a vcc-pl-supply from the PMIC? 
-> Does it really fail probing both the pinctrl and PMIC then, effectively 
-> breaking the system?
-
-Our June attempt on RG35XX used ALDO1 (also a PMIC rail) and failed with
-pinctrl "Error applying setting" followed by MMC probe failures.  That
-ALDO1 node is marked "1.8v - unused" and has no voltage constraints, so
-part of that may have been the missing constraints, but ALDO1 is also
-behind the same PMIC/I2C dependency.  Your Zero3 result suggests the
-ordering can work there; on H700 the CLDO3 test above deadlocks.
-
-Thanks,
-Yang
-
+Yours,
+Linus Wallleij
