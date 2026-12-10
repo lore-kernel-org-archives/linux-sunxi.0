@@ -1,123 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796925662;
-	b=VQgoOvraqYG0n6qigQ9EGbWB7WC5mFHsLGWJL2wwTYz+Izzj/1dJPYaMYn7wwvvQ/Igd
-	 tYAR0hnzjHbUss3/Hy13EavxEwiRzw85M0IQG4C5Gb7l2RmXdIDk0Rnlpef6xR3F6mHT/
-	 WhKSak3w922BJZkyx5M4En8xm7i1DnMw8QfxVEs4yEx0jFOEjn7poDWIr1qe4L4Ewj6jo
-	 jumPUg2FkMcgNgZUxsrTJdU6d/q27I+lqXQoZ25rHai698zl5GKIPumS40KZtXY+cs4U0
-	 gDq6uT2kOyg2AI6xinhxUW7h+k+i00YZQLnRXU9HA/YJRRt6ZdRlij30XiP8iNqWFrg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796925662;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=beKPb8jY6v0cW25EzZsxrwUMhzdEraH7N+0fKkDSO3o=;
-	b=wc05u6QknY5q7pWcpK4xzqfKYtWavvaQyXVSf8qgxpdC+Ov8WnC7EAXvdgDzVqhK+fE1
-	 AkXI4et1IR7scq+xTVML4vo3svun2SmlMXHHpNzmjatALSZFqvS9yqaTyQnndF6CTtO/w
-	 FR09mTenoVEVLGIl2mrZvB1A+LIVhOyOcv4acY03WiNbsW+RzM43LiAciOdrs8Rxzu+6F
-	 HlB1SYGMbuIdz0NobnfXuIuj9nH/YlJlX7upygt4GXVqxhrNb0V/1seBccxxnDmf9JyoX
-	 lDuyoiFwclBZgjRJd383pYBaCJ749ZzeFin8h/Fsl3jIxMlK0PyDuTauhNfVMsrwicQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T9K26iBu;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eUMTjtMq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796925730;
+	b=eK6OpUaYGKyzjasCpmugS9K0VTIRt+vcmmG66GX+QnMcRB5GfJpgy27iWmMxOSr6kH4V
+	 5PTwYFWh1cCKIwk+8pD9UfvgJHej5PWV/PrkmLDq7SIBQBQo95pdvsySEJ5Wv7N+3JkVW
+	 U5sUYzd1xVPXyqBJA2Hps7ZcCvorZDr9cm2BqqqNrTT/PobUjO743KQyIdyQrT5OY8Iqo
+	 SNx/P8CY0fqcODpk/801jrpdr+/3Jp8Whfgg487/uf+RiKs+X9WnvujkVW1GPWnZB9Lzx
+	 dZKKXN037Ans0jhbsD1KL1dgOIlYRezS6BkT6seKbMQFpQfZ2AX14/ZtzOreRBfPPwg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796925730;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=H2Y2dD/nbfitzps96Qe0ysPyJd0Zvgq6imF6P6IM/7E=;
+	b=iDHptSIJt5UWzKztCCx/5LAIjHIdkSLQwsLGmM+QUUGkq6sPlm28mhlM18KhNwtDkNeR
+	 fwN2uVsSQQlDpjd9gPpIwT0mOgvBdsMgmpFEY9jaR+BcMliYstufafaxP2DArwFKKVlST
+	 Oz4HbL1RW/trQVhXogwf+a5Ky+gVgbibLGOKoYyzGcPgTpmsP0fShK/lHI5i9WZZJbAJw
+	 UzV8+nJAoM3x+LyWzrxnPfYZHcfeaIHeNQLxz65R2bVH3UHjtbE82o9HXNTJ4KSE/Zit1
+	 UZ1BpdpBy66A7mXrLuorqbk8Y048dDGalmaPYSC0wUK1F38Wh7HMfNP16lnbJvYXBew==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3klRmEW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D942606A338
-	for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 18:00:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D942606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CFC4606A31D
+	for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 18:02:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=T9K26iBu;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eUMTjtMq
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BAGEvTI2396914
-	for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 18:00:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	beKPb8jY6v0cW25EzZsxrwUMhzdEraH7N+0fKkDSO3o=; b=T9K26iBuYDU8RTYh
-	JR2jrlLvDrJjSyoa/qVTmWyGdCbcXVts7r40jeqKTbLguSmf1/6w1+7vETTKFixR
-	oQH7ciuU30HvyR1GzhwO2g7PUsthFx3DNlU7XxSK5KSZ0s5dsWuxcqAWN7wUPH2C
-	MOlli/bfmANhqMTGm5mHbGe2bl5hh9TWOBFdA+stAXl+cmXC14KsE2kd0bNRAHxa
-	F9kfPx9HE1gHutyTqR8mDYdNlHoUPQWTghr4NcyBN9W4/DRF1onpU0ipd2K2Fxr0
-	LIaf28riEdYPhGiE/8XcFqdv9kfPYrKZztO150xnus6N3YFPKqOuPpVkRdR8hmW7
-	4bDInw==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jfn2nbc70-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 18:00:59 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f0578f1d51so34038175ad.3
-        for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 10:00:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796925658; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LfmvQslbeBa0rEY1c3t9n9mQFRetN9oF+ZWPoQ23Ua9c9SBVx6R6CH883wLNihB7zs
-         2dm2LnsD5+JtBDk7OcuiDDueUh5EyOVYl/q5CLfq5twWjTDnoEQKbcxNg9fFWcy8QDtS
-         xZ2EAmKNyggDBMmM4tjYnfl7/Aqg95/ycMyVAty75n0efBvhA9pNvjPriCWBwiko5bXM
-         qVJWBiwHkh1DwCBoUjQHeam4yU3RJxneIOz4SXMTcbGHv2ZPJFTx6eL2FGW1cCHgw4az
-         VSPEWhZ7Z8x0oR1c/ew9JjO9aG4DmwYCAdlMHqB7maypY8TbOIFvE6p064484p5aE0EN
-         hQAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=beKPb8jY6v0cW25EzZsxrwUMhzdEraH7N+0fKkDSO3o=;
-        fh=2L+pb4FRqMw6hq52LJlrTptisj70SaHiasI9x9jNEe0=;
-        b=qsb3g+/1J5KqZ89afnQZ0dEGafmSm0UUkKRQ8Jmx82iAi8+iMz+U4Uk6+keiBKn7nN
-         aWeAyqCLN3f6ii068QYps73APkM4nJ2qP/Esi+2cLrLpKCl40WGp6C8UmRrh9mxmKqpk
-         Sy2bjKOmISg/7bf2CSnTFDXY0Hw9YT79Za4xdSJeNw7DKAgYUg1Sfw/4IMktDuj0fhgc
-         6l1k+PqqvoeZgccPDePssFavyH7RYWPz9QcRLwWaD+EZxhfDEhFXDBVcOtewyH3O1/sC
-         V0iumzW63U8N+GHzHuRWVbkYTPVMbEPpisM+IaqXiQnFRJ7SJfsI3OZ+trIWgwf/2XBa
-         /ckA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796925658; x=1797530458; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=beKPb8jY6v0cW25EzZsxrwUMhzdEraH7N+0fKkDSO3o=;
-        b=eUMTjtMqXM1UOgQfBfwJQh5Xle0X0DeySyM8z/d3ECynmSBPgt2+7sHA5xVO3daUbh
-         dQhLR/frlDR6OSRFnzjye2/T15c5gOZaRnF5CEVJBqIEJvAFRG2l14Wx6eeu0hzvsTNw
-         Ie6EbX3pDy0ajFjCWgVmhaPuiM1+3ZZAXqroqZB2WTmmBwGJc8YkBQn80XRVnpFDrt6W
-         UhEpIj1kCRuqx06YwGYfcYIuZODHS1488kAzH2ZKUSFqq6B5xz2J8r103nxnJ31HWtV2
-         Zz/hUy3imn8MFFJWfYExICSgHGXXqQ7T2zf1cKFCXVI3JrQE98Q2s0YWtTn3lAn0v1fn
-         C7IA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796925658; x=1797530458;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=beKPb8jY6v0cW25EzZsxrwUMhzdEraH7N+0fKkDSO3o=;
-        b=SIhUSHdCXNc+LkZtFnVJLXUZ5nZJyjnaMLToQpGL4j59JIikM0dvVqTegC4DrZ0EA1
-         d+VyYeQ9QDhYmoT7tIU9JOXRvl/wHyfdvzzQQnacbw50QPdkJ1oiq1+lGaiUKrtyjW9b
-         /xFg/A3fTcyZK6LnqVtL+uF6xJaaKlfF/wEUlFAYjOANLVVRRBWrzeMFRCHJ47K9bLPm
-         P0g9ElpkGKNahDKp372xjT+yyzPiIAxnYGPL5OrPRM/JNkeGO6diFyXa5phDZnuOi6QP
-         tIgRI/yKAnvcnjAqGCkSagunftDsopnf+R4HHEkFmqfVsi7Vum+Y5cJ7G5GB1nH3WDTB
-         EkOg==
-X-Forwarded-Encrypted: i=1; AL+hErEpKloLCtjO4g7iLAXIBkRgfe2jRB8kIxlQGBFNuLvEyqWMhJzf+vNJ2ODWIW4r1S8sKMGHXy35aa54TA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGB7ULAwqLgqxLLOSb6w2qHxP3QQ6XRR3gcsn9AXO1kPd4CpWVV
-	gtKN7LGDaCxZTt+xC9oMZHh4E6cxuH41NbXgez5whu4rEmJU6QtZPym1koGMfoNbdsN5YoqE2yW
-	3oCuEJsMmWy8SpjX95qclDhsBGqlDA+K8CFwuwbzyC7xXkAmhnTwQEn7T5qw9iKGGnpVXaBaDa2
-	CdQbkugvyDdP6TFzhNiu/EvxA8Gp2hfRYhAL1QRp6B
-X-Gm-Gg: AZFdTZempBUKoxRSH5sQMk6NXJOd4168vhCXJMxPN4ryVU29DPaH2bp9rP976yT+gCT
-	N9q9fwTJ/B7Rn/d5T/pm2WcVLnDeqjYG+JPjLosHiPHpWhFgLq250298cxeYfzxenL6DxcRJrrb
-	VfMZ2CFMhzcjoyu0cNBCMQlzqUAqakox4PVtQX1TZT0qwbrFGm+xjs5ALGOw==
-X-Received: by 2002:a17:903:f8d:b0:2f1:950d:f7de with SMTP id d9443c01a7336-2f47b58ad0fmr1902195ad.3.1796925658294;
-        Thu, 10 Dec 2026 10:00:58 -0800 (PST)
-X-Received: by 2002:a17:903:f8d:b0:2f1:950d:f7de with SMTP id
- d9443c01a7336-2f47b58ad0fmr1901755ad.3.1796925657808; Thu, 10 Dec 2026
- 10:00:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j3klRmEW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A788F1F00936;
+	Thu, 10 Dec 2026 18:02:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796925729;
+	bh=H2Y2dD/nbfitzps96Qe0ysPyJd0Zvgq6imF6P6IM/7E=;
+	h=Date:From:To:Cc:Subject;
+	b=j3klRmEWgshg9azB60d02Mr7RsMkg6vLX/0Ee2k+i1bAN/ZMghm5ORX1mXO5j8mp2
+	 +x31mN+F2Z9xuFz7qH96ZHlgladj3uNrWViptVSLjcJofuVCc8FdR2SDIS2uNz4CFA
+	 XJp7u/F6cqEpeYA2HBTuKR3rSR7uP+MLze0aXO63uOfJc/CHBRfXt28JBmprcNBU8Q
+	 etTvAv7JffAPayj4zOQrN1Fk+rpcMqrFWQWh4n2g4VXgsedYn3hvH60HdcGdpIFD0Q
+	 nQZHsxHqWHJ2RU4NfAzjwrwZF/IvUMb/7N7y2wGMGBfRrUr3D+p4sJo2L/B8Axg7pW
+	 0j7g+01lVVnEA==
+Date: Fri, 11 Dec 2026 02:02:06 +0800
+From: Chen-Yu Tsai <wens@kernel.org>
+To: soc@kernel.org
+Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej@kernel.org>,
+	Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [GIT PULL 2/2] Allwinner device tree changes for 7.5
+Message-ID: <axrpHmIsFjcbXagX@home.wens.tw>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -127,83 +56,193 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261127080625.1982574-1-alastair@d-silva.org>
-In-Reply-To: <20261127080625.1982574-1-alastair@d-silva.org>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 19:00:44 +0100
-X-Gm-Features: Aa3M54opNR8rRFclvGpDPY31RguyvdGmHak88vjL3SNaxm09OybMAZp87xvJYxM
-Message-ID: <CAPx+jO-0WPKJdSdvXGcn_9vCtCnNXE7aCACyGGcSKQzua+SQFw@mail.gmail.com>
-Subject: Re: [PATCH] pmdomain: sunxi: pck600: Initialize pd->pck in probe
-To: "Alastair D'Silva" <alastair@d-silva.org>
-Cc: Ulf Hansson <ulfh@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
-        Jernej Skrabec <jernej.skrabec@gmail.com>,
-        Samuel Holland <samuel@sholland.org>, linux-pm@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEwMDA3MSBTYWx0ZWRfXwjMdjthbyLzb
- 5nR/YjYDMsBCUUvQ6fTDMti/veS/YZ0utzKN0y8XnL880Lxt0Yo1hDuBAy4Ky0yOllGKz/0d+pi
- lUFoPuJdwJUCdxflyxcF1EPDiQX6GCicYHnVF4b07xpQ4DeZN5yVW4w3gdK2GvhC5TFfKQySE7S
- sk6Oc7kP+Njp48md7/6epZa/uLwdfqgB4b+qUaI4TpdiXib4njsh7+sCncHw6Zygp6xlamlrwmv
- ztwqIuPYItC2l14lED5d7sY03aPXeFMPOyyuMielKvisjOqeMAsNy1H9HS7D0ccawRkoNnPzU3E
- M65H9WzBX9MBsxvy9erlDKwhYVi1gDPoYw+lTfuVOxSea1GFs+73JZWvY5JYxDd8dmxSrh/kgR8
- ixWgxynSjnUmSGkrgKltfQqY2nldyLjbiUBdGkTDNef+HKkVoOpjkxtTJ6KtG/4xIL5uf7HE7x4
- OKQv7vcCIy1Ier+qgpg==
-X-Proofpoint-ORIG-GUID: 8FFexDVuJllroy9tDoNTFajSW-PauLQP
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEwMDA3MSBTYWx0ZWRfX/zIDhDeV7lhs
- 2WqWpQ4TkcfcaZ0bH194nl/GumbXbuyQAHwcMeMHM2vKhINzI7RoZvEYqQKUSkuqigE8ueHVEVt
- wukNpf0OnMLqbsVomYVXI9/RFOghcV8=
-X-Authority-Analysis: v=2.4 cv=dd4VTnXe c=1 sm=1 tr=0 ts=6b1ae8db cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_K5XuSEh1TEqbUxoQ0s3:22 a=kA6JbDqgAAAA:8 a=6-Wdi-41rgYYN34n_oMA:9
- a=QEXdDO2ut3YA:10 a=324X-CrmTo6CU4MGRt3R:22 a=bBOWYmWi5BjVhS_kLNXU:22
-X-Proofpoint-GUID: 8FFexDVuJllroy9tDoNTFajSW-PauLQP
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 phishscore=0 adultscore=0 lowpriorityscore=0
- malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612100071
-
-On Fri, Nov 27, 2026 at 9:06=E2=80=AFAM Alastair D'Silva <alastair@d-silva.=
-org> wrote:
->
-> sunxi_pck600_pd_set_power() dereferences pd->pck->dev on timeout.
-> sunxi_pck600_probe() never sets pd->pck, causing a NULL dereference.
->
-> Assign pd->pck =3D pck during probe.
->
-> Fixes: 76e4310115ca ("pmdomain: sunxi: add driver for Allwinner A523's PC=
-K-600 power controller")
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-
-Applied for fixes, thanks!
-
-Kind regards
-Uffe
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="CIuha1ajuwM1xlKw"
+Content-Disposition: inline
 
 
-> ---
->  drivers/pmdomain/sunxi/sun55i-pck600.c | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/drivers/pmdomain/sunxi/sun55i-pck600.c b/drivers/pmdomain/su=
-nxi/sun55i-pck600.c
-> index 81c3b18a38a4..46632278b8f4 100644
-> --- a/drivers/pmdomain/sunxi/sun55i-pck600.c
-> +++ b/drivers/pmdomain/sunxi/sun55i-pck600.c
-> @@ -175,6 +175,7 @@ static int sunxi_pck600_probe(struct platform_device =
-*pdev)
->                 pd->genpd.power_off =3D sunxi_pck600_power_off;
->                 pd->genpd.power_on =3D sunxi_pck600_power_on;
->                 pd->genpd.flags =3D pd_desc->flags;
-> +               pd->pck =3D pck;
->                 pd->base =3D base + PPU_REG_SIZE * i;
->
->                 sunxi_pck600_pd_setup(pd, desc);
-> --
-> 2.53.0
->
+--CIuha1ajuwM1xlKw
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+
+are available in the Git repository at:
+
+  https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git tags/sunxi-dt-for-7.5
+
+for you to fetch changes up to 36f8ec4c77f60c9303e96a8063d55ac467697648:
+
+  arm64: dts: allwinner: h6: orangepi: Move ALDO3 to Orange Pi 3 and 3 LTS (2026-12-11 01:30:46 +0800)
+
+----------------------------------------------------------------
+Allwinner Device Tree Changes for 7.5
+
+This cycle sees some SoCs gain DVFS and thermal throttling, and finally
+the inclusion of the AC200 companion chip co-packaged in the H6 SoC. We
+also have a new board supported: the Orange Pi 3 LTS, which is a respin
+of the original Orange Pi 3. Orange Pi H6 boards then had their common
+parts pulled into a common .dtsi file. The same factoring happened for
+the Orange Pi Zero Plus2 as well. On the older side of things, the old
+A33 SoC finally had its Cortex-A7 PMU enabled.
+
+The rest are some minor additions or fixes to existing boards.
+
+SoC additions and fixes:
+- A33: add Cortex-A7 PMU node
+- A100/A133: add CPU thermal trips and cooling maps
+- H6: add co-packaged AC200 companion chip (I2C3, PWM1 clock, RMII
+  pinmux, SID calibration) and include the GPU OPP table on all
+  remaining H6 boards
+- H616: add CPU cooling map, GPU OPP table, GPU thermal throttling, and
+  cover the audio codec RAMP register
+- A523: drop redundant status = "okay" properties
+
+Board additions, cleanups, and fixes:
+- Enable AC200 Ethernet on Tanix TX6/TX6 mini and TaiQiCat A01
+- Enable CPU frequency scaling on Orange Pi H6 boards and clean up the
+  shared sun50i-h6-orangepi.dtsi across One Plus, Lite 2, 3, and 3 LTS
+  (converting Orange Pi 3 to share it, fixing VCC-PG, and moving
+  board-specific regulators and common properties)
+- Orange Pi Zero Plus2 (H3 and H5): share common board .dtsi, disable
+  unused USB hosts, and add AP6212 LPO clock and Bluetooth support
+- Orange Pi Zero2/Zero3: fix Ethernet RX delay and SPI NOR supply, and
+  enable dual-line SPI NOR reads
+- YuzukiHD Chameleon: enable GPU
+- Miscellaneous fixes: A133 ethernet0 aliases (HelperBoard, Liontron
+  H-A133L), A64-OLinuXino phy-mode, Anbernic RG35XX RTL8821CS suspend
+  power, Banana Pi M2 Ultra eMMC clock limit, NanoPi NEO Air Wi-Fi LPO
+  clock, and Orange Pi 4A PHY enable delay
+
+New board:
+- Orange Pi 3 LTS (H6)
+
+----------------------------------------------------------------
+Abel Vesa (1):
+      ARM: dts: allwinner: nanopi-neo-air: Add LPO clock to WiFi pwrseq
+
+Andre Przywara (1):
+      arm64: dts: allwinner: a133: add ethernet aliases
+
+Arun Iyengar (7):
+      arm64: dts: allwinner: h616: Cover the codec RAMP register
+      arm64: dts: allwinner: orangepi-zero2: Let the PHY add the RX delay
+      arm64: dts: allwinner: h616: Add GPU OPP table
+      arm64: dts: allwinner: h616: Throttle the GPU from the GPU thermal zone
+      arm64: dts: allwinner: orangepi-zero2: Describe the SPI NOR supply
+      arm64: dts: allwinner: orangepi-zero2/zero3: Set the SPI NOR supply by label
+      arm64: dts: allwinner: orangepi-zero2/zero3: Read the SPI NOR over two lines
+
+Chen-Yu Tsai (9):
+      arm64: dts: allwinner: h6: orangepi-3: Use common sun50i-h6-orangepi.dtsi
+      arm64: dts: allwinner: h6: orangepi: Move CLDO2/CLDO3 to Lite 2
+      arm64: dts: allwinner: h6: orangepi: Fix VCC-PG supply in common dtsi
+      arm64: dts: allwinner: h6: orangepi: Move HDMI hvcc-supply to common dtsi
+      arm64: dts: allwinner: h6: orangepi: Move LED pinctrl to common dtsi
+      arm64: dts: allwinner: h6: orangepi: Add cpu-supply to all CPU cores
+      arm64: dts: allwinner: h6: orangepi: Drop unused usb0_id_det-gpios
+      arm64: dts: allwinner: h6: orangepi: Drop board model and compatible from dtsi
+      arm64: dts: allwinner: h6: orangepi: Move ALDO3 to Orange Pi 3 and 3 LTS
+
+Chukun Pan (1):
+      arm64: dts: allwinner: a523: drop redundant status=okay
+
+Daniel Drake (1):
+      arm64: dts: allwinner: t527: orangepi-4a: Add PHY enable delay
+
+Ivan Pfarher (6):
+      arm64: dts: allwinner: h5: orangepi-zero-plus2: Add LPO clock for AP6212
+      arm64: dts: allwinner: h5: orangepi-zero-plus2: Disable USB hosts
+      ARM: dts: allwinner: orangepi-zero-plus2: Add LPO clock for AP6212
+      ARM: dts: allwinner: orangepi-zero-plus2: Disable USB hosts
+      ARM: dts: allwinner: orangepi-zero-plus2: Share common board parts
+      ARM: dts: allwinner: orangepi-zero-plus2: Add AP6212 Bluetooth
+
+Jernej Skrabec (11):
+      arm64: dts: allwinner: h616: Add CPU cooling map
+      ARM: dts: sun8i: r40: bananapi-m2-ultra: Limit eMMC clock to 37.5 MHz
+      arm64: dts: allwinner: h6: orangepi: Add regulator ramp delays
+      arm64: dts: allwinner: h6: Add GPU OPP table to all boards
+      arm64: dts: allwinner: h6: orangepi: Enable CPU frequency scaling
+      arm64: dts: allwinner: yuzukihd-chameleon: Enable the GPU
+      arm64: dts: allwinner: h6: orangepi: Raise CPU regulator max voltage
+      arm64: dts: allwinner: sun50i-h6: Add AC200 companion chip
+      arm64: dts: allwinner: tanix: Enable Ethernet
+      dt-bindings: arm: sunxi: Add Orange Pi 3 LTS board
+      arm64: dts: allwinner: h6: Add Orange Pi 3 LTS
+
+Jun Yan (1):
+      arm64: dts: allwinner: h6: taiqicat-a01: Enable Ethernet
+
+Rajan Yadav (1):
+      arm64: dts: allwinner: a100: Add CPU thermal trips and cooling maps
+
+Roman Riabenko (1):
+      arm64: dts: allwinner: a64: olinuxino: Fix phy-mode
+
+Tim Douglas (1):
+      ARM: dts: sun8i: a33: Add the Cortex-A7 PMU
+
+Yang Siyuan (1):
+      arm64: dts: allwinner: rg35xx: keep RTL8821CS powered during suspend
+
+ Documentation/devicetree/bindings/arm/sunxi.yaml   |   5 +
+ arch/arm/boot/dts/allwinner/sun8i-a33.dtsi         |   9 +
+ .../boot/dts/allwinner/sun8i-h3-nanopi-neo-air.dts |   2 +
+ .../dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts | 127 +---------
+ .../dts/allwinner/sun8i-r40-bananapi-m2-ultra.dts  |   2 +
+ .../dts/allwinner/sunxi-orangepi-zero-plus2.dtsi   | 147 ++++++++++++
+ arch/arm64/boot/dts/allwinner/Makefile             |   1 +
+ arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi     |  29 +++
+ .../boot/dts/allwinner/sun50i-a133-helperboard.dts |   1 +
+ .../dts/allwinner/sun50i-a133-liontron-h-a133l.dts |   1 +
+ .../boot/dts/allwinner/sun50i-a64-olinuxino.dts    |   3 +-
+ .../allwinner/sun50i-h5-orangepi-zero-plus2.dts    | 130 +---------
+ .../dts/allwinner/sun50i-h6-orangepi-3-lts.dts     | 121 ++++++++++
+ .../boot/dts/allwinner/sun50i-h6-orangepi-3.dts    | 261 ++-------------------
+ .../dts/allwinner/sun50i-h6-orangepi-lite2.dts     |  46 ++--
+ .../boot/dts/allwinner/sun50i-h6-orangepi.dtsi     |  72 ++++--
+ .../boot/dts/allwinner/sun50i-h6-pine-h64.dts      |   1 +
+ .../boot/dts/allwinner/sun50i-h6-taiqicat-a01.dts  |  40 ++++
+ arch/arm64/boot/dts/allwinner/sun50i-h6-tanix.dtsi |  41 ++++
+ arch/arm64/boot/dts/allwinner/sun50i-h6.dtsi       |  53 +++++
+ .../boot/dts/allwinner/sun50i-h616-gpu-opp.dtsi    |  62 +++++
+ .../dts/allwinner/sun50i-h616-orangepi-zero.dtsi   |   3 +-
+ .../dts/allwinner/sun50i-h616-orangepi-zero2.dts   |   8 +-
+ arch/arm64/boot/dts/allwinner/sun50i-h616.dtsi     |  27 ++-
+ .../dts/allwinner/sun50i-h618-orangepi-zero3.dts   |   4 +
+ .../allwinner/sun50i-h618-yuzukihd-chameleon.dts   |   5 +
+ .../allwinner/sun50i-h700-anbernic-rg35xx-plus.dts |   1 +
+ arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi     |   1 -
+ .../boot/dts/allwinner/sun55i-a527-cubie-a5e.dts   |   1 -
+ .../boot/dts/allwinner/sun55i-h728-x96qpro+.dts    |   1 -
+ .../boot/dts/allwinner/sun55i-t527-avaota-a1.dts   |   1 -
+ .../boot/dts/allwinner/sun55i-t527-orangepi-4a.dts |   3 +-
+ 32 files changed, 659 insertions(+), 550 deletions(-)
+ create mode 100644 arch/arm/boot/dts/allwinner/sunxi-orangepi-zero-plus2.dtsi
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun50i-h6-orangepi-3-lts.dts
+ create mode 100644 arch/arm64/boot/dts/allwinner/sun50i-h616-gpu-opp.dtsi
+
+--CIuha1ajuwM1xlKw
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE2nN1m/hhnkhOWjtHOJpUIZwPJDAFAmsa6R4ACgkQOJpUIZwP
+JDDeAhAA4w+YDXoU1JNQQe3tt88+j2AqvGdtruFsQLASY0Hv6MHmscQdflu0U4Ts
+17BqIC6wSo+WthFHtUSe0NNyQVewqmWeinsMStatgHC0xzOKaO/aVQzDCV7DgYES
+OGFhFjQK+X/G3pUCZFJWFFFctE+erEzG82oy7e1VklZyAWwA04W1qLEUjersdksO
+GLCtJuy90iCkSW38fgGyqb8rPk60f/Q7gXPbGVUmKvlXVeibg0dOBtXGJ93xT2kc
+HEkuiitEmkmRBC0T5YQiUxxfd1ApthG6iqs4Q6kVo4Tq8UKsiL8HIhSxrlekiz4v
+OA9y/nA2F8RkAS7PQ56sG9pNG5KEXG9t0zfwVYjav/NrhCWAaVOjI1NfBo47V0Gh
+L8rFigwrxGllOiKodAHn45ifV/Nn9OMRbJ3ydyCwxhYsZ3YT1QAP+eWtYe8KbVHH
+S9ilhiZiJXYWQvG0k8JHCTUMiO47fQNXMG7nbHcSA/Uk4mz5YBQOaK2HXaGu5l6C
+4g18Y4BJNw5byyRfnmpma9PwqrhPGm06Djs22AesyobI/7QkRSPhM15nJ6If4In/
+WokgGREp9ySdL+s0mR6ay1U6CLLEPQpga+3QfnULVcAFgT1Tn30K/Lbrf0WjkpTa
+Jc3pwTSAFhn0KQZW0Uep0pD3Fu/2sIQSyZMSQFmgLYtWAGpV2qc=
+=dvP7
+-----END PGP SIGNATURE-----
+
+--CIuha1ajuwM1xlKw--
