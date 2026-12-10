@@ -1,53 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926800;
-	b=r0yUotX0q9Iv067tvErpVYYH037cHyI91hS+eKsTdbQoSDVGmozpNluvMmTX5PQjmTHs
-	 aicebL+xAcaunu7+/Pbqjei5HZlnNq6HrU8JnPHrRVIAEega4+7+uKYJpuJoj162NDsT3
-	 LBZRXDanFNz0RloeWYp19cWFcaBpMB2PyWvXM0HyzBNzC9yJtpoTs6tNFem2EiOSg/5O6
-	 wrMG4fCJYZOQ0lEiN7y1cxDQwaCYYeuk/pD9ctN56msFQh/TKi9YPD+r0S5o6jQ2zUmtZ
-	 sQcjZWC/uERNt1VpOh2h/PRK982cK+WNJyk/iWXh3f7zp3ELFcvSBwOIiBDiviVjEUA==
+	t=1796927194;
+	b=zbtdu+2qdL5EUzNVc7RsCXR2P1J1Xe1KKKtC/bVDz4pJwAIEHUXyorg4WzPR2cCh56CL
+	 RQGsEnb/M2ahIKbQIIbjhJMVJ3tjhuZ4w/oqQn5rd7j/e7O17NoByDr2W+hci6KVSLdw9
+	 oTU35ycZ+dxaCo3e918A915PlveQNc5oivqwDmKfiko+uLZEO0g/W2kjiZdNicOUVZYOB
+	 EupFT67No9hvbFwwsjKmSF9IWMY5n4MrOe9OFRpcwLTDmaPnXZCkbPa4As4rIoNQm/eQi
+	 Xkt8INu7OBvpkGJS4PFP5xtdFF6ehs5YAU7J3IwiDlyPKowbvFixc1iB8HJpHztGbqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926800;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=iIylibi0B/n5IFi5SjgUavOE5S6axjJabzVgOSeL8k0=;
-	b=AFMwx5RN7Uw8VgSlCqusqzORrOoXBNfcZegUDMa1Oxzp6leGs9FG0jJLv9DSXKjYscUX
-	 UlnXSoVEOSPlbH8R6iPVjrglSXSoYEVGx/6zGfeujP2Wkv3280di41Yrt/dE9/S49XtCQ
-	 27J54fFWSkXcdt2GDMSmtliuIc5PyKZvlFXY/l4Phtvg6ljfiQ+oxkVoxybVR8XU20g5X
-	 SHEFfdn9DNK5XkwnskKmwdw962wuYpdjiJ2daEwAp/FLzZUrtbVWIYid1Onugk+V2j6xM
-	 NP2C9St6QP05ECPROzyyEKZsniewaHC7ueDqNSz7lpivzcNDX4IhNfddaUvB5dIKIjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927194;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Z6lJLlmgJGIJ17IZRE6dkkLMakA7p3BexW3Ma0tMLOY=;
+	b=TRGhVyyU6ICMj4eZQkJ9FGHCSWS+/Vwm8CN6rbm1Nl3vU1eSXrULTIIBuczFI+R1VQ4F
+	 iibWoI8EQSM0HkG/O2iIrgGHKuFyPeI0JVVeagSA2jQ5ePjaBow2dcJRKPotqKUKUFAsH
+	 ud7KD4GfcXOwh0TDa4KzUSx4kaIkn5X7SqHbs0+E6lonSV6H2f4m1JcQud1hcFYqPY6r3
+	 0FNFJYf3H4ZuRAKDnIsjGl6IrP5pDoR7cS5vqwwp8TQeqB+5+Lt1vturSlfLQaCUUY14y
+	 6Yh4fjTe+Ocb8WScKMt4Zxoicg5lcDpSEQfGQq6PfA8BcANOoV0VSfsq+TkJbd/SIwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMskYqUm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vNwMNxxX;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2734606A680;
-	Thu, 10 Dec 2026 18:20:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DC57606A325
+	for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 18:26:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DC57606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TMskYqUm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53A5E1F0092B;
-	Thu, 10 Dec 2026 18:19:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796926800;
-	bh=iIylibi0B/n5IFi5SjgUavOE5S6axjJabzVgOSeL8k0=;
-	h=Date:From:To:Cc:Subject;
-	b=TMskYqUmnifrNHk5Dg0hOVu1VefKM4lQFmcVZvjkIydYKeMWohEVng//0gS68+qJj
-	 vROt8jkbDuhGC1KyuCdU/VVxDNzlFQ2kXkqw+dD5BCTuae4NRYipBscqYHGHA90NB3
-	 QSPFn28Uf4JGLkjKqypo7tKgphm64F7LWfqsLn5S5y5RMQaiQm4thKO0GWdxIC/vOJ
-	 OcrGvJBjnUvLXdrqexwaZm+1osEumsq7d47eXMJExIyI1UyUryH522UTEULdXLbtms
-	 LxbjZ+qCQJOefp/WQRs0orGpKtUhV/S/BxhEmhNX8BjfNRGuXYkTLAhV7+OgpA3GDq
-	 aPIvrzj5eAQkA==
-Date: Fri, 11 Dec 2026 02:19:55 +0800
-From: Chen-Yu Tsai <wens@kernel.org>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney@redhat.com>,
-	Jerome Brunet <jbrunet@baylibre.com>
-Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej@kernel.org>,
-	Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org
-Subject: [GIT PULL] Allwinner clk changes for 7.5
-Message-ID: <axrtS-g701UJumBb@home.wens.tw>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vNwMNxxX
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso32960f8f.2
+        for <linux-sunxi@lists.linux.dev>; Thu, 10 Dec 2026 10:26:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796927192; x=1797531992; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Z6lJLlmgJGIJ17IZRE6dkkLMakA7p3BexW3Ma0tMLOY=;
+        b=vNwMNxxXRvyMSesFO8E1hPX3ijEAfVBysrozcPnUeNC2L4xI5uxU5QIriQcs2NtKpv
+         0KRy/BtBOCKHvkmC1Mbo6fy7Q/oITg9a0rdHCjQhYQozsYCfS5uBqpQJB8Upc1HqdHuK
+         ZtS3GD74oo2maCb4MPpUj8zTQ+DRdpl+ZXRfFw6Bnbrm5vxlcKXe718xgtrJh/VyHkfh
+         JpLJo6gIOts35NombiMAwEd/XlDCCZ25nlJjlYSrsWyn84mA/9tut1jUXp7HKVd2NvxC
+         HF/ifZI3cKTlDWg4oK+7aWemBfLLk5l5szbLU7IaxPOVyZ8WF+C8zVrjFSxVnNGV1pkz
+         bdfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796927192; x=1797531992;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Z6lJLlmgJGIJ17IZRE6dkkLMakA7p3BexW3Ma0tMLOY=;
+        b=2U215P8F0sK3Nkt1Jtd4cLHnk9j/9AB5HIngZmkmu55q+L5FAek1WHo/jxX7IBstTJ
+         fOMqUZ91S07iTJnct8Uaozzx/fg47rgKcBwUz1InKItovp+Vm85zgVv0tks6tfe3k3Bt
+         z4m3AdxrhQ4i+4hq2CSl2SOGgneDDgn4RXvhGmF+hP0MdpOPKvT8lSU/+ZubjGPPkWXA
+         IFVwozoLaOVuYzvvCvndievCyXHopwKkAlJEgcGVsuuhRrPlhinzj4xnilzx708rTdZB
+         BkFnbxlCn3evd0MqGRsBlLbzzEs117Em5059MiyH0JPx22ElRk3YLQaXJ40u7h26KV/j
+         gRYA==
+X-Forwarded-Encrypted: i=1; AL+hErE+VEvUgt8+LzGh4ToHgsPRacLCKYzVXsXOKw2U7p16ffgYeTiBUN3W4VHVu1seCU7gxeTjuTh48pP5zQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHvpOhtBJ/1W4dipZc12+ezju12SPbhhuItRq+MqYZkCja6WvYh
+	LFvUaJ5iZBgWUW7IGVsoi5hd1KLsOCBAH1iYjkStDpz0CmBSeeGYz3Ya
+X-Gm-Gg: AZFdTZd1ujtLU3dS0TpqpxsvDz55mJumK7A+IntX5Wnah2G+okWzB8j4lHxc3N5IEb5
+	X7NTLLXb2tM/u4xNqUkKdYNqsV/qkJDmHzEiFBRkXaXQ7j7wDVg3Dzutg5zPf3/nDo+xV2MrNwN
+	FFhohN+8QSFMYIl2x3MrfBV94Qa990bHvBm9e4LldACe+OZKPJq8NQVBrukcgnNwtccxvrGmevR
+	hHdk35e0n1vONIGDtVlJDIosVE5+CRy+slPMNeF7BXsOJQPBNOoPro79+oFYyWDofPkzvXSLatR
+	TtHusWAnl1g+xHDEco/mKh9XbXPrEyvUucI55+Nt82uYQPQ8gTnrCWwcN3tK7Xk+KlNQ4Ca+785
+	UOGFhNfkbEth5S3+BtCvi4Wyc5lS8crq5x0Hq6++CKKmuglcVWrWFcELS/HMB48SnNwPTEIzOvZ
+	dshK7mKixezu2gdvc2JEW5V42C5fkTJw9JYGFgixgwPsNpgoWxUCxAdC/HXWN+OcsMPiV2jiymy
+	FQzUR9iVi8v4m/ZapKdCDmEq6Ne81z2mnw2dLGL5NVhACn0ISxI0K0wvkMSdQJRKf1JUAEKCzLQ
+	hbDLFXKykIamqFk9bSpQI52GOhU/f1xhwAzu5TGCAolDotrXzeIk7T4=
+X-Received: by 2002:a05:6000:2c12:b0:4d8:d2c2:eef9 with SMTP id ffacd0b85a97d-4e33acde53amr202208f8f.5.1796927192349;
+        Thu, 10 Dec 2026 10:26:32 -0800 (PST)
+Received: from debian.tfbnw.net ([2620:10d:c092:400::5:7cd8])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3430b7315sm29692f8f.52.2026.12.10.10.26.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 10:26:31 -0800 (PST)
+From: Pablo Mazzini <pmazzini@gmail.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Pablo Mazzini <pmazzini@gmail.com>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Alastair D'Silva <alastair@d-silva.org>,
+	Norman Herms <dockseed@proton.me>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-sunxi@lists.linux.dev
+Subject: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
+Date: Thu, 10 Dec 2026 18:26:16 +0000
+Message-ID: <20261210182619.377618-1-pmazzini@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -57,137 +107,63 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="c8awdPubEktpyf+r"
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+
+The DT pinctrl helper numbers the first IRQ bank 1 on SoCs without
+PortA. The A523 got a DT interrupt for its unimplemented PA bank to work
+around that, the A733 would need the same, and on both PK is written
+past the end of irq_array.
+
+Number the IRQ banks from the first one that has IRQs, map them to the
+hardware with irq_bank_map on the A523 and A733, and drop the PA
+interrupt from the binding and the A523 DT. The B288 (IRQ banks on PB,
+PD, PF and PG) then needs no made-up interrupt.
+
+v5 RESEND:
+- rebased on the pinctrl fixes branch (Andre), so 1/3 and 2/3 no longer
+  carry the V861 context
+- add Chen-Yu's ack on 3/3
+
+v5:
+- rebased on the pinctrl for-next branch (Andre), keeping the V861
+  irq_reg_base in 1/3 and its minItems: 1 in 2/3
+- 1/3: add Fixes tags and Andre's tags
+
+v4:
+- rebased on the pinctrl fixes branch, where the A733 no longer sets
+  irq_read_needs_mux
+- 1/3: only start counting the IRQ banks at -1, comment the A523 and
+  A733 maps, and explain both in the commit message (Andre)
+- 2/3, 3/3: add Fixes tags, reword 3/3 (Andre)
+- add the review and test tags
+
+v3 RESEND:
+- rebased on v7.4-rc1, no changes
+- add Rob's ack on 2/3
+
+v3:
+- apply irq_bank_map to the A733 register layout too (Sashiko)
+
+v2:
+- give the A523 and A733 an irq_bank_map, and drop the PA interrupt
+  from the binding and the A523 DT
+
+Pablo Mazzini (3):
+  pinctrl: sunxi: dt: number the IRQ banks from the first one that has
+    IRQs
+  dt-bindings: pinctrl: sun55i-a523: one interrupt per implemented bank
+  arm64: dts: allwinner: a523: drop the PA GPIO interrupt
+
+ .../bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml   | 8 ++++----
+ arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi            | 3 +--
+ drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c               | 6 +++++-
+ drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c               | 6 +++++-
+ drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c                  | 4 ++--
+ drivers/pinctrl/sunxi/pinctrl-sunxi.h                     | 7 ++++---
+ 6 files changed, 21 insertions(+), 13 deletions(-)
 
 
---c8awdPubEktpyf+r
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+base-commit: 04b93ac5f0824e34715cd00c05785ecd149cd88d
+-- 
+2.53.1
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
-
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git tags/sunxi-clk-for-7.5
-
-for you to fetch changes up to b5bf2acdefc53631921a0877243bc2c9bf18143e:
-
-  clk: sunxi-ng: a523: export the main CCU OF module alias (2026-12-03 21:37:29 +0800)
-
-----------------------------------------------------------------
-Allwinner Clock Changes for 7.5
-
-The main addition this cycle is support for the Allwinner A733 main CCU
-and PRCM (R-CCU) clock and reset controllers, along with dual-pattern
-SDM support in the sunxi-ng library. The A733 DT bindings and header
-IDs are shared with the A733 DTS changes, if we do end up landing them
-this cycle.
-
-For Display Engine 3.3, the clock and reset definitions were fixed, and
-the plane-mapping registers are now exported via a regmap for the DRM
-driver rather than being preset by the clock driver.
-
-Several bugs across existing drivers and helpers were also fixed:
-- Avoid 32-bit overflow in N-K-M rate calculations on 32-bit ARM
-- A31: fix LCD CH0 and IEP clock mux bit widths
-- R40: select REGMAP_MMIO in Kconfig
-- H6: allow the S/PDIF clock to set the audio PLL rate, and keep both
-  parents enabled while switching the VP9 clock
-- H616: gate PLLs via their output enable bit instead of powering them
-  down, register CPU and GPU PLL notifiers before their mux notifiers,
-  fix the EMAC 25 MHz clock parent/divider, and allow S/PDIF to set the
-  audio PLL rate
-- A523: export OF module aliases for the main and MCU CCU drivers
-
-----------------------------------------------------------------
-Arun Iyengar (4):
-      clk: sunxi-ng: h616: Fix the EMAC 25 MHz clock parent and divider
-      clk: sunxi-ng: h616: Let the S/PDIF clock set the audio PLL rate
-      clk: sunxi-ng: h616: Gate the PLLs with their output enable bit
-      clk: sunxi-ng: h616: Register GPU PLL notifier before mux notifier
-
-Chen-Yu Tsai (1):
-      Merge branch 'sunxi/shared-dt-ids-for-7.5' into sunxi/clk-for-7.5
-
-Herman verschooten (1):
-      clk: sunxi-ng: sun6i-a31: Fix LCD CH0 and IEP clock mux widths
-
-Ilya Titov (1):
-      clk: sunxi-ng: h616: register CPU PLL notifier before mux notifier
-
-Jernej Skrabec (4):
-      clk: sunxi-ng: h6: Let the SPDIF clock set the audio PLL rate
-      clk: sunxi-ng: h6: Keep both parents running while switching VP9 clock
-      clk: sunxi-ng: de2: Fix Display Engine 3.3 definitions
-      clk: sunxi-ng: de2: Export register regmap for DE33
-
-Junhui Liu (8):
-      dt-bindings: clk: sun60i-a733-ccu: Add Allwinner A733 support
-      clk: sunxi-ng: sdm: Add dual patterns support
-      clk: sunxi-ng: a733: Add PRCM CCU
-      clk: sunxi-ng: a733: Add PLL clocks support
-      clk: sunxi-ng: a733: Add bus clocks support
-      clk: sunxi-ng: a733: Add mod clocks support
-      clk: sunxi-ng: a733: Add bus clock gates
-      clk: sunxi-ng: a733: Add reset lines
-
-Pengpeng Hou (3):
-      clk: sunxi-ng: r40: select REGMAP_MMIO
-      clk: sunxi-ng: a523: export the MCU CCU OF module alias
-      clk: sunxi-ng: a523: export the main CCU OF module alias
-
-Romain TISSERAND (1):
-      clk: sunxi-ng: nkm: avoid 32-bit overflow in rate calculations
-
- .../bindings/clock/allwinner,sun60i-a733-ccu.yaml  |  107 +
- drivers/clk/sunxi-ng/Kconfig                       |   12 +
- drivers/clk/sunxi-ng/Makefile                      |    4 +
- drivers/clk/sunxi-ng/ccu-sun50i-h6.c               |    9 +-
- drivers/clk/sunxi-ng/ccu-sun50i-h616.c             |   59 +-
- drivers/clk/sunxi-ng/ccu-sun55i-a523-mcu.c         |    1 +
- drivers/clk/sunxi-ng/ccu-sun55i-a523.c             |    1 +
- drivers/clk/sunxi-ng/ccu-sun60i-a733-r.c           |  277 +++
- drivers/clk/sunxi-ng/ccu-sun60i-a733.c             | 2402 ++++++++++++++++++++
- drivers/clk/sunxi-ng/ccu-sun6i-a31.c               |   12 +-
- drivers/clk/sunxi-ng/ccu-sun8i-de2.c               |   82 +-
- drivers/clk/sunxi-ng/ccu_nkm.c                     |   30 +-
- drivers/clk/sunxi-ng/ccu_sdm.c                     |   52 +-
- drivers/clk/sunxi-ng/ccu_sdm.h                     |   29 +-
- .../dt-bindings/clock/allwinner,sun60i-a733-ccu.h  |  291 +++
- .../clock/allwinner,sun60i-a733-r-ccu.h            |   38 +
- .../dt-bindings/reset/allwinner,sun60i-a733-ccu.h  |  129 ++
- .../reset/allwinner,sun60i-a733-r-ccu.h            |   23 +
- 18 files changed, 3492 insertions(+), 66 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/clock/allwinner,sun60i-a733-ccu.yaml
- create mode 100644 drivers/clk/sunxi-ng/ccu-sun60i-a733-r.c
- create mode 100644 drivers/clk/sunxi-ng/ccu-sun60i-a733.c
- create mode 100644 include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h
- create mode 100644 include/dt-bindings/clock/allwinner,sun60i-a733-r-ccu.h
- create mode 100644 include/dt-bindings/reset/allwinner,sun60i-a733-ccu.h
- create mode 100644 include/dt-bindings/reset/allwinner,sun60i-a733-r-ccu.h
-
---c8awdPubEktpyf+r
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE2nN1m/hhnkhOWjtHOJpUIZwPJDAFAmsa7UkACgkQOJpUIZwP
-JDAnrw//RoW+Vc2rHgjx+cS+SbxN6GGrq7gHuuOHHbxACAYA5J+3Mxa4uWb1FEY+
-necCCrRPMiPEBzeqPEufRDdbBw3AbM2fjpxq9AeVkb05eS2rMYcOwyy1fuBefy69
-LoLrcH7RWjDGqH+cfbqHZCp9PNl4RyA5Hf+mkd/sNebGTf8Ly6gwnZaTh9DmH1j3
-KsIBHvwR/j6JJ4GwbqnA8/PfMzb/DEF11je2+lY++oZQwGnmJRV0Bd1MmVUwx/Ap
-VP9QZ8LphTSFYcwC7n0a1483LXYnKNZ3i5zr5KeO89C4K7Cu6wPbGhZouGaYqE8h
-0x4+pLJl9KJP6mz6mDeA//zmSNLEvrba7LIP6rs9Uq93EtGtr3FMI95yU6DVuEzz
-+4k2JdFLRytw8pTB4s3SdL+v45aFpHZw0sdNrPkYwPRxSwELfkw8L7azYuIwDjKy
-Y/2ApZqXXvi88pg0/51FS0+dXSEOnYL5/ciOsiHjp9qSksw/qeUSGogGCgSTdgR3
-qxI7klhr6y7TVPjQRgeb3BdDujKXH/iIYksEwekICqOvnNpHhTbkZRWnxkDCRDB+
-c0Zh1YYGZBz4V2DfuILV+85OabfjRXLSxu/MdWs/ltwtCV0gsvf2siee83nELm6n
-JYFWVQPOwFX7VNHh/7G/XlsmKWmCNMmaELfhLALSIdMNrBoIOMA=
-=G5Vt
------END PGP SIGNATURE-----
-
---c8awdPubEktpyf+r--
