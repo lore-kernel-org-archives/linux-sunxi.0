@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796844885;
-	b=SLEAIwoP0VAA1Ej9wkEegPiE211E4sV33praA8u8LbpT80VxwuaNuaxbQJRedM/j28zX
-	 8fnUt5UYbflBYloKJvbn/cxG7NevYSJBRUU6xOuYBZlBEW37XZQ4y4bUibOm5wh8P/gfB
-	 ty+KRqpTKORBvgwNE5xZtkVbudnz0SiWwHfeXjHq+gOQ//nbT7SU7KO9zTiK1sOZvVb4I
-	 FF9sjmwHg97DT+jwDuxP9ZKa+zExZGSKmzx4pV2g2MgefTesokS1tdSU9RgA3ft7OPQ5I
-	 2uocsJv8rQzkPY2ntI5Jk9QKfjVzjyMgnr7rTXfOnC3aXy7YCH7VdE9awww3s1t9dKw==
+	t=1796861656;
+	b=G9wHSKwIf+RYY35MonseZhCfYldarKGi0oSElCSpRyK3QrRfrPOpg4Zq2qL4+a0LvoJ9
+	 1znXoTzMvYnUiRwYhQS24dI8rqt7mHjwF6Kv84w2vZSAgcKBPLlz6n7tCgevNQskPWD1u
+	 IQ6v8dnqD9sJ/L9Lh9F9M/gHLYpPsJzYmjzVFs/EJNtzY4Bg8iC49zkeVwtlBwF07Qv6f
+	 KoIRF1dnMEOB1tZryh9X/6srnSdqXnqqbn77OFD0QDXyOIucPmPNomeYoa+jN+OZSlz6g
+	 p/ZvUmiO7oTyewMhFhiaivgm6rFx/nnC6K/3tBO8/IfljhxIPrEhHXR0cYU74sCse/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796844885;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0VJ2f/JTmtp+wo8rRwQZMx/9TSZXeX1Jdv3rWlU80Gk=;
-	b=4I/YFX72DIumdMznj9bpfqY+wYelJdxItRAh+PAf/2/VynyxADKHN1bVTLBkMT2EJExE
-	 K5uT8NN7ryF82o/ABGniVyMqNoGfazzt2qgwtTN76dEcCGVT1MX2pAu26uGc64dwvIXIN
-	 u4L26ew94uP4i99It586oPgfW7btUXG0F3THLMQBi75bV5A96r0zFMr7nJ2k6Mkft4QPw
-	 /26jpYgn14KktX3HX6oKEqvj2NDtQylmTJNp+X9Nzk0VqP/eVmcjZrs4uoXUWZ4gGfpvl
-	 gva0pJfNV2KpulMrSOrx2lHEUI2HspFh/tFeJK/CsdKXF9yLoo1XziQNVthF6E+3aNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861656;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=2i2gjvvQQOGBH4idL3uCKGynqwhytmo+7kx2JH3ryR0=;
+	b=c2b7Xsp+CtV952Ml4pwBMGjh4ht1/P5xnNwg22iwUqFuFA93iCeczkug9z7Mrwo4K76B
+	 a/I/iK5AsfH92LMGgZtWkiLBykEELe52IvHi7BKl5Ql460ogP7v4XP6/RpMgI5ItdHgTt
+	 vQtbOUg/dIfzT+rYanzqWmTg+DXPcdZTh+pY/vBcpFS4o/86Om/hUbaJN1aybSourGpsI
+	 CcN3PrQ5VXfM3s5koxquLYZpMWqyhUDkHE35AgxrAppb8/de9AUkBhRspIQ13jZdqvr/g
+	 K15eIA74LYADFoMHk7RsC+yD4MZrTQFQnODsOSt+F7epxtUBxctidv9JOFFSEt2yBvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv6dpdx0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtoF3xsm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E1860A3809;
-	Wed,  9 Dec 2026 19:34:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AE44606A31A;
+	Thu, 10 Dec 2026 00:14:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dv6dpdx0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE2EC1F00A14;
-	Wed,  9 Dec 2026 19:34:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtoF3xsm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE45D1F0092B;
+	Thu, 10 Dec 2026 00:14:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796844884;
-	bh=0VJ2f/JTmtp+wo8rRwQZMx/9TSZXeX1Jdv3rWlU80Gk=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dv6dpdx0su6rZif3rFqABsfNErYNkZSHe7++TIeNfG8yKNGfuWJbiF+/Zke4mcCak
-	 o3gvaamofc09xxhX3WR+qd1bsl5r4EqUMeHWbcQh7yGaZLpArloQSkmoZFTvm9C1Yd
-	 rJ9yx/aX878Rj6rUKk0DfFfMtJCj1bkXAMqWeFVffTqkRA2iGtQa1YmvlwcosPW6tM
-	 Rd0uvpTqdAXcJX+h2IMpGFEwMf8RDh3UWaENWCFrynFETPjNllJHpTGrnlbZtjy3IA
-	 M8cqZjJwzvyhGrx4AD5qXlqxS0iPAIbyGa+doiG9JQMYZH36bktvrU1QZDdVLPK/Cu
-	 5O3AqiZ3Oec4w==
-From: Mark Brown <broonie@kernel.org>
-To: Andre Przywara <andre.przywara@arm.com>, Lee Jones <lee@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Liam Girdwood <lgirdwood@gmail.com>, Hans de Goede <hansg@kernel.org>, 
- Jerome Brunet <jbrunet@baylibre.com>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- mfd@lists.linux.dev, linux-sunxi@lists.linux.dev, 
- Sashiko <sashiko-bot@kernel.org>, Conor Dooley <conor.dooley@microchip.com>
-In-Reply-To: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
-References: <20261127-axp318-regulator-v9-0-986b68f3c4a0@baylibre.com>
-Subject: Re: (subset) [PATCH v9 0/5] regulator: Add X-Powers AXP318W PMIC
- support
-Message-Id: <179683598611.65207.14430309972182087223.b4-ty@b4>
-Date: Wed, 09 Dec 2026 17:06:26 +0000
+	s=k20260515; t=1796861656;
+	bh=2i2gjvvQQOGBH4idL3uCKGynqwhytmo+7kx2JH3ryR0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=HtoF3xsmwGI/C2snmQF5KrozUM2n1Nodca+GIbQN/eHKAx92jQniM/D+MhNiHCSOJ
+	 jPqiI5DY0TUhVoBa9nNGdkFmKue3HoLb0h9LNH05yJ9Wf8aoKddjkquOEFPUhEY2WE
+	 CAy0n1dUXG/CVY2k9ZscCHSRm8zLGVkDgOteHpKsonB1jPksyEKkJlDCxunBjRBRV5
+	 opOt7iICCsZ2BdAxxerSLKVdZVuoPbYTy+uK2g8PgY0UEquw6xIQZKC0gDCOqtgChX
+	 xW2TGRNTsTJz7zhC/7MZTanHUnog7gkp3UEwVXhHLPEONXWL4s5g17ITjo2Sc2VGKW
+	 rPJc/rrnWXdIw==
+Subject: Re: [PATCH net] net: phy: xpowers: prevent TX trim wraparound on
+ AC200 and AC300
+From: netdev-bot+sashiko@kernel.org
+To: james.hilliard1@gmail.com
+Cc: netdev@vger.kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, vaksick@gmail.com,
+ linux-sunxi@lists.linux.dev
+Date: Thu, 10 Dec 2026 00:14:15 +0000
+Message-ID: <179686165523.3148.5258650109280079462@kernel.org>
+In-Reply-To: <20261205-submit-acx00-ephy-tx-trim-v1-v1-1-ff8d0f6499cb@gmail.com>
+References: <20261205-submit-acx00-ephy-tx-trim-v1-v1-1-ff8d0f6499cb@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -64,56 +64,141 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1485; i=broonie@kernel.org;
- h=from:subject:message-id; bh=Gj2aFTJkNPp3JA3QVHHZu5iGRWhi7gM+f2/ogDt8nvw=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIl1/ovuzzrqobj92ec/Mbvi3uPxz5x7YvaOeve9YKzJ
- ydHr/So6ihlYRDjYpAVU2SJy+J+WV/yeg3fwYVtMHNYmUCGMHBxCsBEwtsZ/hn/OHRQKr+o5f8R
- pvs38vKYA9fNuOLacrev6XZLV9xqlm0Mf0WnX9+jfoHNcs3H2/M2HD2icHFzwjOJ27mbsjeFdS3
- qN2QDAA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Fri, 27 Nov 2026 11:37:34 +0100, Jerome Brunet wrote:
-> regulator: Add X-Powers AXP318W PMIC support
-> 
-> This patch series adds support for the X-Powers AXP318W PMIC, which is
-> used recently on new boards with Allwinner SoCs (the A733).
-> 
-> The PMIC features 9 DCDC buck converters and 28 LDOs, plus the usual ADC,
-> interrupts, and power key components.
-> A datasheet can be found linked in this Wiki table:
-> https://linux-sunxi.org/AXP_PMICs
-> 
-> [...]
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Applied to
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/regulator.git for-7.5
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Thanks!
+- [Medium] The patch is titled and tagged (Fixes: 6cc2fbceb49b) as a fix
+  for TX trim wraparound.
+- [Low] acx00_ephy_tx_trim() replaces every negative factory trim with
+  ACX00_EPHY_TX_TRIM_MAX (+7, maximum TX amplitude).
 
-[5/5] regulator: axp20x: add support for the AXP318W
-      https://git.kernel.org/broonie/regulator/c/d0ba303a2bb4
+--
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+net: phy: xpowers: prevent TX trim wraparound on AC200 and AC300
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+This patch moves the AC200/AC300 EPHY TX trim calculation into a shared
+acx00_ephy_tx_trim() helper, which decodes the fuse as a four-bit two's
+complement value. Any result outside 0..+7 falls back to +7 with a warning.
+The patch also drops the +3 offset on AC300 and keeps it on AC200.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+> diff --git a/drivers/net/phy/xpowers/ac300.c b/drivers/net/phy/xpowers/ac300.c
+> index 37e40c16cece6..68534e6f4d194 100644
+> --- a/drivers/net/phy/xpowers/ac300.c
+> +++ b/drivers/net/phy/xpowers/ac300.c
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+[ ... ]
 
-Thanks,
-Mark
+> @@ -370,11 +369,9 @@ ac300_ephy_ctl_create(struct phy_device *phydev,
+>  	}
+>  	priv->sys_control |= AC300_SYS_CONTROL_ENABLE_BITS;
+>  
+> -	/* The vendor driver supplies no transfer function beyond this offset. */
+> -	bgs_effuse_code = (calibration + AC300_EPHY_BGS_EFFUSE_OFFSET) &
+> -			   FIELD_MAX(AC300_EPHY_BGS_EFFUSE_MASK);
+> -	priv->ephy_config =
+> -		FIELD_PREP(AC300_EPHY_BGS_EFFUSE_MASK, bgs_effuse_code);
+> +	bgs_effuse_code = acx00_ephy_tx_trim(phydev, fuse, 0);
 
+[Severity: Medium]
+Could this lower TX amplitude on AC300 parts that never wrapped?
+
+AC300 parts fused 0..4 used to be programmed 3..7, which matches the vendor
+driver. With an offset of 0 they are now programmed 0..4, three trim steps
+lower.
+
+The commit message says 865 of the 1,694 AC300 readings were 5..7. That
+leaves 829 readings in 0..4, roughly half the parts.
+
+acx00_ephy_tx_trim() already clamps to +7. Wouldn't keeping the +3 offset
+with that clamp be enough to fix the reported failure? Fuse 6 would program
++7 instead of wrapping to -7, and codes 0..4 would keep their current
+settings.
+
+The only AC300 evidence in the commit message is one board at factory code
+6, compared against a different AC200 board. There is no measurement or
+link test on an AC300 fused 0..4.
+
+The commit message also doesn't say whether the measured AC300 board had
+ACX00_EPHY_CONFIG_CALIBRATION_LOW set. That bit changes the TX level in
+__acx00_ephy_config_init():
+
+	if (priv->is_ac300 && priv->use_low_calibration_tuning) {
+		afe_eq_rx_detect =
+			ACX00_PAGE6_AFE_EQ_RX_DETECT_LOW_CAL_VALUE;
+		tx_level_value = ACX00_PAGE6_TX_LEVEL_LOW_CAL_VALUE;
+	}
+
+So one board may not cover both calibration populations.
+
+This is tagged as a Fixes: for the wraparound. Would it make sense to move
+the AC300 offset removal into a separate calibration change?
+
+> +	priv->ephy_config = FIELD_PREP(AC300_EPHY_BGS_EFFUSE_MASK,
+> +				       bgs_effuse_code);
+>  	/* EPHY_MODE and BIST_CLK_EN stay clear for normal operation. */
+
+[ ... ]
+
+> diff --git a/drivers/net/phy/xpowers/acx00.c b/drivers/net/phy/xpowers/acx00.c
+> index cee6c7ff0278e..5fbf384710134 100644
+> --- a/drivers/net/phy/xpowers/acx00.c
+> +++ b/drivers/net/phy/xpowers/acx00.c
+
+[ ... ]
+
+> @@ -93,6 +95,24 @@ struct acx00_ephy_priv {
+>  	bool xmii_rx_clock_inverted;
+>  };
+>  
+> +s8 acx00_ephy_tx_trim(struct phy_device *phydev, unsigned int fuse, u8 offset)
+> +{
+> +	s8 factory = FIELD_GET_SIGNED(ACX00_EPHY_CONFIG_CALIBRATION_MASK, fuse);
+> +
+> +	/*
+> +	 * The four-bit two's complement trim wraps from maximum TX amplitude
+> +	 * at +7 to minimum at -8. The offset can also hide a negative fuse
+> +	 * value, so check the factory trim as well as the sum.
+> +	 */
+> +	if (factory >= 0 && factory + offset <= ACX00_EPHY_TX_TRIM_MAX)
+> +		return factory + offset;
+> +
+> +	phydev_warn(phydev, "TX trim fuse %#lx (%d), adjusted %d; using +%d\n",
+> +		    fuse & ACX00_EPHY_CONFIG_CALIBRATION_MASK, factory,
+> +		    factory + offset, ACX00_EPHY_TX_TRIM_MAX);
+> +	return ACX00_EPHY_TX_TRIM_MAX;
+
+[Severity: Low]
+Is +7 the right fallback for a negative factory trim?
+
+With a non-negative offset, a factory value in -8..-1 can't wrap. On AC300
+(offset 0) the sum is the factory value itself. On AC200 (offset 3) it
+lands in -5..+2. The only case that actually wraps is factory + offset > 7.
+
+The commit message says an AC200 fuse of 0xd "encodes -3". Under the same
+two's complement model, -3 on AC300 and 0 on AC200 are both in-range
+settings.
+
+Here they are replaced by +7, the maximum amplitude. That is 10 steps above
+the fused value for AC300 at -3, and up to 15 steps for -8.
+
+The comment says the offset "can also hide a negative fuse value". That
+doesn't apply on AC300, where the offset is 0.
+
+Would a saturating min(factory + offset, ACX00_EPHY_TX_TRIM_MAX) handle the
+wraparound case without overriding negative fused trims?
+
+> +}
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261205-submit-acx00-ephy-tx-trim-v1-v1-1-ff8d0f6499cb%40gmail.com
