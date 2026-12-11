@@ -1,40 +1,40 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980808;
-	b=oFISITwnat5ALLzNLN9QUT/+YLRFVJH81a+mTVZ3549fuBpav6ajBm/ome6KtKImdBdc
-	 Hx3NGDQFIGncMM4NaHUB3fMc49IAoDOwVAOZLNMuX+Kuvl08BJ7DRqmsvUnWKVEvDmxEd
-	 xl7YWmRzubq9/Uza296WaB5OpfziM01Ytrzu7g5NTp5kxKN59mveobQXXJKA/bMdtdMS5
-	 k3le/oc2+xRP6Z9YmteJwXNHjhPwQjTrYu4uxFt+wL3tKyqkbKML+dnMCWpilwD8sTnln
-	 /fMlmPgr0BI81wTaCWrOrARLWdAXDgcQvzb/56Smjcoc+COD7HzTwBT+jy+4HoTSqfw==
+	t=1796980809;
+	b=46kuSCURHW3UWvFigglk12hLX4o/8gqxaT+uxn3PpTjsvHgDr0kSGIzdvyblBnGh1QRh
+	 IEu0meHmBOs+sVFR8afvbOG0V/TATiGJzlAcLZZNX2FX8gEb6mMR8kEYhPiKVxfWEDiSS
+	 EtIODJBhJILCOgAd26FCgEQBY6ImswuFgNy9ZYmMrZv+I0i+MnzmWaFSgKYK7eu8jB0Xr
+	 RNIhSjj1fOj8p5x8VArt51Uq1ju2Q2vR0K/cJpCtpB1JpdocZpRY+IWi5mUr4cFwBhqC0
+	 J1fh9smV5jKdm2wvRLFL6vinjQhhrZG+kXD+ffv3FWT1akhe907zQoezswRLsVoQJ+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980809;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=9L7eoIIk1J+CwRS6p3OIpDDwUPalIi0XjjbUkl9aN4A=;
-	b=zKv3USKj5laOLGTgRNnVI2a+11ri6tTAxZaDwTw8quMa43IAWUMpBo7RrV+BRDUtGCRj
-	 7wKWTC8JQkx8lmffxGI3qQmhp6j7g9YUlZqyXlm236YtPuHMN9Jb4rwdkwIMt/0ixxpDE
-	 GNLJMKZXbOgXhx14HYCLctw29YaOSQn+uBbp30YLCnkBbYEHzdt0C2NGLYlWwheKhILU7
-	 I4uuehJyU3bkFiclA5pDzqzYf5M9CTiOfFanC3tb+FG18b3LEYCzr3DsfYXFXBknoFpoC
-	 iFufS4LC+wUKCjL8sqVYR4tRx7iq0A7JNUcMHYiN98eEZhwPwY2U/TdoaJn26+QiS8g==
+	bh=0hLN1jX73jCWJjcsgNG5zExGgR/8TXrn10udiaYMy2k=;
+	b=mLShZ1K+/rZ5BCn+8fZ1vjLCgTX2EWFxM3H4kF0MRLfQiXbSThtXXoqlJdnz2WG1G+wg
+	 FCGJHiqtKLQ08SE0ui1iytnDlOwnSmkw4QVrhhG5VoNU0/Qyn6F+fmxw/wIpmG6h3eS7O
+	 uoHVP83TPjI57FapTn3OXIdg9IBQHZSChRNsxaRE4KyhHcU+ICpzR1zpSFxrC4Lk+vCd3
+	 FTNhcqUoqxPU9PcX5AxUvp0OHPZz3uRE8NARz9DH2S3ZL58tjUZpmFbZwSwiHvFiwwfhP
+	 C24Yzvm6SsOhW6RFPTja6ZyggmpIGtwFOby9Jta98mQ/dvEbOvEqS6At4wUBiyh9dwg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=cmG5aHAd;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=c0o3xJX7;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0A81606A32F
-	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 09:20:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0A81606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF15C606A329
+	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 09:20:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF15C606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=cmG5aHAd
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=c0o3xJX7
 Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709659858;
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70965a461;
 	Fri, 11 Dec 2026 17:20:05 +0800 (GMT+08:00)
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 To: ulfh@kernel.org
@@ -44,9 +44,9 @@ Cc: wens@kernel.org,
 	linux-pm@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev
-Subject: [PATCH 1/2] pmdomain: sunxi: Unregister H6 PPU domains on driver removal
-Date: Fri, 11 Dec 2026 17:20:02 +0800
-Message-Id: <20261211092003.1138803-2-202300460064@mail.sdu.edu.cn>
+Subject: [PATCH 2/2] pmdomain: sunxi: Unregister PCK-600 domains on driver removal
+Date: Fri, 11 Dec 2026 17:20:03 +0800
+Message-Id: <20261211092003.1138803-3-202300460064@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261211092003.1138803-1-202300460064@mail.sdu.edu.cn>
 References: <20261211092003.1138803-1-202300460064@mail.sdu.edu.cn>
@@ -60,56 +60,57 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa264670dfc03a2kunm21f51c61b61ca
+X-HM-Tid: 0aa26467111603a2kunm21f51c61b61d2
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZS0lNVh9OGE9MH0sYHR5MHVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHUJDVhkYTkhKTxhLHh5DSlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
 	NDTFVKS0tVS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=cmG5aHAd+C7sz1KT5E3UoOcJIEpJw/arUZTW3WYpZWcYjWxv+3KoJ6cnvLQrAJXXEJjvDg2L3ur7tRZvu6EPurcHuyiFfzPoG5AeKLYHQQOlJT3FhJC2Ul+2zhxwClw6byrLm0Y/PiEcQsTALiZdyIt0MJRiPky6hPHTulhBrGo=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=9L7eoIIk1J+CwRS6p3OIpDDwUPalIi0XjjbUkl9aN4A=;
+	b=c0o3xJX7ofJ9Et/cUL8m/JAVZaTNCfMtjBn7IsfGetjoWLh48Q/iWtguSUxW7WOuf7CQMbj5e3+y/OwOy8xif7bXAiHJNWKH18Vp9QQ7ZDAqAdOMuf2m3+RrfOqLpY9GMvz+pHYU8+k9vDh6o65P3tHAEIlYj6kHA8bmX1lFEBs=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=0hLN1jX73jCWJjcsgNG5zExGgR/8TXrn10udiaYMy2k=;
 	h=date:mime-version:subject:message-id:from;
 
-Unloading the H6 PPU driver leaves its OF provider and power domains
-registered after their backing storage is freed. Delete the provider and
-remove the domains before releasing the device resources.
+The PCK-600 driver leaves its OF provider and power domains registered
+on module unload. Delete the provider and remove the domains before
+their managed storage is released.
 
 We found this issue with a static analyzer we are developing to track
 memory objects that escape to kernel frameworks.
 
-Fixes: ca677196a91f ("pmdomain: sunxi: add H6 PRCM PPU driver")
+Fixes: 76e4310115ca ("pmdomain: sunxi: add driver for Allwinner A523's PCK-600 power controller")
 Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 ---
- drivers/pmdomain/sunxi/sun50i-h6-prcm-ppu.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ drivers/pmdomain/sunxi/sun55i-pck600.c | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/pmdomain/sunxi/sun50i-h6-prcm-ppu.c b/drivers/pmdomain/sunxi/sun50i-h6-prcm-ppu.c
-index cde5a27e0809..ed9d0fd4049c 100644
---- a/drivers/pmdomain/sunxi/sun50i-h6-prcm-ppu.c
-+++ b/drivers/pmdomain/sunxi/sun50i-h6-prcm-ppu.c
-@@ -182,6 +182,16 @@ static int sun50i_h6_ppu_probe(struct platform_device *pdev)
+diff --git a/drivers/pmdomain/sunxi/sun55i-pck600.c b/drivers/pmdomain/sunxi/sun55i-pck600.c
+index 81c3b18a38a4..781ed91369c6 100644
+--- a/drivers/pmdomain/sunxi/sun55i-pck600.c
++++ b/drivers/pmdomain/sunxi/sun55i-pck600.c
+@@ -202,6 +202,17 @@ static int sunxi_pck600_probe(struct platform_device *pdev)
  	return ret;
  }
  
-+static void sun50i_h6_ppu_remove(struct platform_device *pdev)
++static void sunxi_pck600_remove(struct platform_device *pdev)
 +{
-+	struct genpd_onecell_data *ppu = platform_get_drvdata(pdev);
++	struct sunxi_pck600 *pck = platform_get_drvdata(pdev);
++	struct genpd_onecell_data *genpds = &pck->genpd_data;
 +	int i;
 +
 +	of_genpd_del_provider(pdev->dev.of_node);
-+	for (i = ppu->num_domains - 1; i >= 0; i--)
-+		pm_genpd_remove(ppu->domains[i]);
++	for (i = genpds->num_domains - 1; i >= 0; i--)
++		pm_genpd_remove(genpds->domains[i]);
 +}
 +
- static const struct of_device_id sun50i_h6_ppu_of_match[] = {
- 	{ .compatible	= "allwinner,sun50i-h6-prcm-ppu",
- 	  .data		= &sun50i_h6_ppu_data },
-@@ -193,6 +203,7 @@ MODULE_DEVICE_TABLE(of, sun50i_h6_ppu_of_match);
+ static const struct sunxi_pck600_pd_desc sun55i_a523_pck600_pds[] = {
+ 	{ "VE", }, { "GPU", }, { "VI", }, { "VO0", }, { "VO1", },
+ 	{ "DE", }, { "NAND", }, { "PCIE", },
+@@ -256,6 +267,7 @@ MODULE_DEVICE_TABLE(of, sunxi_pck600_of_match);
  
- static struct platform_driver sun50i_h6_ppu_driver = {
- 	.probe	= sun50i_h6_ppu_probe,
-+	.remove	= sun50i_h6_ppu_remove,
- 	.driver	= {
- 		.name			= "sun50i-h6-prcm-ppu",
- 		.of_match_table		= sun50i_h6_ppu_of_match,
+ static struct platform_driver sunxi_pck600_driver = {
+ 	.probe = sunxi_pck600_probe,
++	.remove = sunxi_pck600_remove,
+ 	.driver = {
+ 		.name   = "sunxi-pck-600",
+ 		.of_match_table = sunxi_pck600_of_match,
