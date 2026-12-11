@@ -1,69 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796986885;
-	b=jQLqZdKQgT5nKoknDNO6ypdl5FeLZe06AeCbq3cGb4Fd6IaC0aZBDdKeDD03GD7VtoeK
-	 0nKCrS3794U8Ochb6f2XACedFK4EXVhHOFe2pGnnhFrBmgSgfYWYLxYmIYPTTbWitMJHc
-	 4nHoohyiVV2G+mW+XsMDiQkj6/FfElWSMHcyYpsNshWmJuE8SCus47I+iTL1bI/jD7Fwy
-	 DSX+UiSH+EDUMmVOugHxWFK86Ope7o0xTLudmjrAkexj/x4GtGag4dNVl4dMFxoV+DPRG
-	 kYwUI+LE5bb623xEA/JrBFZHcNM5qYvAW3CeCKVQNFrRrQLBlm+5S1oGAlSsaRNyddQ==
+	t=1796987359;
+	b=RSpeXamnp2yJD0+JCo3llEEt9FK61gDaxfPofYWjpAJEwd1TD478GIqVpM74bR8bmtOv
+	 kScuw2jugqPG1c9ZptSqXKYbfXUEeSb/5kij38d177xOak5gxweKe4M0ZsmFtyJVGe6oS
+	 95EOH9q0XKREh3L0wAlOwChRoJvz2rak+6qbXAsYtqfQwuPKsfxTKRCVw2cKXgomAodZG
+	 nKHtmoJ9+t18eP0Yr3S6twuCi9IxYz20Pzb69o3riFrLfJFduPcBEZvojO8uanOaCbpFX
+	 Sm3iVpYld16PAiR8bCf3unt8SE4dRM9toMVn0BBiKkSF9kj2rZnsrGOQxDxgipYdjUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796986885;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=8XLQAuN7gykyeq3XkXnOboFJnThIqongeK558TpfHYY=;
-	b=T9GAgOZr8xN3QFYFesWUBQTypORXVy5ZEpvXshkCml82iI82Yh5JxPOVq+BuumzPTfBA
-	 V/w85DHwp9X8IvkDGUNkNlZJAPZlykQbCtV1B3/DSSdIWsndgxCexeYUcowqSOdDnY3mj
-	 BtOg5JWZUZTvBqZ0n9JphIJcoDViMMbvpdiDmdikkH5e0caQDM6vihJB+J5GZeQqKct8F
-	 aIKah87OOiA9LunOIMUWWiwZcjgimw3nnUgyEMb9Jk607vaHZ6Hbi/U4mVsvreJE9mzrj
-	 mJRzxZGu3nDEC7NMXe4BYK78Q37Y98qn619RaLFbLV47GmkBvVd15fIhhHJP6XgZ4Jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987359;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=o5vijGZPEYbaec1PLaecbr5wEXYav/C2VMrbx+dsiPo=;
+	b=mjSrXSRjhFSrgwq8J1w0nLQpO5cXxdqw061TEi07JRPpAz7CIaTDBn7qCxy7DjYPYrCk
+	 yF7tf7HKzwEshVA2RlfF3qL7UVELpwQ32wyYa+2tzrSBeByMffiv6gBvMIlKkvqWx/dc0
+	 TgbasrQsuvJUqJPJG3JI/jhe8Q6TaVmGdGkFkmXSBobgq8JlaPnj3WU9k1a0ljjic2ySU
+	 8R49ChD3umnje3ZUkYm96KKvlPquTb3pstXm+DRlgo8aS89B1IbqtfiQ7UenRgBU18Fel
+	 i1N7jaE5ZpUpf1tnJi+9HJKMrBxRINs9MIZuCLmiClqLrYFaCIVYdqu0a9rU6IlTXgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gondor.apana.org.au;
-	spf=pass smtp.mailfrom=gondor.apana.org.au;
-	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b="eJetIUA/";
-	arc=none smtp.remote-ip=180.181.231.80
-Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bw7Haru1;
+	arc=none smtp.remote-ip=74.125.82.178
+Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 668D8606A31A;
-	Fri, 11 Dec 2026 11:01:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 668D8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E2A606A325
+	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 11:09:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56E2A606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=eJetIUA/
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=8XLQAuN7gykyeq3XkXnOboFJnThIqongeK558TpfHYY=; 
-	b=eJetIUA/l7R5SdyGeNkrhm93JJtFJHlUoPTXVwLo4Cso8zICU0LKISlo3K4qivRljWZAZS02+J5
-	x9LfZfMJM8sLSA0Gy7awd3CR4Wl/UFq3UD7bEu5KRBgQXWAKsLG2dPN+XJrJY5tpaRRQLDO+hmsI0
-	fmUq58jFN5zYJ7Ao76WvzRnYCaL+4zIAPv72IqlyIiaCDjVSZTljCoOEH1FNakZdSYqjNFoWqqxdB
-	jFHw/qCBiie0IRVqgAuuaGyls6qEp7chUnjmJO0mixwJpxJqFCn7EpvzD2EtGNVGuguqSgUolB7Ym
-	7kUSRQtTpGEAaeXzCr4ZqiG5rpORokz8TpkA==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xbyNA-000000081QM-3Qzd;
-	Fri, 11 Dec 2026 19:01:09 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 19:01:08 +0800
-Date: Fri, 11 Dec 2026 19:01:08 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bw7Haru1
+Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3874cf36e63so1121028eec.0
+        for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 03:09:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796987358; x=1797592158; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=o5vijGZPEYbaec1PLaecbr5wEXYav/C2VMrbx+dsiPo=;
+        b=bw7Haru19xlG17eEsxrDUkRweoZ/1rE/pHF6+V9ng2Up5ODPtZHEtq4CIcTowN6UvQ
+         JubOLfbreOX2uRQD5dVkaxD0fBUOOu2/T6xlU5PcA61g9dwAjVds9W40RpNQzQ39gpvy
+         p0OXgMbWn9Cppxre704GzZ5vQCi8aaFC4RwhaGzRVJ4GAUu8mRRXuG0uUqZFOsjXMdJf
+         NbXMqsYc+fYg4lJZVyMqCcBNr5JHRFe17P37QDK6inkmqcBaObgvvg8Bpls+P5/ChIdU
+         qD/tFjU7C2wMLweWKbYzJv8GbzOrGU38s9CLtadRR4RC6qbOcF4b2cJN+yKgzKQ/KaK6
+         FBLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796987358; x=1797592158;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=o5vijGZPEYbaec1PLaecbr5wEXYav/C2VMrbx+dsiPo=;
+        b=gErDeAN4MnZNm/ufZXZMiagxfDLFACB8AvNDmSIIW27Xp2Qb57yvKepCtIkC8cGF5P
+         xO9cuvA5M5uwsN97aqpoHNiH/pmqUW836ZPebq1aQPyNXPopUkAl/Jo16eZj/QiXxN7H
+         kMAws2lXyG1Aas6MTXoDfxPnBQJRT+hXjt9ASvqXinJxNnoIHoC3xuNjjLNS8WzdjubN
+         1uQpoYlX3P0bWf3UHsLkcKs1xVXD1ErP4iD30N8yFuV/ofN1WSVGlg8ZRemL44YoygS4
+         CQYYggIULAL0wEqy5BFYzA78Yjsf39E3L8SW9Epr/EUtPCIBU50yQ7SmmecM0U2wAEKr
+         1aNg==
+X-Forwarded-Encrypted: i=1; AL+hErEzRwafFnIlDHgsYanLczswQVbnwVPJ3wrVioWQ+m1AXgi8bLxpdbnODjiq8y0iggoC0yR1WR5vwqVIOA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEX1YEvb/60Iy/uiQjB8A9LrHhFIO5g/ODu3X7owvyzs8iz0nwi
+	R7ieLErcE8cow0LnC/tSx+NfuTdvvSA39TjsUR7ihQ8Fnpg7jIYjHjBk
+X-Gm-Gg: AZFdTZeYuCET6hF61uU++8ovTKdrBv+f4m1KlI1FqRpGOFAcDAwBFwgZg1j+Xq9Wa69
+	Z3LUB3MhOOa8r9h8bfI4pP4KA+NlhFmMAgRWXYgDeg5ed6VGezS0nVyHVwKEknp6TgIKqPvX8Ok
+	IRZNrhhRjcTACaebYW7T4IJlEwwYB+pEbv39wD9Q/SxqQNLWORDStFyhPV2eT1xUsdgUvHRpEbY
+	H/oVwJR4Yc5mO+IDYj0SLTGUzcuGDh1SGx724yYgYRHfuC82XhtBNOi/Aa0x/O600bzyw0E8VAO
+	GJpeame5jurnYxJyhvO4NEik2J1La7x3vpsAFSi7/T1itecF7Ga6Gn2ivfHlGcJJNV4ZGUg4FOJ
+	NO0sKXVXVFAL0Tdn7RsI5irDEMG5E1SZ7oJQQV829KfbFSKp8XUgjxz4e5lseFy8H3c4J1jKgnp
+	c0Zayw/NK4E4vOR7/aLJjhiHJRQp4i4IDSWLQ44Hyr2iajCGq3m/Dt4uE4UpGWxNt8dnX6tnwI/
+	ifgc3MVmoqN9iMryKmQMifIBdkyd6acHYFwL/08NoFDWuiaD8f0CVkMdJyYuVkII0460t2kGdSX
+	/mvbY67Z0kNyQ5Gdn7GYJauJA9aEZ2oNZm9GQxzgznYx0m7erHBiGXhTEUhRU8q+Tc3wQoGjjpQ
+	EHZidRDwHbnfXCA8LmXRWaioP2qvQQV07hj4rhLhAm7C93tQI
+X-Received: by 2002:a05:7300:6ca8:b0:380:f112:3cc9 with SMTP id 5a478bee46e88-389e36aeff1mr1924423eec.38.1796987358272;
+        Fri, 11 Dec 2026 03:09:18 -0800 (PST)
+Received: from localhost.localdomain ([2804:1b2:aa43:7765:2ed2:6e68:e959:a3ff])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389e773cf8dsm4784494eec.4.2026.12.11.03.09.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 03:09:17 -0800 (PST)
+From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
 To: Alastair D'Silva <alastair@d-silva.org>
-Cc: "David S . Miller" <davem@davemloft.net>,
-	Olivia Mackall <olivia@selenic.com>, Rob Herring <robh@kernel.org>,
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Alan Stern <stern@rowland.harvard.edu>,
+	Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
 	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
 	Andre Przywara <andre.przywara@arm.com>,
-	linux-crypto@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+	Daniel Golle <daniel@makrotopia.org>,
+	Enzo Adriano <enzo.adriano.code@gmail.com>,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/4] crypto: sun55i-ce: Add Allwinner A733 CE v5 TRNG
- support
-Message-ID: <axvX9N8ZIe3i18Ji@gondor.apana.org.au>
-References: <20261130020253.3574516-1-alastair@d-silva.org>
+Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes
+Date: Fri, 11 Dec 2026 08:09:02 -0300
+Message-ID: <20261211110903.39412-1-vinicius.eduardo.pedrosa@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <e742e4760755db9c321051f55e5f40b90699c7ef.camel@d-silva.org>
+References: <20261130011623.3475209-1-alastair@d-silva.org> <20261130011623.3475209-6-alastair@d-silva.org> <20261210111542.31781-1-vinicius.eduardo.pedrosa@gmail.com> <e742e4760755db9c321051f55e5f40b90699c7ef.camel@d-silva.org>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -73,96 +117,18 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130020253.3574516-1-alastair@d-silva.org>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 01:02:48PM +1100, Alastair D'Silva wrote:
-> This series adds True Random Number Generator (TRNG) support for the
-> Allwinner Crypto Engine v5 on A523 and A733 SoCs. It also enables the
-> device on all supported A733 boards.
-> 
-> This series is rebased on linux-next (next-20261125) and builds on the
-> following unmerged prerequisite series:
-> - [PATCH v2] clk: sunxi-ng: a733: Keep SCP firmware bus clocks enabled
->   https://lore.kernel.org/r/20261112-a733-fwclk-v2@gmail.com
-> - [PATCH RESEND v3 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
->   https://lore.kernel.org/r/20261124215048.42074-1-pmazzini@gmail.com
-> - [PATCH v4] pinctrl: sunxi: use automatic voltage detection on A733
->   https://lore.kernel.org/r/20261125-a733-pinctrl-v4@gmail.com
-> - [PATCH v8 0/5] regulator: Add X-Powers AXP318W PMIC support
->   https://lore.kernel.org/r/20260910-axp318-regulator-v8-0-e906a61a7f3d@baylibre.com
-> - [PATCH v2 0/4] serial: 8250_dw: Allwinner A733 UART support
->   https://lore.kernel.org/r/cover.1792439398.git.vinicius.eduardo.pedrosa@gmail.com
-> - [PATCH v6 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie A7 support
->   https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
-> - [PATCH v2 0/2] arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro support
->   https://lore.kernel.org/r/20261127065343.1449675-1-alastair@d-silva.org
-> 
-> Tested on Xunlong OrangePi 4 Pro (/dev/hwrng).
-> 
-> Changes in v2:
-> - Move the driver from drivers/char/hw_random/ to
->   drivers/crypto/allwinner/sun55i-ce/ (Andre Przywara).
-> - Rebase onto next-20261125 + A733 SoC DTSI v6 (&hosc, 4-cell GIC
->   interrupts) and OrangePi 4 Pro v2.
-> - Enable Crypto Engine on Radxa Cubie A7A, Cubie A7S, and Cubie A7Z in
->   addition to OrangePi 4 Pro.
-> - Add base-commit and prerequisite-patch-id footer and lore URLs.
-> - Link to v1: https://lore.kernel.org/r/20261125210532.695823-1-alastair@d-silva.org
-> 
-> Alastair D'Silva (4):
->   dt-bindings: crypto: Add Allwinner A523/A733 Crypto Engine
->   crypto: sun55i-ce - Add Allwinner CE v5 TRNG driver
->   arm64: dts: allwinner: sun60i-a733: Add Crypto Engine node
->   arm64: dts: allwinner: sun60i-a733: Enable Crypto Engine on boards
-> 
->  .../crypto/allwinner,sun55i-a523-crypto.yaml  |  68 ++++
->  MAINTAINERS                                   |   7 +
->  .../dts/allwinner/sun60i-a733-cubie-a7a.dts   |   4 +
->  .../dts/allwinner/sun60i-a733-cubie-a7s.dts   |   4 +
->  .../dts/allwinner/sun60i-a733-cubie-a7z.dts   |   4 +
->  .../allwinner/sun60i-a733-orangepi-4-pro.dts  |   4 +
->  .../arm64/boot/dts/allwinner/sun60i-a733.dtsi |  12 +
->  drivers/crypto/allwinner/Kconfig              |  13 +
->  drivers/crypto/allwinner/Makefile             |   1 +
->  drivers/crypto/allwinner/sun55i-ce/Makefile   |   2 +
->  .../allwinner/sun55i-ce/sun55i-ce-trng.c      | 377 ++++++++++++++++++
->  11 files changed, 496 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/crypto/allwinner,sun55i-a523-crypto.yaml
->  create mode 100644 drivers/crypto/allwinner/sun55i-ce/Makefile
->  create mode 100644 drivers/crypto/allwinner/sun55i-ce/sun55i-ce-trng.c
-> 
-> base-commit: 9437046953b2fb3bf55b36582450ea0267df82a7
-> prerequisite-patch-id: 19691099774bd3dc41f56585c03ddefb7bdc6f9c
-> prerequisite-patch-id: 85db03df3394cdcb2780a0da122a74b2c1fe220d
-> prerequisite-patch-id: a3e883da50bf03e8f522444def66fec7f996ffbe
-> prerequisite-patch-id: c6889699a6dc13c336ce4cf4659e21b551e9a9fc
-> prerequisite-patch-id: ef2f0344452092edb2221b93c44a3e82cb896a2d
-> prerequisite-patch-id: c598480f753e36b7f6230129b864c559b9f185d5
-> prerequisite-patch-id: f86b468a896a40f132adfcba885700327dff1bc5
-> prerequisite-patch-id: 079d60101e1b9e5425458060314bde3e9cc2fe4c
-> prerequisite-patch-id: 090c5ff78d4e2150804aa8d294581cd338b1e971
-> prerequisite-patch-id: af0aebcae7c38d58354925119c412178b5821b5e
-> prerequisite-patch-id: beb8a098ba14724e316ff243bdf8e00e729243c1
-> prerequisite-patch-id: 63342c5ec38e8eb9e55c8c74d3c5a81a630d5f69
-> prerequisite-patch-id: 1dc8d70f80674c98b2b15d09556dd27f643b20da
-> prerequisite-patch-id: 4555860586ef50f27bf787a23f6ba693e9c3b0d6
-> prerequisite-patch-id: 0279f281cd59cf54bceee39b0fa4d0b6a7b87c48
-> prerequisite-patch-id: 14424bd8324b6cae2b8c4d6840df0db626d1385f
-> prerequisite-patch-id: 7b42728bc8271e5dfd57fffec47a7f5745eff357
-> prerequisite-patch-id: 74f5c7d066477024a374a789b3180e841398fb07
-> prerequisite-patch-id: 309a5a3ca5b216915907263dea7024263abf1d1c
-> prerequisite-patch-id: 55e543b9854c7ae2fa86969233d05ccadd3792e9
-> -- 
-> 2.53.0
+Hi Alastair,
 
-This patch series does not apply:
+On Fri, Dec 11, 2026 at 09:17:38PM +1100, Alastair D'Silva wrote:
+> Thanks, I have rebased v3 onto your v4 PHY series and kept the
+> standalone "allwinner,sun60i-a733-usb-phy" compatible with the three
+> clocks.
 
-https://sashiko.dev/#/patchset/20261130020253.3574516-1-alastair%40d-silva.org
+Thanks for the rebase, and sorry for the noise. I was testing
+against Enzo's v3, which still used three interrupt cells.
+Good to know v7 passes without warnings.
 
-Cheers,
--- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+Thanks,
+Vinicius
