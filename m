@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981746;
-	b=NFFQc8YOJU61SQ+VqnLnJN6pkqM5mYxJamzJRh4V4vmZpfbUFGur+GSjf9FcfrWbDa01
-	 bDbJCBN44DcOhnzxfJUq2M00t3Ezb68fYpNDiTOFntSTMm2JG41fEgsnLvpcqHElM0edK
-	 AISsKhhRN7Ifscw+BDfjOkCo2y6rO7FuksBhzRyWwBmB99kcS7v3BUYFHFcRue23hSYJF
-	 QtMTyt3wpyqM8Nmf/H/gz43Tgxldd52xJ7c9efcSnXzjt9LBp782HfhN6PuZ2rTeDGvbt
-	 ny4DYaobCdkgKUcRjbatMxBCd6BV7lA6wRh4vLX5tBmr3WUV/Ak7iPg21judNY4l+lQ==
+	t=1796983047;
+	b=GyOm+2x4XXRLaC3qJMuxBC9Qrpr7MeWOmia9PX5wLhrEpPppuevVKQ3Zs5WN2eY/wO24
+	 HNsSKwW5ovgBPsFF8JTjVmIhsQf/rA0kTu092VGCHUXdiWcIwJ7c0ny7CH/h79OL/fea5
+	 GrVXLRZkP82dyRkVkThLA3e/oAejavCBio2fi4wBCTEwpBBWuzV3UjriNNDRp1tH0alt2
+	 45ZcJp169vQSHJF8b/gUxupu4AmNIOYhPqmnuiigSXSM9C0JYzEia6CFP3FG4pxNfr47O
+	 Zh4sro4W+tt4E/PUPk6PZqC0oxvLGVPVlaW7LGD0MZXJsmk2SiKm0Q8s91GDX6ckioQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981746;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=A4b7p7JoIEGtvNDjqfviqgm0KRcAYcwnM3d+SAwQtVA=;
-	b=J8jcOu0rmLrCIgY5A7HqqBExG9HgqeuifmXVBH0tHgtOjks8tAtlh4M4ZsZa7iIKrWx0
-	 Dw/3ypRlSmBGgAE35BUPQCd22jQp2OvjAedyJYhnJFWq9QOjgwTBITerl3nFH/ZmLrdj9
-	 ejtJKqvrYqHmgIvubaKGjo3TVth6p7YDQ2dFf/UT+GTtf5m8wMQQDM9SpnqTtbS/37xNc
-	 bOXTD1fzBHUTAot5a3bcDogqGj4N1lKCCoaxkhi3envqDXEsuYlwdv5scO8shimURFa6h
-	 X/GEds9hpFmSOU6WdGUN4q6TNb0v1RbjKTsXDZh4EnWYKlGTaF0tm5IlqGnD+K+X14g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796983047;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=jBGJtWZGThhsaBRy6aPJCn+aL8V1IVzlF2lXGgpGHyg=;
+	b=xm3l9SNj3ESI6KEAePuDLn+iNWkH+lBikb5o2qKlGHagUNKQSUL5o/xSL8CwrB2buk2I
+	 9R+ZGpUuG0wUpWR5e9/1lU2zQTMy71Wf1qzaa+RLtd+qwzgBAypCXmd9b66hiPMSGzy9w
+	 tlC5a1EXQVOQhWivqPdAQ+7rnd90wP0R18oJIrbviWRDrQtqp5NDabd1ynQ0JsQ8lydOq
+	 xjgarBzyz5MwkU4wvPMX/op8iaIzg1cP8lE4sS1+TEsZi3LlEhjYzZJUyuuFBJriwpZHI
+	 qmuTQvJuEs8N1SeDMqKM+bWgZqxRdR9OnlN/pOr44lEnCtix6tNNsBBlHiQaVyxNlIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=P9W3jDyK;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="rnTh8M//";
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89AC5606A33C
-	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 09:35:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89AC5606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D8A606A33A;
+	Fri, 11 Dec 2026 09:57:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13D8A606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=P9W3jDyK
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709708f90;
-	Fri, 11 Dec 2026 17:35:33 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Jernej Skrabec <jernej.skrabec@gmail.com>,
-	linux-media@vger.kernel.org,
-	linux-sunxi@lists.linux.dev
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Samuel Holland <samuel@sholland.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: sun8i-rotate: init m2m before video_register_device
-Date: Fri, 11 Dec 2026 17:35:31 +0800
-Message-ID: <20261211093532.608514-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=rnTh8M//
+Received: from hawking.lan (ntp.lan [10.0.1.1])
+	by www.nmnhosting.com (Postfix) with ESMTPSA id 24BEF407A6;
+	Fri, 11 Dec 2026 20:57:22 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1796983042;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=jBGJtWZGThhsaBRy6aPJCn+aL8V1IVzlF2lXGgpGHyg=;
+	b=rnTh8M//5FHm3WDLSBkX2hth9OrwQMTARzkc5xq7Gw9a71ScmPWwo6+4ubv0Es1uydF/Uq
+	f0OSJcGUNRH70dlIpA5W+bpWbHtJ49TgyIApb6REOyRzPY3UAy8S2y0aAPIJuztlnDqI85
+	6xqaEJa04oOiYWVtUL5dXLUTFrxjW9eGSq68sDcEhxR3eMaWlFImj81sQ/0fw9nWvazZOm
+	bywDt2G2+aNGvw4Q4anAeQ4nqbclPXPYcyCC3Qc20P5jP//zNclhDwd4BbZS7YIzO4rLuL
+	3KxZmU5B/5BftB1rCNGZJ8+qUUoaSeyVBLgFYODKaTuA6QNUOocix2WJF8gm7g==
+Message-ID: <fb8593014bf0788ca6d27fe056a1583a4e5bd12f.camel@d-silva.org>
+Subject: Re: [PATCH v2 2/9] phy: allwinner: Add Allwinner A733 Cadence Combo
+ PHY driver
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Jernej =?UTF-8?Q?=C5=A0krabec?= <jernej.skrabec@gmail.com>, Rob Herring	
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley	
+ <conor+dt@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof
+ =?UTF-8?Q?Wilczy=C5=84ski?=	 <kwilczynski@kernel.org>, Manivannan
+ Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Vinod
+ Koul <vkoul@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,  Samuel Holland
+ <samuel@sholland.org>, Lee Jones <lee@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, Liam Girdwood
+ <lgirdwood@gmail.com>,  Mark Brown <broonie@kernel.org>, Enzo Adriano
+ <enzo.adriano.code@gmail.com>, devicetree@vger.kernel.org, 
+	linux-pci@vger.kernel.org, linux-phy@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	mfd@lists.linux.dev, linux-kernel@vger.kernel.org
+Date: Fri, 11 Dec 2026 20:57:21 +1100
+In-Reply-To: <OA4p68yPQAmPSl3Nd8Jg0Q@gmail.com>
+References: <20261130052450.177136-1-alastair@d-silva.org>
+	 <20261130052450.177136-3-alastair@d-silva.org>
+	 <OA4p68yPQAmPSl3Nd8Jg0Q@gmail.com>
+Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
+ keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
+ VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
+ Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
+ KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
+ muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
+ fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
+ 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
+ QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
+ duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
+ KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
+ EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
+ DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
+ ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
+ N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
+ ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
+ MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
+ hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
+ SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
+ 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
+ uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
+ mPNRYYcR0u2mNy1EJII04w==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,111 +104,39 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26475378003a1kunm41262f85d1b3b
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSk0aVkkYTU5JTRhKSxhNGlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=P9W3jDyKhNP/l9saJW71b2f/70fS0cWvkSpBr/susoBAPpB7aCYnk8ZigTx7M1/QGpv5akwjtXK77EahZWYH3unhWLVdkuCzpePB8+MPgN9aVdK15dWkND1kqGHtuqOsC1TIe2GXa29Nh136kwNwIwh7kMdCZM5UltY10pk2OWE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=A4b7p7JoIEGtvNDjqfviqgm0KRcAYcwnM3d+SAwQtVA=;
-	h=date:mime-version:subject:message-id:from;
 
-rotate_probe() registers the video device with video_register_device()
-before calling v4l2_m2m_init().  The character device is created inside
-video_register_device(), so /dev/videoN is openable while
-dev->m2m_dev is still NULL.
+On Thu, 2026-12-10 at 20:27 +0100, Jernej =C5=A0krabec wrote:
+> Hi Alastair,
+>=20
+> Dne ponedeljek, 30. november 2026 ob 06:24:43 Srednjeevropski standardni =
+=C4=8Das je Alastair D'Silva
+> napisal(a):
+> > Add a generic PHY driver for the Allwinner A733 (sun60i) Cadence Combo
+> > PHY in PCIe Gen3 mode.
+>=20
+> thanks for working on this. Before going into details, two architectural
+> points. They also apply to the combophy0 part of your USB3 series.
+>=20
 
-rotate_open() stores that NULL pointer in the m2m context, and the
-matching close() goes through v4l2_m2m_ctx_release() into
-v4l2_m2m_cancel_job(), which takes m2m_dev->job_spinlock without a NULL
-check.  A plain open() and close() issued while the probe is between
-the two calls therefore dereferences the NULL m2m device.
+Hi Jernej,
 
-Move v4l2_m2m_init() ahead of video_register_device() and release the
-m2m device if the video device registration fails.
+Thanks for the detailed review and for sharing your a733-serdes branch.
 
-The crash seen when the device is opened and closed during the window:
+Reusing phy-cadence-torrent.c with a single allwinner,sun60i-a733-serdes
+glue driver makes much more sense, and resolves Rob's syscon feedback.
 
- Oops: general protection fault, probably for non-canonical address
- 0xdffffc0000000046: 0000 [#1] SMP KASAN NOPTI
- KASAN: null-ptr-deref in range [0x0000000000000230-0x0000000000000237]
- RIP: 0010:kasan_byte_accessible+0x15/0x30
- Call Trace:
-  <TASK>
-  v4l2_m2m_cancel_job+0x9c/0x320 [v4l2_mem2mem]
-  v4l2_m2m_ctx_release+0x12/0x30 [v4l2_mem2mem]
-  rotate_release+0x83/0xa0 [sun8i_rotate]
-  v4l2_release+0x130/0x1b0
-  __fput+0x1f6/0x4b0
-  __x64_sys_close+0x55/0x90
-  </TASK>
+On your two open questions:
+- Power domain: In my testing on Orange Pi 4 Pro, placing PD_PCIE on
+  comb1 and pcie (and none on serdes) works on both cold and warm boot.
+- USB3 PIPE routing: 0x6100/0x6104 are indeed used by comb0 in our USB3
+  bringup, so keeping both PHYs under one SerDes node avoids lock
+  splitting.
 
-Fixes: d77182ada3d4 ("media: sun8i: Add Allwinner A83T Rotate driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- .../sunxi/sun8i-rotate/sun8i_rotate.c         | 21 +++++++++----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+I plan to rework this series onto your Torrent/SerDes structure as an RFC
+v3 against current mainline phy-cadence-torrent, and rebase once
+phy-cadence-torrent-ng lands.
 
-Tested on the 7.4.0-rc6 kernel 292ac9b693fa (KASAN, lockdep) with QEMU and
-the unmodified driver built from the same tree.  A kprobe widened the
-return of __video_register_device() by one second, and a plain open()
-and close() of the appearing /dev/video0 was issued from the other CPU.
-Before the patch, 3/3 runs hit a general protection fault / KASAN
-null-ptr-deref in v4l2_m2m_cancel_job, reached from rotate_release();
-with the patch, the same open() and close() succeeded and no splat was
-reported (1/1).  The patch applies to v7.4-rc6 (292ac9b693fa) and
-checkpatch --strict is clean; W=1 and default builds add no new
-warnings.
+Cheers,
 
-diff --git a/drivers/media/platform/sunxi/sun8i-rotate/sun8i_rotate.c b/drivers/media/platform/sunxi/sun8i-rotate/sun8i_rotate.c
-index b603f70dc6cf..077d4e3a234e 100644
---- a/drivers/media/platform/sunxi/sun8i-rotate/sun8i_rotate.c
-+++ b/drivers/media/platform/sunxi/sun8i-rotate/sun8i_rotate.c
-@@ -795,9 +795,19 @@ static int rotate_probe(struct platform_device *pdev)
- 		 rotate_video_device.name);
- 	video_set_drvdata(vfd, dev);
- 
-+	dev->m2m_dev = v4l2_m2m_init(&rotate_m2m_ops);
-+	if (IS_ERR(dev->m2m_dev)) {
-+		v4l2_err(&dev->v4l2_dev,
-+			 "Failed to initialize V4L2 M2M device\n");
-+		ret = PTR_ERR(dev->m2m_dev);
-+
-+		goto err_v4l2;
-+	}
-+
- 	ret = video_register_device(vfd, VFL_TYPE_VIDEO, 0);
- 	if (ret) {
- 		v4l2_err(&dev->v4l2_dev, "Failed to register video device\n");
-+		v4l2_m2m_release(dev->m2m_dev);
- 
- 		goto err_v4l2;
- 	}
-@@ -805,23 +815,12 @@ static int rotate_probe(struct platform_device *pdev)
- 	v4l2_info(&dev->v4l2_dev,
- 		  "Device registered as /dev/video%d\n", vfd->num);
- 
--	dev->m2m_dev = v4l2_m2m_init(&rotate_m2m_ops);
--	if (IS_ERR(dev->m2m_dev)) {
--		v4l2_err(&dev->v4l2_dev,
--			 "Failed to initialize V4L2 M2M device\n");
--		ret = PTR_ERR(dev->m2m_dev);
--
--		goto err_video;
--	}
--
- 	platform_set_drvdata(pdev, dev);
- 
- 	pm_runtime_enable(dev->dev);
- 
- 	return 0;
- 
--err_video:
--	video_unregister_device(&dev->vfd);
- err_v4l2:
- 	v4l2_device_unregister(&dev->v4l2_dev);
- 
+--=20
+Alastair D'Silva
