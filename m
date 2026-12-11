@@ -1,57 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980229;
-	b=luWcguwg748lSy/jWH99XWn9Vn/bUF7ljRlnBvCM9yPUeZ7zw+pyNCjxSaUxhnfEgVSW
-	 HcSFir4xPA/Rs810LNz7Es6OG2L86Ei4SX7E/L+4f4YOqQsk63ml09wmoGMgo1koa6oiD
-	 LfuiAymYlr+hwO6PAMdkFrHic6NvXjdJLd5ELJudie4OeXoRdcjsENvI1yaOECefSxTTd
-	 1xi00fwB4grqcrBTGLyDoU5/pA1kqIeJc8ybHz7Miw834p3DhsF2q7E2mnlVLoYZ5rQ/a
-	 63h3vzmEy94w5zEb86GaXZcsn9I5dPteHFH3zz/nu4GaYbKEXfMj2FW/Tloo5F9W22w==
+	t=1796980808;
+	b=BYvXddh7Qajcsv7nv0h5ciQKqF71+oa+lwd5UUKggoVI4x+h6dF233T/bGZZEUH7TQMc
+	 SN8ZW1M9KiuIpdnut+9J/7DTCxX1e0zQ29TnUwYsoYwExIuh5j7lqQvEooFBTi/sTMcZY
+	 8aelGy4t+y11JQZmLlsJZIK3zplw196Rrc8XUwYkOoX0b8q20UM494Pd6z8u7xW+KZiGg
+	 U7wPCK7zPShqO+CgutJ9Kd9hVRGXHNEkIl732swlbXGNqeJ1OsvY1s2johA+WfVah1u69
+	 LSUgWToZEUYRZFkPHfJDtni4hv2wn5mk6zH0NRKkzq7lHhsjzFu0V6D3d+TkZ4wVUJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980229;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=D1qZ4589OKRw3J7QY4Vz8naJ0ay26OlS7WJ7XakL9VY=;
-	b=2r3uQ6qenPApbHh91J5572vxD5OetA/dlxpV927eG0hwVV5OW6Cuvm/Je0sXp49ap4z7
-	 IwB0YRpQqW9NA70ve04JBciEll7yCSgH6kRfC3j39aSsqV8f1CA9ew/k6oJu25XY9Hq3y
-	 KnFc5/Px4UldCHvy0MNZluu+n/LYgGiUCQepf7Hy9CILE0Et9u9kd4LnBxD10Ns+/20s/
-	 WdHcCMuZes7CCcclJ5O0fVe5Wsg7ev8kPDhiWIhI1NmsZiSNmTYmd6uEcPm7CnmD7JvXp
-	 s3szmBFfGhPtZNVHbTcff7qdbkpbcmtmdPEM/4zIOMpeZsjXnT4RmoKJ5ySryscHn+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980808;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=MWVgV2+zkyHbdSBdwS4jKF3ZhM+qx/cngbAHnk1l3qE=;
+	b=ZQPjrNEWa8PI2PcC2OKL0+EFYUojKx0m0zA1yEk7tK2JRlSRHhcGRcIhf0t4t4q1OWPu
+	 2COH+9i0mLB8mmNa3BV6zzAxqCl8PjFIz0YqGYO4BWwh1GbozO2KwTy5vDjGfTq9Sies6
+	 S/7mz2iAqo0aU4jVninSUeo/XyI8db9HHXDd8QkiwE5/SReBOVBWwKPQ0vLfqwe0BozZm
+	 Jv1OtcdYT4ydcpEPCPxxeWr8Dj9SiAMMvMYkXSBSBL51P0I4KKZeESj58NMrwTO7udS08
+	 gWIlIu7yIY2Aap+9YHQdivMvcJ+uCxQV3SbgyRfi1S6zvN14vO4dOIs9iytUZYYjg0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUKFB0Zc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=SDK2+ia2;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D820606A325;
-	Fri, 11 Dec 2026 09:10:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35672606A32E
+	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 09:20:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35672606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUKFB0Zc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C8201F00A07;
-	Fri, 11 Dec 2026 09:10:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796980228;
-	bh=D1qZ4589OKRw3J7QY4Vz8naJ0ay26OlS7WJ7XakL9VY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FUKFB0ZcboHI59uFMGf9sEABRkvcFZM4PP40iT6iKVWlwrMyYUJxFxO8DRVtoohEG
-	 wUDTTzBCCn3CgEAM1lqkl20k+TFwhKf+HpseaLEW5PwCnHcnBgENQZY3I/Lwz4kDPL
-	 Ts7Tn/fTMN7WniocjQ3ilolfJqr7oysIiGj6RFB38eLvhBgYrmMaaYNmBL5FmFf0mJ
-	 l4Prz1zisMCBuQCfbpPAO61+SKj0JyqH2fHnAmfbNZodc42OwvD7DmKPeHpltxSiYw
-	 RVye5+intURcYOU6pp4PRhKw+vbDiuPLtEF1cEdQZX926yPPB13qkUDho5WBAR0R24
-	 M/zqWseQ0lw2A==
-Message-ID: <sashiko-outbox-262964@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] arm64: dts: allwinner: Add Xunlong OrangePi 4
- Pro board
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?QWxhc3RhaXIgRCdTaWx2YQ==?= <alastair@d-silva.org>
-Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261211085430.3084217-3-alastair@d-silva.org>
-References: <20261211085430.3084217-1-alastair@d-silva.org>
- <20261211085430.3084217-3-alastair@d-silva.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=SDK2+ia2
+Received: from user.localdomain (unknown [223.80.110.101])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70965a76e;
+	Fri, 11 Dec 2026 17:20:04 +0800 (GMT+08:00)
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+To: ulfh@kernel.org
+Cc: wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
+	linux-pm@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev
+Subject: [PATCH 0/2] pmdomain: sunxi: Unregister power domains on removal
+Date: Fri, 11 Dec 2026 17:20:01 +0800
+Message-Id: <20261211092003.1138803-1-202300460064@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -61,106 +57,28 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 09:10:28 +0000
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa264670a5e03a2kunm21f51c61b61c4
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGRhLVksZQkIaQk0ZHRhLHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
+	NDTFVKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=SDK2+ia2I6H6fcPnbnghGJSZxARc2xRum96GSA9yVRRrk+15fLYwHCrXwSuoIsPR9Jy+ZH7XwMqmp3B+iCMwMIVim8AXBWxrgFSgknRGcWwDeCXtbxW4dg84nEPkMmmuu0hPQg+MBHjqHj5KHHwF1CW6ezsT2nYTSQ110etr1kM=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=MWVgV2+zkyHbdSBdwS4jKF3ZhM+qx/cngbAHnk1l3qE=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] arm64: dts: allwinner: bldo3/bldo4 voltages contradict 0.8V
-  rail names
-- [Medium] arm64: dts: allwinner: vcc-efuse (dldo1) omits
-  regulator-always-on
-- [Low] arm64: dts: allwinner: SoC pinmux node r_i2c2_pl_pins defined in
-  board DTS
---
+Remove the H6 and PCK-600 providers and their power domains before
+releasing the controllers.
 
-commit 6c36d6c39127557f20a08cbdc1a350c840776980
-Author: Alastair D'Silva <alastair@d-silva.org>
+Guangshuo Li (2):
+  pmdomain: sunxi: Unregister H6 PPU domains on driver removal
+  pmdomain: sunxi: Unregister PCK-600 domains on driver removal
 
-arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro board
+ drivers/pmdomain/sunxi/sun50i-h6-prcm-ppu.c | 11 +++++++++++
+ drivers/pmdomain/sunxi/sun55i-pck600.c      | 12 ++++++++++++
+ 2 files changed, 23 insertions(+)
 
-This commit adds the initial devicetree for the Xunlong OrangePi 4 Pro
-board, enabling UART0, MMC0, the AXP318W PMIC and its regulators on
-R-I2C0, the HYM8563 RTC on R-I2C2, and the status LED.
 
-> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts=
- b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-> new file mode 100644
-> index 0000000000000..1af2c4370eaa8
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-> @@ -0,0 +1,371 @@
-
-[ ... ]
-
-> +			bldo3 {
-> +				regulator-name =3D "vdd08-ufs";
-> +				regulator-min-microvolt =3D <1200000>;
-> +				regulator-max-microvolt =3D <1200000>;
-> +			};
-> +
-> +			bldo4 {
-> +				regulator-name =3D "vdd08-hdmi";
-> +				regulator-min-microvolt =3D <1800000>;
-> +				regulator-max-microvolt =3D <1800000>;
-> +			};
-
-[Severity: High]
-Are the voltages on bldo3 (1.2 V) and bldo4 (1.8 V) right for rails named
-vdd08-ufs and vdd08-hdmi?
-
-cldo2 already defines vcc18-hdmi at 1.8 V, which points to bldo3 and
-bldo4 being 0.8 V rails.  With both min and max voltages set,
-machine_constraints_voltage() reprograms both outputs at PMIC probe even
-without consumers, risking overvoltage damage to the SoC.
-
-If the schematic really wires 1.2 V and 1.8 V there instead, the vdd08-*
-regulator names should be updated to match.
-
-[ ... ]
-
-> +			dldo1 {
-> +				regulator-name =3D "vcc-efuse";
-> +				regulator-min-microvolt =3D <1800000>;
-> +				regulator-max-microvolt =3D <1800000>;
-> +			};
-
-[Severity: Medium]
-Should dldo1 (vcc-efuse) have regulator-always-on?
-
-Without a consumer or regulator-always-on, regulator_late_cleanup()
-disables dldo1 30 seconds after late_initcall_sync() if firmware left it
-enabled.
-
-Because the allwinner,sun60i-a733-sid binding has no supply property and
-sunxi_sid.c requests no regulator, powering off vcc-efuse can break later
-SID/eFuse reads.  The sibling sun60i-a733 Cubie boards all keep dldo1
-marked regulator-always-on for this reason.
-
-[ ... ]
-
-> +&r_pio {
-> +	/*
-> +	 * Specifying the supply would create a circular dependency.
-> +	 *	vcc-pl-supply =3D <&reg_aldo1>;
-> +	 */
-> +	vcc-pm-supply =3D <&reg_aldo1>;
-> +
-> +	r_i2c2_pl_pins: r-i2c2-pl-pins {
-> +		pins =3D "PL10", "PL11";
-> +		function =3D "r_i2c2";
-> +		allwinner,pinmux =3D <3>;
-> +	};
-> +};
-
-[Severity: Low]
-Should r_i2c2_pl_pins live in sun60i-a733.dtsi with /omit-if-no-ref/
-rather than in the board DTS?
-
-All other Allwinner arm64 peripheral pinmux groups, including
-r_i2c1_pl_pins, are defined in the shared SoC dtsi.  Keeping this one in
-the board file means future A733 boards using r_i2c2 on PL10/PL11 would
-have to duplicate it or modify this file to avoid label collisions.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211085430.3084=
-217-1-alastair@d-silva.org?part=3D2
+base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
