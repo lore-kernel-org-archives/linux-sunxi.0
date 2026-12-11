@@ -1,100 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796984264;
-	b=CG79eN7RnUrJgfkbgLuaWxuS7YgvFwY21TzqFp/M6J+D3gQQe/vYxqsgbSu+Ya7/XKtX
-	 G8dRl/2Ba4hW+Ullwiohp66o7B+S6HdoCz5G1sMMcYJNqp+agjpy5Gxlma4cNyvO0Mlii
-	 FDbYvuNRMQ8hB/QDA/SPjS1BxvdCd2pr3/hoi0dSxPhoCNF49R+4i1qvi9X1Bkm6SczIw
-	 CC5ByH/wa2+c9oCsW1Dwod7SlWP5NrfUHMpvu4YyCkbdS0NUauhBZUGWHqZVyJYpN3xPe
-	 Rn/TS4vM62/LwcUq7dCdEZhK2Sr9In5vwMMjaWWHRQ1cnGKgeWDV67caEy5qurVMkXQ==
+	t=1796985037;
+	b=1JV3D/MwvgLWgK0vx5ufSovtUadUOgmjJctoawq3u9MM/Tvd5Jk9pf09FmzkKLlbJQ0z
+	 KGoZknA2T6VRZYWmkAUnhnSekS0Vg2XN6rYttSzPqsgDrs0uizvA/42R9iUh7egIECg2p
+	 p2f/1G7zYN+2ZXJlvhMlj33bmnWC0NIvDsrE6UO09iLnzEFas4CpJvsYTvXDGrYqSygIP
+	 AsLhNC/wwZ718tQrdH22unkDMPeW4uKN765QKh87T3iGjdnKhCpIXwQB/0fvOgLAjHEKg
+	 Aq1q03TXoJZpVNwhS1bagFT4scttXxPctli7up+G+1IsEI+MQU5uVC7ksm9Xk9L88Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796984264;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=APSi5G7ZXjrleO3Q5Sjb4lKLyPPmuj1RI3LMdwJTplM=;
-	b=tEOSLS72OEp5Hyoj8sP4EhAg/RYkI+Bs9R3BAn6ALzn/WlrzIe40roS3+9u2Q/+oZHbb
-	 I9vlyIlkBQvjHBG0RN/qO+ZK3CS5gOrx1gVgc0NKkIXE3yYUirBUXiMXNmJf+DgPFuXwJ
-	 48CyoR5cMK0T+EPbaq/f+EoKSGgVWshN65aSXJ1/LJqBqhKY+JPRsSounbXtqAQuSUBzs
-	 d+2oD5qYgVMxXMuUUaa44jGGAaajFUaC3mKIyoOsMGgRss/gnuYY3ql7SpBCE82tDD7mC
-	 OoMUvo5KxYypWGufbF8ITUyA2GRIlBPU+NVC5jF4mXCSQ1PpqGOMuNg9Zvcqjsy3TNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796985037;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=yGZhz2S6YDCtlyAbyUnAyYhjZU8tghvX5tx1HStS9Tk=;
+	b=yucAf0G7JIz2fIOFMhob2mZCq30/r16CfqdmlVfPxiYTb2QA8pR1JgjDdSc8eOsGidrX
+	 FXNjX7eQWwJRg6bjYe9shUC4HWfpYxrWPC8OgSb+4GHbpwydK0aC7GE8nLXsDRsqjM8wO
+	 AnasCFNWvQlhth+ekWDsm++ZPtIIwJE0EGR8X+bA4jl4HULQhivWvkOSJqu05EkCVf4BV
+	 JiKSJL53Qat6qz5ZH12zoFOZHIJAkDwzeyYFZXPv2BvLzjSc9K724Qtes6zBLWCZWNwT8
+	 j7hQ/MD4dcZS1jLVxW5J5+krV5BAl9T1/e4/OdzFFh0RkOM9ThQphCmsHg1Xgzn+xtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ndiGsieR;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8516B606A31D
-	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 10:17:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8516B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uEtd+dnk;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 16DAB606A686
+	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 10:30:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16DAB606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ndiGsieR
-Received: from hawking.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id 50B064015B;
-	Fri, 11 Dec 2026 21:17:38 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796984258;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=APSi5G7ZXjrleO3Q5Sjb4lKLyPPmuj1RI3LMdwJTplM=;
-	b=ndiGsieRlLiQP0edi/6kLDcRCo8mGmxUXm2f7PU/xkhkMHnS3keWsgGu+mAlP+T9G80azK
-	EE1wyjVjYeGqzT84UU+v6jQGyo3Q5+zt7ZL0XorcjSjknk5sXzINWko7CkyZAlX+SzbFji
-	iMLanbIukQ/Tx3wH43a/TQhKOjKyvxF2pRf1Uvpe1HkXNUKa7Q0aqRWhDmK/ty53ZEL8Ex
-	g1xtrwBY0d2+Dbpa90psnSkriWe2ea972fpLSZw25VA65lgLRfZpixYj/xkI/Z0+DASUTa
-	lytaH82aw3tpbGbxxtAZBiz0fzT7Z648iUpuls41x93b3/xu09fOetlqulDRUw==
-Message-ID: <e742e4760755db9c321051f55e5f40b90699c7ef.camel@d-silva.org>
-Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0
- host nodes
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>,  Manivannan Sadhasivam	 <mani@kernel.org>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman	
- <gregkh@linuxfoundation.org>, Alan Stern <stern@rowland.harvard.edu>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland	 <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
- Andre Przywara	 <andre.przywara@arm.com>, Daniel Golle
- <daniel@makrotopia.org>, Enzo Adriano	 <enzo.adriano.code@gmail.com>,
- linux-phy@lists.infradead.org, 	devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, 	linux-sunxi@lists.linux.dev,
- linux-usb@vger.kernel.org, 	linux-kernel@vger.kernel.org
-Date: Fri, 11 Dec 2026 21:17:38 +1100
-In-Reply-To: <20261210111542.31781-1-vinicius.eduardo.pedrosa@gmail.com>
-References: <20261130011623.3475209-1-alastair@d-silva.org>
-	 <20261130011623.3475209-6-alastair@d-silva.org>
-	 <20261210111542.31781-1-vinicius.eduardo.pedrosa@gmail.com>
-Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
- keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
- VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
- Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
- KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
- muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
- fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
- 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
- QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
- duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
- KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
- EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
- DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
- ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
- N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
- ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
- MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
- hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
- SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
- 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
- uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
- mPNRYYcR0u2mNy1EJII04w==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=uEtd+dnk
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id ADCD71476;
+	Fri, 11 Dec 2026 02:30:32 -0800 (PST)
+Received: from [192.168.178.23] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 226623F86F;
+	Fri, 11 Dec 2026 02:30:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796985035; bh=Affp5QlkZNAnG28ikVCeJgXZAJuhPTUdFnrP9wRZxvQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=uEtd+dnkIquxFoHp5ur+AkRuZjTp2sdqCywZdm8hWhj6uWioNv82zRevW1A1cUVWg
+	 7K5bb0Lt2xD6AVYswug2WxRjUe9klKr6ilkh/C0mb+bG1+JbPFBvh+YvmftzmMgmVH
+	 wSuQ+VJbSORJjNxUHQcE1SNN1xQFKUgJUp64L8tE=
+Message-ID: <9cade694-e474-4636-9022-85f5e2b8b414@arm.com>
+Date: Fri, 11 Dec 2026 11:30:30 +0100
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -104,57 +53,80 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] pinctrl: sunxi: use new disabled mux value on NCAT3
+ controllers
+To: Alastair D'Silva <alastair@d-silva.org>, Linus Walleij
+ <linusw@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>
+Cc: linux-gpio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261211090257.3110337-1-alastair@d-silva.org>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <20261211090257.3110337-1-alastair@d-silva.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, 2026-12-10 at 08:15 -0300, Vinicius Pedrosa wrote:
-> Hi Alastair,
->=20
-> On Mon, Nov 30, 2026 at 12:16:19PM +1100, Alastair D'Silva wrote:
-> > + usbphy: phy@4100400 {
-> > + compatible =3D "allwinner,sun60i-a733-usb-phy";
->=20
-> As I said in my reply to Krzysztof, I've prepared a v4 of the
-> binding without the D1 fallback. This compatible is already what it
-> needs, so please don't add the fallback I asked for earlier. The
-> three clocks are fine as they are.
->=20
-> I checked the A7Z and A7S DTBs against the revised USB PHY binding,
-> on top of Enzo's A733 tree and your 5/9, and both pass dtbs_check.
-> This was a host check only.
->=20
-> The bus clock part of the binding follows your 1/9 and is
-> unchanged, so I've kept your Co-developed-by and Signed-off-by.
->=20
-> Separately, dtc warns about the four EHCI/OHCI nodes when building
-> the DTBs:
->=20
-> > + interrupts =3D <GIC_SPI 157 IRQ_TYPE_LEVEL_HIGH 0>;
->=20
-> =C2=A0=C2=A0=C2=A0 Warning (interrupts_property): size is (16), expected =
-multiple of 12
->=20
-> They have four interrupt cells, while the GIC has
-> #interrupt-cells =3D <3>. Could you check them?
->=20
-> Thanks,
-> Vinicius
+Hi,
 
-Hi Vinicius,
+On 12/11/26 10:02, Alastair D'Silva wrote:
+> NCAT3 pin controllers (such as Allwinner A733) use 0xf
+> (SUN4I_FUNC_DISABLED_NEW) as the reset pin mux value, matching NCAT2.
+> 
+> sunxi_pinctrl_irq_request_resources() only checks
+> SUNXI_PINCTRL_NCAT2_REG_LAYOUT when selecting disabled_mux. On NCAT3,
+> it compares against SUN4I_FUNC_DISABLED_OLD (0x7), leaves reset pins
+> disabled, and fails gpiochip_lock_as_irq() with -ENODEV.
+> 
+> Check SUNXI_PINCTRL_NCAT3_REG_LAYOUT alongside
+> SUNXI_PINCTRL_NCAT2_REG_LAYOUT so reset pins switch to GPIO input
+> before locking as IRQs.
 
-Thanks, I have rebased v3 onto your v4 PHY series and kept the
-standalone "allwinner,sun60i-a733-usb-phy" compatible with the three
-clocks.
+Ah, indeed, good catch!
 
-On the interrupt cells warning: Enzo's v7 A733 dtsi [1] sets
-#interrupt-cells =3D <4> on the GICv3 node and uses four cells
-(<GIC_SPI ... IRQ_TYPE_LEVEL_HIGH 0>) for all peripherals. You may have
-tested against an earlier revision of Enzo's tree that used three cells.
-Building all four A733 DTBs against Enzo's v7 with CHECK_DTBS=3Dy passes
-with no warnings.
+> Fixes: 3fa025dfe1e7 ("pinctrl: sunxi: support A733 generation MMIO register layout")
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 
-[1] https://lore.kernel.org/r/20261203-a733-cubie-a7s-dt-v7-2@gmail.com
-
+Reviewed-by: Andre Przywara <andre.przywara@arm.com>
 
 Cheers,
+Andre
 
---=20
-Alastair D'Silva
+> ---
+> Discovery & testing:
+> Discovered on OrangePi 4 Pro V1.3.2 (Allwinner A733) when requesting an
+> IRQ on reset-muxed PD9 (HW IRQ 73, PD_CFG1 reset mux 0xf) for the
+> HYM8563 RTC.
+> 
+> Before:
+>    gpio gpiochip1: (2000000.pinctrl): gpiochip_lock_as_irq: cannot get GPIO direction
+>    sun60i-a733-pinctrl 2000000.pinctrl: unable to lock HW IRQ 73 for IRQ
+>    rtc-hym8563 1-0051: irq 195 request failed, -19
+> 
+> After (arm64 build on OrangePi 4 Pro V1.3.2):
+>    PD9 switches from reset mux 0xf to GPIO input, locks as IRQ 195
+>    (sunxi_pio_level, HW IRQ 73), muxes to EINT (0xe), and rtc-hym8563
+>    probes cleanly.
+> 
+>   drivers/pinctrl/sunxi/pinctrl-sunxi.c | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> index 44495de02573..b33503ebf063 100644
+> --- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> +++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
+> @@ -1137,7 +1137,8 @@ static int sunxi_pinctrl_irq_request_resources(struct irq_data *d)
+>   	muxval = (readl(pctl->membase + reg) & mask) >> shift;
+>   
+>   	/* Change muxing to GPIO INPUT mode if at reset value */
+> -	if (pctl->flags & SUNXI_PINCTRL_NCAT2_REG_LAYOUT)
+> +	if (pctl->flags & (SUNXI_PINCTRL_NCAT2_REG_LAYOUT |
+> +			   SUNXI_PINCTRL_NCAT3_REG_LAYOUT))
+>   		disabled_mux = SUN4I_FUNC_DISABLED_NEW;
+>   	else
+>   		disabled_mux = SUN4I_FUNC_DISABLED_OLD;
+> 
+> base-commit: 0caf783ff13f7742f816097f9beab830026a5983
+
