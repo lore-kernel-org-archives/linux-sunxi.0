@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796983047;
-	b=GyOm+2x4XXRLaC3qJMuxBC9Qrpr7MeWOmia9PX5wLhrEpPppuevVKQ3Zs5WN2eY/wO24
-	 HNsSKwW5ovgBPsFF8JTjVmIhsQf/rA0kTu092VGCHUXdiWcIwJ7c0ny7CH/h79OL/fea5
-	 GrVXLRZkP82dyRkVkThLA3e/oAejavCBio2fi4wBCTEwpBBWuzV3UjriNNDRp1tH0alt2
-	 45ZcJp169vQSHJF8b/gUxupu4AmNIOYhPqmnuiigSXSM9C0JYzEia6CFP3FG4pxNfr47O
-	 Zh4sro4W+tt4E/PUPk6PZqC0oxvLGVPVlaW7LGD0MZXJsmk2SiKm0Q8s91GDX6ckioQ==
+	t=1796984264;
+	b=CG79eN7RnUrJgfkbgLuaWxuS7YgvFwY21TzqFp/M6J+D3gQQe/vYxqsgbSu+Ya7/XKtX
+	 G8dRl/2Ba4hW+Ullwiohp66o7B+S6HdoCz5G1sMMcYJNqp+agjpy5Gxlma4cNyvO0Mlii
+	 FDbYvuNRMQ8hB/QDA/SPjS1BxvdCd2pr3/hoi0dSxPhoCNF49R+4i1qvi9X1Bkm6SczIw
+	 CC5ByH/wa2+c9oCsW1Dwod7SlWP5NrfUHMpvu4YyCkbdS0NUauhBZUGWHqZVyJYpN3xPe
+	 Rn/TS4vM62/LwcUq7dCdEZhK2Sr9In5vwMMjaWWHRQ1cnGKgeWDV67caEy5qurVMkXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796983047;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796984264;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=jBGJtWZGThhsaBRy6aPJCn+aL8V1IVzlF2lXGgpGHyg=;
-	b=xm3l9SNj3ESI6KEAePuDLn+iNWkH+lBikb5o2qKlGHagUNKQSUL5o/xSL8CwrB2buk2I
-	 9R+ZGpUuG0wUpWR5e9/1lU2zQTMy71Wf1qzaa+RLtd+qwzgBAypCXmd9b66hiPMSGzy9w
-	 tlC5a1EXQVOQhWivqPdAQ+7rnd90wP0R18oJIrbviWRDrQtqp5NDabd1ynQ0JsQ8lydOq
-	 xjgarBzyz5MwkU4wvPMX/op8iaIzg1cP8lE4sS1+TEsZi3LlEhjYzZJUyuuFBJriwpZHI
-	 qmuTQvJuEs8N1SeDMqKM+bWgZqxRdR9OnlN/pOr44lEnCtix6tNNsBBlHiQaVyxNlIg==
+	bh=APSi5G7ZXjrleO3Q5Sjb4lKLyPPmuj1RI3LMdwJTplM=;
+	b=tEOSLS72OEp5Hyoj8sP4EhAg/RYkI+Bs9R3BAn6ALzn/WlrzIe40roS3+9u2Q/+oZHbb
+	 I9vlyIlkBQvjHBG0RN/qO+ZK3CS5gOrx1gVgc0NKkIXE3yYUirBUXiMXNmJf+DgPFuXwJ
+	 48CyoR5cMK0T+EPbaq/f+EoKSGgVWshN65aSXJ1/LJqBqhKY+JPRsSounbXtqAQuSUBzs
+	 d+2oD5qYgVMxXMuUUaa44jGGAaajFUaC3mKIyoOsMGgRss/gnuYY3ql7SpBCE82tDD7mC
+	 OoMUvo5KxYypWGufbF8ITUyA2GRIlBPU+NVC5jF4mXCSQ1PpqGOMuNg9Zvcqjsy3TNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="rnTh8M//";
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ndiGsieR;
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13D8A606A33A;
-	Fri, 11 Dec 2026 09:57:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13D8A606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8516B606A31D
+	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 10:17:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8516B606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=rnTh8M//
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ndiGsieR
 Received: from hawking.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id 24BEF407A6;
-	Fri, 11 Dec 2026 20:57:22 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTPSA id 50B064015B;
+	Fri, 11 Dec 2026 21:17:38 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1796983042;
+	t=1796984258;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=jBGJtWZGThhsaBRy6aPJCn+aL8V1IVzlF2lXGgpGHyg=;
-	b=rnTh8M//5FHm3WDLSBkX2hth9OrwQMTARzkc5xq7Gw9a71ScmPWwo6+4ubv0Es1uydF/Uq
-	f0OSJcGUNRH70dlIpA5W+bpWbHtJ49TgyIApb6REOyRzPY3UAy8S2y0aAPIJuztlnDqI85
-	6xqaEJa04oOiYWVtUL5dXLUTFrxjW9eGSq68sDcEhxR3eMaWlFImj81sQ/0fw9nWvazZOm
-	bywDt2G2+aNGvw4Q4anAeQ4nqbclPXPYcyCC3Qc20P5jP//zNclhDwd4BbZS7YIzO4rLuL
-	3KxZmU5B/5BftB1rCNGZJ8+qUUoaSeyVBLgFYODKaTuA6QNUOocix2WJF8gm7g==
-Message-ID: <fb8593014bf0788ca6d27fe056a1583a4e5bd12f.camel@d-silva.org>
-Subject: Re: [PATCH v2 2/9] phy: allwinner: Add Allwinner A733 Cadence Combo
- PHY driver
+	bh=APSi5G7ZXjrleO3Q5Sjb4lKLyPPmuj1RI3LMdwJTplM=;
+	b=ndiGsieRlLiQP0edi/6kLDcRCo8mGmxUXm2f7PU/xkhkMHnS3keWsgGu+mAlP+T9G80azK
+	EE1wyjVjYeGqzT84UU+v6jQGyo3Q5+zt7ZL0XorcjSjknk5sXzINWko7CkyZAlX+SzbFji
+	iMLanbIukQ/Tx3wH43a/TQhKOjKyvxF2pRf1Uvpe1HkXNUKa7Q0aqRWhDmK/ty53ZEL8Ex
+	g1xtrwBY0d2+Dbpa90psnSkriWe2ea972fpLSZw25VA65lgLRfZpixYj/xkI/Z0+DASUTa
+	lytaH82aw3tpbGbxxtAZBiz0fzT7Z648iUpuls41x93b3/xu09fOetlqulDRUw==
+Message-ID: <e742e4760755db9c321051f55e5f40b90699c7ef.camel@d-silva.org>
+Subject: Re: [PATCH v2 5/9] arm64: dts: allwinner: sun60i-a733: Add USB 2.0
+ host nodes
 From: Alastair D'Silva <alastair@d-silva.org>
-To: Jernej =?UTF-8?Q?=C5=A0krabec?= <jernej.skrabec@gmail.com>, Rob Herring	
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley	
- <conor+dt@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof
- =?UTF-8?Q?Wilczy=C5=84ski?=	 <kwilczynski@kernel.org>, Manivannan
- Sadhasivam <mani@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Vinod
- Koul <vkoul@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,  Samuel Holland
- <samuel@sholland.org>, Lee Jones <lee@kernel.org>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>, Liam Girdwood
- <lgirdwood@gmail.com>,  Mark Brown <broonie@kernel.org>, Enzo Adriano
- <enzo.adriano.code@gmail.com>, devicetree@vger.kernel.org, 
-	linux-pci@vger.kernel.org, linux-phy@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	mfd@lists.linux.dev, linux-kernel@vger.kernel.org
-Date: Fri, 11 Dec 2026 20:57:21 +1100
-In-Reply-To: <OA4p68yPQAmPSl3Nd8Jg0Q@gmail.com>
-References: <20261130052450.177136-1-alastair@d-silva.org>
-	 <20261130052450.177136-3-alastair@d-silva.org>
-	 <OA4p68yPQAmPSl3Nd8Jg0Q@gmail.com>
+To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>,  Manivannan Sadhasivam	 <mani@kernel.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman	
+ <gregkh@linuxfoundation.org>, Alan Stern <stern@rowland.harvard.edu>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland	 <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
+ Andre Przywara	 <andre.przywara@arm.com>, Daniel Golle
+ <daniel@makrotopia.org>, Enzo Adriano	 <enzo.adriano.code@gmail.com>,
+ linux-phy@lists.infradead.org, 	devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, 	linux-sunxi@lists.linux.dev,
+ linux-usb@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Fri, 11 Dec 2026 21:17:38 +1100
+In-Reply-To: <20261210111542.31781-1-vinicius.eduardo.pedrosa@gmail.com>
+References: <20261130011623.3475209-1-alastair@d-silva.org>
+	 <20261130011623.3475209-6-alastair@d-silva.org>
+	 <20261210111542.31781-1-vinicius.eduardo.pedrosa@gmail.com>
 Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
  keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
  VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
@@ -105,36 +105,54 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-On Thu, 2026-12-10 at 20:27 +0100, Jernej =C5=A0krabec wrote:
+On Thu, 2026-12-10 at 08:15 -0300, Vinicius Pedrosa wrote:
 > Hi Alastair,
 >=20
-> Dne ponedeljek, 30. november 2026 ob 06:24:43 Srednjeevropski standardni =
-=C4=8Das je Alastair D'Silva
-> napisal(a):
-> > Add a generic PHY driver for the Allwinner A733 (sun60i) Cadence Combo
-> > PHY in PCIe Gen3 mode.
+> On Mon, Nov 30, 2026 at 12:16:19PM +1100, Alastair D'Silva wrote:
+> > + usbphy: phy@4100400 {
+> > + compatible =3D "allwinner,sun60i-a733-usb-phy";
 >=20
-> thanks for working on this. Before going into details, two architectural
-> points. They also apply to the combophy0 part of your USB3 series.
+> As I said in my reply to Krzysztof, I've prepared a v4 of the
+> binding without the D1 fallback. This compatible is already what it
+> needs, so please don't add the fallback I asked for earlier. The
+> three clocks are fine as they are.
 >=20
+> I checked the A7Z and A7S DTBs against the revised USB PHY binding,
+> on top of Enzo's A733 tree and your 5/9, and both pass dtbs_check.
+> This was a host check only.
+>=20
+> The bus clock part of the binding follows your 1/9 and is
+> unchanged, so I've kept your Co-developed-by and Signed-off-by.
+>=20
+> Separately, dtc warns about the four EHCI/OHCI nodes when building
+> the DTBs:
+>=20
+> > + interrupts =3D <GIC_SPI 157 IRQ_TYPE_LEVEL_HIGH 0>;
+>=20
+> =C2=A0=C2=A0=C2=A0 Warning (interrupts_property): size is (16), expected =
+multiple of 12
+>=20
+> They have four interrupt cells, while the GIC has
+> #interrupt-cells =3D <3>. Could you check them?
+>=20
+> Thanks,
+> Vinicius
 
-Hi Jernej,
+Hi Vinicius,
 
-Thanks for the detailed review and for sharing your a733-serdes branch.
+Thanks, I have rebased v3 onto your v4 PHY series and kept the
+standalone "allwinner,sun60i-a733-usb-phy" compatible with the three
+clocks.
 
-Reusing phy-cadence-torrent.c with a single allwinner,sun60i-a733-serdes
-glue driver makes much more sense, and resolves Rob's syscon feedback.
+On the interrupt cells warning: Enzo's v7 A733 dtsi [1] sets
+#interrupt-cells =3D <4> on the GICv3 node and uses four cells
+(<GIC_SPI ... IRQ_TYPE_LEVEL_HIGH 0>) for all peripherals. You may have
+tested against an earlier revision of Enzo's tree that used three cells.
+Building all four A733 DTBs against Enzo's v7 with CHECK_DTBS=3Dy passes
+with no warnings.
 
-On your two open questions:
-- Power domain: In my testing on Orange Pi 4 Pro, placing PD_PCIE on
-  comb1 and pcie (and none on serdes) works on both cold and warm boot.
-- USB3 PIPE routing: 0x6100/0x6104 are indeed used by comb0 in our USB3
-  bringup, so keeping both PHYs under one SerDes node avoids lock
-  splitting.
+[1] https://lore.kernel.org/r/20261203-a733-cubie-a7s-dt-v7-2@gmail.com
 
-I plan to rework this series onto your Torrent/SerDes structure as an RFC
-v3 against current mainline phy-cadence-torrent, and rebase once
-phy-cadence-torrent-ng lands.
 
 Cheers,
 
