@@ -1,104 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797008899;
-	b=bHvT1+4mXpFQnzZyNUE2I+Ax8ZKo5OOmSCMIqBz0yGF0CsHFQtsDLBHR+pn38xxMoRxg
-	 CFv9WN6hOTYS2n874cCp4NIj8J5AQ6WY3n3NsFpW3sEsSEGlt7F3wPtyaF5fRjbdTMkPi
-	 o6LuUqCAeRfDmPfrJNg0pqW5uzPpTUr433lgoGw7rdyaBg+7gXTzYgW6mS5+HHa3t+0Gf
-	 reqXLYZ0eH5bIJ5L/A7ml+M9s8mc9uaSruXdUCZBODojsMtLwbV2tTMv4BstOop+HvWal
-	 ZXijdEwd+aa0MFefcRqW8STqwwD18oZQ6WCGa/BVd3KzaHfS/TfeDcGm7srLo+yifnA==
+	t=1797008941;
+	b=MpWW9+gyjcKz4v4tSUjn7FL/PPVTiu97Ig8ikqGMiH0pwZmvtr+gGlUBboHrgwwwNra+
+	 zCtV0rqSkscWtw8n+Qrk1cKRAq8iwUTgvaHdosfr7eVrDW/huhteLHlgb9xrMUwm0iL0O
+	 /1LojxIEhgq9nqnnC20OfB79qOMB3vIGpoBVLT6XggfTsUtH3pHfDdDqdT7N6nIBiuZ7m
+	 +2M6MTo3CkMbATG3LBi+USCQQKir0JcWs7wuNPAwHTak6tRXnRTx3h4lZZ+vw3QkE8Se0
+	 +iFtL9MjfPXq2GbUPMBwCw6Fed8rrHDYD11UiJC61/IwwS48OkWoE05A8/aX7Q9l4fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797008899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797008941;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=RlZDWnDN30PnvyGHZVM9jFt+OjryI2TAOsPETrCEnig=;
-	b=mTjT2rE87OZ0W63/+WcyejZHyQGML+yRK4+QOX0s0H6PhtK+0Q/EuulL5LXeNe9PAzMP
-	 SSqJm7JYw/qXFS6hFRu4YfrgEvB7HkhkI29RQxiP+e8fCJbMZ18BipgCYrFBt4oRMOepY
-	 TC3rHK+R3QQV7y2/OOTUZoO2sZee612+Y1qq/aDZciMOaiIGM+5RZEPaIrCTLJqOxrFZk
-	 n3JStCtbLPMw4QCgpwwMx8reQRK+ZrrGXqaztVuqJw+mAFHmq4sAqr/VLhq+tdgyK0iyo
-	 rxkbdJKViIzNYeAm9N4vXKDuXGHOi8VXpBeVxBDCHYTErO6mn43KbX6LXKuV2j5uXhA==
+	bh=vGm2Wjzrz/K/UvA0W+rfpGQLeuut4kdCDuYAHdJ315g=;
+	b=qrNnVpH2pB90rFhNq4+vvayet4v5Ox9O2xQ7wmDbT2t1Jl5UssDlEEBPjWLzGV0yEjU2
+	 Zf9bZJTNhqVOqYBvL8WdMDwMa/S8whadu9TEyctjx0erHu8WRwVpVsuFQzzuXW+rLYbyu
+	 w6CRgKaO1HaL45vjZO63fCm1SsfQzsI3xaG8OEh/vuKgOP4/sgYg3zgAQNutPFbfqVhof
+	 EK8HU9HQtXdPFFfPs8wnFAt6LZgZWw+i2liVMHKHstE/mxDLjeXEHOw9SjWr4wTdhWPCR
+	 cAfxukRQCdg/Si+W07ev1LN5DqEFFf3OMMKp0geDFzVLM7sE+DDuUEDZNlcLqqsb/Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yUbQzzru;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gWs6jQYy;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF37C606A31D
-	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 17:08:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF37C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EF04606A31D
+	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 17:09:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EF04606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yUbQzzru
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-492690dd5daso829115f8f.1
-        for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 09:08:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gWs6jQYy
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso8089295e9.0
+        for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 09:09:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797008897; x=1797613697; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797008939; x=1797613739; darn=lists.linux.dev;
         h=content-type:content-transfer-encoding:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=RlZDWnDN30PnvyGHZVM9jFt+OjryI2TAOsPETrCEnig=;
-        b=yUbQzzruISIcijHXHpTmjc2wD7a8SZwr9OMKjJnZbAu8YKpiW73r9LI9QMxD2e7hxL
-         8DaiauzfXWrDTNBbRz82UFBvm4gFhADWuWOTAzOkOWjJ79QOXWmPmt+7wwF8NqtCslRf
-         Wq6bz7sfKGtCknVIhkzwsDjLmod9wDXaPruMdgkrADVQbwMYxjPdLaGkaZygKuRsh4Pe
-         6M5qOmPDihuLTv+bktDg38/k9bH/Tz1JoiIEKcI3mje2J0xmx33bWdpYga/3JzB3+u8d
-         TGHlBYYo6pJH+cH2PnYYj2+PEedlW4XaZcKxWU08KZCQbVkjSl52WSB5mTySubywex/4
-         K9DA==
+        bh=vGm2Wjzrz/K/UvA0W+rfpGQLeuut4kdCDuYAHdJ315g=;
+        b=gWs6jQYy6DRuUHDay5x2qrImBlPSb9InESbfSaC5TV3U+qreWXsAaPpL6m+ltYadmK
+         4G5hW8AjJFD6cqqphOtgz6Aj9cyEhWZYnm38JYYbXU2VoqJvqosh9tJ2bYQY6D2jr75W
+         oRdAD11yxqSJeVzgtu1hIDchU24s0bFbd8DvJdpd4tb+VJXOotFdKgO9DHcEAwEZG2vu
+         IcZxvmh6dHJMKCuRj52s3qSnnGDahbwcjUs8Fe6MlnPEcSvTWYDgLfS82AF/3NvhEeRc
+         KGEk2JyMJ8++IYnTAoIq5R3n3hgX21Vdg4jyzvI4y2ihPHCT/4bHtZ4ODwgosgGMdu2T
+         0WYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797008897; x=1797613697;
+        d=1e100.net; s=20260707; t=1797008939; x=1797613739;
         h=content-type:content-transfer-encoding:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RlZDWnDN30PnvyGHZVM9jFt+OjryI2TAOsPETrCEnig=;
-        b=UxnZyhe+o1KyL0UuiGaDx4/CipyXtbvCDR3rTsVWgmCJeuu3oJfqgKp8qQnlXmaAyu
-         Z6iIZc8OxwKXcnJV9v1zld/zFENN8qstLeTEvvJsrYXxRGHcogajGbQIRs6dJNb0Gevy
-         4V3lBTyQB245aYIDN84SWxMf9sJk3GVr4t+ive1lqYWOv58g9nK3hbH5AnlNXf7gkvNZ
-         GzNsTrd6Oqtq6ms51CfBmJdHtYgHNcAT0s8qvUa/bCDa1r2FIEBWvGgEC4Io7zRsNkPP
-         vZkUga4cPlkfNxaYrqeYUIsI8PJvt4l+LvG8uJ/835atjkWt4/DyDO1YrYR7j4mpI86c
-         H1iQ==
-X-Forwarded-Encrypted: i=1; AL+hErEVkvmMBy0HLzfhUcLJmJH1vDKktheZadq2vJ/3sf1FHawRUSv0BcjxI8tTjBBtzCRffl6XXuQHMYZlgg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uExX3PBqCy4nzAsJ5SuPXM/mWrRvdxNXNihepYgIGyix83H+db5
-	sXfydcz7SacbQohJp84ZNXn9pZLVlb8tBh0+AYJZhp9s+HLxCT4tSVPb
-X-Gm-Gg: AZFdTZeT+yH9Fng63YHzYFYvoIs3RLESAGRlDXbgWsydQB0gbel9RYhgHKHB99eCZE/
-	BtGT0ctO4Pldalt40z6VbSI+PJVFTrkMT3kbANN3WcmaPy1jOHA6UiFvK+ONHSN25GnevvzAPWJ
-	MQU7Jiu0TFC3fvwVQ9NsH3KfY1+Dr3ebU9Ih0pNFWUhoE8+2Zn6uN5SvWaZUx3IxleJASoQvriy
-	HBfdiXQAZAsmIefoMQ9frDDDDDY6Bv5gW8Ev+9eYgG3w/jACW0Pd3UbQRYA/wGfXhPD9EgxOZ48
-	Ev0Tg0amkxw3+Ndn/JCHTnhzPQQtOTrBm8fvO8YzCdWCU3iVspur7HmJZ3rNtJT9KSntSVid85+
-	ASAeqpxBm/J1xdOtNUiTL4vqqMq62NosJqJvHGBuK9ca/+sMBc3Ix9DWeprOdtbRyiOrBgtRgjA
-	jfdO5DuwNRjwdKeAAFW3+dcP8w5L4WTFPUmzr5jW6r1RYvj3J2wZnFJwjiJiysH8xcSa4Kz3Mr9
-	6d9Fk8E/X0IniA6xeAxQww3L/bLMA4+o3Kx6FMiGXIyrPdy/JqKG5IGsEDx8YEjaryk03MM7TTK
-	gg6ZA2yFEjT8mYiHLQzTVGqKQEYmD7ZBS/tkw6Wzpcjxi+8MRlqVT2ErN0et6jH5Ehk1ToJLnrQ
-	V0k+F/VQes066nzwGm8EVEiB1WedDBue5afoO8p5nHEvcowysUv+gjXx0/BtxFRwBKsAaBlm16O
-	U2OhLX5bgnQUN96iIrR6RjILy9ebGM9NPV6KBJKNl/mhKfZZpGOm7q4U1+B2el9PkwDLfwzvhNv
-	qjfohoc9O9G2j+OlJW0V0mU5NuKRzH8nYdWhDx9hlFU08koEPKmOOqrO168eL4Wn0N2Xksv3kKz
-	8A==
-X-Received: by 2002:a05:6000:2483:b0:4a6:4ac6:d950 with SMTP id ffacd0b85a97d-4e33f40c2b7mr5680096f8f.39.1797008897066;
-        Fri, 11 Dec 2026 09:08:17 -0800 (PST)
+        bh=vGm2Wjzrz/K/UvA0W+rfpGQLeuut4kdCDuYAHdJ315g=;
+        b=jAetWx+qeb8n1puY1dMk7YYxQVoExejprQpisrsTdVZO7WOGyJfTuXI6Hj8S7X+1Q7
+         EMuZmjDrhuFEScoTMfkFpn9rRa6OpiE9SRZIjh7xPKZ9oz53MQIQgPVuwIquyq6PaDvi
+         trJk96yfoVZVezoew8e6sSk+KhM4A8EUVDzlveQvy5C0DR6OevkbWDqaABHhmQIZ2+TE
+         nYvE75//6Mdc78WJDFDBV5UggTXanT4WMbPZglpWpBsqQmvIL33puJBdPtUlvA96VLB7
+         ct9rll2PASk0brut5b8zZbmi8VaU5Xg+FWxANzu/LXMCc36QraUPtNPn6lju08onk2g/
+         ieQg==
+X-Forwarded-Encrypted: i=1; AL+hErHe0B+P8ZaYaBvniBq6haND8Q7ppCp0VWkapuVvFKz9OeFvQxFQ2YRB0d4QuJnirLXw99fa7HTGMQdCeQ==@lists.linux.dev
+X-Gm-Message-State: APuU4Z/dqVFbbz3ZsPS8OqLoIVA3dTxW7oUf4LfnpJ8Ud6sw2h1XJTBY
+	YuuMvE6xCiZ1WiHsPRF2AdCKzgG2ClLn8csqOAmkwdc+nhHgAAEh+P7N
+X-Gm-Gg: AZFdTZd0hAGK74rWu0nOd5AEdmlU92G02nISHQ0mhfU0UX05pXozt+rJVMiVW6UqV2F
+	59Ib7AxmCKh8Amsl3NA+eWsNeJgJxQVCr6JNm77h2LK6+Ep+tzmkAzEYoSeAXce8Clw5NQEnZMe
+	l1RAYYyXnoz/ddrJZO0fWe+gUwseBKJDZxVi3JGYWPqW0l1N+71CNqc4AKrI5vYJ82Rje2DJbp/
+	rr3nf5mSGD5SgdBSbWmWY2RX/Dq5D7kZ7NIc3AswPMgtETaJOZFOz/ZWMUGb/63uynQa8eUiKWL
+	gjIa0a8vbreCx1JzCokBfh0q3KCmuI3AetIbIfbI6X69KDfdWQ15WByUUQgpBPfG5kl48wcmfbA
+	ayAUesbESgB2Bn4PzgxYtsT7gbwXH/AKCLuNcTEqsd7yF33wEgYT9Y0pG3wx5LYdn7j9R4bxX4P
+	Nb3cN6WcyDF6dN0Q++vLVopFvaQ8ZsBHKb2f8NxTyYtgZGeidiPX5dB25NBudUpBKkT4QAvOznu
+	KDSPPhrDB4xE5j13eDsA21og1yQZpBzixovOk6PloSf6aEIVpEJbTusQMqUlVJhKsAPefJBeFRK
+	LMjE7GS5O9rmWti+vRHP5FxQCF5kgqcluGknqg3Rypcun3BIeq/KjP9WvGTw1DsdOzipM0EX7aR
+	OMoIjdvzZl8yZG1Lpxf5ZWRk4jxl2nR4Y7b5mSc2Blr4GfWA0O4u+JQ+C/41PYnvjYUKJw9+VfB
+	rVAGKC/gP2bclYIPCcnWsg+VVqRQd6q/tWUO+ZKcI3+1hHuLchEW+oFAuF7j2FM+cbrXzAtENEF
+	ZW4aA5ZXf6G7rIJ0MigyHWuPT/o4W/79FAyvlfctQXD6+/UZ6zrNzMbaDoCghnwYQ==
+X-Received: by 2002:a05:600c:a4a:b0:4bc:78e:3a81 with SMTP id 5b1f17b1804b1-4bc318b3bd6mr1377025e9.3.1797008939174;
+        Fri, 11 Dec 2026 09:08:59 -0800 (PST)
 Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net. [213.161.4.90])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34243cae4sm8021533f8f.36.2026.12.11.09.08.15
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc29f65e3bsm61076475e9.0.2026.12.11.09.08.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 09:08:16 -0800 (PST)
+        Fri, 11 Dec 2026 09:08:58 -0800 (PST)
 From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>, Yang Siyuan <hsyysy@163.com>
+To: Chen-Yu Tsai <wens@kernel.org>, linux-sunxi@lists.linux.dev
 Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
  Simona Vetter <simona@ffwll.ch>, Samuel Holland <samuel@sholland.org>,
  dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Yang Siyuan <hsyysy@163.com>
 Subject:
- Re: [PATCH RESEND v2 1/2] drm/sun4i: mixer: report coverage blending for
+ Re: [PATCH RESEND v2 2/2] drm/sun4i: backend: report coverage blending for
  alpha-capable planes
-Date: Fri, 11 Dec 2026 18:08:15 +0100
-Message-ID: <9CfTnV8tQoyAUuo1t3o_cg@gmail.com>
-In-Reply-To: <20261210132216.1032735-2-hsyysy@163.com>
+Date: Fri, 11 Dec 2026 18:08:57 +0100
+Message-ID: <6_kpeE71Q5WpEQ7eDUkLTQ@gmail.com>
+In-Reply-To: <20261210132216.1032735-3-hsyysy@163.com>
 References:
  <20261210132216.1032735-1-hsyysy@163.com>
- <20261210132216.1032735-2-hsyysy@163.com>
+ <20261210132216.1032735-3-hsyysy@163.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -111,27 +111,19 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
 
-Dne =C4=8Detrtek, 10. december 2026 ob 14:22:15 Srednjeevropski standardni =
+Dne =C4=8Detrtek, 10. december 2026 ob 14:22:16 Srednjeevropski standardni =
 =C4=8Das je Yang Siyuan napisal(a):
-> Linux 7.3 added validate_blend_mode_for_alpha_formats(), which warns once
-> per plane that exposes a pixel format with an alpha channel but has no
-> blend mode property:
+> The DE1 backend planes expose ARGB8888, ARGB4444 and ARGB1555, but the
+> driver does not create a blend mode property for them, so the new
+> validate_blend_mode_for_alpha_formats() also warns on A10, A20, A31 and
+> A33:
 >=20
->   sun4i-drm display-engine: [drm] [PLANE:35:plane-0] pixel format with
+>   sun4i-drm display-engine: [drm] [PLANE:31:plane-0] pixel format with
 >   alpha exposed but blend mode not setup. Please fix.
 >=20
-> The mixer blends a layer using its own alpha channel: ALPHA_MODE is set
-> to PIXEL when plane alpha is opaque and to COMBINED otherwise, while
-> BLEND_PREMULTIPLY keeps its reset value.  That is straight alpha, i.e. the
-> DRM "coverage" blending equation.
->=20
-> Advertise exactly DRM_MODE_BLEND_COVERAGE on every mixer layer that can
-> expose an alpha format (UI always, VI on DE3 and later).  This matches the
-> existing register programming, keeps userspace behaviour unchanged and
-> satisfies the validation.  Premultiplied blending would require driving
-> BLEND_PREMULTIPLY and is left as a follow-up.
->=20
-> The DE1 backend planes are handled by the next patch.
+> The backend blends a layer onto the pipe below with the layer's own alpha
+> channel and has no premultiply control, which is the DRM "coverage"
+> equation.  Advertise DRM_MODE_BLEND_COVERAGE for these planes as well.
 >=20
 > Signed-off-by: Yang Siyuan <hsyysy@163.com>
 
@@ -141,19 +133,18 @@ Best regards,
 Jernej
 
 > ---
->  drivers/gpu/drm/sun4i/sun8i_ui_layer.c | 7 +++++++
->  drivers/gpu/drm/sun4i/sun8i_vi_layer.c | 9 +++++++++
->  2 files changed, 16 insertions(+)
+>  drivers/gpu/drm/sun4i/sun4i_layer.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
 >=20
-> diff --git a/drivers/gpu/drm/sun4i/sun8i_ui_layer.c b/drivers/gpu/drm/sun=
-4i/sun8i_ui_layer.c
-> index 00756ab..57bc603 100644
-> --- a/drivers/gpu/drm/sun4i/sun8i_ui_layer.c
-> +++ b/drivers/gpu/drm/sun4i/sun8i_ui_layer.c
-> @@ -283,6 +283,13 @@ struct sun8i_layer *sun8i_ui_layer_init_one(struct d=
-rm_device *drm,
->  		return ERR_PTR(ret);
->  	}
+> diff --git a/drivers/gpu/drm/sun4i/sun4i_layer.c b/drivers/gpu/drm/sun4i/=
+sun4i_layer.c
+> index d65587d..0e6e0d1 100644
+> --- a/drivers/gpu/drm/sun4i/sun4i_layer.c
+> +++ b/drivers/gpu/drm/sun4i/sun4i_layer.c
+> @@ -228,6 +228,13 @@ static struct sun4i_layer *sun4i_layer_init_one(stru=
+ct drm_device *drm,
+>  	drm_plane_create_zpos_property(&layer->plane, layer->id,
+>  				       0, SUN4I_BACKEND_NUM_LAYERS - 1);
 > =20
 > +	ret =3D drm_plane_create_blend_mode_property(&layer->plane,
 > +						   BIT(DRM_MODE_BLEND_COVERAGE));
@@ -162,31 +153,9 @@ rm_device *drm,
 > +		return ERR_PTR(ret);
 > +	}
 > +
->  	ret =3D drm_plane_create_zpos_property(&layer->plane, index,
->  					     0, plane_cnt - 1);
->  	if (ret) {
-> diff --git a/drivers/gpu/drm/sun4i/sun8i_vi_layer.c b/drivers/gpu/drm/sun=
-4i/sun8i_vi_layer.c
-> index 09f668c..ab95c55 100644
-> --- a/drivers/gpu/drm/sun4i/sun8i_vi_layer.c
-> +++ b/drivers/gpu/drm/sun4i/sun8i_vi_layer.c
-> @@ -436,6 +436,15 @@ struct sun8i_layer *sun8i_vi_layer_init_one(struct d=
-rm_device *drm,
->  		}
->  	}
+>  	return layer;
+>  }
 > =20
-> +	if (layer->cfg->de_type >=3D SUN8I_MIXER_DE3) {
-> +		ret =3D drm_plane_create_blend_mode_property(&layer->plane,
-> +							   BIT(DRM_MODE_BLEND_COVERAGE));
-> +		if (ret) {
-> +			dev_err(drm->dev, "Couldn't add blend mode property\n");
-> +			return ERR_PTR(ret);
-> +		}
-> +	}
-> +
->  	ret =3D drm_plane_create_zpos_property(&layer->plane, index,
->  					     0, plane_cnt - 1);
->  	if (ret) {
 >=20
 
 
