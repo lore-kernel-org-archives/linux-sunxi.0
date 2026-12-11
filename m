@@ -1,101 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797001237;
-	b=nwfQVfBgXt8SNAc+P8gtMXplOLRskDw4pYx40mEn/DuOJGdgWlnvsLjuDhZvlK0QP+qJ
-	 oW8m1/TNeQgJV8t3+mFDT8+fnMnVB2HXLvQdrmAsgf37fwOt0iuk/Dw9/cet0JxwhTWVE
-	 AZezC9pyax3EO+rtoVjH9OV6ntviDCoR88AbL39s44uilaTHgWGZABbC2edEs11Dfwlr0
-	 6GiPB8lr6HnKZElM83mE27cSwKb1Dj4i5Rbykn8Drkjkwk02qOQH4JoH/eP8V9D9c+usp
-	 EmjAsOU1LYt+3XYF9vsUqG3g41hbQmQyQUROAzVT8RflMpOK3fABTgFu/fq6/Pm7V5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001237;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qXstZVWtG8eD+329nRPIq23O/W6zVbnPGDHA0o/sBmw=;
-	b=Ev4LSRZRLEbT6hWKr/iwRt4454CSKoJldYwsZpLMwabeMWlHLhC5IP9wd8b8J1JquBcs
-	 TuZYSFR3uxEmq/sUQMYOnoUnSMmuuWqaAZQvgvL8BUfq6PnhW6pg4wbpzU4gXrpplY/RI
-	 Dtlbif6EB3Ht40SMGtPAlnmLbvdnPs3DgOdSJ4VXX2ItVq5h/bTGPNrPlTYgkJVi6KAiw
-	 x+DaMMn7CUZazyzvDIgNQB7PMxOoEcY/wcEiJJrqjbVV7sCccZJvP244nv6ZYRpPz9aFd
-	 mcpYz2LhKmFTsTcNECgxHhfod7gAt5nl6JOk48k2cnmy8Q3jNHpcV0hJRjIV+5Z5gaw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=URNKLKI1;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.233.101.22
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797005702;
+	b=pxOAUi7F3SHM7RZK7NIgTYmpvA4uXMXWjKncmIYh9ZK6xi+ov8C0JtFZyZcpAs8pi1Pp
+	 JAFgHOXEMtUha05MJ62ROH+HnFwbHbGtkq4rxEJT6pPMaaS9JkuranD0zZL9tmIn1ZcVu
+	 b8V+ZxEoFwRwLKfu4yV5+2HLgWoLCTWw8T1R6CTE2HHDbyhZDXimpdl+uSDS/wrqCV8xF
+	 6qu4gIEJDr3fToRB9MaXzEmPjwb/j6lnL+XKwYc61hhLYQonplbJd60BvXnXazVgf4oqJ
+	 X/UhdDMAN0CFqNZEld0grTfV9XsJ6X0Q2wp7owa8cmVPu+XKIwEtN7tHlLj8HwrKVRA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005702;
+	h=DMARC-Filter:Received:Received:X-Spam-Checker-Version:X-Spam-Level:
+	 X-Spam-Status:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cB5sH5GL2LNFaHHZpcLxhfUelW9TVtIHH9DIS+glvQY=;
+	b=VHuNekGgyNPpryq7Lwew+Y1/BbJlvOLfbGElXJ9C0npmIe0f/Z6wOpEXZ/Z64eD2NNOH
+	 2LjCRO0NqXD/LGo6Kbsu/sSMS3vG+Vzud6HNbdBgMOLh/WyHmEpZUDX9BdJvOI+yz4A4Y
+	 Pm2PyoJOdPpRMCKrho31dM0cIi49DFrGnrkATq6sWD9MfUKV8ww36mVA3TfPsAd9nwqfZ
+	 YCt7LbrxRPxWSYlyTKRh/EM4dRYJ6pTt9LlNeN49jGLz7aqt0HiayLYaZDr6UMw+RfrXs
+	 yp7cbkbEZxiyU3klTiKoNTeZPH4XYwD84n4R2BOieiDq57XNKfPkcYzkkJ+u4YS/BPg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=sys-base.io;
+	spf=pass smtp.mailfrom=sys-base.io;
+	arc=none smtp.remote-ip=185.233.101.22
+Received: from leonov.paulk.fr (leonov.paulk.fr [185.233.101.22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A957606A33A
-	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 15:00:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A957606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=URNKLKI1
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce175672d40so459257a12.0
-        for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 07:00:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797001237; cv=none;
-        d=google.com; s=arc-20260327;
-        b=obtD5Xia99QIGVYyW72WfzTUE2rbkxhkVlNFL7WHNx7v4+6OVPgNQAjLJz+3B9EssX
-         VZeWwmSjTPl/5aro6MFa21HEkQbXZxYac14VbYfFVJDDsqo18c0Maj3ntXk07dji4tQp
-         cm+p+2H/2saS3s5AdBM95DLPukMywqIYBkvhZNOEvEGzDLK66DGyEndW8Jxz6WpQsTKa
-         02PC6DZ6xruCLkAV2MDkAsWYvAtAPzLZ4xd2uxCOvcBaBygN4QckNi46niuYxYBzdzD1
-         YaAAoUIc84X4covRabSxIifKTAHnx7DCSxkOYuiZ1y6uKL2YvwaF2xrVjv6fZAu+bOU0
-         2nGA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=qXstZVWtG8eD+329nRPIq23O/W6zVbnPGDHA0o/sBmw=;
-        fh=Y1sNqpmC6lWG0EEL7ApUpsn6vpOLmpSV3whsVSmY/ac=;
-        b=ExmA/id1KZf4Qt7azzIFut1PS14mjqskHwoRMoS6vh4NCMAnlOFmthPJ+ehogdJJ4P
-         D+aJE8nIv73DfejPeWlAoZb+pLnjBwS5oObJqrWCg2l9dY/xRzwwnQmhCCSgtu3W6wEM
-         1deh78z+h2u086qqNHVEmA9Jh5iia+aPca01YqR/74EAovY99TQl151swccAHrHvl2Pl
-         iuzOPdI3GqKVIpNO+Z1gCGEjx1tXGUd983Seqzzt5zkBdf2upVpV06xq8TeCQpfGHBfq
-         cQBIlBrSdp7E1u2j9rnt9ulEM3Q27JircmXR5k7wyx4+AjQ4KmXJ7pL3KcvO25jpta+/
-         h9gA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797001237; x=1797606037; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qXstZVWtG8eD+329nRPIq23O/W6zVbnPGDHA0o/sBmw=;
-        b=URNKLKI1FxlAEc6Dvs3HLfGLXrwoDQxUZz3PUZZbAsuqTXSn9gIouEyDcjC8F8gzzS
-         GH46xeiGuab6Nkui7dyJ42XOJj4BQDjUucgVxnFbavpfQP6z9Qw6jFCOYcqS7k+7T8eF
-         6CmfLi+yC9CG9LwINnmME0Ho+Z3DUdoFR2qNg/Zbs6rwWKKYaD/GJnDOcGga1LN9biXK
-         jPrdwFJi2pVdGyQG+HZtcgIHHw+C7ptvMO6WGovnrKRHHURlQyL7FmxM8P4yrL0Hxrcx
-         l8aJQXwLsXFQk64tIkU8H/d3+qVmscjXoPpyc+AmLNcKyjMjYP7Dq3Za6czQereodsS3
-         HHSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797001237; x=1797606037;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qXstZVWtG8eD+329nRPIq23O/W6zVbnPGDHA0o/sBmw=;
-        b=p/e/3iead7HttH+iE1TXqNhdnrzayfOzHKGAcp8DckMGo4wCqiDWkAB+bSXdRd75r2
-         vmJ8+uwNT7+f/FBwc4FnS5DfUsKm3y5Q9HUN+/ZgdH0sHH160cJNQTj8Hp9+UI9hJ/Kh
-         R3MKEmdub7lGLh2W1EkrsZ9mdE/cmrtD7jMBOubuByUFmP+bQgwy8mibHCiEqV6HQ3oy
-         5kOCD4nh/BIe1AQa1wI1l/pPJLjjsKK6F/ZtwbiMdq23Ij6FwBisQnBm+gFTT7puf9+V
-         KaAeAtFC+EC2zi4BIKr4svO3UxIiUxSvlE1IELQk8kZJy39pMkxqs35ZwT1wjMFZFwyf
-         1/BA==
-X-Forwarded-Encrypted: i=1; AL+hErEmGJ+ITwFclEHL1fsELOZHIkNLIZojTYKSosFn4ieGDuzrFtdezSElRu9M5wYgRWvBDFUVicDZIYcUcA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGAXkJbONpKdOwGpxD+ZpyMbjatx4tFvYBcPk5gQijjGSAJVmAn
-	Jf88iA22MkVPWMTdydEb8QE1lVTu+T74ktuEaZNdzOMD+uA8SUXrvbZ/qskrevmrq5vMV4rS+aS
-	h4H4Cn9dNLshaqSdbRTpAeHrEbj4SW8c=
-X-Gm-Gg: AZFdTZfboub73iHVMDXmG8ZY/pyUaQipuyf1O4FcYk//Uw4oNBPGcVV0uDCUmXVxC2X
-	qtseXKjtPHrgHqWaTDvJU60va2XdCL8odGUGtfLaL6RylSoFcXhdM+pt271JBK95/iBzkIITiQC
-	PCljxj6N2F2NDwgibBD8L0xI/7kFXKW9EjoYqHuWX6Japu9wlyioQoLFeYur8ECz8Wt/qZqyV0t
-	Mcg4FD6FbBS/s0RzZR3X2LJnWuLfA0Q3eHgec6a0vb+x1/brPgVtQXbu9yzHVH5NH2Ld3BJ6LEa
-	ImGgTLUPL68Aks5a+fkdFlJ6/bxwm0M0Ze+NQZ4Bs/NrJb3udgnGHmT+czuCXn43ppH42grjX3b
-	khl55fhfPjzojefwBQJzXs0qNKAD7TrF1KcYgeG8LIlknY+gbUDivc4n+H4XTzFlnZFRtN2XVFU
-	ZsYiv4zFY+hqCX
-X-Received: by 2002:a17:902:cf4a:b0:2e9:4175:3065 with SMTP id
- d9443c01a7336-2f47b59a41amr33430595ad.4.1797001236353; Fri, 11 Dec 2026
- 07:00:36 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91D8E606A31D
+	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 16:15:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91D8E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sys-base.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sys-base.io
+Received: from laika.paulk.fr (12.234.24.109.rev.sfr.net [109.24.234.12])
+	by leonov.paulk.fr (Postfix) with ESMTPS id C63EB37002A7
+	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 16:14:57 +0000 (UTC)
+Received: by laika.paulk.fr (Postfix, from userid 65534)
+	id 732DEB8B738; Fri, 11 Dec 2026 15:50:24 +0000 (UTC)
+X-Spam-Level: 
+Received: from collins (box [192.168.1.1])
+	by laika.paulk.fr (Postfix) with ESMTPSA id B9C08B8B738;
+	Fri, 11 Dec 2026 15:50:21 +0000 (UTC)
+Date: Fri, 11 Dec 2026 16:50:19 +0100
+From: Paul Kocialkowski <paulk@sys-base.io>
+To: Lee Jones <lee@kernel.org>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>, Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev, stable@vger.kernel.org
+Subject: Re: [PATCH v2 7/9] mailbox: sun6i-msgbox: Synchronise IRQ during
+ channel shutdown
+Message-ID: <axwXHTn5nmJQOASj@collins>
+References: <20261210142101.2525555-1-lee@kernel.org>
+ <20261210142101.2525555-8-lee@kernel.org>
+ <axsLDCcI4i5oijLs@shepard>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -105,66 +63,127 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210182619.377618-1-pmazzini@gmail.com> <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
- <CAD++jLn=iwGBV9OJiU485FzdpzQbuOEf8hu6A85NzEwWnwjqYw@mail.gmail.com>
-In-Reply-To: <CAD++jLn=iwGBV9OJiU485FzdpzQbuOEf8hu6A85NzEwWnwjqYw@mail.gmail.com>
-From: Pablo Mazzini <pmazzini@gmail.com>
-Date: Fri, 11 Dec 2026 15:00:26 +0000
-X-Gm-Features: Aa3M54qDVwpvd2aI_FGf3sqMFvgVwRFqIFo64t6d5RKl9c2VUfEniEPkBsndBtY
-Message-ID: <CAAxh=ju7vNgcDOCcNF6fr0bOUyy8TFfuEcH8-qKm3MBzJVerEg@mail.gmail.com>
-Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from
- the first one that has IRQs
-To: Linus Walleij <linusw@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Andre Przywara <andre.przywara@arm.com>, "Alastair D'Silva" <alastair@d-silva.org>, 
-	Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="N98Zn9oxbvrY3XSv"
+Content-Disposition: inline
+In-Reply-To: <axsLDCcI4i5oijLs@shepard>
+
+--N98Zn9oxbvrY3XSv
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 11, 2026 at 2:05 PM Linus Walleij <linusw@kernel.org> wrote:
-> BTW I queued patch 3/3 with the DTS fix as well, I suppose this is what
-> you want
+Hi,
 
-Yes, thanks.
+Le Thu 10 Dec 26, 21:26, Paul Kocialkowski a =C3=A9crit :
+> Hi Lee,
+>=20
+> On Thu 10 Dec 26, 14:20, Lee Jones wrote:
+> > sun6i_msgbox_shutdown() disables the channel receive interrupt and
+> > immediately flushes the receive FIFO and returns to mbox_free_channel()
+> > without waiting for an already-executing sun6i_msgbox_irq() on another
+> > CPU.  Both contexts can concurrently read MSG_DATA_REG(n) and underflow
+> > the FIFO, and the ISR can invoke mbox_chan_received_data() after the
+> > client is torn down.
+> >=20
+> > Read back LOCAL_IRQ_EN_REG to flush the posted write and call
+> > synchronize_irq(mbox->irq) after disabling the channel receive
+> > interrupt and before flushing the FIFO.
+> >=20
+> > Fixes: 25831c44b0b7 ("mailbox: sun6i-msgbox: Add a new mailbox driver")
+> > Closes: https://sashiko.dev/#/bug/linux-bdac10dc-aab3-41b2-a13a-eb012e1=
+fd2f9
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Lee Jones <lee@kernel.org>
+> > ---
+> >=20
+> > v1 =3D> v2:
+> >  - Read back LOCAL_IRQ_EN_REG after masking interrupts to flush the pos=
+ted
+> >    MMIO write before calling synchronize_irq()
+>=20
+> Maybe this would deserve a quick comment in the code, the corner case of
+> synchronize_irq being called before the write is flushed due to
+> reordering seems legit but not particularly obvious.
 
-Pablo
+On second thoughts, I'm not even sure the read really helps.
+As far as I understand we are guaranteed that the read takes place
+after the write, but there is no particular guarantee that the
+"write+read" takes place before synchronize_irq, which is essentially
+the same issue as the write on its own.
 
-On Fri, Dec 11, 2026 at 1:05=E2=80=AFPM Linus Walleij <linusw@kernel.org> w=
-rote:
->
-> On Fri, Dec 11, 2026 at 2:03=E2=80=AFPM Linus Walleij <linusw@kernel.org>=
- wrote:
-> > On Thu, Dec 10, 2026 at 7:26=E2=80=AFPM Pablo Mazzini <pmazzini@gmail.c=
-om> wrote:
-> >
-> > > The DT pinctrl helper numbers the first IRQ bank 1 on SoCs without
-> > > PortA. The A523 got a DT interrupt for its unimplemented PA bank to w=
-ork
-> > > around that, the A733 would need the same, and on both PK is written
-> > > past the end of irq_array.
-> > >
-> > > Number the IRQ banks from the first one that has IRQs, map them to th=
-e
-> > > hardware with irq_bank_map on the A523 and A733, and drop the PA
-> > > interrupt from the binding and the A523 DT. The B288 (IRQ banks on PB=
-,
-> > > PD, PF and PG) then needs no made-up interrupt.
-> > >
-> > > v5 RESEND:
-> > > - rebased on the pinctrl fixes branch (Andre), so 1/3 and 2/3 no long=
-er
-> > >   carry the V861 context
-> > > - add Chen-Yu's ack on 3/3
-> >
-> > This v5 version applied for fixes!
->
-> BTW I queued patch 3/3 with the DTS fix as well, I suppose this is what
-> you want and means less trouble for anyone as well as long as there
-> are no conflicts.
->
-> Yours,
-> Linus Walleij
+Unless I misunderstood what this is trying to fix? "Flushing" the write
+sounds like cache management, but I don't think the mmio region is
+cached-enabled.
+
+All the best,
+
+Paul
+
+> >  - Drop Chen-Yu Tsai's v1 Reviewed-by tag following the code change
+> >  drivers/mailbox/sun6i-msgbox.c | 4 ++++
+> >  1 file changed, 4 insertions(+)
+> >=20
+> > diff --git a/drivers/mailbox/sun6i-msgbox.c b/drivers/mailbox/sun6i-msg=
+box.c
+> > index 4c5669035420..3d88b779d59f 100644
+> > --- a/drivers/mailbox/sun6i-msgbox.c
+> > +++ b/drivers/mailbox/sun6i-msgbox.c
+> > @@ -146,8 +146,12 @@ static void sun6i_msgbox_shutdown(struct mbox_chan=
+ *chan)
+> >  		spin_lock(&mbox->lock);
+> >  		writel(readl(mbox->regs + LOCAL_IRQ_EN_REG) & ~RX_IRQ(n),
+> >  		       mbox->regs + LOCAL_IRQ_EN_REG);
+> > +		readl(mbox->regs + LOCAL_IRQ_EN_REG);
+> >  		spin_unlock(&mbox->lock);
+> > =20
+> > +		/* Wait for any in-flight ISR to finish before flushing. */
+> > +		synchronize_irq(mbox->irq);
+> > +
+> >  		/* Attempt to flush the FIFO until the IRQ is cleared. */
+> >  		do {
+> >  			while (sun6i_msgbox_peek_data(chan))
+> > --=20
+> > 2.56.1.987.g2ec0ab4260-goog
+> >=20
+> >=20
+>=20
+> --=20
+> Paul Kocialkowski,
+>=20
+> Independent contractor - sys-base - https://www.sys-base.io/
+> Free software developer - https://www.paulk.fr/
+>=20
+> Expert in multimedia, graphics and embedded hardware support with Linux.
+
+
+
+--=20
+Paul Kocialkowski,
+
+Independent contractor - sys-base - https://www.sys-base.io/
+Free software developer - https://www.paulk.fr/
+
+Expert in multimedia, graphics and embedded hardware support with Linux.
+
+--N98Zn9oxbvrY3XSv
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEAbcMXZQMtj1fphLChP3B6o/ulQwFAmscG7sACgkQhP3B6o/u
+lQwuGg/+Iw33z3RFyJe5m2v0bemKu3TTRcTr1UJ3Kc0mvp4mFkQNxRgPKTM9RJel
+/rNvEcv0Mv16NFZgRULaIof8J7BGfa2GkRaE1ASQyjtTbc7vJV9nRFDZb0gWt50G
+v2ypwRBSOA9Nktq2Dto0bpcNYM1bqmnHwz7ivbN3tVtt+sJer1UnLl/6qsIdGfqG
+wGEuo4x9TqniCDStG5dnLuj1BedOoJS+y4DCi2sGeP4CMnQ0cJAV4IYBg93KqCIu
+zC0rWjyMwfyIuUyRV5Fw4xk22/Hd3f7VfROaaAIYWZJ1mCag4/3uxccZD2zCMlBX
+ZZ9nkswmtwXA/ev+PduwZZNUFaytiOfGwnHOQsgGf7mQCtyZJyELUXzEuS5U0f1f
+YkIKqCYsDwLqS1OrSTS8YlFCRvyXvJBEEHJQHkgZCK4ICZ2wGu8oGsBUwMEKQYCs
+5BP9yUtX2slO9fNbhgZqXiQY4i7KjMtBp1q7GkimfvX/kNhpp7LHKq/LtxoMzdFP
+l1nnfR7/xker8Y6X3N20vfhBNKhZO1HARxdbXvTTP3JaaCwDY0UKHZVZ4fsbp1Bs
+htukHMj2t/YpGe8pOQUzAJvVo63WhRwHjpG12Oger1dAQTvbJflBX2Pn7dd7fM5h
+sVcbZEpLknplp98zqrT5/L54DNVMoPQfbJYg2DUhpa2V1M/BkP0=
+=5q02
+-----END PGP SIGNATURE-----
+
+--N98Zn9oxbvrY3XSv--
