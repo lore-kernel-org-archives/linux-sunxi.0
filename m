@@ -1,59 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.233.101.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797005702;
-	b=pxOAUi7F3SHM7RZK7NIgTYmpvA4uXMXWjKncmIYh9ZK6xi+ov8C0JtFZyZcpAs8pi1Pp
-	 JAFgHOXEMtUha05MJ62ROH+HnFwbHbGtkq4rxEJT6pPMaaS9JkuranD0zZL9tmIn1ZcVu
-	 b8V+ZxEoFwRwLKfu4yV5+2HLgWoLCTWw8T1R6CTE2HHDbyhZDXimpdl+uSDS/wrqCV8xF
-	 6qu4gIEJDr3fToRB9MaXzEmPjwb/j6lnL+XKwYc61hhLYQonplbJd60BvXnXazVgf4oqJ
-	 X/UhdDMAN0CFqNZEld0grTfV9XsJ6X0Q2wp7owa8cmVPu+XKIwEtN7tHlLj8HwrKVRA==
+	t=1797006495;
+	b=OOZoalyGQQGY9tYG38K6NbK28uihW6ieP32EvPWkIw5tzl5xJ1P7Q0ZzwxqjAf0Uej4k
+	 hjjF3PXZS5TClgDWWUELMZ2WdwCpWyvEUR6KANQIBsM05QCyZKl1BAKZAQD/4mbYJkSxo
+	 tI2MvAgiAjNxjpORgJVqBKU2yVNj+DDJ/AI/6mGAdMo7o9LeXaWYfPHTamZLcZ0wsIKTx
+	 RtJDFdoNv17iF4VqKRykylflvMzR4OzErVorptdGm8I5OeRE9Lq8e/YxulaGv6GUoD+oX
+	 HGaKpYaygC8iBuBX/mxry1pD0JygQiUeDyAO5wAs98r96xu4lHilvfPHmWJO4N9RnAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797005702;
-	h=DMARC-Filter:Received:Received:X-Spam-Checker-Version:X-Spam-Level:
-	 X-Spam-Status:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cB5sH5GL2LNFaHHZpcLxhfUelW9TVtIHH9DIS+glvQY=;
-	b=VHuNekGgyNPpryq7Lwew+Y1/BbJlvOLfbGElXJ9C0npmIe0f/Z6wOpEXZ/Z64eD2NNOH
-	 2LjCRO0NqXD/LGo6Kbsu/sSMS3vG+Vzud6HNbdBgMOLh/WyHmEpZUDX9BdJvOI+yz4A4Y
-	 Pm2PyoJOdPpRMCKrho31dM0cIi49DFrGnrkATq6sWD9MfUKV8ww36mVA3TfPsAd9nwqfZ
-	 YCt7LbrxRPxWSYlyTKRh/EM4dRYJ6pTt9LlNeN49jGLz7aqt0HiayLYaZDr6UMw+RfrXs
-	 yp7cbkbEZxiyU3klTiKoNTeZPH4XYwD84n4R2BOieiDq57XNKfPkcYzkkJ+u4YS/BPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006495;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type;
+	bh=IEv9FdQSlPWFPC7Y0LJClVZtaZvryfJ7nnUiOKpQqnk=;
+	b=AAdORbB8Aruhh4YjJDBuqI3Bd6hXtntYUwIXugs6Fk71icuQBPJwx9+4nCEixAU4gRkT
+	 i7PM803HLJeJQlYosUCur2X0wUeNJ8vbxCVUsKsXDutO7zYhr5IW5mAsslNsOgjZwHMsq
+	 eH0nSXe3yrTjdbIKtHxMmGXguV47ZFabikPUcRBLtCpsVfKZ8jsubiUZ4ZkVFgRrrTPjN
+	 hmk2gWRyluMYlY2iluMjNBTn9j4xsd4PWL5Eo7CIX6qO9iOMxbi1v7PglMBG2uSaUl0YP
+	 aWToXIBmEZdHkxrhGDwory9Rnmqok7T8y8LDHFJpne5EB/XOfRNjJYT/3/WQrjTK6Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sys-base.io;
-	spf=pass smtp.mailfrom=sys-base.io;
-	arc=none smtp.remote-ip=185.233.101.22
-Received: from leonov.paulk.fr (leonov.paulk.fr [185.233.101.22])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="C/FEr/TI";
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91D8E606A31D
-	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 16:15:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91D8E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sys-base.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sys-base.io
-Received: from laika.paulk.fr (12.234.24.109.rev.sfr.net [109.24.234.12])
-	by leonov.paulk.fr (Postfix) with ESMTPS id C63EB37002A7
-	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 16:14:57 +0000 (UTC)
-Received: by laika.paulk.fr (Postfix, from userid 65534)
-	id 732DEB8B738; Fri, 11 Dec 2026 15:50:24 +0000 (UTC)
-X-Spam-Level: 
-Received: from collins (box [192.168.1.1])
-	by laika.paulk.fr (Postfix) with ESMTPSA id B9C08B8B738;
-	Fri, 11 Dec 2026 15:50:21 +0000 (UTC)
-Date: Fri, 11 Dec 2026 16:50:19 +0100
-From: Paul Kocialkowski <paulk@sys-base.io>
-To: Lee Jones <lee@kernel.org>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev, stable@vger.kernel.org
-Subject: Re: [PATCH v2 7/9] mailbox: sun6i-msgbox: Synchronise IRQ during
- channel shutdown
-Message-ID: <axwXHTn5nmJQOASj@collins>
-References: <20261210142101.2525555-1-lee@kernel.org>
- <20261210142101.2525555-8-lee@kernel.org>
- <axsLDCcI4i5oijLs@shepard>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2EA606A6AF
+	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 16:28:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF2EA606A6AF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C/FEr/TI
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bc2e1bbb7dso5722015e9.0
+        for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 08:28:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797006493; x=1797611293; darn=lists.linux.dev;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IEv9FdQSlPWFPC7Y0LJClVZtaZvryfJ7nnUiOKpQqnk=;
+        b=C/FEr/TIA9HQOvty4edG+MgvPuGaEeCoAVosCmXnhLREPGA4nPX2U80gXir1JjLP60
+         PzLrof4ZpM6gmTeFnWA8lhdXMjKjtNa5TImRZsEGJTFtVeo/KkHwXEXkL3OhlObwsgct
+         Pd5Awi6G7c+kmBt5m4LoN2X0MsNdP8ggBuJLO4tsmbWQfwbHBxpz34wqFSq+WI25NptV
+         gG/ul26je7BsPybJqAFYzaMwPm2wwnDlXWfRU7OeDDggrFZ/3Rl9yx545u5oRg2plwJf
+         loc7sKn4j6Ov94xvGefUK6rZPy8/IZ0TpE4pltYQ6DDSsl+thPqXlk0uzR1o8emkP0XT
+         WSyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797006493; x=1797611293;
+        h=content-type:content-transfer-encoding:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IEv9FdQSlPWFPC7Y0LJClVZtaZvryfJ7nnUiOKpQqnk=;
+        b=uN8E599Vz9CxjyrEGJkWZSzkNfM9nn1MA2y9Rx99ey+oEMH3U25BsXS3wNyNKoDuRX
+         0LaO9Adv06RTM4tGrA/twte8VLWMzfbOhPOoSxOP9yAtlP/rsNJGeNj3dlU/sxP8t8Ap
+         flDumCRnYQrABoLZH8wlgnwXEqXlbmhGeHfIesSgR3dWJmtADBTe7pnNOpZzBsf9pg6e
+         fY+0tKaiChfx4pZmuyOk5+MfYRzQUq03HwNgQ5FWBGfK0lD7T9kvBXiq1PBB6qmbcuvK
+         3ej0Ho/5BFumOWRFn6ReUyt9rbRM4ifziHTxZPUd8dQqCAyJZg2cbWZ2gnI5PxdpBPcJ
+         o3eg==
+X-Forwarded-Encrypted: i=1; AL+hErFt+3vXtU8ILhcH+ojKx9BOkohAZPhozxVwBZ9tNzHwXz74k4WqOTSxCpi54B/cCsTNI4mMO2xS9r30Yw==@lists.linux.dev
+X-Gm-Message-State: APuU4Z96cOGHXDOwyIn3NVZa4XCt+yPcGIw1SEfze3BsgI3s+YJdDyT6
+	iFFDFcPDv54FAGNTgjbzn/xM82oxbDkPTIrJCYGWR7Dg7N/FoDKdijEG
+X-Gm-Gg: AZFdTZcF2MZe7Mt2nAtZXKBZlxhwvQBlHkZhW5MYNzvzKcPnNPMMONt4+T52CPyRO/k
+	5YG55y4fcRMvuCIEPqWnHMP9n7vTJtQcI3VqyBo0bIslUhWsg5syMS1DsKw0uSCoLNa4kl71JJP
+	/S9vc99gs7+oX6Tvq6ggGTUONe2GWHnQFYvQaU3oqEarVtMh8egF61zyjAu0g2eZyUaaER5HPR9
+	0shkGOZO6HglGVH+8Z502eYva5s2/WMouqSXk02Ibbigv3yZu0m2hix1Q4EMkXXzvHKHJeHlSe6
+	RB+QUHQ/MH5Yyhsi3jVPV+W7TP5lXDkAfM4PSRzoB1OxeS+a0+JMAwzRUTWyrtdodSimFTK4xpr
+	aQknYI/tTXjPjhU/ruRGw1QFP6TCMdzxa0m3Rvfg2QdBoV4ldkuoKzhnhyrMIAWdgC+Uxkio9gM
+	ZDGM2652ekEvX6SjQoMRMwEm33lEED1I/D1ljZpbPP+Xr9K3TQ5jCuc3Y3dXm52Y7ukxjgI5D8v
+	MY0GhNlmVW3xLxNGVGuq+9X/rKd7HFKdOG1BTUpqbnyhQKc+duixxKKiK9n2b4wks4Fe0oUiOVP
+	4JVTmPQoiEw0N7scV9ZPGpvS3Lb7DCz5lKijc4kAFOWqrogUFr0/hKtLP1H8UkvSKALm8M3VDuu
+	sSNAOatvz606JFXnmjUw6X5mpR8U3J3R13LMm1LwTAyrWVCdRK5dGYeSBgPhff2WI29suXOkB3g
+	ZhFe9nLgEcMsSXbmoKHiLwp4+QbCtVdPRttBKm52jSu+F7KbWGyBrkYDPF6kqCiqvr2xHXzg4rL
+	Cw5a9JyJTZ+lXDCk2Gc/FzD87tc/GYMCh64KGHPvVSoKotWSDC0Hu+eVP7HhUL24Sc=
+X-Received: by 2002:a05:600c:c087:b0:4a3:5aee:2c25 with SMTP id 5b1f17b1804b1-4bc27a34044mr52678315e9.31.1797006492902;
+        Fri, 11 Dec 2026 08:28:12 -0800 (PST)
+Received: from jernej-laptop.localnet (213-161-4-90.dynamic.telemach.net. [213.161.4.90])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc29f65e3bsm59064245e9.0.2026.12.11.08.28.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:28:12 -0800 (PST)
+From: Jernej =?UTF-8?B?xaBrcmFiZWM=?= <jernej.skrabec@gmail.com>
+To: linux-media@vger.kernel.org, linux-sunxi@lists.linux.dev,
+ Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+Subject:
+ Re: [PATCH] media: sun8i-di: init m2m device before video_register_device
+Date: Fri, 11 Dec 2026 17:28:11 +0100
+Message-ID: <ZzWL7WF8R2iWpJ2Wo_r_Aw@gmail.com>
+In-Reply-To: <20261211093503.607056-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211093503.607056-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -63,127 +104,118 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="N98Zn9oxbvrY3XSv"
-Content-Disposition: inline
-In-Reply-To: <axsLDCcI4i5oijLs@shepard>
-
---N98Zn9oxbvrY3XSv
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-Hi,
-
-Le Thu 10 Dec 26, 21:26, Paul Kocialkowski a =C3=A9crit :
-> Hi Lee,
+Dne petek, 11. december 2026 ob 10:34:58 Srednjeevropski standardni =C4=8Da=
+s je Yuanfu Xie napisal(a):
+> deinterlace_probe() registers the video device with
+> video_register_device() before calling v4l2_m2m_init().  The character
+> device is created inside video_register_device(), so /dev/videoN is
+> openable while dev->m2m_dev is still NULL.
 >=20
-> On Thu 10 Dec 26, 14:20, Lee Jones wrote:
-> > sun6i_msgbox_shutdown() disables the channel receive interrupt and
-> > immediately flushes the receive FIFO and returns to mbox_free_channel()
-> > without waiting for an already-executing sun6i_msgbox_irq() on another
-> > CPU.  Both contexts can concurrently read MSG_DATA_REG(n) and underflow
-> > the FIFO, and the ISR can invoke mbox_chan_received_data() after the
-> > client is torn down.
-> >=20
-> > Read back LOCAL_IRQ_EN_REG to flush the posted write and call
-> > synchronize_irq(mbox->irq) after disabling the channel receive
-> > interrupt and before flushing the FIFO.
-> >=20
-> > Fixes: 25831c44b0b7 ("mailbox: sun6i-msgbox: Add a new mailbox driver")
-> > Closes: https://sashiko.dev/#/bug/linux-bdac10dc-aab3-41b2-a13a-eb012e1=
-fd2f9
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> >=20
-> > v1 =3D> v2:
-> >  - Read back LOCAL_IRQ_EN_REG after masking interrupts to flush the pos=
-ted
-> >    MMIO write before calling synchronize_irq()
+> deinterlace_open() stores that NULL pointer in the m2m context, and the
+> matching close() goes through v4l2_m2m_ctx_release() into
+> v4l2_m2m_cancel_job(), which takes m2m_dev->job_spinlock without a NULL
+> check.  A plain open() and close() issued while the probe is between
+> the two calls therefore dereferences the NULL m2m device.
 >=20
-> Maybe this would deserve a quick comment in the code, the corner case of
-> synchronize_irq being called before the write is flushed due to
-> reordering seems legit but not particularly obvious.
-
-On second thoughts, I'm not even sure the read really helps.
-As far as I understand we are guaranteed that the read takes place
-after the write, but there is no particular guarantee that the
-"write+read" takes place before synchronize_irq, which is essentially
-the same issue as the write on its own.
-
-Unless I misunderstood what this is trying to fix? "Flushing" the write
-sounds like cache management, but I don't think the mmio region is
-cached-enabled.
-
-All the best,
-
-Paul
-
-> >  - Drop Chen-Yu Tsai's v1 Reviewed-by tag following the code change
-> >  drivers/mailbox/sun6i-msgbox.c | 4 ++++
-> >  1 file changed, 4 insertions(+)
-> >=20
-> > diff --git a/drivers/mailbox/sun6i-msgbox.c b/drivers/mailbox/sun6i-msg=
-box.c
-> > index 4c5669035420..3d88b779d59f 100644
-> > --- a/drivers/mailbox/sun6i-msgbox.c
-> > +++ b/drivers/mailbox/sun6i-msgbox.c
-> > @@ -146,8 +146,12 @@ static void sun6i_msgbox_shutdown(struct mbox_chan=
- *chan)
-> >  		spin_lock(&mbox->lock);
-> >  		writel(readl(mbox->regs + LOCAL_IRQ_EN_REG) & ~RX_IRQ(n),
-> >  		       mbox->regs + LOCAL_IRQ_EN_REG);
-> > +		readl(mbox->regs + LOCAL_IRQ_EN_REG);
-> >  		spin_unlock(&mbox->lock);
-> > =20
-> > +		/* Wait for any in-flight ISR to finish before flushing. */
-> > +		synchronize_irq(mbox->irq);
-> > +
-> >  		/* Attempt to flush the FIFO until the IRQ is cleared. */
-> >  		do {
-> >  			while (sun6i_msgbox_peek_data(chan))
-> > --=20
-> > 2.56.1.987.g2ec0ab4260-goog
-> >=20
-> >=20
+> Move v4l2_m2m_init() ahead of video_register_device() and release the
+> m2m device if the video device registration fails.
 >=20
-> --=20
-> Paul Kocialkowski,
+> The crash seen when the device is opened and closed during the window:
 >=20
-> Independent contractor - sys-base - https://www.sys-base.io/
-> Free software developer - https://www.paulk.fr/
+>  Oops: general protection fault, probably for non-canonical address
+>  0xdffffc0000000046: 0000 [#1] SMP KASAN NOPTI
+>  KASAN: null-ptr-deref in range [0x0000000000000230-0x0000000000000237]
+>  RIP: 0010:kasan_byte_accessible+0x15/0x30
+>  Call Trace:
+>   <TASK>
+>   v4l2_m2m_cancel_job+0x9c/0x320 [v4l2_mem2mem]
+>   v4l2_m2m_ctx_release+0x12/0x30 [v4l2_mem2mem]
+>   deinterlace_release+0x78/0xa0 [sun8i_di]
+>   v4l2_release+0x130/0x1b0
+>   __fput+0x1f6/0x4b0
+>   __x64_sys_close+0x55/0x90
+>   </TASK>
 >=20
-> Expert in multimedia, graphics and embedded hardware support with Linux.
+> Fixes: a4260ea49547 ("media: sun4i: Add H3 deinterlace driver")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+
+Acked-by: Jernej Skrabec <jernej.skrabec@gmail.com>
+
+Best regards,
+Jernej
+
+> ---
+>  .../media/platform/sunxi/sun8i-di/sun8i-di.c  | 21 +++++++++----------
+>  1 file changed, 10 insertions(+), 11 deletions(-)
+>=20
+> Tested on the 7.4.0-rc6 kernel 292ac9b693fa (KASAN, lockdep) with QEMU and
+> the unmodified driver built from the same tree.  A kprobe widened the
+> return of __video_register_device() by one second, and a plain open()
+> and close() of the appearing /dev/video0 was issued from the other CPU.
+> Before the patch, 3/3 runs hit a general protection fault / KASAN
+> null-ptr-deref in v4l2_m2m_cancel_job, reached from
+> deinterlace_release(); with the patch, the same open() and close()
+> succeeded and no splat was reported (1/1).  The patch applies to
+> v7.4-rc6 (292ac9b693fa) and checkpatch --strict is clean; W=3D1 and
+> default builds add no new warnings.
+>=20
+> diff --git a/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c b/drivers/m=
+edia/platform/sunxi/sun8i-di/sun8i-di.c
+> index e00be61ba324..b4e09f1d71a8 100644
+> --- a/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c
+> +++ b/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c
+> @@ -868,9 +868,19 @@ static int deinterlace_probe(struct platform_device =
+*pdev)
+>  		 deinterlace_video_device.name);
+>  	video_set_drvdata(vfd, dev);
+> =20
+> +	dev->m2m_dev =3D v4l2_m2m_init(&deinterlace_m2m_ops);
+> +	if (IS_ERR(dev->m2m_dev)) {
+> +		v4l2_err(&dev->v4l2_dev,
+> +			 "Failed to initialize V4L2 M2M device\n");
+> +		ret =3D PTR_ERR(dev->m2m_dev);
+> +
+> +		goto err_v4l2;
+> +	}
+> +
+>  	ret =3D video_register_device(vfd, VFL_TYPE_VIDEO, 0);
+>  	if (ret) {
+>  		v4l2_err(&dev->v4l2_dev, "Failed to register video device\n");
+> +		v4l2_m2m_release(dev->m2m_dev);
+> =20
+>  		goto err_v4l2;
+>  	}
+> @@ -878,23 +888,12 @@ static int deinterlace_probe(struct platform_device=
+ *pdev)
+>  	v4l2_info(&dev->v4l2_dev,
+>  		  "Device registered as /dev/video%d\n", vfd->num);
+> =20
+> -	dev->m2m_dev =3D v4l2_m2m_init(&deinterlace_m2m_ops);
+> -	if (IS_ERR(dev->m2m_dev)) {
+> -		v4l2_err(&dev->v4l2_dev,
+> -			 "Failed to initialize V4L2 M2M device\n");
+> -		ret =3D PTR_ERR(dev->m2m_dev);
+> -
+> -		goto err_video;
+> -	}
+> -
+>  	platform_set_drvdata(pdev, dev);
+> =20
+>  	pm_runtime_enable(dev->dev);
+> =20
+>  	return 0;
+> =20
+> -err_video:
+> -	video_unregister_device(&dev->vfd);
+>  err_v4l2:
+>  	v4l2_device_unregister(&dev->v4l2_dev);
+> =20
+>=20
 
 
 
---=20
-Paul Kocialkowski,
 
-Independent contractor - sys-base - https://www.sys-base.io/
-Free software developer - https://www.paulk.fr/
-
-Expert in multimedia, graphics and embedded hardware support with Linux.
-
---N98Zn9oxbvrY3XSv
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCgAdFiEEAbcMXZQMtj1fphLChP3B6o/ulQwFAmscG7sACgkQhP3B6o/u
-lQwuGg/+Iw33z3RFyJe5m2v0bemKu3TTRcTr1UJ3Kc0mvp4mFkQNxRgPKTM9RJel
-/rNvEcv0Mv16NFZgRULaIof8J7BGfa2GkRaE1ASQyjtTbc7vJV9nRFDZb0gWt50G
-v2ypwRBSOA9Nktq2Dto0bpcNYM1bqmnHwz7ivbN3tVtt+sJer1UnLl/6qsIdGfqG
-wGEuo4x9TqniCDStG5dnLuj1BedOoJS+y4DCi2sGeP4CMnQ0cJAV4IYBg93KqCIu
-zC0rWjyMwfyIuUyRV5Fw4xk22/Hd3f7VfROaaAIYWZJ1mCag4/3uxccZD2zCMlBX
-ZZ9nkswmtwXA/ev+PduwZZNUFaytiOfGwnHOQsgGf7mQCtyZJyELUXzEuS5U0f1f
-YkIKqCYsDwLqS1OrSTS8YlFCRvyXvJBEEHJQHkgZCK4ICZ2wGu8oGsBUwMEKQYCs
-5BP9yUtX2slO9fNbhgZqXiQY4i7KjMtBp1q7GkimfvX/kNhpp7LHKq/LtxoMzdFP
-l1nnfR7/xker8Y6X3N20vfhBNKhZO1HARxdbXvTTP3JaaCwDY0UKHZVZ4fsbp1Bs
-htukHMj2t/YpGe8pOQUzAJvVo63WhRwHjpG12Oger1dAQTvbJflBX2Pn7dd7fM5h
-sVcbZEpLknplp98zqrT5/L54DNVMoPQfbJYg2DUhpa2V1M/BkP0=
-=5q02
------END PGP SIGNATURE-----
-
---N98Zn9oxbvrY3XSv--
