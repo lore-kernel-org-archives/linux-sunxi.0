@@ -1,65 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032738;
-	b=hcSne+SuT2ogijl3NzfvVmlUh39HplOjNRcdSz/cedJQq9weEQPHXTWh5tN79T9Smgwm
-	 jcPuiuS8JZKlE3csFHbN1Brusup3VKj0NfYtyQ/Ejktkr5/IKVN9goUvaiz4JnZ78NKKs
-	 6k0iuufI44kcMHzCZ7Ysuo2304YVy6nd5YZyBv0Pg8Fix++r055uSKTmF2u/fdMStlfTh
-	 yAvU1MO3Fhb8FYA1mvceso5EscvF/tNFyaZz741XuHay8oWizl07ky3PCfCalHa6Ty/v4
-	 BiI67UxicEYipQEQrkEFpVOlTrAz6f+jGS++mQq1bB3veNfkgBWsQMkChMFR6nJAlnw==
+	t=1797033232;
+	b=KtJJ2xHHh0Kjra3zMQQJY3IUSTcHJ/bZEmJE+vUfwVVlyYmg3emUhi1JbdrLdXci7pMk
+	 dpKDybTSSlvlmKeIcidx9YeI0eSkYENP48Y3zP9XVEcb9b0xhXiLnG4TgmvZcmbgc92ve
+	 JEpvjozFpO1peE9xGFK6XSZkaoodCPL5z4zhJywAsMVRKSfG03gOie0vMUD78ha7ekXeR
+	 8rw4Z7N7QNSLWoGQZx2VO4MJbac4bsu4vggJGrZu8zveLrTy32xcyPbtlJSqFaGRWOjTd
+	 v5xVrDsrr1aO60Q8pcbLuucO35LRZQ4B+OKNNbfbNvFb+B+KuUWJief6W0spq9MuODg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032738;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797033232;
 	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
 	 Date:In-Reply-To:References:Autocrypt:Content-Type:
 	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=4csH+4T+1kMyiaDdG/G0IfC05IPYpDp2IKkymk4ZddA=;
-	b=gCVmeTqVS9JAI1UhlgYDbCcZAtnghCBwzz3PzEGkTjE4D68MZ1E9Mc8w8jIf69OgHE5D
-	 J2w9csFNcRcAt3RaXbwrtU2PZdfAB10echPsso4/6xNAKhtNDYV1oZgx5GPnba+CMVEiR
-	 qonTxCUP1s+HEgvAWtmaunl88KKkTuNVJTiSdZw5jRTIi4GhvewtKZ1Ocrjb8cX0xc/Xi
-	 KzKfdNNzCLyPpQkXQXGLi4lJGhqws6xbd8FzGj8j3UhQPGFxnKhaNNIkXvF2cbDax/RWO
-	 gGz54vref/ve/RL7qocnuTmORSB/u8tvAwkkbP6at8Zqbk37FNreX1kvvQET26DwCqQ==
+	bh=2xWFEygiy511+jGXvGgoPgew4XK1sV3puwXEpfQGwbQ=;
+	b=QUEJnZ/LHxPsW1IhjJg6ocM6JbXXXtqbBv9OFcbr+GHshIfjIE2lxhnht2DxkTOA9ex6
+	 6ouBQxFTUhiMdNMnTOxMTMwCvSaJV1eD1LWpd4qAiGh/gAm9RlogEv74gJOOqCmlZQcVP
+	 zCBeOfi18/Gzs2B86SZ5T+oK3jnqbBMVHVpvYuW2SVHjQFKLsIax0lgmhQq9JxvIcHN53
+	 RKVdgQdgkqACVfqz+bfCtbeXPzXBv5GEgSXvrqvtr0dPbZv37QQ86BUTyRyQIReMNY+Gx
+	 RxDGxlcaV4MyH81mMj+kshJqJfzIutuPEygQCXGNouWqIeY663XoKZ3xRMPtVkNovWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="XiunPX/+";
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=SKvSzgz7;
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 705CF606A31D;
-	Fri, 11 Dec 2026 23:45:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 705CF606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D87606A325
+	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 23:53:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41D87606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=XiunPX/+
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=SKvSzgz7
 Received: from hawking.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id A28574015B;
-	Sat, 12 Dec 2026 10:45:32 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTPSA id 82DCB407A6;
+	Sat, 12 Dec 2026 10:53:45 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1797032732;
+	t=1797033225;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=4csH+4T+1kMyiaDdG/G0IfC05IPYpDp2IKkymk4ZddA=;
-	b=XiunPX/+UWzKiNgSvKv+qXDcbOyk9uA9k8EJJdTxmFtBIbrIccg1Zl60TXyL3ZPkjugBls
-	geVGFOSTzVd386tmmIA7FPXbkN6y1Ifz5PpM8z0oYE/qW8Pfej9bNjvCHXFV7aWmRTn7ri
-	kdcGRwM4N8jTSwR1Kofy8KGKaUm9ggTUhjmVs+ScUnTWSfKGV4gy11w5u+61uA4RU8AI29
-	xmQxPI7cSPn349lwi02D5I8jSHxUMyGa1fmJ+DNakbEdfwAN35p4+z8+JUF3eKUEq6bDMA
-	XCm4/TsZTrvWtdTp3hAdPqn0i9IWO7BumuDcF0B+qQR+TEobjM50MNozi7J3sQ==
-Message-ID: <82c6ecf3a7ee678f8e400897535259674a4251f9.camel@d-silva.org>
-Subject: Re: [PATCH v4 2/2] arm64: dts: allwinner: Add Xunlong OrangePi 4
- Pro board
+	bh=2xWFEygiy511+jGXvGgoPgew4XK1sV3puwXEpfQGwbQ=;
+	b=SKvSzgz7CNDDiyImUf5ZgJM43ZPh4fblcMVWiAsyZ1GzqbSWi7mGeyMExutZ1zLp+5FGE8
+	EdSIjQIExgSCSTf7H9QY59qtfJpmE65RhWA3LzmIlNZ/KXSwT7B9wCwjDCTao9GPQvDNH7
+	Kcpk8MMDLd66NJqbB79xGL9ytmEbOWTSGTMegY7q8Jkix7Fl2x1F7+GJG8mp5s2fIfMQS6
+	wX3jjTkg2vQ2kJXqjXvUgSeOtCuz30fplWJmn/x4S+g0N8hEDWFEG0T6p55uYieV+fV9t8
+	XE4lMhx+fWuMpPsIJNVyFF52RZRrbZ+xlsEQzCba5m/DCWc9yd7LiERAr+EkOQ==
+Message-ID: <e8a78cd578d1a1bd7dd8d485a8e427ac8919b88f.camel@d-silva.org>
+Subject: Re: [PATCH v7 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie
+ A7 support
 From: Alastair D'Silva <alastair@d-silva.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev,
- robh@kernel.org, 	conor+dt@kernel.org
-Date: Sat, 12 Dec 2026 10:45:32 +1100
-In-Reply-To: <sashiko-outbox-262964@kernel.org>
-References: <20261211085430.3084217-1-alastair@d-silva.org>
-	 <20261211085430.3084217-3-alastair@d-silva.org>
-	 <sashiko-outbox-262964@kernel.org>
+To: Enzo Adriano <enzo.adriano.code@gmail.com>, andre.przywara@arm.com, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, wens@kernel.org, 
+	jernej.skrabec@gmail.com, samuel@sholland.org
+Cc: Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, Jerome
+ Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, Vinicius
+ Pedrosa	 <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin
+ <alex@sverdlin.org>,  Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid
+ <lukas.schmid@netcube.li>, Cristian Filipescu	
+ <filipescu.cristian@gmail.com>, Norman Herms <dockseed@proton.me>, Daniel
+ Golle	 <daniel@makrotopia.org>
+Date: Sat, 12 Dec 2026 10:53:45 +1100
+In-Reply-To: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
+References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
 Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
  keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
  VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
@@ -95,131 +102,140 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-On Fri, 2026-12-11 at 09:10 +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [High] arm64: dts: allwinner: bldo3/bldo4 voltages contradict 0.8V
-> =C2=A0 rail names
-> - [Medium] arm64: dts: allwinner: vcc-efuse (dldo1) omits
-> =C2=A0 regulator-always-on
-> - [Low] arm64: dts: allwinner: SoC pinmux node r_i2c2_pl_pins defined in
-> =C2=A0 board DTS
-> --
->=20
-> commit 6c36d6c39127557f20a08cbdc1a350c840776980
-> Author: Alastair D'Silva <alastair@d-silva.org>
->=20
-> arm64: dts: allwinner: Add Xunlong OrangePi 4 Pro board
->=20
-> This commit adds the initial devicetree for the Xunlong OrangePi 4 Pro
-> board, enabling UART0, MMC0, the AXP318W PMIC and its regulators on
-> R-I2C0, the HYM8563 RTC on R-I2C2, and the status LED.
->=20
-> > diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.d=
-ts
-> > b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-> > new file mode 100644
-> > index 0000000000000..1af2c4370eaa8
-> > --- /dev/null
-> > +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
-> > @@ -0,0 +1,371 @@
->=20
-> [ ... ]
->=20
-> > + bldo3 {
-> > + regulator-name =3D "vdd08-ufs";
-> > + regulator-min-microvolt =3D <1200000>;
-> > + regulator-max-microvolt =3D <1200000>;
-> > + };
-> > +
-> > + bldo4 {
-> > + regulator-name =3D "vdd08-hdmi";
-> > + regulator-min-microvolt =3D <1800000>;
-> > + regulator-max-microvolt =3D <1800000>;
-> > + };
->=20
-> [Severity: High]
-> Are the voltages on bldo3 (1.2 V) and bldo4 (1.8 V) right for rails named
-> vdd08-ufs and vdd08-hdmi?
 
-Re-checking the V1.3.2 schematic, VDD08-UFS and VDD08-HDMI
-are both supplied by DCDC2 (0.8 V), not BLDO3/BLDO4:
-- bldo3 is unconnected -> changed to empty `bldo3 { };`.
-- bldo4 supplies VCC-1V8-AUDIO at 1.8 V -> voltage is correct; renamed
-  to "vcc18-audio".
-- bldo5 supplies VCC-PG at 1.8 V -> voltage is correct; renamed to
-  "vcc-pg".
+--=20
+Alastair D'Silva
+0493 18 5566
 
-I also fixed cldo4 (unconnected -> `cldo4 { };`) and aligned the
-remaining bank supplies (vcc-pg, vcc-ph, vcc-pi, vcc-pj, vcc-pm) with
-the schematic.
+On Thu, 2026-12-03 at 11:24 -0500, Enzo Adriano wrote:
+> Add the common Allwinner A733 device tree and initial Radxa Cubie A7A,
+> A7S and A7Z support. V7 collects the v6 review, including the LPDDR5
+> VDD2L (ELDO1) range, the eMMC PC0/PC1 pins and the DTS coding style.
+>=20
+> Base: sunxi/for-next (e100b2aed274024be7608900fafdc59a386edb3e).
+> V6: https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
+>=20
+> Schema check: arm/sunxi.yaml and all three DTBs with arm64 defconfig
+> and W=3D2 CHECK_DTBS=3Dy. The three schema prerequisites, in apply order:
+>=20
+> =C2=A0 AXP318W PMIC v9, 3/5
+> =C2=A0 https://lore.kernel.org/r/20261127-axp318-regulator-v9-3-986b68f3c=
+4a0@baylibre.com
+> =C2=A0 Pinctrl IRQ-bank v4, 2/3
+> =C2=A0 https://lore.kernel.org/r/20261203024338.13729-3-pmazzini@gmail.co=
+m
+> =C2=A0 A733 UART binding v3
+> =C2=A0 https://lore.kernel.org/r/20261201105034.19895-1-vinicius.eduardo.=
+pedrosa@gmail.com
+>=20
+> The A733 CCU support is in the base. The remaining runtime dependencies
+> are the full PMIC and IRQ-bank series, the UART driver patches, firmware
+> clocks for warm reboot with vendor firmware, and automatic pinctrl
+> voltage detection:
+>=20
+> =C2=A0 https://lore.kernel.org/r/20261127-axp318-regulator-v9-0-986b68f3c=
+4a0@baylibre.com
+> =C2=A0 https://lore.kernel.org/r/20261203024338.13729-1-pmazzini@gmail.co=
+m
+> =C2=A0 https://lore.kernel.org/r/cover.1792439398.git.vinicius.eduardo.pe=
+drosa@gmail.com
+> =C2=A0 https://lore.kernel.org/r/20261112-a733-fwclk-v2@gmail.com
+> =C2=A0 https://lore.kernel.org/r/20261125-a733-pinctrl-v4@gmail.com
+>=20
+> Card-detect interrupts on the A7S also need Vinicius' "pinctrl: sunxi:
+> a733: do not switch the mux to read IRQ lines", in pinctrl fixes as
+> a256b8c8083e, outside the stated sunxi base.
+> https://lore.kernel.org/r/20261110130157.112155-1-vinicius.eduardo.pedros=
+a@gmail.com
+>=20
+> Boot: the v7 DTBs have yet to run on hardware. The DTB changes from v6
+> are listed in each patch.
+>=20
+> - Norman tested v6 1-3 on A7S with his own firmware. The PMIC rails
+> =C2=A0 read back inside the v7 bounds. PMU counting and overflow on all
+> =C2=A0 CPUs, MMC reads and write/readback, EEPROM reads, warm reboot and
+> =C2=A0 power-off worked. Card hotplug worked with the EINT-mux fix.
+> =C2=A0 https://lore.kernel.org/r/z51JFKDjnRGxR5v8f-2sigY7Ih39S9_hQJF-C7-
+> 0jwRzGvAZcyniqmAsBFOyj_Vci0JDoXGMbuWcop6uSGRMUon5bqjJFMIjMk9jN8TbaLU=3D@p=
+roton.me
+> - Alastair booted the v6 DTSI on an Orange Pi 4 Pro.
+> =C2=A0 https://lore.kernel.org/r/20261127112608.2586434-1-alastair@d-silv=
+a.org
+> - Vinicius tested the v5 DTSI on A7Z v1.11, and Andre tested A7A with
+> =C2=A0 the board file in 5/5, as described in the v6 cover.
+>=20
+> Still untested: physical rail voltages, EL2 interrupts, ITS/MSI,
+> stimulated PMIC/NMI interrupts, suspend, 1.8 V SD signalling, EEPROM
+> writes and write protection, the MMC2 eMMC pins, A7Z v1.10 pull-up
+> behaviour and A7Z v2.00.
+>=20
+> Jernej asked for the board MMC0 supply to come from a Port F regulator
+> provided by the pin controller. That needs a pinctrl binding and driver
+> first, so v7 still uses SWOUT2.
+> https://lore.kernel.org/r/Z0TCXVcTQNqeYPeVJpqj-w@gmail.com
+>=20
+> Andre Przywara (1):
+> =C2=A0 arm64: dts: allwinner: add Radxa Cubie A7A board
+>=20
+> Enzo Adriano (3):
+> =C2=A0 dt-bindings: arm: sunxi: document Radxa Cubie A7A, A7S and A7Z
+> =C2=A0 arm64: dts: allwinner: add A733 SoC description
+> =C2=A0 arm64: dts: allwinner: add Radxa Cubie A7S board
+>=20
+> Vinicius Pedrosa (1):
+> =C2=A0 arm64: dts: allwinner: add Radxa Cubie A7Z board
+>=20
+> =C2=A0.../devicetree/bindings/arm/sunxi.yaml=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 8 +
+> =C2=A0arch/arm64/boot/dts/allwinner/Makefile=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 3 +
+> =C2=A0.../dts/allwinner/sun60i-a733-cubie-a7a.dts=C2=A0=C2=A0 | 378 +++++=
++++++
+> =C2=A0.../dts/allwinner/sun60i-a733-cubie-a7s.dts=C2=A0=C2=A0 | 328 +++++=
+++++
+> =C2=A0.../dts/allwinner/sun60i-a733-cubie-a7z.dts=C2=A0=C2=A0 | 340 +++++=
+++++
+> =C2=A0.../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 671 +++++++++++++++=
++++
+> =C2=A06 files changed, 1728 insertions(+)
+> =C2=A0create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-=
+a7a.dts
+> =C2=A0create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-=
+a7s.dts
+> =C2=A0create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-=
+a7z.dts
+> =C2=A0create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
+>=20
+>=20
+> base-commit: e100b2aed274024be7608900fafdc59a386edb3e
 
->=20
-> cldo2 already defines vcc18-hdmi at 1.8 V, which points to bldo3 and
-> bldo4 being 0.8 V rails.=C2=A0 With both min and max voltages set,
-> machine_constraints_voltage() reprograms both outputs at PMIC probe even
-> without consumers, risking overvoltage damage to the SoC.
->=20
-> If the schematic really wires 1.2 V and 1.8 V there instead, the vdd08-*
-> regulator names should be updated to match.
->=20
-> [ ... ]
->=20
-> > + dldo1 {
-> > + regulator-name =3D "vcc-efuse";
-> > + regulator-min-microvolt =3D <1800000>;
-> > + regulator-max-microvolt =3D <1800000>;
-> > + };
->=20
-> [Severity: Medium]
-> Should dldo1 (vcc-efuse) have regulator-always-on?
->=20
+Hi Enzo,
 
-Yes, added `regulator-always-on;` to dldo1.
+During Sashiko's review of the OrangePi 4 Pro v4 series [1], it flagged
+that `r_i2c2_pl_pins` should live in `sun60i-a733.dtsi` with
+`/omit-if-no-ref/` rather than in the board DTS.
 
-> Without a consumer or regulator-always-on, regulator_late_cleanup()
-> disables dldo1 30 seconds after late_initcall_sync() if firmware left it
-> enabled.
->=20
-> Because the allwinner,sun60i-a733-sid binding has no supply property and
-> sunxi_sid.c requests no regulator, powering off vcc-efuse can break later
-> SID/eFuse reads.=C2=A0 The sibling sun60i-a733 Cubie boards all keep dldo=
-1
-> marked regulator-always-on for this reason.
->=20
-> [ ... ]
->=20
-> > +&r_pio {
-> > + /*
-> > + * Specifying the supply would create a circular dependency.
-> > + * vcc-pl-supply =3D <&reg_aldo1>;
-> > + */
-> > + vcc-pm-supply =3D <&reg_aldo1>;
-> > +
-> > + r_i2c2_pl_pins: r-i2c2-pl-pins {
-> > + pins =3D "PL10", "PL11";
-> > + function =3D "r_i2c2";
-> > + allwinner,pinmux =3D <3>;
-> > + };
-> > +};
->=20
-> [Severity: Low]
-> Should r_i2c2_pl_pins live in sun60i-a733.dtsi with /omit-if-no-ref/
-> rather than in the board DTS?
->=20
-> All other Allwinner arm64 peripheral pinmux groups, including
-> r_i2c1_pl_pins, are defined in the shared SoC dtsi.=C2=A0 Keeping this on=
-e in
-> the board file means future A733 boards using r_i2c2 on PL10/PL11 would
-> have to duplicate it or modify this file to avoid label collisions.
+If you post a v8 of this series, could you please also add `r_i2c2_pl_pins`
+here? OrangePi 4 Pro uses R-I2C2 on PL10/PL11 for its HYM8563 RTC:
+			/omit-if-no-ref/
+			r_i2c2_pl_pins: r-i2c2-pl-pins {
+				pins =3D "PL10", "PL11";
+				function =3D "r_i2c2";
+				allwinner,pinmux =3D <3>;
+			};
 
-Agreed. Since sun60i-a733.dtsi is still in flight, I will coordinate
-moving `r_i2c2_pl_pins` into sun60i-a733.dtsi (with `/omit-if-no-ref/`)
-or move it once the SoC DTSI lands.
+I also boot-tested this patch on OrangePi 4 Pro V1.3.2 (next-20261209
+plus the unmerged A733 prerequisites and OrangePi 4 Pro board DTS):
+verified UART0 console, R-I2C0 (AXP318W), R-I2C2 (HYM8563 RTC
+write/readback), internal RTC, PIO/R-PIO (pin bank supplies and PB6
+status LED), MMC0 (4-bit 50 MHz SD High Speed hotplug + 32 MiB read),
+and A55/A76 PMUs.
 
-These fixes are queued locally. Because bldo3 is unconnected and
-bldo4/bldo5 already use 1.8 V, I will hold off on sending v5 until
-further reviews are received.
+Tested-by: Alastair D'Silva <alastair@d-silva.org> # OrangePi 4 Pro V1.3.2
+
+[1] https://lore.kernel.org/r/20261211085430.3084217-3-alastair@d-silva.org
+
+Cheers,
 
 --=20
 Alastair D'Silva
