@@ -1,41 +1,41 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796981710;
-	b=ZBnXBAlCjB4ZJtyQ33Ai/MeNBbslWxitkAkLJ61j1s0UgCsZV+Sbyc1nH6rljaHAMqVz
-	 qGUaLNGo8rt1z1g1kAmso7aKgdNvDrNOTrpzt/I7bdqu+ZbN5oMq+/TxxTHR8tQ3Wct9D
-	 IfVvUhrGdj5M3EvzoJJgEBgATBC5q74gTTVSZW+2k7yY85tEw4aMmmZwQHOfYCsyhykJA
-	 DVEE0ZzIll3ETQmY24N5VrXe48F9MjReGRKyoc6kUhDdCShySN+bNzG3rPuyUpvYHQOev
-	 3yCoscX0v27gZHIMwL+fs/mmqpnzNW5LE54FYIu6Xs8g39MCtx6OQ/OWiCN/eyjehow==
+	t=1796981746;
+	b=NFFQc8YOJU61SQ+VqnLnJN6pkqM5mYxJamzJRh4V4vmZpfbUFGur+GSjf9FcfrWbDa01
+	 bDbJCBN44DcOhnzxfJUq2M00t3Ezb68fYpNDiTOFntSTMm2JG41fEgsnLvpcqHElM0edK
+	 AISsKhhRN7Ifscw+BDfjOkCo2y6rO7FuksBhzRyWwBmB99kcS7v3BUYFHFcRue23hSYJF
+	 QtMTyt3wpyqM8Nmf/H/gz43Tgxldd52xJ7c9efcSnXzjt9LBp782HfhN6PuZ2rTeDGvbt
+	 ny4DYaobCdkgKUcRjbatMxBCd6BV7lA6wRh4vLX5tBmr3WUV/Ak7iPg21judNY4l+lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796981710;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981746;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=LzNKaMavOb+irOaH2b1ECcWjoHraPdifFJf4oUSYEIA=;
-	b=ZWtri9aBRbzwwZ4VzmUZblM+pFWPTIFQUj7kvW+r0eBVVHUEUnHU+1c/ddALf10dDy9d
-	 8FzZqyBpi8chK7wAnFYjmJPioelA8OVaGL0EQjrjaABUCG1Hu8wP/A1k33vkR/06UxZRO
-	 s9ojoMG8QbDHrXfNv3xIpo7IFbduZz9CmZIXk9WUEQSxz5sfj+lts6ZxXa3BpJF6hOYiO
-	 ytu+bCg9mncgOyXxvMSVFFuoIRn0DJXcB/bm0lllLum/kLKwGO4ZPumUJctPta02+Srb8
-	 w2EnXHO5RE4hGYJlsKRRHJEHjr+GjqstGxhflowBq3reD8mh6jp9nPYN4Ke+kyo6v8g==
+	bh=A4b7p7JoIEGtvNDjqfviqgm0KRcAYcwnM3d+SAwQtVA=;
+	b=J8jcOu0rmLrCIgY5A7HqqBExG9HgqeuifmXVBH0tHgtOjks8tAtlh4M4ZsZa7iIKrWx0
+	 Dw/3ypRlSmBGgAE35BUPQCd22jQp2OvjAedyJYhnJFWq9QOjgwTBITerl3nFH/ZmLrdj9
+	 ejtJKqvrYqHmgIvubaKGjo3TVth6p7YDQ2dFf/UT+GTtf5m8wMQQDM9SpnqTtbS/37xNc
+	 bOXTD1fzBHUTAot5a3bcDogqGj4N1lKCCoaxkhi3envqDXEsuYlwdv5scO8shimURFa6h
+	 X/GEds9hpFmSOU6WdGUN4q6TNb0v1RbjKTsXDZh4EnWYKlGTaF0tm5IlqGnD+K+X14g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aR0kEE30;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=P9W3jDyK;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F3B606A684
-	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 09:35:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85F3B606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89AC5606A33C
+	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 09:35:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89AC5606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aR0kEE30
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=P9W3jDyK
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709704ab6;
-	Fri, 11 Dec 2026 17:35:05 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709708f90;
+	Fri, 11 Dec 2026 17:35:33 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 To: Jernej Skrabec <jernej.skrabec@gmail.com>,
 	linux-media@vger.kernel.org,
@@ -46,9 +46,9 @@ Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] media: sun8i-di: init m2m device before video_register_device
-Date: Fri, 11 Dec 2026 17:34:58 +0800
-Message-ID: <20261211093503.607056-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] media: sun8i-rotate: init m2m before video_register_device
+Date: Fri, 11 Dec 2026 17:35:31 +0800
+Message-ID: <20261211093532.608514-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
@@ -60,23 +60,23 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26474ca8603a1kunm9f3ccf37d18fc
+X-HM-Tid: 0aa26475378003a1kunm41262f85d1b3b
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGRkeVkMdS0tDGh1PGE1DH1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSk0aVkkYTU5JTRhKSxhNGlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=aR0kEE30llYVjWqNq7KBX9T8fJHQ/2b8GSBrncuHmIVfQdnjeGDFmuJdluaUEpnTlYujmqe1woVRN5jJc0SoLUWMfVLfjVLpQlmSSLY8xH1IIVQCmZq40/fhvmB4ALk578Hg/U2ijygrdmisKKjxeoQX5EuJ+PYEfqX9ftJxaSM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=LzNKaMavOb+irOaH2b1ECcWjoHraPdifFJf4oUSYEIA=;
+	b=P9W3jDyKhNP/l9saJW71b2f/70fS0cWvkSpBr/susoBAPpB7aCYnk8ZigTx7M1/QGpv5akwjtXK77EahZWYH3unhWLVdkuCzpePB8+MPgN9aVdK15dWkND1kqGHtuqOsC1TIe2GXa29Nh136kwNwIwh7kMdCZM5UltY10pk2OWE=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=A4b7p7JoIEGtvNDjqfviqgm0KRcAYcwnM3d+SAwQtVA=;
 	h=date:mime-version:subject:message-id:from;
 
-deinterlace_probe() registers the video device with
-video_register_device() before calling v4l2_m2m_init().  The character
-device is created inside video_register_device(), so /dev/videoN is
-openable while dev->m2m_dev is still NULL.
+rotate_probe() registers the video device with video_register_device()
+before calling v4l2_m2m_init().  The character device is created inside
+video_register_device(), so /dev/videoN is openable while
+dev->m2m_dev is still NULL.
 
-deinterlace_open() stores that NULL pointer in the m2m context, and the
+rotate_open() stores that NULL pointer in the m2m context, and the
 matching close() goes through v4l2_m2m_ctx_release() into
 v4l2_m2m_cancel_job(), which takes m2m_dev->job_spinlock without a NULL
 check.  A plain open() and close() issued while the probe is between
@@ -95,17 +95,17 @@ The crash seen when the device is opened and closed during the window:
   <TASK>
   v4l2_m2m_cancel_job+0x9c/0x320 [v4l2_mem2mem]
   v4l2_m2m_ctx_release+0x12/0x30 [v4l2_mem2mem]
-  deinterlace_release+0x78/0xa0 [sun8i_di]
+  rotate_release+0x83/0xa0 [sun8i_rotate]
   v4l2_release+0x130/0x1b0
   __fput+0x1f6/0x4b0
   __x64_sys_close+0x55/0x90
   </TASK>
 
-Fixes: a4260ea49547 ("media: sun4i: Add H3 deinterlace driver")
+Fixes: d77182ada3d4 ("media: sun8i: Add Allwinner A83T Rotate driver")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- .../media/platform/sunxi/sun8i-di/sun8i-di.c  | 21 +++++++++----------
+ .../sunxi/sun8i-rotate/sun8i_rotate.c         | 21 +++++++++----------
  1 file changed, 10 insertions(+), 11 deletions(-)
 
 Tested on the 7.4.0-rc6 kernel 292ac9b693fa (KASAN, lockdep) with QEMU and
@@ -113,21 +113,21 @@ the unmodified driver built from the same tree.  A kprobe widened the
 return of __video_register_device() by one second, and a plain open()
 and close() of the appearing /dev/video0 was issued from the other CPU.
 Before the patch, 3/3 runs hit a general protection fault / KASAN
-null-ptr-deref in v4l2_m2m_cancel_job, reached from
-deinterlace_release(); with the patch, the same open() and close()
-succeeded and no splat was reported (1/1).  The patch applies to
-v7.4-rc6 (292ac9b693fa) and checkpatch --strict is clean; W=1 and
-default builds add no new warnings.
+null-ptr-deref in v4l2_m2m_cancel_job, reached from rotate_release();
+with the patch, the same open() and close() succeeded and no splat was
+reported (1/1).  The patch applies to v7.4-rc6 (292ac9b693fa) and
+checkpatch --strict is clean; W=1 and default builds add no new
+warnings.
 
-diff --git a/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c b/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c
-index e00be61ba324..b4e09f1d71a8 100644
---- a/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c
-+++ b/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c
-@@ -868,9 +868,19 @@ static int deinterlace_probe(struct platform_device *pdev)
- 		 deinterlace_video_device.name);
+diff --git a/drivers/media/platform/sunxi/sun8i-rotate/sun8i_rotate.c b/drivers/media/platform/sunxi/sun8i-rotate/sun8i_rotate.c
+index b603f70dc6cf..077d4e3a234e 100644
+--- a/drivers/media/platform/sunxi/sun8i-rotate/sun8i_rotate.c
++++ b/drivers/media/platform/sunxi/sun8i-rotate/sun8i_rotate.c
+@@ -795,9 +795,19 @@ static int rotate_probe(struct platform_device *pdev)
+ 		 rotate_video_device.name);
  	video_set_drvdata(vfd, dev);
  
-+	dev->m2m_dev = v4l2_m2m_init(&deinterlace_m2m_ops);
++	dev->m2m_dev = v4l2_m2m_init(&rotate_m2m_ops);
 +	if (IS_ERR(dev->m2m_dev)) {
 +		v4l2_err(&dev->v4l2_dev,
 +			 "Failed to initialize V4L2 M2M device\n");
@@ -143,11 +143,11 @@ index e00be61ba324..b4e09f1d71a8 100644
  
  		goto err_v4l2;
  	}
-@@ -878,23 +888,12 @@ static int deinterlace_probe(struct platform_device *pdev)
+@@ -805,23 +815,12 @@ static int rotate_probe(struct platform_device *pdev)
  	v4l2_info(&dev->v4l2_dev,
  		  "Device registered as /dev/video%d\n", vfd->num);
  
--	dev->m2m_dev = v4l2_m2m_init(&deinterlace_m2m_ops);
+-	dev->m2m_dev = v4l2_m2m_init(&rotate_m2m_ops);
 -	if (IS_ERR(dev->m2m_dev)) {
 -		v4l2_err(&dev->v4l2_dev,
 -			 "Failed to initialize V4L2 M2M device\n");
