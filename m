@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980809;
-	b=46kuSCURHW3UWvFigglk12hLX4o/8gqxaT+uxn3PpTjsvHgDr0kSGIzdvyblBnGh1QRh
-	 IEu0meHmBOs+sVFR8afvbOG0V/TATiGJzlAcLZZNX2FX8gEb6mMR8kEYhPiKVxfWEDiSS
-	 EtIODJBhJILCOgAd26FCgEQBY6ImswuFgNy9ZYmMrZv+I0i+MnzmWaFSgKYK7eu8jB0Xr
-	 RNIhSjj1fOj8p5x8VArt51Uq1ju2Q2vR0K/cJpCtpB1JpdocZpRY+IWi5mUr4cFwBhqC0
-	 J1fh9smV5jKdm2wvRLFL6vinjQhhrZG+kXD+ffv3FWT1akhe907zQoezswRLsVoQJ+g==
+	t=1796981710;
+	b=ZBnXBAlCjB4ZJtyQ33Ai/MeNBbslWxitkAkLJ61j1s0UgCsZV+Sbyc1nH6rljaHAMqVz
+	 qGUaLNGo8rt1z1g1kAmso7aKgdNvDrNOTrpzt/I7bdqu+ZbN5oMq+/TxxTHR8tQ3Wct9D
+	 IfVvUhrGdj5M3EvzoJJgEBgATBC5q74gTTVSZW+2k7yY85tEw4aMmmZwQHOfYCsyhykJA
+	 DVEE0ZzIll3ETQmY24N5VrXe48F9MjReGRKyoc6kUhDdCShySN+bNzG3rPuyUpvYHQOev
+	 3yCoscX0v27gZHIMwL+fs/mmqpnzNW5LE54FYIu6Xs8g39MCtx6OQ/OWiCN/eyjehow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980809;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=0hLN1jX73jCWJjcsgNG5zExGgR/8TXrn10udiaYMy2k=;
-	b=mLShZ1K+/rZ5BCn+8fZ1vjLCgTX2EWFxM3H4kF0MRLfQiXbSThtXXoqlJdnz2WG1G+wg
-	 FCGJHiqtKLQ08SE0ui1iytnDlOwnSmkw4QVrhhG5VoNU0/Qyn6F+fmxw/wIpmG6h3eS7O
-	 uoHVP83TPjI57FapTn3OXIdg9IBQHZSChRNsxaRE4KyhHcU+ICpzR1zpSFxrC4Lk+vCd3
-	 FTNhcqUoqxPU9PcX5AxUvp0OHPZz3uRE8NARz9DH2S3ZL58tjUZpmFbZwSwiHvFiwwfhP
-	 C24Yzvm6SsOhW6RFPTja6ZyggmpIGtwFOby9Jta98mQ/dvEbOvEqS6At4wUBiyh9dwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796981710;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=LzNKaMavOb+irOaH2b1ECcWjoHraPdifFJf4oUSYEIA=;
+	b=ZWtri9aBRbzwwZ4VzmUZblM+pFWPTIFQUj7kvW+r0eBVVHUEUnHU+1c/ddALf10dDy9d
+	 8FzZqyBpi8chK7wAnFYjmJPioelA8OVaGL0EQjrjaABUCG1Hu8wP/A1k33vkR/06UxZRO
+	 s9ojoMG8QbDHrXfNv3xIpo7IFbduZz9CmZIXk9WUEQSxz5sfj+lts6ZxXa3BpJF6hOYiO
+	 ytu+bCg9mncgOyXxvMSVFFuoIRn0DJXcB/bm0lllLum/kLKwGO4ZPumUJctPta02+Srb8
+	 w2EnXHO5RE4hGYJlsKRRHJEHjr+GjqstGxhflowBq3reD8mh6jp9nPYN4Ke+kyo6v8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.sdu.edu.cn;
-	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=c0o3xJX7;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aR0kEE30;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF15C606A329
-	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 09:20:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF15C606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85F3B606A684
+	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 09:35:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85F3B606A684
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=c0o3xJX7
-Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70965a461;
-	Fri, 11 Dec 2026 17:20:05 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: ulfh@kernel.org
-Cc: wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	linux-pm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=aR0kEE30
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709704ab6;
+	Fri, 11 Dec 2026 17:35:05 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Jernej Skrabec <jernej.skrabec@gmail.com>,
+	linux-media@vger.kernel.org,
 	linux-sunxi@lists.linux.dev
-Subject: [PATCH 2/2] pmdomain: sunxi: Unregister PCK-600 domains on driver removal
-Date: Fri, 11 Dec 2026 17:20:03 +0800
-Message-Id: <20261211092003.1138803-3-202300460064@mail.sdu.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261211092003.1138803-1-202300460064@mail.sdu.edu.cn>
-References: <20261211092003.1138803-1-202300460064@mail.sdu.edu.cn>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Samuel Holland <samuel@sholland.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: sun8i-di: init m2m device before video_register_device
+Date: Fri, 11 Dec 2026 17:34:58 +0800
+Message-ID: <20261211093503.607056-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -60,57 +60,110 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26467111603a2kunm21f51c61b61d2
+X-HM-Tid: 0aa26474ca8603a1kunm9f3ccf37d18fc
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHUJDVhkYTkhKTxhLHh5DSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
-	NDTFVKS0tVS1kG
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGRkeVkMdS0tDGh1PGE1DH1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=c0o3xJX7ofJ9Et/cUL8m/JAVZaTNCfMtjBn7IsfGetjoWLh48Q/iWtguSUxW7WOuf7CQMbj5e3+y/OwOy8xif7bXAiHJNWKH18Vp9QQ7ZDAqAdOMuf2m3+RrfOqLpY9GMvz+pHYU8+k9vDh6o65P3tHAEIlYj6kHA8bmX1lFEBs=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=0hLN1jX73jCWJjcsgNG5zExGgR/8TXrn10udiaYMy2k=;
+	b=aR0kEE30llYVjWqNq7KBX9T8fJHQ/2b8GSBrncuHmIVfQdnjeGDFmuJdluaUEpnTlYujmqe1woVRN5jJc0SoLUWMfVLfjVLpQlmSSLY8xH1IIVQCmZq40/fhvmB4ALk578Hg/U2ijygrdmisKKjxeoQX5EuJ+PYEfqX9ftJxaSM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=LzNKaMavOb+irOaH2b1ECcWjoHraPdifFJf4oUSYEIA=;
 	h=date:mime-version:subject:message-id:from;
 
-The PCK-600 driver leaves its OF provider and power domains registered
-on module unload. Delete the provider and remove the domains before
-their managed storage is released.
+deinterlace_probe() registers the video device with
+video_register_device() before calling v4l2_m2m_init().  The character
+device is created inside video_register_device(), so /dev/videoN is
+openable while dev->m2m_dev is still NULL.
 
-We found this issue with a static analyzer we are developing to track
-memory objects that escape to kernel frameworks.
+deinterlace_open() stores that NULL pointer in the m2m context, and the
+matching close() goes through v4l2_m2m_ctx_release() into
+v4l2_m2m_cancel_job(), which takes m2m_dev->job_spinlock without a NULL
+check.  A plain open() and close() issued while the probe is between
+the two calls therefore dereferences the NULL m2m device.
 
-Fixes: 76e4310115ca ("pmdomain: sunxi: add driver for Allwinner A523's PCK-600 power controller")
-Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Move v4l2_m2m_init() ahead of video_register_device() and release the
+m2m device if the video device registration fails.
+
+The crash seen when the device is opened and closed during the window:
+
+ Oops: general protection fault, probably for non-canonical address
+ 0xdffffc0000000046: 0000 [#1] SMP KASAN NOPTI
+ KASAN: null-ptr-deref in range [0x0000000000000230-0x0000000000000237]
+ RIP: 0010:kasan_byte_accessible+0x15/0x30
+ Call Trace:
+  <TASK>
+  v4l2_m2m_cancel_job+0x9c/0x320 [v4l2_mem2mem]
+  v4l2_m2m_ctx_release+0x12/0x30 [v4l2_mem2mem]
+  deinterlace_release+0x78/0xa0 [sun8i_di]
+  v4l2_release+0x130/0x1b0
+  __fput+0x1f6/0x4b0
+  __x64_sys_close+0x55/0x90
+  </TASK>
+
+Fixes: a4260ea49547 ("media: sun4i: Add H3 deinterlace driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 ---
- drivers/pmdomain/sunxi/sun55i-pck600.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ .../media/platform/sunxi/sun8i-di/sun8i-di.c  | 21 +++++++++----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/pmdomain/sunxi/sun55i-pck600.c b/drivers/pmdomain/sunxi/sun55i-pck600.c
-index 81c3b18a38a4..781ed91369c6 100644
---- a/drivers/pmdomain/sunxi/sun55i-pck600.c
-+++ b/drivers/pmdomain/sunxi/sun55i-pck600.c
-@@ -202,6 +202,17 @@ static int sunxi_pck600_probe(struct platform_device *pdev)
- 	return ret;
- }
+Tested on the 7.4.0-rc6 kernel 292ac9b693fa (KASAN, lockdep) with QEMU and
+the unmodified driver built from the same tree.  A kprobe widened the
+return of __video_register_device() by one second, and a plain open()
+and close() of the appearing /dev/video0 was issued from the other CPU.
+Before the patch, 3/3 runs hit a general protection fault / KASAN
+null-ptr-deref in v4l2_m2m_cancel_job, reached from
+deinterlace_release(); with the patch, the same open() and close()
+succeeded and no splat was reported (1/1).  The patch applies to
+v7.4-rc6 (292ac9b693fa) and checkpatch --strict is clean; W=1 and
+default builds add no new warnings.
+
+diff --git a/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c b/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c
+index e00be61ba324..b4e09f1d71a8 100644
+--- a/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c
++++ b/drivers/media/platform/sunxi/sun8i-di/sun8i-di.c
+@@ -868,9 +868,19 @@ static int deinterlace_probe(struct platform_device *pdev)
+ 		 deinterlace_video_device.name);
+ 	video_set_drvdata(vfd, dev);
  
-+static void sunxi_pck600_remove(struct platform_device *pdev)
-+{
-+	struct sunxi_pck600 *pck = platform_get_drvdata(pdev);
-+	struct genpd_onecell_data *genpds = &pck->genpd_data;
-+	int i;
++	dev->m2m_dev = v4l2_m2m_init(&deinterlace_m2m_ops);
++	if (IS_ERR(dev->m2m_dev)) {
++		v4l2_err(&dev->v4l2_dev,
++			 "Failed to initialize V4L2 M2M device\n");
++		ret = PTR_ERR(dev->m2m_dev);
 +
-+	of_genpd_del_provider(pdev->dev.of_node);
-+	for (i = genpds->num_domains - 1; i >= 0; i--)
-+		pm_genpd_remove(genpds->domains[i]);
-+}
++		goto err_v4l2;
++	}
 +
- static const struct sunxi_pck600_pd_desc sun55i_a523_pck600_pds[] = {
- 	{ "VE", }, { "GPU", }, { "VI", }, { "VO0", }, { "VO1", },
- 	{ "DE", }, { "NAND", }, { "PCIE", },
-@@ -256,6 +267,7 @@ MODULE_DEVICE_TABLE(of, sunxi_pck600_of_match);
+ 	ret = video_register_device(vfd, VFL_TYPE_VIDEO, 0);
+ 	if (ret) {
+ 		v4l2_err(&dev->v4l2_dev, "Failed to register video device\n");
++		v4l2_m2m_release(dev->m2m_dev);
  
- static struct platform_driver sunxi_pck600_driver = {
- 	.probe = sunxi_pck600_probe,
-+	.remove = sunxi_pck600_remove,
- 	.driver = {
- 		.name   = "sunxi-pck-600",
- 		.of_match_table = sunxi_pck600_of_match,
+ 		goto err_v4l2;
+ 	}
+@@ -878,23 +888,12 @@ static int deinterlace_probe(struct platform_device *pdev)
+ 	v4l2_info(&dev->v4l2_dev,
+ 		  "Device registered as /dev/video%d\n", vfd->num);
+ 
+-	dev->m2m_dev = v4l2_m2m_init(&deinterlace_m2m_ops);
+-	if (IS_ERR(dev->m2m_dev)) {
+-		v4l2_err(&dev->v4l2_dev,
+-			 "Failed to initialize V4L2 M2M device\n");
+-		ret = PTR_ERR(dev->m2m_dev);
+-
+-		goto err_video;
+-	}
+-
+ 	platform_set_drvdata(pdev, dev);
+ 
+ 	pm_runtime_enable(dev->dev);
+ 
+ 	return 0;
+ 
+-err_video:
+-	video_unregister_device(&dev->vfd);
+ err_v4l2:
+ 	v4l2_device_unregister(&dev->v4l2_dev);
+ 
