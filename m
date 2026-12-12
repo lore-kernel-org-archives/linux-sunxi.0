@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797033232;
-	b=KtJJ2xHHh0Kjra3zMQQJY3IUSTcHJ/bZEmJE+vUfwVVlyYmg3emUhi1JbdrLdXci7pMk
-	 dpKDybTSSlvlmKeIcidx9YeI0eSkYENP48Y3zP9XVEcb9b0xhXiLnG4TgmvZcmbgc92ve
-	 JEpvjozFpO1peE9xGFK6XSZkaoodCPL5z4zhJywAsMVRKSfG03gOie0vMUD78ha7ekXeR
-	 8rw4Z7N7QNSLWoGQZx2VO4MJbac4bsu4vggJGrZu8zveLrTy32xcyPbtlJSqFaGRWOjTd
-	 v5xVrDsrr1aO60Q8pcbLuucO35LRZQ4B+OKNNbfbNvFb+B+KuUWJief6W0spq9MuODg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797033232;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=2xWFEygiy511+jGXvGgoPgew4XK1sV3puwXEpfQGwbQ=;
-	b=QUEJnZ/LHxPsW1IhjJg6ocM6JbXXXtqbBv9OFcbr+GHshIfjIE2lxhnht2DxkTOA9ex6
-	 6ouBQxFTUhiMdNMnTOxMTMwCvSaJV1eD1LWpd4qAiGh/gAm9RlogEv74gJOOqCmlZQcVP
-	 zCBeOfi18/Gzs2B86SZ5T+oK3jnqbBMVHVpvYuW2SVHjQFKLsIax0lgmhQq9JxvIcHN53
-	 RKVdgQdgkqACVfqz+bfCtbeXPzXBv5GEgSXvrqvtr0dPbZv37QQ86BUTyRyQIReMNY+Gx
-	 RxDGxlcaV4MyH81mMj+kshJqJfzIutuPEygQCXGNouWqIeY663XoKZ3xRMPtVkNovWA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=SKvSzgz7;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797037001;
+	b=go5fR5sHzUEGQ9qEH3+gr7eqaUg0H+Vb3ALbgPy+AXr9kB3Utj4gdwuPpLeDqSsL3SiR
+	 r/aPI+l7ydLE0owhh1FrRXnJ6hat1ueGPbiDW09X/BwsyD4YZGmGidre9gFr0C8W8z7ZU
+	 ql7pAwrZbnkubq23fSky7Peu2Jj+pW16od8Nvj9IQ4mx0UfkVYzgVOLEjG/Bfa2GIfXke
+	 kylyFlbqhJU9yNX5+8sqEYn1YP6kSGB6o9afsKtCXQrAJ7rtH1DjFFZcok/Rw4PFukN+R
+	 LQSeNYx4s+sa/s0zAJ/b07/cApqccfUjjmUNwyHCu3+d0lgP8oIKIBBNO8e9+BPjstw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797037001;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=IFg7Lzh2LCqaDDM5+tckIM32nfYItgvZKf7JZV4/PdU=;
+	b=Yd2Hvx/wcZPntG1FTbypzSeYMz8buvmDa0mBzz+PdG7QRz2EmXf6jSq1NLoGOg/IPZk1
+	 r0++FI/vk9xafr6OS6wHZQJQLZBPVZnfJklpQRJR2mLJOb8N4CgjGkbgQ6nlcCd5idsGB
+	 jP+uBirkmuaXSug7BMHR2p52XMOebdjqlCZApNxMNsPjRM0DDcXPHfnOJU+thhJjIp9ar
+	 1lof63aaGsRWZCTk5G75r2A9PsIcYIozePHRnhgcsm8/CCcTaz0e/FNQbcnMjz7r4vvxV
+	 8pF6DLBU+M47YL5zSr8kmJL8V0tL3JwcCBUS9yw+P6/aRaOu6whADxad4Owje5ODO0g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mRIG7mmV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.54
+Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D87606A325
-	for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 23:53:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41D87606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD458606A329
+	for <linux-sunxi@lists.linux.dev>; Sat, 12 Dec 2026 00:56:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD458606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=SKvSzgz7
-Received: from hawking.lan (ntp.lan [10.0.1.1])
-	by www.nmnhosting.com (Postfix) with ESMTPSA id 82DCB407A6;
-	Sat, 12 Dec 2026 10:53:45 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1797033225;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=2xWFEygiy511+jGXvGgoPgew4XK1sV3puwXEpfQGwbQ=;
-	b=SKvSzgz7CNDDiyImUf5ZgJM43ZPh4fblcMVWiAsyZ1GzqbSWi7mGeyMExutZ1zLp+5FGE8
-	EdSIjQIExgSCSTf7H9QY59qtfJpmE65RhWA3LzmIlNZ/KXSwT7B9wCwjDCTao9GPQvDNH7
-	Kcpk8MMDLd66NJqbB79xGL9ytmEbOWTSGTMegY7q8Jkix7Fl2x1F7+GJG8mp5s2fIfMQS6
-	wX3jjTkg2vQ2kJXqjXvUgSeOtCuz30fplWJmn/x4S+g0N8hEDWFEG0T6p55uYieV+fV9t8
-	XE4lMhx+fWuMpPsIJNVyFF52RZRrbZ+xlsEQzCba5m/DCWc9yd7LiERAr+EkOQ==
-Message-ID: <e8a78cd578d1a1bd7dd8d485a8e427ac8919b88f.camel@d-silva.org>
-Subject: Re: [PATCH v7 0/5] arm64: dts: allwinner: add A733 and Radxa Cubie
- A7 support
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Enzo Adriano <enzo.adriano.code@gmail.com>, andre.przywara@arm.com, 
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, wens@kernel.org, 
-	jernej.skrabec@gmail.com, samuel@sholland.org
-Cc: Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, Jerome
- Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, Vinicius
- Pedrosa	 <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin
- <alex@sverdlin.org>,  Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid
- <lukas.schmid@netcube.li>, Cristian Filipescu	
- <filipescu.cristian@gmail.com>, Norman Herms <dockseed@proton.me>, Daniel
- Golle	 <daniel@makrotopia.org>
-Date: Sat, 12 Dec 2026 10:53:45 +1100
-In-Reply-To: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
-References: <20261203-a733-cubie-a7s-dt-v7-0@gmail.com>
-Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
- keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
- VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
- Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
- KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
- muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
- fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
- 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
- QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
- duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
- KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
- EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
- DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
- ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
- N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
- ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
- MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
- hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
- SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
- 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
- uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
- mPNRYYcR0u2mNy1EJII04w==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mRIG7mmV
+Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-67583c777abso1458803d50.1
+        for <linux-sunxi@lists.linux.dev>; Fri, 11 Dec 2026 16:56:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797037000; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TI4lCAbUki3unAP+fa8f4qoKTw1NhVTK+K73C0SZtc+Kin4+NwL9iB++FK/LBHzrcb
+         /bXgRfX9yR8Tdr5FHLzRLKm0qbTiHMtWnMAXfwasVYsWhRl1rVTdmjmBVF70uoocn8VR
+         GM/ZEH65n3+R2j8LghbWppJMjOBzfl5UCoP4EDMt9CD2Eh8ngAVGOW2TN9UO1naiJ0jG
+         tJhEKvbH71xcU7NmuvbxnSnNCMIt40POFOdHgxU/92tcwjR1KoEvQQ8EADl8d7GfNGyh
+         DWXoTpluD9U2PADTIigdS5C163Ay4mThH4Srob8XqmWaURPTGSCbtpfJ0mUTr+e69aJk
+         lTiw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=IFg7Lzh2LCqaDDM5+tckIM32nfYItgvZKf7JZV4/PdU=;
+        fh=I0MlUxR1NpJI/v/Xq6t/sTcXkqEHOHdXL1/7ryTSfvM=;
+        b=SGggp/YeNaNaOY3XfxILNC64h3Le5Uid8w7erQWKCJcMNQqYYySqtFS6jeaEgSVbJa
+         O/TlYFQPoa7kgl0yQuaDXJ2wFPymX7ZQhNkE+506MAjnBdLoklog331SYBwbSUpfSvXf
+         TgCggtdAmFH3JdeFcx/lL7oXp6s6NomFwnpNst3+D6Xa+RJScREie7umN/zyMvScvIyO
+         AFzZ8W1hUObQm8kfvw0/hhA4HHX0kkwxyQWZp1kLKKJJBhNZo7u1tcsC+Uta/ivys9M4
+         R13gyQHsvF6ZpIlvay3iDe81BHe2iX+da/uyr4nKAGFmvmV207yKXKrlvEQE2PZZNdeO
+         UiLg==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797037000; x=1797641800; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IFg7Lzh2LCqaDDM5+tckIM32nfYItgvZKf7JZV4/PdU=;
+        b=mRIG7mmV6aonm9TQmsqf7shxFxeigZ9DRs5sAF2ScOPdp7dJL3aGDkHEKWscYyaQZg
+         txKYqaUEURJycmFanedOPcNCNVPoEQDfyno2oi9PVM3wpLWyoWkzb3zx6ySwcP6s8DRP
+         jLNCYPzWIV2V6gcXaVRGITnm/Ntbj4kXW91hnotN05sgohXQceMgrIUnMqLtSWCOH5hp
+         /golqkCz2JBJDqDOvB1+G/JauEW0eS9chJxb5WJRHUC76jdoUtBmUgPAvIrHQZduJcbs
+         cJFBqDfXzFo4bS5qn+G9nyXEWITboxdLV4XU2k3mcpJRqCfv/k1GqKMV59oScb1+XGYE
+         3lTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797037000; x=1797641800;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IFg7Lzh2LCqaDDM5+tckIM32nfYItgvZKf7JZV4/PdU=;
+        b=h2/E6bLBm9PUndIeuNCeEuj+a460dK5fxxpEDAFhRxlHzvD3mD8VV+WjBIr/seJiiz
+         emjI9JMcsj83ztlLaLft7rN3G4Qm+56xNufkwJ8IP5l1ybgZf7644r8rrl+cNWgFchv4
+         hA6R65Dt8YsVdi9eK5F7lxQaTxxCVAlIsDfNF/aJ9HDzMhTFZ1SwqOgOycZjuXpKGN/m
+         p7RXCWUP2oFkjvpMaanObRelDnB/SSaHZ8VUwtxiG4Bi1oGV84pBDMLJz2sShhOnZ1SS
+         1v9zotQG8MuuiJse/1E/1//nsCWIhU7yGkNT5qSDcxKmXxKST6gYFVjWk/p2ed40nw+v
+         mjJg==
+X-Forwarded-Encrypted: i=1; AL+hErGaw0fpjr+ul4IA+448n/0T8r2ZwXOjEjl314L/deXuTIjES57A4SduNl+J7kLyx9k7XplqTRZhBodo0A==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEAU2UrG/yO7uBUYeTvtx+3z8spKG/F1ru/q91mW/O9TrzvjKtQ
+	EWKbcoZG6VikpNxZbWCPWwgH+p0i4XlWf53grB7mWWjg8kx9VCz+Wd/2QwX2bOj4an57QMLN4bG
+	lfhBS3ozLEI6ZEW/Dg5+tuaQkBZil1w==
+X-Gm-Gg: AZFdTZfOP4fe+m3zmL/IintmdAX+FZcraNiwUjeMnor4L8ErGfFjdrv0DkwtXuUXL1h
+	Ci67pnHDPdk2D6+wrIBU0n3JCmq/LxxMY1ff+EsD7VsCnfaHxGj5+vvpJ86pEqEcmfGU3SBveRE
+	vYBG1lsLovag+dUdS+h4BWku5bbh7KicIJ8tqLUvgljbrt5VJlCkyBZ49Pfza7go8uOCevsk7/4
+	pkUfiIMChoGkhTXabbR/s1u/ZpKiUBufOVJ3cFqhscAh4P7w5ZpzS5r1a4snkT/FrZJ94I9gqGt
+	4cAW2OHyICUkKJi6z5bsc2rqhiPWSteQ1uxddSzhuwWwedldyL1KaJ8J7x4ZzTh+ynw/lWONzhb
+	eZ9V1C4GqhjZkOl/L6/5tAFklN0NGlcGvudWP4cTj8vG1PrcgXtFY9e8tUHuN0+T6nrMSQ0j+7J
+	SCXqTaIXiofnOBt8g5h9ttsTQ09GQSLzIecnzh/ObtHI0qmJEPlXVBbFV1dA==
+X-Received: by 2002:a05:690e:4011:b0:67d:a565:a57f with SMTP id
+ 956f58d0204a3-6805e65fc40mr470225d50.6.1797036999808; Fri, 11 Dec 2026
+ 16:56:39 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -101,141 +105,34 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+References: <20261207-k5c-dt-v1-v3-0-e133fc771748@gmail.com>
+ <20261207-k5c-dt-v1-v3-4-e133fc771748@gmail.com> <LvYxWYr2RQGcc4T2_oG6ig@gmail.com>
+In-Reply-To: <LvYxWYr2RQGcc4T2_oG6ig@gmail.com>
+From: Rajan Yadav <rajanyadav0307@gmail.com>
+Date: Fri, 11 Dec 2026 18:56:28 -0600
+X-Gm-Features: Aa3M54q-7CbsMnhhhZa4M4RleScWZTiRe55GD0l3kebB5KEDvb0jHE50pjODkO0
+Message-ID: <CANxy8yQG6rE0F-T8w+vg+8HvPHUCOksKH=d3wOkG+t_quzW+=w@mail.gmail.com>
+Subject: Re: [PATCH v3 4/4] arm64: dts: allwinner: a133: Add KickPi K5C
+To: =?UTF-8?Q?Jernej_=C5=A0krabec?= <jernej.skrabec@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, Andre Przywara <andre.przywara@arm.com>, 
+	Paul Kocialkowski <paulk@sys-base.io>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Fri, Dec 11, 2026 at 06:31:53PM +0100, Jernej =C5=A0krabec wrote:
+> > +/* DCDC6 is not connected */
+> > +&reg_dcdc6 {
+> > + status =3D "disabled";
+> > +};
+>
+> This node is redundant.
 
---=20
-Alastair D'Silva
-0493 18 5566
+Thanks Jernej, I agree to it.
+I will drop the node in v4 and keep only the comment line.
 
-On Thu, 2026-12-03 at 11:24 -0500, Enzo Adriano wrote:
-> Add the common Allwinner A733 device tree and initial Radxa Cubie A7A,
-> A7S and A7Z support. V7 collects the v6 review, including the LPDDR5
-> VDD2L (ELDO1) range, the eMMC PC0/PC1 pins and the DTS coding style.
->=20
-> Base: sunxi/for-next (e100b2aed274024be7608900fafdc59a386edb3e).
-> V6: https://lore.kernel.org/r/20261126-a733-cubie-a7s-dt-v6-0@gmail.com
->=20
-> Schema check: arm/sunxi.yaml and all three DTBs with arm64 defconfig
-> and W=3D2 CHECK_DTBS=3Dy. The three schema prerequisites, in apply order:
->=20
-> =C2=A0 AXP318W PMIC v9, 3/5
-> =C2=A0 https://lore.kernel.org/r/20261127-axp318-regulator-v9-3-986b68f3c=
-4a0@baylibre.com
-> =C2=A0 Pinctrl IRQ-bank v4, 2/3
-> =C2=A0 https://lore.kernel.org/r/20261203024338.13729-3-pmazzini@gmail.co=
-m
-> =C2=A0 A733 UART binding v3
-> =C2=A0 https://lore.kernel.org/r/20261201105034.19895-1-vinicius.eduardo.=
-pedrosa@gmail.com
->=20
-> The A733 CCU support is in the base. The remaining runtime dependencies
-> are the full PMIC and IRQ-bank series, the UART driver patches, firmware
-> clocks for warm reboot with vendor firmware, and automatic pinctrl
-> voltage detection:
->=20
-> =C2=A0 https://lore.kernel.org/r/20261127-axp318-regulator-v9-0-986b68f3c=
-4a0@baylibre.com
-> =C2=A0 https://lore.kernel.org/r/20261203024338.13729-1-pmazzini@gmail.co=
-m
-> =C2=A0 https://lore.kernel.org/r/cover.1792439398.git.vinicius.eduardo.pe=
-drosa@gmail.com
-> =C2=A0 https://lore.kernel.org/r/20261112-a733-fwclk-v2@gmail.com
-> =C2=A0 https://lore.kernel.org/r/20261125-a733-pinctrl-v4@gmail.com
->=20
-> Card-detect interrupts on the A7S also need Vinicius' "pinctrl: sunxi:
-> a733: do not switch the mux to read IRQ lines", in pinctrl fixes as
-> a256b8c8083e, outside the stated sunxi base.
-> https://lore.kernel.org/r/20261110130157.112155-1-vinicius.eduardo.pedros=
-a@gmail.com
->=20
-> Boot: the v7 DTBs have yet to run on hardware. The DTB changes from v6
-> are listed in each patch.
->=20
-> - Norman tested v6 1-3 on A7S with his own firmware. The PMIC rails
-> =C2=A0 read back inside the v7 bounds. PMU counting and overflow on all
-> =C2=A0 CPUs, MMC reads and write/readback, EEPROM reads, warm reboot and
-> =C2=A0 power-off worked. Card hotplug worked with the EINT-mux fix.
-> =C2=A0 https://lore.kernel.org/r/z51JFKDjnRGxR5v8f-2sigY7Ih39S9_hQJF-C7-
-> 0jwRzGvAZcyniqmAsBFOyj_Vci0JDoXGMbuWcop6uSGRMUon5bqjJFMIjMk9jN8TbaLU=3D@p=
-roton.me
-> - Alastair booted the v6 DTSI on an Orange Pi 4 Pro.
-> =C2=A0 https://lore.kernel.org/r/20261127112608.2586434-1-alastair@d-silv=
-a.org
-> - Vinicius tested the v5 DTSI on A7Z v1.11, and Andre tested A7A with
-> =C2=A0 the board file in 5/5, as described in the v6 cover.
->=20
-> Still untested: physical rail voltages, EL2 interrupts, ITS/MSI,
-> stimulated PMIC/NMI interrupts, suspend, 1.8 V SD signalling, EEPROM
-> writes and write protection, the MMC2 eMMC pins, A7Z v1.10 pull-up
-> behaviour and A7Z v2.00.
->=20
-> Jernej asked for the board MMC0 supply to come from a Port F regulator
-> provided by the pin controller. That needs a pinctrl binding and driver
-> first, so v7 still uses SWOUT2.
-> https://lore.kernel.org/r/Z0TCXVcTQNqeYPeVJpqj-w@gmail.com
->=20
-> Andre Przywara (1):
-> =C2=A0 arm64: dts: allwinner: add Radxa Cubie A7A board
->=20
-> Enzo Adriano (3):
-> =C2=A0 dt-bindings: arm: sunxi: document Radxa Cubie A7A, A7S and A7Z
-> =C2=A0 arm64: dts: allwinner: add A733 SoC description
-> =C2=A0 arm64: dts: allwinner: add Radxa Cubie A7S board
->=20
-> Vinicius Pedrosa (1):
-> =C2=A0 arm64: dts: allwinner: add Radxa Cubie A7Z board
->=20
-> =C2=A0.../devicetree/bindings/arm/sunxi.yaml=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 8 +
-> =C2=A0arch/arm64/boot/dts/allwinner/Makefile=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 3 +
-> =C2=A0.../dts/allwinner/sun60i-a733-cubie-a7a.dts=C2=A0=C2=A0 | 378 +++++=
-+++++
-> =C2=A0.../dts/allwinner/sun60i-a733-cubie-a7s.dts=C2=A0=C2=A0 | 328 +++++=
-++++
-> =C2=A0.../dts/allwinner/sun60i-a733-cubie-a7z.dts=C2=A0=C2=A0 | 340 +++++=
-++++
-> =C2=A0.../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 671 +++++++++++++++=
-+++
-> =C2=A06 files changed, 1728 insertions(+)
-> =C2=A0create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-=
-a7a.dts
-> =C2=A0create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-=
-a7s.dts
-> =C2=A0create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-=
-a7z.dts
-> =C2=A0create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
->=20
->=20
-> base-commit: e100b2aed274024be7608900fafdc59a386edb3e
-
-Hi Enzo,
-
-During Sashiko's review of the OrangePi 4 Pro v4 series [1], it flagged
-that `r_i2c2_pl_pins` should live in `sun60i-a733.dtsi` with
-`/omit-if-no-ref/` rather than in the board DTS.
-
-If you post a v8 of this series, could you please also add `r_i2c2_pl_pins`
-here? OrangePi 4 Pro uses R-I2C2 on PL10/PL11 for its HYM8563 RTC:
-			/omit-if-no-ref/
-			r_i2c2_pl_pins: r-i2c2-pl-pins {
-				pins =3D "PL10", "PL11";
-				function =3D "r_i2c2";
-				allwinner,pinmux =3D <3>;
-			};
-
-I also boot-tested this patch on OrangePi 4 Pro V1.3.2 (next-20261209
-plus the unmerged A733 prerequisites and OrangePi 4 Pro board DTS):
-verified UART0 console, R-I2C0 (AXP318W), R-I2C2 (HYM8563 RTC
-write/readback), internal RTC, PIO/R-PIO (pin bank supplies and PB6
-status LED), MMC0 (4-bit 50 MHz SD High Speed hotplug + 32 MiB read),
-and A55/A76 PMUs.
-
-Tested-by: Alastair D'Silva <alastair@d-silva.org> # OrangePi 4 Pro V1.3.2
-
-[1] https://lore.kernel.org/r/20261211085430.3084217-3-alastair@d-silva.org
-
-Cheers,
-
---=20
-Alastair D'Silva
+Thanks,
+Rajan
