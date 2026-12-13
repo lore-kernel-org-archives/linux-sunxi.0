@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797183561;
-	b=GKlgr0bdyd5+ygtPHmxUBj3puPrF3Wx7BVZI7yBVpE8nbOhztJY4BY9CG5AApG5RM/DN
-	 iQ/UwppttR3JKTVkXdTmygNQmWEfVjLjIKzUhQRvrpYa+fh9riA7lMzmzG5fDsfqXdUux
-	 bOjEqnVyD/3+zk1dyrGQ6pfOXhO6TDy2IkZBhtR99LfUNZYpAHI9GBhOsU/dTbIrBTXMb
-	 NY+NNxQi7+pUsQvnZObg9yI/HKdBSIRQzkFJSKEUe+pkP3ejhvw2VEwOg860kdyjabsYP
-	 pggKDyTGtA0yIy6n0qC16rPsT9VrZApGG7DVcgss4OLILSUCZb8M1MghWsYHRGUOynw==
+	t=1797193554;
+	b=z/qeXtiH8JOwtNPyuKWJBdMl5V0v/pMjuK05rz3fcWcBsCcfxGMxL4zqRZ/tNaxwqfHO
+	 2Ai6wXk022QHGaN9IhabIHmT7+RXNBhRVyooKa9OSRuwatT9IjeF/NJkP6Fy/Gf6zvT1A
+	 QIPtroLigSIr4ot2/IJO38tabVrFuyVJR9kKMkIMzasWXV9VL1Gs84tpYWjF+19QsAy/4
+	 YYmVgmxc+yFglYqiHl9Ke2MMJA7tDcs2mFDqGjCw4fNHS9eXhcdLKuolnFsb9hhdkpvSp
+	 evoz7Pvy0w+UWgvgzoRAwXG2Vs3jJvJT4xjul6iHmRT7OluFAsf/OGeXkj9YCXhqh6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797183561;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193554;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Yho7YDFGIcsO4eMbB6nUHN/844PinyvA5WTyIjnNfDU=;
-	b=dAwFk3/PjOcOFlAohKu1Wr1MEZnQdVBe+yEGQeiZihjMHN14dVsrUosmyPx+E1ztXyZv
-	 g2d5KA5kcQZ5YZ8sRITZpjVGWlSSL+hrvOXN7Mj+nCTVcm1BAEiVaGgmB9b92gZjbsFuP
-	 ntLXQCLOteqVn5FS4CkB9wRPAtVGQ3/7h8YTvPnyLCzncBfdha09RRG/HZSwbobICcZ21
-	 DQDmdQgsmuDPzNsYkbh5vN49s5w1JJmm05xiyJZfpoMonwxnuXmX020c994CrIXbL1+kS
-	 dtoRczDTmYXAKIxUxXpHf7nEgp3S1S96fczhg6/wsaMuQruM7PiGEp2PfZ7EnnYiLzA==
+	bh=kIMvCC9nkrtakLMxu0AyjRW3mEKx1lo6HHdA79er8/4=;
+	b=5FgsHkmtTecAWSk/KwEQKb7zFVEhK7SBQEnxfFiXGRn07P4cnrryUCEazGeLSlPV3UUg
+	 lyM7yAvUOpDCGagdFs3I4z+ypCR5gvkZPO5v9fcVw5GG0JWRRNNDWIjZ9BsZ1//YYEDW2
+	 QZWxFX2r3mvRMNCq8tg/PZ250KZmCPEvJI1Vwk40ZqIrDBu1JSP5+WsnLrA4DV8leGOce
+	 uiuRcPLYcjWHLuNmni3iIGc+tZ8CJfpIph7yXpYzf6H4HunJrMma9618X1hLR+QuhoRK+
+	 jcZ8sh3zKs/a+mFR17JSyVRfN/Eu4bhUWoj86O9Ps7Su27yroeXF9K/ICz4WLwICW0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgQt9hGv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyCAohrz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F96606A31D;
-	Sun, 13 Dec 2026 17:39:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88AE1606A31D;
+	Sun, 13 Dec 2026 20:25:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QgQt9hGv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 195131F00936;
-	Sun, 13 Dec 2026 17:39:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fyCAohrz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 771711F00936;
+	Sun, 13 Dec 2026 20:25:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797183561;
-	bh=Yho7YDFGIcsO4eMbB6nUHN/844PinyvA5WTyIjnNfDU=;
+	s=k20260515; t=1797193554;
+	bh=kIMvCC9nkrtakLMxu0AyjRW3mEKx1lo6HHdA79er8/4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QgQt9hGvuf1ogUiwsJGCRSq973knG53+v56lvKAfbQIZIdi9m7h4v0dJuqpk8pt9d
-	 HHFEWUjVvm1ZRazfOkZ7rKpcSeUEr24z+u8vZKxy4FeSbdQ1PbSF/r/12jM2XvCuGo
-	 3y5gdlSrz3t0OkSNUnvLOZRP1P7z14SkythUPM2nFhX1mrKToGluOI59QNKrK2/g6U
-	 0W18RE5hWuMOCwBgKJHPalCL1ZyIEaFwyOvsxVpdgPsEnGoy7JcjZtAakEXhQi0fyV
-	 9k7ml8NNzWRehaJelYmMv51NhtEMlGrZdUYJllHwPghlekNmADREOJgQ1gIQ/nPIzW
-	 JtIJDPYTcBPZg==
+	b=fyCAohrz9cW+vIjzaLHRn48N2T0eupm4NZHbGO43qgMyBJ7WVyHe1Wf1fAh0D7z89
+	 07Bc1Y4Ea8rfu3nx/jQJqSyFcFG3PR+wk3LkBV9MGxh9ixGM3MxQPlPWHaEYvXSznC
+	 bFFS8tCnKZS/8x3TNkZQHCftefMP404NBdboBl3NgiQ2SeTuDgqlJ8cG4phdt5C880
+	 JbavmVvBxduwOfDUoSmPXw7Q2sxIWxvclNAY227YpsGrPEyNKfOxkqjxtVnmFo4rvU
+	 DsAs1qb3ryAuJkbMMaNj8YrNGu2+plcwsdN3qj+dptMhBqZm0tNropvyCIdczLMJrp
+	 9KlGBLQNez1VA==
 From: Sasha Levin <sashal@kernel.org>
 To: Linus Walleij <linusw@kernel.org>
 Cc: Sasha Levin <sashal@kernel.org>,
@@ -62,11 +62,11 @@ Cc: Sasha Levin <sashal@kernel.org>,
 	linux-sunxi@lists.linux.dev,
 	linux-next@vger.kernel.org
 Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from the first one that has IRQs
-Date: Sun, 13 Dec 2026 12:39:17 -0500
-Message-ID: <20261213173918.1574091-1-sashal@kernel.org>
+Date: Sun, 13 Dec 2026 15:25:51 -0500
+Message-ID: <20261213202551.3974476-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
-References: <20261210182619.377618-1-pmazzini@gmail.com> <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
+In-Reply-To: <20261213173918.1574091-1-sashal@kernel.org>
+References: <20261210182619.377618-1-pmazzini@gmail.com> <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com> <20261213173918.1574091-1-sashal@kernel.org>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -79,43 +79,59 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 11, 2026 at 02:03:45PM +0100, Linus Walleij wrote:
-> This v5 version applied for fixes!
+On Sun, Dec 13, 2026 at 12:39:17PM -0500, Sasha Levin wrote:
+> 88af039582e5 ("Merge branch 'devel' into for-next") resolves the
+> conflict between this and 42d8300b7057 ("pinctrl: sunxi: allow a
+> per-controller IRQ register base") in sunxi_irq_base_reg() like this:
 
-88af039582e5 ("Merge branch 'devel' into for-next") resolves the
-conflict between this and 42d8300b7057 ("pinctrl: sunxi: allow a
-per-controller IRQ register base") in sunxi_irq_base_reg() like this:
+One more thing in that merge: allwinner,sun55i-a523-pinctrl.yaml still
+has the conflict markers in it. Under input-debounce:
 
-	return (pctl->desc->irq_reg_base ?: IRQ_REGS_OFFSET) +
-		IRQ_REGS_OFFSET + hw_bank * IRQ_MEM_SIZE;
+	    $ref: /schemas/types.yaml#/definitions/uint32-array
+	<<<<<<< HEAD
+	    minItems: 2
+	    maxItems: 10
+	=======
+	    minItems: 1
+	    maxItems: 11
+	>>>>>>> devel
 
-That adds IRQ_REGS_OFFSET twice, so on everything but the A733 layout
-the IRQ registers end up 0x200 too high. It should be:
+and in the a523/a733 block under allOf:
 
-	return (pctl->desc->irq_reg_base ?: IRQ_REGS_OFFSET) +
-	       hw_bank * IRQ_MEM_SIZE;
+	        interrupts:
+	<<<<<<< HEAD
+	          minItems: 10
+	          maxItems: 10
+	=======
+	          minItems: 11
+	          maxItems: 11
+	        input-debounce:
+	          minItems: 2
+	>>>>>>> devel
 
-R_PIO on the H3, H5 and A64 has a 0x400 mapping at 0x1f02c00, so there
-the write that masks the IRQs in the probe lands on the next page.
-sun8i-h3-orangepi-pc in qemu with earlycon:
+The file no longer parses, which is the dt_binding_check error in the
+kernel test robot report on for-next [1]. It is not a false positive.
 
-  sun8i-h3-pinctrl 1c20800.pinctrl: initialized sunXi PIO driver
-  Unable to handle kernel paging request at virtual address f09ae010 when write
-  PC is at sunxi_pinctrl_init_with_flags+0xba8/0xbe4
+The merge made "interrupts" at the top of the file 1 to 10, so I'd
+expect the same for input-debounce:
 
-With the second form it probes both controllers and gets as far as
-mounting root.
+	    minItems: 1
+	    maxItems: 10
 
-On real boards this is before the serial console is up. KernelCI has
-sun50i-a64-pine64-plus and sun50i-h5-libretech-all-h3-cc booting a tree
-that merges your for-next, and since Saturday both print nothing after
-"Starting kernel ...":
+and for the second one:
 
-https://files.kernelci.org/baseline-arm64-broonie-6b1de39d1849c4b872093cf9/log.txt.gz
-https://files.kernelci.org/baseline-arm64-broonie-6b1de3a61849c4b872093d00/log.txt.gz
+	        interrupts:
+	          minItems: 10
+	          maxItems: 10
+	        input-debounce:
+	          minItems: 2
 
-next-20261211 still has the older for-next, so linux-next gets this on
-Monday.
+With those two the file parses again and is the devel version plus the
+three 11 -> 10 changes from f66cf5452334 ("dt-bindings: pinctrl:
+sun55i-a523: one interrupt per implemented bank"). I don't have dtschema
+here, so I have not run dt_binding_check on it.
+
+[1] https://lore.kernel.org/all/20261213010400.SwAflD9U-lkp@intel.com/
 
 -- 
 Thanks,
