@@ -1,60 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797125506;
-	b=GVPyP9Qk1exNWnsaKBpG/TJXJmP1b/xzP5sjAbbKUX6EyVcje0lb+ZuxiNqNHcb4gQ4r
-	 92/dNL0befhgj7iMndrvbcVY5m3/PnXiBIbfkljlJGeVIDGFK8pv8K7yFPCOd/2Zy5z/C
-	 gHrzq3OXLRvLFWw5oQEkXVGncNpSXEK6W1hZ+yyEhJr46l88DWK9fHQEERI56SJa6F4vN
-	 +epSm5cs1r6gx4fcv+qYzcwtqvU0p/PhmQtQ2YxDMlbh3CO16aejz4RbkyQUgecekCDA1
-	 1x48bDofxKyhAw5U30G6nmMYubtpNe2zjlucI/JdZ8WHcQ2QJoF+R7zPKgs1G/KCWPQ==
+	t=1797125514;
+	b=OsatW8DkRYJZJdS+K/KIwEcPzX+uZyfBQ6FifyQ8vbnw0Ctn2ZL9e3RIIs6Ce6DhmUSr
+	 AsWH9CV1oDoGyOZ8gBv6AWBQzX9WWQlBmZmT5pOgOmK+8S0dP8VpN9QrWuWzg0x4qnsof
+	 U4+dM5eFjTru1N7h/Ub/IkYTvVIqV2KZC0CPJrDRixQW4do4/l5l64yd/mTCPek6vWoBx
+	 R9XhXlyFa5VFMILJhmCyqEbfuGbAcWsW2KtMmVsH3Zl/b9Up4lMuuHHvp8W+6kWUW9wX4
+	 jXA1r0g6LNm0Pdf2WwHWanZRTNk5XAyeGgVkJlfuaIQ4B4l33d3ibJAshT3mkqVFbvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797125506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797125514;
 	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=kACoiev3I5xDQcw9L0FSVASObVouHfg7AIY29z9Ne28=;
-	b=wis8Bnt0hCgFr+3HYlEoFYODpWIbwtlMHVf5CxK4vMn5DNiBp17miecOSKaVY6itu9II
-	 ouNKGGlfhIkQEl9QzaYUsW/HWrfusVFQaxizBpU+wXE249vWfn2AUEmS2RNbPe1NsmMDu
-	 7tJmEjWFWBe6nIps5oy7S8nNeD6pQaJQ6DX14+58UBvi3vt7XqD+6QYO5frMF5DqyIN47
-	 H7EpBMSHhUSIwJ7CPSkyfesZxEq1PIqF+IJr+0xSAB1lneBGJfkOdK8+dPAvnnbWnnAUs
-	 VajxyQOKxQIXLRVWX9j9NIO3Th4ygJWh+63+n7IHBQ63+86xToythrX8+pHL1m84yag==
+	bh=EXayeNrXm53XQ2gbWapTcd1UeoK26XOCg53Obx2dBdA=;
+	b=jg583gQNdnG1UMn7j2Bg67PgC78r1bPC9lQj1bh1mhi1PQXLbSt4Dhm+7hbaOcu+F1OM
+	 +1+9Vzea0/5BTfGch7tnskwLD1IlHIUREvxtDLpQHLPxliUAOoKrWp2fJNEOFwXp33A77
+	 ShmZFLpUINuiQ9ui58MgJLQM+QXpaG05eh254xvtrd3Tb6xuvvIvxbH2eGU7nUOHchrnR
+	 z5wj3+6lPq3b376lwqz3NG41g6TvSr2okrSOkcFMv9W7QkqCelngvdrheMVGEUx7DO650
+	 eor4pzhybbQBXuTRqOg88XiiB6v9Q7iuu4rGEDFD+0QdpKz4HOOE/5Ea5zEEgYuiowA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=2s799CGw;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=1PZepqH7;
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7B86606A33E
-	for <linux-sunxi@lists.linux.dev>; Sun, 13 Dec 2026 01:31:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7B86606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47372606A330
+	for <linux-sunxi@lists.linux.dev>; Sun, 13 Dec 2026 01:31:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47372606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=2s799CGw
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=1PZepqH7
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 2894A40374;
-	Sun, 13 Dec 2026 12:31:37 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 375F840A9B;
+	Sun, 13 Dec 2026 12:31:44 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1797125497;
+	t=1797125504;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=kACoiev3I5xDQcw9L0FSVASObVouHfg7AIY29z9Ne28=;
-	b=2s799CGwmIEVyq9mJ2aiFTk0LFZ/w9KC621XeAoKH6CoVDqUPdyszQ5Dfzv0pwokOGK7iT
-	9OZYPRa03HApibUDeplUlzxi/w1qArhgwP0n6P9WdClng5gWXN/ndc6W2VCI9AqNB9RNN2
-	eE4522IuHhf0+lNtK/V8hspoAtu+/KlFzF4RIzDuv1Dp0E6AXbkVyd7US9UiudfaIdus06
-	xu2YP2FpbcAThY10MW9s7JMZeNUsApMCiqlTIUvNPEHAm548ewMssO3ygBJnYVZv5C/D1h
-	RDoG8Ah96IRaFgYqLgG6GaL19eL5Igu/zaiMQz9Q690q2KQ73Oee2sisjozkeg==
-X-GPT-Reason: legitimate; this is a technical software patch notification
-	regarding Linux kernel device tree bindings; the mailbox
-	(alastair@d-silva.org) directly matches the From domain
-	(alastair@d-silva.org), indicating a personal or business-aligned
-	communication; the content is specific, technical, and lacks any
-	marketing, urgency, or phishing indicators; the URL domain (devicetree.org)
-	is relevant to the technical subject matter.
+	bh=EXayeNrXm53XQ2gbWapTcd1UeoK26XOCg53Obx2dBdA=;
+	b=1PZepqH7aTs87Cfl4im+11CVZW/gZhgfTHliLkIpEeRK37c+R2P/wirGaiYEf5UyWH42/X
+	gWVuCUJrxRR+k789Ur20Qs6q654UYdV4ae0g/xJDEf+JVyoBsyVdUueBGGpk2pfFR7iW+K
+	TWEjrH2QJ7Ctj9uTXkijZPlMR3RvJ6Ex7MFY8u50eHvswBMTg6rJJasSZc4AmDdYAlZpdU
+	ba+uqiLDQO/9HIBSk/jqVdJzjcP7uDJKrZiyHdThzV8MINMRhqRxhyBpRC/SzJeYSkRaCt
+	veEYRs21pK63D4tXU9pWP0A0q2lZsnzRwHTQI67lqiG9syP0voFbN83TMAHBtA==
+X-GPT-Reason: legitimate. This is a technical kernel patch submission
+	that perfectly aligns with the mailbox purpose (alastair@d-silva.org),
+	the sender's identity (alastair@d-silva.org) matches the From
+	and Reply-To domains, and the content is a standard "Signed-off-by" technical
+	commit with no marketing, urgency, or suspicious links.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -75,9 +73,9 @@ Cc: Maxime Ripard <mripard@kernel.org>,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v3 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and OHCI
-Date: Sun, 13 Dec 2026 12:31:20 +1100
-Message-ID: <20261213013127.3204917-2-alastair@d-silva.org>
+Subject: [PATCH v3 2/8] usb: ehci-platform: Add Allwinner A733 support
+Date: Sun, 13 Dec 2026 12:31:21 +1100
+Message-ID: <20261213013127.3204917-3-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261213013127.3204917-1-alastair@d-silva.org>
 References: <20261213013127.3204917-1-alastair@d-silva.org>
@@ -92,183 +90,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add dedicated schemas for the Allwinner A733 USB 2.0 EHCI and OHCI host
-controllers.
+The Allwinner A733 EHCI controllers require five clocks (USB subsystem
+AHB, companion OHCI AHB, EHCI AHB, companion OHCI 12 MHz, and MSI-Lite2
+MBUS DMA) and use the standalone allwinner,sun60i-a733-ehci compatible.
 
-The A733 EHCI controller requires five clocks (USB subsystem AHB,
-companion OHCI AHB, EHCI AHB, companion OHCI 12 MHz, and MSI-Lite2 MBUS
-DMA) and two resets. The OHCI controller requires four clocks and one
-reset.
+Increase EHCI_MAX_CLKS from 4 to 5 and match allwinner,sun60i-a733-ehci.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../usb/allwinner,sun60i-a733-ehci.yaml       | 77 +++++++++++++++++++
- .../usb/allwinner,sun60i-a733-ohci.yaml       | 72 +++++++++++++++++
- 2 files changed, 149 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
- create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
+ drivers/usb/host/ehci-platform.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
-new file mode 100644
-index 000000000000..44bae0bf1ccd
---- /dev/null
-+++ b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
-@@ -0,0 +1,77 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-ehci.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Allwinner A733 USB EHCI Controller
-+
-+maintainers:
-+  - Alastair D'Silva <alastair@d-silva.org>
-+  - Chen-Yu Tsai <wens@kernel.org>
-+  - Jernej Skrabec <jernej.skrabec@gmail.com>
-+  - Samuel Holland <samuel@sholland.org>
-+
-+allOf:
-+  - $ref: usb-hcd.yaml#
-+
-+properties:
-+  compatible:
-+    const: allwinner,sun60i-a733-ehci
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  clocks:
-+    items:
-+      - description: USB subsystem AHB bus clock
-+      - description: Companion OHCI AHB bus clock
-+      - description: EHCI AHB bus clock
-+      - description: Companion OHCI 12 MHz module clock
-+      - description: MSI-Lite2 MBUS DMA clock
-+
-+  resets:
-+    items:
-+      - description: Companion OHCI AHB bus reset
-+      - description: EHCI AHB bus reset
-+
-+  phys:
-+    maxItems: 1
-+
-+  phy-names:
-+    const: usb
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - clocks
-+  - resets
-+  - phys
-+  - phy-names
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
-+
-+    usb@4200000 {
-+        compatible = "allwinner,sun60i-a733-ehci";
-+        reg = <0x04200000 0x100>;
-+        interrupts = <GIC_SPI 159 IRQ_TYPE_LEVEL_HIGH 0>;
-+        clocks = <&ccu CLK_AHB_USB_SYS>,
-+                 <&ccu CLK_BUS_OHCI1>,
-+                 <&ccu CLK_BUS_EHCI1>,
-+                 <&ccu CLK_USB_OHCI1>,
-+                 <&ccu CLK_MBUS_MSI_LITE2>;
-+        resets = <&ccu RST_BUS_OHCI1>,
-+                 <&ccu RST_BUS_EHCI1>;
-+        phys = <&usbphy 1>;
-+        phy-names = "usb";
-+    };
-diff --git a/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
-new file mode 100644
-index 000000000000..72c82c89a3f9
---- /dev/null
-+++ b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
-@@ -0,0 +1,72 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-ohci.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Allwinner A733 USB OHCI Controller
-+
-+maintainers:
-+  - Alastair D'Silva <alastair@d-silva.org>
-+  - Chen-Yu Tsai <wens@kernel.org>
-+  - Jernej Skrabec <jernej.skrabec@gmail.com>
-+  - Samuel Holland <samuel@sholland.org>
-+
-+allOf:
-+  - $ref: usb-hcd.yaml#
-+
-+properties:
-+  compatible:
-+    const: allwinner,sun60i-a733-ohci
-+
-+  reg:
-+    maxItems: 1
-+
-+  interrupts:
-+    maxItems: 1
-+
-+  clocks:
-+    items:
-+      - description: USB subsystem AHB bus clock
-+      - description: OHCI AHB bus clock
-+      - description: OHCI 12 MHz module clock
-+      - description: MSI-Lite2 MBUS DMA clock
-+
-+  resets:
-+    maxItems: 1
-+
-+  phys:
-+    maxItems: 1
-+
-+  phy-names:
-+    const: usb
-+
-+required:
-+  - compatible
-+  - reg
-+  - interrupts
-+  - clocks
-+  - resets
-+  - phys
-+  - phy-names
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
-+
-+    usb@4200400 {
-+        compatible = "allwinner,sun60i-a733-ohci";
-+        reg = <0x04200400 0x100>;
-+        interrupts = <GIC_SPI 160 IRQ_TYPE_LEVEL_HIGH 0>;
-+        clocks = <&ccu CLK_AHB_USB_SYS>,
-+                 <&ccu CLK_BUS_OHCI1>,
-+                 <&ccu CLK_USB_OHCI1>,
-+                 <&ccu CLK_MBUS_MSI_LITE2>;
-+        resets = <&ccu RST_BUS_OHCI1>;
-+        phys = <&usbphy 1>;
-+        phy-names = "usb";
-+    };
+diff --git a/drivers/usb/host/ehci-platform.c b/drivers/usb/host/ehci-platform.c
+index b749de080a1a..ca26dac579ff 100644
+--- a/drivers/usb/host/ehci-platform.c
++++ b/drivers/usb/host/ehci-platform.c
+@@ -40,7 +40,7 @@
+ #include "ehci.h"
+ 
+ #define DRIVER_DESC "EHCI generic platform driver"
+-#define EHCI_MAX_CLKS 4
++#define EHCI_MAX_CLKS 5
+ #define hcd_to_ehci_priv(h) ((struct ehci_platform_priv *)hcd_to_ehci(h)->priv)
+ 
+ #define BCM_USB_FIFO_THRESHOLD	0x00800040
+@@ -509,6 +509,7 @@ static int __maybe_unused ehci_platform_resume(struct device *dev)
+ }
+ 
+ static const struct of_device_id vt8500_ehci_ids[] = {
++	{ .compatible = "allwinner,sun60i-a733-ehci", },
+ 	{ .compatible = "via,vt8500-ehci", },
+ 	{ .compatible = "wm,prizm-ehci", },
+ 	{ .compatible = "generic-ehci", },
 -- 
 2.53.0
 
