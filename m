@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797198268;
-	b=G4RLxBywtUB/YmgH1BpDyuemGAVohRQ+1UOBS8o0kTZqjwtj5tujdd2br5e59dnuBo1p
-	 fLUkgvpX+iGBxsghRM6lOqXjl/aPETIf9joJaBPFWFU0+m0bO2FE6Tmf5n/qy2Qm4VXC9
-	 rw4QAClzJqXds4PrlqZQahX4ucOU0f09TtmjF/VBj4VWyoFKlplID+6ckoJu2PeiMVm8G
-	 EtSNhPgmPXSbJkEo45fECWRvwsXe0j3rvROeZFFU7IdYxbTvtN/jbREvaND/avtwA9RpG
-	 +1xWJ5FSOIfOVaR669/BgQ8PW+OlbntIHEUs88WAYgReZGOa47SOGjYD7JyyNUMVJqw==
+	b=ZsPBMW51SMOxXAFkr+FdgsanSEKSoSdKBQgtLaNrWfyoasSkOGvE8CcIlq9th9bHM7OC
+	 EgkcGR1ZnGmw8IhJ6873KydzFMaRylFa5T3bLB8K2dhNHH/KLTgGVCAOyuNPhOPBKWyGO
+	 BSl25RJCSGEBH4jmETaPyZ8n1IADQu/iLZH26M8xnBPSJOqNBYW9yKQranIIDD92KwhLk
+	 beL3bd7BYyVzgjbuIrGyUml5FYy1LepmI40a0Eu7h1bS19QKMoE4LfT3fG2235PfapAn/
+	 EPbahPDlD6zlXaXdYs53nXTou6Fx382ZzBq3ZlHFIekRGytcG/eB+WWG1RrzbQZzseg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797198268;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oZhl8XY44DSYiVxQ2SnlPGTWoBanodLo6jGa/NNVs8M=;
-	b=xA6iU8vK/y6sZGg+ME11G+HZGMsE8wXYHWhXMpaPiXdCnPlLE2P8P3EHHpdRBPtrRDzo
-	 C+pbDjWAjhIk8gdS4FbG1bjXFxYdATUG13Q3mq47E0eJ7ClEUDPKWAX2WVQu7n4ONmPMI
-	 FQAXTOlKKPYSdv1IVARUR10F47+E6yAa0f4YraBTzaDTSOWJVmAFWaP4BtNJGtLboOPR8
-	 GMq7TJ9HO3j4/55q+Pkuzl2GuW+5EiNArZhtDy1qW2R5Yj58FFwiyWKITTly7tYIT8VPX
-	 B9FnmHxczjtuvK3UvOJxFR7TATg0fds2KJwFfmLBq43ltY+lpFEJXIrD35/Ka4fX1Hw==
+	bh=MYpv5TGgyOsFDeWiuTDaGaZOqEo0DUrH2L7jzN01wh0=;
+	b=nywlFsBFnXDeZcQzgH+w7mJHMYYJaMJYFx0+zxDSfBGQbIQYQ/HaKg3F0P73Q8xg4DCZ
+	 KCM7q85LN/8sdofxXgMbCwnbcJ3G9BngBI8tN5jqtUsB0NSDeV7fqh98rsDWVzN2RsMNn
+	 nDYXSjEKRNn2I97PtgJgCfIhjssAEklezfunaFXUXTRuSSMB/3MSFkOLqqtyV+ZREWYxr
+	 OlNmJYTGtJvI7pywhNg6vct9zii3lWVgr0/YpBtHgox8rQ+edzzxKWTd+VOWrdJHoWJ+e
+	 me2CC6Ya6MR+PYbfVYaOOc2mforRLZ0zo3Sz/S657W0GvxTUUZrwwZUsE0t1BlyXikA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HtFOrFP/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMHDB6fi;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D1D1606A33E;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1E3D606A680;
 	Sun, 13 Dec 2026 21:44:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtFOrFP/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nMHDB6fi
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797198268;
-	b=Wn/7+UPnT9GbJ8iAj7+J8LeY5tXMS1j4rLFjRiD9UKyfpoiGqYXEDxVLmYhNlFwFxQbQ
-	 bn4i4kzPE5LfLm6WohJ7R1Jxw9xogyBbZDeLu8T2NB2rPVLMqErSk0NAsyyouIc9WjRCq
-	 GmJz2IZvFMh6R9U7OEK/50Y4wcf60kfp7e3bjBJg98uqVN0vDZueSf1fE1p/neeg89Nh1
-	 ewm5VukW7ggTu7FEXqwWSrQ1aL7HfW/S+AhratWRsjwc6sQcabuZpv8m0lJCXIymQu7nI
-	 BEBmVhKEYOilPOcwiLap5GOrf72YeChphVjg5eaXb1GCBYNO6QFhfIRCjO302/MoTEA==
+	b=oyTWEScJLmk4PTruTm0JEziZVDiGPcS9YcVoc1ZuXTUym8YS2WRQC4W9spLy88N527S7
+	 v3sACPeQfTyrFbIy2ATExRbBe62NlUJ4ZHe2xsQyEOCChbMWF2Sga08yT9SxX7ymGWIdD
+	 6o47xl3kZ93YmktMLyF5hMtdmS9uScEzQCVr2UicEz3gfeJ5FOE9HKvY8lS/J62JJ8DzB
+	 WbuQs05JwzmQiFGuHEf0JhcYkTU6TRs1MKRI/rvMh8bTrEKAb4PBY633pXrY+KQdYUjBX
+	 thOqzvtUUSJb1TbyjKW+E3s8JHBxhRU7XWRMdTtQuuLKLBgAAFl4T8mfhnX6zJfFwog==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797198268;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=oZhl8XY44DSYiVxQ2SnlPGTWoBanodLo6jGa/NNVs8M=;
-	b=JgjEGCKktrI/HPKNqZLSRQDhbt4380hicIwK05+ME0CIvpJoRD7WrUDl4YuHw5tkKWKF
-	 QzRSOWP6Ey5409QA+fYe85+RqVAM8kbB2NvEDNoa99Q9UZWMEiIt60pAp1Gvvxg6ONlaH
-	 iZgYfL/h+ViEWTOdR6ZUB8z4QQrJHGAikTvhKLlj/wGoGf8Q3wcXN1fwYzl1SMUKZeBv5
-	 iKGBGzu8JONqHfxD8JcYmIrw46VYALuSUQ3Tb8DNSXC/NVPNlc8STb/4stTfgGypsO0fL
-	 WVSvXCfWvmrce6cD+F54xvPjtPq5CRsMpsx5coGjfjDb/oyMzyCoPD8+5/Gliql+DYw==
+	bh=MYpv5TGgyOsFDeWiuTDaGaZOqEo0DUrH2L7jzN01wh0=;
+	b=WM/Jv912IJfFJgflb8PjNdqHF/oN0DAO84gDwPvpD2oIpiQ7mP+v8j/DFnCaa0l2Vs3v
+	 jqAcoLommyK4uQtYmCQTRpd6j4gbAIerz5GQ3fTanKPb79F6UJeGD6bbaBUPOUKFVTX/c
+	 M0y+yWIt8fmeqFqoO1iUaMI4/sAW3+wGSTkLKjG5HO74a0yN8ObgDMjn8cUaY5xMqQlJU
+	 YjQQ1jQ6cvND/Ap/emNEaI3PvU+FPAKwCVzc5P2szk9w/2TF/XfNc5T7wN3quNqBX1a2K
+	 4BXoHa/lQ6xqJElEGWR9Z64SzE5phJBc0bS1jlzv4ijT+MT3+GlJS4o1gGqmGLGbS2g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9E2031F01569;
+	by smtp.kernel.org (Postfix) with ESMTPS id CB85D1F01570;
 	Sun, 13 Dec 2026 21:44:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797198268;
-	bh=oZhl8XY44DSYiVxQ2SnlPGTWoBanodLo6jGa/NNVs8M=;
+	bh=MYpv5TGgyOsFDeWiuTDaGaZOqEo0DUrH2L7jzN01wh0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HtFOrFP/g06YowgOzBJubqrQtNeQXlJHlkRVCBDjMQkMSf52QD+O1gug/QmkNHGSJ
-	 D4Cke2cRx2eaDnSInEoL//oblCrLuemy4PEPdCdWJOkBP+/PM2Dw6noLnBQWzd87vR
-	 36IW1LBxMbgYFQY4Nsn+8eP6qvZETRBQSMP5Ljhp+4ZYixTkufJeJmYo5wzj5HaAo7
-	 6jcGoPJJUCg/gcLloQJ1pNXh22nLnVAaXghwFr4xUwO9vGwuy9chY8HvP6UHp/E+aU
-	 vC7XcOEChSl5DgPET/ZAbWnMCLHeb1qtDjlJrERZKLZMmkbGLtWP8YrZQMzefuw+Pc
-	 ynSRLpvQ7YWiA==
+	b=nMHDB6fiFPbz4TS6ORuOHirul3erpA01tJhDkX4Nxya6OUARH2mFRSs2fZ8jA/FMJ
+	 HN3qw1yjovfNr4J9BDCfNgRx5ILS8WAiD5oOGLOCdde5r2v/vjJSZ5CdTt/FEUiB/S
+	 UmPu5JHbYZoGliGVPSqjGFULj6S6QWPJwItJ0KIPJ0iRa0aqXZv/TJ3lMWXlo++hgu
+	 EPlJpYezn+B0qMZLSD5o+yTo31FlFhx3R22RU0t5Loe8BcMrm3xhW11g7d+cWdjPg0
+	 Ajc5D/sS6ifSmLSA6dFpyvY42uzQtQjCc9ICbe+aEeNaVaw2yz6aMYDP6mJEi41Ah5
+	 Z3g7p46wbhmrQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2746F536F6;
+	by lkml.kernel.org (Postfix) with ESMTP id 560B953700;
 	Sun, 13 Dec 2026 21:44:27 +0000 (UTC)
 From: Rajan Yadav via B4 Relay <devnull+rajanyadav0307.gmail.com@kernel.org>
-Date: Sun, 13 Dec 2026 15:44:26 -0600
-Subject: [PATCH v4 1/4] dt-bindings: vendor-prefixes: Add KickPi
+Date: Sun, 13 Dec 2026 15:44:27 -0600
+Subject: [PATCH v4 2/4] dt-bindings: arm: sunxi: Add KickPi K5C
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261213-k5c-dt-v1-v4-1-9405dbdd8940@gmail.com>
+Message-Id: <20261213-k5c-dt-v1-v4-2-9405dbdd8940@gmail.com>
 References: <20261213-k5c-dt-v1-v4-0-9405dbdd8940@gmail.com>
 In-Reply-To: <20261213-k5c-dt-v1-v4-0-9405dbdd8940@gmail.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -96,11 +96,11 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
  Paul Kocialkowski <paulk@sys-base.io>, 
  Rajan Yadav <rajanyadav0307@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797198265; l=1366;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797198265; l=1256;
  i=rajanyadav0307@gmail.com; s=20261103; h=from:subject:message-id;
- bh=CCvlFMWtK4eB9/beyRJrMWd3DGFPFfUh1eDaYoyRres=;
- b=aavVVR8uu2Ty+Kb1XxbUrPseQ0Mht6FQm6XEJH3AH1cTHadRWXS3PZaqHUKEhHkN28w5whY2T
- 7jYWv5Pr8ygAPfhfwrrhKbCfkFrdAbr3KoTYHBLyL7JW+6dTCjmIJny
+ bh=8+i000xKkmdHuhoV6powKHt85MIZMKnSCljp1kPyoWg=;
+ b=FaDJy0PWjWKKfkb77u/emWQfcAA6r4RIvNHLWw4+4V6VXU6DR2zPnkt1l4UyCI0vV6am753Op
+ +NdLS8GTK7QCpykLmpvxvMkVqK0/B1rL3LxR9vapWQb4mHhwNOj23d/
 X-Developer-Key: i=rajanyadav0307@gmail.com; a=ed25519;
  pk=4ZPeiP5qrv2b44q/Obxi2koUS70Q6npbttJnpUoTlgg=
 X-Endpoint-Received: by B4 Relay for rajanyadav0307@gmail.com/20261103 with
@@ -111,42 +111,41 @@ Content-Transfer-Encoding: 7bit
 
 From: Rajan Yadav <rajanyadav0307@gmail.com>
 
-KickPi K5C with Allwinner A133 SoC is made by
-Shenzhen Kickpi Digital Technology Co., Ltd.
-Add a vendor prefix for them.
+KickPi K5C is a Single Board Computer with Allwinner A133 SoC.
+Add its compatible.
 
-Link: https://www.kickpi.com/
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
 ---
 Changes in v2:
 - rebased on next-20261127
 - moved AI note from commit message below "---" line
-- the trademark sentence dropped
-- the subject shortened
 
-Anthropic's Claude Code (Opus 5.5) added the 2 YAML lines in v1.
+Anthropic's Claude Code (Opus 5.5) added the 5 YAML lines in v1.
 For v2 it rebased the patch onto next-20261127 and ran checkpatch,
 dt_binding_check and dtbs_check.
 I reviewed the code line by line, ensuring correctness and purpose
 of change.
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ Documentation/devicetree/bindings/arm/sunxi.yaml | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 5471a06f93f1..a67f9c1c8967 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -919,6 +919,8 @@ patternProperties:
-     description: Keymile GmbH
-   "^khadas,.*":
-     description: Khadas
-+  "^kickpi,.*":
-+    description: Shenzhen Kickpi Digital Technology Co., Ltd.
-   "^kiebackpeter,.*":
-     description: Kieback & Peter GmbH
-   "^kinetic,.*":
+diff --git a/Documentation/devicetree/bindings/arm/sunxi.yaml b/Documentation/devicetree/bindings/arm/sunxi.yaml
+index 28437c47ac01..01a21df69b6e 100644
+--- a/Documentation/devicetree/bindings/arm/sunxi.yaml
++++ b/Documentation/devicetree/bindings/arm/sunxi.yaml
+@@ -405,6 +405,11 @@ properties:
+           - const: jesurun,q5
+           - const: allwinner,sun4i-a10
+ 
++      - description: KickPi K5C
++        items:
++          - const: kickpi,k5c
++          - const: allwinner,sun50i-a133
++
+       - description: Lamobo R1
+         items:
+           - const: lamobo,lamobo-r1
 
 -- 
 2.34.1
