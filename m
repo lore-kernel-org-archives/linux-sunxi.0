@@ -1,86 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797125562;
-	b=DaF+MmLHRs8qiojnESC93mtzwzzwYJdVNZm9Xve06u+yTkfh52hAsi9iP8CN9bMpC70D
-	 psNIlAON+Un0iMo3gKY0nSXav+gsLPi5naVMFAwvH+PfJSDmKLYBO/1Y+UyjTDJMIp4nF
-	 kRn7lzeGy64xegdce+pWvgnC/Xlvx0pomgzYxi9/x6tyqCWQYUOiH5cE4a1ujDCCKwNmC
-	 annI1RSidLMpJWO8sw2uPRrhuEDsb4lQHM5Lbx6URyIEIwu2FY3YQc5mxfxirojQ9xcCe
-	 /+N5idZGLUu5T+GDqKadkCEXzcyoyxn7WpDvpx6uAHjJAAjSsuYTqu3JjvjTtBZFUnw==
+	t=1797126332;
+	b=d25TBZ4aGp/VGO+Ghmui1ge3tpW9FgQdhmRnUz6QH9VNDMCnQJGyd9OwJkdIsAUEjPc5
+	 q5UraXs4s48ysNRFhR9kUEiyplygaMWM+TtRmLsZuwgVlR6AQULYdVpjP/JgyY8G4yfup
+	 mK6PCFn0eriTT0gpzQe2kpjvgECzn+X7FEvq0ZpFvNvN9dGB4XEXfZJquM1S577tNmvFZ
+	 3DnzCFxZcHfxGjJshLIevdQV/tNYAJ0Qp/oMagngovSk7yUc9n+kEZFyKUpAl8Wy40f7Z
+	 BVkLQJDny5DzpwqqRUSllIDCZUnhfUck9bvTrcSGPsyXHHCEe2MveL31qgpC4JY+t4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797125562;
-	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8BxcIYB8383ylJ5BeUHyf3nN97IhWrLVqtkWKWoNArw=;
-	b=4Lvki5IUQSjNYZRy2U6b1fNGk/5iMnBknpbf76GiZHCoGGAj1UknTxKVgvch/f68vNVB
-	 vDBUMGsDqosTM3k4L0zsjHXwuHDiz4YMM6MGgl73CslxeVll4sukT7DtbUacowF4AF4dS
-	 Q9858JzatVdKd7XR5XL948Ql+LfiAMHwCkh66T0z7DjOkS3M01X34WjJu8yjl0jjpfGsW
-	 0mAD5A3XldLReX8NP05haOAC9lzwksK6TAR7aFNC9PEwdGrOSaqYuwJ90vON/codAL+s1
-	 g57OTfQK0Jgru/C1bI/E9AAk1QiFpUp+t0kRvNUdj30VnoGXEugpa7Ubif+mcP9f7tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797126332;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=ZeYMXRDLfK7Qhl5vxa0XmSTLdbfbEZicMZ/s4ugu4cA=;
+	b=eF+ycWMrZQEea2TWpff6AhM8ltI0hN3oNaPZbEEnzmZwDp51m3s2L+LM19BD+fQ2lzMc
+	 1ZdvpmmZZyhHF7EHicrfbiNXDu1Rd3559/RWQxj8jAEA3vS80lMoSO8X8rDLjG8qFUFKl
+	 NkMMmyq5nj8hHRlxMj2K18qIdqydjuekTaRMiK/6hMqHuF4rza8b6WED3PZjL6JujcNUx
+	 UkutTQSjuxH9/oEWjq+CIHn1hp0A456o+vDmhJvzlimM1Sfmh5evKXO0AE6AytspJYg95
+	 xa9IsVKV5XXrASNYiRoKtrQLhWGKgSUAJWDCZdAeZTVzELSrIlkC1kyNrC1ombKgB/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=k1ed4gsq;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jjAodWGD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA7A7606A31A
-	for <linux-sunxi@lists.linux.dev>; Sun, 13 Dec 2026 01:32:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA7A7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05014606A31A;
+	Sun, 13 Dec 2026 01:45:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=k1ed4gsq
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id D10544036F;
-	Sun, 13 Dec 2026 12:32:33 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1797125553;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8BxcIYB8383ylJ5BeUHyf3nN97IhWrLVqtkWKWoNArw=;
-	b=k1ed4gsqM8WdLdc/DrgTEBKpKCexW4yo4sbzWWCWDUrvmjPBnwiuRabDwYbCt3jfulhQC1
-	x1wZZ/QGWnuM5j+Uxi0rGgserPHG8fUrPcYt5nhfqtmtC2jRC+HmD6Odhwjso8JYuCYSY4
-	N20xCHuuXYQYqrVXBoRHZ8HhP8L7zbBgbc35apw5Pn7JQXeHZ89UvG2hZjvxjFqw5GWP1s
-	CtphRLKXTbj8qI6vJAjqveD/X4i5+YkU3ZMe8UvJ2Kerrt89dK84K3OUQR/ENCCXPkzoM7
-	fnsgioyYuayfNwXzoR5fDt2dgWLX048mnQUHO2rjzrieNvIzbTgIfDi7VyL5kw==
-X-GPT-Reason: legitimate; the email is a technical software patch
-	notification that aligns perfectly with the personal mailbox
-	(alastair@d-silva.org) and the sender's identity (alastair@d-silva.org);
-	there are no marketing elements, urgency tactics, or suspicious
-	links; the content is a specific, technical description of a device
-	tree (dts) modification for an Allwinner sun60i-a733-cubie-a7z
-	board.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Maxime Ripard <mripard@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v3 8/8] arm64: dts: allwinner: sun60i-a733-cubie-a7z: Enable USB 2.0 host
-Date: Sun, 13 Dec 2026 12:31:27 +1100
-Message-ID: <20261213013127.3204917-9-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261213013127.3204917-1-alastair@d-silva.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jjAodWGD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AC7F1F00936;
+	Sun, 13 Dec 2026 01:45:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797126331;
+	bh=ZeYMXRDLfK7Qhl5vxa0XmSTLdbfbEZicMZ/s4ugu4cA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jjAodWGDS0UWZvkd9fbNoN4rijQWWOzEly2ojA671bD8TMo6ONE3yh1ZQkR5lV9vQ
+	 8MCjyTXBrIc65wHSDiQnfp8ZwxMqOeHp4DUHN63e2paeR4KzcEO+c2HHhBehPZb1OM
+	 9DBlpONuq6pZy+1y7aYxY3NcbQdOJDRDKBHY/JQ+uoavMoHVPuo3AbP3jS6f0X3Ss4
+	 uaH98vc/26UsDYULNtBVkPIB3L+PzdSh0cs7rcuNMinde9V4geyCz7HeNo2jzB/MKC
+	 93auMTpsZboJb3mIvf28wT80xFv/K+0BEG8dt083KnYhAJudL4KvqHUeuxI8SyJN0S
+	 6FABnvHDQzM4g==
+Message-ID: <sashiko-outbox-266182@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and
+ OHCI
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QWxhc3RhaXIgRCdTaWx2YQ==?= <alastair@d-silva.org>
+Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-usb@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261213013127.3204917-2-alastair@d-silva.org>
 References: <20261213013127.3204917-1-alastair@d-silva.org>
+ <20261213013127.3204917-2-alastair@d-silva.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -90,50 +61,58 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 13 Dec 2026 01:45:31 +0000
 
-Enable usbphy, ehci1, and ohci1 for the onboard USB Wi-Fi/BT bus on the
-Radxa Cubie A7Z.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: usb: interrupts listed before clocks in A733
+  EHCI/OHCI schemas
+--
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- .../boot/dts/allwinner/sun60i-a733-cubie-a7z.dts     | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+commit 6a51ed87da465d2cc98f27c004f4a410fba60ca9
+Author: Alastair D'Silva <alastair@d-silva.org>
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-index 7db69cb83ddc..eba5d0d49631 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-@@ -99,6 +99,10 @@ &cpu7 {
- 	cpu-supply = <&reg_dcdc3>;
- };
- 
-+&ehci1 {
-+	status = "okay";
-+};
-+
- &hosc {
- 	clock-frequency = <26000000>;
- };
-@@ -114,6 +118,10 @@ &mmc0 {
- 	status = "okay";
- };
- 
-+&ohci1 {
-+	status = "okay";
-+};
-+
- &pio {
- 	/* VCC-IO */
- 	vcc-pb-supply = <&reg_swout2>;
-@@ -338,3 +346,7 @@ &uart0 {
- 	pinctrl-0 = <&uart0_pb_pins>;
- 	status = "okay";
- };
-+
-+&usbphy {
-+	status = "okay";
-+};
--- 
-2.53.0
+dt-bindings: usb: Add Allwinner A733 EHCI and OHCI
 
+This commit adds Device Tree binding schemas for the Allwinner A733 USB 2.0
+EHCI and OHCI host controllers.
+
+> diff --git a/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-=
+ehci.yaml b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehc=
+i.yaml
+> new file mode 100644
+> index 0000000000000..44bae0bf1ccd7
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.ya=
+ml
+> @@ -0,0 +1,77 @@
+
+[ ... ]
+
+> +properties:
+> +  compatible:
+> +    const: allwinner,sun60i-a733-ehci
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    items:
+> +      - description: USB subsystem AHB bus clock
+> +      - description: Companion OHCI AHB bus clock
+> +      - description: EHCI AHB bus clock
+> +      - description: Companion OHCI 12 MHz module clock
+> +      - description: MSI-Lite2 MBUS DMA clock
+
+[Severity: Low]
+Should clocks be listed before interrupts here to follow the canonical DT
+binding property order (compatible, reg, clocks, interrupts)?  The same
+ordering appears in required and the example node in this schema, as well
+as in allwinner,sun60i-a733-ohci.yaml.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213013127.3204=
+917-1-alastair@d-silva.org?part=3D1
