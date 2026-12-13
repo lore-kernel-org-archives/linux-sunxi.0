@@ -1,55 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797160912;
-	b=Ld9br0f2fEfP5fKkFGShw3n9aUJMkVnP0JObrFK6ZTmPZmJTN3ysjoXcYRtmcCwh3m5c
-	 r4cDMPPFVHnbh7gwb6oDHDiKNcKDbV4O8Taq3FVCrYM60R2XsWyACNFI/+0Gi5NXRcRFz
-	 yzplHDV9ZOhqFrWsYvEh+uSGnHwWUQpCqu9N5C40ZW1oQwS6qyOWrETHRHuPCRphyl9wo
-	 YFZ5JXXtyikhTmneB1VkxMFNi7v1bK4JPcBbFYmx5WSfCQqdyMQNfpNApCyPPpe+cISjz
-	 x/XrzSSKfQMyxgsHT1A0EpjP12RN4mFzPxbbvfiTbh7E8TAqrPwSIgNToH6Vk9InQuA==
+	t=1797177769;
+	b=DhXiTBCnHkHqm2vsQOsB0g33GpRhuh5V3OYKhOm9XTx5ykktWIizoQqqZqyI05L0DJe2
+	 WRV/vnq++T9hqX3Vdc6ukT0WQ73ZOFlMsEbukHf8l7D+W/tbE/n9KVyWIPl6sx0lAb8MM
+	 O/lU5o0MSDYBjA1EnfcSLBjh7+2jZapnvWTnTLu2h371gxXzc2Wj7K65e2Ccx6rlq4TZL
+	 O1+yf3eiInHe8DEhnavZvdOwI+QoNFNHeUdC3cFPHIQLiYrIAwd9T+/6ZPQ369OaA2GTs
+	 HZIx7i5Ee+t6IjhiUhH8WbdM7hfn1HEkHZg+/WEAYzbVu+oRkdszAhkFmx2dCq/GVAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797160912;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=diH08UdsH/tKoGNE7ru3lef1i3ExiAJTcJUMYNoxSCI=;
-	b=pIoevR4fb2fKwUwEWMtQqpzwOEzxwHGPM/gvtctBcwBFugv/rHb/jKK5JjiWuWfy+GnD
-	 itjmkx5w3lpM6ISl6LSXMxRglUXtlq6vhXHGNEKM8L//xw3Hft+qFpr+Z2H2D0oJQMMFN
-	 WSuS8xemw7pPAB02AvEY8/IAbxcEdJRudbLeGvwQ12QRrkrihY1Xn2HdSuwIj2duhoo8p
-	 Ijanaosz6QkspUy98c3SbIqc3Iw4uKcCOtMNZ1O9J/L213FFyji0vF8Z/sATxljt6F9Ya
-	 db01gB1wPo86VEPigECCpL8ECdcu7Ei6EetFGgzKxwLcKV8Mg8UHkSrc85bVNtrvHXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177769;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=gfATR3MqLu7ZXh8bt3WYd1lAQ2v2uHard7lDZiToz/4=;
+	b=x1xJPdcYQwwNThCVfY4q8CRrI3r+i/t+IE0pFbR61nFWl6M3fddNjwWOvfBNkRvqeGdP
+	 IUDClYKV4lLwamr+dBK5qhCQF/be0AJT1SJDGhpxIwypatVgmp/PzpzMRKNb/YJtPBUl0
+	 cGYgcQbaoeFuw98YLYYS7RG0FG8b601XpoNZEPfYpmqGVyrNDDa91OXTybyIPvblpMqie
+	 jjiiiS0WkZn9w4R1H8FpYY12tEifkO17P/vCbCyly2AQZkGOA2f9IKJbWk2D/+ZRoVeZU
+	 VYTneJHtvSRTYeqNGyQUvblzhUUNyyymM/AITIOtn2KZ/AmCUKGHP/N/RQM54+LE1Zg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/ZkL5Gd";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hr2bifXC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76ED1606A329
-	for <linux-sunxi@lists.linux.dev>; Sun, 13 Dec 2026 11:21:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 050FD606A327;
+	Sun, 13 Dec 2026 16:02:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/ZkL5Gd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CA3C1F0156A
-	for <linux-sunxi@lists.linux.dev>; Sun, 13 Dec 2026 11:21:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hr2bifXC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 827511F01562;
+	Sun, 13 Dec 2026 16:02:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797160912;
-	bh=diH08UdsH/tKoGNE7ru3lef1i3ExiAJTcJUMYNoxSCI=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=i/ZkL5GdYUYKscbPX/YFhXtFTmZiu/yKuIv/3aEtHhfHwX+57U6I2jh9SXVlxD6Mn
-	 yvHoqHny2ZsSSsGVVjHl+FdnUWY4jIg7Yvj44lLyoGihntbrUA9WzgBFiNdD5OTUpJ
-	 1gvWiokqsXEbF17QKb1HVPlJnda1bKfIvxR0797SOFJ9DiXwowfnbw+6ETFHoLBNg1
-	 cSwjsqGCKvN8pvnHvFdExzaUIeWd4UtCeXcnpGmyDv+ZVyH79iCsUbHpgbvPKOxURL
-	 CDGP6UmCM2ZKKv8KpgP87w1RG6FjvYAYz/l1fKUg2ADN4U94uLgQVeoTf8Pw2sd5Yc
-	 SkxOChHj7IuVw==
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b008db1662so21302571fa.1
-        for <linux-sunxi@lists.linux.dev>; Sun, 13 Dec 2026 03:21:52 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGO1fr/HswXIiN4QkmhCIJHPRl8PUQRRbDinw5aHhc8N9egQ7A0Ba28HINV8EmAdEJZz9Wt/Q3pjZbX2A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGeYUjtsphO97mb4f9N/1Cw6NPlgHFl+/wRJxBpA2aD2CJWtd7q
-	rVhKuaIgEysnVPU4i+cHouA5M98nOs1r2AGRCIfN/cBVBpo2Yi2NYdPlqqMh+bmoZ0ZFjytl9p7
-	oKhPmzPQL82s3ViilTVSnxIhwCpWJhtE=
-X-Received: by 2002:a05:651c:1549:b0:3ae:2975:a195 with SMTP id
- 38308e7fff4ca-3b417f8f194mr9737611fa.23.1797160910244; Sun, 13 Dec 2026
- 03:21:50 -0800 (PST)
+	s=k20260515; t=1797177768;
+	bh=gfATR3MqLu7ZXh8bt3WYd1lAQ2v2uHard7lDZiToz/4=;
+	h=From:To:Cc:Subject:Date;
+	b=hr2bifXCyLIlHqcvmBi8/1G+zKu6b2/f+1lL4T5vgDvfguWAibj8POduMj68FgxaO
+	 k3hazK/U04mNSXks5yrVtzM15i33pIxCKi1mJ7A12O/xLzgvH1xcJ7q9Zi3Vg9bNGc
+	 1/IXICmg9lIps9lv/9YbxJA2Sjsbufi5Jobv0tCti5uOfeweYPrH6cchPM2A0eszTX
+	 wxHyr08fG51K5Ow8XoolHy/7D9ppzlNnF5pp64f620ZhJLA0aPo5bK5LRVoiPvPULy
+	 kCCc+uONzM9EQ/ysJ7fsgj2H32at3TEeDPQS3C2aWKPlQRzCUyHqQHkEdAwYhG5xs8
+	 cnvg2VjeRMbYA==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-riscv@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	Anup Patel <anup@brainfault.org>,
+	Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>,
+	Beleswar Padhi <b-padhi@ti.com>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Huang Yiwei <quic_hyiwei@quicinc.com>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Kumar Gutta <vnkgutta@codeaurora.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Nishanth Menon <nm@ti.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Raghavendra Rao Ananta <rananta@codeaurora.org>,
+	Rahul Pathak <rahul@summations.net>,
+	Rob Rice <rob.rice@broadcom.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Thierry Reding <treding@nvidia.com>
+Subject: [PATCH v3 0/9] mailbox: Fix locking, lifetime, refcount, and bounds bugs
+Date: Sun, 13 Dec 2026 16:01:10 +0000
+Message-ID: <20261213160241.3094679-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,95 +82,86 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261112-a733-clk-v7-0-db7c5451ffa2@pigmoral.tech>
- <20261112-a733-clk-v7-7-db7c5451ffa2@pigmoral.tech> <20261125115320.3692954-1-alastair@d-silva.org>
- <awroPiqKWB6Wl7yE@makrotopia.org>
-In-Reply-To: <awroPiqKWB6Wl7yE@makrotopia.org>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Sun, 13 Dec 2026 19:21:34 +0800
-X-Gmail-Original-Message-ID: <CAGb2v64W76T0EiHYe8Gr1geJUF7qVb--f2c+66pukPLoWHeiWg@mail.gmail.com>
-X-Gm-Features: Aa3M54r69IF2vEpJQzsSt_v_SaZP66_hPbTbQ_vnRVBX55TobvEawdOnXZYn_rY
-Message-ID: <CAGb2v64W76T0EiHYe8Gr1geJUF7qVb--f2c+66pukPLoWHeiWg@mail.gmail.com>
-Subject: Re: [PATCH v7 7/8] clk: sunxi-ng: a733: Add bus clock gates
-To: Daniel Golle <daniel@makrotopia.org>
-Cc: "Alastair D'Silva" <alastair@d-silva.org>, Junhui Liu <junhui.liu@pigmoral.tech>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Richard Cochran <richardcochran@gmail.com>, linux-clk@vger.kernel.org, 
-	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Andre Przywara <andre.przywara@arm.com>, 
-	netdev@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-riscv@lists.infradead.org, Jerome Brunet <jbrunet@baylibre.com>, 
-	Enzo Adriano <enzo.adriano.code@gmail.com>, Norman Herms <dockseed@proton.me>, 
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Sat, Nov 28, 2026 at 10:42=E2=80=AFPM Daniel Golle <daniel@makrotopia.or=
-g> wrote:
->
-> Hi Alastair,
->
-> On Wed, Nov 25, 2026 at 10:53:20PM +1100, Alastair D'Silva wrote:
-> > While bringing up GMAC0 on the OrangePi 4 Pro with this v7 CCU series,
-> > link-up and DMA broke as soon as clk_disable_unused() ran.
-> >
-> > ahb-msi-lite0 (0x5c0, BIT(16)) and mbus-msi-lite0 (0x5e0, BIT(29)) gate
-> > the shared MSI-Lite0 bus fabric used by GMAC0 and other masters, wherea=
-s
-> > bus-msi-lite0 is only its register configuration clock. Referencing
-> > ahb-msi-lite0 and mbus-msi-lite0 only in gmac0 does not model the
-> > shared fabric, and gating them off breaks GMAC0 DMA.
-> >
-> > Could you please mark ahb_msi_lite0_clk and mbus_msi_lite0_clk with
-> > CLK_IS_CRITICAL, matching ahb_store_clk and mbus_store_clk in this
-> > driver?
->
-> I see the same on the Orange Pi 4 Pro, but I would rather not make
-> these two gates critical.
->
-> A gate in front of a shared fabric is still a gate that each master
-> behind it depends on, and the clock framework already handles sharing:
-> every master that needs the fabric lists the gates, and they stay
-> enabled as long as one of them is in use. The A733 USB hosts are in the
-> same position with mbus-msi-lite2, which both EHCI/OHCI pairs and the
-> DWC3 controller need, and listing it in those nodes is enough there.
->
-> Which masters other than GMAC0 sit behind MSI-Lite0 is not documented.
-> The vendor CCU marks both gates CLK_IGNORE_UNUSED, and no node in the
-> vendor device tree names them, so the BSP does not tell us either.
-> CLK_IS_CRITICAL would keep the fabric clocked on every A733 system,
-> including those without Ethernet, and the next master that turns out
-> to need it would work by accident, with nothing in its node saying so.
+These issues were reported by Sashiko.
 
-As Norman mentioned, the user manual does have a diagram showing how
-things are organized.
+This series addresses nine Critical and High severity reports across
+mailbox drivers, rebased onto linux-next.  The fixes cover OF node
+refcount cleanup and devm IRQ domain lifetime in qcom-ipcc, unsigned
+channel indexing and queue error propagation in ti-msgmgr, shared-memory
+bounds validation in riscv-sbi-mpxy, controller unregister ordering in
+bcm-pdc, devm clock/controller lifecycle and shutdown IRQ synchronisation
+in sun6i-msgbox, and pre-registration channel initialisation in
+arm_mhu_db.
 
-For the AHB clocks, it would make sense to change the parents of the
-individual peripheral bus gates to match the diagram.
+v2 => v3:
+ - Rebase onto latest linux-next
+ - sun6i-msgbox (patch 6): switch to devm_clk_get_enabled() and
+   devm_mbox_controller_register() and drop sun6i_msgbox_remove() per
+   Chen-Yu Tsai; drop v1 Reviewed-by following rework
+ - sun6i-msgbox (patch 7): add a comment above the LOCAL_IRQ_EN_REG
+   readback explaining the posted MMIO write flush before
+   synchronize_irq() per Paul Kocialkowski
 
-For the MBUS clocks, if the peripheral doesn't have an individual mbus
-gate, we might have to model the MSI-LITEx block as a clock (power)
-domain provider, or as an interconnect? But then we'd also need the NSI.
+v1 => v2:
+ - Rebase onto latest linux-next
+ - Fold Reviewed-by tags
+ - sun6i-msgbox: flush posted MMIO write before synchronize_irq()
+ - bcm-pdc, qcom-ipcc, ti-msgmgr: minor clean-ups from v1 review
 
+Cc: Albert Ou <aou@eecs.berkeley.edu>
+Cc: Alexandre Ghiti <alex@ghiti.fr>
+Cc: Anup Patel <anup@brainfault.org>
+Cc: Anup Vishwakarma <anup.vishwakarma@oss.qualcomm.com>
+Cc: Beleswar Padhi <b-padhi@ti.com>
+Cc: Bjorn Andersson <andersson@kernel.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>
+Cc: Huang Yiwei <quic_hyiwei@quicinc.com>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Jernej Skrabec <jernej.skrabec@gmail.com>
+Cc: Kees Cook <kees+treewide@kernel.org>
+Cc: Kumar Gutta <vnkgutta@codeaurora.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-riscv@lists.infradead.org
+Cc: linux-sunxi@lists.linux.dev
+Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Nishanth Menon <nm@ti.com>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>
+Cc: Paul Walmsley <pjw@kernel.org>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Raghavendra Rao Ananta <rananta@codeaurora.org>
+Cc: Rahul Pathak <rahul@summations.net>
+Cc: Rob Rice <rob.rice@broadcom.com>
+Cc: Samuel Holland <samuel@sholland.org>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Thierry Reding <treding@nvidia.com>
 
-ChenYu
+Lee Jones (9):
+  mailbox: qcom-ipcc: Skip of_node_put() on phandle parse failure
+  mailbox: ti-msgmgr: Use unsigned IDs in ti_msgmgr_of_xlate()
+  mailbox: riscv-sbi-mpxy: Validate shmem bounds in message send helpers
+  mailbox: bcm-pdc: Unregister mailbox controller before destroying DMA
+    pools
+  mailbox: qcom-ipcc: Remove IRQ domain via devm to avoid ISR
+    use-after-free
+  mailbox: sun6i-msgbox: Use devm for clock and controller registration
+  mailbox: sun6i-msgbox: Synchronise IRQ during channel shutdown
+  mailbox: arm_mhu_db: Initialise channel registers before controller
+    registration
+  mailbox: ti-msgmgr: Return -EIO on queue error in
+    ti_msgmgr_send_data()
 
-> So I would suggest letting the A733 GMAC binding take ahb-msi-lite0 and
-> mbus-msi-lite0 as two additional clocks, with GMAC0 in the dtsi
-> referencing them and the glue driver enabling them, in place of a CCU
-> change. Any other master found to depend on MSI-Lite0 can then list
-> the same gates. As you plan to rebase the Orange Pi 4 Pro Ethernet
-> support on Jerome's GMAC210 series, I will raise the binding side in
-> that thread.
->
-> For transparency: an LLM coding assistant helped with the analysis and
-> with drafting this reply.
->
-> Cheers,
-> Daniel
+ drivers/mailbox/arm_mhu_db.c          | 19 ++++---
+ drivers/mailbox/bcm-pdc-mailbox.c     |  4 +-
+ drivers/mailbox/qcom-ipcc.c           | 33 ++++++------
+ drivers/mailbox/riscv-sbi-mpxy-mbox.c | 10 +++-
+ drivers/mailbox/sun6i-msgbox.c        | 73 +++++++++++----------------
+ drivers/mailbox/ti-msgmgr.c           |  8 +--
+ 6 files changed, 73 insertions(+), 74 deletions(-)
+
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
