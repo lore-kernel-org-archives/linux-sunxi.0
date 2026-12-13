@@ -1,55 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797178160;
-	b=mMBOX7S7sIk3Lt8smroZnxEeB2N1uNwM4eJZRQxmx2X+4VkTMo2q3FU0Z21JoWT1l9kM
-	 nXZa5UNZ6K/jaWq0DK2Nn8toniuEPBVmEUQr5nXnB7/8SXXO0zWusdcN7/wFwH6aJEHsI
-	 Xq2+CPBbdsrfVPQdaZJtgSG3VoQSLovijv8AFqjGBZTm/K0632ky8J8Y77FmgFzgRoX1C
-	 GsWdVmlx/6rdB6oxgNPu/6tGrOMaXGoo4zzO8vD5ZLWfIPRoApXDVMDOJt+NaxZVmgVyo
-	 sw5cX/N1+OGcBTWakH2ecLj3xEY+0mvpjz4VttAzEIxpmhZCCsKwQjYtwNl2/6VNZ+Q==
+	t=1797178811;
+	b=Xx1FKRMX6IM/RPcAUTm9EgGOc434GU6aEDX9gsU1xiOpNq6MHnZIBxUCRKx4X1OKKsfq
+	 rO892tdESUMH6eBFEaYqr1bnsK2NjNGQBOuCGxfrscaOzmyM/ijmwL4bOqTJk08+sfKml
+	 lv1vOBiGT9bUpciDzbUKHWtgM/kfYv6aFEiHzaK7gMNRKAwkehkdqpTFynEoHcrwnDpT4
+	 Io0LhiRdYdyuLXrlv2y6iaGzTUM14/cjz6Zrpvss3wOi6uKudujG/P+ObdeObmeuYe+an
+	 P/hNeP3bfSjKMRrRrB9HBVMUroZukoFZ8MJQW2rXDH/UJM8p8FkSTBKaK4hvZI+XgBw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797178160;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=leLRawasiEwvFHYmWRZfXxvIV+GCviuXJMmBGSjIgVo=;
-	b=V03HaYX+I31Na/pa4jTJXXTJSB5l5Fun64LS8b8OMCjHBRETRMA4D0gWIoGqPnH4Vtce
-	 cpvydKBPy5glkCLsmgUdLAXPttY02Pa81+eCr609QGKAQHw/ra+saW0oOZo3ocDIBzT7o
-	 Rd1Ucic5++IV0BvFJTlC/jsbLb+5X2GKhv+jggXjR+O728Z23kOM3uBo96lYU2IVZ+sk7
-	 cAmilbW1v/Mj3HfFt6JiNgObcC3TWFVHg6tDzs0F9ZApvY32Qor21R1rJSRQ+6Pgjbi8I
-	 7OLY2p3f2ysC9rkeihV8xbRS/QAe+f2CwvI2BAx87ftt2RdKO0o6s3X4DdezavO4bMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797178811;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=Jb5FgVM/JWz9+ve+N9So0lJkxsi+0h/FGRpENEuA6jM=;
+	b=qSFkKfGmgPL+HzA+3bBJ6f0WNSmTD2IcdIgialX38Sf0Ec7GoP2q7Pn4fwvdjV0VkoSv
+	 qa//TdDFpvq7cZAEwC1jIs3dl/0lJIsb0K59ASjmHGOqhNHiEfx49Xn6etNRDBF1wZjm8
+	 ScwbqSMpyV6NrfdKLbwP+/YgJZNnU0NoT8XVVTV/Ar6oAIJ+F43J0f5VqqZpLuNUfzFxr
+	 jw4nHNG54CvNvRSbVNmjyM0JXodOEk9gF1ULHFeetkWOZ8l1cCbMCvj4AKFbsxbsPfgM8
+	 UAT3nutcH/56Sq+lZXCpcwz2TprzjMvZJZMeh66T7+uuM+O2vpnTdVTwmHc9jsYmRlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIsKomEq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPSlfaUx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AE2C606A336
-	for <linux-sunxi@lists.linux.dev>; Sun, 13 Dec 2026 16:09:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6757606A31D;
+	Sun, 13 Dec 2026 16:20:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aIsKomEq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F9BD1F01569
-	for <linux-sunxi@lists.linux.dev>; Sun, 13 Dec 2026 16:09:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IPSlfaUx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F61F1F00936;
+	Sun, 13 Dec 2026 16:20:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797178160;
-	bh=leLRawasiEwvFHYmWRZfXxvIV+GCviuXJMmBGSjIgVo=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=aIsKomEqyysaFJRsH3VF9gi96GGuhzx0ogmcozDL0pvjLHDazMW0nGUljTgiIqMc9
-	 3cfjvsseaptv6jpTt27fvejY/uY1qYgCfz/V4Warg4CvQxxhX/EpEaDzciuvEDn0GH
-	 fIZxMOYMk9RiwaGGwOQASTmpMmsnmltScG5Gl45I8Ygbzjq5dMnaK0UaN3xgBSk0Cz
-	 aHPbBl8BYUileSkeNg+DaBmJDDX8oT74/PoG/0TfeUe+pLTnzno4+KOMSCEuzKMKRR
-	 1mIx+F7IxKrzAOU96HONn6QuNlush7xOgGf7I9u1dLLvz5M0+OINUXWckAGDF4/1AR
-	 6VV1c/PMzdoFg==
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3aff2ab0808so21567301fa.0
-        for <linux-sunxi@lists.linux.dev>; Sun, 13 Dec 2026 08:09:19 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHAjtbE0cM3T84KLSGEHbF3Q3C7ih4CAGF1pm2q8frdkKLN1akPJSWJWPJwIcnor+UeHRPRV8UVSgryoQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uE4rc5MpPAe6MmOJoOq4lkfv9AN92osvETfvv5lZpjv616Ndk5B
-	2t3ZIaiz7+7jHofp9kLyAuGh665rXj+mt676kH5AIW2Yf9gUxnn8GYfdQvnux/fjTxqJsDozXaB
-	gmqybKYdDIo/+np4UZ2DwYR+rtPIJEvg=
-X-Received: by 2002:a05:651c:25cf:20b0:3b4:7f1a:d09a with SMTP id
- 38308e7fff4ca-3b47f1ad289mr6828151fa.18.1797178158535; Sun, 13 Dec 2026
- 08:09:18 -0800 (PST)
+	s=k20260515; t=1797178811;
+	bh=Jb5FgVM/JWz9+ve+N9So0lJkxsi+0h/FGRpENEuA6jM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=IPSlfaUxIMl9ycpshYoLkcqvYbPBFbYTV0gxB3XK04Nh3ts+hfuwHR6+VRmPddz5d
+	 5gp8TeYzzdFSUldYBPtjICRAa9B2EWdWbB6YKVYEiFIatxqu+RtNRPEJkEWTVcLIxc
+	 xYTqt3Exmxiy0BB10n8qBBiWCzLtSzu0A7NvtSNUjVyPpNAaiNLN7JeMRw/Ja4x0+C
+	 POVn+kOJN/V1BHMcB3Ds0Km3KHZlnLKcVFVGSAAXGp9ya9Sx5kLgKRV7ucMUh3oUmk
+	 AcHsRASue7KzOKRcBCjsfjnuPV4A99NPYQaAY05EP75WUbj6Ez0tt8/Lv9G8XHDhhv
+	 wvoiHm3IMZVAw==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 96B8F3808236;
+	Sun, 13 Dec 2026 16:20:11 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,41 +53,49 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213160241.3094679-1-lee@kernel.org> <20261213160241.3094679-8-lee@kernel.org>
-In-Reply-To: <20261213160241.3094679-8-lee@kernel.org>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Mon, 14 Dec 2026 00:09:04 +0800
-X-Gmail-Original-Message-ID: <CAGb2v6645PO9cjsjUp1Ya3nVtTfzhkWMson46xrVGWSiBtHqRA@mail.gmail.com>
-X-Gm-Features: Aa3M54rdiP6W1uH-By79gGSKqCrFo3gdaA8d51Gjt2LjLvC5ww4nZXEyRrItbF4
-Message-ID: <CAGb2v6645PO9cjsjUp1Ya3nVtTfzhkWMson46xrVGWSiBtHqRA@mail.gmail.com>
-Subject: Re: [PATCH v3 7/9] mailbox: sun6i-msgbox: Synchronise IRQ during
- channel shutdown
-To: Lee Jones <lee@kernel.org>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] net: phy: xpowers: prevent TX trim wraparound on
+ AC200 and AC300
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179717881010.1882138.13417545298574677555.git-patchwork-notify@kernel.org>
+Date: Sun, 13 Dec 2026 16:20:10 +0000
+References: 
+ <20261206-submit-acx00-ephy-tx-trim-v1-v2-1-d2c799a52f2b@gmail.com>
+In-Reply-To: 
+ <20261206-submit-acx00-ephy-tx-trim-v1-v2-1-d2c799a52f2b@gmail.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: netdev@vger.kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, vaksick@gmail.com,
+ linux-sunxi@lists.linux.dev
 
-On Mon, Dec 14, 2026 at 12:04=E2=80=AFAM Lee Jones <lee@kernel.org> wrote:
->
-> sun6i_msgbox_shutdown() disables the channel receive interrupt and
-> immediately flushes the receive FIFO and returns to mbox_free_channel()
-> without waiting for an already-executing sun6i_msgbox_irq() on another
-> CPU.  Both contexts can concurrently read MSG_DATA_REG(n) and underflow
-> the FIFO, and the ISR can invoke mbox_chan_received_data() after the
-> client is torn down.
->
-> Read back LOCAL_IRQ_EN_REG to flush the posted write and call
-> synchronize_irq(mbox->irq) after disabling the channel receive
-> interrupt and before flushing the FIFO.
->
-> Fixes: 25831c44b0b7 ("mailbox: sun6i-msgbox: Add a new mailbox driver")
-> Closes: https://sashiko.dev/#/bug/linux-bdac10dc-aab3-41b2-a13a-eb012e1fd=
-2f9
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
+Hello:
 
-Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
+This patch was applied to netdev/net.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
+
+On Sun, 06 Dec 2026 23:35:21 -0700 you wrote:
+> On an Orange Pi Zero 2W with an AC300 fused at 0x6, the 100BASE-TX
+> link to an ASIX AX88179 repeatedly drops when the vendor driver
+> programs 0x9. The link stays up with the factory code.
+> 
+> Mainline copied the vendor driver's +3 offset and four-bit mask for
+> both packages. The TX trim field uses four-bit two's complement, so
+> adding 3 to factory codes 5, 6 and 7 and keeping the low four bits
+> selects -8, -7 and -6. In sweeps of all 16 settings, these gave the
+> three weakest outputs: 28-33% below the AC200 test board's own factory
+> level and 35-43% below the AC300 board's.
+> 
+> [...]
+
+Here is the summary with links:
+  - [net,v2] net: phy: xpowers: prevent TX trim wraparound on AC200 and AC300
+    https://git.kernel.org/netdev/net/c/3caa9b7e43fc
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
