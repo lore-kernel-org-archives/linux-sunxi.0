@@ -1,52 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797154912;
-	b=CKYiwdL6jbZpLZl58ll2xRfSAOlcfpMafAURKtS3fQDToezfedYefuvt1OGc+Lgc4mL2
-	 sf5GDfEqlCVYl7RwL3DBHJWPWAe7nkVHakXAcYZqCjgDMAYkhFW0QUHBq0V0wRQyAnom7
-	 kHPk7pvN5HUjNt06gdDFiqGpK/LOkpC2HSBVv8rFyt/r7ukDThpvl2Pgmj0EKfjrkgC7x
-	 U/uHSwYA3UPHx8qvmnVkIO+CqXpf8o+/ME95Uf3YZRQxqsTCfBz8PRqQZ72Hp23jU5Uz3
-	 s1cCnKnZATJW2th9JNl3DRuC87kGr9CP29gqvbert8guALWgeFTTrJUEon3Olr9peCg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797154912;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=JOBMnOb4nD1+GLJzYCqI0HDiIZtHoM+XqOjNx6g3+Pw=;
-	b=nTQ6KxHC8JdKiqN+laMzqUAULUkl++bO/z7WetLakOThGg+Fhmb5xYshWXeCHM3jilKK
-	 CZdrx/b5ScEvFPdt5eFPP5fUR0nXFylTOyHrzxVpmgeWn+jFpyUUiWJjsEQikjeEICObE
-	 cScgtmsAqv4uXCLQT/Jg087i1445x7OppsmWbuu1DHLlGkYymbWGz17pWDgefL+Cc1LG0
-	 oMzva5QIvVNbAZtEx0FPKF3R9wcoZ1d4vRJfNJkIFJp2FksOrL2srSv5CI+fBo/CpySVM
-	 fsTgMfkhUxotjsOd9JdMe0KsbT5fgmXKU2vkKQfeDtdcJbWDeg7BRqfgxXykomf12qg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oy1sYuhK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797157776;
+	b=egTswr69FgDmojRPI2drRg5DtG8bMgPrH7PK9YtBGL40WImBqASS2/OPL3+BaYoonQB7
+	 2syu/nKJBTFiehM5Nk5fDWhXXf6pYK8mmel8CeCdHtm6PoSHQgImq6msbvuaGQOy5XaI+
+	 Ml8buxrN15urjdKJUtM0xAGUf50k0nNpugZw/T2TLSwBdTZ3ZiJPIpD2V6jBeSxzRgUGZ
+	 PLGiROqJLuCgCgaCXL+3n3fTUeG2RZ/0L+crUprbnpUVofFKkPg20PkeZCHcLl1oImF5+
+	 3o10VSpVXDGXVhJRUIGDV7uieLBwpnfhU4/3BnmB/66iMCsqdOREmCgZSU/F1SqNVng==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797157776;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=Ijq9Hfx3pSxLzPcyTd778PL1nbcseC1p5tSzajLr1Ms=;
+	b=4Q57oFXzTNP0fAAjk2t68UhXdcpgciktP2I/thy1mNm581E13IPo9a8M0TFxRcIiVNAR
+	 5i8aIFkMllY+I/Y6g/xixjKDvugwK6u53eHesooRk1j4vvqMrnWi2F3s0BmUGJ/f7wk1a
+	 ZAuy+2T16Pe97mZqqSO3llDxVdZVaYwv8Clumm8YKcwv6/ow3IcAfazY0ZeLzo7AZIc2R
+	 C40D+iehb1KHfEMHh6I8WktCetVYWkW8WBVa9CI+979vxd9O5WFvqk8ppxG5oRKc34ijD
+	 4xWh8AzClVJjfOkTZzNGSSkWWODgLcIZvjYEjbBvs/A6d1zsuUlxI/RGqFmg9vtD7cQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vQ0LOyLd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F195B606A327
-	for <linux-sunxi@lists.linux.dev>; Sun, 13 Dec 2026 09:41:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F4A7606A31D
+	for <linux-sunxi@lists.linux.dev>; Sun, 13 Dec 2026 10:29:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F4A7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oy1sYuhK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B5ED1F00936;
-	Sun, 13 Dec 2026 09:41:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797154911;
-	bh=JOBMnOb4nD1+GLJzYCqI0HDiIZtHoM+XqOjNx6g3+Pw=;
-	h=Date:From:To:Cc:Subject;
-	b=oy1sYuhKxo2R0JJznIh7D3JVQUR9YA8Aiu1wSG7CA5Pcmysp1YIhjVS0EHEgVUstx
-	 y7PDHhrcdAXW5F4ZdZ8fhuy+UccGchhVP/HszegN0OBu0YonMpJsnMG7FzPCUGtyRH
-	 QO4iAYIQWke04dAZmATpaCctcue8KuSN75JLLAtlRS0ix+QBCTIJ6k4pZiqBgU1Dgw
-	 dfbfknhmF3EMCI1o5MxXhID5vGQHDs2z/trwwu4O2cRr75oyuCXktrK9kxgK79hQmw
-	 Kqrt0lgFR7V7yxdpu7pFW1qNIbrygNMagdj/MpB2iurzC05AClwllQ0GM1G+1EmZ22
-	 nyVt++Qwo8DiQ==
-Date: Sun, 13 Dec 2026 17:41:47 +0800
-From: Chen-Yu Tsai <wens@kernel.org>
-To: soc@kernel.org
-Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej@kernel.org>,
-	Samuel Holland <samuel@sholland.org>, linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [GIT PULL] Allwinner device tree changes for 7.5
-Message-ID: <ax5oW1ggS9xOpUb0@home.wens.tw>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vQ0LOyLd
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-93a40a9a01aso246805685a.0
+        for <linux-sunxi@lists.linux.dev>; Sun, 13 Dec 2026 02:29:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797157775; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JbCwqLg4z6WvY/CvHkLH91Hvi09g70DDbJ+gIFYFaODjQLiPiSQhBQj8LLDbym0eb2
+         1s0wuIeOJui6wpGTCrTHiusJS4vgqZqvn58W+6ER27AwzTx8T7vdnNjWmBrmT2X4rIrh
+         Oyf88AGjrwMmF7ofNwKBWiaCFSp6vy2Peh5sBt9NPCoUSWH7pqWSOPCKK7lgKQ/wYgl1
+         t7n1hMZXECB8TUtXuuXuOArn8oE1gyQYK6R+x2t5ipTTH4VXWfwqksL4pcZniC5w6MSr
+         2CkwJMOZb61EpoOjZ+RoSNxQmUL30TS0ByQHbg/K8SncTQRQJePKiPQRW0OJUjgDTBQy
+         Qpbg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=Ijq9Hfx3pSxLzPcyTd778PL1nbcseC1p5tSzajLr1Ms=;
+        fh=tTko2b7LahzhZXvvjoa8ahZMxoSY8UZff4rmVu3r0z4=;
+        b=kbltky5oDYMyJS+7bYmB2+BL5fAYIp9RQkJEavUiAciUURnfV2N5iV4cGKHN4OFgT0
+         82CwZhwEu0nerWykB9eFzGDcIf0BdiKUb1ghLQjL7/SOgd764xGcY0f3Xl8qKfGmsOsR
+         4WGcaPfSk33B7oEdmQQWly01pfNDw18LCbxkB2yMKOIdWaQMvCB7N5jWxz8xGIPTTRFw
+         sqwNIlS3eurL2n5PvjGFEFxxloTGnDBa+EKzpJkxMwrp8sQysPtqxZuC8ELIUM2ov2hE
+         xP3d3spfIxu7bvXdocFRNn7tYPYRTt3Gyct9vEQNUPcsGL24a9ITSAeK+po1JWD+vrGH
+         iwiw==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797157775; x=1797762575; darn=lists.linux.dev;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Ijq9Hfx3pSxLzPcyTd778PL1nbcseC1p5tSzajLr1Ms=;
+        b=vQ0LOyLdU0tnyxq680a5b9QOnsx65YZzC78BMdQXWTBePS8itmbft1n2ojPugKV2LN
+         oFZxVNcAxr7vlKkriqnbrbnhhB7Lk3yS+LP5CHJx7w3+fNXvODau4PcGVvFFrPaQ7hDW
+         khY6ZJfm9+ADiuwxfnE2lN2LBVWktQj+vahamFNf+rpBFtFzxarzwpeKPQBYTrIJhlWE
+         XX0g+q40hu8DGPx/FnRBR72WzOARNkObRbe3FNact3IfB3KfggW9GdxBjmS3mdoHwG+7
+         t5pV41kqaQUncU7EoBrE8aJOZKBhDn9MwjTZmSFjA8YlXkvH7NwQ3HJeWBM3svUd4DpW
+         Vklg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797157775; x=1797762575;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Ijq9Hfx3pSxLzPcyTd778PL1nbcseC1p5tSzajLr1Ms=;
+        b=rx62drrTnjtqPcBXuZTZY59kbDiHlUjTJPRREeRvxlzXV1fPtPH9ifbGmyD//MBQk+
+         tANbYO7NsdB+BnGBaJImTjnVadhnpYrjMCDeu3w+Ho1q5vC/bh8WKbUlhzdg6os83z65
+         fGu+AjYKMZSyKcAVdxsFQd2NvcjvIQ2BjkVBbqIvoDE9lP8kW4cZPlvHJn7evq93SSnZ
+         KtjctgeKgMFZGvsFFOTtHqAiKe8k1U36nVbydgkE4LpgEkGBak15IpQCwb4Y4YU9cjOp
+         RkHDKGDNvrvP0tN+15eGHrr2dbyjJ1tWsCXIZKTyB8fArDwOm3D8P2qPeRI53FMqwmw2
+         uG2g==
+X-Gm-Message-State: AB4q+uE2wegipFVr+gJqoMMeHLZkUoGzNVea0qcFrzQiyQqEzWapGsPN
+	6ScChobfqLhCHu6FEb+a9ZYExskcNwPO4BEOxX0XL5qO6E0AEC8ktlUFBMYntbcZ0j5Y0J2RXd6
+	yvq/TMMqQsTb+satKjqCDGg8WNDIKWj5CrKB8XslmjAWQ7/N9BQ==
+X-Gm-Gg: AZFdTZcSjLDWwUabBVVVzPqO3Q+73vmWetSLRk30rlq/RL1vhXC02bxNHY18vCgvIYi
+	KFgsyH1GdYXN+zp+HUNNjZJGbtgNLG5LSxB2SZvmRHmN8axZReIPLq1sHPqg1ZASY0s9TbM9PI/
+	L51isWWYkgz80fluPpuylhg1MuATmULOTSbgwJVgR+E3VHL86s2ljC4WelnlEhHFpzjdgrMY2vd
+	LibgyIHtt62zHkBLAyRD2/TspHQbWf8eQQc+4eXb9TmoDbTqoTYGzfjmvtN7TdZD/RQoFtu/nL9
+	OuWmDgcbqVa8wvK5ShhiXKwNdusO+NmnRK/GCm8ulPScgFCJvcNaGVG+FDVl9Iq9hLZbIFadok0
+	iaidMY+zV831kvPb3G21oxWcNR/IArL4wyDoMbA==
+X-Received: by 2002:a05:6214:21c1:b0:923:e159:5de0 with SMTP id
+ 6a1803df08f44-923f3da4c6emr74596726d6.6.1797157775117; Sun, 13 Dec 2026
+ 02:29:35 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -56,104 +99,20 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="9VYyOaRIJqjyKfVs"
-Content-Disposition: inline
+From: Saam Shahrouzi <saam.shahrouzi@gmail.com>
+Date: Sun, 13 Dec 2026 13:59:24 +0330
+X-Gm-Features: Aa3M54pmGaQKz-mHiRfPzY11Qjzl5AG9UzU1GWiWhtxLQmxZSa7p-qYn84Y8zwI
+Message-ID: <CA+N6nH2bf8sMb7hn9iv0yuCw-FfcyyBbep4BHtC=hso4QkodgQ@mail.gmail.com>
+Subject: Allwinner T507 User Manual
+To: linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
+hello all
 
---9VYyOaRIJqjyKfVs
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+does anyone have or know where to find the Allwinner T5 Series User
+Manual? the linux-sunxi download server appears to be down so any
+alternative (or even better, the copy itself) would be greatly
+appreciated.
 
-This is a follow-up pull request containing initial support for the
-Allwinner A733 SoC.
-
-The following changes since commit 36f8ec4c77f60c9303e96a8063d55ac467697648:
-
-  arm64: dts: allwinner: h6: orangepi: Move ALDO3 to Orange Pi 3 and 3 LTS (2026-12-11 01:30:46 +0800)
-
-are available in the Git repository at:
-
-  https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git tags/sunxi-dt-for-7.5-2
-
-for you to fetch changes up to 2f8e02bf2c902f1cd995dbd770c6c13ee8e65349:
-
-  arm64: dts: allwinner: sun60i-a733: Add PCK-600 power domain controller (2026-12-11 02:16:08 +0800)
-
-----------------------------------------------------------------
-Allwinner device tree changes - part 2
-
-Initial device tree for the A733 with clocks, resets, power domains,
-pin controllers, UART, I2C, MMC and RTC available.
-
-Three boards based on the A733 gain initial support:
-- Radxa Cubie A7A
-- Radxa Cubie A7S
-- Radxa Cubie A7Z
-
-----------------------------------------------------------------
-Alastair D'Silva (1):
-      arm64: dts: allwinner: sun60i-a733: Add PCK-600 power domain controller
-
-Andre Przywara (1):
-      arm64: dts: allwinner: add Radxa Cubie A7A board
-
-Chen-Yu Tsai (1):
-      Merge branch 'sunxi/shared-dt-ids-for-7.5' into HEAD
-
-Enzo Adriano (3):
-      dt-bindings: arm: sunxi: document Radxa Cubie A7A, A7S and A7Z
-      arm64: dts: allwinner: add A733 SoC description
-      arm64: dts: allwinner: add Radxa Cubie A7S board
-
-Junhui Liu (1):
-      dt-bindings: clk: sun60i-a733-ccu: Add Allwinner A733 support
-
-Vinicius Pedrosa (2):
-      dt-bindings: serial: snps-dw-apb-uart: Add Allwinner A733
-      arm64: dts: allwinner: add Radxa Cubie A7Z board
-
- Documentation/devicetree/bindings/arm/sunxi.yaml   |   8 +
- .../bindings/clock/allwinner,sun60i-a733-ccu.yaml  | 107 ++++
- .../bindings/serial/snps-dw-apb-uart.yaml          |   1 +
- arch/arm64/boot/dts/allwinner/Makefile             |   3 +
- .../boot/dts/allwinner/sun60i-a733-cubie-a7a.dts   | 379 ++++++++++++
- .../boot/dts/allwinner/sun60i-a733-cubie-a7s.dts   | 328 ++++++++++
- .../boot/dts/allwinner/sun60i-a733-cubie-a7z.dts   | 340 +++++++++++
- arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi     | 678 +++++++++++++++++++++
- .../dt-bindings/clock/allwinner,sun60i-a733-ccu.h  | 291 +++++++++
- .../clock/allwinner,sun60i-a733-r-ccu.h            |  38 ++
- .../dt-bindings/reset/allwinner,sun60i-a733-ccu.h  | 129 ++++
- .../reset/allwinner,sun60i-a733-r-ccu.h            |  23 +
- 12 files changed, 2325 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/clock/allwinner,sun60i-a733-ccu.yaml
- create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7a.dts
- create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
- create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
- create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
- create mode 100644 include/dt-bindings/clock/allwinner,sun60i-a733-ccu.h
- create mode 100644 include/dt-bindings/clock/allwinner,sun60i-a733-r-ccu.h
- create mode 100644 include/dt-bindings/reset/allwinner,sun60i-a733-ccu.h
- create mode 100644 include/dt-bindings/reset/allwinner,sun60i-a733-r-ccu.h
-
---9VYyOaRIJqjyKfVs
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE2nN1m/hhnkhOWjtHOJpUIZwPJDAFAmseaFsACgkQOJpUIZwP
-JDCBbA/+PZHzAqQu6eUqsmxGHvGkX/kLwQC0TlvhRIkyY+HgYcGjSDE90xgsF6Z4
-0NkLDYlJ0x/qBG8f1pT9Z7B02rJy6n4HQNdwnBDScwC2/sP1KzCp4yGd3B6Tmlhg
-3MvWhjzuFktG7MYAgd0e6f07Uq+C7TazHyCYYZVhEA+F4Ad3wgtNmpZMReM1v/bN
-CVWD99+6l1np6ndczdRaVefhbdGL07KAnLao/7Dq4t0filH3UQEHCUDoNjGmMMZo
-VCb/7UAkDDG6ZIQN9f19swPREtLpYPs21feHPUMOK2La+dbKb1HzPc6xMGtI9b0N
-LQRjztWI0VwMVBsZKwbLWXKa1bXTjD1dhFnfo0L8VBmpqtW678i34g5YcGvgLiRa
-eIkAME1L7jUOdAr5b0dRaQCcEjJkpcwlPHloVjrQtkWaI8uJGe5w1YTcB1usSMxS
-zaBHAXxDzertW5bFhXXDfOuJ3uwSCKfCbXYRoMfqOiXYdVhSWemyguVCmSyInPka
-Saj3xgH4g8IwcGkjjwfE0p8CXURjmlaxyi75vMrrmvbMIEa+pjz0Wqo8AH1OR6Yc
-L7BtVyWCqH2De7Jd5Qo8irT9dX9nzHnLLYye6n/09LosDlz8NKOkjkF9+Xf6UVJ+
-bknv+K5fMviid7Y8ZoMBneUyzfk9JJEN4Edps4J2f/07zhKZoSU=
-=eX2y
------END PGP SIGNATURE-----
-
---9VYyOaRIJqjyKfVs--
+thanks,
+saam
