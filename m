@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797269915;
-	b=UlSTodRd+5Em/H5Wr5CuTB4jPU6yHQZutTRBfWhwJOujvv+5Q1arFxcCMjFRc0TkrUV0
-	 VBtjpjdu0Nd/ThnbHdf/1/wHpFqnzhLp7/crenximnvKU0ImNqXjVvjhaOS+jjn71Ah0O
-	 Ne5qzOhVRncmmOE3aUadgSF/oL22DqD7AAKGsgPycs02M8/PYq26DYwTbev9UFIygISAc
-	 9EA4gacLZ0XFrFmKoeXQ9xxNRkyZqbLnEOOlDHc1HDyWtpcBIyqgb63t4IBSfI7HoTON7
-	 ufOC1lrZoNyxIKJrI9aa18fR3aD2i1zZNa2NxUbobkQ5xlj1ASMlF+ef9z26OPJgJJg==
+	t=1797269919;
+	b=xc1ymzX2OTPC5eEG8wJBOWFgAg7kVUaXbZn7CaXxWF/bhGLXqtiXS7YKoSZLFYICng6n
+	 EvqxlAQGpYNoaoVyolmDrHxncP47IBRy03b25aqgugVeFbg83Xgc2mJOOYJIBChTxxs8l
+	 cjB4lar/5V76vQCT6u3jpS4SjaWorxysu3O+s1K7hkjtEER1FT+T07+Dw6dQhD3rJvLcR
+	 Qh3gn22ijplKo0RvIareWN3boc2/wR8DvfxIJ7BaYGc4ywm0IbAWHTBDVKaTJcT3uzX49
+	 dNeosAizgp23JSsxdmy5v7BQSP427+qh9bJCr4eJJcR1jhOsyQfufMvHpTwgTOUUU4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797269915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797269919;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=euoDdU0rppNixYMat60bUGwwzZCVb/SXqTAQT/XO4kU=;
-	b=OOYpOnG5CYEqQqnN1oDAyUWs3gnysr//Qub3jZaQmgD3/d0v7aBV5njHE5PxDwbBRhiQ
-	 xeDXyaDpNygdIdVDfE91sLuOz2cdC0/z6sPRPqiJ83mYOCANjSD9SSgb9RcWJRR7nFbk7
-	 gD50m1nm5LvYm/c/zJQA7xwNU0wRPFY9JtVttH8NSyM17anszgb1Zzp1Ch7yHaqPgV0B5
-	 ZanD2zbP1M+swkblF4mXPpUj+6MV6PvAKa2sPD5mSxL92AsbJ5RaCK5rpeLyDWACR7Xx8
-	 u3s9Xzps+EVGIC43cy41qE/+tEqFNl542dS9n/vM2VX+NZOl9r6YZbIlzCn/OaxfD5g==
+	bh=RNLVtHlmAFiig25ie3PtaIW37AiFA7yvmvl4aAjrvcQ=;
+	b=WFaopnCO6Qllz0tKtqZr5t/CL5E2Ymp2Nmp2bFbuoX8VtaSoByVI++Nb8AzeRj8EBEaM
+	 T8649gWfHzR+o03lk1Ba/2lSVr/Y7vRjCBTtR+NQvvuIlGvaRvDgvXBKuQGiTNTUxckW8
+	 KKGxjg1II5mgW2PdFJAhbVJa5eOScT7TQhlthZiRfK2CxdY2m4oL/VjguIfisacmRVFGV
+	 LYak9XjrkvUeHnS+sGaJvLrNiYG5L/KNtXT/l/6fdLN5WAv1J/VxjCNw/hyb198S/5Amf
+	 NGHFGDNiTnsiH7dy3kq+qfgPN9G7sUVSPaT8QPg5z+fsOhWFkvkVOkher02ZFhvcdiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsNsasHL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lc3swWY1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D086606A327;
-	Mon, 14 Dec 2026 17:38:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C76F606A31D;
+	Mon, 14 Dec 2026 17:38:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TsNsasHL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 743F11F00936;
-	Mon, 14 Dec 2026 17:38:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lc3swWY1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D040C1F00936;
+	Mon, 14 Dec 2026 17:38:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797269915;
-	bh=euoDdU0rppNixYMat60bUGwwzZCVb/SXqTAQT/XO4kU=;
+	s=k20260515; t=1797269919;
+	bh=RNLVtHlmAFiig25ie3PtaIW37AiFA7yvmvl4aAjrvcQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TsNsasHLNhrMIZirH2BeOxb9x/p7XGmeHil/3lbu8U4pIWJktWY3KO4t4rJT1mbQ7
-	 LRhgWq8HIziOeuIznuHrnvF3Cd2X+jCEJHxTLMxU2DYx/knjhEa7liqo2YqoKLNvoc
-	 m0BMMDv4ihhsGSYRf0z6v5qyRDOmio0B3ORICx/tk1D0/C0iOD9mYg8pEdASxprCoF
-	 KPvVDqMbYpJwXI5lNIrIddWSjSI1TKih3YIGsPo17PHqzlQlUbzdFWHLHJ6PV9Oi6+
-	 Pjj22Xu2nDK+Pz5LotVRnJ/ZYH53w+A/r+Pbz7/UHOdmOoKkWHQgk04fw3KrrxQrZH
-	 XIr7HzPzT9l/Q==
+	b=Lc3swWY1fm5K+2j/gooRJRduYMclvRBtXQ5fj63OVTO5jShYOgr6bumVO5vUlTl4S
+	 lLdTiFQXPan0vMen7BVLAz4JYVbGtL0NXvAap3QsMfwjwqI+2DWAnTe6QYzSzQ2y67
+	 YfkCZUKt07ADy5zeY8RsaPmB5A/hMlB0jakNE4K19Hhu57J7NdCveVrGEIZlbuMShQ
+	 xO2WieagIHSnSvb7iAXOnoQHYdhslQMzPDSMPxp5MM4hN0hZHoS8NdtHsPIpvTp7XR
+	 udrSHM6hgb/ErkHByLfH8MRpqErJ+/jA57cy7ERK7k8jTLyQS+Q4i+zTP2sKfK40XE
+	 a0RDDj4HzwfGQ==
 From: Chen-Yu Tsai <wens@kernel.org>
 To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -56,9 +56,9 @@ Cc: Chen-Yu Tsai <wens@kernel.org>,
 	Arun Iyengar <aiyengar1990@gmail.com>,
 	James Hilliard <james.hilliard1@gmail.com>,
 	Nicolai Buchwitz <nb@tipi-net.de>
-Subject: [PATCH net 4/6] net: stmmac: Resume TX DMA after underflow in stmmac_bump_dma_threshold()
-Date: Tue, 15 Dec 2026 01:38:12 +0800
-Message-ID: <20261214173815.1457826-5-wens@kernel.org>
+Subject: [PATCH net 5/6] net: stmmac: dwmac-sun8i: Serialize RX/TX DMA control updates
+Date: Tue, 15 Dec 2026 01:38:13 +0800
+Message-ID: <20261214173815.1457826-6-wens@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261214173815.1457826-1-wens@kernel.org>
 References: <20261214173815.1457826-1-wens@kernel.org>
@@ -73,90 +73,317 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Per the Synopsys DWMAC manuals (STM32F4 RM0090, Arria 10 TRM) and the
-Allwinner H616 User Manual (v1.0, EMAC_TX_DMA_STA bits 2:0), a TX FIFO
-underflow transitions the TX DMA engine into the SUSPEND state. After
-clearing the underflow status bit, DMA remains suspended until software
-issues a transmit poll demand (DMA_XMT_POLL_DEMAND / EMAC_TX_DMA_START).
+Unlike Synopsys DWMAC100/1000 cores, where the TX poll demand is a
+separate write-only register, Allwinner EMAC packs EMAC_TX_DMA_START
+(bit 31), EMAC_TX_DMA_EN (bit 30), and the TX threshold / mode bits
+(EMAC_TX_TH, EMAC_TX_MD) into the same register EMAC_TX_CTL1 (0x14),
+and similarly packs EMAC_RX_DMA_START, EMAC_RX_DMA_EN, and the RX
+threshold / mode bits into EMAC_RX_CTL1 (0x28).
 
-When a DMA interrupt handler reports tx_hard_error_bump_tc,
-stmmac_dma_interrupt() (and stmmac_msi_intr_tx()) only calls
-stmmac_bump_dma_threshold(), which updates the TX threshold register
-without issuing a poll demand (and returns early without touching
-hardware once priv->tx_threshold exceeds 256). Already-queued TX
-descriptors can therefore stay stalled until a new packet is
-transmitted or the TX watchdog fires.
+Because sun8i_dwmac_enable_dma_transmission() runs from TX paths with
+hard IRQs enabled while sun8i_dwmac_dma_stop_tx(),
+sun8i_dwmac_dma_start_tx(), and (for TX underflow threshold bumps via
+stmmac_bump_dma_threshold()) both sun8i_dwmac_dma_operation_mode_tx()
+and sun8i_dwmac_dma_operation_mode_rx() can run from hard IRQ context,
+unlocked read-modify-write updates to EMAC_TX_CTL1 and EMAC_RX_CTL1 can
+race and lose threshold or DMA-enable updates (for instance during
+stmmac_suspend() or XSK pool reconfiguration, which stop RX DMA before
+TX DMA while IRQs remain live). In addition,
+sun8i_dwmac_enable_dma_transmission() unconditionally sets
+EMAC_TX_DMA_EN, allowing an in-flight poll demand to re-enable TX DMA
+after sun8i_dwmac_dma_stop_tx() has stopped it (for example during
+stmmac_tx_err() ring teardown or suspend).
 
-Call stmmac_enable_dma_transmission() at the end of
-stmmac_bump_dma_threshold() (including when the threshold is already at
-its maximum) so TX DMA exits SUSPEND.
+Rename mac_device_info::irq_ctrl_lock to reg_lock to reflect its wider
+use for shared MAC control registers, pass struct stmmac_priv * to the
+enable_dma_transmission DMA op, serialize all live EMAC_TX_CTL1 and
+EMAC_RX_CTL1 read-modify-writes with priv->hw->reg_lock, and only assert
+EMAC_TX_DMA_START in sun8i_dwmac_enable_dma_transmission() when
+EMAC_TX_DMA_EN is already set.
 
-Discovered by an AI code review agent inspecting the hardware manuals
-and driver code, and reproduced at runtime on Rockchip RK3328 with
-snps,force_thresh_dma_mode (where a TX underflow during a finite 32 KiB
-TCP burst stalled TX DMA in SUSPEND for 208.5 ms until a TCP RTO fired;
-with this fix, TX underflows resumed immediately with zero RTO stalls);
-drafted with Antigravity (AI coding assistant) under the author's
-direction and review, compile-tested with W=1 C=1 on arm and arm64, and
-hardware-tested on Allwinner H616/H618 and Rockchip RK3328.
+Discovered by an AI code review agent while auditing TX underflow
+threshold-bump concurrency on dwmac-sun8i (theoretical race, not
+observed at runtime); drafted with Antigravity (AI coding assistant)
+under the author's direction and review, compile-tested with W=1 C=1 on
+arm and arm64, and hardware-tested on Allwinner H616 and Rockchip
+RK3328/RK3568.
 
-Fixes: a08070acd43a ("stmmac: fix Transmit Underflow error")
+Fixes: 9f93ac8d4085 ("net-next: stmmac: Add dwmac-sun8i")
 Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 ---
-Testing details (with snps,force_thresh_dma_mode):
-- Live A/B reproduction on Rockchip RK3328 (ROC-RK3328-CC, DWMAC1000,
-  1 Gbps) sending finite 32 KiB TCP bursts to Orange Pi 5 Plus (non-
-  stmmac peer) with tcp_early_retrans=0 and DRAM contention:
-  - Before this fix (unpatched next-20261211 b9e6e52465c9): 1 hardware
-    TX underflow (mmc_tx_underflow_error 10 -> 11 at q0_tx_threshold =
-    320) froze TX DMA in SUSPEND, causing a 208.5 ms stall on burst 212
-    (total 253.9 ms, TcpExtTCPTimeouts 0 -> 1, TcpRetransSegs 26 -> 33).
-  - With this fix: 3 hardware TX underflows (mmc_tx_underflow_error
-    1 -> 4, q0_tx_threshold 128 -> 320) across 1200 x 32 KiB bursts
-    produced 0 stalls (>50 ms), TcpExtTCPTimeouts = 0, and clean fast
-    retransmits (TcpExtTCPFastRetrans 1 -> 4).
-- Allwinner H616 (Orange Pi Zero 2) and H618 (Orange Pi Zero 3,
-  dwmac-sun8i): 32 MiB SHA-256-verified TCP transfers triggered
-  hardware TX underflows stepping q0_tx_threshold 64 -> 128 -> 192 ->
-  256 -> 320 with zero stmmac_tx_err() calls or TX stalls; ftrace on
-  H618 confirmed sun8i_dwmac_enable_dma_transmission() running from
-  stmmac_bump_dma_threshold() on both the threshold-bump path and the
-  > 256 resume-only path.
-- Rockchip RK3328 (ROCK Pi E, DWMAC1000): 32 MiB SHA-256-verified TCP
-  transfer triggered a hardware TX underflow (mmc_tx_underflow_error =
-  1, q0_tx_threshold 64 -> 128, DMA CSR6 0x00002902 -> 0x00006902) with
-  zero stalls or errors.
+Note on overlap: James Hilliard has complementary work in progress for
+net-next that similarly renames hw->irq_ctrl_lock to hw->reg_lock and
+serializes EMAC_RX_CTL0/EMAC_RX_CTL1 updates in dwmac-sun8i:
+  https://lore.kernel.org/r/20261207-submit-sun8i-rxall-v1-v5-4-218cf8d99913@gmail.com
+The same lock name (reg_lock) is used here intentionally to minimize
+conflict between the two series.
 ---
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/stmicro/stmmac/common.h  |  6 ++---
+ .../net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 22 +++++++++++--------
+ .../ethernet/stmicro/stmmac/dwmac1000_core.c  |  4 ++--
+ .../net/ethernet/stmicro/stmmac/dwmac4_core.c |  4 ++--
+ .../net/ethernet/stmicro/stmmac/dwmac_dma.h   |  3 ++-
+ .../net/ethernet/stmicro/stmmac/dwmac_lib.c   |  3 ++-
+ .../ethernet/stmicro/stmmac/dwxgmac2_core.c   |  4 ++--
+ drivers/net/ethernet/stmicro/stmmac/hwif.c    |  2 +-
+ drivers/net/ethernet/stmicro/stmmac/hwif.h    |  5 +++--
+ .../net/ethernet/stmicro/stmmac/stmmac_fpe.c  |  4 ++--
+ 10 files changed, 31 insertions(+), 26 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index c40a4484c6c2..89ea9b443260 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -2830,7 +2830,7 @@ static void stmmac_bump_dma_threshold(struct stmmac_priv *priv, u32 chan)
- 	u32 thresh = priv->tx_threshold[chan];
+diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
+index a972bee66504..4e5d0a0b5864 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/common.h
++++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+@@ -641,10 +641,8 @@ struct mac_device_info {
+ 	bool additional_32_addr;
+ 	bool additional_64_addr;
  
- 	if (unlikely(thresh == SF_DMA_MODE) || thresh > 256)
--		return;
-+		goto resume;
+-	/* This spinlock protects read-modify-write of the interrupt
+-	 * mask/enable registers.
+-	 */
+-	spinlock_t irq_ctrl_lock;
++	/* Serializes updates to shared MAC control registers. */
++	spinlock_t reg_lock;
+ };
  
- 	thresh += 64;
+ struct stmmac_rx_routing {
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+index 8e2bd9738775..7c9ef7bb759f 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+@@ -5,6 +5,7 @@
+  * Copyright (C) 2017 Corentin Labbe <clabbe.montjoie@gmail.com>
+  */
  
-@@ -2840,6 +2840,13 @@ static void stmmac_bump_dma_threshold(struct stmmac_priv *priv, u32 chan)
- 		stmmac_set_dma_operation_mode(priv, thresh, SF_DMA_MODE, chan);
++#include <linux/cleanup.h>
+ #include <linux/clk.h>
+ #include <linux/io.h>
+ #include <linux/iopoll.h>
+@@ -20,16 +21,12 @@
+ #include <linux/pm_runtime.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/regmap.h>
++#include <linux/spinlock.h>
+ #include <linux/stmmac.h>
  
- 	priv->tx_threshold[chan] = thresh;
-+
-+resume:
-+	/* TX FIFO underflow suspends the TX DMA engine on legacy DWMAC and
-+	 * sun8i EMAC until a transmit poll demand is issued after clearing
-+	 * the underflow status bit.
-+	 */
-+	stmmac_enable_dma_transmission(priv, priv->ioaddr, chan);
+ #include "stmmac.h"
+ #include "stmmac_platform.h"
+ 
+-/* General notes on dwmac-sun8i:
+- * Locking: no locking is necessary in this file because all necessary locking
+- *		is done in the "stmmac files"
+- */
+-
+ /* struct emac_variant - Describe dwmac-sun8i hardware variant
+  * @syscon_field		reg_field for the syscon's gmac register
+  * @soc_has_internal_phy:	Does the MAC embed an internal PHY
+@@ -415,20 +412,22 @@ static void sun8i_dwmac_dma_start_tx(struct stmmac_priv *priv,
+ {
+ 	u32 v;
+ 
++	guard(spinlock_irqsave)(&priv->hw->reg_lock);
+ 	v = readl(ioaddr + EMAC_TX_CTL1);
+ 	v |= EMAC_TX_DMA_START;
+ 	v |= EMAC_TX_DMA_EN;
+ 	writel(v, ioaddr + EMAC_TX_CTL1);
  }
  
- /**
+-static void sun8i_dwmac_enable_dma_transmission(void __iomem *ioaddr, u32 chan)
++static void sun8i_dwmac_enable_dma_transmission(struct stmmac_priv *priv,
++						void __iomem *ioaddr, u32 chan)
+ {
+ 	u32 v;
+ 
++	guard(spinlock_irqsave)(&priv->hw->reg_lock);
+ 	v = readl(ioaddr + EMAC_TX_CTL1);
+-	v |= EMAC_TX_DMA_START;
+-	v |= EMAC_TX_DMA_EN;
+-	writel(v, ioaddr + EMAC_TX_CTL1);
++	if (v & EMAC_TX_DMA_EN)
++		writel(v | EMAC_TX_DMA_START, ioaddr + EMAC_TX_CTL1);
+ }
+ 
+ static void sun8i_dwmac_dma_stop_tx(struct stmmac_priv *priv,
+@@ -436,6 +435,7 @@ static void sun8i_dwmac_dma_stop_tx(struct stmmac_priv *priv,
+ {
+ 	u32 v;
+ 
++	guard(spinlock_irqsave)(&priv->hw->reg_lock);
+ 	v = readl(ioaddr + EMAC_TX_CTL1);
+ 	v &= ~EMAC_TX_DMA_EN;
+ 	writel(v, ioaddr + EMAC_TX_CTL1);
+@@ -446,6 +446,7 @@ static void sun8i_dwmac_dma_start_rx(struct stmmac_priv *priv,
+ {
+ 	u32 v;
+ 
++	guard(spinlock_irqsave)(&priv->hw->reg_lock);
+ 	v = readl(ioaddr + EMAC_RX_CTL1);
+ 	v |= EMAC_RX_DMA_START;
+ 	v |= EMAC_RX_DMA_EN;
+@@ -457,6 +458,7 @@ static void sun8i_dwmac_dma_stop_rx(struct stmmac_priv *priv,
+ {
+ 	u32 v;
+ 
++	guard(spinlock_irqsave)(&priv->hw->reg_lock);
+ 	v = readl(ioaddr + EMAC_RX_CTL1);
+ 	v &= ~EMAC_RX_DMA_EN;
+ 	writel(v, ioaddr + EMAC_RX_CTL1);
+@@ -540,6 +542,7 @@ static void sun8i_dwmac_dma_operation_mode_rx(struct stmmac_priv *priv,
+ {
+ 	u32 v;
+ 
++	guard(spinlock_irqsave)(&priv->hw->reg_lock);
+ 	v = readl(ioaddr + EMAC_RX_CTL1);
+ 	if (mode == SF_DMA_MODE) {
+ 		v |= EMAC_RX_MD;
+@@ -564,6 +567,7 @@ static void sun8i_dwmac_dma_operation_mode_tx(struct stmmac_priv *priv,
+ {
+ 	u32 v;
+ 
++	guard(spinlock_irqsave)(&priv->hw->reg_lock);
+ 	v = readl(ioaddr + EMAC_TX_CTL1);
+ 	if (mode == SF_DMA_MODE) {
+ 		v |= EMAC_TX_MD;
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac1000_core.c b/drivers/net/ethernet/stmicro/stmmac/dwmac1000_core.c
+index 66337cfd9824..78eada27ef97 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac1000_core.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac1000_core.c
+@@ -70,11 +70,11 @@ static void dwmac1000_irq_modify(struct mac_device_info *hw, u32 disable,
+ 	unsigned long flags;
+ 	u32 value;
+ 
+-	spin_lock_irqsave(&hw->irq_ctrl_lock, flags);
++	spin_lock_irqsave(&hw->reg_lock, flags);
+ 	value = readl(int_mask) | disable;
+ 	value &= ~enable;
+ 	writel(value, int_mask);
+-	spin_unlock_irqrestore(&hw->irq_ctrl_lock, flags);
++	spin_unlock_irqrestore(&hw->reg_lock, flags);
+ }
+ 
+ static int dwmac1000_rx_ipc_enable(struct mac_device_info *hw)
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c b/drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c
+index 259e2ebed8c1..9207af800db0 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c
+@@ -71,11 +71,11 @@ static void dwmac4_irq_modify(struct mac_device_info *hw, u32 disable,
+ 	unsigned long flags;
+ 	u32 value;
+ 
+-	spin_lock_irqsave(&hw->irq_ctrl_lock, flags);
++	spin_lock_irqsave(&hw->reg_lock, flags);
+ 	value = readl(int_mask) & ~disable;
+ 	value |= enable;
+ 	writel(value, int_mask);
+-	spin_unlock_irqrestore(&hw->irq_ctrl_lock, flags);
++	spin_unlock_irqrestore(&hw->reg_lock, flags);
+ }
+ 
+ static void dwmac4_update_caps(struct stmmac_priv *priv)
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac_dma.h b/drivers/net/ethernet/stmicro/stmmac/dwmac_dma.h
+index e1c37ac2c99d..c3f82fea7813 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac_dma.h
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac_dma.h
+@@ -142,7 +142,8 @@ static inline u32 dma_chan_base_addr(u32 base, u32 chan)
+ #define NUM_DWMAC1000_DMA_REGS	23
+ #define NUM_DWMAC4_DMA_REGS	27
+ 
+-void dwmac_enable_dma_transmission(void __iomem *ioaddr, u32 chan);
++void dwmac_enable_dma_transmission(struct stmmac_priv *priv,
++				   void __iomem *ioaddr, u32 chan);
+ void dwmac_enable_dma_reception(void __iomem *ioaddr, u32 chan);
+ void dwmac_enable_dma_irq(struct stmmac_priv *priv, void __iomem *ioaddr,
+ 			  u32 chan, bool rx, bool tx);
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac_lib.c b/drivers/net/ethernet/stmicro/stmmac/dwmac_lib.c
+index a0383f9486c2..c5168dba5f71 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac_lib.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac_lib.c
+@@ -28,7 +28,8 @@ int dwmac_dma_reset(void __iomem *ioaddr)
+ }
+ 
+ /* CSR1 enables the transmit DMA to check for new descriptor */
+-void dwmac_enable_dma_transmission(void __iomem *ioaddr, u32 chan)
++void dwmac_enable_dma_transmission(struct stmmac_priv *priv,
++				   void __iomem *ioaddr, u32 chan)
+ {
+ 	writel(1, ioaddr + DMA_CHAN_XMT_POLL_DEMAND(chan));
+ }
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+index c43e8c597a09..0125a12c48f5 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+@@ -35,11 +35,11 @@ static void dwxgmac2_irq_modify(struct mac_device_info *hw, u32 disable,
+ 	unsigned long flags;
+ 	u32 value;
+ 
+-	spin_lock_irqsave(&hw->irq_ctrl_lock, flags);
++	spin_lock_irqsave(&hw->reg_lock, flags);
+ 	value = readl(int_mask) & ~disable;
+ 	value |= enable;
+ 	writel(value, int_mask);
+-	spin_unlock_irqrestore(&hw->irq_ctrl_lock, flags);
++	spin_unlock_irqrestore(&hw->reg_lock, flags);
+ }
+ 
+ static void dwxgmac2_update_caps(struct stmmac_priv *priv)
+diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.c b/drivers/net/ethernet/stmicro/stmmac/hwif.c
+index 8d26b43ab2a6..df7ce8051ff5 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/hwif.c
++++ b/drivers/net/ethernet/stmicro/stmmac/hwif.c
+@@ -341,7 +341,7 @@ int stmmac_hwif_init(struct stmmac_priv *priv)
+ 		needs_setup = false;
+ 	}
+ 
+-	spin_lock_init(&mac->irq_ctrl_lock);
++	spin_lock_init(&mac->reg_lock);
+ 
+ 	/* Fallback to generic HW */
+ 
+diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.h b/drivers/net/ethernet/stmicro/stmmac/hwif.h
+index 8ae95e91a36a..4b6c13f2829f 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/hwif.h
++++ b/drivers/net/ethernet/stmicro/stmmac/hwif.h
+@@ -191,7 +191,8 @@ struct stmmac_dma_ops {
+ 	/* To track extra statistic (if supported) */
+ 	void (*dma_diagnostic_fr)(struct stmmac_extra_stats *x,
+ 				  void __iomem *ioaddr);
+-	void (*enable_dma_transmission)(void __iomem *ioaddr, u32 chan);
++	void (*enable_dma_transmission)(struct stmmac_priv *priv,
++					void __iomem *ioaddr, u32 chan);
+ 	void (*enable_dma_reception)(void __iomem *ioaddr, u32 chan);
+ 	void (*enable_dma_irq)(struct stmmac_priv *priv, void __iomem *ioaddr,
+ 			       u32 chan, bool rx, bool tx);
+@@ -254,7 +255,7 @@ struct stmmac_dma_ops {
+ #define stmmac_dma_diagnostic_fr(__priv, __args...) \
+ 	stmmac_do_void_callback(__priv, dma, dma_diagnostic_fr, __args)
+ #define stmmac_enable_dma_transmission(__priv, __args...) \
+-	stmmac_do_void_callback(__priv, dma, enable_dma_transmission, __args)
++	stmmac_do_void_callback(__priv, dma, enable_dma_transmission, __priv, __args)
+ #define stmmac_enable_dma_reception(__priv, __args...) \
+ 	stmmac_do_void_callback(__priv, dma, enable_dma_reception, __args)
+ #define stmmac_enable_dma_irq(__priv, __args...) \
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c
+index b6b5ef7c8fc4..8b1ad7e1445d 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c
+@@ -73,7 +73,7 @@ static void stmmac_fpe_configure_pmac(struct ethtool_mmsv *mmsv, bool pmac_enabl
+ 	unsigned long flags;
+ 	u32 value;
+ 
+-	spin_lock_irqsave(&priv->hw->irq_ctrl_lock, flags);
++	spin_lock_irqsave(&priv->hw->reg_lock, flags);
+ 	value = readl(ioaddr + reg->int_en_reg);
+ 
+ 	if (pmac_enable) {
+@@ -88,7 +88,7 @@ static void stmmac_fpe_configure_pmac(struct ethtool_mmsv *mmsv, bool pmac_enabl
+ 	}
+ 
+ 	writel(value, ioaddr + reg->int_en_reg);
+-	spin_unlock_irqrestore(&priv->hw->irq_ctrl_lock, flags);
++	spin_unlock_irqrestore(&priv->hw->reg_lock, flags);
+ }
+ 
+ static void stmmac_fpe_send_mpacket(struct ethtool_mmsv *mmsv,
 -- 
 2.53.0
 
