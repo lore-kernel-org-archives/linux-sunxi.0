@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797237613;
-	b=Q16LdRUQyv3rFciWIZpKbrAlJJ8Xat/38kmzXlCmI01xI0f+UQPiySWRwreiDRp50g0p
-	 nf+/fExRZBujLaHpCi8k0H22M7v+ZCVOHeiubK0yLjHX3OC0srbBwrnVy8ZpmDTxGFBA0
-	 aqmtjSctk8orHy3i5IHynd7cS0WGbnCJ25BdQjBPWNT4eNhqmYy4ECme0GzBaYncnHr7p
-	 K0LOBRfI8TxX1hP8knc9tV8MLKC9Qc/PCFeE4QgMoXXyPIHYsUznWReCLRLLeCkS0SWq8
-	 jMVsU8bOtuzoAoFEXU7wWQH6RVO5zeDLEm+NkGRcbY47fUaBpKXwYaSmlR9l/EB+Wcg==
+	t=1797237715;
+	b=OvNk3vDtYSVa4Vun4jyRb2nb1o1sqsVokcOFhA6ZGgOFsal9VFLxAfex5W2GHHZKZ/y4
+	 ecBjlRzi9LdMvhseh1ZDNGEXyTsj+RQZsnqD5By7Zu9HQqf+qMV5lf9uaFZW28AJo4WmD
+	 n4qhDmnUtTY0bhdWREJKp2OSbUOamLjNqRQ3jfQICCTdMJWDDWEsxURX+A8AY2jJFxAWI
+	 YLxN0Yrw9diGdWMnxzM5W0TYAX173kfLENU68bDK3Un6oGrvdnYjkq7IASXzrAKlPCf2u
+	 jsYGD3W5QqPaTQhH7+IswJ1SfvK3iOrkRIVN4WTm0tbfdvAxmtwb6IMd+8vUzapZzDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797237613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797237715;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=f+T/DmBhav5zgtcSDJfdfL40uCdMTRaiialqXxs7WKk=;
-	b=OwMPeIuugK4kbloGJH9rJZR+lb69rmlcElvIXcwDzsLZBedvurPZhPRTpNujFHzsTbcB
-	 l2E6UzXSTV4eL6utaP4JXEWX9KRV4jjHxbusb41uwY1nQjck947H3xcoMQXEqNk8Va2EZ
-	 LDWMzCzZjVCDur2pYky1JOcgCXX65V6MekiSPuFdsxCrxNtMtv5/Hq137keyjudbjs6X0
-	 GnOh8bXIx5OKjewiw5Hz039BvX6HqOu22Im2HW168RIxQ5IMPODMFPZ9OqAEqN3YQZ/T5
-	 hSDucfL4UO+4uHknStjndRJ2eXKOSJJEIjjU9TQQBCKgKK8WJGz+WhF0+LITe/YE0rw==
+	bh=IY6dph7bFaDmUIzKsLDHjTq70RG8EDvAGT4vD6kjwGc=;
+	b=gNHrLbiLFWsWq52Osw2CxGB+Iw2SKUl18HFStMaGYgZJ95Uhre/rbJhEfThKAfWGwQVN
+	 FFZWWsdmWUpcSs+URIguPqAL9XZJbomr3+CMEnA5dLvgDYpqkwf3Vr5tamOzcNofwsZK/
+	 i/lKBWXgsGNxW5nfE9inhC+PUaIlpokvUvvufdTcVgUv7xzvQ2i9u3KM6kXdz2G9Sf7eB
+	 te33Mfwzc9ZK59tGnXA5LMcBbR3Z0JqbsisU3ObLgR0507DaaEWDriz6s6DDz8ZatLjRg
+	 8OCqU1JCfZkflYTAJTWfR/8DNJriXordG1A5qYqrbAX+5FcJjjIkrk2v0IOfGXsIcQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bwx2+8Wj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oU9csXaL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EBAC606A31D;
-	Mon, 14 Dec 2026 08:40:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0995C606A32D;
+	Mon, 14 Dec 2026 08:41:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bwx2+8Wj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B953A1F00936;
-	Mon, 14 Dec 2026 08:40:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oU9csXaL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A88851F01563;
+	Mon, 14 Dec 2026 08:41:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797237613;
-	bh=f+T/DmBhav5zgtcSDJfdfL40uCdMTRaiialqXxs7WKk=;
+	s=k20260515; t=1797237714;
+	bh=IY6dph7bFaDmUIzKsLDHjTq70RG8EDvAGT4vD6kjwGc=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Bwx2+8WjoRKF1vX9XzoBLbdlrinXj/Iy+fQBWfH7ajayup3V0Rm4J0+ISPINpqHY2
-	 gJt4fauKQvIr5gpdEIfLLyiFl1abo0RYXhVUGJRLPKtF85NNq4sUjRZb1ftN7J0Xhv
-	 j2lc6ikunXdQu8Xr6fMIFr6DmdUi4GC3wIqgjhBGVcA08I7FZAwwiPW3+FzEUw4Svn
-	 diNkpNSQlcScv6VAM8Byppv5v618JgQW3q7yZ37se8uS8e5d9IUJfg90hJLWjy4AEv
-	 Qb2oYcb7Pvtkkfe5rEjxi+sE5cQn/4gp0gSBTKdsQ0c36/LTGf1RN9/q/8rotbyooY
-	 gu4JMIJOTjqkw==
-Message-ID: <1171c5dc-3199-4adc-bee7-b26585654429@kernel.org>
-Date: Mon, 14 Dec 2026 09:40:05 +0100
+	b=oU9csXaLJkApHiYTImkaseO4xVi0V6RgVRJftemenIGNGgCPm+xAA3LpDs8K/6jKX
+	 s/fWK59iSkzMzJuWKiWG2a0nEs0vY7hxSr/N5rbmI17cFgvYOOWGA99spoYogqqQ4F
+	 r8CAGi0XYynYo8IEb712fp1KFPiR9lBbFLVeAR3LpDlM6L3OR1myMjhkFOxzWCWYMj
+	 KJRrpbQnfb2ooMMxIavi902X00zfnYcdBF5LBasIdEuN99gTZC+1RTePils2/cCNAt
+	 +qufw+9sk4H/fuN7AYnEs4StTGvgX5+WdRke3rfKzL74DMPjiGHG/CdeN50jmyPaUa
+	 HbKLirHAn03jQ==
+Message-ID: <f48a2b76-24fe-4240-825e-8e4f0182e199@kernel.org>
+Date: Mon, 14 Dec 2026 09:41:48 +0100
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -52,19 +52,20 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v5 3/3] arm64: dts: allwinner: a523: drop the PA
- GPIO interrupt
-To: Pablo Mazzini <pmazzini@gmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+Subject: Re: [PATCH RESEND v5 2/3] dt-bindings: pinctrl: sun55i-a523: one
+ interrupt per implemented bank
+To: Pablo Mazzini <pmazzini@gmail.com>, Linus Walleij <linusw@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
  Jernej Skrabec <jernej.skrabec@gmail.com>,
  Samuel Holland <samuel@sholland.org>
 Cc: Alastair D'Silva <alastair@d-silva.org>,
  Andre Przywara <andre.przywara@arm.com>, Norman Herms <dockseed@proton.me>,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+ linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-sunxi@lists.linux.dev
 References: <20261210182619.377618-1-pmazzini@gmail.com>
- <20261210182619.377618-4-pmazzini@gmail.com>
+ <20261210182619.377618-3-pmazzini@gmail.com>
 From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=krzk@kernel.org; keydata=
@@ -110,25 +111,27 @@ Autocrypt: addr=krzk@kernel.org; keydata=
  K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
  n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
  qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261210182619.377618-4-pmazzini@gmail.com>
+In-Reply-To: <20261210182619.377618-3-pmazzini@gmail.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 10/12/2026 19:26, Pablo Mazzini wrote:
-> The binding now lists one interrupt per implemented IRQ bank, and the
-> A523 has no PA IRQ bank. Drop its interrupt.
+> The A523 and A733 have no PA pins, the A523's PA IRQ bank is not
+> implemented, and the driver no longer counts it. Go back to one
+> interrupt, and one debounce period, per implemented bank: 10 for both.
 > 
-> Fixes: 6b81aa0c8a4f ("arm64: dts: allwinner: a523: Add missing GPIO interrupt")
+> Fixes: 11f25ac56372 ("dt-bindings: pinctrl: sun55i-a523: increase IRQ banks number")
 > Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
+> Acked-by: Rob Herring (Arm) <robh@kernel.org>
 > Reviewed-by: Alastair D'Silva <alastair@d-silva.org>
 > Reviewed-by: Andre Przywara <andre.przywara@arm.com>
-> Acked-by: Chen-Yu Tsai <wens@kernel.org>
-> ---
-> Chen-Yu asked for this to go through the pinctrl tree with 1/3 and 2/3.
 
-As explained on IRC:
-Commit msg should be explicit that there is ABI breakage and impacted
-users (plus nature of that impact).
+And how does driver going to behave with older DTB?
+
+I see no driver patch (#1) so impossible to say.
+
+Please start using b4 to send patches correctly and be clear about ABI
+and DTS users (e.g. other projects) impact.
 
 Best regards,
 Krzysztof
