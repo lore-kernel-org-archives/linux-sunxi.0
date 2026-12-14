@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797279972;
-	b=OJTceKFLemVAlgXL7NeEFXox8Fo6MPL+bM1L/bkCmvu7FIss9TI3bnvgKypL7tE9heVH
-	 8yZYY7NyJdzHbkB7jcZV8DBlK4cxbyayTbRTcSKxLvvJNaW8oEP+g48rNaIlFisl9Yinh
-	 da06whJjlUF7m8YFdNWP5W+N/eZ2Wxc7aMcpJOPTGcZw1Ua99jXwT8DYRsg5c8amrwynA
-	 Wc3GUQUo6wwRsjBdrViHGlNZ9D5Vw/+hUEjWNw9IoF5hny2oYPl0VblOSt7eeKSpyKjZH
-	 PwmanMJ8XbibiK+dGoIYSygI/a0Z36IYbJmSL/qXN/CVdUoOwJkD9R8PJsRwdTQ61sg==
+	t=1797280133;
+	b=qgFtLXu8SQgRdjvjqu5JFybmWn332ZI4Jh0d/z6GzilZ9YWvSLxqx4Qm6mqZcFcZraKP
+	 wSfKfTqD8z8sqGzVuYL9bdtbVWz1Y1pXJOB8ZWqsA5yaAuV5Zd9V8Vh5m4WluiybDHP/J
+	 k66+ZapNAmhcSbpha3SczDFIlWTbp/6AIocmAGacMf0OoTcgdyy9Yr0jZyB2caxXm3NDb
+	 tUozNSJJN9f41OKbXQ0cuGpyWlPIHuy+uhtqlA/QW4EWDjsJjV++pQwS+j/jW+xX+HJ9F
+	 5+YrpeB/6Tr1scZKAFmVpO6rgYxxOcvmwwFY1WbmKOSUS0XhUVfm0kYJ/ReXXw9H5MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797279972;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797280133;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=C/Fk4aofYd1O4y9O0QbkMfo6RxoU08DSi6bDwsfhWRM=;
-	b=bGcTC+O7O2+f+H2usIfWgvzhSrw6hnkwVuiUnFjyoCjdlC9e+ZIw5e0BCMFEpPsIJjHu
-	 JrH3t91gPoFPlhhwAatpmSUq+z6wtAOVoHG//pDQ+BTqn771e2u/Xy19uL5cGRdrEmSZU
-	 tRApNOZJF1cuaXG8WlgHaGwA1nWaZz6rzqVxpG/4RTYaUez1pvw69d05ApTVD/d9/QKVS
-	 DJxF9YGBa8jNtdMOOUJQqGCtMy7ME9W4hjhbW5/yywumC2X9/WOvdTpXDLehyVnG1V4Z4
-	 ICEhU7maTSE+T7iPeyDKbyn9ydKg8o2jPZPL02oHhNC5phOAtH3pi/F2O4i63ExDZmQ==
+	bh=p5C2AUbJEFHPig4kZEX+V45zCRD1QYyBPxcGkH9v0i4=;
+	b=sTthN+pwlFd3ZQ+bzL+yS9S2VH0f7AdwerOpBys2BiuUtQtGXNI5TuVj4S5CvAaBsISm
+	 O6aY/lBVzEHp+EK4+Zuu6ZzfOd1tAgVX1f7UsoZLscAWRjc7bE/tyHQElvvpMQ9vSy64P
+	 yPv13e5sDc/xHT3u0bLUlryMXzN1fv4z/xaOd493s/yo1n5SXTi4R6AmyFkxzzL38nteT
+	 gSuDXvOUYcXGrOTf6ZEf2uxaO1dc5jGS3A4VRJ2FajssCwcEn7lC0oqo9x4Q1Exg7Ejw/
+	 xsr9M4n0xEhuVwvChElx0+Gqo3UzAUnjKoLVOlEdNr+YX6OW0Ao+0LiLi3gctIhwzlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKdotlku;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ioEN4nb2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD03606A327
-	for <linux-sunxi@lists.linux.dev>; Mon, 14 Dec 2026 20:26:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E55606A692
+	for <linux-sunxi@lists.linux.dev>; Mon, 14 Dec 2026 20:28:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nKdotlku
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E50641F01568
-	for <linux-sunxi@lists.linux.dev>; Mon, 14 Dec 2026 20:26:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ioEN4nb2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0F6E1F01572
+	for <linux-sunxi@lists.linux.dev>; Mon, 14 Dec 2026 20:28:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797279971;
-	bh=C/Fk4aofYd1O4y9O0QbkMfo6RxoU08DSi6bDwsfhWRM=;
+	s=k20260515; t=1797280132;
+	bh=p5C2AUbJEFHPig4kZEX+V45zCRD1QYyBPxcGkH9v0i4=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=nKdotlku1naEuSfRo7VTt7UDAmNgUZQdsOlsBimoUHuMrUZa7XWAZA045CpRu0Kts
-	 w4mE9nxztfgrRnNFFHPhhJaqPC4xZDW+INWFMngkerYxtfO5cFdUkcTv11KCHqslbE
-	 Iqu9JIwSYIHJ2rKYH8GKvwn/pEPDFKv8OLxvyuMwf4hrsqu96U4bYh5ONR5bvextpU
-	 jXRtukbnuAM7g0SmX3bCKrv0W8shBP4rodA1x+1wCvaO/yJdAH4fIGwVOy9MlkplAP
-	 R+RmXKyGcG9StcMwQNzcgnaZmiBokw0LEYrAfxg3z8AQpzfHvNtQ/JY/cWgVE20x3b
-	 h8W63QujIRs3A==
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c0a520df2eso2632198e87.0
-        for <linux-sunxi@lists.linux.dev>; Mon, 14 Dec 2026 12:26:11 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEilT8NA3NR6AlKRP9CMg51bmAnRTr5CfErHVXFagOYEo1aTndVQd6cOjNa1m7C/wMK2uwPgurCJftGwg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGfcZtyTzH/J1rGIb1KEkXC76Fn2tGRfUWVDx5RTfq0pMaqRnZ3
-	1IeFSzpvlRxA1SAJd3Jvln7PZy+CIyPM9TGQVsM8+6zFkHTQhGTWjuSoqBaV7/OxPeE2cjsUg2/
-	MYnZU8HraHBsQ/JcGHzCMVTCdMKib5gs=
-X-Received: by 2002:a05:6512:124a:b0:5c3:94a3:883c with SMTP id
- 2adb3069b0e04-5c51836048bmr2052237e87.4.1797279970722; Mon, 14 Dec 2026
- 12:26:10 -0800 (PST)
+	b=ioEN4nb2Qy+roOs8XeRTPEhnbjwMzFFXs+P38w5YI/y8FabGAL7hm46ji8x6l/tm+
+	 ZhssV9YzNpmGJjSHz6zmih76PvRQhLmxWcA9pXeD6R0x7pzyZuSXlYgG+g8VREKfNc
+	 EkSFpJrtuuEPrL4soFhgnoGuZi3xgcS7RUbzQUez6Qntwppp7WRbjvI+iM5Wka9Sq9
+	 npzGyBfTvSnVTJZqZ5J5yKgsLRW1sBlnupm7IJXDqDz9PyxG+YIFO0DfcTDvIC1j22
+	 l/bp7U+6GnxWMZ7kTMNX3osbaVzd8VPVAF7367uSfC3WRE8lI/XTJPDMCJjA26/qJa
+	 CJoH9cTeMK56Q==
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c51a145899so466360e87.1
+        for <linux-sunxi@lists.linux.dev>; Mon, 14 Dec 2026 12:28:52 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErEELrGvSnt285dZp/7xNQIbfdabXHZVSns7dxaBs1yuVudcAaC3f33sUeFuTOE+9r7zPlXRGp6rv5UeiA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEIe5cgbz0y1YgCDiBvENpgrXrwtpNLdBeuKYr1HKYC8QW6xJQJ
+	6Zrl+QtoPyQ8i44CQOuu63J0C9Pfl4Bt4LmrZVadJGFrCgOI/exqcIcAA824SyOr0Sp4Kc2wDPk
+	CdOl2D58QOKGbw7PeNyZ0OLGt6mnXSaU=
+X-Received: by 2002:a05:6512:407:b0:5c1:4ef6:ac11 with SMTP id
+ 2adb3069b0e04-5c53ef3d774mr28766e87.42.1797280131421; Mon, 14 Dec 2026
+ 12:28:51 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -60,13 +60,13 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 References: <20261210182619.377618-1-pmazzini@gmail.com> <CAD++jL=C5ygECzaQ=VK8OTpnDt+dtjvw=FnzpOP0YuzDn6jvTw@mail.gmail.com>
- <20261213173918.1574091-1-sashal@kernel.org>
-In-Reply-To: <20261213173918.1574091-1-sashal@kernel.org>
+ <20261213173918.1574091-1-sashal@kernel.org> <20261213202551.3974476-1-sashal@kernel.org>
+In-Reply-To: <20261213202551.3974476-1-sashal@kernel.org>
 From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 14 Dec 2026 21:25:58 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmFT6A6RybmaD-ogR4=3GfKQETrNRiYj3=ivYch45M+2w@mail.gmail.com>
-X-Gm-Features: Aa3M54pL6mtZd5kbhpq1xxwhhSwt5JqGtflS5RvFM_qj55bRC36T-EsFWG5Y_rc
-Message-ID: <CAD++jLmFT6A6RybmaD-ogR4=3GfKQETrNRiYj3=ivYch45M+2w@mail.gmail.com>
+Date: Mon, 14 Dec 2026 21:28:37 +0100
+X-Gmail-Original-Message-ID: <CAD++jLnQqLZ9XFoYGCq=cDpJpFWZjFW0Yczs2zixvT_cZObZAw@mail.gmail.com>
+X-Gm-Features: Aa3M54roSot1c9yoCM64_SgOxeO1z3Od27FJxnWeSQZiKhyIOEmCveoeJ5T5Lco
+Message-ID: <CAD++jLnQqLZ9XFoYGCq=cDpJpFWZjFW0Yczs2zixvT_cZObZAw@mail.gmail.com>
 Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from
  the first one that has IRQs
 To: Sasha Levin <sashal@kernel.org>
@@ -82,23 +82,17 @@ Cc: Pablo Mazzini <pmazzini@gmail.com>, Han Gao <gaohan@iscas.ac.cn>,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Dec 13, 2026 at 6:39=E2=80=AFPM Sasha Levin <sashal@kernel.org> wro=
+On Sun, Dec 13, 2026 at 9:25=E2=80=AFPM Sasha Levin <sashal@kernel.org> wro=
 te:
 
-> 88af039582e5 ("Merge branch 'devel' into for-next") resolves the
-> conflict between this and 42d8300b7057 ("pinctrl: sunxi: allow a
-> per-controller IRQ register base") in sunxi_irq_base_reg() like this:
->
->         return (pctl->desc->irq_reg_base ?: IRQ_REGS_OFFSET) +
->                 IRQ_REGS_OFFSET + hw_bank * IRQ_MEM_SIZE;
->
-> That adds IRQ_REGS_OFFSET twice, so on everything but the A733 layout
-> the IRQ registers end up 0x200 too high. It should be:
->
->         return (pctl->desc->irq_reg_base ?: IRQ_REGS_OFFSET) +
->                hw_bank * IRQ_MEM_SIZE;
 
-Ooops, fixed it up.
+> One more thing in that merge: allwinner,sun55i-a523-pinctrl.yaml still
+> has the conflict markers in it. Under input-debounce:
+
+I did a classic: resolved the first conflict and forgot to check if
+there were more of them.
+
+Fixed it up now.
 
 Yours,
 Linus Walleij
