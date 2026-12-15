@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797375352;
-	b=tTrVSJOyAswweMVTlQTRNItZRpbdPE8J5GZZN3C0plC+nfKJvYAnl6+DSebLSLT4fgvx
-	 pbUevRutqPDzQXPqVH6Wb4rQWmXYM6fXaBP27GcklYYKenCx1cY5YpRyseMoOJSjo7dpZ
-	 ekdVXCzEeZZo/BPjBnj+0tlUoxGhN4sLMmNbtWtdkwgzknaIRcxoJj+XXRof365Qi7jvE
-	 GwLGHHufHjYwW3b9CCNa0GksZzXmqBa7yAT217ulUlqxcUTQJptlBxj45P10g72hI5/Yq
-	 D6ozyjsTPeYuxBumycLuofw0bA8A6wd5Xov5pxU0iwyNUghLIjLLjNQEYXWUCXhVuEA==
+	t=1797375353;
+	b=wtRN1p1KX1HStF8nasGAMwacR3+NHOIyGO9/wAObEFQCyVstMOzCXvJx/aALI6YY8xyE
+	 nVMJhO1IlVWXThtaEZGSe7eWpQzXQvXAXob1oCWVB+JWkYWyf8REQIYK9ZhaBTCMR6pwK
+	 PomkYQG6qCvxg8A97O/u+ifFN44KlzInkwYAgPl5o1NUF0YG3LxHon8Un6LbxOulfdLHr
+	 8d+aVydpkjpdVusjPJaSafiOhC5r2VaQ2h/nXsVH02snKNudW3/0HBO/r+vBV7fbGXzGw
+	 JFQX2MX8m2a7zf2N8S2Q1xFlKo+UfqwHVEUMArQLIvIGmStmQT9cyHjpPzsz6XHEf2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797375352;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797375353;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=he/ugDU0FWSagobQ5xLsKSAwKwN1rm8DdrUwrlnzY+I=;
-	b=HRBRoM3z0WKKx2uA4nbpkukAhJ9SiP3dKtTXPUHUr9evtCjrzbZEIqWmQqkK01spNckP
-	 ucW1Xrj+hnhMyj2A9afcfppSP1iP5K8rgG2GyC5vobnomxMm7HeHiVyXXMKwZw9TVfDp7
-	 TenU4H24foGXeVaz/xJZ6gz6bJUgLFn1ONmD0KSsR3Jz4E4R6lIyiINzL9/8i0AIQR6Oy
-	 BS8P/28ovJqybjM6tMOxZT21eVtO6QQ5l7ENfhSfNwWH6/OwxhilwEJCWzvv/IWPPnQHr
-	 1iCXT5esjWx44RhyGaijvnWFialPVmsjGUDQpaFYLaX/n3YV/lrO9Ueju8eugc+6fig==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=5DsPJa1Rvk5MI5vTADMuznCu8ghRj6RdQWtEPG+baas=;
+	b=4M84LDRbJcQlIcHbA+8FZY0tVuV/5h2Wrw2sjCRC6dqfFW5gF55FiOEvDLoWfRuj4uEW
+	 xMIrzurOm1G/hewuWoTaUWRurBlx7azp/QNQjKhBeUqMzZFjolkh+kjGuvmanq4va8Dbl
+	 ydL0T/8fHy7uW1877stx7mZ58jo8TFRiiaBIYhdLvqVzHf6UiFesf/WWNKQ7G75fsxODh
+	 KgXsS25uE/b7dHTNHb/te4I5gOOAOxqvtcHYZQ5cfF6hjtPmGeILjpCMh9xY281EvF1QE
+	 buPNws9Wq3xmWX9wjUIjwwcsgYrgjM7YG0P2kIRz7bBvHn2Lvt8pTATTdqOBYs+mMkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6I2b1Yv;
-	arc=none smtp.remote-ip=209.85.167.169
-Received: from mail-oi1-f169.google.com (mail-oi1-f169.google.com [209.85.167.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AF8ast+0;
+	arc=none smtp.remote-ip=209.85.167.173
+Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 587B3606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CB28606A326
 	for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 22:55:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 587B3606A32C
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CB28606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n6I2b1Yv
-Received: by mail-oi1-f169.google.com with SMTP id 5614622812f47-4e4a4d77e5bso1124912b6e.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AF8ast+0
+Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-57297329b3eso790855b6e.0
         for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 14:55:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797375351; x=1797980151; darn=lists.linux.dev;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=he/ugDU0FWSagobQ5xLsKSAwKwN1rm8DdrUwrlnzY+I=;
-        b=n6I2b1YvHc3QVMBT/eRuFskovrWa8IxkeDmD97KWUN69ukPpXuLC43ajMsK01us+FB
-         m9hfaGhFRBTP/a+7Pq7Cq95cIsUkIvfmAJvVtBxReHp3dKL9L4GeR+DtQjGtgjUBYXr4
-         xBpXorGRhIHY9kUE5iUtq/2fLmEcgPFjJjy3KwHuiWpl2WKtt22ykuhYbedW28mWkJh/
-         EOFfT6hv/pPeXW/OaNSeWWoN9GuKp57oE84ROzOw/qWAumIjqV39kQfcZMeQt0tFoD0l
-         faJVvE3ku/bazcmvSOmNpOFnvuZlbGm/4YbSxEbfc0L/XVSF8ib0949hD9Eg9oyVzveI
-         3Q6g==
+        d=gmail.com; s=20260707; t=1797375350; x=1797980150; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=5DsPJa1Rvk5MI5vTADMuznCu8ghRj6RdQWtEPG+baas=;
+        b=AF8ast+0Q+AP4iZ0amTYcPdpuFqYwDERzpF9XmmEV4ddxISOyrXI343WMhOG8JU7W9
+         Wtms6VdsRtSXHgr2eS0tCQSJNtZAOoNzx1FhNpVdhH9ptzmIjEsJZi7WOry6NdYEYRkI
+         obJP2VXO0LgVzpQ9pdHthdo+TAOrj3xtyWu8CbNGKOfQmsE7t8ak1A38afNozN0gX2oO
+         CspAdDVO5m/lysJXK3c51XzCd8umbr9uFwmuYqZV4Fec6W0pUOkKbC483H22f30udnwj
+         QKljRTulF19OQ/m8yCpd1tScRytE2P1PQkzT+WVmMtxXlWF95K50RO6UnZ+ivSDxU2vb
+         dwyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797375351; x=1797980151;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=he/ugDU0FWSagobQ5xLsKSAwKwN1rm8DdrUwrlnzY+I=;
-        b=yACBE8JUeOWcfZY/DHosYfzNFcmb7LCapNR3bnXJRkvj6Xomj+tzyIJeDrps8epGHR
-         mkOUBzCE7qbOjl1q/Hj7ylGfb8hLjJPhz3mUeJewNxlLGlbraExjwqNL1cbe5MYG5zb8
-         64K8KkDgjFUVRMOZKvEp1RDZhjiB4SrLLvmpGMqpP0ArKpEqVVOfQ/XNWinstq0wAW2X
-         wLVLzreUfynwNa/XUnSSBFK5TJEjtu2NerALQEXwUTNOLToztM4dXTvbB5e+QiLyvjtX
-         nEI0Stb/p2KA2WsRxgtH5xyZ9IH/x7/uvMN4B0zCosAnTd7ukRYObTsGTRJu/F7WZtI5
-         kubA==
-X-Forwarded-Encrypted: i=1; AL+hErF4fiV17im56vlt7h3guAw2Ml6WxNazZ0GHI7w6FwFY2lOVBG1jHb6ZmYiJHhCr+ICR5FK5+e5Ip8Zk3w==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFAB4TqcAHoiZIUKLagOA77KwT4Rlc8gUno0lZXHMGUdxzdw/qT
-	naIs7xD+OWyrdK6Butmyte3lPYjquWuVp7hFeyl8R44k0iz//TIDVFRG
-X-Gm-Gg: AZFdTZct4Oq7PNYdZfHYYFYLFwiudhKZI1TYYDXwLlStCgj3A28/cAZYR0cnpjsMGuN
-	6hfTChi0Wen9P1fLqO18v8uCSXumxOpK9fSwrCYwBOyrUstCtl+nTBQFm2B2rxrxCHqO3aXed2Y
-	vG1jDxLNbAxX1K19vYX25cbeeZag9TX7ID0n9aRhT0vk/alFzynpgNfxoPRMS4bROJSGo/gRhW+
-	09EBks4wmxdQG6c7a4wV618kkS5fZ1JrgiRCUKByDADf+5TPW3IAKCKppjJjFwuIWF025b/v0w+
-	/UW9p++vUWO2n87TEC+KGLJZf99vOJ5rETPRcL2ldCi1Gp/DwdbhW0IHEapjSIsGB5vx3uQXOUD
-	p3CnkxPZcFkqP4YpoRraLV849bk4sA3B7lZqEKWzsgCPOi6fFeGIOWBPc67E5CTYo4md9DbkjDe
-	HtPrt0s7pxg0xdOiwn5KQ19KBfUawLndgVFXFcGUdwbe2c30woAFLvhfoiqRVcZNW10zpPJ5cTW
-	uFynJMhTLf1HbqY7bjgw8dnjSZKwXXQugzPlsJnvlokn1cv1+3nZxBIFToRvWfkVLREm/o/KFZG
-	web55fc8uefF58WnI5l+Nxl3ZzuX2hAi+KLQvAYFqvdlHiPJUQF+QewS+vE48/KMleLZL/bdSFP
-	UuTtGgmjMyT06ZejutmgpPyjPhcjOiSibkl8BCkZtCqL3g22/T7Uhv+/+fSchSt5fh9m4daHw/U
-	h+VdU7l3qMymKHw8gBhFaQ9hU8Yp7pxEzZG4wHPoFcdeTXB1WswUdSUm0F12p0Zy0QALh8sDddB
-	NwPOyi7ogSvu+YfdkBWHJW1tRU=
-X-Received: by 2002:a05:6808:c121:b0:4a4:64b0:bf5e with SMTP id 5614622812f47-5824280957fmr196492b6e.2.1797375351027;
-        Tue, 15 Dec 2026 14:55:51 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797375350; x=1797980150;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=5DsPJa1Rvk5MI5vTADMuznCu8ghRj6RdQWtEPG+baas=;
+        b=e3eWgwjpzC10TyAB+Ev/KuUXfNRjdtZDBH6o5/Da7FJboEtW7yWEytRBGx9f5ixa/i
+         sin07xzQoOHR9E8JIRHBdA9WFLwWpzepl9Gi+Mack9Ugc4hb6hS7XS+rlxQ8VRRr9J8T
+         VgeysuDBWoy3JAKlmJo+p+W5PGeBUBzbZDd5hkMVnNIaZ+OheP+2e4hdZyiR/cpwTSjn
+         xQFXVNfCai5CyByTGz4X+v6SvlzoT1QBeduOWIJOI7ggThZQE31hWWL/fEt8H2E7B7Bt
+         z1nc4zKDLl9x3ZmoP7oNmd6gj6yT4i4w7TiyAbjKLVSBsCk+d3c4iMFHVnszZosobarM
+         w2IA==
+X-Forwarded-Encrypted: i=1; AL+hErE4vpbcQ8DuqvFeJEAZ4inj+LzxWNK+D0YpIYZzG6LPxGBApbx6OQXO0ORfwoJcwwPfzS7ui1cIs81E3Q==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHzpB0QwIciCvI6Bo1GOlRdTALRHxLxiwSOljn75zV010Jn4Hqi
+	PGOgjGt9ADlDT2dkTZeMNmpSGrv3V8+1f3VlZPzIc4it/lXjRjpgsPtJ
+X-Gm-Gg: AZFdTZfYmaleOWIrz8UeC+xL8uFcLKygoUSxqqLidB+Xwin90OCTG3VEdppz9p96Os+
+	XiBwEcOaKWifPhgpdNmaaYqGjL+yo263DAg9RCWTzgFwZUfL7mGohveTC3zHaT4MVm3yJvDU8jM
+	wNz31hdHCEC3W4UhCGOO7rifGorW16Av9pZi9O2TtjBkNL4DQs9VMz8gxC1PHRL3lOsL3U1JN7G
+	UTpj77jnnzioDlLYJ1qU5WEcO9KPqfJCKfAfN+XMhcUTqIBEXtVXbw2K8VDonSnceoiXkQakoNT
+	UAK7NkTCD3fp+3/gcBi5KZFE3nkFFRjKYXoP/BWR6v3ejrz82Dh2rIOCHD29Iq9IkH1bqQPtY8x
+	UFRLgcBKGL1tzt5h0KfzIXF01ocsKrnuJYf0T3Uq1PlpX9xDkWXtDrSnJq5IqLgWwJz1MGOXazK
+	5OxZJuutyxX6aYGNNphBPecwBc5eup2znwYaiexEwsxQ479njMznp8JS9frDw5Gg4bF8YuwPv9a
+	h1Sbl9tEMElFefs8G3dA2g3JhEJRuhIT2lvrtiqBgjt71jyWdwcwDsE4ErHPn4RrhbSJmLmXByU
+	OZKIMwjCq051BxVFwhvN3uiCLuUnXNUkWDEBEdrsIka9hqpUCL1Eik9PRjLXLCfPJctnTORoulq
+	N5NSRAEGm0zV+wgKZ1JDtHuIJfVunenJN+IgKffNBCr3BFM9bo6Uc5dCvGzerKffchOCiv/sjMn
+	gFwddJ0w9TO1NqMwCxglV/KwFGBj/ZQmSiflLo0h/vqMuNUoNKOo/EpuY/67rXlF1XsVVAkSGVZ
+	O2PSw==
+X-Received: by 2002:a05:6808:150a:b0:4c4:c7cc:f8ee with SMTP id 5614622812f47-5824257400dmr258752b6e.13.1797375349717;
+        Tue, 15 Dec 2026 14:55:49 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043e8e067sm2411302b6e.11.2026.12.15.14.55.49
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043e8e067sm2411302b6e.11.2026.12.15.14.55.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:55:50 -0800 (PST)
+        Tue, 15 Dec 2026 14:55:49 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 15 Dec 2026 15:55:40 -0700
-Subject: [PATCH v4 1/8] dmaengine: virt-dma: share callback-safe descriptor
- retirement
+Subject: [PATCH v4 0/8] dmaengine: sun4i: fix callback lifetime and IRQ
+ ownership
+Date: Tue, 15 Dec 2026 15:55:39 -0700
+Message-Id: <20261215-submit-sun4i-dma-callback-lifetime-v1-v4-0-e71a5e5a8994@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -97,9 +97,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-submit-sun4i-dma-callback-lifetime-v1-v4-1-e71a5e5a8994@gmail.com>
-References: <20261215-submit-sun4i-dma-callback-lifetime-v1-v4-0-e71a5e5a8994@gmail.com>
-In-Reply-To: <20261215-submit-sun4i-dma-callback-lifetime-v1-v4-0-e71a5e5a8994@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XOz4qDMBAG8FeRnDtL/pioe+p7lB6SOKmzNboYK
+ y3Fd9/YvcieujAwfDD8vnmyhBNhYp/Fk024UKJxyKE8FMx3drggUJszk1waIbiCdHOR5ryGkqC
+ NFrzte2f9FXoKOFNEWAQ4IxrJDXeVCSxb3xMGur96TuffnKEv9POGbxcdpXmcHq9HFrHd/bczj
+ 4DSa8uNVoKX4XiJlvoPP0a2dS5ypwr9riqBQ3BVK3VdcRnqv6raq827qsqqapS2GHTdumavruv
+ 6A9eknpyYAQAA
+X-Change-ID: 20261103-submit-sun4i-dma-callback-lifetime-v1-b6192060b76f
 To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
  Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
  Samuel Holland <samuel@sholland.org>, Hans de Goede <hansg@kernel.org>, 
@@ -110,75 +113,75 @@ Cc: dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-A cyclic callback can retain its descriptor after the tasklet drops the
-virtual-channel lock. Collecting and freeing that descriptor during
-atomic termination does not wait for the callback, and clearing
-vc->cyclic alone only cancels a callback which has not started.
+On Allwinner sun4i DMA controllers, a cyclic callback can still be
+running when the driver frees its descriptor. Reusing a physical
+channel can let an interrupt from the previous transfer complete a new
+one or disable its interrupts. Queued-transfer residue can also include
+the active transfer's hardware byte count.
 
-Add vchan_terminate_engine_owned_descriptors() to clear a pending
-cyclic callback and collect submitted, issued and completed
-descriptors. Retain the active cyclic descriptor until synchronization
-drains callbacks, while returning the other collected descriptors for
-immediate reclamation. The tasklet remains responsible for descriptors
-it has already detached.
-
-Leave prepared descriptors on desc_allocated: the client still owns
-them and may submit them after terminating earlier work. Freeing
-channel resources, unlike termination, still releases these
-descriptors.
+Patch 1 adds a virt-dma helper for callback-safe descriptor retirement.
+Patch 2 marks the lockless physical-channel owner lookup. Patches 3
+and 4 correct queued-transfer residue and keep cyclic position queries
+short under the channel lock. Patch 5 serializes interrupt handling with
+termination. Patch 6 drains cyclic callbacks before reclaiming their
+descriptors. Patch 7 retires interrupt state before channel reuse.
+Patch 8 limits IRQ redispatch to completed channels and those waiting
+for a physical channel.
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+
 ---
- drivers/dma/virt-dma.h | 28 +++++++++++++++++++++++++++-
- 1 file changed, 27 insertions(+), 1 deletion(-)
+Changes in v4:
+- Correct queued-transfer residue and cache cyclic residue before
+  adding the interrupt-side virtual-channel lock.
+- Batch completed-channel retirement and avoid claiming idle channels
+  during redispatch.
+- Track waiting channels so the IRQ handler can skip unrelated virtual
+  channel locks.
+- Reclaim non-cyclic descriptors at termination; defer only the active
+  cyclic descriptor to avoid accumulation across repeated aborts.
+- Rename the helper to vchan_terminate_engine_owned_descriptors()
+  to describe which descriptors it retires (Frank Li).
+- Split the READ_ONCE()/WRITE_ONCE() changes and the IRQ locking
+  changes into separate patches (Frank Li).
+- Rebase on dmaengine/fixes.
+- Link to v3: https://patch.msgid.link/20261119-submit-sun4i-dma-callback-lifetime-v1-v3-0-3935aef58db9@gmail.com
 
-diff --git a/drivers/dma/virt-dma.h b/drivers/dma/virt-dma.h
-index abf2ae737c30..6fbee63d0e16 100644
---- a/drivers/dma/virt-dma.h
-+++ b/drivers/dma/virt-dma.h
-@@ -163,6 +163,32 @@ static inline void vchan_terminate_vdesc(struct virt_dma_desc *vd)
- 		vc->cyclic = NULL;
- }
- 
-+/**
-+ * vchan_terminate_engine_owned_descriptors - retire work until callbacks drain
-+ * @vc: virtual channel to terminate
-+ * @retained: active descriptor which may still be used by a callback
-+ * @head: receives descriptors which can be freed immediately
-+ *
-+ * The caller must hold vc.lock and prevent further callback publication.
-+ * Submitted, issued and completed descriptors are moved to @head, except for
-+ * @retained, which stays on desc_terminated until vchan_synchronize() drains
-+ * callbacks. The caller may free @head after dropping vc.lock. Prepared
-+ * descriptors remain available for submission. The completion tasklet owns
-+ * descriptors it already detached.
-+ */
-+static inline void vchan_terminate_engine_owned_descriptors(struct virt_dma_chan *vc,
-+		struct virt_dma_desc *retained, struct list_head *head)
-+{
-+	lockdep_assert_held(&vc->lock);
-+
-+	vc->cyclic = NULL;
-+	list_splice_tail_init(&vc->desc_submitted, head);
-+	list_splice_tail_init(&vc->desc_issued, head);
-+	list_splice_tail_init(&vc->desc_completed, head);
-+	if (retained)
-+		list_move_tail(&retained->node, &vc->desc_terminated);
-+}
-+
- /**
-  * vchan_next_desc - peek at the next descriptor to be processed
-  * @vc: virtual channel to obtain descriptor from
-@@ -232,7 +258,7 @@ static inline const char *vchan_chan_name(struct virt_dma_chan *vc)
-  * Makes sure that all scheduled or active callbacks have finished running. For
-  * proper operation the caller has to ensure that no new callbacks are scheduled
-  * after the invocation of this function started.
-- * Free up the terminated cyclic descriptor to prevent memory leakage.
-+ * Free or recycle terminated descriptors after their callbacks have drained.
-  */
- static inline void vchan_synchronize(struct virt_dma_chan *vc)
- {
+Changes in v3:
+- Leave prepared descriptors with the client during termination so they
+  can still be submitted after synchronization, following Frank's review:
+  https://lore.kernel.org/r/av8mu_ZFxNKSgFTK@SMW015318/
+- Link to v2: https://patch.msgid.link/20261115-submit-sun4i-dma-callback-lifetime-v1-v2-0-fb7d258702f8@gmail.com
 
--- 
-2.53.0
+Changes in v2:
+- Add a shared virt-dma descriptor-retirement helper before the sun4i
+  fix, following Frank's review.
+- Retain all collected descriptors until synchronization, avoiding
+  provider-specific cyclic checks and preserving repeated termination.
+- Retire pending IRQ state before physical-channel reuse and acknowledge
+  events under the owning virtual channel's lock in a separate fix.
+- Link to v1: https://patch.msgid.link/20261103-submit-sun4i-dma-callback-lifetime-v1-v1-1-4c5a0653104f@gmail.com
+
+---
+James Hilliard (8):
+      dmaengine: virt-dma: share callback-safe descriptor retirement
+      dmaengine: sun4i: mark lockless accesses to the physical channel owner
+      dmaengine: sun4i: keep active byte count out of queued residue
+      dmaengine: sun4i: cache cyclic residue outside the channel lock
+      dmaengine: sun4i: serialize IRQ handling with channel termination
+      dmaengine: sun4i: retain cyclic descriptors until callbacks drain
+      dmaengine: sun4i: retire interrupt state before channel reuse
+      dmaengine: sun4i: limit IRQ redispatch to channels needing service
+
+ drivers/dma/sun4i-dma.c | 241 +++++++++++++++++++++++++-----------------------
+ drivers/dma/virt-dma.h  |  28 +++++-
+ 2 files changed, 153 insertions(+), 116 deletions(-)
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/vkoul/dmaengine.git fixes
+change-id: 20261103-submit-sun4i-dma-callback-lifetime-v1-b6192060b76f
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
