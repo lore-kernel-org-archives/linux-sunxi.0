@@ -1,98 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797356160;
-	b=a64BEPhGs4jWpHlEaQ+ak6+UY4PYpeYDup3GuUPK6kESy5a21cpXFWz9yovDbU/GZrBl
-	 Af5rzWm0zQE+7HTL35CNrMKWgbh3+ZKi0r444vVzbV1vGCDo7Rdrc4gJbpPAC7zDdhkMl
-	 dJA/LwuuFealBhcthYvnSWY8BzQpHhLbVxLBuAhV7mMVYJRwmzi7/hq9Wq1p8GEMYkS2N
-	 b9AGL6CsogmqcgIDkgwiZcJ2AjdHvk4lDVmcKQ2pkYQe7hKxwGsoo96w2ceuUC7chtd7u
-	 11Df8TNkDJ2axstNbre5o6/NaRzSByfUrcd3ZBAf6KluTTK0xA0I2br6NqiOHiVgeCA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356160;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=s9pzqPIMOObBd0KPeru/7UxveqL3zloycO01h1VDW9k=;
-	b=1/Uxe138sIFBKyWlLKdbuYybFmo0OoidN4/DJPO2xK5u9x97H7iHxPJuhyavXoKrD5kJ
-	 4da13ihFJyLw8DEGTnw0rjD9oqapZh2SrYLHeoqxOtUUoD94J+ecMtlx2/sinUMRWxX6X
-	 b4z1adI/sgvYgSBJqh3TTDZpWTnXbdxC+Bq5WV24Z7AmWD54UxOkE6nrFCAKe4VAnEgnM
-	 2nrRgLkWJw7QWH4EBdeppSmgNy3mjHLUjijNqfk8/TPi0V7fQZJ+THvE881z4851AnRdh
-	 YlRTg3AFW8lKlyJenvumjD3w9eB1v14nWJja+qulgf4XUo3w2IMD3ssMUSLVJUX9xEg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qpQgYtP6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.43
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011043.outbound.protection.outlook.com [52.101.65.43])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797356352;
+	b=yOsJbHkf7hb+HIwtKmvRiJvKmeev5/7uT3Xkz6Bbu5q6SwiGvfu8O0IEd+OIDCO+O0Wb
+	 4ep6jx+WdDo04+FiQ/xwTxS9uANXRUenZGicLgOoJuZ87UdpR1Q0vbEU0GnxrPN8sniZE
+	 Q2sblDTB4D8xZLFMwXtc3nu4pLl5Po+k/SFjV8jwMg7FCGEFQxO1LThpaYEpV/PhIbAex
+	 6USyJ/Sxis5mzE0SFB7xvcEB53cSOzZPD5xa0mJ4/OT5T8fKQNRZQqFfd6x4anRLOg5fR
+	 Zc+9yZtiy4+l1Lh5j4hiB2HRETkTyKnm9Rw8+OrSTmBSMOAczEcA77PDy8EqVM9R21w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356352;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9SdnXvfvhlKHZG5WMxQAPvQk49NZpPyHP8eytL5cJ8A=;
+	b=5hdTu89CfDolhTaE7Q44ZAP2gSNTOUpq4282PcvOtPkds2Gl/CLljD/4A3dG/g6ISeiX
+	 8N1kBPIRUVy/RJerak9uyHkyIMosT9C/ydZqX+BI044ZaVp3MDhrZ+E5POSEt3BsFZFRk
+	 5wo4NacJRz02mDueLOdFWQejI7QR5EQUsWei1fkGDGWS/p1ZdgzTGA1WvvkFL6+ySkX6S
+	 SzUbl1DneJjbe7KFgGFd4OToRCM2jfSYhU9y0immAc36ckGqaxeQPh36JuXaAoP7Dm1fq
+	 /I1ospQhj3A8yO4WwH4/zdgB1+t7nJ07HNSMJ3wlmLYLaptKvlxDwbZW/gUxI97+2ig==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLqUZjV0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3800606A31F
-	for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 17:35:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3800606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEA7D606A31D
+	for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 17:39:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qpQgYtP6
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=a2GL4aQx9w3A6eFa3b+C+8DFeRAS+NjbjG9KBmI44qrdzCK5/lnDaMF4p42IrRV2xVccbubSzyZhaR/y20TnlgaE+NHcbY9VGZABeXP2WS5EPtCohSKAawLR/lY6H/NjFZIHsKgVAyOna5I1xNHKIrAKEpX6KnerCKDecBVkUbOmZTQJrtn8+XCLb6LYWlX5wRXqQhm0kDOC0irIWdrHnblBFSGx+92LDDNKWTj2hhD+H96f2aUQn+Tgdh9HFw9kTFo4aXrI3x11X0nZiJesB1r8Zr3L1m+WvDOwnqUBNSJVc0iZcI/XG6UxAS6QmouQBaxdWC/qepNQHLmZzE08Bg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=s9pzqPIMOObBd0KPeru/7UxveqL3zloycO01h1VDW9k=;
- b=DeO49dXC3wWxREo50346GQWCRTtwUUHNPF/YExsUhWqaCbIu9fbaOeysW+LeLLj5s6LUlEQf9omkjvhV8sAEoRul5j0aVPP+LpLl83fnhOrFEtVdyWTWFV0IMOSd3khO6skV2okBiEP+zsIOk1mdcu/ykKf2VJAqy80eONvKQj6di6PdCWweCKUADozviUI28P+51stOQRfv+bPO/Q6ABvdybr0F9Jdg07nFRIz+ZQixz9Rt1eNEYsU1v3VY6k91pOfhoM4Y/IrTa8C6Pv5Krdqa1gwxX7WL9Hp57pFtx9FvQiGdmqYIV6ylKYnAgBddF1Cb6JexZXKbxm++KEHTIA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=s9pzqPIMOObBd0KPeru/7UxveqL3zloycO01h1VDW9k=;
- b=qpQgYtP6LxDxAPr3pvsoFMb7m/PfKpw8m8fFdvB1hwKatWOEzNHJV+xA1MgAkDBupfH9H0u3PdmEO5H65g+LHLeaibWb5K+hZG/wHPVrPBr9X5dSd4RT0sMDf6Rt0o49QZliWGhMbprbBRLC7JE4qvmag3kuHiCb8+xzrjuy+JBLSw+dlaqZcrI7M4tQI2t7+X1kCSNpIYqTjlSXKY1EckNxOhmcO/LXYI/nEWRQaMV1jB3rGoLjVITezik/Lxc+Z2nUpPB6VprYFyrTR76/YupduOwVrsrSB82HullkPEq8dYtY4EkUiwc0tpUE5inyzLWGRgWREo/1vtNcYmDADA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by GV2PR04MB11834.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 17:35:55 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 17:35:55 +0000
-Date: Tue, 15 Dec 2026 12:35:46 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Hans de Goede <hansg@kernel.org>,
-	Emilio =?iso-8859-1?Q?L=F3pez?= <emilio@elopez.com.ar>,
-	Maxime Ripard <mripard@kernel.org>, dmaengine@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] dmaengine: virt-dma: share deferred descriptor
- retirement
-Message-ID: <ayF6clDXsaH5YOlT@lizhi-Precision-Tower-5810>
-References: <20261119-submit-sun4i-dma-callback-lifetime-v1-v3-0-3935aef58db9@gmail.com>
- <20261119-submit-sun4i-dma-callback-lifetime-v1-v3-1-3935aef58db9@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119-submit-sun4i-dma-callback-lifetime-v1-v3-1-3935aef58db9@gmail.com>
-X-ClientProxiedBy: PH8PR02CA0040.namprd02.prod.outlook.com
- (2603:10b6:510:2da::17) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KLqUZjV0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 870881F01565;
+	Tue, 15 Dec 2026 17:39:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797356352;
+	bh=9SdnXvfvhlKHZG5WMxQAPvQk49NZpPyHP8eytL5cJ8A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KLqUZjV0PxZ54vMQlreQ9LCFXMo2B3KH1uRL6zzYxRh/QKd09Fj37eU0w+DOQBHXv
+	 7h/rhnIKYhHYT+FYncoqE2IaYxAmWBezLio4YGKQYnQjKMBsSVCRAJgmLOi2sFxCrf
+	 kVyH7HXBHHK5437piXfxYRKoPqjhdVxDfs4Zj42W66jqzvftAD/rWgVhEj5RkQ+gMW
+	 eum12iH733k7AtW+/t+KLHAn+n8k3k071mR0rxZGCTosRpInDCITMpHE7P+rjJ0HGP
+	 e6+zXc8ESMe4QyvT/5UFFZr9WKYE4qtls00uss4aRCxBbr6VQwAQqA0b2+sVuBfQnH
+	 e/+3Gc2Cpe5Dw==
+Message-ID: <sashiko-outbox-271175@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net 4/6] net: stmmac: Resume TX DMA after underflow in
+ stmmac_bump_dma_threshold()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Chen-Yu Tsai" <wens@kernel.org>
+Cc: linux-sunxi@lists.linux.dev
+In-Reply-To: <20261214173815.1457826-5-wens@kernel.org>
+References: <20261214173815.1457826-1-wens@kernel.org>
+ <20261214173815.1457826-5-wens@kernel.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -102,136 +61,76 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV2PR04MB11834:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 7b5e4772-610a-49d3-9c4f-e9f85bb0df9d
-request-id: aedec192-d258-4dba-56cd-08df5ad1df69
-X-MS-Office365-Filtering-Correlation-Id: aedec192-d258-4dba-56cd-08df5ad1df69
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|23010399003|366016|7416014|19092799006|10067099003|261022105027099003|261102123227099003|261028144727099003|261022075727099003|261021121427099003|261021123027099003|261009223027099003|261026140227099003|261026121527099003|4143699003|11063799006|5023799004|56012099006|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	Y5xUUTGdJ/ARcLG1Tc282xX+f6LcdrRPmLNjxHVZ/amji9tJHf0u6/WyKCom+Q3hTaJZps0v9KVxnZi6CgG5srJqetjJqxm+Bmag4C/YVKCiEvymxlW/VltRCG/rKwLzyG13O33SbF3gGpUibUZxNEWAvf1WibMs8tqUO5lQsjvUtzQtEsXKJErMd/Ggqa3OGBehVyVAfThnkMXuvd05FnUOTQkYvzYSBUwV4ijRFoOvS5sviHsClZUoEQG2u6xkGn4I07DD3e9RrgiUSqp4ayhlnShw7HMeWF7oBVMbPdLGykOiGyMaQBy0b1Jr9oVGSoa8NS18n+czv5o3YpZgExvfIWTu+NcERZd71uWHcjFlWMTNZ0rkD2mNSycEW6ecUxfnu05aOTNs1hWYiOzFB2b8ZEYWkKlOnBmLollfn1MrRAprOmMY5JawE1XJQehrC4ujJ0pf2X0a05IuOqYZFGmcJzlnoH0A2KADNbGV9EWOPzT8tGmGAWCTNvxky53KebQkaDST3rDoY/tbwlDK7EckDDsrkGgASNHfKyktfLneT1n3GRBPUljJ7o34t00jNiV6E572BQb1L0lti4FkD5M2UZSmWpCNnsdJJblMBuil5GO5MmtuwzoIOA28kT16
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(366016)(7416014)(19092799006)(10067099003)(261022105027099003)(261102123227099003)(261028144727099003)(261022075727099003)(261021121427099003)(261021123027099003)(261009223027099003)(261026140227099003)(261026121527099003)(4143699003)(11063799006)(5023799004)(56012099006)(22082099003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?Ncw5cx7zW3rVn3v2JSfyOUHkKcHfBLm30ggAwdGX9x6NRaWs5u4vF84ToIT3?=
- =?us-ascii?Q?57irX3dH7YFCt4U/qI2ntdnX5pMyw7u04eAgpRjiU/uz5kL0P7Z2CaoINHVK?=
- =?us-ascii?Q?P9Cwfhw++auoa5G7E3nRZS/AyP/af70/8xLe7hZyk0yPN3sD7entlLXDeO4S?=
- =?us-ascii?Q?FVWk2t1IoqSt529faxPHpJbnkoMsuAcbtYZoy06dX3ngcPHmilMFMUYEPxm7?=
- =?us-ascii?Q?tvVyTKrHGS31q/9s6JqAyx5DoUGMan/zlRAJGxu2TF6Hs5CQhzj1gEQa5bgb?=
- =?us-ascii?Q?zvzUlIaTp8k94RGNJh2ATjkzHg000LaKa+/+XQF/4x/udKQciVpobKIFXOkK?=
- =?us-ascii?Q?pZbPM1yw1jcag1gyyEb9hIpZNgRF67XrlHF+xdh74nFPlawbyhJysfFKAzjc?=
- =?us-ascii?Q?+Hu9XznFqib1h0ZpQ401RyYZBl3Qz9p1dK6IhwzmF8/IG1ZzT+dmBjUymKUT?=
- =?us-ascii?Q?zCHtnMOk6IQhPuwDSUt57YL02ub4gu+GXZk2NwQqYBGdiS41FIKWcl4kp04l?=
- =?us-ascii?Q?t3BwoC6wMqmKcOycGjgwKASpfxOfRcEvdpT7g7vk9QwKxkSjh+G+zoq+wCcv?=
- =?us-ascii?Q?Deg72t5HFYn5dRsxMGajDo+nQs3jXGOIRDOjhtgD+KjH7UbFAkXUqTWZr9SQ?=
- =?us-ascii?Q?6RyDewqYPkShxnOR4sU1tbgOhmyhO6YTpyxZVfabXkhaHiZQAl/Yf1D3riUv?=
- =?us-ascii?Q?HzyNSVuUywl9cg/oh8r/RXBC9Bj8v1D1TX0is3oPq75U4QZP8oJyi8X1n1yt?=
- =?us-ascii?Q?98FKVhqER0W2R1u6zRtxRy23V5vwfQYk45ckGr+aWM6gSCu2AXc32ZAJV7Am?=
- =?us-ascii?Q?mJr1m2RRjP/xkFDI9s+iAmGycsFqGc01WDz/z1Ov0uBBFbTkRB8GG59PefmW?=
- =?us-ascii?Q?z4wMCQRc2UHOTlRH2GP8Ci5v2T06AvGAhxGSvKpzeKxzTtU5780QXLO1tH+P?=
- =?us-ascii?Q?ZcGIEmFx4sRRnmdva3SvxXDFNLGZpX6kc6Aznaz4py+ZO2d511OtLFE9EgOg?=
- =?us-ascii?Q?u7NkRIgNz08ktGIJegwIhs1zpig29XKXxwCMy1VVqxMs8pg22WqDxG1qPNag?=
- =?us-ascii?Q?8HrnWEGZXbtxUL0fB4HoA/kl9UIja87Uu5W8/FxUMMWPahgza61K7lgWk3Gr?=
- =?us-ascii?Q?aM35WHHh7EbEbqYg7k9BHvzDmlAYcvm/JQAL/cNG5gYE1JhtFBOaCpvfAWWF?=
- =?us-ascii?Q?prWYIvNeQJo/AZ88xplBXo+6vxH6v3UGapBcib6z+O5kRbC9F0SOfC02v+6d?=
- =?us-ascii?Q?t48G40IAJQAyLbmWlvMcL6fe7pYGjwicQF5TJ3u1yqwfbVCO+ceL8UawGxg5?=
- =?us-ascii?Q?8B+euERcHm3hDMXu9YiDJd71K76PVR3XuSjlJEMLA17SsxUxe8E3V/0Ye70H?=
- =?us-ascii?Q?oVeh/CPhqWGQ54qBtPPqXEqsR148MzDMXQ5O4ZQOj270ubOR+xSQGN+ivdWv?=
- =?us-ascii?Q?JPfHa+ZSSsqM+jAt51XCXQDiawpQN+BZZrosLj2jeRzMaceevpo7FBLlS6SD?=
- =?us-ascii?Q?kg58qyhWJYfyfuT8dcXCx4Hhll64XbLBwKRBkjz8HDesuVasZ/15tCwSHG0r?=
- =?us-ascii?Q?yX5VWgTiv5NbCYtH08S6dXZ9kDeiPvDIxCoRvyIrBcsEtnCrytWuqU8M08qs?=
- =?us-ascii?Q?bAaE+iZ0AW6WCuWgGQnhXEj/0OyHW76tCn3lYpfzfXjFhDnHepO6gU85GA9r?=
- =?us-ascii?Q?cpoBLtCN8VN8bvwODCszaLnYXT9cRA+7klNucfV2Ol1eULAn6Xln8RQ6mhl3?=
- =?us-ascii?Q?0ZhtOBWRnmJ9GaU9XIx3gydcHZvHQP9TbxM3YtFdiwfaorypU6nb?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: aedec192-d258-4dba-56cd-08df5ad1df69
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:35:55.3607
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xMVB91sWrK3oWwCg1AGQ9T/6nqz7CVL740kl7R5ldLDLZKpyHpzovdb6U4tBM58YhC0R65RZTZd7WfhqsOuEW7EfJCSCiu/vK8oN76LtshwUdffMKFfYKJlOx3OmqJxB
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB11834
+Date: Tue, 15 Dec 2026 17:39:12 +0000
 
-On Thu, Nov 19, 2026 at 11:02:21AM -0700, James Hilliard wrote:
-> A cyclic callback can retain its descriptor after the tasklet drops the
-> virtual-channel lock. Collecting and freeing descriptors during atomic
-> termination does not wait for that callback, and clearing vc->cyclic alone
-> only cancels a callback which has not started.
->
-> Provide vchan_terminate_all() to clear the pending cyclic callback and
-> move submitted, issued and completed descriptors to desc_terminated. A
-> cyclic descriptor moved to the completed list by an error path is still
-> retained; completed descriptors already detached by the tasklet remain
-> its responsibility.
->
-> Leave prepared descriptors on desc_allocated: the client still owns them
-> and may submit them after terminating earlier work. Freeing channel
-> resources, unlike termination, still releases these descriptors.
->
-> vchan_synchronize() drains callbacks before freeing or recycling retired
-> descriptors. Repeated termination leaves them on the terminated list.
->
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-> ---
->  drivers/dma/virt-dma.h | 21 ++++++++++++++++++++-
->  1 file changed, 20 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/dma/virt-dma.h b/drivers/dma/virt-dma.h
-> index abf2ae737c30..f753c6b62d6b 100644
-> --- a/drivers/dma/virt-dma.h
-> +++ b/drivers/dma/virt-dma.h
-> @@ -199,6 +199,25 @@ static inline void vchan_get_all_descriptors(struct virt_dma_chan *vc,
->  	list_splice_tail_init(&vc->desc_terminated, head);
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: stmmac: TX DMA resumed before enh_desc_get_tx_status()
+  flushes TX FIFO
+--
+
+commit 23cbef9a04b4a597b5bdac8cf3e01c959cd1772f
+Author: Chen-Yu Tsai <wens@kernel.org>
+
+net: stmmac: Resume TX DMA after underflow in stmmac_bump_dma_threshold()
+
+This commit calls stmmac_enable_dma_transmission() at the end of
+stmmac_bump_dma_threshold(), including when the TX threshold has already
+reached its maximum, to resume TX DMA after a TX FIFO underflow.
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
+net/ethernet/stmicro/stmmac/stmmac_main.c
+> index c40a4484c6c24..89ea9b443260f 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -2830,7 +2830,7 @@ static void stmmac_bump_dma_threshold(struct stmmac=
+_priv *priv, u32 chan)
+>  	u32 thresh =3D priv->tx_threshold[chan];
+> =20
+>  	if (unlikely(thresh =3D=3D SF_DMA_MODE) || thresh > 256)
+> -		return;
+> +		goto resume;
+> =20
+>  	thresh +=3D 64;
+> =20
+> @@ -2840,6 +2840,13 @@ static void stmmac_bump_dma_threshold(struct stmma=
+c_priv *priv, u32 chan)
+>  		stmmac_set_dma_operation_mode(priv, thresh, SF_DMA_MODE, chan);
+> =20
+>  	priv->tx_threshold[chan] =3D thresh;
+> +
+> +resume:
+> +	/* TX FIFO underflow suspends the TX DMA engine on legacy DWMAC and
+> +	 * sun8i EMAC until a transmit poll demand is issued after clearing
+> +	 * the underflow status bit.
+> +	 */
+> +	stmmac_enable_dma_transmission(priv, priv->ioaddr, chan);
 >  }
->
-> +/**
-> + * vchan_terminate_all - retire descriptors until callbacks have drained
-> + * @vc: virtual channel to terminate
-> + *
-> + * The caller must hold vc.lock and prevent further callback publication.
-> + * Submitted, issued and completed descriptors stay on desc_terminated until
-> + * vchan_synchronize() drains callbacks. Prepared descriptors remain available
-> + * for submission. The completion tasklet owns descriptors it already detached.
-> + */
-> +static inline void vchan_terminate_all(struct virt_dma_chan *vc)
 
-In https://lore.kernel.org/imx/ayFXtdajMvLgbm6t@SMW015318/T/#u
+[Severity: Medium]
+Can resuming TX DMA in hard IRQ context cause the later TX FIFO flush in
+enh_desc_get_tx_status() to discard subsequent frames?
 
-"all" version, which may need for free_chan().
+On legacy DWMAC controllers using enhanced descriptors, a TX FIFO
+underflow sets ETDES0_UNDERFLOW_ERROR and suspends TX DMA. With this
+change, stmmac_bump_dma_threshold() wakes TX DMA before NAPI cleans the
+underflowed descriptor:
 
-vchan_terminiate_engine_owned_descriptors()
+<hardirq>                             <softirq>
+stmmac_dma_interrupt()
+  stmmac_napi_check()
+  stmmac_bump_dma_threshold()
+    stmmac_enable_dma_transmission()
+                                      stmmac_tx_clean()
+                                        enh_desc_get_tx_status()
+                                          dwmac_dma_flush_tx_fifo()
+                                            <-- flushes active TX FIFO
 
-Frank
+Once TX DMA resumes, it starts fetching subsequent queued descriptors
+into the TX FIFO. When NAPI later cleans the underflowed descriptor,
+dwmac_dma_flush_tx_fifo() sets DMA_CONTROL_FTF, discarding data from
+those newly resumed frames and triggering cascading flushes.
 
-> +{
-> +	lockdep_assert_held(&vc->lock);
-> +
-> +	vc->cyclic = NULL;
-> +	list_splice_tail_init(&vc->desc_submitted, &vc->desc_terminated);
-> +	list_splice_tail_init(&vc->desc_issued, &vc->desc_terminated);
-> +	list_splice_tail_init(&vc->desc_completed, &vc->desc_terminated);
-> +}
-> +
->  static inline void vchan_free_chan_resources(struct virt_dma_chan *vc)
->  {
->  	struct virt_dma_desc *vd;
-> @@ -232,7 +251,7 @@ static inline const char *vchan_chan_name(struct virt_dma_chan *vc)
->   * Makes sure that all scheduled or active callbacks have finished running. For
->   * proper operation the caller has to ensure that no new callbacks are scheduled
->   * after the invocation of this function started.
-> - * Free up the terminated cyclic descriptor to prevent memory leakage.
-> + * Free or recycle terminated descriptors after their callbacks have drained.
->   */
->  static inline void vchan_synchronize(struct virt_dma_chan *vc)
->  {
->
-> --
-> 2.53.0
->
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214173815.1457=
+826-1-wens@kernel.org?part=3D4
