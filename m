@@ -1,103 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797286301;
-	b=KYpDA5F3axyVszwDYqqlty1bVl7Up64xz5v1cfF9ZjcZOe/boOTFpMoIV/ra/hkfyzq4
-	 eOXBITHjTlogZbit39GBhHLHQu+DHLi8bqIZO6IT6kGXnW0/9lM0zTod+w227AQChxWyW
-	 NPP0Gq6MHVRUFn1nFFE2D3QnM22STIO96AQW9KxJRDhO6yPH9LZ7HwUpfzw6L/gXQSC1b
-	 VAmzSLfGbUxoNz4d0pSe91glYbzWcwqGfErV8qipxc1kuzqURP0qAFidaX9e2nplRku8+
-	 R4xs/ptwVEnjxq2P1Jlv2Ts58sG3i6HlpHEs6m9oMAsPu86Xh69WaHSUuIpOzWfC9YQ==
+	t=1797301255;
+	b=nRMYG5VEsOhRnLkWJo49i3lE6Bby81rIgxqKhcBu7XAkNF09j/PF4kpXG0Z8YpOXtvWK
+	 RUz/M1wGXAzGE7sDr76FqMG4K8jQhRH5/XgXAYm8RSIlUUlC4LXosbLGMxeoXpgjrONSA
+	 ZpZLCVIEGK1y+hlSdZwm1OpYeovRoV976UPW4llk75yStbcnOW6/I+lkedzy5/tDqOItz
+	 M5F+7u7N3LDHybudZjIv5mViA4+0ETFNvNjkeEE6b08I/gkimHAulXu0Sd6AqbgaSxYcZ
+	 yMfdN/KJC6xEH3Xs5c5fP5VBmc7+WStSRttaxvmvs44HpjDyP2g5GK7t5GKtaddQvFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797286301;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=C3T9XtXDQF+A3eEAdiOA/XdAPc1at8YpmtysFvdZvE8=;
-	b=3dfccFYaiwWFsjbREE2lHe8Ie/OVal0/KaUKtZ6oGnYPxwV3GAtLVmBssPOeM4Iz1Xg6
-	 WWpjePXjSTQhESTV8NvLGvGE5zUZkwb6J9gLgF6scPAwEvvDC6NfafY8/PpbjEPOHxL+N
-	 /3/1ynhmNpVp39VIiA9tNmg6WSD7kelvuV5OnTz4nrBeVVoj4gA9BJZFFprZ4JiRQcSgT
-	 A7UX+bEsvZCCaZr7aON3mCshQ0xu1Xcqmajjkwg2NgGjmh39CrVq9Bi5hqOTMR469U3Y4
-	 1nRSpZYQIEwfc/OpCYP4VwMnFIJpPHXKvZ7pE50zFg793u3DNVE/aMsqrPUUkSRMU3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797301255;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=o/rQuLRZLT1owN9/akNAig959yjgRE7IQluOg5CjXjg=;
+	b=2mp3ww3T7bppnkTMm/AbFrM/AwEsqWwbbGhuhqfEYsCT2XU07j9n3zbjdoZMG4lketHr
+	 FtLHpUnUZ/3Pw+C8oG1hRLBGkkB8VrkNsknGVppBsXZMyb2hbTZ9aabu4/szj7xMxaHnI
+	 Y5DnfijLuLdirTfduy8xPCyEceyf6WfNZXiQi0cV4tPLnZFtIG+Q+M3Si14KSTi7JTKZJ
+	 yYQ4SnT/rl3DM5lqcLOmGYvcwGUKLUhqSUIaj388bn9iIWq7Yuzimokdl8ypHVPWIIjuJ
+	 j5jtjvvdIMd8Uxt1JzKe7gX3Nc8csLgR7GfoS3zUI4/Ue8XuMC4npPuZDk4zD0ggAJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ZTULi/5H";
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GzVmafv0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC51606A31D
-	for <linux-sunxi@lists.linux.dev>; Mon, 14 Dec 2026 22:11:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEC51606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B7A7606A322;
+	Tue, 15 Dec 2026 02:20:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZTULi/5H
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b546061d58so204869c88.1
-        for <linux-sunxi@lists.linux.dev>; Mon, 14 Dec 2026 14:11:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797286300; x=1797891100; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C3T9XtXDQF+A3eEAdiOA/XdAPc1at8YpmtysFvdZvE8=;
-        b=ZTULi/5HZymAddvjyu9EtqvnKW1LFqrdTuDcOqxXOwpjUjPCFN4mQo0c4BFOsA5HWN
-         kDNj8eakBxrwoWwppRbQsjyD47mCnmufRt8ld9dQLrlXARBaZLzrHb8bDS5Vyry6NjvZ
-         QWfUw662izl8OT8Dr1zsE++/rL08fDqdP5Bghj2GcYKv2uhe0MJQkgcQAZb5v4lSzoJE
-         zRjRtZq885x+8YZaS3gts6BqmzgmgO29nkHrVl6Vm/3du2iVAjEna3TjyNqorPRxfUN0
-         J0myByFRextnTuLyqfACqK4g8yemGquKsEqTgxWk4+D+dQW/aLbdVP8g6CdZXMeZ/64h
-         TC6w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797286300; x=1797891100;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=C3T9XtXDQF+A3eEAdiOA/XdAPc1at8YpmtysFvdZvE8=;
-        b=GskrwrZbBbL6rI3357jfVf1a4TVmXgEaixUtpxu7nhvg+bWdJ8UUsmOEzDem4wtuVX
-         +oulqis+uPXlitht/KwRRLvjruvUqK9wtKbadgQCzVBEHybmYw+zpNk8deAgkh6ww6YZ
-         ZBOuL55tqLzP5aR29zNGSn/qvlcyf1BUh3BnW2jmrVJb6Eng6vqnL/QhAmN8SRm0oROd
-         Y0eVztkfykmDC6MStd5i+PePpJmAaf5dKtIp03IH4ZwcKHajErr1Bdox8AYo19d8SQtB
-         Ae0vqAoR6gIuaA9fw43UYmAimKKrOwN35wHqZRbrIisMCDDrjmOb9ceFykfQk8TtRwV+
-         j9mg==
-X-Forwarded-Encrypted: i=1; AL+hErFiT0+dZugMaFcJlITSO7lixRFYaWZMVmH7jSDIrz2pTokp/4NNpyS+iIRnffi1SVl2Os/ZA5kzKvpCQQ==@lists.linux.dev
-X-Gm-Message-State: APuU4Z8AMAYlcJrc8zbHb0ljG9SMsGRhzm1r0WUUVY46Rk+OzL3U774v
-	kYo+0+Lrsuucti1Hq1eRrrQzCpG0KmIGA02GC/SI3wwvjjag0UWKMUsx
-X-Gm-Gg: AZFdTZezRfw2UHf5rkyhD7N14e8orIl1H6leMr2q6KIHCZbvdPHE16m9KiAGa8qJRtS
-	SPRdkAUF9PfydElYvKP5B940TwX3fEmkKQUscEpuj4trxaPobpOWZ9Cwk17SUEYPrR7x4Ba+P0J
-	wDgA6m4UdLLgA+Ld9L4VPzdMaLEMzcQVH9u/yMapMBIdqPyq9aVgKdqBOoVfaY2VZG8rQyOB7VR
-	S8CPah3JwX1kRN9hdlZFu+Kd6/wRyuLP6olGcyWvPKIuxGQkPw9FX5U4qNGTCpEVYX7tavTRDqq
-	7etzzHJOFX9xjHuz6hf2VZFols+ziNgQqY5BV+NiWMPItvp1JrI02L8H1vcbeAgs5U1Q44Yzkwr
-	sMnRtDsrvsUHFbdP6CvTTTk35vWk/lv12rVg9k3Bo804QkFeAVJu7HVJoFrrlsslgMTa5PoLbfN
-	cAWCMOpFXxZ3ie7cKAKXa4KETIsaLhX2xwD2TBp/oHgh/pfAVpYtCmyNtZS1sQFYMVVhwNDUlWi
-	tTIAutT0i9NYMYiSXAtScPMdbTXvKT38N8luYLG8i3amkM5CB+lUPkxvSv3JSMwTX1Qerx0g11W
-	5X1RbvYADTo/1XH725nVIb88sHXNiRM/BmAeSCxwYur4KVwQpb1hFcvz3vAMUqppgrHmvhtyWHP
-	/6DVbuJscuyo1WSo8eA7Dyg==
-X-Received: by 2002:a05:701b:465f:10b0:16d:1e24:5cc3 with SMTP id a92af1059eb24-1b62529ee36mr5553551c88.19.1797286299802;
-        Mon, 14 Dec 2026 14:11:39 -0800 (PST)
-Received: from localhost.localdomain ([177.37.182.76])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b622068077sm27162302c88.2.2026.12.14.14.11.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 14:11:39 -0800 (PST)
-From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?= <paulojjj@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	Enzo Adriano <enzo.adriano.code@gmail.com>,
-	Alastair D'Silva <alastair@d-silva.org>,
-	Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] arm64: dts: allwinner: sun60i-a733: Add watchdog node
-Date: Mon, 14 Dec 2026 19:11:38 -0300
-Message-ID: <20261214221138.17409-1-paulojjj@gmail.com>
-X-Mailer: git-send-email 2.54.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GzVmafv0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C91CF1F00936;
+	Tue, 15 Dec 2026 02:20:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797301255;
+	bh=o/rQuLRZLT1owN9/akNAig959yjgRE7IQluOg5CjXjg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GzVmafv0esMlhMFv/NMDFYGCUoXJ/LAt3W99ZhiD2vd95ejotV8p8Ntcn0it8znNn
+	 8Jy3maqq2IUOV8ngys5c2lVUDLY9Xbuj5iFqFSOygo9rVu4LBkZNpH0M+f8li1uQF6
+	 rtv4jjDZtcoi5bGzfb27106qu437F3VZnnM1IkMh5i2jkyUW7cicITALydEVElX6I4
+	 qvK4QDB7DJFN7sEakcw73jk0pqjyXwLwqy99W7Xhtf+AJ1skNdLLbpUets1+sB+nn2
+	 ho0nvnRTfuC61hKL8MkIdnQTaFsiLT0ct6JziV5XtlnVA+nw1yoXR5819aW+1GEjMN
+	 QwMQ87eLjCtrg==
+Message-ID: <8d4c2dc0-a720-4e9e-a37a-ee005b5ae9f6@kernel.org>
+Date: Tue, 15 Dec 2026 03:20:48 +0100
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -107,58 +51,81 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v5 2/3] dt-bindings: pinctrl: sun55i-a523: one
+ interrupt per implemented bank
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>, Alastair D'Silva
+ <alastair@d-silva.org>, Andre Przywara <andre.przywara@arm.com>,
+ Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+References: <20261210182619.377618-1-pmazzini@gmail.com>
+ <20261210182619.377618-3-pmazzini@gmail.com>
+ <f48a2b76-24fe-4240-825e-8e4f0182e199@kernel.org>
+ <CAAxh=jtci-wmVAiQy7dLV_FHGYvwvOW2hfgQU4nxW0c5ngV9Fg@mail.gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <CAAxh=jtci-wmVAiQy7dLV_FHGYvwvOW2hfgQU4nxW0c5ngV9Fg@mail.gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-Add the watchdog at 0x02050000. The address and interrupt (SPI 106) come
-from the vendor BSP device tree. The vendor driver programs this block
-with the same register layout as the A523 watchdog (control 0x0c, config
-0x10, mode 0x14, key 0x16aa), so the A523 compatible is the fallback.
+On 14/12/2026 12:25, Pablo Mazzini wrote:
+> On 14/12/2026 09:41, Krzysztof Kozlowski wrote:
+>> And how does driver going to behave with older DTB?
+> 
+> DTBs from v6.16 to v7.1 have 10 interrupts (PB to PK) and work again.
+> DTBs from v7.2 and v7.3 have 11 (PA to PK) and break.
 
-Tested on a Radxa Cubie A7A: systemd's runtime watchdog drives it, the
-board keeps running while the watchdog is pinged with a 10 s timeout,
-and it resets 9-10 s after the pings stop.
+That's not good and should have been clearly expressed in the commit msg
+of bindings and driver.
 
-Signed-off-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com>
-Assisted-by: Claude:claude-opus-5-5 [Claude Code]
----
-The compatible was added to the binding by Nguyen Minh Tien's patch,
-applied by Guenter Roeck for the watchdog tree:
-https://lore.kernel.org/r/20261129162118.4157045-1-tien.nguyenminh@embeddedlinux.blog
-Without it, dtbs_check reports the compatible as undocumented; with it
-applied locally, dtbs_check shows no warning for this node.
-
-The same node (address, interrupt, clocks) is in the A733 dtsi of
-Alastair's U-Boot series, so Cc'ing him in case he planned to post it.
-
-Tested on v7.4-rc6 + sunxi/for-next (c9700803), with the A733 series
-this board needs. Patch based on sunxi/dt-for-7.5.
-
- arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index e22223797..1bb30bd6d 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-@@ -214,6 +214,15 @@ ccu: clock-controller@2002000 {
- 			#reset-cells = <1>;
- 		};
- 
-+		wdt: watchdog@2050000 {
-+			compatible = "allwinner,sun60i-a733-wdt",
-+				     "allwinner,sun55i-a523-wdt";
-+			reg = <0x02050000 0x20>;
-+			interrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&hosc>, <&rtc CLK_OSC32K>;
-+			clock-names = "hosc", "losc";
-+		};
-+
- 		uart0: serial@2500000 {
- 			compatible = "allwinner,sun60i-a733-uart",
- 				     "snps,dw-apb-uart";
-
-base-commit: 2f8e02bf2c902f1cd995dbd770c6c13ee8e65349
--- 
-2.54.1
-
+Best regards,
+Krzysztof
