@@ -1,74 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.197
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797304630;
-	b=swqzl2WNQUnpw5pb0xjTTyd/0+7RrQIzvPl0nXxS7/CsEiBjxSQ1S7ijn0Oe7NsR/p6h
-	 geQzYyAokLd6cO/GpB/ZuIjyrK2LTTmSxAUlkkUaUvk3G9hX5XKnqxJKFWVRh43e8RZrr
-	 EDbwhokqgRd8HrnckZ4SG1yAChc1SIdLU36hkBYgI2DZ2tU9CiSf+RrK5TMmR0+bpnPaZ
-	 S7hWI1nf63NziNWbKOzi6BiBNk5RdFshA2wy3OKuwAGg2/xo0clmrKrFDvySp/k8glJu7
-	 GwoUIaKy+VFpDSbExc+xV2pyMqKLNfmniIxbpEKPyaF/veS1RN8mkMhyJuQR9b9Cq0A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304630;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=lLkyZTJvd/hX9t1kRBpeAonEKAPRuAMxojazo8XlBg0=;
-	b=dfo8aSy4QLKaYmxgRIoaRU9CWyNN+R1ftaHRbn0vzU7QbFPEAx5uNIvx6s60N2FtMW1R
-	 iF3ol6pHvjmoMhP6Bl+nOUQYd1fkCeprfwFxMPY33ZBLMkOCSq81/EsRWa9OS9y/yRPnQ
-	 M9F0wxU42AdaCnZIyO2VqVGEENNi+PwiUhlh6jGK41T/NSSuvQgIQGqflwtD14kHjWbwT
-	 HQ325vCHF+jDy1mjDhhD6Cmk60tOb0pwMrfeBbzI3J3r4USp0n90TVe07lCGHnbIgcOHG
-	 6k+hW4U0FQ4+JwoyrAaXc4XE2GhOQxSuCFFyQc19nhrXHNIeKp6/i9CE/zf/M6oeiVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DA3TH0QD;
-	arc=none smtp.remote-ip=209.85.222.197
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797317874;
+	b=hCzlxyhnO48KuWqFecFuBHTt5Xxp68xzpENqEIMzteSPn4Y0giCpodNSJNzc3ztHRFcy
+	 eNOsx355Tx0iy1jGLQtkeXOUamoHDTVfowoM6qWB7GZvLa+g6rmpR9GJQzBHpiHxXEpST
+	 HKlv3ptREj4sD/54nPH2U/naUSuTwH6j3IYlOLgFocrMmOo43Ehy7PqFuwq0W+gArdfbJ
+	 2NOMc2eXoRQc/uCMPDtJ4TSMsEH5daKpjduDEFet2v0RKhH6QO2FuLwsBiX7tcRuM7gJj
+	 BuW9Dprdvq3wBUrEL/Pldo6oD0SPD2dav7AzF3itvFVZFy+G3EcZVI49D0dU/Vi1qqQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797317874;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=aPtLrOZgBOM8HequWIBFbc168n7JCDUx4Dz9kVAzf3M=;
+	b=vGGOv726YaO6GWHrZoUsdWDZkWpSsOcgg9B5nyxC/KhvzWfppBgDwU+VFLSM6aMeruEX
+	 bVyBy3BwlUwTBTA2QHnI9+nreWSuDGJA205otigavFxNVKzih7ZbNbl5i8Nb3xd6gLIV2
+	 pro7Joyxo5zNy2tkbv/t1sK0jcCFJ1E1MG07UlcrU7NNEHRbLczNF5S8wS5Z8Mx8Hote6
+	 2KWSStUxwWSO0b+Mmx3JCVnEpBBNkj2Gh7nWxwow6ojdi+jJCc8lrXEYKsa35B26FNfZj
+	 UERHLKtiY0kiHeJZqv3ncbrke99S7Y3ONXTDFTwa9wSKwWaRtJH/T0I/1v+wntty15A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2We4dlj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70FC8606A31D;
+	Tue, 15 Dec 2026 06:57:54 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2We4dlj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797317874;
+	b=Romj68QG+VtqHvQc+M8GAn38iOBmR+OZ2PY3gPTEuluRESHA7UEmKBOSk7N3A6Z8YwfX
+	 XYY6WQR7bY/O/2FOx+0HLzMBWKG+bH/rlV/SdrC7mgd0BzIF90+Wg84bLD1AJvmeAOAGb
+	 jqNIAtBCa065fy66j4kheJevchRx8X+/0xis3a2jpMCv/F6aHOiTLnxPEHyxDrmGvLO+L
+	 s11fel+8GsmF7VICk/bsgBttKiaj8E9On2wZ4Q331gT29UYJWSwBOjk3ygeIzjPCbHXSk
+	 dSr1AtRlK7q4icL75i+eIjl47nhE5gi0XHVonBLddOyAwtDCyYVsVZT/DO2xgOvYRGg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797317874;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=aPtLrOZgBOM8HequWIBFbc168n7JCDUx4Dz9kVAzf3M=;
+	b=UTLuNRVlPJgU3eeeOsR4Sso4mob6zeQPAzYeyvf7CXx4GqXsAIPs5J+HWd/isW1KZX54
+	 A5yh/Il06Pi836SRISQkimO3IcM69rQgT05iKRX1gZsVeya+4uNodgnigYfTvot+HAemo
+	 BHFKVwr/Q4T9vPim902hDfweNwr+4UYCow39sqeJaLjfXcdcCy4uzrGbq5aqks04GyxQJ
+	 2lfQPMnOjv5JqGU380nupiTv8es4a8kQK9OEf1MyJ6ndNCP3W7vb7rMti6pTSMOZk9d5z
+	 YCuS76mZfwlhU7lCpaNgls6Y3YWQOcf5UwmilEdmVp3HlFpULxcEbl8Vo8mYO9p5eAw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA8E6606A31F
-	for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 03:17:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA8E6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DA3TH0QD
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-9493e89d4f9so52035985a.2
-        for <linux-sunxi@lists.linux.dev>; Mon, 14 Dec 2026 19:17:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797304629; x=1797909429; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lLkyZTJvd/hX9t1kRBpeAonEKAPRuAMxojazo8XlBg0=;
-        b=DA3TH0QDfYt/ts8f4PfCo2PFJSwLzPCHwIDHF5LVKuIqLjmMtm8u3PhBnYojGvkyYA
-         T07tNcFK6ND6ZJ4ATAHWgIkTkWZ0zf7Wbh8VkxwPG3BsHjfasVEHgIL4tFN54ouqE1Mv
-         nJEgL8UXCTIQNkimtdU8LFWy4Exgy+25/cgptNzuVk5JtVHDlbPWBShvFDaaR2c77vqy
-         LsjlruhfndbPOIjsuXl6/61KGjKh0XrRTMV6yKeAGsRw2B05hlSSAybFMsbwKrS3ATI7
-         ZJy6nPE8h0vraApCMtvnz8ROIUy1tqccLWa737/ESaagy+zYVpV+HKW8LOn52/Cwd8gH
-         ktVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797304629; x=1797909429;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lLkyZTJvd/hX9t1kRBpeAonEKAPRuAMxojazo8XlBg0=;
-        b=VbB7DlQIGD7XqrAw6KaiqvcMXY/JOQuZ+YvbOwStSFRLQfvtKkt4gOuEdKDlis52v6
-         jQV73/yzSR0wKPWZswpr1vK/njeo3XT9UVsnywZ97AaV+giHDKyn2l9vS8Vfn2yIKrF1
-         MCBzvp5BK7AhMJCUs/Dyct8O8SeQPDuxUIm2O08F0CFow9i2cQvFH2zT8jvJbUz97b27
-         RqFF+c8cAYYo0VU8yEX6pzefO/wx7LnZZ9eCz41/SgaSnvdLvaF/ixb28hUXNeECOd0Z
-         NvYqEA9h2lP/B5fpj54K/VPx1mYn7PpizefMlCR8w5upI/3REyuKq37xukUjjVz2nZ4Q
-         FNoA==
-X-Forwarded-Encrypted: i=1; AL+hErH5axwHkBajIXWAo/aWi9e7DgD8uUmhu0ZCDzn3ePx7yKFV2a/cqKVh2/rs4xILrVALtwvuRoKcs+Hheg==@lists.linux.dev
-X-Gm-Message-State: APuU4Z+q0uAdqB+gAgZUK0FLtdxZUTX5/cj9crt6zMb2rG1GJmJpTjOc
-	ZIR9qIR+AdqEQY9b5wTA1Mgykbvi+UDxCDlNkGviTWHOlBu9WXH4hk2imFhWge9xNi7fww7W6eE
-	rbT3r9fw1Dg==
-X-Received: from qkpp5.prod.google.com ([2002:a05:620a:565:b0:949:4c6b:168d])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:25d3:b0:949:6027:7580
- with SMTP id af79cd13be357-94b0044bee6mr1554043685a.83.1797304628445; Mon, 14
- Dec 2026 19:17:08 -0800 (PST)
-Date: Mon, 14 Dec 2026 22:17:07 -0500
-In-Reply-To: <20261207-submit-sun8i-rxall-v1-v5-0-218cf8d99913@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 7CDCD1F00936;
+	Tue, 15 Dec 2026 06:57:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797317874;
+	bh=aPtLrOZgBOM8HequWIBFbc168n7JCDUx4Dz9kVAzf3M=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=L2We4dljCw005ABLxrIU+0Ur4JEYiE6O7s/F2TgUAY+B0ALWm9C8/851d845/yldB
+	 XtzNFIQ0ECG+1/eg3wOjNGatkf9OdkGhq8eiBErZRa791HFG0qYrTomJkdOAq/FOXf
+	 d42uFSJgWdKkypDNoGjxFMcKpvolejhRdOR5VzopYsITAG4TGwRZzCQmZowhxuXrO1
+	 T88XQKOb/rnhwFWf/Hlt5fukvbfo8b05wZ1N06g+s7sU7JMFvquBLFrojA9fTt1aab
+	 KFMn8LifrbLFW3cTXW0zWNv+Y0S+Pj41V8Danzxklvb38SdC0/K7DieMfqZeujBkG5
+	 JiBKMdO5q14ew==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D20D053FFF;
+	Tue, 15 Dec 2026 06:57:52 +0000 (UTC)
+From: Rajan Yadav via B4 Relay <devnull+rajanyadav0307.gmail.com@kernel.org>
+Subject: [PATCH v3 0/3] usb: musb: sunxi: Fix unbinding and rebinding
+Date: Tue, 15 Dec 2026 00:57:51 -0600
+Message-Id: <20261215-musb-sunxi-unbind-v3-0-b3c338e97f5f@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -77,114 +82,91 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261207-submit-sun8i-rxall-v1-v5-0-218cf8d99913@gmail.com>
-Message-ID: <willemb.318868f4d669c@google.com>
-Subject: Re: [PATCH net-next v5 0/6] net: stmmac: support ethtool rx-all on sun8i
-From: Willem de Bruijn <willemb@google.com>
-To: James Hilliard <james.hilliard1@gmail.com>, netdev@vger.kernel.org, 
-	Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	LABBE Corentin <clabbe.montjoie@gmail.com>, Willem de Bruijn <willemb@google.com>, 
-	Nicolai Buchwitz <nbb@tipi-net.de>, Ong Boon Leong <boon.leong.ong@intel.com>
-Cc: Jakub Kicinski <kuba@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	James Hilliard <james.hilliard1@gmail.com>, stable+noautosel@kernel.org
+MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAO/kIGsC/33NTQ7CIBCG4asY1mKAIm1ceQ/jgr+2Yyw1UEhN0
+ 7sLdaEL4/JNvnlmQcF6sAGddgvyNkGA0eWo9juke+k6i8HkRowwQSkleIhB4RDdDDg6Bc5gJhU
+ 3xAila4Hy3cPbFubNvFzfHaK6WT0VqCx6CNPon9vTRMvun58oJtg0jB4b3mou+bkbJNwPehxQ8
+ RP7CIzyXwLLgqxFpWxjjWjUt7Cu6wub19edBgEAAA==
+X-Change-ID: 20261110-musb-sunxi-unbind-2ab4d0d6bc76
+To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>
+Cc: regressions@lists.linux.dev, Zijun Hu <zijun.hu@oss.qualcomm.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>, Maxime Ripard <mripard@kernel.org>, 
+ linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Rajan Yadav <rajanyadav0307@gmail.com>, Hans de Goede <hansg@kernel.org>, 
+ stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797317872; l=2471;
+ i=rajanyadav0307@gmail.com; s=20261103; h=from:subject:message-id;
+ bh=reb/vIwnol7deabFOorJDOWRyw/3Z4+2y8qSRkIiyKg=;
+ b=mI1KZThMAlZ8nK3VyUn4Z7mHYk5O3vTm8dePi7hevK858T5iwM4EGq3HcjgJUEPtyVmHEYOx1
+ DK3sT8WWd8DD4XKBBUcV1+6EnEBhY+QYma1xvum/9MzWGLSvHbUvEcM
+X-Developer-Key: i=rajanyadav0307@gmail.com; a=ed25519;
+ pk=4ZPeiP5qrv2b44q/Obxi2koUS70Q6npbttJnpUoTlgg=
+X-Endpoint-Received: by B4 Relay for rajanyadav0307@gmail.com/20261103 with
+ auth_id=1391
+X-Original-From: Rajan Yadav <rajanyadav0307@gmail.com>
+Reply-To: rajanyadav0307@gmail.com
 
-James Hilliard wrote:
-> On H616 the PHY can count a bad-FCS frame even when it does not appear
-> in a packet capture. Enabling rx-all lets a capture see the complete
-> errored frames the MAC can forward. On this hardware, a 64-byte frame
-> with a bad FCS reaches DMA, but a 63-byte one does not, even with runt
-> forwarding enabled. Both lengths include the FCS.
-> 
-> Patch 1 supersedes the standalone sun8i RX checksum-delivery fix [0]
-> and can be applied on its own. Including it here lets all six patches
-> apply directly to net-next.
-> 
-> The checksum drops were observed on H616. The register races between
-> phylink, RX queue reconfiguration and the rx-all switch were identified
-> in the driver and checked with forced callback interleavings on the
-> host. I have not observed those races on the board.
-> 
-> [0] https://lore.kernel.org/r/20261125-submit-sun8i-rx-features-v1-v3-1-79273f18a028@gmail.com/
-> 
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-> 
-> ---
-> Changes in v5:
-> - Count short complete frames as length errors and keep frames too
->   short for an Ethernet header out of both receive paths.
-> - Opt the checksum fix out of AUTOSEL and document the checksum and
->   split-frame handling that older RX paths need.
-> - Pass the MAC context to set_mac() and also serialize RX_CTL0 updates
->   between phylink and XDP reconfiguration.
-> - Make either skb path use software checksum verification for a frame
->   marked with a wire error. Document RXALL register ownership on reset
->   and at runtime. Route live RXALL updates through the standard stmmac
->   callback wrapper with the RX clock held.
-> - Link to v4: https://patch.msgid.link/20261203-submit-sun8i-rxall-v1-v4-0-af22aec6ae13@gmail.com
-> 
-> Changes in v4:
-> - Serialize live RX_CTL1 updates, including phylink pause configuration
->   and RX DMA start/stop, before using the register for rx-all. Sashiko
->   reported the ethtool/phylink race [1]; Codex helped implement and
->   check the locking change.
-> - Record the H616 checksum status encoding and the two stmmac checksum
->   fixes needed for backports in patch 1.
-> - Link to v3: https://patch.msgid.link/20261201-submit-sun8i-rxall-v1-v3-0-01aa6280e6ae@gmail.com
-> 
-> [1] https://lore.kernel.org/r/sashiko-outbox-247233@kernel.org/
-> 
-> Changes in v3:
-> - Carry the checksum-delivery fix as patch 1 against net-next, superseding
->   its separate net submission and removing the external prerequisite.
-> - Rebase onto net-next at 0a837a30e55b, following Willem's review.
-> - Link to v2: https://patch.msgid.link/20261125-submit-sun8i-rxall-v1-v2-0-4de03fbde087@gmail.com
-> 
-> Changes in v2:
-> - Drop the RX_CTL1 lock and leave DMA start, stop and mode setup unchanged.
-> - Align the EMAC_RX_MD definition in a separate patch, as Andrew requested.
-> - Apply rx-all alongside the other receive filters, independently of RX checksum reporting.
-> - Link to v1: https://patch.msgid.link/20261122-submit-sun8i-rxall-v1-v1-0-607789772c56@gmail.com
-> 
-> ---
-> James Hilliard (6):
->       net: stmmac: dwmac-sun8i: deliver RX checksum errors to the stack
->       net: stmmac: dwmac-sun8i: align EMAC_RX_MD with tabs
->       net: stmmac: pass the MAC context to set_mac()
->       net: stmmac: dwmac-sun8i: serialize receive control updates
->       net: stmmac: add common RXALL handling
->       net: stmmac: dwmac-sun8i: support ethtool rx-all
-> 
->  drivers/net/ethernet/stmicro/stmmac/common.h       |  14 +-
->  drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c  | 196 +++++++++++++++------
->  .../net/ethernet/stmicro/stmmac/dwmac1000_core.c   |   4 +-
->  drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c  |   4 +-
->  drivers/net/ethernet/stmicro/stmmac/dwmac4_lib.c   |   3 +-
->  drivers/net/ethernet/stmicro/stmmac/dwmac_lib.c    |   3 +-
->  .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    |   7 +-
->  drivers/net/ethernet/stmicro/stmmac/hwif.c         |   2 +-
->  drivers/net/ethernet/stmicro/stmmac/hwif.h         |  10 +-
->  drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c   |   4 +-
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  |  77 +++++---
->  11 files changed, 222 insertions(+), 102 deletions(-)
-> ---
-> base-commit: d61ae230f2f0abf745283676f206950e8e545bf8
-> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git main
-> change-id: 20261122-submit-sun8i-rxall-v1-2666ccf2a020
-> 
-> Best regards,
-> --  
-> James Hilliard <james.hilliard1@gmail.com>
-> 
+This series fixes three bugs in the sunxi musb glue:
 
-This net-next series conflicts with recent net changes in
-drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c; please rebase onto
-current net-next and repost as v6.
+1. Unbinding the glue gives a use-after-free in devm_usb_phy_release(),
+   a regression since v6.12 (commit 498dbd9aea20). Patch 1 fixes it the
+   same way as the mediatek fix, commit 9e849380e3f8 in usb-next.
 
-pw-bot: cr
+2. After the musb-hdrc child is unbound and bound again, the PHY can be
+   powered off a second time, because sunxi_musb_exit() leaves the
+   PHY_ON flag set. Patch 2 fixes it. It comes before patch 3, because
+   the bug can only happen once the child can be bound again.
+
+3. Binding the musb-hdrc child again fails with -EEXIST, because the
+   extcon notifier is not unregistered when the child unbinds. Patch 3
+   fixes it.
+
+Tested on a KickPi K5C (Allwinner A133) with KASAN: patches 1 and 3 on
+v7.4-rc1, patch 2 on v7.4-rc7 with the whole series applied. Glue
+unbind/bind was not tested on v7.4-rc7. Patches 2 and 3 were only
+tested on top of patch 1.
+
+Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
+---
+Changes in v3:
+- New patch 2, for the issue Sashiko reported on v2.
+- Patch 3 (was 2/2): no code changes; one context line differs because
+  of the new patch 2.
+- Link to v2: https://patch.msgid.link/20261214-musb-sunxi-unbind-v2-0-a763be8ed68b@gmail.com
+
+Changes in v2:
+- Patch 2 (now patch 3): also cancel glue->work on the init error path
+  (Sashiko).
+- Rewrote the commit messages; moved the AI notes below the ---.
+- Dropped the mediatek.c note; commit 9e849380e3f8 fixed it.
+- Link to v1: https://patch.msgid.link/20261110-musb-sunxi-unbind-v1-0-d821584fc4a4@gmail.com
+
+I used Claude Code (Anthropic, Opus 5.5) on this series.
+It found the causes of bugs 1 and 3, wrote the fixes and the tests,
+and ran the error-path and v7.4-rc7 tests on my K5C. Sashiko found
+bug 2. Claude also corrected the v3 messages and this cover letter.
+I reviewed the code and ran the first v7.4-rc1 tests.
+
+---
+Rajan Yadav (3):
+      usb: musb: sunxi: Unregister the generic PHY after dropping its reference
+      usb: musb: sunxi: Clear the PHY_ON flag in sunxi_musb_exit()
+      usb: musb: sunxi: Unregister the extcon notifier in sunxi_musb_exit()
+
+ drivers/usb/musb/sunxi.c | 49 +++++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 36 insertions(+), 13 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261110-musb-sunxi-unbind-2ab4d0d6bc76
+
+Best regards,
+--  
+Rajan Yadav <rajanyadav0307@gmail.com>
+
+
