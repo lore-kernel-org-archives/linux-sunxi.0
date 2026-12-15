@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797375354;
-	b=YOIoMAhSLLLkXAaTpEjNkwjjN/gbNX45w/TKaVclbuZI7Rnm0UtpqmoRt9ukw9VTkjol
-	 6aA5G4DEBBfLbbiTzQb96GeFoKQWZoiqkGwnrrnhTdZrfCr14qgAZ+FfPAD/OzOwcATJ1
-	 ObKmZF4cq5twyAKG/liYGS7ClhR5o522dTjJbDbk8tIClXOl7Db4Ic4dtmOjgf8kifMCe
-	 cSRzv48mgG/gLAc4F0HGzg0ubkp2geePYfcobcwFMHpXG5xP0zZsORxve/p5Y+HWJ6BXU
-	 5/3XCcqFD2KhzbGFDkDhMDW5NvUN3iIdn4KNgcpk01Y8d5OT5lkIUCF6m+7QH9apB2A==
+	t=1797375356;
+	b=EuhWNBrn3H7s5dZ2XLe/4H7Y2lYFmsFGri4MfrmPgKCiD5WI5N3Go7Ph/VoYYPkajrys
+	 rcem8lrQIotgajmTmiBKbjQVm2Y/jyQbEvYACqHzrjjgmRRMNEvv4u22sLTg7p7oD/JFT
+	 eBfr/sjYV8xZkRDrBM3TGGDBzTZ8p/3ExSm+4b6e4sSWuO1eFiVrMi/JLwrYg0IDRP0Av
+	 IWgYm+ATiwlQBxiXzJTtmIZybpR9YV2jBRi3O6lcRhPhEMC7Y0qSuHqWAaMlB678KBAF9
+	 HHHD3Jxq0aTyJQMuQiewJtiN/d3LaD0dX0OjKGbsJyoaXY+g3LVxJGNF8PU5c94uBqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797375354;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797375356;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=5mW1LZ2L/2D7pBmoyJTekhmeKvz0QAzC6iLf7kElu9A=;
-	b=QEgzUcJaLuX7ZqXFKw5LPNaNoCkxdMUNdfZ/Xd35p64iMQ0RYn7wk9BcmmClQhasOX7z
-	 Hx7kpGPpqqF1ynC4z8lvZp7Q/xj430MOXR+cAu1vfE0l09vhbdsRCRGouxxlK5oPpQ0zI
-	 oO8jt3cujq3i9na5jFftB0/5+jJQ9RRNVBfgEoU3JD0K7QcgdlIElOVqF5dYI+eCIPElJ
-	 pFXV5drIfhMJGx5oGRG1UlkD3WNci2t5n4P6znFnOYmFdESwVFzfAUNRQk74L/dfBhKyO
-	 HmaUamYdJoqQSXT7WTjs0njde4B2KpN0J+umPzz9Zyyh4G3BlJU/SZf81yI1E9oUBDQ==
+	bh=2pE9y9GOQit0Qr3Y+Frt7U0iZDN6RP9OQ2f8eP/McOg=;
+	b=IhCLYkyE0BJ5UncdwwCVKhG7qccZaO2zfEFnW4y9ixC74fwUIPpNn6d193cP58AE1Rnr
+	 46D3pi617ky6co6HVNMrAjuzHdkYhIxSnLXkcaKXDlwOdRMcfNvLQmPldYq/UnYaYqN+W
+	 HEfRo2j+NgysDEPu2HRYuDtIn8aynygHv6QaeKZt6++QRd4UMvaSulRENsZWgtrjvmrGV
+	 AGCJDaDsGXXEDjLEYmZ99J17DKwsDEg3Hgb0b40kJbXSJhLQ4v3sQo3ju7rbymTIBgrx7
+	 EQx0QpsXPGLpiuAToTT5MGP47xmbqPFGJ0heink4GLwU6IvQUpAxMhnqph3SoOWpkiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AA7MARlV;
-	arc=none smtp.remote-ip=209.85.167.172
-Received: from mail-oi1-f172.google.com (mail-oi1-f172.google.com [209.85.167.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kJokIwU4;
+	arc=none smtp.remote-ip=209.85.167.173
+Received: from mail-oi1-f173.google.com (mail-oi1-f173.google.com [209.85.167.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52268606A689
-	for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 22:55:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52268606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5F7D606A696
+	for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 22:55:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5F7D606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AA7MARlV
-Received: by mail-oi1-f172.google.com with SMTP id 5614622812f47-57297329b3eso790868b6e.0
-        for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 14:55:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kJokIwU4
+Received: by mail-oi1-f173.google.com with SMTP id 5614622812f47-4ab8cb2a6e4so860846b6e.0
+        for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 14:55:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797375353; x=1797980153; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797375355; x=1797980155; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5mW1LZ2L/2D7pBmoyJTekhmeKvz0QAzC6iLf7kElu9A=;
-        b=AA7MARlVMrP7d4QWGqeMmaap76P8X0W2m92TQH5qpJTvdhBeWuK4hO/eqqXY2gauFe
-         frYml9o21eGnu/2l/x3CBrFhDY9+Y090wigIsjTk1Y79WSYzW7VXYGvrfmj3Ysjpb59A
-         NXxhY+qI9B7/yoWRZNEG8GJZEAhL/wm/8Mh9a91NlSvzFITq58NjnmX5P3wcydG7DYyW
-         sxwuTuuwMemJRytjEGt3ft3ZjVjRxE/fMeacM257po57r4dSZ7g7YTHnZsed+scWKapG
-         uySOhKPG1tBRv+Aq9yUkGd9m+9DRya9l4KOngI60dP1E6oQaXC3lq69oDJHPcQHWwt5o
-         3k4Q==
+        bh=2pE9y9GOQit0Qr3Y+Frt7U0iZDN6RP9OQ2f8eP/McOg=;
+        b=kJokIwU4F5CMUl3xYVwv1sIJ5mJK34oXjjy2OcH0/b7jMnL6i07gollug0jvhkKPiI
+         fbqxd6cs/jibYZ+YlfnJX1y5Zdx484whyeActPuOT8MVJk3CIjTV9LkUwpS9cnY666Ky
+         7kIoGKnNvamhmr0Xdrw4YDj/5plxwLs2MoWyEzGs5QrGj7zUbe8sHkt+9/BeUwHai6GG
+         rNCGr/+KYRIfB4KFfhrUq/12WUbofs3w8nJEIPwmmsQppTq3tApHGstPD7FmwfzC+2hl
+         TZwOSS9zX/M4AGXj/97q+9LWN1cyCNWNM2a4uJNMd9DIIu/0kT0Fl+Bi7NnbXME3VqSa
+         NKIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797375353; x=1797980153;
+        d=1e100.net; s=20260707; t=1797375355; x=1797980155;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5mW1LZ2L/2D7pBmoyJTekhmeKvz0QAzC6iLf7kElu9A=;
-        b=S/YOal5U0mb05Ly1a8KRw1KW8jU1VCaci4BOPAB1iCMnkfWkX8DT3TPMhjxLDsQBRi
-         HbyQ23Fsa/ITjs8GOaUO6XHHjVhyWHK9gZPyYJViYTPuUFUDqW2Vql2xpLauV90PBgxD
-         LhSn/swKNDMI1u2uzp3tG4lE0PjorvvsXheIVjpEGaso2C2j5+OwSUQcs/7M7c1z4LTQ
-         N7w4w9z2lcvprTsasLr7Tc26ZJyvoI84RGt/AMGfvU4ShlJAQwpGMuXrBvlNOuMWtwCv
-         C7oBNDo78bDqumyM/YwPVkcjLYnGesd2r/jxcObUc2ovwi6civrOP9ls+2M2PcEgisU5
-         JGqA==
-X-Forwarded-Encrypted: i=1; AL+hErELw04Jhq13HjOEBpjLVPq73KycmMGCYDPhA4I2j/mpdYByabPffhEM2npUSKNRhvK99maF0QaW2wiCxQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFrvTeDzf5i62jzv5pV8fDzN5nN8uYZm51djCJWYwY4FA7x2rxH
-	WbmGhicppDUy1aldDMDhq49w8/mQIuvG8qwR+AbJmSBCjgRq5VXUijNT
-X-Gm-Gg: AZFdTZfc4XvNPhJjyEwxEJSsdA/5igNU3Bw7Etm0n5T2TudcNvlxmZrg+7pqVnr3bm7
-	cndSfpDBO4TdRf6CW8y9nw3rYsqMSH0Fq42xMEqSZ/f/5B22f/YWpNZc6YUvNsGckn8qCzXLHxd
-	/GNz8kDKnanib42r1kzSD5z5SmBld7uyaaNct5bfdumsWw4nmMTeOIkUBMTzqrPxUuaJ+DFJHf/
-	v3h4/HuR/4T/1vLPdcaR+p2BPCcMbxE9XZ4RxdfDuJ+Yk36tALkqVtLCLmvnxrnv9Ns+x+X15HJ
-	LN0Os0LEIUVd/nDThK35EibbQRvfsyatxW8nm1KkdXn7f86sUePuynrr8vBYKkH5W1CKxOLpYqB
-	8iUPBcEwMt4QpTdWk9gtyyi5jP8P6lCDB3ve1JNoIvMLN6YWniqkZ/M5qz5+bq4g3/OekOpcx5A
-	eowuBT1zKbwVPb68szvVhHyY5Ky3OsBWJx2Oqat8FsjLATkb59A6C9s/VhifhSXAhva3fwW5Uhx
-	f5u2iIwc0j7mAvsUrwI4cQSxXbRjKyTKtA0GZ6bQVh6qfLMpz4PdfpS7kcqyxlTHysEJeri8JP8
-	0rEmT8jI1POaYOnLOJ+KymQ7rlTEMMiP87fgru9rmRnw4oqLJ8NbDi0NuHRn1/eDI/JXcQUvzGr
-	q4KTSh0IH+A46mF/CN/+wWAF71fayc2WpF2T5eymavff1WUA7Y2iuR1V0hps5phFKxOp6trqJuV
-	C0pnZ89ZwXMQZ+axtOAzPGfGDIUm3iv26/F2T2NJIBZvNO9xlryJTcv7Kq1/Qn3Uir4UNOZplPm
-	OBJ
-X-Received: by 2002:a05:6808:13d6:b0:4e9:3412:14ac with SMTP id 5614622812f47-582425eae3fmr290055b6e.33.1797375353372;
-        Tue, 15 Dec 2026 14:55:53 -0800 (PST)
+        bh=2pE9y9GOQit0Qr3Y+Frt7U0iZDN6RP9OQ2f8eP/McOg=;
+        b=YRl6rwsFQfnm+ZxJLPh53ZaBdAkVps5Yg2/BW/BRGI1OsqG25xJgSHfeDVZeXrCy62
+         L97e/OoUnsRQ5Y0vLD4us8oChtOm8pLY00M4a9aXn+2Zq8FHTZhlTlqROqWIEl+iMEWN
+         jyMuABAgar6CeTp+24UVSCEZaIMZ5P7guVvI8UxN3Aa/M4eM4S5rUlN/Zw9uM5ko4L5y
+         valMSAXYI0YX8cYh3R4OzSZltZYEuMhc09pMAOCxp7C2J9oBQ+LZ6/Bwxga2A6K5N5oL
+         JC28451T8x7kru2jHQyz4RuqHtligTDqlnwHmkQh2m0fZMsHeTy8Z8R3Dv2gp+wXftdH
+         tMJA==
+X-Forwarded-Encrypted: i=1; AL+hErGGuOg6F6Y/JtNuy3X/Mgq13R94f98ueJ+f8bIIPrUXyExcx/2qKv7EG7M+9ezzu+zQN9G6WAcxvPnsuw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEviHSRlzFm/yFgBUs0py7eGSL06PZ7fX/OoaRl+TpaUkD8hVUq
+	DBWnZNd9wBXGiT6m43JXxWJGt8P63xcsjZi6nzRjZaHR/LVCVxTT50b9
+X-Gm-Gg: AZFdTZculZh4TVFK3PESfGfEgZPXy17cpXmhH44mk00HgI0iiqgFOSBx/Y+JdY+qMb4
+	fbPqzgZkjps58hAyhTJUk5UBE5WLy5bJ/N7Jhhhlvy91cWg1IjA5awEDXjtt2PgCEQHOtR2X87i
+	ghAQqQQxZ3PtaagcGd1XWIEVUjLiTIdDe1vAP+MvWQO+EDSPDwbDA+aburmqWJ6S52dEneJ2u8W
+	wmBfY5S7Lnkp/vfrxQPPyJQd3t3tPKYHotkJG/rOmR9TbVYNn02YJg8rHesO9Qg+0qAAJ+auBtC
+	y5k/S3UNjbe5ZlsNO5NuTHD2JUHkFEeRebMhivTKQNCaPgDmnZLDl0PgpUej7y605BIdf7jFHvR
+	XzG1cEwibxNXPst427Pfg6tvnbgroqi4cRkXGcMqiSGS8gA0l0UVlzlHtCAbQdRA91aI1lFNHiL
+	tVbtlYX16NnkZLBUHRcEuOdx9ksyYbznAcju0fF+MGlQZdJt9xs0l01PRsD4hldA4DRPWh8fsSW
+	9ptnGtmwzu23H3u67MEh6nf4f/Pz4aZvvTC2l4cmLoolX1uR8nu+XC58CRMby0l8S1YOCq9xoso
+	NwLPG2KLG5Ban4ncltOfSUOhiKV3akT+EWYnWxSF56z12rgJGCfIf6dFQ/vjJHxdD4a8EebWbE/
+	4ryhmhsE7OpFstRy18+jml7mfZ2RxDBCM0mic7cYY4Ly/gJBWS2ikh0JUXBnVzVBHTkksNXLJoH
+	zACwbvE6YH01jbPprvsuUnjk1Qw1Er5iL9gaGSitRXRIz8M7SG302l3v6CJgQP0WWFQjm6VmDP4
+	ctG2Q==
+X-Received: by 2002:a05:6808:1984:b0:571:dd6a:378f with SMTP id 5614622812f47-581f22887eemr1110881b6e.62.1797375354643;
+        Tue, 15 Dec 2026 14:55:54 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043e8e067sm2411302b6e.11.2026.12.15.14.55.52
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043e8e067sm2411302b6e.11.2026.12.15.14.55.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:55:53 -0800 (PST)
+        Tue, 15 Dec 2026 14:55:54 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 15 Dec 2026 15:55:42 -0700
-Subject: [PATCH v4 3/8] dmaengine: sun4i: keep active byte count out of
- queued residue
+Date: Tue, 15 Dec 2026 15:55:43 -0700
+Subject: [PATCH v4 4/8] dmaengine: sun4i: cache cyclic residue outside the
+ channel lock
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -97,7 +97,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-submit-sun4i-dma-callback-lifetime-v1-v4-3-e71a5e5a8994@gmail.com>
+Message-Id: <20261215-submit-sun4i-dma-callback-lifetime-v1-v4-4-e71a5e5a8994@gmail.com>
 References: <20261215-submit-sun4i-dma-callback-lifetime-v1-v4-0-e71a5e5a8994@gmail.com>
 In-Reply-To: <20261215-submit-sun4i-dma-callback-lifetime-v1-v4-0-e71a5e5a8994@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
@@ -110,47 +110,87 @@ Cc: dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-When a second transfer is queued on a virtual channel, querying its
-residue can include the remaining byte count of the transfer already
-running on the physical channel. That hardware count does not belong to
-the queued cookie, so the reported residue can be wrong. The physical
-channel pointer is also sampled before taking the virtual channel lock,
-racing with completion and termination.
+When an audio client queries the position of a cyclic transfer,
+tx_status() walks the remaining promises under the virtual channel
+lock. The end-transfer interrupt handler needs the same lock to
+program the next transfer, so a longer list can delay the restart.
+The next patch extends this locking to half-transfer interrupts.
 
-Read the physical channel pointer under the virtual channel lock and
-use its byte count only when the queried descriptor's first promise is
-the promise currently running. A queued descriptor then reports its
-full remaining length.
+Cache the number of bytes from the start of each promise to the end
+of the buffer when preparing the cyclic descriptor. In tx_status(),
+use the first remaining promise's cached count, substituting the
+hardware byte count for its full length only if it is active. This
+avoids the list walk and accounts for a short final promise.
 
-Fixes: b096c1377d1e ("dmaengine: sun4i: Add support for the DMA engine on sun[457]i SoCs")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/dma/sun4i-dma.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/dma/sun4i-dma.c | 30 ++++++++++++++++++------------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/dma/sun4i-dma.c b/drivers/dma/sun4i-dma.c
-index 776b3951ea1c..94f17ad15ba6 100644
+index 94f17ad15ba6..390d9943434c 100644
 --- a/drivers/dma/sun4i-dma.c
 +++ b/drivers/dma/sun4i-dma.c
-@@ -1047,7 +1047,7 @@ static enum dma_status sun4i_dma_tx_status(struct dma_chan *chan,
- 					   struct dma_tx_state *state)
- {
+@@ -206,6 +206,8 @@ struct sun4i_dma_promise {
+ 	dma_addr_t			src;
+ 	dma_addr_t			dst;
+ 	size_t				len;
++	/* Bytes from the start of this promise to the end of the buffer. */
++	size_t				cyclic_residue;
+ 	struct list_head		list;
+ };
+ 
+@@ -860,6 +862,7 @@ sun4i_dma_prep_dma_cyclic(struct dma_chan *chan, dma_addr_t buf, size_t len,
+ 			return NULL;
+ 		}
+ 		promise->cfg |= endpoints;
++		promise->cyclic_residue = len - offset;
+ 
+ 		/* Then add it to the contract */
+ 		list_add_tail(&promise->list, &contract->demands);
+@@ -1049,7 +1052,7 @@ static enum dma_status sun4i_dma_tx_status(struct dma_chan *chan,
  	struct sun4i_dma_vchan *vchan = to_sun4i_dma_vchan(chan);
--	struct sun4i_dma_pchan *pchan = vchan->pchan;
-+	struct sun4i_dma_pchan *pchan;
+ 	struct sun4i_dma_pchan *pchan;
  	struct sun4i_dma_contract *contract;
- 	struct sun4i_dma_promise *promise;
+-	struct sun4i_dma_promise *promise;
++	struct sun4i_dma_promise *first, *promise;
  	struct virt_dma_desc *vd;
-@@ -1075,7 +1075,8 @@ static enum dma_status sun4i_dma_tx_status(struct dma_chan *chan,
- 	 */
- 	promise = list_first_entry_or_null(&contract->demands,
- 					   struct sun4i_dma_promise, list);
--	if (promise && pchan) {
-+	pchan = vchan->pchan;
-+	if (promise && pchan && promise == vchan->processing) {
- 		bytes -= promise->len;
+ 	unsigned long flags;
+ 	enum dma_status ret;
+@@ -1065,19 +1068,22 @@ static enum dma_status sun4i_dma_tx_status(struct dma_chan *chan,
+ 		goto exit;
+ 	contract = to_sun4i_dma_contract(vd);
+ 
+-	list_for_each_entry(promise, &contract->demands, list)
+-		bytes += promise->len;
++	first = list_first_entry_or_null(&contract->demands,
++					 struct sun4i_dma_promise, list);
++	if (!first)
++		goto exit;
+ 
+-	/*
+-	 * The hardware is configured to return the remaining byte
+-	 * quantity. If possible, replace the first listed element's
+-	 * full size with the actual remaining amount
+-	 */
+-	promise = list_first_entry_or_null(&contract->demands,
+-					   struct sun4i_dma_promise, list);
++	if (contract->is_cyclic) {
++		bytes = first->cyclic_residue;
++	} else {
++		list_for_each_entry(promise, &contract->demands, list)
++			bytes += promise->len;
++	}
++
++	/* The hardware byte count belongs only to the active promise. */
+ 	pchan = vchan->pchan;
+-	if (promise && pchan && promise == vchan->processing) {
+-		bytes -= promise->len;
++	if (pchan && first == vchan->processing) {
++		bytes -= first->len;
  		if (pchan->is_dedicated)
  			bytes += readl(pchan->base + SUN4I_DDMA_BYTE_COUNT_REG);
+ 		else
 
 -- 
 2.53.0
