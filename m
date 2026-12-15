@@ -1,112 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331581;
-	b=SpP5E1lMKiw8lByVE9ovNlmGvPuPRY4wG2qtj+j20O19vwab1onmmvnYSVlSLCVBdK43
-	 Ma9L9qkbpGuNhICMVKGjmxeg2etZxs46eAPwlv8Ude3kj/5b8MQ+xNvZK8HcdV1m5ukXy
-	 RM4xspPv6oA6k/AqvZ7LI6w6c2tnrFqjJ0ce6zAuOQrqbFbXyr0FuAeV5Bfiy7snLrBqN
-	 MXJXwvig5C4pl5PIhODEv/T60pilA3rd2QrVWftkSkOD9mXZf9p5m02TcQp0uqFbT95Ki
-	 HTjkJI/TTDCeXzAG+oPZa4p+/ZPnvPY35ZIYuZ7iFwQGXg+vbnb1GjCNKHONl2ZykIA==
+	t=1797331583;
+	b=pNZ9CC5WCjqDXJ5kQt7XGp0LCx6PCxAyPOWX1Z11TA0Ft7Dllj3wF3lcgcsHvRAm57Q+
+	 BdX4BnKfBIc6lJs8BUG03Lz4P58zPZ26ynXA7BkWKZrxc0naKkBn6TVfVCCZeihCi/u4u
+	 69Wd93uoV/FsK74Cq0mhCC16N2pOVMR2Yu4yplfh0eOu01rXmkWZV+eOowKWiciEpNNxU
+	 LJ4PS/sbFbY5l3MCeHhG5Oe6Om0vLmf3WGRSY259ozzLSkgtdlMS24OC9zxj7/e1554f6
+	 yJmgcPFWxG9s6C3jaDS+2ogzGpykz0u7iBHKAwxbMadoY9UUrs09cgYokrRonUHogQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331581;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331583;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=oCUOvxr6BN0ho76+wsrma3TqzY4bEb3eSiS8sEJkAuo=;
-	b=FzR9Z4EOI/GH74SpKt7XQdYJBzLXq/koAiSTJl21b7kb8/UT39BvTXJq807ymubvF1nd
-	 eWtYzj1occSnXmCKKC5PdN/tRwypAWKU6pVrstIN+Yt0KgPVRPhdJD/hJ7ZeiH+mRb3wi
-	 5B/4cf1iGFvxp+/hyiA4emeNEFqCut5oyvUVJ7l7/lHydknt7FNgJjdZtRq11Oy2orj9M
-	 4tUkxQ13RMMQ2dVFoS3X4fYRCXlTJsvbLAG6RK2eW+a2bxOcJGehCncSl6BrR4xcpPFxk
-	 gJEcGnnsLcy1VYDEXj1+hT/5pEZH3IwLspP562/HENWgVyYckudH/NNVGJE9ml6glaw==
+	bh=cNU1tKorxlS1Yxu0SwiiaqeL9W9UjjvQYKiLtuyiyCM=;
+	b=R5ValB5XdIZM4zIHhb1/K9Rjy/m+hIv4/43Xy5fTtsKxQVuWoPR2hvrHeKZgKQsGBtKU
+	 iS3aKf9q47M8rTRRbpi1jIIvjcP8GbHzCnvNG46NeG6VCngX8ALe+nKWbHafJxcgZU53E
+	 IJIxc3xmtdsidzP9cZNg4BEFxXIdh1vYe6g1WuKxpZABKJtG0QWSVxPsqqKBJCTz2m0Jg
+	 rqQn8UA6qs8WgClajGq1QjlmDbiR4Z5/OGzCd8lnUVFwS7mJnKV2NpfGYcbWJD70XH7LP
+	 s8atiD8PiSOPPqLj8fukIiLpwWQcLDXxzDtck7g/6wViivbWfsZAvVD7zQdNd5Z8tGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DZMjGKNZ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ImaPNhzb;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Wwrcjy8b;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=J+G3CmP0;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F903606A329
-	for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 10:46:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F903606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 669FD606A32C
+	for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 10:46:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 669FD606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DZMjGKNZ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ImaPNhzb
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF9C2W94125722
-	for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 10:46:20 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Wwrcjy8b;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=J+G3CmP0
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF9DvcX2763120
+	for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 10:46:22 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	oCUOvxr6BN0ho76+wsrma3TqzY4bEb3eSiS8sEJkAuo=; b=DZMjGKNZt36WWk9M
-	pY1UH1ynhlzsL/fHVg/11JtzJUYPLk7vLWKtSEYt8tL07yo8yvZF2H+BNoaEUj3o
-	9HUZeu8AhIiMNuV0+tttCnII44xObycsENFFz17rQpSZopE5zwjft5S4xHXtfFkI
-	mz6Fu2JL/AY+m22AKbQSVcvwyuklsK55p9v4VanFj0lEXiMyi55iDvLIrqdOkgdv
-	IgNM1fdOtmslSY62ogxOcTO7kPEu7zFVSz8zJmAstPaYxfSIXL0Zbcd/MbjJA1TV
-	SLCdUD4vzn03ISFsH+MQ8G40U7tCHnk5URaIBpR4n5ZjdzA8avsXIC2zXY1bdWD6
-	Uqh4ww==
-Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuf2at1-1
+	cNU1tKorxlS1Yxu0SwiiaqeL9W9UjjvQYKiLtuyiyCM=; b=Wwrcjy8bd5A4aMIt
+	fs9vBWWrGu8lja6+iRdRy0Ps414jh9hk5g7DGK8xcT4HFZp1UN2l5SXyUszPVgZp
+	UPGZ6i7pDJXx0mHqZa2kbBZNQQ03IO3aDwka26XN2LWqhiagvMffqGJtQvJn1ekh
+	xLoZZFDQlfXTpqYJ+ZGRwT3hXyeCpH0GWELcmUE6GEhiDmTbIRpuTCzVEyyQOGiP
+	X4alfzeBrIemDzRcSxGmOk5zyrpv7pE8hIH3yl8hMz00mW5RZgBPB6Cf4Nj81r+Z
+	ykjpbI27DdiSwBe60I3Hvvj+obVDcS2f7c5o6p9/UTDeHCGOM02+Lspp/+llmf6D
+	GM1Clg==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjr5saw24-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 10:46:20 +0000 (GMT)
-Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7d2cba05824so381653137.1
-        for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 02:46:20 -0800 (PST)
+	for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 10:46:22 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-53661e036a2so9404441cf.1
+        for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 02:46:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797331579; x=1797936379; darn=lists.linux.dev;
+        d=oss.qualcomm.com; s=google; t=1797331581; x=1797936381; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=oCUOvxr6BN0ho76+wsrma3TqzY4bEb3eSiS8sEJkAuo=;
-        b=ImaPNhzbpVyyDDP6eKU+etgFYT09kHcb9ZDUqTKiAHx/uT8+6K5TI8fIkJPSP3qJxe
-         1Gr5WroG16Y+11s5Y6VHiVY1nVKmccSuSWtNgXduoCyR5tHPRxOhYLKQcDypGBbGyR8B
-         +yY1uyDxOx+9M2y1AixyC0mqDPNOBAQkXaxFt1AsWVlcOaJAXQJLrljTzuEhBZMfgCKM
-         5I7WTx/7kctiJyLYBleqS9U/uje0w2zT0dxyKjeTQ+hFByPpyksy3qdw+6VwpFDlWGbb
-         T8NSXAxUThh+wxN+zmUD2n4QHd8REVTIewysnZt/WfXjkn3fMeCClmq0yvmVokj9PsA5
-         JK3w==
+        bh=cNU1tKorxlS1Yxu0SwiiaqeL9W9UjjvQYKiLtuyiyCM=;
+        b=J+G3CmP0j3OhGk+hLhZ3r1jGROPQYQ9i2EBiggUaCofnrBiTs+qdC22nCoXAr8iDz5
+         HnnduZIDsvhPX5wj9MOHj16tCJxstmroYO9IwcjPMqoHHy1JproUtoy6HB4HS/aL1VdL
+         aSjCoEqYb9g7BXgkC6tRVCIprEC+iaCtcJrcK6/XhiYZOaDoPfMY3notmJjY6XJWATjc
+         Dgm/cd09QuD9yz/475gwIDybti6xhQ4gGdWgUfo4Fn6VaWJAgOpdsnzkJR8yk0QnrKhQ
+         mo/l+1zsvOOSGWQWDQM7yYQKNzvUn0MwcMoT6+OlLuOvxNjieHCXWhsvqhg425qhkcYc
+         Mshw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797331579; x=1797936379;
+        d=1e100.net; s=20260707; t=1797331581; x=1797936381;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=oCUOvxr6BN0ho76+wsrma3TqzY4bEb3eSiS8sEJkAuo=;
-        b=PsU8cxExDW8zpvIEwEycwW6Nq0cScrGPkL0ciSvFNOnEjZ3sU+xFq3z/Q3KB6RXIjL
-         qZ3swxcmZdLjIJcdTwgha3eoUHbvDntukdmEC6nTcjAo8Ad5dVeevovVO1nKukw4WI1P
-         HV1K3VRI5az8XWyilAHUhq6SCq4r4l91MqVM4zruExWkFQ9rE6yhGE1rklsGOYFZ8z7g
-         2EuThEQjsahAKLORGESgN3M0qb2tz0a7lI0DDBjH5U0xG/bNakJx5U5zne5Z2ooKINZv
-         nnOcrR4GSqYpAFVdwIhA4IKE40cKhnGBUszjadnJmF4Ta0bURTVwYGpSTkb0qmrFROas
-         41Ug==
-X-Forwarded-Encrypted: i=1; AL+hErFtOFKnYZ/3N2PXBwKZYpOP2GHGQoFQC+VvNz5wr4/oX9p6JQn6ePLcRcNAM1b03oKsXf60o8wzka8+kA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEXMwqmTqRSJp99Qv5ISieJzk5nqgPnFmfooWjk+ylmGKWzfmgr
-	nUWz3X/dzDCntpc3ewQnPQtAFB1bgZMRpuaCSLlXLHMQOl5xWkcYfbcTgLET2hbkIwDAB3TXizh
-	th4QeyXdraUYU7ZitJPwCm0tkZBjZDGQmRm5AGITkIKPzECtXDHANQxDUizAAzYCkRg==
-X-Gm-Gg: AZFdTZcD+gli36XI6jTHZcorov8qIYJWqCKmBIa1GGvGL8vmIUdXzTyj2nO7qs+V8aY
-	fPn2/WKeKDbow29E8ay+heGnKeKCGY94BoTQa45bOwrnJWOwnhm34Pj3QY2DtP43go7SEIRG4vE
-	i7T+BQ4H0Qif7hNYA1mv/1fbuvUmOeWDWZ+G22BbF5VXZ6Ea02/moIXaWGKLzlY/8H4Nf8DIzY3
-	XDcbRmbgPie86mD7I4qYfao1HO+3fKG3JOoO1Fdq9EogqpL7XWQy7/NpL/A3OHidLAmWN9JjtQa
-	udwn+CKBTQya4ihO4teAEHtmGVIVuMCXZbI1ZO8xAqQxvK41wL/R7b8KNrG3JgEaNS4aZIIeZsa
-	cjpvcYjWveCrzWMBHj+kbi2qFDtSBKTXLQYg3GCwou3c/qRHAdOJVL3PeUE68vL+Rt70Rqo4Tzv
-	Y=
-X-Received: by 2002:a05:6102:f82:b0:7db:142f:23a5 with SMTP id ada2fe7eead31-7db8e1b1131mr4454015137.33.1797331579458;
-        Tue, 15 Dec 2026 02:46:19 -0800 (PST)
-X-Received: by 2002:a05:6102:f82:b0:7db:142f:23a5 with SMTP id ada2fe7eead31-7db8e1b1131mr4454001137.33.1797331578949;
-        Tue, 15 Dec 2026 02:46:18 -0800 (PST)
+        bh=cNU1tKorxlS1Yxu0SwiiaqeL9W9UjjvQYKiLtuyiyCM=;
+        b=zmQyifQDkkb1LDE/V5rpmSBPCtBbtTIckOaM3DtcnG+vUE1yQ6c999vgzSHm4IUH19
+         5/zxY3oKRF20DUUszN8NEWMoJzY/byN5OEJfAb0ZVmZm4VAzSJCuU/ZyrL/9dQNokqXS
+         bCjof6GG4xbkWZ2wBL+/cUJHIlAMzLXqK7jOaxX6S7LaEX/LHTnpLfvhvGNSU+j1nk1r
+         D0LN5BJjoz0PykIQu8YApcTYB0HV7OML8TNY/Z7S7MlSxlg2c04nfF69MBvxQzICTNzD
+         J4dYv7ITOvJY2MTPJIH160i/R3WSAq9bPJf/uUlMZKq2iq2useSpsB61aMGzyQuGs3R3
+         le3g==
+X-Forwarded-Encrypted: i=1; AL+hErF6pJX8plQh4UnXX57O9r4s4iLTDguGmh+K0zdE9p0hINh3843AKmJLo76vUviam/3db18KhpiOaNWrsg==@lists.linux.dev
+X-Gm-Message-State: APuU4Z+G37SrR6vr/EpptAUtYMSFi+vi3f6P35uW89vfh3WwiKUDQRmV
+	g+xejk9ElrAmoXMlolKF1qAd3w6VjZ1CbgN81hqBOXW4Mq6czSxJqY9FUhzTPAd5J61OcbxXeNv
+	HHK5e//vTIZF+lujbzyRwpRKHN1sQHlgQZsVeOuvbr9p52VDCDimtL/kvB6bYc+Vp1Q==
+X-Gm-Gg: AZFdTZdlu4DKoBAh+q6pEyP7ELvcUHqAmlXNuztDXcyzKtgJTnYZnVLUgagqvvIsZzs
+	Tw/mCSwa0DTsaVbtux0jUUTrfcf/fpUZHnHwNBV+YLYflfvX5X0WWJLycYYC31Wf3VUcZ3jzNQz
+	NiutyJaA1KXNhhD6ZQNAOGPwgx4u77oX/xkZ7H5j7SoqrmwgD8OjxECRd54u79ksXvFO4HIQPhz
+	OKF5OoJaKInuQoNxA3evRIURkqLsM6sZaBXNJ4Aq4rszi3hpzh6kEV03Pu50Lv+MrBDneIy4DcZ
+	B3OsEo5xFSVua0FsnbpduUuSDj4ODE9HQ07oo/sd6TAf8HOEgCwihSwHg0eGm/8tVcUW3fzKWpS
+	OYEC/5HeWRGF0oFsQ39ozk/qqxaPzQVJABcsB8Gr/94cG4bxsU4dtgA/UJYqFxZlA7GI5gFlfr+
+	U=
+X-Received: by 2002:ac8:5f0b:0:b0:53f:8b6e:5380 with SMTP id d75a77b69052e-5602fe0f227mr40043271cf.62.1797331581230;
+        Tue, 15 Dec 2026 02:46:21 -0800 (PST)
+X-Received: by 2002:ac8:5f0b:0:b0:53f:8b6e:5380 with SMTP id d75a77b69052e-5602fe0f227mr40042641cf.62.1797331580594;
+        Tue, 15 Dec 2026 02:46:20 -0800 (PST)
 Received: from localhost ([130.25.106.143])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e51e8a1sm2896496f8f.17.2026.12.15.02.46.17
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b5d08sm63112065e9.14.2026.12.15.02.46.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 02:46:18 -0800 (PST)
+        Tue, 15 Dec 2026 02:46:19 -0800 (PST)
 From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 11:46:02 +0100
-Subject: [PATCH net-next v3 2/3] net: stmmac: selftests: program the RX
- filter synchronously
+Date: Tue, 15 Dec 2026 11:46:03 +0100
+Subject: [PATCH net-next v3 3/3] net: stmmac: keep RXC running while
+ accessing VLAN registers
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-stmmac-rxc-clock-fix-p0-v3-2-1abd8c0394ad@oss.qualcomm.com>
+Message-Id: <20261215-stmmac-rxc-clock-fix-p0-v3-3-1abd8c0394ad@oss.qualcomm.com>
 References: <20261215-stmmac-rxc-clock-fix-p0-v3-0-1abd8c0394ad@oss.qualcomm.com>
 In-Reply-To: <20261215-stmmac-rxc-clock-fix-p0-v3-0-1abd8c0394ad@oss.qualcomm.com>
 To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
@@ -135,151 +135,227 @@ Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
         linux-sunxi@lists.linux.dev,
         Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Authority-Analysis: v=2.4 cv=cuoOAF4i c=1 sm=1 tr=0 ts=6b211a7c cx=c_pps
- a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0MiBTYWx0ZWRfX4iaN5IsLTO7q
+ jfn1KTYVoapwFJM1pQ8qQnCH9XpOPz81p0ugoJDqL+AWLIOIN2SlDFGhKKugdKz62ONvCteS6JQ
+ ADZevc8nWbZVSQNQVPqOMbgbMOivo9o=
+X-Proofpoint-GUID: dDRsvwFsGmHm4hqXDuXg4LuXUJ6G4hlA
+X-Authority-Analysis: v=2.4 cv=N8S8hG9B c=1 sm=1 tr=0 ts=6b211a7e cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=EUspDBNiAAAA:8 a=RlGpcuvizu8YOXPi07cA:9 a=QEXdDO2ut3YA:10
- a=-aSRE8QhW-JAV6biHavz:22
-X-Proofpoint-GUID: _uRfNJUfT-iqR-9iQcdo099kg06GAxqg
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0MiBTYWx0ZWRfXyBFOnoXdzE0E
- IWgFKF+PbFKpeQrx7I2AZSOedClLqnOo2xAOB5mgvSKqVB/7pAKGhTr2Z3YOd1/vS2VLQJJZG5J
- LuffeifvoUEjkC8n/qJq8qoX9UNppeZ6ABp/O3p9FsVlozY9jChMS+gTbWk+No1hPlVYgt00yHk
- MHOig9OLktAo6mMR++j4TTWzK0CKAuwOHKq38qhKCmVxaoGltKJHxeSPJyJSTDUfBvI6RsQiALP
- SefPni2LUqeqY27ymtROIL+3RtZ8fZdEZVjS32qP6b82D4lddBRfnC9JYIx1ydbF6V9QVmOm7nt
- 46C5wJ3F+DpFHJ9paRopXMLejhb5YtiOXrCCqApdlLGBcy1CECJFMHEZnRdt81xu3ff65OMs6IW
- wDVu3x9aGnU2c4DxiZURAREoN0w5fAcXy8XK833ndwQeCSnu9z/Pf8bG+Ylxt4y+M1nfL/xAeBl
- FUcXo5DA+P68bdExfxQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0MiBTYWx0ZWRfXwYqst+s7DwbW
- SjFM29CAxdaq9VuA634Vir9Gf19/5V/nOknwOSp7a7RtuzOhP4P5hM+11WUO1dTJyUvBXUG5O3y
- UMASkj6jk6xxVFKyejimhcUHlwxA38I=
-X-Proofpoint-ORIG-GUID: _uRfNJUfT-iqR-9iQcdo099kg06GAxqg
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=tbja9Ao7gvFCYPBMrzIA:9 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-ORIG-GUID: dDRsvwFsGmHm4hqXDuXg4LuXUJ6G4hlA
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0MiBTYWx0ZWRfX77LbGfhAHMJo
+ 7Pr0fRQip/3dYlHWTm8sL1SrpbsHGpNpB8AP1tyM4cVKDWtH5odb8jy0f64D6Ce2UbkUUb9N4jm
+ +U7rrecY3YUABU3l3SzILhtnReaVef0wJ5umUsptQQ+/KZFqzxSYkrlrxJYk8a3E+J08zAt7M1o
+ 0jpwLldLq77u4eh2TsIqhRdy6dDtkSD59V/IAyDSR3P7y+s67hsQMu+YUcsjOM9fN9zvcCAWlwZ
+ ubl8FQnEarKxFbCdzQbMoIIHN4RMqZr1bOfpnd/zJ96+cUw7ulWELgbPprVfD/YK3/FMgp02XTO
+ B9Z/z6ENqC1Og0/lGEnLAUNzc8tTRxJdSzg+o7wJLP4nnlZJ3y8JVG+9CUYFO1HjCoGoOSeslxO
+ X81a8Pl/roZi4I9kUZPy2c9AKzra4OTmRgMw4NWCeMPJCnI+838IlaSH0EoS9YYZ8uJd5uV9+Hx
+ VlVdmYgkGkVAcoQc9sA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 adultscore=0 bulkscore=0 malwarescore=0
- lowpriorityscore=0 spamscore=0 priorityscore=1501 impostorscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150042
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 impostorscore=0
+ lowpriorityscore=0 bulkscore=0 malwarescore=0 spamscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150042
 
-After the switch to ndo_set_rx_mode_async(), the rx-mode update triggered
-by dev_{uc,mc}_{add,del}() is deferred to the netdev work, which runs
-under RTNL. The selftests run with RTNL held (ethtool -t), so the
-deferred update cannot run before the loopback checks: the MAC filter
-tests (hfilt, pfilt, mcfilt and ucfilt) time out, and an address removed
-in a test cleanup stays in the hardware filter for the following tests.
-The flowctrl test is not affected, since dev_set_promiscuity() already
-programs the filter synchronously.
+The DesignWare MAC needs the receive clock to be running when the VLAN
+filter registers (MAC_VLAN_Tag_Filter, MAC_VLAN_Hash_Table and
+MAC_VLAN_Tag) are accessed. If the PHY stops RXC during EEE LPI, a VLAN
+add or delete issued at that point can time out and leave the hardware
+filter out of sync with the software VLAN state.
 
-Make stmmac_set_rx_mode() non-static and call it after each address list
-change, so the hardware filter is up to date before the loopback checks
-and before the next test runs. RTNL is already held by the ethtool core,
-as stmmac_set_rx_mode() requires. The rx-mode update queued by the core
-still runs once RTNL is released and reprograms the same filter, which
-is harmless.
+This is currently worked around by commit c171e679ee66 ("net: stmmac:
+Disable EEE RX clock stop when VLAN is enabled"), which disables EEE RX
+clock stop whenever VLAN features are present. That keeps the receive
+clock running, but it also prevents EEE from saving power on links with
+VLAN enabled. We want to remove that workaround and instead keep RXC
+running only for the register accesses that need it.
+
+That commit states that VLAN add/delete may be invoked with bottom halves
+disabled. On the current tree this is not the case: ndo_vlan_rx_add_vid()
+and ndo_vlan_rx_kill_vid() are only reached via vlan_vid_add()/
+vlan_vid_del() and the NETDEV_{C,S}VLAN_FILTER_{PUSH,DROP}_INFO
+notifiers, all of which run in process context under RTNL (vlan_vid_add()
+and vlan_vid_del() assert it), and the stmmac callbacks already call
+pm_runtime_resume_and_get(), which may sleep. The PHY RXC clock-stop can
+therefore be blocked there with phylink_rx_clk_stop_block()/unblock().
+
+Block clock-stop around the VLAN hash update, the per-VID filter
+programming in stmmac_vlan_rx_add_vid()/kill_vid() and the restore done
+from open/resume. Also hold a single block across the whole
+stmmac_hw_setup() so that its VLAN, RX parser and RSS register writes are
+covered, instead of the two narrow windows around the DMA reset and the
+VLAN mode setup, and route its error paths through a single unblock
+label.
+
+The VLAN workaround in stmmac_phylink_setup() is still in place, so with
+CONFIG_VLAN_8021Q enabled the new guards have no effect on the PHY yet.
+With CONFIG_VLAN_8021Q disabled the workaround never triggers, because
+the VLAN features are not set, and EEE RX clock stop is enabled on
+platforms without STMMAC_FLAG_RX_CLK_RUNS_IN_LPI. There, the VLAN guards
+are still no-ops: the add/kill callbacks are not reached and
+stmmac_vlan_restore() returns early. Widening the stmmac_hw_setup()
+window does change behaviour, though. RXC is now kept running for the
+whole hardware setup, including core init, MTL/RSS, RX parser, MMC and
+TSO/SPH/TBS setup, instead of only around the DMA reset and the VLAN
+mode setup, and the PHY clock-stop setting is toggled once per setup
+instead of twice.
+
+The workaround can be removed once the remaining RXC-sensitive paths
+(e.g. stmmac_set_rxfh() and tc_config_knode()) are guarded as well.
 
 Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 ---
- drivers/net/ethernet/stmicro/stmmac/stmmac.h           | 1 +
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c      | 2 +-
- drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c | 8 ++++++++
- 3 files changed, 10 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 39 +++++++++++------------
+ 1 file changed, 18 insertions(+), 21 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-index db5d144adbc9..d682c5dc3d83 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-@@ -425,6 +425,7 @@ int stmmac_get_phy_intf_sel(phy_interface_t interface);
- int stmmac_resume(struct device *dev);
- int stmmac_suspend(struct device *dev);
- void stmmac_dvr_remove(struct device *dev);
-+void stmmac_set_rx_mode(struct net_device *dev);
- int stmmac_dvr_probe(struct device *device,
- 		     struct plat_stmmacenet_data *plat_dat,
- 		     struct stmmac_resources *res);
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 10ad63211c1e..38d34d6d47d8 100644
+index 38d34d6d47d8..951ff618d1a9 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -6341,7 +6341,7 @@ static int stmmac_set_rx_mode_async(struct net_device *dev,
- 	return 0;
+@@ -3771,15 +3771,13 @@ static int stmmac_hw_setup(struct net_device *dev)
+ 	/* DMA initialization and SW reset */
+ 	ret = stmmac_init_dma_engine(priv);
+ 	if (ret < 0) {
+-		phylink_rx_clk_stop_unblock(priv->phylink);
+ 		netdev_err(priv->dev, "%s: DMA engine initialization failed\n",
+ 			   __func__);
+-		return ret;
++		goto clk_unblock;
+ 	}
+ 
+ 	/* Copy the MAC addr into the HW  */
+ 	stmmac_set_umac_addr(priv, priv->hw, dev->dev_addr, 0);
+-	phylink_rx_clk_stop_unblock(priv->phylink);
+ 
+ 	/* Initialize the MAC Core */
+ 	stmmac_core_init(priv, priv->hw, dev);
+@@ -3792,7 +3790,7 @@ static int stmmac_hw_setup(struct net_device *dev)
+ 		ret = stmmac_rxp_config(priv, priv->hw->pcsr, priv->tc_entries,
+ 					priv->tc_entries_max);
+ 		if (ret)
+-			return ret;
++			goto clk_unblock;
+ 	}
+ 
+ 	/* Initialize Safety Features */
+@@ -3862,12 +3860,11 @@ static int stmmac_hw_setup(struct net_device *dev)
+ 
+ 	/* Start the ball rolling... */
+ 	stmmac_start_all_dma(priv);
+-
+-	phylink_rx_clk_stop_block(priv->phylink);
+ 	stmmac_set_hw_vlan_mode(priv, priv->hw);
++clk_unblock:
+ 	phylink_rx_clk_stop_unblock(priv->phylink);
+ 
+-	return 0;
++	return ret;
  }
  
--static void stmmac_set_rx_mode(struct net_device *dev)
-+void stmmac_set_rx_mode(struct net_device *dev)
+ static void stmmac_free_irq(struct net_device *dev,
+@@ -7103,9 +7100,6 @@ static int stmmac_vlan_update(struct stmmac_priv *priv, bool is_svlan)
+ 	return stmmac_update_vlan_hash(priv, priv->hw, hash, is_svlan);
+ }
+ 
+-/* FIXME: This may need RXC to be running, but it may be called with BH
+- * disabled, which means we can't call phylink_rx_clk_stop*().
+- */
+ static int stmmac_vlan_rx_add_vid(struct net_device *ndev, __be16 proto, u16 vid)
  {
- 	struct stmmac_priv *priv = netdev_priv(dev);
+ 	struct stmmac_priv *priv = netdev_priv(ndev);
+@@ -7120,12 +7114,14 @@ static int stmmac_vlan_rx_add_vid(struct net_device *ndev, __be16 proto, u16 vid
+ 	if (be16_to_cpu(proto) == ETH_P_8021AD)
+ 		is_svlan = true;
  
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
-index df696e2c1528..4e07752ea9e2 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
-@@ -621,6 +621,7 @@ static int stmmac_test_hfilt(struct stmmac_priv *priv)
- 	if (ret)
- 		return ret;
++	phylink_rx_clk_stop_block(priv->phylink);
++
+ 	set_bit(vid, priv->active_vlans);
+ 	num_svlans = priv->num_svlans + is_svlan;
+ 	ret = stmmac_vlan_update(priv, num_svlans);
+ 	if (ret) {
+ 		clear_bit(vid, priv->active_vlans);
+-		goto err_pm_put;
++		goto error_phy_rx_clk_unblock;
+ 	}
  
-+	stmmac_set_rx_mode(priv->dev);
- 	attr.dst = gd_addr;
+ 	if (priv->hw->num_vlan) {
+@@ -7133,21 +7129,18 @@ static int stmmac_vlan_rx_add_vid(struct net_device *ndev, __be16 proto, u16 vid
+ 		if (ret) {
+ 			clear_bit(vid, priv->active_vlans);
+ 			stmmac_vlan_update(priv, priv->num_svlans);
+-			goto err_pm_put;
++			goto error_phy_rx_clk_unblock;
+ 		}
+ 	}
  
- 	/* Shall receive packet */
-@@ -636,6 +637,7 @@ static int stmmac_test_hfilt(struct stmmac_priv *priv)
+ 	priv->num_svlans = num_svlans;
+-
+-err_pm_put:
++error_phy_rx_clk_unblock:
++	phylink_rx_clk_stop_unblock(priv->phylink);
+ 	pm_runtime_put(priv->device);
  
- cleanup:
- 	dev_mc_del(priv->dev, gd_addr);
-+	stmmac_set_rx_mode(priv->dev);
  	return ret;
  }
  
-@@ -665,6 +667,7 @@ static int stmmac_test_pfilt(struct stmmac_priv *priv)
- 	if (ret)
- 		return ret;
+-/* FIXME: This may need RXC to be running, but it may be called with BH
+- * disabled, which means we can't call phylink_rx_clk_stop*().
+- */
+ static int stmmac_vlan_rx_kill_vid(struct net_device *ndev, __be16 proto, u16 vid)
+ {
+ 	struct stmmac_priv *priv = netdev_priv(ndev);
+@@ -7162,12 +7155,14 @@ static int stmmac_vlan_rx_kill_vid(struct net_device *ndev, __be16 proto, u16 vi
+ 	if (be16_to_cpu(proto) == ETH_P_8021AD)
+ 		is_svlan = true;
  
-+	stmmac_set_rx_mode(priv->dev);
- 	attr.dst = gd_addr;
++	phylink_rx_clk_stop_block(priv->phylink);
++
+ 	clear_bit(vid, priv->active_vlans);
+ 	num_svlans = priv->num_svlans - is_svlan;
+ 	ret = stmmac_vlan_update(priv, num_svlans);
+ 	if (ret) {
+ 		set_bit(vid, priv->active_vlans);
+-		goto del_vlan_error;
++		goto error_phy_rx_clk_unblock;
+ 	}
  
- 	/* Shall receive packet */
-@@ -680,6 +683,7 @@ static int stmmac_test_pfilt(struct stmmac_priv *priv)
+ 	if (priv->hw->num_vlan) {
+@@ -7175,13 +7170,13 @@ static int stmmac_vlan_rx_kill_vid(struct net_device *ndev, __be16 proto, u16 vi
+ 		if (ret) {
+ 			set_bit(vid, priv->active_vlans);
+ 			stmmac_vlan_update(priv, priv->num_svlans);
+-			goto del_vlan_error;
++			goto error_phy_rx_clk_unblock;
+ 		}
+ 	}
  
- cleanup:
- 	dev_uc_del(priv->dev, gd_addr);
-+	stmmac_set_rx_mode(priv->dev);
+ 	priv->num_svlans = num_svlans;
+-
+-del_vlan_error:
++error_phy_rx_clk_unblock:
++	phylink_rx_clk_stop_unblock(priv->phylink);
+ 	pm_runtime_put(priv->device);
+ 
  	return ret;
+@@ -7192,10 +7187,12 @@ static void stmmac_vlan_restore(struct stmmac_priv *priv)
+ 	if (!(priv->dev->features & NETIF_F_VLAN_FEATURES))
+ 		return;
+ 
++	phylink_rx_clk_stop_block(priv->phylink);
+ 	if (priv->hw->num_vlan)
+ 		stmmac_restore_hw_vlan_rx_fltr(priv, priv->dev, priv->hw);
+ 
+ 	stmmac_vlan_update(priv, priv->num_svlans);
++	phylink_rx_clk_stop_unblock(priv->phylink);
  }
  
-@@ -711,6 +715,7 @@ static int stmmac_test_mcfilt(struct stmmac_priv *priv)
- 	if (ret)
- 		return ret;
- 
-+	stmmac_set_rx_mode(priv->dev);
- 	attr.dst = uc_addr;
- 
- 	/* Shall receive packet */
-@@ -726,6 +731,7 @@ static int stmmac_test_mcfilt(struct stmmac_priv *priv)
- 
- cleanup:
- 	dev_uc_del(priv->dev, uc_addr);
-+	stmmac_set_rx_mode(priv->dev);
- 	return ret;
- }
- 
-@@ -757,6 +763,7 @@ static int stmmac_test_ucfilt(struct stmmac_priv *priv)
- 	if (ret)
- 		return ret;
- 
-+	stmmac_set_rx_mode(priv->dev);
- 	attr.dst = mc_addr;
- 
- 	/* Shall receive packet */
-@@ -772,6 +779,7 @@ static int stmmac_test_ucfilt(struct stmmac_priv *priv)
- 
- cleanup:
- 	dev_mc_del(priv->dev, mc_addr);
-+	stmmac_set_rx_mode(priv->dev);
- 	return ret;
- }
- 
+ static int stmmac_bpf(struct net_device *dev, struct netdev_bpf *bpf)
 
 -- 
 2.56.1
