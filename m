@@ -1,97 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.3
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797356505;
-	b=zc2nv7JHFF3W6QKziE9bawO0zVuLsAmIYdjR6qICUiKM9F/lMbfHsMJKVHWIZUwIukot
-	 W03tDGaQODHZTZXkXYdxypAWIUR+NrLPWZJKCG5rDPIJNzeaV8Tt91othnOFJ9zDhG/qK
-	 CU17u4/Ww3ZYvENxz71GoTRm9whmgTKRwznyPvCG8IPuTcygTNv76+8fE6bg19FpUHxA8
-	 KYm+0p1BqiMUjKGdv5t0H8DfCckp0Rdefltx8SLo/meZcXP25PKAyznZecvDVt2MqpNB2
-	 A5YucRAfqkua78z+OP8xYXOVQEQorW3VN+H19eJOL2dJk6JbZ17xO4cZqbyCf85Ooag==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356505;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=rJtH+z2ppE4yvJEikc7twALKDvxnBFVphmg2EjFQuH8=;
-	b=gDfeumttcZ+82Uf2ghYjiuhJyABe0zhbC5AZyEkpUplLMG5tS0PvatkSemztwWUWIaaU
-	 /Mr7NcZ/tkupme0upneZLDMMgEO/GZFK234xR1EXhPPZVM2/OTiPg0uuXY7Et22Hg3TyD
-	 u1CCBDq3O4iWb1W70YuF/6i2z95xAhHpcOujJ618flUgu8CSK9sQfJFTeSRddxyX+Ukx5
-	 8P1NeU0ER1/N/G/2dUZBkwuFbXxFctNxFkKGaMVWqGedByczpNAK9K2E0lkEJR/T7WXn1
-	 HghMTQXbIXd1HHQX08V0jDtBDP5JVI2uEbMejk4w4yobCPIki+P6IK8PxVpp2yCtwiA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=SfkIraK2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.3
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010003.outbound.protection.outlook.com [52.101.69.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797361478;
+	b=4HuiRvsTCjfnKgWhnB0t3Oom7qlEtKI2JG8XzpovWRG4XNMYJ2+xt/M1bCA8vZd7fg2t
+	 9frnymgblOXAo4/fkYixYp/7aCRdhsZHpt/tSVpjA9jRtvMNXR9WPMsmDb+E+Cymhi6Wn
+	 H2wde3FZv/MMd2/s0P5VHQoaCDhXV/4yy2MhZUAH4LXZ9UeUJ4+gDtwgdwpkNDxtVPMVn
+	 2y3yVldQlbWh7/X0WutUP+XT/QZCmV7iRCfJD2kNnnsH5K9vd3+ESrC+fjQZO7Ljua1kg
+	 96/GAy6YFfEXC3FL0jKRwuNUK9Mwi1FXMFepEkC5YdtzLTy3NLbaBVfHFSv7yZmc1Qg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797361478;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=1xX7kQCtUkrN+9T0sPFLiyKMkeo6ZU9EGPvJ5YOB/Sc=;
+	b=jhn0Ew05ZjGLijt4iEQkWW0Q8dE34sxqnkdgLAzauMAoksbosbpBWiHaxr2vPzIglqEt
+	 qvmjPYtnSx/66M6DQPn/eAyqPQlJ3xnZP4/SdefVVFC+ptWwNsBjggceYVtF5uYaezli2
+	 /HQygdVws4m4FHXO3knm8YH9PHLQfnL9YcMQuThdwrYvxkxg7bgSvi/LDFazwqYyEChkZ
+	 G19pp/JD6G66XhlTyd9g6ujXL/Qf1Sn/wkg/GTutPTETGBPj6r/58UAlbGVFZZ7yTatC1
+	 ej+HWtl82kTQqPLksWJw82sBWGbrzHcowwqU3m1lZF+tFUP+lkQdfBLiJ5snsVfL8hA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hP9lmBFo;
+	arc=none smtp.remote-ip=209.85.210.43
+Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4283F606A31F
-	for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 17:41:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4283F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F305B606A31D
+	for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 19:04:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F305B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=SfkIraK2
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MFMoDlmkbT2kQU9etBWgdzpxcQfbAmc0Pk0Drw3HMn4Yt7v4sHPPJJfpmIvpHFvD8nfadxFR2EpFRVod7sNUZXErem7HA2ljaqKkES8rNyEbyqxv0+R82VJK2MwB1S9u2ljO4N1sNYDpARWfQ7rW6qleIiqryEf+Htt73mUnpflxYvKRF7UGtRAZ17eRJW3Rh49gNmTundjMVk/LE83xlaw+vIq25HlKqPEAdoBiyojjvuZMejLfqn2lutUHZMTysjoYK2ya0GOmr3tWVXVBEKuE2s3I6Vfw7gwTPSkg8g893qADS9HWKvw+sa0P0gpMXwqbcV0I0Kqcs5VOxTjcCg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rJtH+z2ppE4yvJEikc7twALKDvxnBFVphmg2EjFQuH8=;
- b=ak+oIMiMdaN3AxnSUPxQS/RBY/KS3lWTmfGhfzivn+Ib9en7s6+VoGR+mTaE48WeJmstcmFaTwQwCND2ELVBamIuKFbv0BNbPm2BG3KNw20GmOwBZpjtV/rTLn41tpAvNO9jAn8koL3NooKRbbMM7W9UJI0rKAQe46DsTxTGYXd7OQSR+q4tl0YnL34AIoTeyiUeNuyZKs8E9wM+HORu/yfiEtf0yJFSz84ia8WQdClBS+flTNOBKezRj49orHj6wmI7j8xBqTSmfhOhylRZoE9rNAQDuMLoR4KfxAhzvonRmVCwK1T70duR7rhJMjzDFxGEauiMLVzeZ0YMB6D2zQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rJtH+z2ppE4yvJEikc7twALKDvxnBFVphmg2EjFQuH8=;
- b=SfkIraK21ELFSCIw23BeaLNil2CG2cFYYQv1pVnUvBAoiWBThTwh3Ocy8vJuAnBSOQ9B7tcokk9gFaMFQ7GpxbYMvWHNZuX8cKK+Cjrx/TXqFa80PRyxBdr8YG14dFI5g2iAPXuaAzFxxvIsdYnXxyFYHh1X+SCgm9HtcNhPbGwrmMMtoKku0yNa+JyfFeQQmOZG9lrMFV/9IV6Jq4qZCokGgSGcfA0r+T4II/SO2SWEJ5dHanSQl47MCRdwG5YiXr2B/f9Jp6KRcpAfiN5ibdiVLiMSqT53j8nEacmE0n1hMizrNZ86V48b3Jhs5HvtaRkslUPwfTkX3hjyav/hqQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AS8PR04MB8801.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 17:41:42 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 17:41:42 +0000
-Date: Tue, 15 Dec 2026 12:41:35 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Hans de Goede <hansg@kernel.org>,
-	Emilio =?iso-8859-1?Q?L=F3pez?= <emilio@elopez.com.ar>,
-	Maxime Ripard <mripard@kernel.org>, dmaengine@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/3] dmaengine: sun4i: retain cyclic descriptors until
- callbacks drain
-Message-ID: <ayF7z-ATfOGdxEWJ@lizhi-Precision-Tower-5810>
-References: <20261119-submit-sun4i-dma-callback-lifetime-v1-v3-0-3935aef58db9@gmail.com>
- <20261119-submit-sun4i-dma-callback-lifetime-v1-v3-2-3935aef58db9@gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119-submit-sun4i-dma-callback-lifetime-v1-v3-2-3935aef58db9@gmail.com>
-X-ClientProxiedBy: CPBP307CA0019.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:2::7)
- To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hP9lmBFo
+Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-84a248254f4so553766a34.0
+        for <linux-sunxi@lists.linux.dev>; Tue, 15 Dec 2026 11:04:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797361477; x=1797966277; darn=lists.linux.dev;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=1xX7kQCtUkrN+9T0sPFLiyKMkeo6ZU9EGPvJ5YOB/Sc=;
+        b=hP9lmBFobFpNCFWp3Xhsz1u1BmpapXb5h+B/g+dAyX1e+eFBPWDjionTeGWUswWHrD
+         vOw2rzWXQmSij7SpZ4FK26pyVVbW1dz9MylNGWtK7ANQXvIy1JIFAWHvDnVB/vBuPtFD
+         DPL3G7ceKtSjvDA+fMNBOK4skL8cN4zZJ6gcrY3xOO70lGUG/d5jlPak5iq7jcSCaBfd
+         /xuEraT2PRX3LV4INIIXzVqtWLBM04erLjRlThZRTCb9F9C47r4j4bQfVUXcaK1QVS3M
+         zMqmDrsnG/bLrzxLYVHhHWdX8xDrpckkpCqE8zYaka5j5wj6Qq+VGrMuU8WnKXvhdaE1
+         VKYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797361477; x=1797966277;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=1xX7kQCtUkrN+9T0sPFLiyKMkeo6ZU9EGPvJ5YOB/Sc=;
+        b=ci4OXucpmCGyozNKLmpthSwcW5KGA/Aj/bUfPiCjbfmmTyTCOJfactYj2dAuQLVNZ4
+         JZhaUO2qkacNhRDf76Y056cXrqJ1OPc4xcBjlPPD0ETYOoxAXpPfY4vdguLja5flX10a
+         9Q+PFXm2r69CsBNMxq3wejFnn/GEJnckMmz3twTN7bPGL7ntvRZddsfoMtxKWecf4l17
+         j44iZjEv1g4h5lPeHk+9Wm/5JCsu/wQ/olW0xh70ArlBiUIWgSC3XmPuh7yGxjHgt8o9
+         OQX8Ra97GoqxR6veMI935ydNhT5Z3mWvNau9B0SW88I3QwO5FxmJdSX3QArZe6jSE6MC
+         DuGg==
+X-Forwarded-Encrypted: i=1; AL+hErED85UhyP9vADsQbg6Ge4mqy+DquVqQ069cIi9S5zAKe4hjUxlGHZLFqZKrXoh6CRcD9gfdrB+YI7YCqw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEKWFtPbmyNjA5J12MOs3sQu9sJlbHTa1VKmN4Dy9khMpf9magK
+	mkecM3e/UlF/V6Jbn+50ZvvHmGZqqOhqXRIfALpFKBxWoKz7Ypvn1O1a
+X-Gm-Gg: AZFdTZcPN/9ujLap9+TyfYaAEG/TAckjWjXeE+NeVzif0talXPf5d8eOC+GRSo4GtCu
+	btuXheHnfWVxeh3xyhhBNKJwMq6YplQnLXJbZf1XgyfpNVtK5cdr5/oHNYGVTryoYUdlNa7+8OP
+	ym7VxfefvA8IRjkHw0xG30kFJsb7wwPawZ0JRiIWoMZixJGsYcYkCnjk/rKXakVi3EpyUeSyikB
+	mXcQsQo4fntcPjYXiS8NSpoh3/ke/RZuj5Mt7tL/g2LgnScp1DMgVIidVb9JFGdw/GQdagvI5JN
+	jEpPtGX/JROtFLmakIRnphTdNEUkoEvmAJBL3bKolO8q0VAMKfLfxthAFB2ijPFRtcrCtQDELT2
+	Nqc36b7JT8dUMfF5DJXLfImSBkBILRzqN83LNYl7rC1Jo7hYZnP8GOTAU+qGK0v9gXC4hEGU765
+	BiLCcTSVPdodDEon8ehwZbRn8+I4+ltvKGUDacuMQjTIbbL8N3wNB8pG6R4rESKQxrOlC2LbGAq
+	6X+h1fCPoj7lfkX4iihBPy0bBfgrtLRb8ttjgFQbt2zK+4Pynugyu+Z/1CEvVnvnALHYF9i0aUx
+	C+2xMJW5iIfH2O7E+zHzfG1iZ1FomWeswXxhjYjgd+HTdVWwi6o4t7UuSYnyAJSb5qjm+z7CmAP
+	Qphpf0CDUy9SsVEy8pBsOCkVKCCTmSlt4SNlMc5kDH8VEsPrXzsvnF8DBYOyEXmVDDSTPYUQMlF
+	4Bs1ho6H08S5oDLvnnV7twtN8Hvhqj+OYzAixy4m3OZFRBLbpJr4X+sL2sOjTWOz4SKjtL6N5SI
+	35u
+X-Received: by 2002:a05:6830:910:b0:834:b015:ae9e with SMTP id 46e09a7af769-866196e3ec5mr251954a34.12.1797361476905;
+        Tue, 15 Dec 2026 11:04:36 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86596200ed8sm2800746a34.24.2026.12.15.11.04.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 11:04:35 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH net-next v6 0/7] net: stmmac: support ethtool rx-all on
+ sun8i
+Date: Tue, 15 Dec 2026 12:04:28 -0700
+Message-Id: <20261215-submit-sun8i-rxall-v1-v6-0-784f50f01fcb@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -101,228 +95,129 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS8PR04MB8801:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 9f7344fd-88eb-4002-ad60-2118bb129aa3
-request-id: c00d37ab-c107-40fd-18fa-08df5ad2adfc
-X-MS-Office365-Filtering-Correlation-Id: c00d37ab-c107-40fd-18fa-08df5ad2adfc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|7416014|376014|23010399003|366016|19092799006|22082099003|18002099003|261028144727099003|10067099003|261022105027099003|261026140227099003|261021123027099003|261021121427099003|261102123227099003|261022075727099003|261026121527099003|261009223027099003|6133799003|5023799004|4143699003|56012099006|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	oKYBEOOWghxSRTPtjeaeCzt7kxpIkoAPfg8cu9m/2JsP1EXvVGLE4jnTKBgcIjPZ/W6+YOAz9E7hxphQyP0ZYqtpPkFp9yDwZADoPEbCvtcSa/nXV2q2JbLYkpdhjxkRi9SGitLl+BXDVmDBc8soIwVu3eeRqAcLC/aR3tJPblIEFt78sZZ5jCpdb14DE+yXS/Mj32JsWDTiIfmu5rpqG/ihZdyoOw5jxEbvOPOclsldkiUJ2BkHFJu8QTelQndVFpXT9+tz9APn4LaLdg2ml/+WSa8feoViiNpLSwv0qFgVtTcV31njmhaKXbDHMtcSr5umI7yv7dknL8d9JBX9oyQIh+I816vPrc6MY7PjpVVnviiRZVRKCZcS9x3dMor1pNYRuGIy7knSvxbR/usc9FmDNlCvH680qA7TbDV36pzTQnuoHYMHjtGaaia9Xh1IALPiCfPNEj1+hNNNG8hsWI1vrikLXCy/H0EcwjL/YBdcrX7fD8eu3aCUsrCRYcsMGvQ+AFbZ0n61M2ZXx/UzQXOAJcam/1mIwN3TT5N4Qz9KtlAP471UXPMZvOSRWBnwaSMD5LNenDybTeG5r5uMA9Jvd64O39nZxWNcwzvPYONro6QVEV53Z/UZsdtxEwKuJSjqGvR945ETnMLT1gM95V0gaApKGPQ2NVMl2Pu6Ivw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(19092799006)(22082099003)(18002099003)(261028144727099003)(10067099003)(261022105027099003)(261026140227099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022075727099003)(261026121527099003)(261009223027099003)(6133799003)(5023799004)(4143699003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?w/uHTTlFX7kXDeqDgm5TbfED4AK3WqmE6O5Xnq0kX0mfTg0/N5O1bESQilzj?=
- =?us-ascii?Q?BS3DFphLRpgK5s5K8THmQdYQyCZGlP7277ItNoJV1Hjfa4z+IHnxA2BkEY10?=
- =?us-ascii?Q?DYS+NiBP80pxjKlam0VenS7XVPNPOZC6L2W+YWf8gZh0hDnT2TsjUXYOSWq5?=
- =?us-ascii?Q?kBRQ9/5IHVRcC3DA1n5GEF8BKFP4CuwMgMoTogLeIMbEsvT8G6lKcPl9NVrz?=
- =?us-ascii?Q?4l2WVOL9RU/mwP8ps6OPW8c15EqmSHHbmOrJZWvvhtzKPY72ep22YM+S4QqH?=
- =?us-ascii?Q?ttSOzGV8I1xPlwkCCQwgdImjti3a4Gv2Cj0YgDbnqa6a2UXCrVvm8mehlFEk?=
- =?us-ascii?Q?5smu5dRkOdEbnj13QHUPmgEkTocXSIV/ILn9+u+c9WZZ+S6bQAPCpfjs//YC?=
- =?us-ascii?Q?Nk63Xu8CVmjBtQYNERjWj6iwpBicmku/W5E9+v4n1CTWoIWCyrLWLn7dYsi7?=
- =?us-ascii?Q?f0VSUAmBGRNKWOlUBpnCxsyQFL8XmTWaqI4/4hAZlQw6cx9Pckz0xR30CyzV?=
- =?us-ascii?Q?WzBWe0wbK4QgZxXDNb6tObZdc9kyPm6Afc2Sk2I8jetOtWUk9dZtjXuk7dB2?=
- =?us-ascii?Q?m3XBLiIWubmVHHGLM8Frh3PWcTpa7olpFy8v1Z5eoUztEU7OX4vmUiDuOcUk?=
- =?us-ascii?Q?yGqFHYbqSxqj1ph6f/6pEIKWp0tEW4sKO+Rr7rMgEykJXsInx985i9rlGs5f?=
- =?us-ascii?Q?WvXROHMaeaaZrRvmFAPdSGlIF+tn3hijszjEqMQchiISFRQALJrp4ApxtiZJ?=
- =?us-ascii?Q?daZE5FhQ40+3ncqdYrXLLbAg1536XVBAjMgKImvzbY+attXGsLQy1vWKalIh?=
- =?us-ascii?Q?XvXxaXiKHQFJ2jgJgCTDfGhBsKBn5LoLOv7W6m4j7QAB5U243l+SyH8L6Flb?=
- =?us-ascii?Q?Z/U4S5iLk6yFjy+xj2ZH8DQaz3sEvMXklqpEjJ81fjAdIunEkQymTJpFN2gN?=
- =?us-ascii?Q?867++BxifLl7+yEWJHfNp2APRskw7dC48Dc2LYlrzVhFYHxGoj830K7vCqGh?=
- =?us-ascii?Q?2xtprox/MUA0sbUkP0RZv2eHYr/tn2gpaRAyJRKyy/CZZ2L4dWcK7nnoM3nd?=
- =?us-ascii?Q?tf+hz7LuUwakhAhDMKUkjHnq4LmnSlTsjTq3miIrQ3tLhoqHnZCO/r/H+YaG?=
- =?us-ascii?Q?d4tOU/CXvagphHUy0WKiaH2/kz3RC9ggXgBpLHJUvhahzetngX4vPfOdYANz?=
- =?us-ascii?Q?kWLwjirmk3zHdWz9P6PWSs1NIgud04/2IwydwgQyY2LowoAombSbBL9WvS0x?=
- =?us-ascii?Q?ddjVe/YiN/9wkPCGp8MPYh4HuX1INcdbqv9NcA0vXTrW3jqx1q2aDMi7/chw?=
- =?us-ascii?Q?gMZ+POn92VdxX4awrrZX9PF9DcclxH3mv3BKaHa71dwIoNn7+vRfgBY1iZj/?=
- =?us-ascii?Q?MXPwcolOWiFLAtuekBKk+oykcGVQUQnA/mKUZ6fvtDy4Bx0oiyLeSf1IcS0e?=
- =?us-ascii?Q?cxZoIgue3Tey5wZ0jXcaXqqfn9XCKY0LjGsAzstlR36Hg2G4uITDwym1llGx?=
- =?us-ascii?Q?2NbFMlmyzQxqCdjuhwf5FG7P2hm+VABOSM8yQjiKdosXyag+ehUOUCq1ugWf?=
- =?us-ascii?Q?nbFdqhspUEvhDnxcnIQmpQfDF2Lm9De5ziYjlk0pUpJoCVCf9P6rEIkPyK0c?=
- =?us-ascii?Q?/6gYXnllo9uInbMty2Dok9rb6PmIYG7WrhFymnBzlPvh97sk4RvxMzV2MmZO?=
- =?us-ascii?Q?12jev05airAldsfO1QlOFQCXgPoSdu+agAMVKdZsieRPBvInvF7zkWszzMXw?=
- =?us-ascii?Q?QjVfSBkBMF8aNlLm67tN/d0XdmZO+Vf+4whfpuqz+muU+bdw3dCY?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c00d37ab-c107-40fd-18fa-08df5ad2adfc
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:41:41.9298
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: gxVGu8QmcAt8N9++iJRlISzIuXu//ND6csT/AuvkWlkCCI9XrS8MnahxAjgYun0gfI05iJe1j+bgXoE0E1ILKXJjhcfF7MSHWgsmom+EvmrZm4KTowLI1FEdU9xPueQw
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB8801
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XP22rEIBAG4FcJXteik8TDXvU9Si/UjLuWHLZJN
+ qQsefdO04WmgVAQZRjn+/XOBuwTDuyU3VmPUxpS11KhnjIWLq49I08V1QwEKCkB+HDzTRrpaE3
+ i/ezqmk+Sg1IqhAhOgGA0e+0xpnl1X1mLI29xHtnbT4eIdwzjN/u42+PHjaLHx4B3A/LQNRR0y
+ oyPGH0wTpXKqhhMQPDoS2+N9CH30YM1TvtVv6Rh7PrP9TuTXLF/Xk5LcCW0NlZrCKV6OTcu1c8
+ Uv4oTbJXySAFSigpFHj3tRu+V/FcBIY+UnBQhnVNgBCqHe6XYKvmRUpDiIoDDQIbM90q5VfSRU
+ pIC0oRoKmvtX2VZli8u1stsOgIAAA==
+X-Change-ID: 20261122-submit-sun8i-rxall-v1-2666ccf2a020
+To: netdev@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, 
+ LABBE Corentin <clabbe.montjoie@gmail.com>, 
+ Willem de Bruijn <willemb@google.com>, Nicolai Buchwitz <nbb@tipi-net.de>, 
+ Ong Boon Leong <boon.leong.ong@intel.com>
+Cc: Jakub Kicinski <kuba@kernel.org>, Sam Edwards <cfsworks@gmail.com>, 
+ Oleksij Rempel <o.rempel@pengutronix.de>, 
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+ James Hilliard <james.hilliard1@gmail.com>, stable+noautosel@kernel.org
+X-Mailer: b4 0.17-dev
 
-On Thu, Nov 19, 2026 at 11:02:22AM -0700, James Hilliard wrote:
-> A cyclic IRQ queues a virt-dma tasklet with a pointer to the active
-> descriptor. sun4i_dma_terminate_all() frees it without clearing the queued
-> cyclic callback or waiting for one which has already started. The tasklet
-> can subsequently access the freed descriptor. There is no
-> device_synchronize callback to let clients drain these callbacks before
-> releasing their own resources either.
->
-> Serialize both half-transfer and end-transfer IRQ handling with termination
-> under the virtual-channel lock. Recheck the physical-channel association
-> after acquiring that lock so an IRQ which looked up the channel before
-> termination cannot use its detached transfer state.
->
-> Use vchan_terminate_all() to retire descriptors until synchronization. This
-> clears any pending cyclic callback. Retain them until a new synchronize
-> callback has waited for the IRQ handler and drained the tasklet. Drain
-> callbacks before freeing channel resources as well. Termination itself
-> remains usable from atomic context and from a completion callback.
->
-> The shared helper retains all collected descriptors. An in-flight
-> non-cyclic callback still owns its descriptor on the tasklet's private
-> list and retires it when the callback returns.
->
-> Fixes: b096c1377d1e ("dmaengine: sun4i: Add support for the DMA engine on sun[457]i SoCs")
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-> ---
->  drivers/dma/sun4i-dma.c | 41 +++++++++++++++++++++++++++--------------
->  1 file changed, 27 insertions(+), 14 deletions(-)
->
-> diff --git a/drivers/dma/sun4i-dma.c b/drivers/dma/sun4i-dma.c
-> index 225e4a53502b..b0c91dab62f0 100644
-> --- a/drivers/dma/sun4i-dma.c
-> +++ b/drivers/dma/sun4i-dma.c
-> @@ -293,10 +293,20 @@ static int convert_buswidth(enum dma_slave_buswidth addr_width)
->  	return (addr_width >> 1);
->  }
->
-> +static void sun4i_dma_synchronize(struct dma_chan *chan)
-> +{
-> +	struct sun4i_dma_dev *priv = to_sun4i_dma_dev(chan->device);
-> +	struct sun4i_dma_vchan *vchan = to_sun4i_dma_vchan(chan);
-> +
-> +	synchronize_irq(priv->irq);
-> +	vchan_synchronize(&vchan->vc);
-> +}
-> +
->  static void sun4i_dma_free_chan_resources(struct dma_chan *chan)
->  {
->  	struct sun4i_dma_vchan *vchan = to_sun4i_dma_vchan(chan);
->
-> +	sun4i_dma_synchronize(chan);
->  	vchan_free_chan_resources(&vchan->vc);
->  }
->
-> @@ -322,7 +332,7 @@ static struct sun4i_dma_pchan *find_and_use_pchan(struct sun4i_dma_dev *priv,
->  	spin_lock_irqsave(&priv->lock, flags);
->  	for_each_clear_bit_from(i, priv->pchans_used, max) {
->  		pchan = &pchans[i];
-> -		pchan->vchan = vchan;
-> +		WRITE_ONCE(pchan->vchan, vchan);
->  		set_bit(i, priv->pchans_used);
->  		break;
->  	}
-> @@ -339,7 +349,7 @@ static void release_pchan(struct sun4i_dma_dev *priv,
->
->  	spin_lock_irqsave(&priv->lock, flags);
->
-> -	pchan->vchan = NULL;
-> +	WRITE_ONCE(pchan->vchan, NULL);
+On H616 the PHY can count a bad-FCS frame even when it does not appear
+in a packet capture. Enabling rx-all lets a capture see the complete
+errored frames the MAC can forward. On this hardware, a 64-byte frame
+with a bad FCS reaches DMA, but a 63-byte one does not, even with runt
+forwarding enabled. Both lengths include the FCS.
 
-use seperate patch to change WRITE_ONCE()
+Patch 1 prevents both receive paths from counting an error again when
+a poll leaves a descriptor for the next poll. Patch 2 relies on this
+to count a split frame once, even when its last descriptor is deferred.
+It supersedes the standalone sun8i RX checksum-delivery fix [0]. All
+seven patches apply directly to net-next.
 
->  	clear_bit(nr, priv->pchans_used);
->
->  	spin_unlock_irqrestore(&priv->lock, flags);
-> @@ -970,13 +980,11 @@ static int sun4i_dma_terminate_all(struct dma_chan *chan)
->  {
->  	struct sun4i_dma_dev *priv = to_sun4i_dma_dev(chan->device);
->  	struct sun4i_dma_vchan *vchan = to_sun4i_dma_vchan(chan);
-> -	struct sun4i_dma_pchan *pchan = vchan->pchan;
-> -	LIST_HEAD(head);
-> +	struct sun4i_dma_pchan *pchan;
->  	unsigned long flags;
->
->  	spin_lock_irqsave(&vchan->vc.lock, flags);
-> -	vchan_get_all_descriptors(&vchan->vc, &head);
-> -	spin_unlock_irqrestore(&vchan->vc.lock, flags);
-> +	pchan = vchan->pchan;
->
->  	/*
->  	 * Clearing the configuration register will halt the pchan. Interrupts
-> @@ -991,13 +999,14 @@ static int sun4i_dma_terminate_all(struct dma_chan *chan)
->  		release_pchan(priv, pchan);
->  	}
->
-> -	spin_lock_irqsave(&vchan->vc.lock, flags);
->  	/* Clear these so the vchan is usable again */
->  	vchan->processing = NULL;
->  	vchan->pchan = NULL;
-> -	spin_unlock_irqrestore(&vchan->vc.lock, flags);
-> +	vchan->contract = NULL;
->
-> -	vchan_dma_desc_free_list(&vchan->vc, &head);
-> +	/* A tasklet may already be using the active cyclic descriptor. */
-> +	vchan_terminate_all(&vchan->vc);
-> +	spin_unlock_irqrestore(&vchan->vc.lock, flags);
->
->  	return 0;
->  }
-> @@ -1128,9 +1137,15 @@ static irqreturn_t sun4i_dma_interrupt(int irq, void *dev_id)
->
->  	for_each_set_bit(bit, &pendirq, 32) {
->  		pchan = &pchans[bit >> 1];
-> -		vchan = pchan->vchan;
-> +		vchan = READ_ONCE(pchan->vchan);
->  		if (!vchan) /* a terminated channel may still interrupt */
->  			continue;
-> +
-> +		spin_lock(&vchan->vc.lock);
-> +		if (vchan->pchan != pchan || !vchan->processing) {
-> +			spin_unlock(&vchan->vc.lock);
-> +			continue;
-> +		}
->  		contract = vchan->contract;
->
->  		/*
-> @@ -1138,8 +1153,6 @@ static irqreturn_t sun4i_dma_interrupt(int irq, void *dev_id)
->  		 * interrupt (odd bit)
->  		 */
->  		if (bit & 1) {
-> -			spin_lock(&vchan->vc.lock);
-> -
->  			/*
->  			 * Move the promise into the completed list now that
->  			 * we're done with it
-> @@ -1173,8 +1186,6 @@ static irqreturn_t sun4i_dma_interrupt(int irq, void *dev_id)
->  				disableirqs |= BIT(bit);
->  				release_pchan(priv, pchan);
->  			}
-> -
-> -			spin_unlock(&vchan->vc.lock);
->  		} else {
->  			/* Half done interrupt */
->  			if (contract->is_cyclic)
-> @@ -1182,6 +1193,7 @@ static irqreturn_t sun4i_dma_interrupt(int irq, void *dev_id)
->  			else
->  				disableirqs |= BIT(bit);
->  		}
-> +		spin_unlock(&vchan->vc.lock);
+The checksum drops were observed on H616. The race between phylink
+and XDP reconfiguration was identified by inspecting the driver and
+checked with forced callback interleavings on the host. I have not
+observed that race on the board.
 
-use seperate patch for irq lock change.
+[0] https://lore.kernel.org/r/20261125-submit-sun8i-rx-features-v1-v3-1-79273f18a028@gmail.com/
 
-Frank
->  	}
->
->  	/* Disable the IRQs for events we handled */
-> @@ -1276,6 +1288,7 @@ static int sun4i_dma_probe(struct platform_device *pdev)
->  	priv->slave.device_prep_dma_cyclic	= sun4i_dma_prep_dma_cyclic;
->  	priv->slave.device_config		= sun4i_dma_config;
->  	priv->slave.device_terminate_all	= sun4i_dma_terminate_all;
-> +	priv->slave.device_synchronize	= sun4i_dma_synchronize;
->  	priv->slave.copy_align			= 2;
->  	priv->slave.src_addr_widths		= BIT(DMA_SLAVE_BUSWIDTH_1_BYTE) |
->  						  BIT(DMA_SLAVE_BUSWIDTH_2_BYTES) |
->
-> --
-> 2.53.0
->
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+
+---
+Changes in v6:
+- Check RX ring space before decoding the descriptor in both receive
+  paths so a deferred descriptor cannot update error counters twice.
+- Preserve the error counters from the last descriptor of a split
+  frame while counting the length error once.
+- Rebase onto net-next after the RX FIFO pause thresholds moved to
+  DMA setup. Rely on RTNL for rx-all and RX queue reconfiguration.
+  Keep the per-MAC lock for RX_CTL0, which phylink still updates.
+- Link to v5: https://patch.msgid.link/20261207-submit-sun8i-rxall-v1-v5-0-218cf8d99913@gmail.com
+
+Changes in v5:
+- Count short complete frames as length errors and keep frames too
+  short for an Ethernet header out of both receive paths.
+- Opt the checksum fix out of AUTOSEL and document the checksum and
+  split-frame handling that older RX paths need.
+- Pass the MAC context to set_mac() and also serialize RX_CTL0 updates
+  between phylink and XDP reconfiguration.
+- Make either skb path use software checksum verification for a frame
+  marked with a wire error. Document RXALL register ownership on reset
+  and at runtime. Route live RXALL updates through the standard stmmac
+  callback wrapper with the RX clock held.
+- Link to v4: https://patch.msgid.link/20261203-submit-sun8i-rxall-v1-v4-0-af22aec6ae13@gmail.com
+
+Changes in v4:
+- Serialize live RX_CTL1 updates, including phylink pause configuration
+  and RX DMA start/stop, before using the register for rx-all. Sashiko
+  reported the ethtool/phylink race [1]; Codex helped implement and
+  check the locking change.
+- Record the H616 checksum status encoding and the two stmmac checksum
+  fixes needed for backports in patch 1.
+- Link to v3: https://patch.msgid.link/20261201-submit-sun8i-rxall-v1-v3-0-01aa6280e6ae@gmail.com
+
+[1] https://lore.kernel.org/r/sashiko-outbox-247233@kernel.org/
+
+Changes in v3:
+- Carry the checksum-delivery fix as patch 1 against net-next, superseding
+  its separate net submission and removing the external prerequisite.
+- Rebase onto net-next at 0a837a30e55b, following Willem's review.
+- Link to v2: https://patch.msgid.link/20261125-submit-sun8i-rxall-v1-v2-0-4de03fbde087@gmail.com
+
+Changes in v2:
+- Drop the RX_CTL1 lock and leave DMA start, stop and mode setup unchanged.
+- Align the EMAC_RX_MD definition in a separate patch, as Andrew requested.
+- Apply rx-all alongside the other receive filters, independently of RX checksum reporting.
+- Link to v1: https://patch.msgid.link/20261122-submit-sun8i-rxall-v1-v1-0-607789772c56@gmail.com
+
+---
+James Hilliard (7):
+      net: stmmac: check RX ring space before accounting descriptor errors
+      net: stmmac: dwmac-sun8i: deliver RX checksum errors to the stack
+      net: stmmac: dwmac-sun8i: align EMAC_RX_MD with tabs
+      net: stmmac: pass the MAC context to set_mac()
+      net: stmmac: dwmac-sun8i: serialize receive control updates
+      net: stmmac: add common RXALL handling
+      net: stmmac: dwmac-sun8i: support ethtool rx-all
+
+ drivers/net/ethernet/stmicro/stmmac/common.h       |  14 ++-
+ drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c  | 136 ++++++++++++++++++---
+ .../net/ethernet/stmicro/stmmac/dwmac1000_core.c   |   4 +-
+ drivers/net/ethernet/stmicro/stmmac/dwmac4_core.c  |   4 +-
+ drivers/net/ethernet/stmicro/stmmac/dwmac4_lib.c   |   3 +-
+ drivers/net/ethernet/stmicro/stmmac/dwmac_lib.c    |   3 +-
+ .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    |   7 +-
+ drivers/net/ethernet/stmicro/stmmac/hwif.c         |   2 +-
+ drivers/net/ethernet/stmicro/stmmac/hwif.h         |  10 +-
+ drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c   |   4 +-
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  |  96 +++++++++------
+ 11 files changed, 205 insertions(+), 78 deletions(-)
+---
+base-commit: 8bfefbc8a65696fc8ce2beb5b981bc3bfb298a7b
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git main
+change-id: 20261122-submit-sun8i-rxall-v1-2666ccf2a020
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
+
