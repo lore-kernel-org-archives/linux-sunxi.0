@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433109;
-	b=wOBrX3yZ0sAn3bNz9RPBp+OSkj9WUfrMDWXNFULHclVEoT4dCe7VHBpZ5hgzu1iuvGkx
-	 vjxGt6jPVy88gbHbNlGVNNjYcMXt5YJ/M6z/1e0fSaJNwE/PzuBE6s7Uhmgx56yUtQ/j+
-	 vYhjL3NnNFCvjmmoGKB/oSqMv7W+uLYCmoGxcUyAiw4FeITlvHc3Wp8C2nDD07MhfF7i2
-	 L4d5uDjvBk47Av9mMRryUPHlQ33hnwga+guv91tqUJ0XHua3DAw8YOVZKzxqvcH0wGx8e
-	 76OaeS+Q1GR2bYg3lXkSVzSjkOe5SRxXXogTsI+10nIa0EkxWw6sxMM/vIDhW2aX9zw==
+	t=1797433149;
+	b=Iz9a9NgMeHpWLCVMJNz5Jrxl6ahOktYSAbVHEAH1vNP4NINLy0LBM1qQTKGprHRFKzs7
+	 UwEh8yfJJ1Repw2BLm6YhpGPoge6zJNW/P4kPW1uhSyrIl8MBcud3FSVUiwq1YUNu0gcV
+	 6upzNLlLuGVGHWRLvF2Kqo0rV9hS46sCQtJ0d+80FHImlCN2mLnFZJWBuX6PNsmoykv3y
+	 ZR0/jS1s25F++8kypwmxSIK4O1qzo3T7TFVzz9pLxw5CXG8ZM0llLbt7BaWm+iXQ+9Qzd
+	 1awB0BCxvSJthAoOkqBzR4GnDcdejfewzPqqLQKl5NXJ4mgYFU/P9j2cATjypIwBnig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433109;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433149;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=rqaIFRtyYMTmeQCo5igjrzrswE1I4GFhtHDFYlRwB5c=;
-	b=KZ+E4b7fumtPTaM5gGvLJsxSpzgJqiQTl3QnaNW1qYJUIXN2Dr2f61s0IxBN+3wkcr0a
-	 OlH9un4/foKRJZo2KDp2PmpCiNzERsCJlYYiymWa50xiTC40bwpLy3NJKOSqMkqtrb6IZ
-	 3MlNDSOp3k0jh0lPW3dWNhu7kGP/jtwKI9rUAmJldBsdlOaJJ/Xd3otUDJq7QBby7kmeV
-	 Usu9T/PGZnB3Y/mXTYH0jkgorWnSeFiwWZXj3UWkBsTGjyelv0zwEHL7uOyNoZGUN/CSY
-	 uKWKQI5ssCj5puG0564kVg6vQAxDVlw0x6ACwATxTo77ptUprjoREi73s2J241H9Juw==
+	bh=UqlC0X1rmiVmr23c5nRZXd4PrH56/QGiaxUULW/BZdA=;
+	b=SiIfpN7yDcY5dHx+Jp/rz/z64QqrJWyhgrJU3qTP7Yu7DDRSvyZudEV+QdK4RzQsKyJw
+	 LTTJMs9MRfNrZNP6kgXvG0IEa32KgboerV9fOwUA0oK6//02qX13Twi2MAfVrawyUPJBD
+	 8Ggf06x8WPSWyAODpY27fRaTTx+QcMZuw34qW45j8rGE4G+pcULVWpWhXNBIJg6QEbXfq
+	 K75PP0Fc7MYho0Ww5PuwUwr0eq9EI7l/OJ5MLdXwXzACq1JolEQqV24sTo2xFaJYOm3hh
+	 gyemTBVRAfVgmHyx3FC0+r62G0/3+OrtdfTIHzuDf7Nxlehxl2781accL4hIlzHzCAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHeirRkJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hF5Hcwi/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4612606A336
-	for <linux-sunxi@lists.linux.dev>; Wed, 16 Dec 2026 14:58:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A14A2606A32C
+	for <linux-sunxi@lists.linux.dev>; Wed, 16 Dec 2026 14:59:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KHeirRkJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D8D61F01568;
-	Wed, 16 Dec 2026 14:58:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hF5Hcwi/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6146F1F01569;
+	Wed, 16 Dec 2026 14:59:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433108;
-	bh=rqaIFRtyYMTmeQCo5igjrzrswE1I4GFhtHDFYlRwB5c=;
+	s=k20260515; t=1797433149;
+	bh=UqlC0X1rmiVmr23c5nRZXd4PrH56/QGiaxUULW/BZdA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KHeirRkJZ6KkD5tfJCUh4SZB4bZpmjs2dOaPp4k0W/vqWY4UqDpPtcxZUL7i7yYlt
-	 TOQJ6VoNsCkUty5l0jpQwF6qMEr8u3Vwbtz3SbY1aLpL5tfbef8o/jgBpkQdGe+aU4
-	 inLesWBvNas4TWUWQHEgee60qE+/qI1MhaVHmYpdqqs0/ZgDoMxlfPdxOY4bIomjgi
-	 /DPz8DiawRD6EqPCB1mLSkVPIcQjCf36P2XaIdIi4T0tNQO22CzqK7jJUZIXcCLOlK
-	 VzMR5ZXIzQzvfAI8mL8Xb/S/h50VonOoisOCoCRpIcymjIs0bP35tL/e5vxp4qsH4O
-	 hF6/lZXkEbv3A==
-Message-ID: <sashiko-outbox-273257@kernel.org>
+	b=hF5Hcwi/e1B0tBouNuRO07CIeaMLmLQ5m1UxDsCMSUHV29nQpkcnCsTEsTOY3Z5n0
+	 R7IYcNpeUFsg46n0NMAgsKkMIqp0qVwZFbS32Re+MIXAtajSrT1YfM4UKQVrgaDLjd
+	 nxcfFtj0wzCARN1tMn3zCLK81AK2X2swxVc+kv9YAhO+TdtTw9DBnWTBld+LyBkdGa
+	 nCZTdfju1soyyAevSJ/yodFAkE8Lhfd3EjJ5M5hMlTmoVkdEhuMz9UVY8RiKluhS/B
+	 1CxqNLf38wVl0ymKKQzqyoEcCglsel0q+vjUdNobBEPpI8j+ovzHrOD+hMJVhppwOF
+	 hEAr7eyb2OpQQ==
+Message-ID: <sashiko-outbox-273258@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 06/11] drm/sun4i: set the panel orientation on the
- connector
+Subject: Re: [PATCH v2 08/11] drm/panel: drop the orientation workaround
+ from get_modes()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
 Cc: dri-devel@lists.freedesktop.org, linux-sunxi@lists.linux.dev
-In-Reply-To: <20261216-drm-panel-orientation-v2-6-10f900a0d5c8@oss.qualcomm.com>
+In-Reply-To: <20261216-drm-panel-orientation-v2-8-10f900a0d5c8@oss.qualcomm.com>
 References: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
- <20261216-drm-panel-orientation-v2-6-10f900a0d5c8@oss.qualcomm.com>
+ <20261216-drm-panel-orientation-v2-8-10f900a0d5c8@oss.qualcomm.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
@@ -61,77 +61,79 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 14:58:27 +0000
+Date: Wed, 16 Dec 2026 14:59:08 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] drm/sun4i: missing drm_connector_cleanup() on orientation
-  error path
+- [Medium] drm/bridge: tc358767: missing panel orientation on legacy
+  connector
 --
 
-commit fe5360d8166f933692b683166a78d26fc6356a3f
+commit 372ecf08c5170ab8cf78b5f832e2abee84c6aa98
 Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-drm/sun4i: set the panel orientation on the connector
+drm/panel: drop the orientation workaround from get_modes()
 
-This commit sets the connector panel orientation from the attached panel
-in sun4i_lvds_init() and sun4i_rgb_init().
+This commit removes the drm_connector_set_panel_orientation() workaround fr=
+om
+get_modes() in eight DRM panel drivers.
 
-> diff --git a/drivers/gpu/drm/sun4i/sun4i_lvds.c b/drivers/gpu/drm/sun4i/s=
-un4i_lvds.c
-> index d4c391532bfb1..dcca8b9491382 100644
-> --- a/drivers/gpu/drm/sun4i/sun4i_lvds.c
-> +++ b/drivers/gpu/drm/sun4i/sun4i_lvds.c
-> @@ -153,6 +153,13 @@ int sun4i_lvds_init(struct drm_device *drm, struct s=
-un4i_tcon *tcon)
->  			goto err_cleanup_connector;
->  		}
+[ ... ]
+
+> diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/pa=
+nel-edp.c
+> index 66bef06f2c5e3..cf857b6a31f1d 100644
+> --- a/drivers/gpu/drm/panel/panel-edp.c
+> +++ b/drivers/gpu/drm/panel/panel-edp.c
+> @@ -637,12 +637,6 @@ static int panel_edp_get_modes(struct drm_panel *pan=
+el,
+>  	else if (!num)
+>  		dev_warn(p->base.dev, "No display modes\n");
 > =20
-> +		ret =3D drm_connector_set_orientation_from_panel(&lvds->connector,
-> +							       lvds->panel);
-> +		if (ret) {
-> +			dev_err(drm->dev, "Couldn't set the lvds panel orientation\n");
-> +			goto err_cleanup_connector;
-> +		}
-> +
->  		drm_connector_attach_encoder(&lvds->connector,
->  						  &lvds->encoder);
->  	}
-> diff --git a/drivers/gpu/drm/sun4i/sun4i_rgb.c b/drivers/gpu/drm/sun4i/su=
-n4i_rgb.c
-> index 0376ea158107a..e5b8812bf3eda 100644
-> --- a/drivers/gpu/drm/sun4i/sun4i_rgb.c
-> +++ b/drivers/gpu/drm/sun4i/sun4i_rgb.c
-> @@ -245,6 +245,13 @@ int sun4i_rgb_init(struct drm_device *drm, struct su=
-n4i_tcon *tcon)
->  			goto err_cleanup_connector;
->  		}
+> -	/*
+> -	 * TODO: Remove once all drm drivers call
+> -	 * drm_connector_set_orientation_from_panel()
+> -	 */
+> -	drm_connector_set_panel_orientation(connector, p->orientation);
+> -
+>  	return num;
+>  }
 > =20
-> +		ret =3D drm_connector_set_orientation_from_panel(&rgb->connector,
-> +							       rgb->panel);
-> +		if (ret) {
-> +			dev_err(drm->dev, "Couldn't set the rgb panel orientation\n");
-> +			goto err_cleanup_connector;
-> +		}
-> +
->  		drm_connector_attach_encoder(&rgb->connector,
->  						  &rgb->encoder);
->  	}
 
 [Severity: Medium]
-Can these error paths leave lvds->connector or rgb->connector on
-connector_list after the enclosing struct is freed?
+Does this leave eDP panels behind tc358767 without panel orientation on
+legacy connector paths?
 
-Despite its name, err_cleanup_connector only calls drm_encoder_cleanup()
-and omits drm_connector_cleanup().  If setting the orientation fails on
-allocation in drm_property_create_enum(), component_bind() releases its
-devres group on drm->dev and frees the devm_kzalloc_obj() allocation.
+When a host attaches tc358767 without DRM_BRIDGE_ATTACH_NO_CONNECTOR,
+tc_edp_bridge_attach() attaches tc->bridge.next_bridge with
+DRM_BRIDGE_ATTACH_NO_CONNECTOR set, so panel_bridge_attach() returns early
+without creating a connector or setting orientation:
 
-sun4i_drv_bind() then runs drm_mode_config_cleanup(), which walks
-connector_list and hits a use-after-free putting and destroying the freed
-connector.  Calling drm_connector_cleanup() before jumping to encoder
-cleanup would remove it from the list first.
+drivers/gpu/drm/bridge/tc358767.c:tc_edp_bridge_attach() {
+    ...
+	if (tc->bridge.next_bridge) {
+		/* If a connector is required then this driver shall create it */
+		ret =3D drm_bridge_attach(tc->bridge.encoder, tc->bridge.next_bridge,
+					&tc->bridge, flags | DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+		if (ret)
+			return ret;
+	}
+    ...
+}
+
+tc_edp_bridge_attach() then creates tc->connector directly via
+drm_connector_init() and never calls drm_panel_bridge_set_orientation().
+Previously, tc_connector_get_modes() -> drm_bridge_get_modes() reached
+panel_edp_get_modes() (or panel_simple_get_modes()) to set the orientation.
+
+Without this workaround, rotated panels behind tc358767 on legacy hosts lose
+their panel orientation property and display unrotated output.  This is also
+an exception missing from the commit message's list of drivers that still
+rely on it.
+
+Should tc_edp_bridge_attach() call drm_panel_bridge_set_orientation() for
+tc->bridge.next_bridge before dropping this workaround?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216-drm-panel-=
-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com?part=3D6
+orientation-v2-0-10f900a0d5c8@oss.qualcomm.com?part=3D8
