@@ -1,57 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797380197;
-	b=oZplx+i8NydRNrDwvOruk1k3m6gPn7LWgnJJChAneS93N22Avckl7ROk/gmu9gIGNse9
-	 YWvpNUFQnWsnVJKOQAsvzT8wJ5qHjOWQTz7nnVknhXXQy1NvnM0z+Gb/iz+q+fQeT/d0t
-	 xXEYMGE6tr+bW3VOovHTyPdlyjO8PygDgjZIfPHOColYOjbnuPzAuJexeTRGJl6EN5SY6
-	 4WiVzqpETQyIV7Jqvn8xN94QzNhXIJ/buFryuambwrz5X+SWgOY8S8ZnHVF03VQkbDEGm
-	 v5t7VPtsS6GCZifwyMwLGpJy8Yn1QX4/SpJBdg4+5Y6d86ZYOCWxmTVeqfaF3VXOfnw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380197;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=B3TsGzW+ztLLfuCckgttFSio7SQF56uRMrGZRLC9d+4=;
-	b=l8cleCaLr231BfS7uIeGHfSU9WtQeZHF/TOeTeZ+I4QDDvNoeqvG/8M6vFvphz2G/8is
-	 VZ+yujU6lO0jbXMxTpskPwxIyzjpizr1ip66qj4OVNbfVn1wNVLrQ9n5mwwKRDoP419P5
-	 6Lm+Bm1/Ck5jkJA9o4t0vk0y+Vy/npMi9yxaqs7D/YVoQf1wpmX5DB7xM6HwWf17ghDGG
-	 0JA/kqkhd+heJfKaCCa6VK/7r3i6fUpaL7FEOPrKNa6cdUSV1pQKwGbPHistFYvDjpz44
-	 E2duBySmUlGJB8peMK7sPlFH0J4Jv/Eo95iuK5p7fKRKJvI45DFvfQl+SRuZN6pFbdA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsPz9WgK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797383592;
+	b=2Ibp6cITJwo5GgE1jpXIn4lz666sBa1tz+TCJkrUUjJBLtQYgoHaHAchYLJ4+9jLdadN
+	 o3JNK5AC25A4ILtXxoPlVIJnktST2ck6W7e4sEGgE3plgPK8PtijZvN+VK2djwoEn5ixJ
+	 0qeZvoMc3arvyTlo89lQ9wKVOyudBqEtVj/sKfn2YVaCpWw8uxWFPHuywXLQ596tkTn/T
+	 fh+zBrEvh7MeNMbHHoI7Mqmh0D02Opo8SeAqUlM5O7F16eQhyLalA+YNJF1k9pefOlwVO
+	 XgJOSQrQWlTPshOyVXIjTm99OoT8GsJ1qXKu0xhCnF1JxVo/lwGP8V21hpiZyS7ZarA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383592;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=q1qGsIyHhjdpEzgV7XcgKEdhoed2FaoF3YAoj89JUCA=;
+	b=5ZSdIfsvZOAbF28K8Ii72QYQ8jtf6fYiWt+icK0CscNNUlrbIF/pKfnKaDw/BA78okqd
+	 IV5g2BLd6IiGOrUwbTmjXMk5rGDVGVKrsXNLrlsq34rrXy7OJcFEM/h+0rOjTDOedhcrI
+	 3P07To4nQiCcyD3Tl5d0K1ODWqYPJxv6utUidgMFUinBanPHbBESehiuJnyEtN8obmarn
+	 CuHHIRrvNr49WU70yI0Xd7vF5Z+uSpUPmN7bXPB7Au/BZWgwHoP2Hv8zKYTcVMiG6dECR
+	 4mg4XSWekcwtsvGAi70bc03zvpjGB3rGgrp+IGoiXaN9NuFef1paEwQNrCI1WN/zyzA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=moxa.com;
+	spf=pass smtp.mailfrom=moxa.com;
+	dkim=pass header.d=moxa.com header.i=@moxa.com header.a=rsa-sha256 header.s=selector1 header.b=KsF1rgCZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.70
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11012070.outbound.protection.outlook.com [52.101.126.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34838606A327;
-	Wed, 16 Dec 2026 00:16:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441D2606A31F
+	for <linux-sunxi@lists.linux.dev>; Wed, 16 Dec 2026 01:13:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 441D2606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=moxa.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=moxa.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsPz9WgK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 194421F0156A;
-	Wed, 16 Dec 2026 00:16:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797380196;
-	bh=B3TsGzW+ztLLfuCckgttFSio7SQF56uRMrGZRLC9d+4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZsPz9WgKHsbvif56iMvLnoMYALDULZQd77TqYWuVEE+QzpfUwidkUg8fkR1iE5BDP
-	 PAe06B4/ZT6fYeLIp6kqu5uoxEvckotHkEnDk0WidQOVhl+KbFVw6X1htzgah0YF2d
-	 zjw1QtTTBSjSMGIfJ4h0L9ckSQqxM4o/PbauvlaiMD5vrfb6+Blp+SDpRlvssoz+3J
-	 VrBIqqaWb96RhVpi7XR7r7/oXu/T7QCQmvH8FzRh+mN11Wt62H2EjmFaaIIlqlz/c2
-	 kh0uA7Ya71+ijDMoopN1PUTL0Go/9qVCfam8M1spLieHde/+Qi+l0CGXGOVOcbzIUw
-	 9NEhow0vSX6QQ==
-Message-ID: <sashiko-outbox-271681@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 02/16] dmaengine: sun6i: use the channel pause enable
- bit
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: dmaengine@vger.kernel.org, linux-sunxi@lists.linux.dev, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-2-71b695390a7b@gmail.com>
-References: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-0-71b695390a7b@gmail.com>
- <20261215-submit-sun6i-dma-lifetime-next-v1-v5-2-71b695390a7b@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=moxa.com header.i=@moxa.com header.a=rsa-sha256 header.s=selector1 header.b=KsF1rgCZ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=UdtxhSPODVZi959CHK6Vwj9w4XZEDppLXbcaMMa/qcsI5kLwNeQYM4L9SCfFLIl3B4LB72qRdNevmjoPY6eHR0Mh201/w7pQGGKEW/epLraGs1hsfbKBnUpuXiTwaRoqseZEb4q1DP1zkW88/oRAwNF46vSMcjiuMBIxAUk2iaQgJSZOMPpb6TzuPhu/obRDny49yjNgVILb6al6Gt/iF3iNUt8pSTSvOGdEGm+w1S9HORsqy/m2Ron+ExWAld0O2QkLVRFbLgWw/0A0Se4a77w+3aEyN+N21m/fyU8dN+UlZTSG7YVLU0QCIsxBbYxJ4jHmOvWHT5Zi5gL7XKV/ZA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=q1qGsIyHhjdpEzgV7XcgKEdhoed2FaoF3YAoj89JUCA=;
+ b=LovWjuX+RDekoNQ/UnFzeb7PRDL3WVvSq1Okw9OMaFk8H2RgBommfmAXVdfism+YTgmQvTE9X+879WwiXCLG0Ee8elLrveDKYCTm6YHR2m/MmuJrkVWjGUJxYz6MrE+jVfUt0joyVIZ6XOnFH7ixUmRTGH95pxSmAvN44w6+uVKS5kiiTAl9HcsSTwdZZyvvUUhV7zkV8Soh4ObhbHmnmEVd+TDmb1+2OIYJDXKNHPjAd1junYmUl5Qxwy1WUOuKYYAYEJ9ToNJDWM6pN8tpn2m0DGJWI4iduzD3uQGPt01LDDI/2S3S5hBHwZq48jXhvlYOWyR2N2JNaDFgD2SkWg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=moxa.com; dmarc=pass action=none header.from=moxa.com;
+ dkim=pass header.d=moxa.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=moxa.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=q1qGsIyHhjdpEzgV7XcgKEdhoed2FaoF3YAoj89JUCA=;
+ b=KsF1rgCZQxok25IKCk/bgoNK5zZXF8sZI4n+4R7VYM/cvBUbPssB5IkwCUHh7OX8WhxvRb2KLS5Tm8XGwUzBAgBiWyt4k+QBod67m0HAVn1/EcOtVKQkKELzmu8h0+uHOkr8kMh5VkgZa5Uxut32j9Hw586ZE+wZfbSpHot7vpo=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=moxa.com;
+Received: from SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+ (2603:1096:101:2a6::8) by TYZPR01MB6002.apcprd01.prod.exchangelabs.com with
+ HTTP via P2P; Wed, 16 Dec 2026 01:13:08 +0000
+Received: from SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+ ([fe80::9fb0:b4b4:bb57:e95f]) by SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+ ([fe80::9fb0:b4b4:bb57:e95f%5]) with mapi id 15.21.0709.005; Wed, 16 Dec 2026
+ 01:13:08 +0000
+Date: Wed, 16 Dec 2026 17:12:53 +0800
+From: Crescent Hsieh <crescentcy.hsieh@moxa.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Benjamin Larsson <benjamin.larsson@genexis.eu>,
+	Christian Marangi <ansuelsmth@gmail.com>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH v13 04/12] serial: 8250: widen RX trigger byte counts to
+ 16 bits
+Message-ID: <ayJWFdKyQoDu3iUp@moxa-ThinkCentre-M90t>
+References: <20261214-submit-h616-uart-fifo-v1-v13-0-e5ffcdff34d8@gmail.com>
+ <20261214-submit-h616-uart-fifo-v1-v13-4-e5ffcdff34d8@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-submit-h616-uart-fifo-v1-v13-4-e5ffcdff34d8@gmail.com>
+X-ClientProxiedBy: TPYP295CA0030.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:7d0:a::16) To SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+ (2603:1096:101:2a6::8)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -61,87 +105,99 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 00:16:35 +0000
+X-MS-TrafficTypeDiagnostic: SEZPR01MB7265:EE_|TYZPR01MB6002:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 1cea5c25-c617-4571-9892-9f11863523de
+request-id: 793f788d-f315-48fc-e285-08df5b11becb
+X-MS-Office365-Filtering-Correlation-Id: 793f788d-f315-48fc-e285-08df5b11becb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|23010399003|366016|7416014|52116014|376014|22082099003|18002099003|38350700014|10067099003|261028144727099003|261026140227099003|261022105027099003|261021121427099003|261102123227099003|6133799003|56012099006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	kFH4IxK4hGFzpNE1tCLqmQ8cUPBhvuFfJlZXon2snMz29zn+/6tYEAQNZzUcr/IPk3OTTpgCJVnZNywhPAjLdJ2LIu8R7jzuyYn8koba/CTvSkQ5KC/FH6ffFHIeVhfsni3R/5YzQ3DEO4b1RwDH1LQcRr+i409d1CcK7JwuSilOluwYGQzz28lEaYckFVIu1BOmg+ABOZpx4SzLEEY6X1Sqba26ux6pPfuh6pvEKdbbOBcufAcG/1QlgSPuSz/LCjcVb3n7m6exfPiZIJZBaGc1pJtZxAPWHX8ptf2eYPMIJA0p6PWh5qf6KFz6mzSytkDsAXkKUlw29uMMJpIb9pFwPvsZkh7Xkov2umbjEKTDoWjD2IxmkXSKSf8srodEZqo/2goYj0zcRcN8ziJ0paYgVJRmaW7W4tG8zU/RnnWQkIAkTyWhi39fCXea3mNwXozI8n2Dw0Gww0A5SR1+ZmsHwm7VLBnD2NQyeo6VxNoo56Aobr9GkCoEp2dKjOYpqLZK9+ELxgaMKDy6E3ev+Sfa91j72NtqeyjJzNq7j4A1amo6Tvc7W9YKxonFXRZ7BjGiS5/os8vqaWY9GGL3CV1Sh+4Ff34gMvzeSTV808nSTauId60r0iXPQdOK79mHZ9UgvGCgjsaeXv71weTilivJc7NV8o7QPGJzNTV8rkLXRJ7HlwldfUPciK5yp3CPAtFe33Oq34qLLSCZ3AVIiQ==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(7416014)(52116014)(376014)(22082099003)(18002099003)(38350700014)(10067099003)(261028144727099003)(261026140227099003)(261022105027099003)(261021121427099003)(261102123227099003)(6133799003)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?Ia//lltneMqvgr2TsjR1ZLAH+4sDFRgsGv8C/xoX3u9qjePlWnz1X/zBfPI1?=
+ =?us-ascii?Q?30niLRmnttJpSyAfKrWfHGDKQvYAlck9bmKe+ZviQOvhjUi9NvzNhAk1oS16?=
+ =?us-ascii?Q?9F0425sA31htNsdMIfdN1EV3YihK9gF+m+D0vfNvD1ozvWB2ec6fdIGe/K7b?=
+ =?us-ascii?Q?FCpjwCh0X9t1O4kQlj6BRc8X1yndTONLokRstPWfv4BHLxxgmvWATCnBLLLo?=
+ =?us-ascii?Q?MQDRdjkwpZjhqvTJqOwDXWJPOyXS0acYimD5EE7mwhhyCcquFoXAWT2A/kez?=
+ =?us-ascii?Q?3z4vfN5bGnc0GAJ3K2jn6Pcl5d2eKQeN46z55dBLYAHg7WJuzw8RtpDzg0dV?=
+ =?us-ascii?Q?UWG0RZgsxnptUIPU5oZnoX6+NKomG3b5X1Ge71TjJXfAFpJ9z5rAK2pJOIhg?=
+ =?us-ascii?Q?xscL6tc5SpZa82AF/xZS1bV7PHFVwgPZv8rwIVg6GTqMvvtuelRSYA3OL9Z2?=
+ =?us-ascii?Q?QA9A6pgnF56EOGQHuZ8ycbEyCcYU0W7bmPWGgHE4eKtpIkHto++6sjnt/+Cz?=
+ =?us-ascii?Q?NVCEcdzduSGNFdDxIjLqp2ucuHrD1AKnVFdLpI+1JNmqwXpoyCpyzCUntWcJ?=
+ =?us-ascii?Q?4F2RuFQh8h5cEpxjLdrRnoqBx51v5lxfBSuRz10IFOpPeZT/pMy4wx7ejc3Y?=
+ =?us-ascii?Q?yRt/orll+zFhrKfM47hsq9bx3zomp8gxKfpE7jLf6aH78+3yjr/U3uGG1Vyr?=
+ =?us-ascii?Q?ib0u2vGjTz4k58QYPY07Eu9E85/3KdNHCk2lhflhhforlF+xQ9an66wG3EvZ?=
+ =?us-ascii?Q?71uGp6iH6onHC205ZtMknD2h5WF/l4vEeGTFUk9kLobHfmi+PUi816ca/1AM?=
+ =?us-ascii?Q?QsRq20+sPD2wV5b9oo/KaJlfpz1GHb6bTlC2/wVX6+y/ZLz12gdCk6hTHcuB?=
+ =?us-ascii?Q?0g3zhIrQdKmZ0Qt0VZBc6waJMh+uVMeV2zafRamhVlnKGHgo6B9dz0JVYT6s?=
+ =?us-ascii?Q?/Q9djujsBW8I9JcAMxNZu9kOcihpSM5vI1XAf6IzN2hT1ZT8wjbig+gzkcbB?=
+ =?us-ascii?Q?STUFErd635CIW1wUhXBojy2og8Hp7pVlBVhtKLcqutLoJaGJq4OOg172dLyu?=
+ =?us-ascii?Q?Ep8dft8FRr1bFn602O2M8uGR7DMgIWbKMRav+L7HQwuoSbrtReQMfCCj3e6W?=
+ =?us-ascii?Q?y3ssJFTc+SS3gM5kc7wK2OjyenJ4Ki1hMWeKqUWbTVmpjBMm5gKzSf45T9on?=
+ =?us-ascii?Q?td1xlDjcNdMKeFJ2s5T546COtPTCIhkB0d4Q1Q9uyI9XqiXyvVUTQkWbHdAd?=
+ =?us-ascii?Q?MYL0gIGMIKqDVqpPnum8Bkm2qOwpZMOzx/6qnYOrWwhPkZo46CCKbgHollAH?=
+ =?us-ascii?Q?pax0Wq3riC4TmIED+nHPoNNgnSy69FVENeiG9vP5Y44H6/CQnwtRYX140lbK?=
+ =?us-ascii?Q?zdIn0F9D5G/tFMm40RUOvAFXursd+chSzri4bmOH00YMmPsSCoEzjF/hnxo4?=
+ =?us-ascii?Q?P67HKHESXPNu7jYVM/G381Bjhy4NfxY+XgMS4B0Vl1LnIgi2vnbm5NqUBTyU?=
+ =?us-ascii?Q?WL+jzgg6dFRZbBo9GBHSIa+AinrUyASxnw8TGxf8LIG5zGWH7sEVUjD8DfPR?=
+ =?us-ascii?Q?fNuMxiE00lV0ReMPzvHR/up3BJ8gqKaTkqIKfglBJZ2qsw12mSrk/VjH9mX6?=
+ =?us-ascii?Q?RK5Ro+nQtS/qLCwxyddNzwZpinrOA/hVW2Ni0vNHBWhpUfBGHiSqX7HOmIdt?=
+ =?us-ascii?Q?RXKlndaHKBSyJa0LDL6pD4Z9rSXwWMDqiWh3RBkwHmZpeS/5C5YsrUeLi9rr?=
+ =?us-ascii?Q?J6fTjUcskyEzxXIMKJVOdBx1yHKqfCA=3D?=
+X-OriginatorOrg: moxa.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 793f788d-f315-48fc-e285-08df5b11becb
+X-MS-Exchange-CrossTenant-AuthSource: SEZPR01MB7265.apcprd01.prod.exchangelabs.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 01:13:08.6333
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 5571c7d4-286b-47f6-9dd5-0aa688773c8e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: /Um/sJGx1LaZsLtvJbwWw/+qG73mMgxjGSx7vwhyjZQtf3MGJZNkX5oC/uI0l8B1zvUGr22/vZ+HZzPwywovP64hxXyzIfVeXWvja8tjrQ4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYZPR01MB6002
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dmaengine: sun6i: sticky DMA_CHAN_PAUSE stalls reassigned
-  physical channels
-- [Medium] dmaengine: sun6i: unlocked sun6i_dma_pause() races with
-  channel reassignment
---
+On Mon, Dec 14, 2026 at 01:42:19AM -0700, James Hilliard wrote:
+> Use u16 for the threshold tables and byte counts throughout the 8250
+> conversion and sysfs paths, including the uart_port callback interface.
+> Keep the FCR encoding byte-sized and preserve the existing threshold
+> selection. TIOCSSERIAL can change the configured FIFO size, so check
+> the Moxa trigger against both that size and its physical 128-byte FIFO
+> before writing the byte-wide register or updating its cached value.
 
-commit 37e7ab48a648f5f065b6780e155a3476b39535a9
-Author: James Hilliard <james.hilliard1@gmail.com>
+Since TIOCSSERIAL can already change port->fifosize, the existing setter
+may accept RX trigger levels beyond the hardware FIFO size even before
+widening the RX trigger byte counts to u16.
 
-dmaengine: sun6i: use the channel pause enable bit
+Could we address this existing issue in a seperate patch before the
+extension?
 
-This commit changes DMA_CHAN_PAUSE_PAUSE from BIT(1) to BIT(0) so that
-sun6i_dma_pause() writes the hardware pause enable bit instead of a
-reserved bit.
+> @@ -257,11 +258,11 @@ static int mxpcie8250_get_rxtrig(struct uart_port *port)
+>  	return serial_port_in(port, MOXA_PUART_RTL);
+>  }
+>  
+> -static int mxpcie8250_set_rxtrig(struct uart_port *port, unsigned char bytes)
+> +static int mxpcie8250_set_rxtrig(struct uart_port *port, u16 bytes)
+>  {
+>  	struct mxpcie8250 *priv = dev_get_drvdata(port->dev);
+>  
+> -	if (bytes > port->fifosize)
+> +	if (bytes > MOXA_PUART_FIFO_SIZE || bytes > port->fifosize)
+>  		return -EINVAL;
 
-> diff --git a/drivers/dma/sun6i-dma.c b/drivers/dma/sun6i-dma.c
-> index 495bf2e239de7..a57f530c6f70c 100644
-> --- a/drivers/dma/sun6i-dma.c
-> +++ b/drivers/dma/sun6i-dma.c
-> @@ -71,7 +71,7 @@
->  #define DMA_CHAN_ENABLE_STOP		0
-> =20
->  #define DMA_CHAN_PAUSE		0x04
-> -#define DMA_CHAN_PAUSE_PAUSE		BIT(1)
-> +#define DMA_CHAN_PAUSE_PAUSE		BIT(0)
->  #define DMA_CHAN_PAUSE_RESUME		0
-> =20
->  #define DMA_CHAN_LLI_ADDR	0x08
+Since TIOCSSERIAL allows userspace to modify port->fifosize, wouldn't
+it make more sense to validate xmit_fifo_size against the hardware
+capabilities in serial8250_verify_port()?
 
-[Severity: Medium]
-Can activating BIT(0) here leave DMA_CHAN_PAUSE latched on a released
-physical channel and stall the next peripheral that reuses it?
+Validating xmit_fifo_size before updating port->fifosize would allow
+drivers to rely on port->fifosize without having to check it against
+the hardware FIFO size at each point of use.
 
-When a transfer completes, sun6i_dma_interrupt() sets pchan->done and
-schedules sdev->task while keeping vchan->phy attached.  If a client such
-as serial8250_rx_dma_flush() calls dmaengine_pause() before
-sun6i_dma_tasklet() runs, sun6i_dma_pause() writes BIT(0) to
-DMA_CHAN_PAUSE.
-
-sun6i_dma_tasklet() then detaches and frees pchan without writing
-DMA_CHAN_PAUSE_RESUME, so the client's later sun6i_dma_terminate_all()
-sees vchan->phy =3D=3D NULL and skips clearing it.  Because
-sun6i_dma_start_desc() does not clear DMA_CHAN_PAUSE either, the next
-virtual channel assigned to that pchan stalls until it times out.
-
-This is fixed later in the series by commit "dmaengine: sun6i: track
-paused virtual channels", so ordering this patch after it (or clearing
-DMA_CHAN_PAUSE on channel release first) would avoid regressions during
-bisect and in standalone stable backports.
-
-[Severity: Medium]
-With BIT(0) active, can the unlocked write in sun6i_dma_pause() race with
-sun6i_dma_tasklet() and halt an unrelated channel?
-
-sun6i_dma_pause() reads vchan->phy and writes DMA_CHAN_PAUSE without
-holding sdev->lock or vchan->vc.lock:
-
-CPU0                              CPU1
-sun6i_dma_pause(vchanA)
-  pchan =3D vchanA->phy
-                                  sun6i_dma_tasklet()
-                                    vchanA->phy =3D NULL
-                                    pchan->vchan =3D NULL
-                                    pchan->vchan =3D vchanB
-                                    vchanB->phy =3D pchan
-                                    sun6i_dma_start_desc(vchanB)
-  writel(DMA_CHAN_PAUSE_PAUSE,
-         pchan->base + DMA_CHAN_PAUSE)  <-- stalls vchanB
-
-Because vchanA->phy is already NULL, vchanA's subsequent resume or
-terminate will not clear DMA_CHAN_PAUSE, leaving vchanB stalled until it
-times out.
-
-This race is fixed later in the series by commit "dmaengine: sun6i:
-serialize physical channel ownership", so ordering this change after it
-would preserve bisectability and standalone stable backports.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-submit-sun=
-6i-dma-lifetime-next-v1-v5-0-71b695390a7b@gmail.com?part=3D2
+---
+Thanks,
+Crescent Hsieh
