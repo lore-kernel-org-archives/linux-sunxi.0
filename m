@@ -1,58 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432103;
-	b=xqYapSsR/rkk1wKDPNLOisyIw86AEA6Z7B8+bzkLScrAyNhZJG2RICH92CKfZvUOmmIW
-	 +uaMkMDvjxs5wzoWsg0A/cvK1/88sj4li2sfZeL1dUC5M0bntOn3l0SfzJg8HvqxIoi/o
-	 u/MbApWgQRqhOgPhcWUWN23MjOSw6AcbLUz02ZTwNxbgwEVUmNQzzNnpr0KVcXdd8HlN4
-	 x6X3L0TmgiG+Kaiq9mvK53iyGKrdl0uwRzWdDfBB1f7QJjKQe/lQ9vIRBwSjoYpbkWZs1
-	 b76FSYQ5+qyoe2E2b8bxH3Evi6OBEK7xzLxntJGhSUy8aCkmhRjTAJW4XlEdP3J760w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432103;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=njTIMqn5+wV4k8+z9IrqmYxfRAZuYHm3v6vQiRdmMAc=;
-	b=4NfNZrrVRXtIFVryhq5eBNFiP5o04l2ZPz5cfEvLICLYcQT6stF+dizWrYn5aJLhGDEj
-	 qPamLdqpRAiHLvt86d6CVFfEoN1Sr5CLmvTm53BxYMjw7G4nZSXNSe5/C8BannL9qSzqu
-	 0iUcAF8qmMYqFD3CwhB4qouzJiwClbd7zLqeNj32qH5RFdx2av0p+xm0O0Gp9iM6OiOx4
-	 azDnlk1IldkjG0hKtWXPjHURCzbFzNBGeyrIohz1mHLTDpZzB40g01RYkPyn7vjarnIvj
-	 6eu4kuPv9Ikei6nEEGRB19SjfYoL0SFjwNs2Ne46vAF7efrMg0ChHmJQ9bfCOOwAeLw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=efFR0oc2;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797432490;
+	b=P/9LNGu7c2a1xQHOawEKn1RoxKAcywX0LSQfwxtNM/OEPV8eKz4KweZpgXh6kAntpVZY
+	 SWSoeqq/yB60qvSsPJ6tc0hup8G5sfj+JjWE8AnZ0NO+CjiYtN3ik7ti/fvaHKTeuzeRE
+	 qQsF3o1QXW9A0Xs3MLbqb7ZuC0TGaH7fY1sfnb1q5R79hNxLpiGT8Be7MKl2hrHvOvqes
+	 nI1hJj13lEST9IcmbwyNlkc2ut9hHDSSFu02ILwANqllbJIFEuGUwz+FSjnGtxDeXPrbU
+	 7dmzqRQLBReiYt1DHnmNZcP12++INBePc39A2NYxPc+dfoTB5ohh/07cXawK5T3cNXQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432490;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=/ytBRGdNCYy6kDAuYgfedAkXPPDjDI3aQaHt7X1DhQ4=;
+	b=4TifDNGo5K+L5zRxpEUSwFe3UJVo6M5pfXuyojiwkJkjXynEDjUZN17nt5fefcImn/ur
+	 AeY1DVkO+JhU2Krz9fVYHfU8d3/g357A44/PXxkjVkIewHQDT/lx9TD2SQM6PBzp+I8uJ
+	 JmYuILXj7NCBvqe1OOPhbbjFZpjXOZHw9fuUA7fKxrzF/qvfB35L8RJBWI7mGtulHB+Jd
+	 /xMvOywZw8sUa3VdGwxVIZQ+jXr+ywRy+ClhY68akbq9vPkJBU4XrzTODyppBIYMdpRF1
+	 WdQK7YBWLkchMgrc0nFNgcMBw8SotdwtcHlJJz1TxkEA1HKkL0ZZMZX9DRA3KZiCAYw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9qEgmBf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4C72606A31D;
+	Wed, 16 Dec 2026 14:48:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9qEgmBf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797432490;
+	b=v5cHdmofTT5leebbu33jPqMDJvhzlFqKLc3m2Nr225hxlp3ryXtvkmxjZJJMXBOZ9oJS
+	 cXK51zH/JQqa7YNXFPnkT3Dn2HITXKX9q0dCprECI9GggfDPc06MjfGoYX9uj6W+hREhH
+	 g9uI4rwdW480U1xAszRcLmpF5+bDWoHUvVrhQApPCe+QbT1jtaV3y9h82MkPtxZw6MmF/
+	 FSKbeSNw9Qm6nbFfYH3JmAckYeCsUQ/R2OfGt0LdzTiMtSuzd+35E65MI28T7bNGFGjTG
+	 QjYULgqo/puqnv6jHvwohYj7WBiqtx+u0fhE4KRPsPYFyhQ9/dA2HAqOlDRM8C5ZUqw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797432490;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=/ytBRGdNCYy6kDAuYgfedAkXPPDjDI3aQaHt7X1DhQ4=;
+	b=yiMH+c6v+V5Dv+ltiuJvB1Iz1kKOFZTq4P7BQQ2eWErnZtxKQXuSN0iJ6UFIr1NdiDeT
+	 ySLHnHTSBHPar+xysA6buSMzFFOU5+UKJkxTdwBH/31Srbmjz2sU7lXbhDhyZ8kgDpLNo
+	 1c8w7tqMR3Okt//RAZhxFb9s1TiwJHiaQrNBk+bPpP4iI8SV1Z+VBimw9Nf8lgyJSq+c4
+	 +ZYSiZISYcB56foEJ8aItSKS8ZbRLf5LYHfbBy/YM2jgVKmqP/OmVsJisOXdmdg3BJPpX
+	 qiWiEG0tCBI0wHX1sWvWRqZk4fYxQGLsdALvxQnGI5a2lnhAj+/5rApeKw8taQL+q6Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02885606A321
-	for <linux-sunxi@lists.linux.dev>; Wed, 16 Dec 2026 14:41:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02885606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=efFR0oc2
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 50A4AC07290;
-	Wed, 16 Dec 2026 14:41:58 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2BBC260887;
-	Wed, 16 Dec 2026 14:41:41 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 368C4103C1EF7;
-	Wed, 16 Dec 2026 15:41:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797432100; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=njTIMqn5+wV4k8+z9IrqmYxfRAZuYHm3v6vQiRdmMAc=;
-	b=efFR0oc26Kv4fHDd+ltHVR2ziIWHXW5+snQmVuQG+G/PH1II2TvNACtYz5w42WqJMyGfZj
-	8vGvdQ3mxjEV3nCMUYkxW+Wp1Ggd5ADFNc//FWsk87/l0lerLzdM7KWC+P5fAZ/LhsZxsW
-	/lQzdXSLuqLcxk8KuSNQVd+CQKlvmJGGN2Qm9z9bKm58OBqhBzY7+eaR06x4nxX5xdZuDJ
-	NTA8ec3bx+IyBIcbgJu+LeY2nCb60fEe+AWPJ4DYgYXju71LwjO9z/kVT9K5TfUlK/Mp+0
-	i1HIdqjOk1FvQa16TGarDuzeWtFxvGemZjE+8AbduIMDs1bNlQANBGWF7Gu4Vg==
-Message-ID: <8e43b00f-9390-4db6-b753-82b9f19c0ef3@bootlin.com>
-Date: Wed, 16 Dec 2026 15:41:33 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id 2FF9B1F01562;
+	Wed, 16 Dec 2026 14:48:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797432490;
+	bh=/ytBRGdNCYy6kDAuYgfedAkXPPDjDI3aQaHt7X1DhQ4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=h9qEgmBfeoA6N+LiKTsFmzhdIZp1LEmUmLuoMYjLFFlnL6v+cokjirZRtfpFBcF1N
+	 EpbuJkFIrIgx9Wurnm0aJ0aDfoEIU3fN+RRi/X92h86QrRNlvMKT5Sxa8e0LfUMc+i
+	 bjbeyD2wMs80KAGFzkE62So284t5orMpSDRzv/NMOTvF4H5CyaU+IdtDfO95YCGflh
+	 4ZW5EKWHf5AA24fNtOfUZwe0ItPtUqHyFbeOy+PuphV81ptTA20dyS4sKajz2wNkRz
+	 un0TwchTpz97qBpjZwqT+OyLSzDHQVQFr0CvWhEYseLgKrf58HWm4a5T+DzLyNskVS
+	 3pOi5H5H1GQiQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7B6A15475C;
+	Wed, 16 Dec 2026 14:48:08 +0000 (UTC)
+From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Subject: [PATCH v2 00/11] drm/panel: rework orientation handling
+Date: Wed, 16 Dec 2026 16:47:36 +0200
+Message-Id: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -62,156 +83,221 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 2/3] net: stmmac: selftests: program the RX
- filter synchronously
-To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Russell King <linux@armlinux.org.uk>
-Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev
-References: <20261215-stmmac-rxc-clock-fix-p0-v3-0-1abd8c0394ad@oss.qualcomm.com>
- <20261215-stmmac-rxc-clock-fix-p0-v3-2-1abd8c0394ad@oss.qualcomm.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261215-stmmac-rxc-clock-fix-p0-v3-2-1abd8c0394ad@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAIikImsC/02Nyw6CMBBFf4V07ZC2yENX/odhUcsgNdBipxAN4
+ d8tsHExk5zk3nsWRugNErsmC/M4GzLORpCnhOlO2SeCaSIzyWUhpCig8QOMymIPLhZtUCE2oMk
+ bqQSWqsILi93RY2s+++69Ppimxwt12Ma2RGcoOP/dxbPYcocj3p+jnawmmAVwyDHjJVfZuazam
+ yNK35PqtRuGND5Wr+v6A/tjckjNAAAA
+X-Change-ID: 20261216-drm-panel-orientation-d5d2a1e7a8e9
+To: Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Stefan Agner <stefan@agner.ch>, 
+ Alison Wang <alison.wang@nxp.com>, Paul Kocialkowski <paulk@sys-base.io>, 
+ Yannick Fertre <yannick.fertre@foss.st.com>, 
+ Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, 
+ Philippe Cornu <philippe.cornu@foss.st.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Mikko Perttunen <mperttunen@nvidia.com>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Douglas Anderson <dianders@chromium.org>, Ondrej Jirman <megi@xff.cz>, 
+ Javier Martinez Canillas <javierm@redhat.com>, 
+ Igor Reznichenko <igor@reznichenko.net>, Michael Walle <mwalle@kernel.org>, 
+ Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
+ Jagan Teki <jagan@edgeble.ai>, Jianhua Lu <lujianhua000@gmail.com>, 
+ =?utf-8?q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>, 
+ Purism Kernel Team <kernel@puri.sm>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
+ linux-tegra@vger.kernel.org, Romain TISSERAND <romain.tisserand@gmail.com>, 
+ Linus Walleij <linusw@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7965;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=5oQOXPKJx4gvGFgEjVNYDDUKdOKXx+HI+rc3Q04GYmw=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrIqSgah3zxja9eopxf0oDgYY6YpejBIWP8Lsbw
+ mISGgJhmeGJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayKkoAAKCRCLPIo+Aiko
+ 1YQ6CACKI6aEUwRePu8PW+pUMyMq1wQjx9PPYfWVCuoVqMk+m46wELBqmB4oEyGv8mpFFnrJln3
+ TRVMon96uMsO40XHeuRvLhyHU/pZBHQ2VHJZm39zD9TLSMp8BD1K5gVlHKp/XMfHvtPHM93KXvB
+ OgvLgV5nVtQWj00+cnRvoLNb+rFg2s+tFdYi1Thhnh1em0WOxYI3TokVx+ENztLfzYqKl14Kded
+ KYa8K1OGLNbg/GUyWcZK7d3mTCQP1G39mEv68wfU39YkHIcGDC06mIiYRzaGEzcMFdzcLMEwOu3
+ xbVjhN4oZ70SnBWOIe9ROBPhO84+MnRgq9jUwJBtNqaD3eiS
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Endpoint-Received: by B4 Relay for
+ dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
+X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reply-To: dmitry.baryshkov@oss.qualcomm.com
 
-Hi,
+The panel orientation comes from the common "rotation" DT property, but
+the panel core leaves it to the drivers: 24 of them parse it with
+identical code and return it from get_orientation(), the rest ignore it.
+Some also set it on the connector from get_modes(), as a stopgap for the
+display drivers which use the panel directly and never set it. That is
+too late: by then the connector is registered and the property can no
+longer be attached properly.
 
-On 12/15/26 11:46, Lorenzo Bianconi wrote:
-> After the switch to ndo_set_rx_mode_async(), the rx-mode update triggered
-> by dev_{uc,mc}_{add,del}() is deferred to the netdev work, which runs
-> under RTNL. The selftests run with RTNL held (ethtool -t), so the
-> deferred update cannot run before the loopback checks: the MAC filter
-> tests (hfilt, pfilt, mcfilt and ucfilt) time out, and an address removed
-> in a test cleanup stays in the hardware filter for the following tests.
-> The flowctrl test is not affected, since dev_set_promiscuity() already
-> programs the filter synchronously.
-> 
-> Make stmmac_set_rx_mode() non-static and call it after each address list
-> change, so the hardware filter is up to date before the loopback checks
-> and before the next test runs. RTNL is already held by the ethtool core,
-> as stmmac_set_rx_mode() requires. The rx-mode update queued by the core
-> still runs once RTNL is released and reprograms the same filter, which
-> is harmless.
-> 
-> Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Make the display drivers which use a panel directly set the orientation
+when they create the connector, drop the get_modes() workaround, parse
+the property once in the panel core and remove the get_orientation()
+callback. Converting those display drivers to the bridge API would be
+the proper fix, but it is a separate and much bigger project.
 
-All clear \o/
+These are patches 15-25 of the series letting the panels use the atomic
+state; patches 1-14 of it have been applied.
 
-https://minimaxwell.github.io/stmmac-ci/series.html#s-bfebc659555d-stmmac-selftests
+Behaviour changes worth knowing about:
 
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+- All panels honour "rotation" now. Among the in-tree DTs this only
+  changes the Motorola Mapphone panel (panel-dsi-cm, rotation = <90>).
 
-Maxime
+- An invalid "rotation" value fails devm_drm_panel_alloc() for every
+  panel, not only for the drivers which parsed the property.
 
-> ---
->  drivers/net/ethernet/stmicro/stmmac/stmmac.h           | 1 +
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c      | 2 +-
->  drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c | 8 ++++++++
->  3 files changed, 10 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-> index db5d144adbc9..d682c5dc3d83 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-> @@ -425,6 +425,7 @@ int stmmac_get_phy_intf_sel(phy_interface_t interface);
->  int stmmac_resume(struct device *dev);
->  int stmmac_suspend(struct device *dev);
->  void stmmac_dvr_remove(struct device *dev);
-> +void stmmac_set_rx_mode(struct net_device *dev);
->  int stmmac_dvr_probe(struct device *device,
->  		     struct plat_stmmacenet_data *plat_dat,
->  		     struct stmmac_resources *res);
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 10ad63211c1e..38d34d6d47d8 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -6341,7 +6341,7 @@ static int stmmac_set_rx_mode_async(struct net_device *dev,
->  	return 0;
->  }
->  
-> -static void stmmac_set_rx_mode(struct net_device *dev)
-> +void stmmac_set_rx_mode(struct net_device *dev)
->  {
->  	struct stmmac_priv *priv = netdev_priv(dev);
->  
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
-> index df696e2c1528..4e07752ea9e2 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_selftests.c
-> @@ -621,6 +621,7 @@ static int stmmac_test_hfilt(struct stmmac_priv *priv)
->  	if (ret)
->  		return ret;
->  
-> +	stmmac_set_rx_mode(priv->dev);
->  	attr.dst = gd_addr;
->  
->  	/* Shall receive packet */
-> @@ -636,6 +637,7 @@ static int stmmac_test_hfilt(struct stmmac_priv *priv)
->  
->  cleanup:
->  	dev_mc_del(priv->dev, gd_addr);
-> +	stmmac_set_rx_mode(priv->dev);
->  	return ret;
->  }
->  
-> @@ -665,6 +667,7 @@ static int stmmac_test_pfilt(struct stmmac_priv *priv)
->  	if (ret)
->  		return ret;
->  
-> +	stmmac_set_rx_mode(priv->dev);
->  	attr.dst = gd_addr;
->  
->  	/* Shall receive packet */
-> @@ -680,6 +683,7 @@ static int stmmac_test_pfilt(struct stmmac_priv *priv)
->  
->  cleanup:
->  	dev_uc_del(priv->dev, gd_addr);
-> +	stmmac_set_rx_mode(priv->dev);
->  	return ret;
->  }
->  
-> @@ -711,6 +715,7 @@ static int stmmac_test_mcfilt(struct stmmac_priv *priv)
->  	if (ret)
->  		return ret;
->  
-> +	stmmac_set_rx_mode(priv->dev);
->  	attr.dst = uc_addr;
->  
->  	/* Shall receive packet */
-> @@ -726,6 +731,7 @@ static int stmmac_test_mcfilt(struct stmmac_priv *priv)
->  
->  cleanup:
->  	dev_uc_del(priv->dev, uc_addr);
-> +	stmmac_set_rx_mode(priv->dev);
->  	return ret;
->  }
->  
-> @@ -757,6 +763,7 @@ static int stmmac_test_ucfilt(struct stmmac_priv *priv)
->  	if (ret)
->  		return ret;
->  
-> +	stmmac_set_rx_mode(priv->dev);
->  	attr.dst = mc_addr;
->  
->  	/* Shall receive packet */
-> @@ -772,6 +779,7 @@ static int stmmac_test_ucfilt(struct stmmac_priv *priv)
->  
->  cleanup:
->  	dev_mc_del(priv->dev, mc_addr);
-> +	stmmac_set_rx_mode(priv->dev);
->  	return ret;
->  }
->  
-> 
+- sun6i_mipi_dsi, sti_dvo and the Tegra DSI get their panel only after
+  the DRM device has been registered. That is a problem of these host
+  drivers, not of the panels: at that point it is too late to attach
+  the orientation property to the connector, whoever does it. The
+  get_modes() workaround in some panel drivers only papered over it,
+  with a warning, and it is gone now. None of the in-tree boards using
+  these hosts has a rotated panel. Boards with rotated DSI panels on
+  sun6i_mipi_dsi are on their way, and Romain Tisserand is reworking the
+  sun6i_mipi_dsi driver to handle the panel orientation [1].
+
+[1] https://lore.kernel.org/r/20261101203406.1360656-1-romain.tisserand@gmail.com
+
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+Changes in v2:
+- Split out patches 15-25 of v1, patches 1-14 were applied
+- Made the error handling consistent in the driver patches (Luca)
+- Link to v1: https://patch.msgid.link/20261026-drm-panel-funcs-v1-0-5e3070a3478f@oss.qualcomm.com
+
+To: Andrzej Hajda <andrzej.hajda@intel.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Robert Foss <rfoss@kernel.org>
+To: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>
+To: Jonas Karlman <jonas@kwiboo.se>
+To: Jernej Skrabec <jernej.skrabec@gmail.com>
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Inki Dae <inki.dae@samsung.com>
+To: Seung-Woo Kim <sw0312.kim@samsung.com>
+To: Kyungmin Park <kyungmin.park@samsung.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+To: Peter Griffin <peter.griffin@linaro.org>
+To: Alim Akhtar <alim.akhtar@samsung.com>
+To: Stefan Agner <stefan@agner.ch>
+To: Alison Wang <alison.wang@nxp.com>
+To: Paul Kocialkowski <paulk@sys-base.io>
+To: Yannick Fertre <yannick.fertre@foss.st.com>
+To: Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>
+To: Philippe Cornu <philippe.cornu@foss.st.com>
+To: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+To: Alexandre Torgue <alexandre.torgue@foss.st.com>
+To: Chen-Yu Tsai <wens@kernel.org>
+To: Samuel Holland <samuel@sholland.org>
+To: Thierry Reding <thierry.reding@kernel.org>
+To: Mikko Perttunen <mperttunen@nvidia.com>
+To: Jonathan Hunter <jonathanh@nvidia.com>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+To: Douglas Anderson <dianders@chromium.org>
+To: Ondrej Jirman <megi@xff.cz>
+To: Javier Martinez Canillas <javierm@redhat.com>
+To: Igor Reznichenko <igor@reznichenko.net>
+To: Michael Walle <mwalle@kernel.org>
+To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Jagan Teki <jagan@edgeble.ai>
+To: Jianhua Lu <lujianhua000@gmail.com>
+To: Guido Günther <agx@sigxcpu.org>
+To: Purism Kernel Team <kernel@puri.sm>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-samsung-soc@vger.kernel.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+Cc: linux-sunxi@lists.linux.dev
+Cc: linux-tegra@vger.kernel.org
+Cc: Romain TISSERAND <romain.tisserand@gmail.com>
+
+---
+Dmitry Baryshkov (11):
+      drm/bridge: anx6345: set the panel orientation on the connector
+      drm/exynos: dpi: set the panel orientation on the connector
+      drm/fsl-dcu: set the panel orientation on the connector
+      drm/logicvc: set the panel orientation on the connector
+      drm/stm: lvds: set the panel orientation on the connector
+      drm/sun4i: set the panel orientation on the connector
+      drm/tegra: sor: set the panel orientation on the connector
+      drm/panel: drop the orientation workaround from get_modes()
+      drm/panel: read the panel orientation in the core
+      drm/panel: use the orientation from the panel core
+      drm/panel: remove the get_orientation() callback
+
+ drivers/gpu/drm/bridge/analogix/analogix-anx6345.c |  7 ++++++
+ drivers/gpu/drm/drm_connector.c                    |  8 +++----
+ drivers/gpu/drm/drm_panel.c                        |  9 ++++++++
+ drivers/gpu/drm/exynos/exynos_drm_dpi.c            |  7 ++++++
+ drivers/gpu/drm/fsl-dcu/fsl_dcu_drm_rgb.c          |  7 ++++++
+ drivers/gpu/drm/logicvc/logicvc_interface.c        |  7 ++++++
+ drivers/gpu/drm/panel/panel-anbernic-td4310.c      | 14 -----------
+ .../gpu/drm/panel/panel-boe-th101mb31ig002-28a.c   | 25 --------------------
+ drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c     | 22 ------------------
+ drivers/gpu/drm/panel/panel-chipone-icna35xx.c     | 16 -------------
+ drivers/gpu/drm/panel/panel-chipwealth-ch13726a.c  | 16 -------------
+ drivers/gpu/drm/panel/panel-edp.c                  | 22 ------------------
+ drivers/gpu/drm/panel/panel-elida-kd35t133.c       | 16 -------------
+ drivers/gpu/drm/panel/panel-focaltech-ota7290b.c   | 17 --------------
+ drivers/gpu/drm/panel/panel-himax-hx83102.c        | 14 -----------
+ drivers/gpu/drm/panel/panel-himax-hx8394.c         | 16 -------------
+ drivers/gpu/drm/panel/panel-ilitek-ili7836a.c      | 16 -------------
+ drivers/gpu/drm/panel/panel-ilitek-ili9488.c       | 14 -----------
+ drivers/gpu/drm/panel/panel-ilitek-ili9806e-dsi.c  | 14 -----------
+ drivers/gpu/drm/panel/panel-ilitek-ili9881c.c      | 27 ++--------------------
+ drivers/gpu/drm/panel/panel-ilitek-ili9882t.c      | 16 -------------
+ drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c   | 13 -----------
+ drivers/gpu/drm/panel/panel-lvds.c                 | 21 -----------------
+ drivers/gpu/drm/panel/panel-novatek-nt36523.c      | 16 -------------
+ drivers/gpu/drm/panel/panel-novatek-nt36850.c      | 15 ------------
+ drivers/gpu/drm/panel/panel-renesas-r63419.c       | 17 --------------
+ drivers/gpu/drm/panel/panel-simple.c               | 21 -----------------
+ drivers/gpu/drm/panel/panel-sitronix-st7701.c      | 20 ----------------
+ drivers/gpu/drm/panel/panel-sitronix-st7703.c      | 14 -----------
+ drivers/gpu/drm/panel/panel-sitronix-st7789v.c     | 20 ----------------
+ drivers/gpu/drm/panel/panel-visionox-vtdr6130.c    | 16 -------------
+ drivers/gpu/drm/stm/lvds.c                         |  6 +++++
+ drivers/gpu/drm/sun4i/sun4i_lvds.c                 |  7 ++++++
+ drivers/gpu/drm/sun4i/sun4i_rgb.c                  |  7 ++++++
+ drivers/gpu/drm/tegra/sor.c                        |  7 ++++++
+ include/drm/drm_panel.h                            | 19 +++++++--------
+ 36 files changed, 80 insertions(+), 449 deletions(-)
+---
+base-commit: e46572d1a0d23f5444252492b6a6e7de6c699edc
+change-id: 20261216-drm-panel-orientation-d5d2a1e7a8e9
+
+Best regards,
+--  
+With best wishes
+Dmitry
+
 
