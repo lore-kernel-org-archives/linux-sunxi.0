@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797550796;
-	b=xT3J1VvNqCWTnOr50Lc3VR83psZS9HESPbaXIQAWqNBiA+eMGUjPMIEfznn7Vsx2TMmP
-	 6eNhoWvA3jjhppOPPVP6mRgB97t4/QsQuBgkFIOzpIteOW89X1zr8qJLzXHWOj0TrtOBu
-	 pt1l/5OaS4p7rbjjLr1VXVh123pi3US02bf5sdxm/oRvakEjVvHgrA2rIvAf6mBqd7nRW
-	 14hhMGaEYjzRDcOaoCI51L4vHAxHC2L1j84w5ApN5ZwLGWydIAddMmFn8Xb+lxsfDl3z7
-	 IHOwYZDy+doAah93WsjfSfU9B+hnlww+cab6L+uFeLUISp5Xbb+Rb4FQDGwest6TL5w==
+	t=1797550797;
+	b=DBL88xSM6MQQxw7R3s1aemKxe8D17lb1tGAIo+0gpreG2wrkTQ8wDjOftMunieQOyMrN
+	 8I/xy4izEWf1OUUcoQRe6WVh+7MGv0m/GaNttwhfhqGFNp0fYINN5uqICxE6TniSxbT9H
+	 tt/k346Pis/9ujASgNhkrjnwhMFYYKPGYyRFidHNmXdVtgDWg2GFMhdF0cysIQcO9Lr/R
+	 zBka5qrjhE2U7Oi1YGLjxtM8X/Cx7HjmzAx/1ill6YHSThTQrNc2FQwCz1lI60RUdQjTR
+	 V4tueQVe74/DPb9udOi4eAgA4Zom6vdqSTJW66yHtDv0NTXlzNpbClFYj9DrplZD8Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797550796;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797550797;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=fC8X8EBOLvNUaLhmsUNSDUaC5+cXV6h4pDhBW0ml+cE=;
-	b=cRjwrDeXdHp2kDNF/6X1SADydFXvm6vdQMggWyXlRBooWlIuxQmXcd8UmY4eCJBiFgyw
-	 pdBbbZeWRlaXqrY7M81Tkn+1RXXAiiBgjwF/D/u9Q4vjdpo/ihjZlMb69nYp2slY+kXvZ
-	 U9p2EG3P3BlQ5c/uMPrbYXK61Pdlv78mP94OPxlqZmK0nzp9IDCaF6N85g8B8trD7O0Dc
-	 WqpwFnFvT8ERRxgsQE2ZeSbkta/yr6W61lASMWIB/4kGs9SiWjaVmE/pIC9bVVMe5rMwT
-	 632VdX5SwfGN3nBeu4+nqD6LHz5DbKjAjx+BJhLnUZWv8IgIQ8UUtLoVWClaKfYHgHA==
+	bh=r9epxk6gHdc3eiK5ws5hxvjJM71a27M1B3zresre4nk=;
+	b=W6VN3MySwkuyiz8iMKLVI9LdzwQzeG8jsWG4ISnhzj7FXpHZKx+6eFDXciL9Mt7Nhjf9
+	 19cemdJd7NA9U2o7SdZwBWE+kA0KTLh5qmHNsZa5uS23XFCdb1OvjiakQYxjlOa5BfDmx
+	 B/XRsJDcU0TAbPR2Xl6GPzEMUoxouxzmw6BIw/Brm0Q0+5dPpCvdZ3q7aB5tdLwR9Nf8Z
+	 92EAmbi6bHLejeI3ef6uHLe2A21XzEzhUg6mp0tR/bzwJoCpnLdU93EvmCh5MfCQGtE8i
+	 gj3fhTE0I7fagFwXD0K2gmnSqaxlHUMLj8v7n+qu6wz2axcanzot2NvKv/WB9OJK9+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="D/SsMRr7";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbUKX9Na;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 137DC606A31D;
-	Thu, 17 Dec 2026 23:39:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2614606A32F;
+	Thu, 17 Dec 2026 23:39:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D/SsMRr7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 134DE1F000DA;
-	Thu, 17 Dec 2026 23:39:55 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LbUKX9Na
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81E4C1F000D9;
+	Thu, 17 Dec 2026 23:39:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797550795;
-	bh=fC8X8EBOLvNUaLhmsUNSDUaC5+cXV6h4pDhBW0ml+cE=;
+	s=k20260515; t=1797550797;
+	bh=r9epxk6gHdc3eiK5ws5hxvjJM71a27M1B3zresre4nk=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=D/SsMRr7GJza5CK5oHXQhDedxOs2bzqiLJtWM5O5kbXLbzH0OKqQe90gf0uHIIfQO
-	 Cb6SculCxa2refVeXR8iTfXe0ztZgMtj7iQaVQ58QNvc3HgOVuV45bNWtgwe5BF4no
-	 RhZwxqheyF7pTBGeJOkcLDUdFzF6Hd42n92e9A1aRyQiF8Nievz+rR108bZBSNJl+D
-	 sRaLjiDCVjp7IRNWlREWa3UZiuwirGPyRAOiMoDcZDvjgeo0yqxYdnZZbRuEOfEvTx
-	 picE4VFJJ9WmNWecIqRe2wJSUl2p1KwOj/9DJxcPupeQsq2ENeW5SC5WuFW4gj+4TF
-	 fXfCq9m1nLNQA==
-Subject: Re: [PATCH net 4/6] net: stmmac: Resume TX DMA after underflow in
- stmmac_bump_dma_threshold()
+	b=LbUKX9NaYiD+7J2cBILohRzCHkA2vhydoDqyw4rSubJf6D+oj2LwN69WKHHm+dE3Y
+	 yCoAKl4AcYJHpsJ9f0yp6gL4bdgdmyLBQ1waG8BYVz4Uj7MiN05IXnb2x5DteKRjag
+	 CsqgXVPY9nxxqgkd2ujHh6nxl1ARCQ0QTze/2EH40TLftSM9lYhwR5+yU5lp7OmFqw
+	 8Lfudm7+JIpvs/sFlTsakhr8VXMBbJMJtlM0/cFJj4+Dk600FGzjeMkvH1hR+GOw/d
+	 dMkcbdiJ11kR5WmomCApE7Adrf/2z1mVNAoU8JgE9S4MXeLk3XEQ1qks6pt6xoq5QX
+	 VQ4Xw+rGHJfnA==
+Subject: Re: [PATCH net 5/6] net: stmmac: dwmac-sun8i: Serialize RX/TX DMA
+ control updates
 From: netdev-bot+sashiko@kernel.org
 To: wens@kernel.org
 Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -50,11 +50,11 @@ Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
  clabbe.montjoie@gmail.com, aiyengar1990@gmail.com, james.hilliard1@gmail.com,
  nb@tipi-net.de
-Date: Thu, 17 Dec 2026 23:39:54 +0000
-Message-ID: <179755079462.3147.7831494781670334921@kernel.org>
-In-Reply-To: <20261214173815.1457826-5-wens@kernel.org>
-References: <20261214173815.1457826-5-wens@kernel.org>
-X-sashiko-severity: Medium
+Date: Thu, 17 Dec 2026 23:39:56 +0000
+Message-ID: <179755079610.3147.13477860261696430414@kernel.org>
+In-Reply-To: <20261214173815.1457826-6-wens@kernel.org>
+References: <20261214173815.1457826-6-wens@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-sunxi@lists.linux.dev
@@ -67,68 +67,146 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- [Low] This patch carries `Fixes: 9f93ac8d4085` (the original dwmac-
+  sun8i driver, 2017), so stable trees are expected to pick it up.
 
-- [Medium] net: stmmac: TX DMA resumed before enh_desc_get_tx_status()
-  flushes TX FIFO
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but EMAC_RX_CTL0
+  in dwmac-sun8i is still updated by unlocked read-modify-writes from…
 
 --
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -2840,6 +2840,13 @@ static void stmmac_bump_dma_threshold(struct stmmac_priv *priv, u32 chan)
->  		stmmac_set_dma_operation_mode(priv, thresh, SF_DMA_MODE, chan);
+net: stmmac: dwmac-sun8i: Serialize RX/TX DMA control updates
+
+This commit renames mac_device_info::irq_ctrl_lock to reg_lock. It then
+uses the lock to serialize the read-modify-write updates of EMAC_TX_CTL1
+and EMAC_RX_CTL1 in dwmac-sun8i. It also passes struct stmmac_priv to the
+enable_dma_transmission DMA op, and changes
+sun8i_dwmac_enable_dma_transmission() to set EMAC_TX_DMA_START only when
+EMAC_TX_DMA_EN is already set.
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
+> index a972bee66504b..4e5d0a0b5864b 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+> @@ -641,10 +641,8 @@ struct mac_device_info {
+>  	bool additional_32_addr;
+>  	bool additional_64_addr;
 >  
->  	priv->tx_threshold[chan] = thresh;
-> +
-> +resume:
-> +	/* TX FIFO underflow suspends the TX DMA engine on legacy DWMAC and
-> +	 * sun8i EMAC until a transmit poll demand is issued after clearing
-> +	 * the underflow status bit.
-> +	 */
-> +	stmmac_enable_dma_transmission(priv, priv->ioaddr, chan);
->  }
->  
->  /**
+> -	/* This spinlock protects read-modify-write of the interrupt
+> -	 * mask/enable registers.
+> -	 */
+> -	spinlock_t irq_ctrl_lock;
+> +	/* Serializes updates to shared MAC control registers. */
+> +	spinlock_t reg_lock;
+>  };
 
 [Severity: Medium]
-On cores using enh_desc_ops, doesn't this resume TX DMA before the
-driver has finished handling the underflow?
+This is a pre-existing issue, not one introduced by this patch. The new
+comment does describe more than reg_lock actually covers in dwmac-sun8i,
+though. EMAC_RX_CTL0 is still updated by unlocked read-modify-writes from
+paths that share no lock:
 
-stmmac_dma_interrupt() and stmmac_msi_intr_tx() call
-stmmac_bump_dma_threshold() from hard IRQ context, right after
-stmmac_napi_check() schedules TX NAPI. With this change the poll
-demand goes out from the IRQ handler, before stmmac_tx_clean() has
-looked at the descriptor that underflowed. TX DMA then leaves SUSPEND
-and starts fetching the next queued descriptors into the TX FIFO.
+  sun8i_dwmac_set_mac() sets RECEIVER_EN, and TRANSMITTER_EN in
+  EMAC_TX_CTL0. It is called from stmmac_mac_link_up() and
+  stmmac_mac_link_down() in the phylink resolve worker.
 
-When stmmac_tx_clean() later reaches the underflowed descriptor,
-enh_desc_get_tx_status() sees ETDES0_UNDERFLOW_ERROR and calls
-dwmac_dma_flush_tx_fifo(), which sets DMA_CONTROL_FTF. By then the
-FIFO may already hold data for the frames that were just resumed, so
-the flush can throw them away. Any frame that comes back with
-ETDES0_FRAME_FLUSHED then triggers another dwmac_dma_flush_tx_fifo().
+  sun8i_dwmac_flow_ctrl() sets EMAC_RX_FLOW_CTL_EN. It is called through
+  stmmac_mac_link_up()->stmmac_mac_flow_ctrl().
 
-This hits legacy DWMAC with enhanced descriptors in threshold mode,
-which looks like the RK3328 setup used for testing, whenever more
-descriptors are queued behind the one that underflowed. The result is
-dropped or truncated frames rather than a crash.
+  sun8i_dwmac_rx_ipc_enable() sets EMAC_RX_DO_CRC. It is called through
+  stmmac_set_features()->stmmac_rx_ipc() with only rtnl held.
 
-Was the FIFO flush in enh_desc_get_tx_status() taken into account
-here? Should the poll demand be issued only after the flush, for
-example from the TX clean path once the underflowed descriptor has
-been processed? Or is the flush in the status path no longer needed
-now that DMA is resumed from the IRQ handler?
+dwmac-sun8i.c:sun8i_dwmac_set_mac() {
+    ...
+	t = readl(ioaddr + EMAC_TX_CTL0);
+	r = readl(ioaddr + EMAC_RX_CTL0);
+	...
+	writel(t, ioaddr + EMAC_TX_CTL0);
+	writel(r, ioaddr + EMAC_RX_CTL0);
+}
+
+dwmac-sun8i.c:sun8i_dwmac_rx_ipc_enable() {
+    ...
+	v = readl(ioaddr + EMAC_RX_CTL0);
+	v |= EMAC_RX_DO_CRC;
+	writel(v, ioaddr + EMAC_RX_CTL0);
+    ...
+}
+
+Suppose ndo_set_features runs at the same time as a phylink link-up or
+link-down. Can one writer overwrite the bit the other just changed? That
+could leave the receiver in the wrong state, or silently turn off RX
+checksum checking.
+
+The cover note leaves EMAC_RX_CTL0 to James Hilliard's separate series,
+so the fix may come from there. Until it does, should this comment
+describe only the registers reg_lock protects today?
+
+[ ... ]
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.c b/drivers/net/ethernet/stmicro/stmmac/hwif.c
+> index 8d26b43ab2a6a..df7ce8051ff59 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/hwif.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/hwif.c
+> @@ -341,7 +341,7 @@ int stmmac_hwif_init(struct stmmac_priv *priv)
+>  		needs_setup = false;
+>  	}
+>  
+> -	spin_lock_init(&mac->irq_ctrl_lock);
+> +	spin_lock_init(&mac->reg_lock);
+
+[Severity: Low]
+This patch carries Fixes: 9f93ac8d4085 ("net-next: stmmac: Add
+dwmac-sun8i"), so stable trees back to 2017 may try to pick it up. The
+lock it renames and relies on is newer than that. It was added by commit
+442a8c68f083 ("net: stmmac: add stmmac_mac_irq_modify()"), and that
+commit also added this spin_lock_init().
+
+Stable trees older than 442a8c68f083 have no lock for the sun8i guard()
+calls to take. The rename hunks in common.h, hwif.c, dwmac1000_core.c,
+dwmac4_core.c, dwxgmac2_core.c and stmmac_fpe.c also won't apply there,
+and neither will the enable_dma_transmission signature change.
+
+Could the commit message state this dependency? Splitting the cosmetic
+rename into its own patch would also make the backport smaller.
+
+There is also an ordering dependency inside the series. The later commit
+"net: stmmac: dwmac-sun8i: Bump TX threshold on TX underflow" carries the
+same Fixes tag. It only touches sun8i_dwmac_dma_init() and
+sun8i_dwmac_dma_interrupt(), so it will likely apply cleanly to old
+trees.
+
+That commit makes sun8i_dwmac_dma_interrupt() return
+tx_hard_error_bump_tc. On sun8i, this makes the following hard IRQ path
+reachable:
+
+stmmac_dma_interrupt() / stmmac_msi_intr_tx()
+  stmmac_bump_dma_threshold()
+    stmmac_set_dma_operation_mode()
+      sun8i_dwmac_dma_operation_mode_rx()
+      sun8i_dwmac_dma_operation_mode_tx()
+    stmmac_enable_dma_transmission()
+
+The earlier "net: stmmac: Resume TX DMA after underflow in
+stmmac_bump_dma_threshold()" commit does not reach sun8i on its own.
+sun8i only returns tx_hard_error_bump_tc after the "Bump TX threshold"
+commit.
+
+What happens if a stable tree takes the "Bump TX threshold" commit but
+this patch fails to apply? Wouldn't that tree end up with unlocked
+EMAC_TX_CTL1 and EMAC_RX_CTL1 read-modify-writes in hard IRQ? It would
+also keep the old sun8i_dwmac_enable_dma_transmission(), which sets
+EMAC_TX_DMA_EN unconditionally. That is the race this commit says it
+closes.
+
+Mainline is not affected, because the series applies in order there.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214173815.1457826-1-wens%40kernel.org
