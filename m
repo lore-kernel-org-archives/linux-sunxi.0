@@ -1,61 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797498390;
-	b=e3qv+Hp7jwaksDtU+0AUYpBXxEyOjWsElmVcEdQL1NS9AcWiQ4OTHY8NVeZ5SOUvDI7r
-	 mt815L9LPmuVto8b4QFX392HXF6BVAUTMNPxpdmTyE49TqFQzDjE4u/IOVvRn3MvK5kC2
-	 b9y7nhXfFsZU+Y88EXtNQnmNOcXo4Ml+nFdndZRxWoeL2/0Ab7+xaKl91LcmgftZbfLCM
-	 ptpPR7hAFMfNrufvdyOv07FgBGlnY2wjfROqD1ZToTUmkExyEKa3ysm5lZ2amkOpgPPhM
-	 oF0SaRp6DC/73RAfHUUGKXS8IRSsIsta/EDXEtYd8zvyXxncDcyV1GlHPud49wgY5mw==
+	t=1797498776;
+	b=f2DAnZHcbqdbPEJZXZA56RLs8KXl5LegG5CFdb8f+4QEdywiysQ29A/SicC7VMuLydvr
+	 w0xO2eOBJzZietG7UNPkWfGLi4ikStuDWlzr9ZP6j8PPWIwIXVDgVOJ7Gvmb4+vuVYce4
+	 uh1oDv5b6iGqK1UNOQ0PQnSfXvIqZGVM+N+Y0ib70wDu6jRo3tEvy1gP4UrHetwY/IIf0
+	 bnbt/1X4dg2yC34M+kQHx5cf6W5vW07p5GtxQ+faddWPVzrY5O+o+3wraBamlUqYEDBEg
+	 B+FmmQgLEsLtZfi5KtR+h8OoFh/OUL/Aw+5HUbRGQy6+17WOx5Hh/BE3Cqi4UIum2yg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797498390;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3CTzLjP1yXTAnT6KfwQ0Xuz5GTWQtVv9kY9+Z/8r6Nk=;
-	b=anVJ7ITjT1Q4vQOmH5iLlWLPe7gsSP8pUSV/SQYFbbAJOm50yj7bhcSsCrvv7UJasRj6
-	 slen+ZPt3Jdl2OHrhFu9OQXuvoZHthv0FJETM1G3w8ycI5Wk6UHLYYPyhBS1FsN4rKcVx
-	 bO/y4SJomQohKSoHEUJSwhKFXpRkQCXqFL5xU3eofDiwOctQ5aWzRx02287Edwl1QlOyB
-	 Y3Vr11jRcCnbTNrEEBF2XhGLf0jSB6zzs0c0vYRx/0RbakT2ytNpgo8iwitp2TyMfledX
-	 yaorHNe7+8v4kP/L3/htLACgtOuaDNJpdIJYBqZ4tjQk2RMJMSJYlkY+mOSi/+h02Hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797498776;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jd1UrwQojBo8yAwtRkBjd/lN1Jjx8WTCtomx7/pPBPs=;
+	b=M+Luc/7SLP1A8DVRWuTaDRsJytHCGcN4NUxkp3i8G7z+dqdj8tcdEhU/yIUyQqRRcRLt
+	 qEvWn5I7L/jRIqqLDFTNmFNyTbWhQyE3gF/hFyJkFl8X3r2HBsgZgnOOx9gGyVAFejEQL
+	 e9Ja2I1T0M9wVszj1M80rCwJZChXLSWP7MNpNQsjchC5pGQatv5nUUFjsS30Q+gIx/WK/
+	 wYVBCXYNszhr1XeXlZUcyhc1J9ItON5Ykixrr29f5L25gFrE0jmdMvb5tqEAlscllT8vz
+	 kJOHuxBkeTjPOUNt9b58BHIsR62tfEJFPjTMgdVNtQrBG4dWIpNw1GnvLl0PU8Wbe/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q87Qd+e5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R3pQ2WSf;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3786C606A31D;
-	Thu, 17 Dec 2026 09:06:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35A55606A329
+	for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 09:12:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35A55606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q87Qd+e5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6E6861F00936;
-	Thu, 17 Dec 2026 09:06:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797498389;
-	bh=3CTzLjP1yXTAnT6KfwQ0Xuz5GTWQtVv9kY9+Z/8r6Nk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Q87Qd+e5VFJ8vGuVWaQEN05KfkDbXhNMft7JLeZeXQeLt2OYh+v4HGSHYSo6/t0nE
-	 F83J+SDIN5O7RkiF1pFl7w1sw8+PvzTqvLqsW81xXVtBssZiOhHVR1JX4UavnMof3A
-	 7R5WGQxh1RUnAdDTF7x9B0PgvRhWSiPU7KNTeD6CfsesUYlyOPb4FzQNKzQD2z54fp
-	 9IfeXcFQCYZel5q9NzPftp4/KCa+BcwpJPj58Ho8qDFhhbNIS4s3uPFa2C9ScNJ8ZJ
-	 y8eXtHleG/5NEs3I2JqZHGpMnC0KJrsxJW147gSKyE/NG5IdU4Lqyrgcd1hphfQ02w
-	 RwkNPMfAs0w0Q==
-Date: Thu, 17 Dec 2026 01:06:27 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
-Cc: Corentin Labbe <clabbe.montjoie@gmail.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, linux-crypto@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/4] crypto: sun8i-ce - add hmac(sha1) and hmac(sha256)
- support on H6/H616
-Message-ID: <20261217090627.GA166480@sol>
-References: <20261216-hmac-v1-0-c8228105579b@gmail.com>
- <20261216195526.GD2008@quark>
- <d0a18e6a-f10a-442b-bf4f-fafd40d7e146@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R3pQ2WSf
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f05bc71e01so3155755ad.0
+        for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 01:12:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797498775; x=1798103575; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jd1UrwQojBo8yAwtRkBjd/lN1Jjx8WTCtomx7/pPBPs=;
+        b=R3pQ2WSfx/yglW3VsUPpDb3enFjryAEXKd80cQi7ZMd3a8cN/edpzukJigFvUnGcLS
+         ui2V7yWYMp2TXAStquTyQFLM2Ic8e9kCeJJ4UUwFnK7DPVA5cVgajFmY9cRmWj7cizy0
+         JwN8yBZaFlqHUM849B9iZa89pHTn9gdmdzBGSVheX/JjCvLEkpc8TBfbsh8OuUL2n9+2
+         444+2rq1JjeU/+mA0sGguTfN1578sZ/oGaMyw6fmcyxewKnEgbbArCujnmW8dscJiblT
+         yM5Jg5uRzrhkB5D87QgZBYLKokNhZYXC5/M+CeDF7y4hUi5YokbSpvRjaNTeiWA4OA5J
+         Jp+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797498775; x=1798103575;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jd1UrwQojBo8yAwtRkBjd/lN1Jjx8WTCtomx7/pPBPs=;
+        b=TjbPWffTlXzPK4xQl5Rt7b+POAh7xy1O932weMW3E38gAgkoHxzydBVXC9lzye8QBz
+         p3DE+5lCb9gDIu0TE21WHTdXYrzHHQnombzBpHCXSGeaC85qFOPiEjaF+lsrs8lYJrIg
+         RFuQi3WX5Ix97zdS23skRzUFswenhDavFfc0MKVPmTVRysypAMC/0FuYJqzCVK+U4Ky9
+         5QLdxQTXYnhd6CGkw08ITXZJGD7qXFe4wGB+1CkyxQ55YjSeC+celqthbj+yz3uMHi9+
+         Yi8l1vFEd19kYYX7Ljo52HpU+8O3tru90gNpOKxf1zkPCAkfhCS7dekS9vXuaMYq5XpX
+         KNag==
+X-Forwarded-Encrypted: i=1; AL+hErGKb1+WAMUjlb19/35DbJgxaG38cpYmt5j6K9+Lnz6XxCsCNCXRF1WgaoXlofL1GqxWgqEISWnfVLvS7w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uH4Xw0GzoXVJTW3uBNVgkUO7Nsxe7OunmoGJ6fiOjaejoQuqS/t
+	J20oato6Ri2TfOglyisa4XhzdMTSc2K+XrmPHDTigRKbQliTQ5bXOSFu
+X-Gm-Gg: AZFdTZfvjMAW0Fy6ZWoHUO2vW8tZ51qbKKcusr1z/Cy6hLK9TGGSSMULAAbqupAJxva
+	96OCqY0JeYJ5lAjFkK5E2wgUOe5GQNWO+rthjlANxG8NFK0t55TQ3IKC+CocvBYAKhvQt9F+vW4
+	7Kck+ixuk37MXz4uR3n2NoMH2drRF3Y1+4BAO/yTYbpY3m3Jv61a7PgsXY2mSXiZjm11RlU/kBd
+	qRBoKPbclRSYIq7pDNf95caqy3tJq/I2YKMQoEYQyZFaA5kh76C1xsRWjkZOPlLA69NHkGAuNYS
+	W2homhGneL7nwLP3mTTTnnY9PrJoHyCSAIVv2eWi7whld3ki1qH6R98eLQ2MlJfpUgOkHE8UCGg
+	f9quhWOS1Sgwbxj8t6GMFvvTyTza1RgGux0An65N+s3LlH6TAGMIkBT7pTTy2oT5Rlszm9k7eHT
+	hE3spGPOhsJcjb2JbDtHK6us4JCyD8Iey74romuZN8ut3HddqOtxySb3uvlfdzKnF8xAXulYcJd
+	wrZKp5Z+SVfWT25ppntVCu4r+dOTANzUZID+AHxaXynKuzGtxLL4EjftMXUKHfTUnRHqKDWEKkB
+	RhQAWeVWHmMckrOBJ+DWRQMx+ppBoSGcKhRAqZy77jKhwEWM0Y9mk+UIegMhy2TwX/qY/qA5PPj
+	jFrWJv1WVV1w2Wnm8faStSQ6mKAiLDKkCFEJ2EH7bmEk=
+X-Received: by 2002:a17:90a:e7cc:b0:3b3:cb3b:1965 with SMTP id 98e67ed59e1d1-3b9701f85fbmr861994a91.16.1797498775343;
+        Thu, 17 Dec 2026 01:12:55 -0800 (PST)
+Received: from ?IPV6:2001:fb1:d9:ff42:b9fb:663b:514f:bfcf? ([2001:fb1:d9:ff42:b9fb:663b:514f:bfcf])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351d79cdsm15203840a91.4.2026.12.17.01.12.52
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 01:12:54 -0800 (PST)
+Message-ID: <5bca3fb8-d1da-44d5-a895-fa9fc2660cc9@gmail.com>
+Date: Thu, 17 Dec 2026 16:12:50 +0700
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -65,79 +93,173 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <d0a18e6a-f10a-442b-bf4f-fafd40d7e146@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 4/4] crypto: sun8i-ce - enable hmac(sha256) on H6/H616
+To: sashiko-reviews@lists.linux.dev,
+ Corentin Labbe <clabbe.montjoie@gmail.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>
+Cc: linux-crypto@vger.kernel.org, linux-sunxi@lists.linux.dev
+References: <20261216-hmac-v1-0-c8228105579b@gmail.com>
+ <20261216-hmac-v1-4-c8228105579b@gmail.com>
+ <sashiko-outbox-272922@kernel.org>
+Content-Language: en-US
+From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
+In-Reply-To: <sashiko-outbox-272922@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 03:15:25PM +0700, Woradorn Laodhanadhaworn wrote:
-> On 17/12/2569 BE 02:55, Eric Biggers wrote:
-> > On Wed, Dec 16, 2026 at 06:34:24PM +0700, Woradorn Laodhanadhaworn wrote:
-> >> This series enables hardware-accelerated hmac(sha1) and hmac(sha256) on
-> >> Allwinner H6/H616 in the sun8i-ce Crypto Engine driver.
-> > 
-> > Has this been tested with any specific kernel feature, with benchmark
-> > results showing that it actually improves performance over the existing
-> > optimized CPU-based code?  In almost every case this style of offload
-> > driver has actually turned out to be slower, sometimes by a lot.
-> > 
-> > Also note that SHA-1 is very outdated and rarely used anymore.
-> > 
-> > - Eric
+On 16/12/2569 BE 18:47, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 4 potential
+> issues to consider:
+> - [Medium] crypto: sun8i-ce: hmac(sha256) priority 300 shadows SIMD
+>   hmac-sha256-lib
+> - [Low] crypto: sun8i-ce: commit message compares HMAC-SHA256 to itself
+> - [Low] crypto: sun8i-ce: missing HMAC_SHA256 case in
+>   sun8i_ce_hash_prepare()
+> - [Low] crypto: sun8i-ce: unzeroed HMAC key on DMA error in
+>   sun8i_ce_hash_prepare()
+> --
 > 
-> Thank you for the review and feedback.
+> commit 463861702cec7e7fd1e0b851062a952ff53f44f6
+> Author: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
 > 
-> I ran tcrypt (mode=400, klen=20/64/80) on H618 to compare 
-> hmac-sha1-sun8i-ce against hmac-sha1-lib and 
-> hmac-sha256-sun8i-ce against hmac-sha256-lib,
-> and as you expected, the hardware offload driver is slower across all
-> tested sizes.
+> crypto: sun8i-ce - enable hmac(sha256) on H6/H616
 > 
-> I also ran tcrypt (mode=400) to compare hashes offload driver that already 
-> exist on sun8i-ce against CPU-based lib, sha*-sun8i-ce against sha*-lib, 
-> and as expected, the offload driver can't outperform CPU-based.
+> This commit enables hardware-accelerated hmac(sha256) support for the
+> Allwinner H6 and H616 Crypto Engine variants.
 > 
-> Given that, I'm curious about the longer term direction. Are we actively
-> trying to phase out this style of offload driver when it can't outperform
-> CPU-based code, and how should contributors think about existing hardware
-> crypto engine like sun8i-ce going forward?
+>> The H6/H616 CE computes HMAC-SHA256 using the same hardware pipeline as
+>> HMAC-SHA256.
+> 
+> [Severity: Low]
+> This sentence compares HMAC-SHA256 to itself; should the second
+> occurrence be HMAC-SHA1?
 
-Most of them are actively harmful if used (slow, buggy, etc.) and should
-just be deleted.  A lot of in-kernel code already opt outs of using
-them.  Some of them are never used anyway, even if enabled, due to their
-low cra_priority values, incompatible flags, or other reasons.
+> 
+>> diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
+>> index 41d58982e03f2..380a6a2deb344 100644
+>> --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
+>> +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
+> 
+> [ ... ]
+> 
+>> @@ -638,6 +638,39 @@ static struct sun8i_ce_alg_template ce_algs[] = {
+>>  		.do_one_request = sun8i_ce_hash_run,
+>>  	},
+>>  },
+>> +{	.type = CRYPTO_ALG_TYPE_AHASH,
+>> +	.ce_algo_id = CE_ID_HASH_HMAC_SHA256,
+>> +	.alg.hash.base = {
+>> +		.init = sun8i_ce_hash_init,
+>> +		.update = sun8i_ce_hash_update,
+>> +		.final = sun8i_ce_hash_final,
+>> +		.finup = sun8i_ce_hash_finup,
+>> +		.digest = sun8i_ce_hash_digest,
+>> +		.export = sun8i_ce_hash_export,
+>> +		.import = sun8i_ce_hash_import,
+>> +		.init_tfm = sun8i_ce_hash_init_tfm,
+>> +		.exit_tfm = sun8i_ce_hash_exit_tfm,
+>> +		.setkey = sun8i_ce_hmac_setkey,
+>> +		.halg = {
+>> +			.digestsize = SHA256_DIGEST_SIZE,
+>> +			.statesize = sizeof(struct sha256_state),
+>> +			.base = {
+>> +				.cra_name = "hmac(sha256)",
+>> +				.cra_driver_name = "hmac-sha256-sun8i-ce",
+>> +				.cra_priority = 300,
+> 
+> [Severity: Medium]
+> Does setting cra_priority to 300 shadow the arch-accelerated
+> hmac-sha256-lib implementation from crypto/sha256.c?
+> 
+> Because CONFIG_CRYPTO_DEV_SUN8I_CE_HASH selects CRYPTO_SHA256,
+> hmac-sha256-lib (also priority 300) registers first.
+> __crypto_register_alg() prepends newer entries and __crypto_alg_lookup()
+> requires a strictly higher priority, so hmac-sha256-sun8i-ce wins the tie.
+> 
 
-It's always been a bit of a mystery why so many drivers/crypto/ patches
-get sent (and then accepted) without a technical justification showing a
-benefit to an in-kernel user.
+Yes, /proc/crypto reports that both hmac-sha256-lib and hmac-sha256-sun8i-ce 
+have the same priority (300), and since hmac-sha256-sun8i-ce register later
+it would shadow hmac-sha256-lib for ahash callers. I tested it by running
+tcrypt (mode=400 alg="hmac(sha256)" klen=64). The result showed that sun8i-ce 
+was selected.
 
-Perhaps you could elaborate on what led you to send these patches,
-including with a false claim that the new algorithms are "accelerated",
-despite them actually being slower than the pre-existing library code?
-Was it just the lack of benchmarking, or some other reason?
+Given that benchmark results showing hmac-sha256-sun8i-ce is slower than
+hmac-sha256-lib, I plan to drop this.
 
-It's probably time to add something to Documentation/ to steer people in
-the right direction regarding drivers/crypto/.
+Just curious, do the algorithm already supports by sun8i-ce (such as md5, sha1, 
+sha256, etc) face the same priority shadowing issue against the *-lib 
+implementations? If so, would it make sense to look to adjust its cra_priority 
+in a separate patch?
+> On H6/H616 this demotes ahash hmac(sha256) callers such as IPsec from
+> inline ARM64 SIMD.  Incremental callers fall back to hmac-sha256-lib
+> while paying a full memset() per init and holding CE runtime PM active,
+> and digest() calls incur kthread wakeup, ce->mlock, DMA mapping, and IRQ.
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
+>> index c438cdb6af71b..b8311f24744bc 100644
+>> --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
+>> +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
+> 
+> [ ... ]
+> 
+>> @@ -76,7 +77,8 @@
+>>  #define CE_ID_HASH_SHA384	4
+>>  #define CE_ID_HASH_SHA512	5
+>>  #define CE_ID_HASH_HMAC_SHA1	6
+>> -#define CE_ID_HASH_MAX		7
+>> +#define CE_ID_HASH_HMAC_SHA256	7
+>> +#define CE_ID_HASH_MAX		8
+> 
+> [Severity: Low]
+> Should CE_ID_HASH_HMAC_SHA256 also be handled in the software-padding
+> switch in sun8i_ce_hash_prepare()?
+> 
+> drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c:sun8i_ce_hash_prepare() {
+> 	...
+> 		case CE_ID_HASH_SHA256:
+> 		case CE_ID_HASH_HMAC_SHA1:
+> 			j = hash_pad(bf, 2 * bs, j, byte_count, false, bs);
+> 			break;
+> 	...
+> }
+> 
+> Current H6 and H616 variants set hash_hardware_padding, so this path is
+> not hit today, but sun8i_ce_register_algs() only rejects software-padded
+> HMAC on ESR_H6.  Any other variant without hardware padding enabling
+> CE_ALG_HMAC_SHA256 would leave j at 0 and fail every request with -EINVAL.
+> 
+> [ ... ]
+> 
+>> @@ -384,6 +386,7 @@ static inline bool sun8i_ce_hash_is_hmac(u32 ce_algo_id)
+>>  {
+>>  	switch (ce_algo_id) {
+>>  	case CE_ID_HASH_HMAC_SHA1:
+>> +	case CE_ID_HASH_HMAC_SHA256:
+>>  		return true;
+>>  	default:
+>>  		return false;
+> 
+> [Severity: Low]
+> Can sun8i_ce_hash_prepare() leave HMAC key material unzeroed in rctx on
+> DMA mapping failure?
+> 
+> When sun8i_ce_hash_is_hmac() is true, sun8i_ce_hash_prepare() copies
+> tfmctx->ipad and tfmctx->key into rctx before dma_map_single().  If
+> mapping ipad fails it jumps to err_unmap_result, skipping memzero_explicit()
+> on both; if mapping key fails it jumps to err_unmap_ipad, skipping key.
+>
 
-It should not even be necessary though.  I mean, "Describe your changes"
-in submitting-patches.rst already covers it:
+I think it is the same as https://sashiko.dev/#/patchset/20261216-hmac-v1-0-c8228105579b@gmail.com?part=3.
 
-    "... there must be an underlying problem that motivated you to do
-    this work.  Convince the reviewer that there is a problem worth
-    fixing and that it makes sense for them to read past the first
-    paragraph."
+> Callers such as algif_hash free the request via sock_kfree_s() without
+> zeroing it, leaving up to 64 bytes of copied key material in freed slab
+> memory.  Zeroing rctx->key and rctx->ipad unconditionally on the error
+> path would close this gap.
+> 
 
-    "Describe user-visible impact."
-
-    "Quantify optimizations and trade-offs.  If you claim improvements
-    in performance, memory consumption, stack footprint, or binary size,
-    include numbers that back them up.  But also describe non-obvious
-    costs."
-
-    "When you submit or resubmit a patch or patch series, include the
-    complete patch description and justification for it."
-
-Anything without that should not be accepted in the first place.
-
-But clearly some extra explicit guidance/policy is needed here.
-
-- Eric
