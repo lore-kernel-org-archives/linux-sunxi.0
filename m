@@ -1,101 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797453415;
-	b=JRoVF5zXK5sQ76/b6EDK2k6Fwlex8dW/xnM+fddlH2hz7Fiu274nyFrybhCc1opz4/nt
-	 8JNAypWgXkCPFORB870juoA6blVVrBWWvIayppE+Y/z9he1h6bZQ0sNWZ6m4OS/BywRhQ
-	 AtlKiUBS6YRFJbUGrvrLnm6kqqEhRIqGNX/2+4Ly6rQOHumDyiY9tsAfwc8jiPbR+YUH0
-	 2G/7BWPI/guQKdqu51celNTGnHuPPY6F3vlyQWGVa6DaET02DEtYE5M5KdvCiJyZatF/T
-	 89efGuQFNjRQzAzHrKbJD48u7+kZeQnU6QUhFSq92EwrVXnpJWJCgrZiJtWIwhNpqIw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453415;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797466551;
+	b=TCzmDgXaAK13JVmAR09Wnx0EuH9RTQKQlEbWrL3brsk7LRgxqrSvCzSPXPki8dw/9tVG
+	 mU8ISRZpJtUjW1so1cGKYDzYRWaeBb5mx/zq5p55Ue4owFBkT+jIon6hiVR3GkHv8efZf
+	 1wooLkFKaWgadr8t7fcidW8A9tHWhecwFnQcaV2NYywz204dmAPPTptpemLKdlJG7ZpWC
+	 2zKupNZTryp2BSVJn0B3GS/+Kk0rNQYYJoQTBeKARPQU9wZzJ25g2BAGEHrWcgENWTwWJ
+	 1VMeDvgLn/mmQWZBqA12zjLOy+L1FYULzDfNkV/DNlPco0YkA0CgSoKDlg4KMW5AV7Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466551;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ysHqMnSYwnTl8W0aMCm8QP6Ghcr3iIe9HZf3Zq3Fg5U=;
-	b=LO9zk59EKSdnkGbG4rMNjOf5/LOeiTum9o5/uh0EDkEfUvMUaz3jfcGV7nhrvzJuYApa
-	 UGZSAbbyb3o/XOZwNQHiC/b1NkISSmRiyO/YwRAIbgvaQXbxWJ1khhimCd4POML2jqQ+S
-	 gRZOsLmJwIbcizeOj4y0XNntaUqYOy0AY/kaa509jFeeo75Ou2VsAmrESrkaT2uoYupoo
-	 olavFfmvp2LS5qOuUVIjir7RgIntPkW8mdZieB5uBgdMc4UGKdMAMSzhQadIRdBJ5hU4N
-	 q2NoEFYg34yRI70fI5CkRat25Dvi9NXOWeR1KaQjBuqTjBJOp0HrYn4pCtPZIjXS0Cw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CQKhdHx4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.50
-Received: from mail-ua1-f50.google.com (mail-ua1-f50.google.com [209.85.222.50])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=wI4srzAJV/fyaxUYwCceGSup65oYB5n1Osq7IrlQSRU=;
+	b=4GdNDHX7fCLpDAJ6ZaP5w9fxq+r/poghuZw1wmhUEkXmyO4+QSnLEErJ4sP/QmxFAE7P
+	 MWTjfScDIZEdSyx1uHtbi5z2x9kpLDicmbwFNophfCWVQXEVqZOsHS8pQgyJCH64tfUVe
+	 fUz7Np9KalN8kAmXlZIFS+Ke2ETRE8mATeBZAfOBeB0x6920Ox9E7ycBitGSCKHkwmkQW
+	 5bNAFQr9FjRE0GcRzC9twgFFBLwWyaOm6niTPk3CGuQxTGR6eR+K9pe1dgXJGymPMW+JB
+	 SOCG1YlGZCgRVlPd9+Y0hFBMcoxnH6bniiEgwkOHx78BIHRAkdtzjvJ3IOU/VwP7x1Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=llzjrScM;
+	arc=none smtp.remote-ip=209.85.219.70
+Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F14F606A698
-	for <linux-sunxi@lists.linux.dev>; Wed, 16 Dec 2026 20:36:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F14F606A698
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1F50606A33F
+	for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 00:15:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1F50606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CQKhdHx4
-Received: by mail-ua1-f50.google.com with SMTP id a1e0cc1a2514c-99e1b352df9so595061241.1
-        for <linux-sunxi@lists.linux.dev>; Wed, 16 Dec 2026 12:36:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797453414; cv=none;
-        d=google.com; s=arc-20260327;
-        b=khOjhxRiLBGRZFD1sxytPEywcf0BjJQHYnLSDqXNJVpo5bZDtY4Q9LjDRNweMFNpx3
-         WZpPcpMj5I0VtlkAsMSlPoArbR6PkIGS/fjL5wq7X3gajXBUPCJVhsnCnvdSMlivnrTU
-         drxC0/TYgGrPz/geTF0LEsmtsK/MEEJ3nS5tHCI3+h961PxV8Dz6lkb+gOLpApqbSYfJ
-         qX2dcDOPRyvNp7ooXXJYUvXPfogSzWQsmDVj6UZ/NqW1ny8u7PnfiF304YUrX6uGMVGq
-         4BdJ2ruIhiIPEXGQ1zYP5oWTK1E4dVTkH72zz8HVD/Tza561/aosm/Eq+6e/dhkYORv9
-         JBJA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ysHqMnSYwnTl8W0aMCm8QP6Ghcr3iIe9HZf3Zq3Fg5U=;
-        fh=DHjdiazyXdowSKc8QFJ0cQPiw6JytCzKGsbsz5/ouWo=;
-        b=aMu0nKFvAEDvwDrQFJCsxvr1rwgAdjCQTfmLWplsGIMbS7g44ou8M1lDo7btS0J9iN
-         vYNdQkiqDoVPzAlEWhhTB2kkR8Sv8Escc2xiybaLYXmNFmh/P3974l5R+QPxrRIVr7m4
-         woeVsK/OiXrzOvG3aE8lF+CLKZC03jMMAwJRXfgfw0EUPrt35Nncyw5xyjVPbeUYeAXH
-         VLzvjU0vTnjFXdyH5DewXSKJGy0pyrOoMpBbUX3VPAx6La+NgOpXco6RIgrGVDCv0/+B
-         72GcYZIK4YpafT93KR2UgpUFALQMbzcc1lvM6aTMoMd6spQJEVSVLbMdHYXQqov1cNID
-         ZH0Q==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=llzjrScM
+Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-92422c9f7fdso1156636d6.0
+        for <linux-sunxi@lists.linux.dev>; Wed, 16 Dec 2026 16:15:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797453414; x=1798058214; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ysHqMnSYwnTl8W0aMCm8QP6Ghcr3iIe9HZf3Zq3Fg5U=;
-        b=CQKhdHx4ySPNhnxNtjAjPBXgfQIvYF4iplqLHj1KyiBjLAclN0dw9/V9D3ybjfwzbN
-         lq+fhPto6jhc4e1zm8aSwpUqTaQe9F+43ZtuwK/WsNSIvD94r1UjXdQJUuhK69qefCJZ
-         5L7LhiijMENoPm3NTFkJAoSFKfLhOZij783aA3buqlZ6e9+qlk5juRlZoTMymTYbikMi
-         9s6wy003hkhiRdLOw+3shEW+jfgLAMOqtnNV7fm2/6E2nhNvD5IAPWdGedGRqQK+JAxI
-         Lfhy2yq4BsSLkDowIVXzlOcAK/MWxrqGiYF5uRQmTNCrHyJjXk0fhn1BCPuy3zSiYyM1
-         2dAQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797453414; x=1798058214;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797466549; x=1798071349; darn=lists.linux.dev;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ysHqMnSYwnTl8W0aMCm8QP6Ghcr3iIe9HZf3Zq3Fg5U=;
-        b=RRSfX7zOAY/Gmy5CG7SOjZ63oK9npp/D7PFRTb8t1yJWEdwX7LwtW7ReDSiPFChexa
-         rJtLwBMKVAWbCwm1oPdJyxCS7iXNsATdZIqXYQnI66mXMT/jAc62jI8Kll+Xq86jvaf4
-         QF39HUcktod0XFSnLEmZZJfvWi/D3B0ZiSLPdmbN4UGh28qmi0cXnkua0baHETBiyv36
-         g8139IIVkowvHL9Pbwe/If2ESwd34FBXrP9Ii/iyZXCsz61rqB77LoFBa1i9Uwg07zLo
-         BWplP0J6gD3VKGOjupYMhH5UcXSjOv7AxD++hkWRP7hOjb3zrY0rRm/yf8dt0iYvNQox
-         3NLw==
-X-Gm-Message-State: AB4q+uH91YxdFxGTmXM+h4tyPMgV4RTWXGmNp9uOiieSiWE8Ou2/wKA6
-	kWIXsMRjdgG9Sp0K1+n5P54IXiX6mMg1DSSHk68V93pl3jLdsTxhAZuuKhj9Na6OEeKPVZdCgb1
-	KA2stV88zmIro6KCkBmZe1rKo1ywuFx8=
-X-Gm-Gg: AZFdTZfhRGdh12RLDTehpA7TS4FdMaS/xeZgx1KuYJ2DdAgCww0jtv3Y/zduh8Cvvjd
-	VT0iPuthTkx3jMNobRi+EdFH6QIeLraP3VNYrORqcO3WLmFn7jZod0SCI+Bkyfke5E/LzND3mqJ
-	fPHz/9/yOCFalZqy/Woe5fiwehO8Jj0soxQEMtoEUCkFStpQqAD/pdRPhOrBi3YETLYgQKZ7z2L
-	k1EA5sVxK8ZCxuQLoUCPbRjXW5jiPbF7AuLvCtQ6dwDzKTTqGl1hUiI+Ezjv7n2kfqZIkvKxhK3
-	b2L7WaIkuHSVt6msC/NQkOiR0aOLTk61jBtYfVh5xR5QaA3v73dIFNZh1yt919Q5T5Lwjl6zjOX
-	I4QrFuUPCyEjFiJ3YfEpYkajaqpYrW9V+nSZ7VEnqHvleYG35pNjYORGJUqmYyeTRr15YOh2W2c
-	aDj952vztIUfewOiAJpGPQw0wOD5Y8cyU+2TDud85irxsnUhHOwRn1D6oxKi0OyFfTw9g8TlIWB
-	HaddrnrHEYsB3EJtc5zQJ5aeHmpRzh0wC+psiig/CAhg4zDwwni
-X-Received: by 2002:a05:6102:418e:b0:7db:2399:bf17 with SMTP id
- ada2fe7eead31-7dbd2521ca5mr1631653137.10.1797453414392; Wed, 16 Dec 2026
- 12:36:54 -0800 (PST)
+        bh=wI4srzAJV/fyaxUYwCceGSup65oYB5n1Osq7IrlQSRU=;
+        b=llzjrScMJCSV4VB8kJy7793ok8Cwxnds4xvVgSxx/4EDbkRM5WtAbTw8J8kons9i6O
+         XdyL+Xg2Jebte3mUFg8sORh2PodSQ6+GHVi0/0u+WkXLLX/Z1PEAdHdQvSr/quf0lnD4
+         j/O8Z/OnV0UNm7AWMY5jGVNScfFpjgn1YQV5ymjSawLXykN/A8kqY4rQhZISuCeFvnER
+         BICf66ddNTLhYCdx2HNFsnKa+rLf7SOoVsjYCKKjKTTgPC4sxXeMtpx+vPUohLP3SUF1
+         geUGugolULAbnDrtpJy7XmBvPQu5Jv7cw6SNrKVa3/Osmh1re7C8HkB7Ss+0ACuwvhd1
+         fg1Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797466549; x=1798071349;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wI4srzAJV/fyaxUYwCceGSup65oYB5n1Osq7IrlQSRU=;
+        b=rTFUzHUMNjCoVDNIiYAG2NAAGkQHFBVfn0azBL1+0SxAH6u0xjpdvbzNsTQeGWHIiJ
+         gSWGIx4uinFyw40UYV0OcFnmZILjCbtrt3Nn+1US9gb4sQQwxJJriKSWBJolyrx9nhNy
+         oZwcgarl24V4/e47o+SDacqwngzXxUoilxfmSYpBugMbwbnmVqz57Uyp7H+G/I3+R+yR
+         sfhXxsAC7sLQjwHJg8X8cGDYKbZ/z8ZTl5XW1jkmeZnF+k3c2fwS1SX58GSxozu+bKXM
+         3aQCvlzUKol8XdTHvOhqQB6HQ0HpqoRXHsDJ8NWh68abullTG6fY1KBqn3eMupUU5vmb
+         lTxQ==
+X-Forwarded-Encrypted: i=1; AL+hErE5UQ8LSVT8SF92aI58RKrvICIUNIAemMoujrYSWdm3SWMS8zruGvfop7m+g11DdpPoF/B/8rAsTQqdRw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGVainx3uqq+pH/F3BiighjFZILiXpAYkYqa5lJALlJRcIkHyqD
+	vi3fkqymCfXwszhqMv7DNh0EBroo2wfAHiBd711hl3bOlNbDBKuMXykkmemuWOd5THLwu0zDmG8
+	QWmj2qOqNaA==
+X-Received: from qvrr15.prod.google.com ([2002:a05:6214:c8f:b0:91e:a5c6:343])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622b:309:b0:55e:323d:7828
+ with SMTP id d75a77b69052e-5603ff9d1f5mr52629871cf.65.1797466548010; Wed, 16
+ Dec 2026 16:15:48 -0800 (PST)
+Date: Wed, 16 Dec 2026 19:15:47 -0500
+In-Reply-To: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -104,127 +77,79 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
-MIME-Version: 1.0
-References: <20261215-submit-sun8i-rxall-v1-v6-0-784f50f01fcb@gmail.com>
- <20261215-submit-sun8i-rxall-v1-v6-2-784f50f01fcb@gmail.com> <sashiko-outbox-273692@kernel.org>
-In-Reply-To: <sashiko-outbox-273692@kernel.org>
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Wed, 16 Dec 2026 13:36:42 -0700
-X-Gm-Features: Aa3M54rkIFzmApGfcyOuZVkiSeZYQ9NPTW3nj86H-h9Z7I83UoNnEq9YlAkQcVo
-Message-ID: <CADvTj4p1ShYbO=+G=gXf4qmT7Er0McYEiPTaOzy2sJ=K-_4XPA@mail.gmail.com>
-Subject: Re: [PATCH net-next v6 2/7] net: stmmac: dwmac-sun8i: deliver RX
- checksum errors to the stack
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+Message-ID: <willemb.17d233ba165a1@google.com>
+Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
+ bindings that use them
+From: Willem de Bruijn <willemb@google.com>
+To: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kevin Hilman <khilman@baylibre.com>, "=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=" <rafal@milecki.pl>, 
+	Vladimir Oltean <olteanv@gmail.com>, Claudiu Manoil <claudiu.manoil@nxp.com>, Wei Fang <wei.fang@nxp.com>, 
+	Clark Wang <xiaoning.wang@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, Heiko Stuebner <heiko@sntech.de>, 
+	Yixun Lan <dlan@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, Inochi Amaoto <inochiama@gmail.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Frank Li <frank.li@nxp.com>, 
+	Shenwei Wang <shenwei.wang@nxp.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+	Maxime Ripard <mripard@kernel.org>, Florian Fainelli <f.fainelli@gmail.com>, 
+	Nicolas Ferre <nicolas.ferre@microchip.com>, Claudiu Beznea <claudiu.beznea@microchip.com>, 
+	Paul Cercueil <paul@crapouillou.net>, Gerhard Engleder <gerhard@engleder-embedded.com>, 
+	Po-Yu Chuang <ratbert@faraday-tech.com>, Shawn Guo <shawnguo@kernel.org>, 
+	NXP Linux Team <linux-imx@nxp.com>, Marcin Wojtas <marcin.s.wojtas@gmail.com>, 
+	Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+	Oleksij Rempel <o.rempel@pengutronix.de>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, David Wu <david.wu@rock-chips.com>, 
+	Vivian Wang <wangruikang@iscas.ac.cn>, 
+	Christophe Roullier <christophe.roullier@foss.st.com>, Stefan Wahren <wahrenst@gmx.net>, 
+	Alexey Charkov <alchark@flipper.net>, Michal Gorlas <michal.gorlas@9elements.com>, 
+	Marcello Sylvester Bauer <marcello.bauer@9elements.com>, netdev@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-amlogic@lists.infradead.org, imx@lists.linux.dev, 
+	linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
+	linux-mediatek@lists.infradead.org, Joseph Telaak <joseph@telaak.dev>
+Content-Type: text/plain; charset="utf-8"
 
-On Wed, Dec 16, 2026 at 12:05=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] net: stmmac: sun8i_dwmac_rx_status() fails to discard
->   RDES0_SA_FILTER_FAIL
-> --
->
-> commit b089b8c61ae82996e7a720e7ed61adb9e2f2f270
-> Author: James Hilliard <james.hilliard1@gmail.com>
->
-> net: stmmac: dwmac-sun8i: deliver RX checksum errors to the stack
->
-> This commit enables RX error forwarding on dwmac-sun8i and adds a per-MAC
-> RX status decoder so frames with IP or transport checksum errors are
-> delivered to the stack with CHECKSUM_NONE instead of being dropped.
->
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/driver=
-s/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-> > index fdd0f53b41232..90acbec394d4b 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
->
-> [ ... ]
->
-> > @@ -1086,6 +1083,83 @@ static const struct stmmac_ops sun8i_dwmac_ops =
-=3D {
-> >       .set_mac_loopback =3D sun8i_dwmac_set_mac_loopback,
-> >  };
-> >
-> > +static void sun8i_dwmac_rx_error_stats(struct stmmac_extra_stats *x, u=
-32 status)
-> > +{
->
-> [ ... ]
->
-> > +     if (status & RDES0_SA_FILTER_FAIL)
-> > +             x->sa_filter_fail++;
->
-> [ ... ]
->
-> > +}
-> > +
-> > +static int sun8i_dwmac_rx_status(struct stmmac_extra_stats *x, struct =
-dma_desc *p)
-> > +{
-> > +     const u32 csum_mask =3D RDES0_IPC_CSUM_ERROR | RDES0_PAYLOAD_CSUM=
-_ERR;
-> > +     const u32 dma_errors =3D RDES0_DESCRIPTOR_ERROR | RDES0_OVERFLOW_=
-ERROR;
-> > +     const u32 wire_errors =3D RDES0_CRC_ERROR | RDES0_MII_ERROR |
-> > +                             RDES0_RECEIVE_WATCHDOG | RDES0_COLLISION =
-|
-> > +                             RDES0_LENGTH_ERROR;
->
-> [ ... ]
->
-> > +     if (unlikely(status & (RDES0_ERROR_SUMMARY | wire_errors | dma_er=
-rors))) {
-> > +             sun8i_dwmac_rx_error_stats(x, status);
-> > +             if (status & dma_errors)
-> > +                     return discard_frame;
-> > +             /* An unexplained error summary is not a checksum verdict=
-. */
-> > +             if (!(status & wire_errors) &&
-> > +                 (!(status & RDES0_FRAME_TYPE) || !(status & csum_mask=
-)))
-> > +                     return discard_frame;
-> > +     }
->
-> [Severity: Low]
-> Should sun8i_dwmac_rx_status() discard frames when RDES0_SA_FILTER_FAIL
-> is set?
->
-> sun8i_dwmac_rx_error_stats() counts RDES0_SA_FILTER_FAIL in
-> x->sa_filter_fail, but RDES0_SA_FILTER_FAIL is omitted from dma_errors
-> and wire_errors.
+Joseph Telaak via B4 Relay wrote:
+> From: Joseph Telaak <joseph@telaak.dev>
+> 
+> ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
+> single mac-address cell, and every Ethernet binding includes it. A
+> device with a cell of its own, such as the factory calibration of the
+> RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
+> common schema rejects any other name, and loosening it would let every
+> binding that does not narrow the properties accept any cell.
+> 
+> Define the properties in each binding that uses them, and drop them
+> from the common schema. Those are the 16 bindings with nodes that take
+> their MAC address from nvmem, in net-next or queued in linux-next,
+> ethernet-switch-port.yaml for the switch ports that do, and four
+> bindings that listed the properties as "true", leaving the constraint
+> to the common schema. Each allows the single mac-address cell, as
+> before. The users were found by running dtbs_check on both trees, on
+> arm, arm64, mips and riscv, the only architectures whose device trees
+> use nvmem cells, without the properties in the common schema.
+> 
+> A binding that does not list the properties no longer allows them, so a
+> board can take its MAC address from nvmem only where its controller's
+> binding does.
+> 
+> Suggested-by: Rob Herring <robh@kernel.org>
+> Link: https://lore.kernel.org/r/20261208160129.GA411475-robh@kernel.org
+> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
 
-AFAICT we don't actually enable source address filtering on sun8i.
+This needs a device tree binding maintainer ACK.
 
-sun8i_dwmac_set_filter() programs the unicast and multicast address
-lists using sun8i_dwmac_set_umac_addr(), which sets MAC_ADDR_TYPE_DST
-for the additional address slots. I don't see anywhere that we
-configure these slots for source address filtering.
-
-> When RDES0_SA_FILTER_FAIL is set alongside RDES0_FRAME_TYPE and a bit in
-> csum_mask, sun8i_dwmac_rx_status() increments x->sa_filter_fail and
-> falls through to return csum_none, delivering the frame to the stack
-> instead of returning discard_frame.
-
-That is what the decoder would do given that combination of status
-bits, but I'm not aware of a configuration in which the sun8i hardware
-would actually report that combination.
-
-> If hardware sets RDES0_SA_FILTER_FAIL without RDES0_ERROR_SUMMARY, the
-> error block is skipped altogether, bypassing both x->sa_filter_fail
-> accounting and frame discard.
-
-The existing ndesc_get_rx_status() decoder also only accounts for
-RDES0_SA_FILTER_FAIL when RDES0_ERROR_SUMMARY is set and doesn't
-independently discard frames based on RDES0_SA_FILTER_FAIL.
-
-An address filter indication by itself isn't evidence of a malformed
-frame or a checksum error.
-
->
-> --
-> Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-submit-s=
-un8i-rxall-v1-v6-0-784f50f01fcb@gmail.com?part=3D2
+I see the Suggested-by, but that is not quite the same.
