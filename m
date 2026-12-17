@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527671;
-	b=bz2XmVmcmG3LU+opxXx+/XN9198/dKG7Vj+eNP7UNOrS28FTKdZjH4LFglcipWbbW1Ti
-	 lBws/P1v+NQ7YnBuKuBEr0OSUkh2SvQaao8MWiOEWMa2IQqHJnArjbnv2jR/myixDoKFD
-	 wosiox45QL9mbIjqbXk4QHR6tMkREvVZn1lkXIrkUWsKn6Yy03RFRzzwEvHK9B3WQiDh9
-	 c5hsZ8Y+lcguZ+tldCsd7j+gpc8ysK45liAMPj43Xg9oc1XmkeBQNS6is5/vPXT5oWrjZ
-	 YVYZ3uie5iEKZAnixe1ie0EAZocQAYXIYkEjeRuAnRcDOIFXfya5wQ1XTqucd4eZrxA==
+	t=1797527687;
+	b=wduUGTygv4o3kJvXA5dRLpKql/RK0bWP1MDi2C1jSDslqRzA/H+5jxwnXTkfbv4pOeAJ
+	 CQAOPnsCjxZ2Tpp+HxrAMfkDqFld4c71mVn2/2kDw9EtUCQ8gBUycYB8/mhyoRWaJLsFB
+	 wzT9UnVEOO4Vm9VfmeeKI2BDsvzqSg43G5r5f5MEtSH/sXWrdnHblkhbwbTkpkFJCmLrZ
+	 A+tP/sklFG+Sbl8AMdFWMY/Az/aiLLG41Pwx8+A4BWQYnA0iXBLUG0zxRy9aEGete/0aE
+	 hcNe2POVXjCqzcWJk92RCkjVQhDAQBtG23ziOJmFabb0flovyF9VWmxnZmUTkIDTPHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527671;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527687;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
 	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
-	bh=aEy8ET+PMUyEDYKdn5bi3sv2ae3ulZqByIHOCN7R3ZM=;
-	b=FU/1cmF4Fj9iDx5RVpfZgrh0b2AIj5i5wSWjSvLQ5fpM+y3+x262XTCscMjtac+yn4F9
-	 UZk6pvQG3FlcI2dTQFxPDogR/KY/mzIaRepfPqTUZ9GLlctny/VJjgqAo2m70sRkxZj74
-	 aOkcVan3Nc8OxFkUEcdisS/3KdYYJNeMauy4OJThRKHX0PzUjZNgv9WMBaQD9pS3q4/IN
-	 Hdn0HSXPMwlqX0CTiuA/kMKgfa1zdTklkj/CCw0gA/JSf27VnrAl/8ePVcdimuIrhdItL
-	 QsnFfJYmZlixKG55Odgd7H7l6uIqWDr6DhY/2mJOo5JO/6JJmNVbeqbhB3wfIo8FvLw==
+	bh=Bu+s1/tqQ4VLOgk7qvSF3f7caHNoxXsJuJeyIGUI+qE=;
+	b=LtyLtrrER5gZoQy+/8jEGGEmFk3jaIB8rpTiWPsVsbs/lZH4IkoKZLPi6sRVCDvK82iI
+	 94LXFpqfJW59YjngCAXlbqrqRcZAcnDxOGiwvuVZlfo8V+DlQr6k+XZR4jta13Jv3LF/2
+	 ahTTKgt8bHxqc4oEO8O/ki7JIgMWg3Nd5TqEUmETFujB3qSLPCfxVPKZiYr4FqS4STuJ0
+	 XbFosBZFmnLeXsbid7tRY+ZfuSRDUKcjiU+v+ICSp4su35kMxTa48XYBxm2QsRX4OCbXl
+	 stJuLgcrq+9v7qmr+iGi79HenBdDpI8I8ugtDB/onhu2I+VjHpxSFQlN7TOAkpQ7mmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YmObbuv0;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="U/DO3C3n";
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A9F606A329
-	for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 17:14:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05A9F606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 653A1606A6AC
+	for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 17:14:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 653A1606A6AC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YmObbuv0
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=U/DO3C3n
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 23CB34E41A0E;
-	Thu, 17 Dec 2026 17:14:29 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 1BDC7C072B7;
+	Thu, 17 Dec 2026 17:15:02 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CAB1860439;
-	Thu, 17 Dec 2026 17:14:28 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6E617103C125F;
-	Thu, 17 Dec 2026 18:14:03 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 72A0560439;
+	Thu, 17 Dec 2026 17:14:44 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E9EBC103C1FB3;
+	Thu, 17 Dec 2026 18:14:25 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797527661; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797527677; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=aEy8ET+PMUyEDYKdn5bi3sv2ae3ulZqByIHOCN7R3ZM=;
-	b=YmObbuv0THrU3FbvSp0XGQiFJfqSvbU6e/TCQZCUeyYpFyQ+z2ZB3sTeHj3umbQep1vsDz
-	TlX7XPrzRHsbxwPXj8c07jOSazLnHDvZ4lAl44yCnxSmPm+HFn7mNu2WuBNlrQWqOkDLux
-	vtsrxMzF2T6ChVr9kszA2/zRCm7fYcOeBNTwhO09+j2ktpApM3fj97Jj7D0WxYON973o+E
-	ea3F0ATqRYzyah9KBdG4anj4v8B/sWjmmsGtbzq4dQdAaQbyHeTLxjr+eDTs5LBAlUX3O0
-	3nXyY0Jb8SnZL0Ik0ehp8HOPjkt2RBzij+OcYbhKHex7OEluRhkPeCazB+kSOg==
+	bh=Bu+s1/tqQ4VLOgk7qvSF3f7caHNoxXsJuJeyIGUI+qE=;
+	b=U/DO3C3nzJ6PwSzeQVAQqBsBRKQLoDplkVZoL6Up68l27bV9NNbmFKXc/y4b98icopzrWS
+	z7A8tmvZbq+Nlah1SmpD2Mh8d6QxbNyJkZnavOYMen/X2gjiiiDXpGBn+E+BP8/ws6x5Ky
+	cEOsnIEmODtbetCqFpN+a1rGGous9MyB/xw0wAWHBDMHmZFS4Jqz7xCHfryOCYH5s4sIRP
+	oCDiMHFgvzDna+6WBaIMLS5xKFHFMSCtYB6/MhrPfgRISamcPQpJkod/0cpevUHs32eLC4
+	/hLsfOTTO4kSsMamfxRAPhuXa9+6yTS7Wj6Ii9l/uD3UB0s17v6Yo5padlDjdw==
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -61,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 09/11] drm/panel: read the panel orientation in the
+Subject: Re: [PATCH v2 10/11] drm/panel: use the orientation from the panel
  core
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
 To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
@@ -100,28 +100,31 @@ Cc: Andrzej Hajda <andrzej.hajda@intel.com>,
  linux-samsung-soc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
  linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org, 
  Romain TISSERAND <romain.tisserand@gmail.com>
-In-Reply-To: <20261216-drm-panel-orientation-v2-9-10f900a0d5c8@oss.qualcomm.com>
+In-Reply-To: <20261216-drm-panel-orientation-v2-10-10f900a0d5c8@oss.qualcomm.com>
 References: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
- <20261216-drm-panel-orientation-v2-9-10f900a0d5c8@oss.qualcomm.com>
+ <20261216-drm-panel-orientation-v2-10-10f900a0d5c8@oss.qualcomm.com>
 Date: Thu, 17 Dec 2026 18:13:59 +0100
-Message-Id: <179752763941.808129.17450117833742944322.b4-review@b4>
+Message-Id: <179752763941.808129.14590250865894432428.b4-review@b4>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-On Wed, 16 Dec 2026 16:47:45 +0200, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com> wrote:
-> Panel orientation describes how the panel is mounted and comes from the
-> common "rotation" DT property, yet each driver has to parse it and hand
-> it back through get_orientation(). 24 drivers carry an identical copy of
-> that code and the rest silently ignore the property.
-> 
-> Parse it once in devm_drm_panel_alloc(). The callback still takes
-> precedence until the drivers are converted. An invalid value fails the
-> allocation, just as it fails probe in those drivers today.
-> 
-> [...]
+> The panel core handles the "rotation" property now, so the drivers' own
+> copies are redundant.
+>
+> ili9881c keeps overriding the value for the 180 degree rotation, the
+> panel performs that one in the hardware. The -ENODEV exemption in
+> renesas-r63419 was dead code, drm_of_get_panel_orientation() never
+> returns that.
+>
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+
+As sashiko reported, there's an include file left to be removed. With that
+done:
 
 Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 Tested-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+
+Luca
 
 -- 
 Luca Ceresoli, Bootlin
