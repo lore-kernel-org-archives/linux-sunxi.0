@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797496774;
-	b=2+t7VemU3zKLmBkbeMXkNvdPx5OZz7hBGDpGaxqdS1mhMJZaZppUTvoJ4msLWPV7c8s4
-	 ZRWLUifLiVM9ZQg9mascnI98iP2I6uUrxWeGVFOMKtAhMqzhckWz7ylXXRRW58TssGMxQ
-	 LGFaUkN+uM9ng8DR7IlYR9vqMXgtaJ9x6E7FgWI1AG9MLPEG+MOtUzoiopaoeZrQU2KZ8
-	 8fz4ZZXQoMexM3FIOLCVBOWH9DZZfGPrt2aYm6S7G5yzkbfqBHejhrrh9OaQvJV7PBb2z
-	 Gc4imwYcPqyZA0s/KMqLUDAeL4k59y9Cv+NoURCOBnIcPPLCX3XHF3O12XBvHqVk5PQ==
+	t=1797496793;
+	b=uE/Zpd9You9hO/WWJ37j2FCThiGQ5aoXLEACwCAuyKH3cS/E754CpOAQVkoqFZL7fovm
+	 1cuc7RIOkj6jBizNizGyX3WeNRrL9xLyPzKP0tMYWaWdJI30+tXGGJ4eiUiKbGspxQ629
+	 /+zmZcIRwcQNYtc5MU415PwmtR2GDgQpkJhpB2qH448HTnXzRIhclSWsy0Oi9YS+aO3A2
+	 bJcGKzgZroKDp85OTRJM4cAFbO2G53BfhE1Hs2riHQvdBKyDLNzYykzzYAkDOfPuRvJIT
+	 YZlh9Xgztzuep9pfCW1lfbWW7kp5gJsZ9s00gM9pa2NjjxAIOZrzJ9QyI2MGvKUy/IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496793;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
 	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=H/R0vr4z5Xjw71ixMuj33kBb06XNKkq4o1fXVQSx9Cw=;
-	b=amH1cBDT0NcHAoalZIyHgpogHifvuQrrk1lwyD5DayNMJn77omnMBGCkCudQSPfPCh8Y
-	 S1urtShSTmkZPUFSZju+dVhuLH4vKyJmLgpntwyBBk6lfj8ngPMGfMUr0JM4yqmgnBtBg
-	 KxWT0Ue71Ki0dS6nbiJhu6ObHAUE3X/5aKfNb0fZYEXxHEpHL4XROXD7Tb6w1qNGkGY7g
-	 GLAozeGbWVUk1UO1uwhCjHWvXVOjoC1YnAqsY0jkbGAahGDqmpxKu5ONecEd7OgqbeGIc
-	 I2hRB8UpIvbPkQNXo836qXcWmUqqVujSVB8KQK2TxseLu8fig/unZrPwQ5UnPunn4gw==
+	bh=XTVEp3k7zC7lq1NHo1ktrl07AORi4/fe78vZp89DMTs=;
+	b=Ek1q9Bi4ZiKbfBl+UbTaboi6chzTROrqrnYJqYFSVSs3XME857/45xNuPqfejAM4nyED
+	 4z8oFWgXUXUHqbmNhWKvANx+8G8M/0nvRk1JIgqC1xBS5YzysgPHLS8v4jc0bgeVkTGPc
+	 VpstczMoI9P4IZoik4ZbJeZ4VMrP9dyoAo3Ddu2+ELTosaaQE6KV5//jHRoqdjYHCdlAj
+	 XvbbGlGPF9rXz3gBN3mO6wpYUpV8EU0L/6jYIvNNxPdZn2VjltkEe6SJz/TuMmE2cfW7B
+	 yZcFq3FkD+C1PrH/HBB59LQq92K8PK4zAUkTB+CdpqaXiXXRGRYCgvjS3xTLB9GhJ7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WKn7SS73;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KgeAulfQ;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55BA5606A6AB
-	for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 08:39:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55BA5606A6AB
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A9FD606A6AB
+	for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 08:39:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A9FD606A6AB
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=WKn7SS73
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so4538475e9.2
-        for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 00:39:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KgeAulfQ
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so3252785e9.0
+        for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 00:39:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797496772; x=1798101572; darn=lists.linux.dev;
+        d=linaro.org; s=google; t=1797496784; x=1798101584; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=H/R0vr4z5Xjw71ixMuj33kBb06XNKkq4o1fXVQSx9Cw=;
-        b=WKn7SS73dkNk/cdUXmswbXPW0hp9ZMecN1AtJBQwpZ6CWOktpwrHeiJY35OVtcPI8V
-         ldMW7Vbe1I5IhyuocGCgt4LM5x9IrSv9dKXrzYtjP+/p6Gt5hPRPvaR/afrWCKjgPZ/I
-         ce4U+Wv2jNk6ldNvmnR27NWe76dfLRQNP3zlI6oaNA/WJzvu02HYTlNqkK3idpR87j/V
-         FtzOdyFuEWsyk1iRhOSTEOD/eJg6BDmqwJRZLZbOP8sQHebYZjq5RbuZGJNbGffKCsRj
-         kM+3XX5dO6vn20yn6LjlFi/dSiw1KjOTJvYT77A2WED6j8s0BE6JFO9y+x29BtF9RW1H
-         t4Sg==
+        bh=XTVEp3k7zC7lq1NHo1ktrl07AORi4/fe78vZp89DMTs=;
+        b=KgeAulfQG0d0JcdJrzMzana2mo3QJu7ZYPrPVcoN0n30qfMS1oIGlnfZ4djGYkmQuE
+         Cene9Y4Sd7OewCUrhnJDoMM7sHfGZ79H0iSAl2bE/DsLLkCtBMB7ds7DJ9AoXhT4Wrny
+         H0enuZ5HfxI+xB+S+LJ0SVTqjmiDC8iVoyMzS2OkSgZtlFZFUHEyXJLSQMSAGUlhKXVw
+         IEXn2I+85L+qN6lobz/8/viHc2mb6UUVhxZKxN3lDhKOJS4IN+kQKrOUIiAOR24u0za5
+         IXc4KJ/iUnh/ac6sLYCAcro5JZxKyF7kqrU4d/SSOhMKEWxcG/WKe0Xgy+OsPKmU9MvM
+         +Q5A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797496773; x=1798101573;
+        d=1e100.net; s=20260707; t=1797496784; x=1798101584;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=H/R0vr4z5Xjw71ixMuj33kBb06XNKkq4o1fXVQSx9Cw=;
-        b=A40KzBei/f2PRHW4HTH6OlcbdcuSDXdiehVEUJSV5wvvfyS1JhQhzw2j8hUdiU+tKK
-         B6dKlvpGv5qYczHqoWGvXM5Z7kJ8CW/C9GROoJUUXTjkkSuUqriuwEE+86Lgj3iGTVMZ
-         dhMrcv9LuT64a2Ex4TM93tI3puI9k3x4hmmdfCaSvg/uv2wHNZ8QshKudNmkuNwgv+S+
-         n046vUuM+vtQYSGyipfkTJ7xK8SOMEhzHHMWtITh3cbMDeyvx6BAJC4gzEwDn2TRq//m
-         FE3Fuwfbn0dD9E8iCF8xq9are3FbSF03lSR8zXiBLsc/vpAx0MKRAm4JPqUxxt1gxgyH
-         YH7w==
-X-Forwarded-Encrypted: i=1; AL+hErH48E0Ue91rdRz7tnka66W0MblhBIIwwI7C871cOHS7kbfHIuJXW1lWpoFwik9eaWzBpHoKGpwNpYkgMQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFZ3T6diwdK2Bb8Hqx630pZcGXItQ/EKTv+wb9VpFDSvlo0UkoF
-	FIgTuiwC7Ap0QVwwpaYliKlS4WMU5yalr0RWiQjjzV7dVQCMma9O7gPaPIFdTQ7vrLY=
-X-Gm-Gg: AZFdTZfxWtdF7o8iBU9raq/9ZzW+UMDEvYHgBExn5rEIxna3zUD8uIH/HFZMuacunr7
-	zyM9glZy+E8RAHTmM9lLSLUp5avznPn6ucGnMJSQIzRv3bFuCNnchZjLQYQ7S7Su2kJO/sg5xME
-	a2exzrSFV9Ix1WU1VnepUC3I3HvKRsHQuYuy4Uha5N1oemctnqEKecmw4Bj75IKDxDpkKQjXMZe
-	7vdI4tlPaZRPuxnorC1dicEq0i9KsMuSw04FIBURVPI2pmE3y9cpotfDqD7LL4rAXcs5GrpH4zw
-	8W9+wMizdu5mlsbTNGrAqUy4Ake6H7mmKXL8HxuTa4Sr/T6yzyjEa+ciJGIhwQLsWxJdFiw0bhU
-	I4s2NkwG+WQ2PcLZfHDYb2HTOm6e9tgFXWg5I/kbKHxDT66xaSXpK7nLro82gNrt9uIYHybCQRr
-	pvS8Jl2Y1J2a7whdxTXTug5hu0ytthTXe7Ij6apgmcvwHyL6DOUi3jixtIB03/233rnjzikN0Bj
-	XdUXZe/K82vrfmEH4DeTS2wfPdUu8zz4NZ3OREmF3u11KhjqmbFcDk8vdo4fbL9aAloGVIXEh4j
-	MG/TaQ+SiV8A7yWDzLeWQuogn4NkuuqP66nQLt6vf5I17u7iXV6xfzM/EhcZN2V+qrbvlI+oq58
-	PAxNjrOXEk3C3FwntQ3lkSj2TrFKoXg==
-X-Received: by 2002:a05:600c:c173:b0:4a7:9006:b176 with SMTP id 5b1f17b1804b1-4bd9e0b40c4mr16058135e9.7.1797496771905;
-        Thu, 17 Dec 2026 00:39:31 -0800 (PST)
+        bh=XTVEp3k7zC7lq1NHo1ktrl07AORi4/fe78vZp89DMTs=;
+        b=EBIo3pVCRJTNMN1QBeYhq0w86QxP49UCo/MfsIs37F+U7fB/tuTrC5icokycb4QH3u
+         Mo+pS+txLBtVBoWJUZboHM/sfrW7NymD3uieSDnSkiftF2TKVHuQEhL7w7rANsgfAi5o
+         5veRaMFJRu5zy0yfsLgbDNU2AS1TpvjUNnH5dXJam7hf3uHk+nZVHMhD53FXnbNU5nre
+         7I6KSMtyg6v8ROWdey1q28M0ppshdcjmcI4GBe4oj2xKX/Hh9ID1uk2XKgLHDUXFhQRt
+         5SLaSemkT7x+2nM3bdIo+69VurswipG86H9HkI7bYF4FrT6koUoeyqqEYdrs+kYTbijk
+         OxHQ==
+X-Forwarded-Encrypted: i=1; AL+hErEc4jCG4XKyS2SIWVulVySrvPR06Xo63z3t2eG5ZaQXJaKHbnnswg+1YJ7OFo9V/B+8eILi9422v+0O4g==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFtAvcZJi+bBmUSYp0vpsocFZKMVguOXEgcg0EFQVkRJFOpYYiJ
+	bsZzahLATOSAFeldgSFX4cq2NfS3V6o4/N7VzKwt7jFsq3tMLX99Ay7iG0RYfAp9egw=
+X-Gm-Gg: AZFdTZcEzwZYeOyBjjC8DTZ+iyxUKYEK/hKVRolNrn0w3LmIK/4lEw1e9D4QY2YYM0/
+	5nKE2KFp7tcnu/aanjtdqtjKX9dvM/AjtrvC7c7WvBFjpH3eQnTdh9ZALycQd13iTVK0hvDUzjI
+	4WIRiqXqT3m3sbDriL6sPpn0h/zUxxzlmDaJKbxBf96A6JRNO/XqYEpHplhpPxOyldUmVp95seT
+	oaZfNDVSDgvl2elGMrJOYh+/1+i8axB4Z7D0Iaqt736QMCDRFRxIDbzwFVW/eRMOK3rujBr7s2g
+	aCCe9op1VKLGfNPKJ2c6OMNvebRRmaZse7i2dmq2dcitAjdlFHihDAEaRYR/LMWeBPQeqL+gOnH
+	5JjOGHtsBLHffJ3HrcStIXqpR5vYg5bIjNw4cb2WFQFR1Rd7r9GzcZQ9UdzGmhpDBEovSgyxVhC
+	9H9D0yknVWzJcGijfrO6DmfnErn5DSrVEvOFnD4U72uJEnVxEcfb2aiP1hZnk4GRoJnUM9NTn+s
+	rkqDrnsvZNV/Yz3SPwEX6km4zDdzvl9jAENoHapegGN3p0rHOWlfz4MYladnTDA2W9XsMunL5Ze
+	mLg+qABRWAFfjdBjMgw6dhtXVf+k8PhMdR50VyoXmYd9JCG6r6OPcBrlwJrpD8aTLpVuy4XSz2N
+	nqHrJIk/F4KnoR8t71U6djXcXKvizBg==
+X-Received: by 2002:a05:600c:4e54:b0:4bc:23ab:9b84 with SMTP id 5b1f17b1804b1-4bd9e0bbae2mr18213825e9.16.1797496783385;
+        Thu, 17 Dec 2026 00:39:43 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:67fa:886d:f506:99b3? ([2a01:e0a:106d:1080:67fa:886d:f506:99b3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7ec72sm246423715e9.2.2026.12.17.00.39.30
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93496beasm73472345e9.5.2026.12.17.00.39.41
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 00:39:31 -0800 (PST)
-Message-ID: <13530f6d-3f91-4ba5-be77-a64ac7d18957@linaro.org>
-Date: Thu, 17 Dec 2026 09:39:29 +0100
+        Thu, 17 Dec 2026 00:39:42 -0800 (PST)
+Message-ID: <4a019e11-3a72-4af7-b94e-9569b87afc90@linaro.org>
+Date: Thu, 17 Dec 2026 09:39:40 +0100
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -96,7 +96,8 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
 Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v2 11/11] drm/panel: remove the get_orientation() callback
+Subject: Re: [PATCH v2 01/11] drm/bridge: anx6345: set the panel orientation
+ on the connector
 To: dmitry.baryshkov@oss.qualcomm.com, Andrzej Hajda
  <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>,
  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
@@ -133,7 +134,7 @@ Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev,
  linux-tegra@vger.kernel.org, Romain TISSERAND <romain.tisserand@gmail.com>
 References: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
- <20261216-drm-panel-orientation-v2-11-10f900a0d5c8@oss.qualcomm.com>
+ <20261216-drm-panel-orientation-v2-1-10f900a0d5c8@oss.qualcomm.com>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -160,73 +161,40 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261216-drm-panel-orientation-v2-11-10f900a0d5c8@oss.qualcomm.com>
+In-Reply-To: <20261216-drm-panel-orientation-v2-1-10f900a0d5c8@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 12/16/26 15:47, Dmitry Baryshkov via B4 Relay wrote:
 > From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 > 
-> All implementations were copies of the code that lives in the panel core
-> now, and none is left.
+> The panel is used directly, without the panel bridge, so nothing sets
+> its orientation on the connector apart from the workaround in the
+> get_modes() of some panel drivers, which runs too late.
 > 
 > Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 > ---
->   drivers/gpu/drm/drm_connector.c | 9 +++------
->   include/drm/drm_panel.h         | 9 ---------
->   2 files changed, 3 insertions(+), 15 deletions(-)
+>   drivers/gpu/drm/bridge/analogix/analogix-anx6345.c | 7 +++++++
+>   1 file changed, 7 insertions(+)
 > 
-> diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
-> index 91a0d4ad409f..39655dc4a4ba 100644
-> --- a/drivers/gpu/drm/drm_connector.c
-> +++ b/drivers/gpu/drm/drm_connector.c
-> @@ -3387,13 +3387,12 @@ EXPORT_SYMBOL(drm_connector_set_panel_orientation_with_quirk);
+> diff --git a/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c b/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c
+> index 0cff9ff0265a..9baa1c446f59 100644
+> --- a/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c
+> +++ b/drivers/gpu/drm/bridge/analogix/analogix-anx6345.c
+> @@ -525,6 +525,13 @@ static int anx6345_bridge_attach(struct drm_bridge *bridge,
 >   
->   /**
->    * drm_connector_set_orientation_from_panel -
-> - *	set the connector's panel_orientation from panel's callback.
-> + *	set the connector's panel_orientation from the panel.
->    * @connector: connector for which to init the panel-orientation property.
->    * @panel: panel that can provide orientation information.
->    *
->    * Drm drivers should call this function before drm_dev_register().
-> - * Orientation is obtained from panel's .get_orientation() callback, falling
-> - * back to &drm_panel.orientation if the panel doesn't implement it.
-> + * Orientation is obtained from &drm_panel.orientation.
->    *
->    * Returns:
->    * Zero on success, negative errno on failure.
-> @@ -3404,9 +3403,7 @@ int drm_connector_set_orientation_from_panel(
->   {
->   	enum drm_panel_orientation orientation;
+>   	anx6345->connector.polled = DRM_CONNECTOR_POLL_HPD;
 >   
-> -	if (panel && panel->funcs && panel->funcs->get_orientation)
-> -		orientation = panel->funcs->get_orientation(panel);
-> -	else if (panel)
-> +	if (panel)
->   		orientation = panel->orientation;
->   	else
->   		orientation = DRM_MODE_PANEL_ORIENTATION_UNKNOWN;
-> diff --git a/include/drm/drm_panel.h b/include/drm/drm_panel.h
-> index 23170f806ded..0e208a68d056 100644
-> --- a/include/drm/drm_panel.h
-> +++ b/include/drm/drm_panel.h
-> @@ -121,15 +121,6 @@ struct drm_panel_funcs {
->   	int (*get_modes)(struct drm_panel *panel,
->   			 struct drm_connector *connector);
->   
-> -	/**
-> -	 * @get_orientation:
-> -	 *
-> -	 * Return the panel orientation set by device tree or EDID.
-> -	 *
-> -	 * This function is optional.
-> -	 */
-> -	enum drm_panel_orientation (*get_orientation)(struct drm_panel *panel);
-> -
->   	/**
->   	 * @debugfs_init:
->   	 *
+> +	err = drm_connector_set_orientation_from_panel(&anx6345->connector,
+> +						       anx6345->panel);
+> +	if (err) {
+> +		DRM_ERROR("Failed to set panel orientation: %d\n", err);
+> +		goto connector_cleanup;
+> +	}
+> +
+>   	err = drm_connector_attach_encoder(&anx6345->connector,
+>   					   encoder);
+>   	if (err) {
 > 
 
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
