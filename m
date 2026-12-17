@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797496830;
-	b=rvstMSlVt4N7m7MT7za37ZEwH3oGjxVzr/jZXkAl7uLxN3tAls3nYdhPxA4terus7ZWH
-	 BODpbpIICPEJYs+uG+XUCNM8QghLBZel38xdy36Z9UoGwZbDaDMmlwjDlAi2/0lw1BmXr
-	 xiai7FqEcnyQrB+bmelo/FCruqYGQad8bQU+SJT6URvzmmrH+Lu8DlnkCMRsIFkhItTxL
-	 F62flq11uAG/TWM6YIRyFYs6qJOn8VFXO6m8zV3juS2NnAjgKp6lKr2qyst7VUcadROaS
-	 s7mYKizSi5hrFcAgIUP6YIMycM9wMfXXHWRNMcngzMCVep2pF81jw2iIv6SGAYl42qg==
+	t=1797496835;
+	b=bBtQtZ+GY/Prc6ntZzu1tRYxy1UziVfiCQEO2BCXL+JsNWPtRB0mjTVc4RGjPlkC51Fa
+	 FAaeL+dOE/UurOX9rzyEGhwT3S3trfp6Gxv8cIgjD5+kV6AL9cdKMZuHsLRIsCwpow58h
+	 /fYKv8hxwS+zyZlF/Ozma/lRLM3xAYIk0Z+vN1EJhRz9bFGvZq9l+Cfto6aOCPbspi5ze
+	 AbpXqLyhgahtOvIUoBnr5Yc8ehEOdUo5OzhR1mFw1zzNJhbJyPhg1EIUpHaz7fYn+/GSu
+	 ib3MpHpk23gD9cSM8dRUmb/j2OtNiugHE/cYxeX3ldwJdpj8KT+p4hJZ3euB0pOoKeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496830;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496835;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uZLB88nlSmAuK9n4lAP2c+CPWQhHnh4A1ql/w0yJIO0=;
-	b=3T2HxG44sO/dOOP0ATwX11jsPY9ZoPGj9/CTCRifSKISl/gRMPFo/PradAZ7k/lRzyH0
-	 7GodoOzXVCAM2XZx04ca+9MzdWfDFwTPzGdp2PM9R5c9ApIFPGz9NL58mGgxsWeTmYVMJ
-	 9UyU9H69KsLwBCw9caRtyYuJaN4DiTgd07ejECwHfirmBjFH7OMcLRfyt04Dx5RHN5Jd0
-	 jbidEd2eFTkwhTUFYO9Ebvkr2Is3iGaAnYlsb6rIXePVC8E+lC0T5pPs9uo81Cn0x3H6o
-	 57isR+PgL9yrJ84e7RywkYRWQ3yF40LfFdvUmPyZUCnqw3DjKTzoiC846vnRIqVAGKw==
+	bh=Lx1v1hl0kDdo6i8Zgxh58x1t/OGa9GH7avaueM6anjM=;
+	b=SpH4VAKPARibQLDMiu1RGDm4cl7WYnxyIHSUgC99OKez+4XagY3jsU9ilUwDmAjbhA9O
+	 xR3DUpUL3NybqLVPwmzJXvmx9cBg5i6VxR/GjpmJSWdu3e01iOOaHx9JkwDhEZv/Zzu27
+	 nrmuL2GA+Ky0pwG/xcJ2wpVe25LzXPaH4mP3yK1Rsla9rlyw+q2dv1JvNIR3IbjEm86nN
+	 5F9CjOpMPKXNhFMU/a5Ac9KogO3j/J4aLiyrwwm8OeTQglAle1sAHno2Gf1kegKVUj+bw
+	 4aAC+QdaPmqTBcHCa0YJARqjt9I3LU11HsOcllGzNNKiiPZnc5i677NQ7672l+RCcog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ttQGfxbZ;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j590PNeF;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1384C606A697
-	for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 08:40:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1384C606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22F17606A6BD
+	for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 08:40:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22F17606A6BD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ttQGfxbZ
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so5137375e9.1
-        for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 00:40:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j590PNeF
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc1bb3e785so2156975e9.1
+        for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 00:40:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797496828; x=1798101628; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797496830; x=1798101630; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uZLB88nlSmAuK9n4lAP2c+CPWQhHnh4A1ql/w0yJIO0=;
-        b=ttQGfxbZ8ASihGtznixrMrOpmsLlxx0o5TPrgbUvOEPVW7Avngt33vABtSv42JAZ3+
-         PRW+L9YPbwuDFyw4ChTeDjVLyZM0tVLeCm9qZc1KtZuS52sJ8YmvpRfN8LVQ9bQD5Jov
-         BKxswC/Yur0jkI43sqg39dKA3YmRRXkovrN5KIHcrG56Dkh1UeHtdJwl8u5krVgivgL7
-         QDMSYUbRA6Ob7KOoQdq3FfZwlOojDIE+sZ0L4X3AGkYh1jhqwhYFze/lkzQV5hZ56hsU
-         MtDBr2o1F7PD6Vz4FDPB7JqbtZXiHuuG86AM4Mdc+m62vCdXuO9s2mDr968MHElWrUh/
-         5pmg==
+        bh=Lx1v1hl0kDdo6i8Zgxh58x1t/OGa9GH7avaueM6anjM=;
+        b=j590PNeFeeCbG5Fr633Rf0lbEj83PYox6PgsnTelCjswIUvjaq2p/PGQv459M3q4px
+         jah8hxG0OCFq4RnHhMNl2SnS7otqf6wZz60kkDt8I0PbyZAXpFTFJOjOihQbJhBP4ved
+         UiVnAn0jhcmOhLZMFUfphmrXKnSm2W2lKqCEKXGvuFMxgpXny3408xPT4CCF561juDS7
+         /CQMabVhlMfi9O1ZcUr83qhE/elASs49l9Rr0iForhP5aQn8UNzs0VDJJr7LIZnFN/ad
+         bq6JF2bD5P5LiGDVDeJhcNrxBAyZjlKZT6I+3cMrixOJhFIVs064KXKO6VFd7OfXwxTm
+         epZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797496828; x=1798101628;
+        d=1e100.net; s=20260707; t=1797496830; x=1798101630;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uZLB88nlSmAuK9n4lAP2c+CPWQhHnh4A1ql/w0yJIO0=;
-        b=aTSRsGntwGKLg06WbJs2BGo1ZzFVB+ZNPc+9HWN3vOk+nMXa2dW9oi4VecAYsZeH0T
-         gqIr1HlH/2esIZR3t8jEz+gg9IRLWW7Pqr2+LPaS4AV9/++5YUs/80EeCvCZJWBXLJtk
-         V6S1fDl+XdeweWfwOq3LHHpxA788B7Do+fHl6bb9KM6oraisABDYffvhLbWUhGUWgi7x
-         1dtPzc1ym00F+ThALcRQigzSEPjmkA6sQKrQFkYscXEG//9oS7uCB6hv1MQa8bIrJb67
-         0NCyTTOxSwdjf/caStbB5x2BCLQ5G2JCuiEVvASy9dwcmhNUO01vp5itPkBxnXXFYmEu
-         0oWw==
-X-Forwarded-Encrypted: i=1; AL+hErFs3hDRynZmhdLFXpyrzsUDbAh4hJIwE4WRThwQLmQRYywfMWl4FHK05ZnVDPsFVSclT2cOqi9ckbEgvA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHWjBJBRKng3USfuE6WrMi4ZeJLWEsIvnaOHgy5E/UHaRmkwyq+
-	Y0lZzZAspREn4pM3DzafZHnnOt1MYQI7UtGSl7tkTh+KeDSRfYtCZUyU
-X-Gm-Gg: AZFdTZckEUXpwqrAdGyZS8pA9JY+SM/ed9JqhvMtqCHZbs/hJVAdR6avYtsSEy+bfxG
-	Z5D9FkfX9WJUfRb2wxRamJnh5F/DWUsKNOB65MYFYlN4FimqUJw8DG1dL1b48ORHfIfmTqOKjFu
-	NWzpdrmkqAXxHiMELEotdpPfD72Ott/2rUiDlAPRx3HB3cqP4DDOR83k7AOlp3HPVrDY98GfL9/
-	7qUO9gNTvmzPCq7zARxxfXqZlNTwmE/vR2AqKzv3tvmz+U+98PPuJJWQvd5UAztQAO/sqbUAWOe
-	bUED+Akn/UuXbIsEDCKyVNWeuB7XdZ2efbF46fl44PRV785yLf3LpgKjLnnxzqCkwS+jr2mwZQ6
-	8p6SPAH4vrhXJOgvYtGDDs07c09LJ3thP5d17mbea5MBIruPf2j6/MNhKBfC/pJ5dDv82CSOB6O
-	ZOb4iSpdE/74RVIFVJU6WSFY6z3mTLU/HVw82G3dST4npjvtaWDJrpSEJdAEmbyLK+H20OcKFqj
-	aKY9FAV/qpInM9GbxiUhkGEWhvgKPfl9oQ61Z0MKd6W6PL1EZ7DjsKaOiCgNZ/J0F2C0AjYR7V3
-	/QznaLdGve9877RS9TDEQlaJEXmKv6eyRonvw0lCwf20Mp6sOWa1765P4paZu9Vp6Relpd50DQ=
+        bh=Lx1v1hl0kDdo6i8Zgxh58x1t/OGa9GH7avaueM6anjM=;
+        b=iSn/abguSejtTARLQLNWjyZTKCea9x8nY8vpbrcLjYS9BEjAdsy8btO+Sq9u61hOZp
+         X5OCFdr8Caoheq3Qk29+rO1wpUz323i108So448l64c5euPawUnnY0blS6bVUP5dHpHt
+         ga3Oy6bfbIK8lv6DafpaxxaxLGIzoNVVpR90YoRgkvtc6bT/699io2aAag4dgTXAH38D
+         jeWyBMA7tfyU7cPDdWnaa5rHEb4vHtH9gf7XLvTsN742y/Y8ZQzbCErWEGvWdqkDGIaX
+         OjSJ6dxvbwqmKuUBGfO+4yF1ByYvB7+ZuDsiIgnshAvwaq8YumCYr62BNWXDHm45wk90
+         zogg==
+X-Forwarded-Encrypted: i=1; AL+hErFJTgZgjMs4CIlrRgaN7Kgp8C8GaxKscsnpTorH+OkUHxUyJDXjDJB0UvZiYJujwtKFb09QSGV8Zq8vFg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uE6omkKm1HtMnY0c/IZfSiRbTJldpt9Xgt1D7mddTmOwBT1jCep
+	hOQ2uwjSt5CSu9h3+rch/k9wKbv734Qvtpvf/cgFQ3HYPYumJwDJXyJE
+X-Gm-Gg: AZFdTZfWa4i5+JUe/d2eSD+be1V6svlROW16DHTE+5xkLJi9OJF5vG1aoKMSKr56Ab5
+	oTx7fo+Ak4iGTuayGXncvPFDdcKqAxcu3KDMkSYC6wZopOoht9OysWFKENT0exs0Qbmv/2uQqP+
+	7k7SdCaez+tBoJT1knsrbpHC5Rd0P2Aa8xLxEab23xdi2dwOuBWCJWYOhdfO4bvO5SZwZv5oltU
+	pbxU0z6Z9861XLFxMz6FN/euQcmokRAXgxmerYjeYpld3mYfROWK6F5IYFwNMGu6+R4qNZ/z/Q2
+	08qQiZCwkT7p0R0UqWv2pO43ZgWsBpqJXX/XiDfAc/TMZKQiR6sBYw4iFcrkweGA2f8ayh6X8LF
+	sGStHutj8Y0GIJYSkpMiCGY7zjg1lhNiUZ6bSgcfles5tZdCt0lxRfXt0Z53N5IRQXYi3Qp/yS0
+	ez5FfvZ+eRPxAOI9BMMBEz/aqrY5r0lKCKoGkT+xbtqAohn2/QSJTu0jjGdnsmWS0D8FgptD5+S
+	JdYjgcPLnqfadJpWSSi21H5JevtoQhn8hSQcqyLpY8LpofyUpgVxIsugbFRK91EpcMXRgYmjoI4
+	Q4dRucbQxdwVjw7npd70RmtJc5ZLjVXcNqsqzIfEk+V2g7OBXgPurXDkn4orx90bxl917QJabw=
 	=
-X-Received: by 2002:a05:600c:628c:b0:4bd:88e5:58aa with SMTP id 5b1f17b1804b1-4bd9e0badd5mr20249415e9.15.1797496828245;
-        Thu, 17 Dec 2026 00:40:28 -0800 (PST)
+X-Received: by 2002:a05:600c:4f0f:b0:4bd:92fa:2589 with SMTP id 5b1f17b1804b1-4bd9df4daa8mr20584175e9.3.1797496830221;
+        Thu, 17 Dec 2026 00:40:30 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm189737125e9.0.2026.12.17.00.40.26
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm189737125e9.0.2026.12.17.00.40.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 00:40:27 -0800 (PST)
+        Thu, 17 Dec 2026 00:40:29 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jiri Slaby <jirislaby@kernel.org>,
@@ -101,9 +101,9 @@ Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	linux-riscv@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH 1/3] dt-bindings: serial: snps-dw-apb-uart: add Allwinner D1
-Date: Thu, 17 Dec 2026 09:40:21 +0100
-Message-ID: <20261217084023.1714215-2-angelo.compagnucci@gmail.com>
+Subject: [PATCH 2/3] serial: 8250_dw: add Allwinner D1 CPR value
+Date: Thu, 17 Dec 2026 09:40:22 +0100
+Message-ID: <20261217084023.1714215-3-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217084023.1714215-1-angelo.compagnucci@gmail.com>
 References: <20261217084023.1714215-1-angelo.compagnucci@gmail.com>
@@ -118,30 +118,79 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The UARTs of the Allwinner D1, D1s, T113 and R528 are DesignWare APB
-UARTs that do not implement the CPR register: it reads 0. The driver
-can't find the FIFO size and the features of these UARTs.
+The UARTs of the Allwinner D1, D1s, T113 and R528 do not implement the
+CPR register: it reads 0. The port type is then not fixed, so
+autoconfig() runs and detects a 16550A with a 16 byte FIFO.
 
-Add a compatible for them, so the driver can use fixed values. Keep
-"snps,dw-apb-uart" as the fallback.
+Give a fixed CPR value for these UARTs. From the T113-S3 manual and
+from register reads on a T113-S3:
 
+- UART0 has a 64 byte FIFO, UART1 to UART5 have 256 bytes. One value
+  covers all of them, so use 64.
+- The AFCE and SIRE bits of MCR and the PTIME bit of IER are writable.
+- USR, TFL and RFL are there.
+- There are no shadow registers.
+
+The FIFO sizes were read from TFL, with the TX FIFO filled in loopback
+mode at a low baud rate, on all UARTs but UART3.
+
+Only UART1, UART2 and UART3 have RTS/CTS pins and auto flow control.
+The other UARTs have no flow control pins, so the AFCE bit is unused
+there.
+
+The port is now a 16550A with a 64 byte FIFO, auto flow control and
+IrDA SIR, and autoconfig() no longer runs for it at boot. So the port
+also keeps UART_CAP_NOTEMT, which autoconfig() used to clear: RS485
+with a GPIO DE line now drops DE at the end of a frame. The generic
+fix for that is in [1].
+
+With the FIFO size known at probe, the driver also sets up DMA for
+these UARTs, as their nodes have the dmas property. The burst is 16.
+The console still doesn't use DMA.
+
+Measured and tested on a T113-S3 board only.
+
+Link: https://lore.kernel.org/r/20261216200927.3603489-1-angelo.compagnucci@gmail.com [1]
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
- Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/tty/serial/8250/8250_dw.c | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-index f380cb0237a96..417f55bc0ecab 100644
---- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-+++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-@@ -59,6 +59,7 @@ properties:
-           - const: renesas,rzn1-uart
-       - items:
-           - enum:
-+              - allwinner,sun20i-d1-uart
-               - ambarella,cv75-uart
-               - anlogic,dr1v90-uart
-               - brcm,bcm11351-dw-apb-uart
+diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
+index 38130521534fb..5795ff0cfaf9b 100644
+--- a/drivers/tty/serial/8250/8250_dw.c
++++ b/drivers/tty/serial/8250/8250_dw.c
+@@ -894,6 +894,22 @@ static const struct dw8250_platform_data dw8250_octeon_3860_data = {
+ 	.quirks = DW_UART_QUIRK_OCTEON,
+ };
+ 
++/*
++ * CPR is not implemented. UART0 has a 64 byte FIFO, the other UARTs
++ * 256 bytes: use 64 for all of them.
++ */
++static const struct dw8250_platform_data dw8250_allwinner_d1_data = {
++	.usr_reg = DW_UART_USR,
++	.cpr_value = FIELD_PREP_CONST(DW_UART_CPR_ABP_DATA_WIDTH, 2) |
++		     DW_UART_CPR_AFCE_MODE |
++		     DW_UART_CPR_THRE_MODE |
++		     DW_UART_CPR_SIR_MODE |
++		     DW_UART_CPR_ADDITIONAL_FEATURES |
++		     DW_UART_CPR_FIFO_STAT |
++		     DW_UART_CPR_FIFO_MODE_FROM_SIZE(64),
++	.quirks = DW_UART_QUIRK_CPR_VALUE,
++};
++
+ static const struct dw8250_platform_data dw8250_armada_38x_data = {
+ 	.usr_reg = DW_UART_USR,
+ 	.quirks = DW_UART_QUIRK_ARMADA_38X,
+@@ -951,6 +967,7 @@ static const struct dw8250_platform_data dw8250_tda54 = {
+ 
+ static const struct of_device_id dw8250_of_match[] = {
+ 	{ .compatible = "snps,dw-apb-uart", .data = &dw8250_dw_apb },
++	{ .compatible = "allwinner,sun20i-d1-uart", .data = &dw8250_allwinner_d1_data },
+ 	{ .compatible = "ambarella,cv75-uart", .data = &dw8250_ambarella_cv75_data },
+ 	{ .compatible = "cavium,octeon-3860-uart", .data = &dw8250_octeon_3860_data },
+ 	{ .compatible = "marvell,armada-38x-uart", .data = &dw8250_armada_38x_data },
 -- 
 2.53.0
 
