@@ -1,112 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499508;
-	b=cXN9aiObTBAMXFNQSJjlVTGQZMyVXswYdpCHSd9ZD1AqeQCzamUa1lbSxpJ07Iku9c6j
-	 XIYVpmRI3iMRptFOaA9vHMjnMtSq15niYuCsYd7k5C3ixyrYdQUpCCFxQHs2dAH1XvBke
-	 24X3QM0eDaXZxwCjA5GerlMpCP0v32vqnlz5PFBxthzvikJxg7DHyfeYrW8sLB9EdII0w
-	 d22dCf9XmqrhVzlfIvFMlH7EVGSGlFBLC+iqh5GNlHbRt/44OoSXQ11q+uwaPPlS7qJ4r
-	 O1T9AB4LU9fP9+4izxkC56gzzdcQXuxbfdrkWWkNT2UZp28vByVOUBq+ICewjFg1jaA==
+	t=1797500722;
+	b=DMSEYpUgRcCyT4ALt4BpFnCQrxfIsSirWG/FusUnR7n2UgQl+pbSGEPOtSX1FEqIFuVu
+	 afYEtyPmiA+A3GfVHcUZZTE1WKB0MHg2LhHYZc7rcRE7yBCyb2FijmpHOi8mD/xlkgAvP
+	 7V8/dNlXv2R+T8Ha+NECxhUTSMN7uSHUGBl7ANNZrMyfh463JGZeUgSGmlHTfQPAPEF/W
+	 jd3QGGb2rgPB4s+9DNkSVeAXyFLz2mqpc3/7uB9a4yN4xgU0wu3S5lfM8YjszWq7aDivW
+	 UwOeKgLUKeqwauie7JH5oiGWolbyxFDDFMYaNQLB7wVi3vDa8f+RcZZ9Ux3ddTaPeoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797500722;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=mVCURronl2sNyeC3Wsi88efnOc42JiH3+z7L5HxkVa0=;
-	b=SBDDpJAdRdpdyrldqtJbaHOAUr9ZeGfZ9dacu/WPnXS3eUf36g8bstHTTUFGEdlPe8rt
-	 thcQZ8MKM29Yt1L8OR37esuP0TLD5y5EHWWGvuT7H3Ej7wuQLnt76+nDGtAC4wpCPTcJ1
-	 /9/47+kWteKZ2LoZrpXXgyQ+N6/SihgJszG/VyZeeajxLZaz8aF2WlgKJrsdXwcESr3oe
-	 qvnFb1U3xmxbBPZNg29k2owdmQXeqH/HQkVzDuG2tSRewsM/VDYmiPasXcHm3aHIuVxXl
-	 eKETx7kMgoALP2wUcQw5WpyVUZNGEvdZAtGeGi4yh5HLFf39rJpybV8fyoRZxWb71pw==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=diCSJLjckNQr7kuJJiBZf8Y+OBlv5Eu1GSxOejORq0U=;
+	b=aw2fPyLeIS2FbktJ/tPj+fhNO4xBAUjhLiIA3KNYuINXk3jp/WNk2Tru2Yj+LRccJA9s
+	 xOReq77Tj1C/5JjclWnNAHeOLMOVBtEWMrPJGx2KqZlo/Lbxjp2KfzDi/S89RyMf1+80A
+	 4awXyiLQRpMXaI3a8APU6Py26bm90D+4ZX8Z5GuWoVJJWZh2h1zJLzLL9My4pQVQ08tFM
+	 GiqQpg0a84RJnZcZxs2YPVxpSnSZ25jPYIGy3y+XtQLeVxNri+lqRISEpgYlx2yDQiIBI
+	 PvDdxbSZJDhWibWG7Womkoonw8Cwzk9WrtzrRr1uUFCcoPnygsf3MNdQ7u493W7K9Tg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ehwQIs39;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ucIX/h3D";
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9AB2606A6A9
-	for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 09:25:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9AB2606A6A9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E66606A32F
+	for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 09:45:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 37E66606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ehwQIs39
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so3246305e9.0
-        for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 01:25:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ucIX/h3D
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so347802a91.1
+        for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 01:45:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797499506; x=1798104306; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mVCURronl2sNyeC3Wsi88efnOc42JiH3+z7L5HxkVa0=;
-        b=ehwQIs39i6OIKSFJ7J3KXWqYoJaojEGd0+yL2wfb9BmHfBYAkqqfW1TIjD9GBGiJ6f
-         qXTKdV5HTcnvOUeGMFlmg7UPYUED+Grt5kRhHx2ExbJgkhLKe2ADtYFRYMyi6coHnBNr
-         2vQcQPtKMMct7YU2RNRta9E9BK6S5/ffDEwsP7MHyKYGnipeeZ8QWrFl5nQFEXNMb3AS
-         aMs/MRZ6xnRFMULRiHPG+dGu6yPhuvkeuxTSo39k1KKaQYvI/a5PONaQ+ADmhqYOLe36
-         fswnIrSIyhm7gqgzvgGX8wbygf9NlhG6Jbyq80xJerh4mhM+363zy8o4yjxHU9KTkgRo
-         sM1g==
+        d=gmail.com; s=20260707; t=1797500721; x=1798105521; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=diCSJLjckNQr7kuJJiBZf8Y+OBlv5Eu1GSxOejORq0U=;
+        b=ucIX/h3D2lHOS4ab5n13mF23iY8rJ3O7TaYlAhew0bPbZROPWeWe0sltsfVPrQ3LRC
+         qHUhjH4FyVB+kUgFmO5ikYHdkAC3U8OsTS6u2bDmgMd35f4UuNPTuaD6g3wlLDC8Li0l
+         t0Ex2VvDbtIfDJQ3DQAFnlU5IYV318q7/rwGEvN0VP4ukEiVMK5eCK7/dKQ7Zx/uip2k
+         zMyn9xPoqr8q12/tRK012mAN6P8/r2P+/h/el9cCnCZyqAh7eOGi/aJrW4ZfxD/fO1mS
+         CIatLkxWg7qK0WBo2p5YcauLmSRHhk1lBF81ETlDrjATIKOjzutG9UDOEfZitAIPAFDU
+         B+KA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797499506; x=1798104306;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=mVCURronl2sNyeC3Wsi88efnOc42JiH3+z7L5HxkVa0=;
-        b=0MvM7LP/xzjzMDu5P3w9LNBdCyA6GRaIOyObPLj5B+1f8bJk6c5J1XW2MEkBhn+gZK
-         uFQdcuNyAO4s6Ri0YUuDzJAgCw168qbwPo1joKEqopteEgvGSjANbJ/RiAJ39zc58Xxp
-         G4ncbFJf70xgRhuWbp9ggp5vuBTQlLQo+4bve4u8326mZyzIm34Q1FJsDtRN2xqlQkuQ
-         xI8+Foa4thUeNg5RgRvvB7L94/2Hk0bb3wCz9RIrEOcHuet92Ik8RZVtM3fmOj2k9Tzi
-         S+JqdjBJgA5x29abmx67nMLmjPOPE3fI67hj9ICz0sSbjh009NFNwBkPD11ncHcAHA3B
-         xUZQ==
-X-Forwarded-Encrypted: i=1; AL+hErEQYY/AardUawmiWdylKFE8cJMk/Bw7v/EPIKfjBRgxupVrn3rIN6dv0COLUsiIdKMtRZMLUbY1MJgYWg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHcn22XvlBpx6gpY3t3j+hCmljv9mOdIAobVBobt7g8hgAeVKt0
-	YcQMGboFm1j5Z12LBLSep6LYMgWzrWjgODQsA3eqXfTq8+N6psuXyqk+
-X-Gm-Gg: AZFdTZet97NloDTcjY7enwDyxMx/aSU+1NaHhz0k5MEftWqx26PxZEl3jDqcnOY7qcI
-	ONQ7s2huO4kJ7S81KcBqLzeCuSrYyOzLvp0zQTtlxWfMPqb3PB2F/xV6Q/bNpyoYyublbgG8zQe
-	XT0nqQeBc8Cf1ahXtQ1IH7Yg4HAR1kB0S4zGf3D642zmLrxWzo2fHC48pOIUmZy0nktTZB38Zpq
-	zV7Gt6rjhylW2ddhKR5Gci3l9oSo/VabLl8VlKOzRgCBSV1NMhawGCpQinNksQntpTmHTv/Uvqo
-	k9hD7D5MlkX8eSg9/jOuBxrbgD7u7GfIS00QhTCVgwkbHVMsdazZnSFAktRmh3W/NfK+W7USOir
-	0iRDthJCqUJRs+9lG8N1K78jNHx3mNwOYfOE44orORHMSDjFDU34lE7w7u9bDRXOK/Ub6U7KiGq
-	u99LrbN6DxhH60YaIlXxjpk81GKgJRw+FR1DOO4aoVdtqne2/fRyYd/j6hPkcMzg7OJX0sFNt2V
-	WCr3UX645A4B8RcLXv6Zw1DGXD2PrPknAXq7Js7U9szp//smlU+WpaKhoXyjRrMX7GpXPZ3vCCG
-	B+W5ah2fngr6ctR3LwdpdbFbknODD+3OSysEpapDIHtomTukAtvBX7ZPqd3eaGZ7L9i6HR77
-X-Received: by 2002:a05:600c:6749:b0:4bc:33bf:4a0 with SMTP id 5b1f17b1804b1-4bd9df4e1dcmr21719595e9.2.1797499506041;
-        Thu, 17 Dec 2026 01:25:06 -0800 (PST)
-Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93488252sm100320425e9.3.2026.12.17.01.25.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:25:05 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Chen-Yu Tsai <wens@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	linux-serial@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: Re: [PATCH 3/3] riscv: dts: allwinner: d1s-t113: Add UART compatible
-Date: Thu, 17 Dec 2026 10:25:03 +0100
-Message-ID: <20261217092503.2199825-1-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CADvTj4ruU88c=v1ZCOmvLgGH1k0SVGFVddnoZRY+mZYqUpncXA@mail.gmail.com>
-References: <20261217084023.1714215-1-angelo.compagnucci@gmail.com> <20261217084023.1714215-4-angelo.compagnucci@gmail.com> <CADvTj4ruU88c=v1ZCOmvLgGH1k0SVGFVddnoZRY+mZYqUpncXA@mail.gmail.com>
+        d=1e100.net; s=20260707; t=1797500721; x=1798105521;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=diCSJLjckNQr7kuJJiBZf8Y+OBlv5Eu1GSxOejORq0U=;
+        b=KKGeYn/PXN/3EFiwVLnroNkqOn5t6eJqy8GZoIus3BMclmGrpsR89/dQV2o3LaBUcC
+         YNtsWRVykRVmwpzcyVtlbFU5s1v72gQIYOM6dPeWAlFj7llpIOnNtSs8d5I0PNJNZul8
+         K9rvBpcLfFjG2s3ydYOC0v7mPesugo6V44qw0ibNobQFzG6WwOq8bB1r5vtnt7cRUEN3
+         23Tzq7dhDd3qicvmedataHumDU/tWyaejPEMyT+bZCbq+4mrNf6ej5/tFvh5IGRSjpyv
+         wwCKpxk3cvkntvx2qoCuomJ8BaOCy+uGKEqx90xuZ4vrQcl9U8avDNFs8Y0Ht1Wv0dWt
+         YQaw==
+X-Forwarded-Encrypted: i=1; AL+hErFnX3DBnaNDuLviJadd7Ym/KSBzvtjrr/T1miTNCPkco5acdRpGLYjpkR/U+6b9F1JM3Pmn1Zhv4EB3XA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uG/Fscruj8jbziyxXRD05EtIcMsTyEcBbrRYzY+CSrNWoxmCQSY
+	sOTaKVqPuvVcBNfxJVufvX6GcJ+agosyCixXwOz7dGHChAqtFzUfmwZ9
+X-Gm-Gg: AZFdTZfilQXkLNdqJfz+1Gqiehn/+2xvXvw4g6dMQnD5qn6kp3QAb6evw6VXA+VgZHt
+	SOnwH3tzlS6eu6AD4hnNDl/mFX7TYsurevh2N1UqYuwvw9N63PeXEFEb+lJwI/t5Kef++XMbHQN
+	+6ED8vHuAjCjxfrqzUUdXrQ3rX9ojEA02/VYfZ+f/NIxqRvAAEEl0ynnnfhmHWn2EV+5Z6BEQtW
+	0rT9aUFbCX1XFW7Tw2EJtfXI6wRdxlrTyNtIwujqCX9N8HUMASqhrS+XikqCJVIj9iRf3N7jTBp
+	9X9/mjsKjSf5zG0tDY/8y2/luWLDSvNE5KQbv5G0XWQnn/DpQmG49BXSfgVxc9nzuY1Vx8+FEH8
+	6r3eFu4B7WwTOyvfwHPcFPNZNNAxgIptS49zTiTIxoP8CTBM+HNPH2lSykMxMzOQGJSrD5+Tj/T
+	AL9j4/6Om8yFXt+fDl85XpBUutW7LXruHbQwS1qOUJdi1Poxs7RnL4SMUeYynqjdeaYw4Ep43z3
+	NAHlj9jGWlfY2O0ldsBDg2CZYiUZqbyJJ8h9LXMG13oJvMgIi0+5kh7PGRICwvXXkESkEAQb02f
+	a4GKhCDrV9yXq6QLD4nRWRfl7JIJjEA0W6SdRTz+HwmcUoa8elKXn9k+/njgu+ku5TPw9Zg6aT5
+	Rdgiz8dsy6yGEysvYbLxHPX29Y/3t7NkPVpECSHrm4GCPDQ==
+X-Received: by 2002:a17:90b:4a87:b0:3b9:5105:634c with SMTP id 98e67ed59e1d1-3b970179edbmr699396a91.28.1797500721371;
+        Thu, 17 Dec 2026 01:45:21 -0800 (PST)
+Received: from ?IPV6:2001:fb1:d9:ff42:b9fb:663b:514f:bfcf? ([2001:fb1:d9:ff42:b9fb:663b:514f:bfcf])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9352ef7e7sm15499506a91.13.2026.12.17.01.45.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 01:45:20 -0800 (PST)
+Message-ID: <f625f0f1-2d3c-4340-b4e4-4ca9dbefe860@gmail.com>
+Date: Thu, 17 Dec 2026 16:45:15 +0700
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -116,19 +93,111 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] crypto: sun8i-ce - add hmac(sha1) and hmac(sha256)
+ support on H6/H616
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Corentin Labbe <clabbe.montjoie@gmail.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>, linux-crypto@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261216-hmac-v1-0-c8228105579b@gmail.com>
+ <20261216195526.GD2008@quark>
+ <d0a18e6a-f10a-442b-bf4f-fafd40d7e146@gmail.com>
+ <20261217090627.GA166480@sol>
+Content-Language: en-US
+From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
+In-Reply-To: <20261217090627.GA166480@sol>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 17, 2026 at 10:03 AM James Hilliard
-<james.hilliard1@gmail.com> wrote:
-> This seems like it might overlap with what this series of mine does?:
-> https://lore.kernel.org/all/20261215-submit-h616-uart-fifo-v1-v14-10-5236b215cfdb@gmail.com/T/
+On 17/12/2569 BE 16:06, Eric Biggers wrote:
+> On Thu, Dec 17, 2026 at 03:15:25PM +0700, Woradorn Laodhanadhaworn wrote:
+>> On 17/12/2569 BE 02:55, Eric Biggers wrote:
+>>> On Wed, Dec 16, 2026 at 06:34:24PM +0700, Woradorn Laodhanadhaworn wrote:
+>>>> This series enables hardware-accelerated hmac(sha1) and hmac(sha256) on
+>>>> Allwinner H6/H616 in the sun8i-ce Crypto Engine driver.
+>>>
+>>> Has this been tested with any specific kernel feature, with benchmark
+>>> results showing that it actually improves performance over the existing
+>>> optimized CPU-based code?  In almost every case this style of offload
+>>> driver has actually turned out to be slower, sometimes by a lot.
+>>>
+>>> Also note that SHA-1 is very outdated and rarely used anymore.
+>>>
+>>> - Eric
+>>
+>> Thank you for the review and feedback.
+>>
+>> I ran tcrypt (mode=400, klen=20/64/80) on H618 to compare 
+>> hmac-sha1-sun8i-ce against hmac-sha1-lib and 
+>> hmac-sha256-sun8i-ce against hmac-sha256-lib,
+>> and as you expected, the hardware offload driver is slower across all
+>> tested sizes.
+>>
+>> I also ran tcrypt (mode=400) to compare hashes offload driver that already 
+>> exist on sun8i-ce against CPU-based lib, sha*-sun8i-ce against sha*-lib, 
+>> and as expected, the offload driver can't outperform CPU-based.
+>>
+>> Given that, I'm curious about the longer term direction. Are we actively
+>> trying to phase out this style of offload driver when it can't outperform
+>> CPU-based code, and how should contributors think about existing hardware
+>> crypto engine like sun8i-ce going forward?
+> 
+> Most of them are actively harmful if used (slow, buggy, etc.) and should
+> just be deleted.  A lot of in-kernel code already opt outs of using
+> them.  Some of them are never used anyway, even if enabled, due to their
+> low cra_priority values, incompatible flags, or other reasons.
+> 
+> It's always been a bit of a mystery why so many drivers/crypto/ patches
+> get sent (and then accepted) without a technical justification showing a
+> benefit to an in-kernel user.
+> 
+> Perhaps you could elaborate on what led you to send these patches,
+> including with a false claim that the new algorithms are "accelerated",
+> despite them actually being slower than the pre-existing library code?
+> Was it just the lack of benchmarking, or some other reason?
+> 
 
-Yes, it does. Patch 2 gives the D1 a fixed configuration, like your
-H616 patch, but without the RX trigger work.
+Thank you for the reply and for pointing back to submitting-patches.rst.
 
-The D1/T113 UARTs also have the FCC register at 0xf0. On a T113-S3 it
-reads 64 on UART0 and 256 on UART1 to UART5, so the D1 could use your
-A523 setup as it is, with only a new compatible.
+My intent was that I saw HMAC-SHA1 and HMAC-SHA256 support in the hardware
+user manual, noticed it wasn't implemented in sun8i-ce yet, and wanted to
+fill that gap. I didn't benchmark against CPU *-lib upfront. I just 
+assumed hardware support would be worth enabling, so I shouldn't have 
+called it accelerated.
 
-Would you like to add the D1 to your series, or should I send it on top
-of your series?
+Best regards,
+Woradorn
+
+
+> It's probably time to add something to Documentation/ to steer people in
+> the right direction regarding drivers/crypto/.
+> 
+> It should not even be necessary though.  I mean, "Describe your changes"
+> in submitting-patches.rst already covers it:
+> 
+>     "... there must be an underlying problem that motivated you to do
+>     this work.  Convince the reviewer that there is a problem worth
+>     fixing and that it makes sense for them to read past the first
+>     paragraph."
+> 
+>     "Describe user-visible impact."
+> 
+>     "Quantify optimizations and trade-offs.  If you claim improvements
+>     in performance, memory consumption, stack footprint, or binary size,
+>     include numbers that back them up.  But also describe non-obvious
+>     costs."
+> 
+>     "When you submit or resubmit a patch or patch series, include the
+>     complete patch description and justification for it."
+> 
+> Anything without that should not be accepted in the first place.
+> 
+> But clearly some extra explicit guidance/policy is needed here.
+> 
+> - Eric
+
