@@ -1,87 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797499505;
-	b=VJRvTiGPp5oursdlCRZxMYXbUEI3ZrH/LQsgL51trpExPUV9nTaHyTlX5bCuQzfjkDc1
-	 5lZBPJwuAa8XoZG5YY/ST/t5sJhOFnaj/evMfM1+WcTrIjGiK8Ig1BJLwLL7i6viK1moh
-	 0fxcXD9X5poAAraQ4yYjWg575DN6IhEvfcbJBFvz8Eama1d1nRms/7MUGmCR9tFy+/ijU
-	 4Z8k2DtxMFP/Nj/HkyuDWr5uIStNTmsMArjxeX8ayFAYNT8ZFt4VLmdYb8xFK73OcXbsS
-	 q7AKAvQTakbRZpcWY39ndOytG+/yV3QVU9poGNWpyhIx5YajXsfdTY+qQKQ6vRoLM+Q==
+	t=1797499508;
+	b=cXN9aiObTBAMXFNQSJjlVTGQZMyVXswYdpCHSd9ZD1AqeQCzamUa1lbSxpJ07Iku9c6j
+	 XIYVpmRI3iMRptFOaA9vHMjnMtSq15niYuCsYd7k5C3ixyrYdQUpCCFxQHs2dAH1XvBke
+	 24X3QM0eDaXZxwCjA5GerlMpCP0v32vqnlz5PFBxthzvikJxg7DHyfeYrW8sLB9EdII0w
+	 d22dCf9XmqrhVzlfIvFMlH7EVGSGlFBLC+iqh5GNlHbRt/44OoSXQ11q+uwaPPlS7qJ4r
+	 O1T9AB4LU9fP9+4izxkC56gzzdcQXuxbfdrkWWkNT2UZp28vByVOUBq+ICewjFg1jaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797499505;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797499508;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=9AODR6t8emcVvBXRz3084EtuxN0Y5FH4q2Wnq5gj1UY=;
-	b=rdmM0ehOzN1HGlpQGDXgbfGdSeouedb2hsjodLWEsTtkyprMa0llyT6EplHbji24Hvr3
-	 7Zyvo54LHENQC7qLBEvE+EMGyaKqKBq6Ff9nGSaHUmGEENFHJSmiXAe5zcaKajn+R+Lgm
-	 kY/i1o34Rrf3cTdJs9+5mxCX1Wiq5bxARBw3rc7SXxDP3o4a2Y/m+T6DsMaJqbb9hCul4
-	 fMCh0F/84Kd8LU7Zqfzl+JLpB2YyH6bmrJta1tgP2X3qScW+5vrdfZjejXk+20OO5w1nB
-	 0Dajenm+YJ3iFAl1gO+HR9qVLblxfHAadqGwicvxGPC3r4e1+uGJesPfsleL/PGsWaw==
+	bh=mVCURronl2sNyeC3Wsi88efnOc42JiH3+z7L5HxkVa0=;
+	b=SBDDpJAdRdpdyrldqtJbaHOAUr9ZeGfZ9dacu/WPnXS3eUf36g8bstHTTUFGEdlPe8rt
+	 thcQZ8MKM29Yt1L8OR37esuP0TLD5y5EHWWGvuT7H3Ej7wuQLnt76+nDGtAC4wpCPTcJ1
+	 /9/47+kWteKZ2LoZrpXXgyQ+N6/SihgJszG/VyZeeajxLZaz8aF2WlgKJrsdXwcESr3oe
+	 qvnFb1U3xmxbBPZNg29k2owdmQXeqH/HQkVzDuG2tSRewsM/VDYmiPasXcHm3aHIuVxXl
+	 eKETx7kMgoALP2wUcQw5WpyVUZNGEvdZAtGeGi4yh5HLFf39rJpybV8fyoRZxWb71pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g2FbBjJz;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ehwQIs39;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B371606A31D
-	for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 09:25:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B371606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9AB2606A6A9
+	for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 09:25:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9AB2606A6A9
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g2FbBjJz
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so4598545e9.2
-        for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 01:25:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ehwQIs39
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so3246305e9.0
+        for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 01:25:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797499503; x=1798104303; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797499506; x=1798104306; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=9AODR6t8emcVvBXRz3084EtuxN0Y5FH4q2Wnq5gj1UY=;
-        b=g2FbBjJzv/yi5VGslBQGzW3ENimtasfSItmqlrKqedN7HFe95sh/6LYroGbESanvng
-         yullfOGmOQIrbIoBMvQTTqZBRHDakMgWjkkRmf2CbopVS79crUri5EgcboufCtKP/2HK
-         nODsZq4Tu1JPvY5/DWfLxxVThpI6alOO37Urbld7PZtOpl/LSAw0nQj0duVd62LvNd8L
-         Sdlxe7TxJZ4m/O0kRnHuoL9MbrQlqzk15gEhxR9UMumIXXqV2c9he24zy9bDXUQF0v3C
-         nQRCvSMH7M7sZ2sVu//4eQ+23nfG3ciiCBlOuDFMD0e7IW0X2wOv0to8kkZqyiNBR7ei
-         IT3A==
+        bh=mVCURronl2sNyeC3Wsi88efnOc42JiH3+z7L5HxkVa0=;
+        b=ehwQIs39i6OIKSFJ7J3KXWqYoJaojEGd0+yL2wfb9BmHfBYAkqqfW1TIjD9GBGiJ6f
+         qXTKdV5HTcnvOUeGMFlmg7UPYUED+Grt5kRhHx2ExbJgkhLKe2ADtYFRYMyi6coHnBNr
+         2vQcQPtKMMct7YU2RNRta9E9BK6S5/ffDEwsP7MHyKYGnipeeZ8QWrFl5nQFEXNMb3AS
+         aMs/MRZ6xnRFMULRiHPG+dGu6yPhuvkeuxTSo39k1KKaQYvI/a5PONaQ+ADmhqYOLe36
+         fswnIrSIyhm7gqgzvgGX8wbygf9NlhG6Jbyq80xJerh4mhM+363zy8o4yjxHU9KTkgRo
+         sM1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797499503; x=1798104303;
+        d=1e100.net; s=20260707; t=1797499506; x=1798104306;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9AODR6t8emcVvBXRz3084EtuxN0Y5FH4q2Wnq5gj1UY=;
-        b=qrS/JAXTgfPSG3v4gnfBHb31LBfMOOCtm05jHGQby5LoWFbSMzMIU6mFWIYUamj6a8
-         MPu6tPEGYsFQjFVStx2TVcOrUhf60YjtrCWEPKTQAKA7SyIxnNcKf0hGxUa5iCGc/gjp
-         t5sbSIFye2csBIgkWGdmsPvWTPeu6qZKmyiTf9VEmSUwY6LvqcQmPSpRlBZbN8mafEnZ
-         YwGkjYqay47rYu+YrFMqwNrChxpvKEkhqR5psfwC63za7SMTySc1r5oRgeKH9a95xWx3
-         rul0W20AoiITQlhrY6mtUT1ViIhIjWzCrxxRbp/6GGB0vX1qEEGoYRV+9RzJQJjnTZ/F
-         Mh3A==
-X-Forwarded-Encrypted: i=1; AL+hErHZi8nl1SrkIYjAABNJKJbOivOq/W+mcBCeCnm2hdrDLiiWvum+MhMADbEsO2IHNqsbvEWxDbjIBkln6A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGdGJhLa8uOCE8amLh4suv31wdvzossI/syjlxnaG4zwlN8fBJm
-	rNIAbG+rTO0CR0amn8h5l/YsMSe2PxL8f1mQppQDMflwhvJs37oHJhME
-X-Gm-Gg: AZFdTZfLMtMmVMsxDs+Mqk2GoaF1zkoUzS8oKqF0AgekWr6U9XdB3+eX8gZ4YjDSWSq
-	hG8+lTUaxRsDIixCbUBFoTi6440ozHE8pkGuMYfpzO1JP+uESCS/eqaobNGmiV9EEaLzxiFmcLr
-	r1VzT1YdQ/WqjJBQphPhB0+l+Hzb7SnYL3Qipwoj+lzpBs/nf6vqShLeeUdKZJmViWV9OfUhapR
-	6JdW4BwYt5GE3L/i1iOIpf4+jeFd8Y5X2JBCXQYBSjPc1XgieoMopZd1rYA8QTeCDauoNnydM3o
-	YS4LzYHMvPFvGIu+y9IwI+7J76vfDbyM1Gljt9aA+3xOahTwnJPggtr4yIcXVedaBKieByLFAWv
-	U/OOl+r3Rhx+XaR4iahWrDYHWI9XBxMTFLzjCbR70oYKXFu2GQ7wKnBRU+Kku0n5SPGlDqm1dzT
-	8sDFnxG6Ome66SmDl2TK6G0yGACDngt2/issppIUxzwglLgAUWfcfaOHZjP/6OwvNkXXUlYsbyZ
-	gNV155hDT0OHymok2e7taVDAza9NiEnQz2sf5vSWOH4W3gasWNHFHLJrmDtqemlvHJyjqueVPHm
-	1f9FIeGL/vxIZGMlRVHedtFX5OoKqaPYgloWqKeNMuX1WTHF3qOvnYiU8Qs8iHtlMRYcnuyem9f
-	QufQ=
-X-Received: by 2002:a05:600c:3f0e:b0:4bc:2d6b:66d2 with SMTP id 5b1f17b1804b1-4bd9e0a5c9dmr18608625e9.11.1797499503403;
-        Thu, 17 Dec 2026 01:25:03 -0800 (PST)
+        bh=mVCURronl2sNyeC3Wsi88efnOc42JiH3+z7L5HxkVa0=;
+        b=0MvM7LP/xzjzMDu5P3w9LNBdCyA6GRaIOyObPLj5B+1f8bJk6c5J1XW2MEkBhn+gZK
+         uFQdcuNyAO4s6Ri0YUuDzJAgCw168qbwPo1joKEqopteEgvGSjANbJ/RiAJ39zc58Xxp
+         G4ncbFJf70xgRhuWbp9ggp5vuBTQlLQo+4bve4u8326mZyzIm34Q1FJsDtRN2xqlQkuQ
+         xI8+Foa4thUeNg5RgRvvB7L94/2Hk0bb3wCz9RIrEOcHuet92Ik8RZVtM3fmOj2k9Tzi
+         S+JqdjBJgA5x29abmx67nMLmjPOPE3fI67hj9ICz0sSbjh009NFNwBkPD11ncHcAHA3B
+         xUZQ==
+X-Forwarded-Encrypted: i=1; AL+hErEQYY/AardUawmiWdylKFE8cJMk/Bw7v/EPIKfjBRgxupVrn3rIN6dv0COLUsiIdKMtRZMLUbY1MJgYWg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHcn22XvlBpx6gpY3t3j+hCmljv9mOdIAobVBobt7g8hgAeVKt0
+	YcQMGboFm1j5Z12LBLSep6LYMgWzrWjgODQsA3eqXfTq8+N6psuXyqk+
+X-Gm-Gg: AZFdTZet97NloDTcjY7enwDyxMx/aSU+1NaHhz0k5MEftWqx26PxZEl3jDqcnOY7qcI
+	ONQ7s2huO4kJ7S81KcBqLzeCuSrYyOzLvp0zQTtlxWfMPqb3PB2F/xV6Q/bNpyoYyublbgG8zQe
+	XT0nqQeBc8Cf1ahXtQ1IH7Yg4HAR1kB0S4zGf3D642zmLrxWzo2fHC48pOIUmZy0nktTZB38Zpq
+	zV7Gt6rjhylW2ddhKR5Gci3l9oSo/VabLl8VlKOzRgCBSV1NMhawGCpQinNksQntpTmHTv/Uvqo
+	k9hD7D5MlkX8eSg9/jOuBxrbgD7u7GfIS00QhTCVgwkbHVMsdazZnSFAktRmh3W/NfK+W7USOir
+	0iRDthJCqUJRs+9lG8N1K78jNHx3mNwOYfOE44orORHMSDjFDU34lE7w7u9bDRXOK/Ub6U7KiGq
+	u99LrbN6DxhH60YaIlXxjpk81GKgJRw+FR1DOO4aoVdtqne2/fRyYd/j6hPkcMzg7OJX0sFNt2V
+	WCr3UX645A4B8RcLXv6Zw1DGXD2PrPknAXq7Js7U9szp//smlU+WpaKhoXyjRrMX7GpXPZ3vCCG
+	B+W5ah2fngr6ctR3LwdpdbFbknODD+3OSysEpapDIHtomTukAtvBX7ZPqd3eaGZ7L9i6HR77
+X-Received: by 2002:a05:600c:6749:b0:4bc:33bf:4a0 with SMTP id 5b1f17b1804b1-4bd9df4e1dcmr21719595e9.2.1797499506041;
+        Thu, 17 Dec 2026 01:25:06 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93490ebdsm80713335e9.3.2026.12.17.01.25.01
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd93488252sm100320425e9.3.2026.12.17.01.25.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:25:02 -0800 (PST)
+        Thu, 17 Dec 2026 01:25:05 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>
-Cc: James Hilliard <james.hilliard1@gmail.com>,
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jiri Slaby <jirislaby@kernel.org>,
 	Rob Herring <robh@kernel.org>,
@@ -102,12 +101,12 @@ Cc: James Hilliard <james.hilliard1@gmail.com>,
 	linux-riscv@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: Re: [PATCH 2/3] serial: 8250_dw: add Allwinner D1 CPR value
-Date: Thu, 17 Dec 2026 10:25:00 +0100
-Message-ID: <20261217092500.2199605-1-angelo.compagnucci@gmail.com>
+Subject: Re: [PATCH 3/3] riscv: dts: allwinner: d1s-t113: Add UART compatible
+Date: Thu, 17 Dec 2026 10:25:03 +0100
+Message-ID: <20261217092503.2199825-1-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAGb2v67iXTR3JJNi0qBo8ExWo1s+keTP4=fVi0T0qpC+xDot+w@mail.gmail.com>
-References: <20261217084023.1714215-1-angelo.compagnucci@gmail.com> <20261217084023.1714215-3-angelo.compagnucci@gmail.com> <CAGb2v67iXTR3JJNi0qBo8ExWo1s+keTP4=fVi0T0qpC+xDot+w@mail.gmail.com>
+In-Reply-To: <CADvTj4ruU88c=v1ZCOmvLgGH1k0SVGFVddnoZRY+mZYqUpncXA@mail.gmail.com>
+References: <20261217084023.1714215-1-angelo.compagnucci@gmail.com> <20261217084023.1714215-4-angelo.compagnucci@gmail.com> <CADvTj4ruU88c=v1ZCOmvLgGH1k0SVGFVddnoZRY+mZYqUpncXA@mail.gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -119,23 +118,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 4:51 PM Chen-Yu Tsai <wens@kernel.org> wrote:
-> Won't this affect FIFO trigger threshold calculation?
+On Thu, Dec 17, 2026 at 10:03 AM James Hilliard
+<james.hilliard1@gmail.com> wrote:
+> This seems like it might overlap with what this series of mine does?:
+> https://lore.kernel.org/all/20261215-submit-h616-uart-fifo-v1-v14-10-5236b215cfdb@gmail.com/T/
 
-Yes. The port stays a 16550A, so rx_trig_bytes uses the 16550A table,
-1, 4, 8 and 14 bytes, which does not match a 64 byte FIFO.
+Yes, it does. Patch 2 gives the D1 a fixed configuration, like your
+H616 patch, but without the RX trigger work.
 
-> I think this is one case where we do want the "fifo-size" property
-> in the DT.
+The D1/T113 UARTs also have the FCC register at 0xf0. On a T113-S3 it
+reads 64 on UART0 and 256 on UART1 to UART5, so the D1 could use your
+A523 setup as it is, with only a new compatible.
 
-The T113 UARTs have a FIFO Clock Control register at 0xf0, like the
-A523. Bits 31:8 hold the FIFO depth. On a T113-S3, with the bus clock
-on, it reads 64 on UART0 and 256 on UART1 to UART5: the same values I
-measured with TFL.
-
-James' series [1] reads this register on the A523 and derives the RX
-trigger thresholds from the depth. Would adding the D1 compatible to
-that path, instead of a fixed CPR value or a fifo-size property, be the
-right approach?
-
-[1] https://lore.kernel.org/all/20261215-submit-h616-uart-fifo-v1-v14-0-5236b215cfdb@gmail.com/
+Would you like to add the D1 to your series, or should I send it on top
+of your series?
