@@ -1,74 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466551;
-	b=TCzmDgXaAK13JVmAR09Wnx0EuH9RTQKQlEbWrL3brsk7LRgxqrSvCzSPXPki8dw/9tVG
-	 mU8ISRZpJtUjW1so1cGKYDzYRWaeBb5mx/zq5p55Ue4owFBkT+jIon6hiVR3GkHv8efZf
-	 1wooLkFKaWgadr8t7fcidW8A9tHWhecwFnQcaV2NYywz204dmAPPTptpemLKdlJG7ZpWC
-	 2zKupNZTryp2BSVJn0B3GS/+Kk0rNQYYJoQTBeKARPQU9wZzJ25g2BAGEHrWcgENWTwWJ
-	 1VMeDvgLn/mmQWZBqA12zjLOy+L1FYULzDfNkV/DNlPco0YkA0CgSoKDlg4KMW5AV7Q==
+	t=1797495333;
+	b=jaXa8bVzRD7ugKPX3VKFflSzk6oQUWR0n0BvgAbzFkE1fW/C2qHadu/vR5dvQ2gUvrjH
+	 /+2QwrkezZcnydJAXWBEFJUJOnUCdqlsDTUWtY1DuCbAih5fH9k2CYKR94K9ny9Ce3wjV
+	 VQaJVaipj5EqqM6eKrvOolabi3hOPTjJCOx0zVsbSRPJuxhUA4Lfv7wXp3hf4X1OydGZO
+	 RNb3QDVzXg1Z3gtHB/EC9Rm1JE/v6n+XQweKDvFNDwxwhQHogq3STM5mr9iXToBuy8eZV
+	 E1KOp03ehNH7DhvBhKLFFFpQkERUXpk8bRw52ZV7q5wNyj5Au+cZGgKlXzSCKhvk5+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466551;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797495333;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=wI4srzAJV/fyaxUYwCceGSup65oYB5n1Osq7IrlQSRU=;
-	b=4GdNDHX7fCLpDAJ6ZaP5w9fxq+r/poghuZw1wmhUEkXmyO4+QSnLEErJ4sP/QmxFAE7P
-	 MWTjfScDIZEdSyx1uHtbi5z2x9kpLDicmbwFNophfCWVQXEVqZOsHS8pQgyJCH64tfUVe
-	 fUz7Np9KalN8kAmXlZIFS+Ke2ETRE8mATeBZAfOBeB0x6920Ox9E7ycBitGSCKHkwmkQW
-	 5bNAFQr9FjRE0GcRzC9twgFFBLwWyaOm6niTPk3CGuQxTGR6eR+K9pe1dgXJGymPMW+JB
-	 SOCG1YlGZCgRVlPd9+Y0hFBMcoxnH6bniiEgwkOHx78BIHRAkdtzjvJ3IOU/VwP7x1Q==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LCJAF93SS/Qbx3ZwDNtJlsVUmfLJnU1MWjSJDy5Lvww=;
+	b=1wbzB6W6RBqYmQpglZVfs0EKLR5387xQeH19UvlWOCv3LmftnHoJHAZMsMZngSTiKe/S
+	 nnZPVtraO/iTbH9foYHIACKrIjo/9u19QvWku4AyEEk98tROaCCfcMnA3YnCfwotVo/qB
+	 ZNLc6vk8QZrW/622fjEn/rxPXqhnld2R1cdf1EeUbA/5GBhtJCwn4JDv9eBcu39VU3WZN
+	 3sL1UrP+oGYk6wpsPAMjYRUS4Ntj1KX+JY6yn2/BJEIAs4EnWP6eeCftbET3Ep2H1n/v8
+	 1BNcx13WMH7QUssL0RVv0cK1UkTIBH4eOtAOro4W5G5WdmbScA9FvEq6t6DOatKukdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=llzjrScM;
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NeENZI0C;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1F50606A33F
-	for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 00:15:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1F50606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A84606A32C
+	for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 08:15:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54A84606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=llzjrScM
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-92422c9f7fdso1156636d6.0
-        for <linux-sunxi@lists.linux.dev>; Wed, 16 Dec 2026 16:15:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NeENZI0C
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so321859a91.1
+        for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 00:15:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797466549; x=1798071349; darn=lists.linux.dev;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797495332; x=1798100132; darn=lists.linux.dev;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wI4srzAJV/fyaxUYwCceGSup65oYB5n1Osq7IrlQSRU=;
-        b=llzjrScMJCSV4VB8kJy7793ok8Cwxnds4xvVgSxx/4EDbkRM5WtAbTw8J8kons9i6O
-         XdyL+Xg2Jebte3mUFg8sORh2PodSQ6+GHVi0/0u+WkXLLX/Z1PEAdHdQvSr/quf0lnD4
-         j/O8Z/OnV0UNm7AWMY5jGVNScfFpjgn1YQV5ymjSawLXykN/A8kqY4rQhZISuCeFvnER
-         BICf66ddNTLhYCdx2HNFsnKa+rLf7SOoVsjYCKKjKTTgPC4sxXeMtpx+vPUohLP3SUF1
-         geUGugolULAbnDrtpJy7XmBvPQu5Jv7cw6SNrKVa3/Osmh1re7C8HkB7Ss+0ACuwvhd1
-         fg1Q==
+        bh=LCJAF93SS/Qbx3ZwDNtJlsVUmfLJnU1MWjSJDy5Lvww=;
+        b=NeENZI0CyrVMl8UhSpgDE1rebwe0kNJZkk4eFDHnhl1JpyC1cRCYSMQ/WDea7V5Bxo
+         0k0zhpdNi7NIM1XjXRxkJfQTJKenUPZppnpA0oDOsed994U2/PNkazbRoKPBDGrntAg6
+         xexEE1UfcqHF+Bt4bFU75wY6rQsbTEsOC0FpuWq98kMOGKfpY2CSKvJGlqqUv2tWSMUR
+         2ir44hVAMioCGHVABS5hDXwKtXVGNGD4edfx34YlUXk2RdcQ+j9CJUvpbxopRxEG8S4O
+         +ojNn9KxvWC25f6E83KRYlmfMEW1MYz73BA0kAeFxc2EeeHUJhPW5G8gWFgXPXrOdEKp
+         ss0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797466549; x=1798071349;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797495332; x=1798100132;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wI4srzAJV/fyaxUYwCceGSup65oYB5n1Osq7IrlQSRU=;
-        b=rTFUzHUMNjCoVDNIiYAG2NAAGkQHFBVfn0azBL1+0SxAH6u0xjpdvbzNsTQeGWHIiJ
-         gSWGIx4uinFyw40UYV0OcFnmZILjCbtrt3Nn+1US9gb4sQQwxJJriKSWBJolyrx9nhNy
-         oZwcgarl24V4/e47o+SDacqwngzXxUoilxfmSYpBugMbwbnmVqz57Uyp7H+G/I3+R+yR
-         sfhXxsAC7sLQjwHJg8X8cGDYKbZ/z8ZTl5XW1jkmeZnF+k3c2fwS1SX58GSxozu+bKXM
-         3aQCvlzUKol8XdTHvOhqQB6HQ0HpqoRXHsDJ8NWh68abullTG6fY1KBqn3eMupUU5vmb
-         lTxQ==
-X-Forwarded-Encrypted: i=1; AL+hErE5UQ8LSVT8SF92aI58RKrvICIUNIAemMoujrYSWdm3SWMS8zruGvfop7m+g11DdpPoF/B/8rAsTQqdRw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGVainx3uqq+pH/F3BiighjFZILiXpAYkYqa5lJALlJRcIkHyqD
-	vi3fkqymCfXwszhqMv7DNh0EBroo2wfAHiBd711hl3bOlNbDBKuMXykkmemuWOd5THLwu0zDmG8
-	QWmj2qOqNaA==
-X-Received: from qvrr15.prod.google.com ([2002:a05:6214:c8f:b0:91e:a5c6:343])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622b:309:b0:55e:323d:7828
- with SMTP id d75a77b69052e-5603ff9d1f5mr52629871cf.65.1797466548010; Wed, 16
- Dec 2026 16:15:48 -0800 (PST)
-Date: Wed, 16 Dec 2026 19:15:47 -0500
-In-Reply-To: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+        bh=LCJAF93SS/Qbx3ZwDNtJlsVUmfLJnU1MWjSJDy5Lvww=;
+        b=OS6/iHFNMufgJEQXuwGamV/2kojp+cs+n4I74Xv0wfia4pw4k8e024zpayTpCoikhB
+         OSdy6c0xsBwGAKmC+lvuhGBIHr9vaTn3euyz/F1/TeDVt+uPXYkvfzlWsWboy5JamIsw
+         3YwOL3/N5+/5xFg6eypS5vMYtntf99ANd1tPnnu+p+Dxc780dNXNZx+ZFy+JQVjVoJoe
+         V+ZzrXdym+NHszKCiHbNIn2kTMBAS6StzLtL8kJujFwnS+YVuuTBO7lDsuaSAvmw4EZh
+         SYVGctrdZ4j7huiMvgmBtr/NaVHOjTpJHr66DEHd5/zDTVV9S3Vx8Pkhha9V82QcDVMn
+         1vMA==
+X-Forwarded-Encrypted: i=1; AL+hErGq4lgdZwt+skLPXYhxFYtSuj6WJ1JUYxwdk3so8KUaLIhTVs44rt1go6cS0HKBLTIqz1NQM9hFEV7dTg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGfHrmnbORqCmju/3ka5Xsn01mhNgnksGHcI+vluOarxE/LGRH6
+	+MtHWNskQAwYTmLQSv5LwPtcJUnPTTwcVX+ecQWND1x5fjFB2h5BOywo
+X-Gm-Gg: AZFdTZfiTenWq9GAYWcyfo7qqP/YwXY3QHKVyPAESCxdtJf13wUi3PNM9HqWQKbB2oA
+	+bsyAWc3pvitpEG3I0WB8M0RR/l4zcjqtHfVrKAPanS16NISIwn5SCMH4PnF16No9Ct5U+Tdcub
+	gifMMSIb18sRf6aQ0TlVp6FZ75dQ6ErVTBg0+OVtyS/56RYqz24LkCj0IoOlz9lf6dgPfpMhBni
+	1LYa9HRlp3JgimLJZi/anoik0sCvN0LAQT/ahJefvd335se9RG72KOi/3FN8hKD91KN0D9qXL1D
+	FSCC7RuLdPzPm8MbiDiLPE/DEXrUdKi9zDuBPR7IQBU3maoqZVNQ/kV2BuODzQnUu5KR+yUPm/F
+	8CINjZN+z5UGAq49yIff+3I1MxxuJwNcCDRH3jRlJP4zIR2p15AANdY5aviavKt1F0Z3rwIn3uf
+	9XbmGMIEDA7Yeo+a5sXbj8Eh6uVQEd3VRhZ9/aopJu0yH6sCn+YUKRCAhV0lrI+IsOGaOQebOWm
+	lklBhiw0hJcg0eTXqgg2VkTYEugeQybFTmFYPTUSl6jlpGYtpV3DoUDOm4lrb5LbFNeJAur1gF8
+	TFOxGdwA/ppgsGRIykBHbitW4nbPWO+Rm08HWMwKn/fKWwjlKIlstNZ/OXxiPjFZusQxpaQFP0k
+	JPOIdHzQqvb0xya0s1ZOBUFiykNRLBxlDOlllV1+AfwP0D8odoofBByWOeNWKsBVpQw==
+X-Received: by 2002:a17:90a:58f:b0:3b9:4632:5772 with SMTP id 98e67ed59e1d1-3b96fe3ad33mr651026a91.16.1797495332319;
+        Thu, 17 Dec 2026 00:15:32 -0800 (PST)
+Received: from ?IPV6:2001:fb1:d9:ff42:b9fb:663b:514f:bfcf? ([2001:fb1:d9:ff42:b9fb:663b:514f:bfcf])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc2f8sm15257440a91.11.2026.12.17.00.15.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 00:15:31 -0800 (PST)
+Message-ID: <d0a18e6a-f10a-442b-bf4f-fafd40d7e146@gmail.com>
+Date: Thu, 17 Dec 2026 15:15:25 +0700
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -77,79 +92,67 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
-Message-ID: <willemb.17d233ba165a1@google.com>
-Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
- bindings that use them
-From: Willem de Bruijn <willemb@google.com>
-To: Joseph Telaak via B4 Relay <devnull+joseph.telaak.dev@kernel.org>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, "=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=" <rafal@milecki.pl>, 
-	Vladimir Oltean <olteanv@gmail.com>, Claudiu Manoil <claudiu.manoil@nxp.com>, Wei Fang <wei.fang@nxp.com>, 
-	Clark Wang <xiaoning.wang@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
-	Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, Heiko Stuebner <heiko@sntech.de>, 
-	Yixun Lan <dlan@kernel.org>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, Inochi Amaoto <inochiama@gmail.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Frank Li <frank.li@nxp.com>, 
-	Shenwei Wang <shenwei.wang@nxp.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
-	Maxime Ripard <mripard@kernel.org>, Florian Fainelli <f.fainelli@gmail.com>, 
-	Nicolas Ferre <nicolas.ferre@microchip.com>, Claudiu Beznea <claudiu.beznea@microchip.com>, 
-	Paul Cercueil <paul@crapouillou.net>, Gerhard Engleder <gerhard@engleder-embedded.com>, 
-	Po-Yu Chuang <ratbert@faraday-tech.com>, Shawn Guo <shawnguo@kernel.org>, 
-	NXP Linux Team <linux-imx@nxp.com>, Marcin Wojtas <marcin.s.wojtas@gmail.com>, 
-	Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
-	Oleksij Rempel <o.rempel@pengutronix.de>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, David Wu <david.wu@rock-chips.com>, 
-	Vivian Wang <wangruikang@iscas.ac.cn>, 
-	Christophe Roullier <christophe.roullier@foss.st.com>, Stefan Wahren <wahrenst@gmx.net>, 
-	Alexey Charkov <alchark@flipper.net>, Michal Gorlas <michal.gorlas@9elements.com>, 
-	Marcello Sylvester Bauer <marcello.bauer@9elements.com>, netdev@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-amlogic@lists.infradead.org, imx@lists.linux.dev, 
-	linux-arm-msm@vger.kernel.org, linux-rockchip@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
-	linux-mediatek@lists.infradead.org, Joseph Telaak <joseph@telaak.dev>
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] crypto: sun8i-ce - add hmac(sha1) and hmac(sha256)
+ support on H6/H616
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Corentin Labbe <clabbe.montjoie@gmail.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>, linux-crypto@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ linux-kernel@vger.kernel.org
+References: <20261216-hmac-v1-0-c8228105579b@gmail.com>
+ <20261216195526.GD2008@quark>
+Content-Language: en-US
+From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
+In-Reply-To: <20261216195526.GD2008@quark>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Joseph Telaak via B4 Relay wrote:
-> From: Joseph Telaak <joseph@telaak.dev>
+On 17/12/2569 BE 02:55, Eric Biggers wrote:
+> On Wed, Dec 16, 2026 at 06:34:24PM +0700, Woradorn Laodhanadhaworn wrote:
+>> This series enables hardware-accelerated hmac(sha1) and hmac(sha256) on
+>> Allwinner H6/H616 in the sun8i-ce Crypto Engine driver.
 > 
-> ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
-> single mac-address cell, and every Ethernet binding includes it. A
-> device with a cell of its own, such as the factory calibration of the
-> RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
-> common schema rejects any other name, and loosening it would let every
-> binding that does not narrow the properties accept any cell.
+> Has this been tested with any specific kernel feature, with benchmark
+> results showing that it actually improves performance over the existing
+> optimized CPU-based code?  In almost every case this style of offload
+> driver has actually turned out to be slower, sometimes by a lot.
 > 
-> Define the properties in each binding that uses them, and drop them
-> from the common schema. Those are the 16 bindings with nodes that take
-> their MAC address from nvmem, in net-next or queued in linux-next,
-> ethernet-switch-port.yaml for the switch ports that do, and four
-> bindings that listed the properties as "true", leaving the constraint
-> to the common schema. Each allows the single mac-address cell, as
-> before. The users were found by running dtbs_check on both trees, on
-> arm, arm64, mips and riscv, the only architectures whose device trees
-> use nvmem cells, without the properties in the common schema.
+> Also note that SHA-1 is very outdated and rarely used anymore.
 > 
-> A binding that does not list the properties no longer allows them, so a
-> board can take its MAC address from nvmem only where its controller's
-> binding does.
-> 
-> Suggested-by: Rob Herring <robh@kernel.org>
-> Link: https://lore.kernel.org/r/20261208160129.GA411475-robh@kernel.org
-> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+> - Eric
 
-This needs a device tree binding maintainer ACK.
+Thank you for the review and feedback.
 
-I see the Suggested-by, but that is not quite the same.
+I ran tcrypt (mode=400, klen=20/64/80) on H618 to compare 
+hmac-sha1-sun8i-ce against hmac-sha1-lib and 
+hmac-sha256-sun8i-ce against hmac-sha256-lib,
+and as you expected, the hardware offload driver is slower across all
+tested sizes.
+
+I also ran tcrypt (mode=400) to compare hashes offload driver that already 
+exist on sun8i-ce against CPU-based lib, sha*-sun8i-ce against sha*-lib, 
+and as expected, the offload driver can't outperform CPU-based.
+
+Given that, I'm curious about the longer term direction. Are we actively
+trying to phase out this style of offload driver when it can't outperform
+CPU-based code, and how should contributors think about existing hardware
+crypto engine like sun8i-ce going forward?
+
+Regarding this series.
+- I agree that SHA-1 is outdated, so I'm dropping patch 3.
+- Since hmac-sha256-sun8i-ce is slower than hmac-sha256-lib, I will drop 
+patch 3 as well.
+- However, I would like to keep patch 1 and 2, enable hardware padding,
+as free up an extra sg entry is still useful improvement for hash that 
+already supported by the driver.
+
+If that sound reasonable, I will rework on patch 1-2 stand on their own
+and send v2.
+
+Best regards,
+Woradorn
