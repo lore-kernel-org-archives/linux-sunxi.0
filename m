@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797495333;
-	b=jaXa8bVzRD7ugKPX3VKFflSzk6oQUWR0n0BvgAbzFkE1fW/C2qHadu/vR5dvQ2gUvrjH
-	 /+2QwrkezZcnydJAXWBEFJUJOnUCdqlsDTUWtY1DuCbAih5fH9k2CYKR94K9ny9Ce3wjV
-	 VQaJVaipj5EqqM6eKrvOolabi3hOPTjJCOx0zVsbSRPJuxhUA4Lfv7wXp3hf4X1OydGZO
-	 RNb3QDVzXg1Z3gtHB/EC9Rm1JE/v6n+XQweKDvFNDwxwhQHogq3STM5mr9iXToBuy8eZV
-	 E1KOp03ehNH7DhvBhKLFFFpQkERUXpk8bRw52ZV7q5wNyj5Au+cZGgKlXzSCKhvk5+Q==
+	t=1797496227;
+	b=Uc/Qzi5NTcMufhQUBwJI+KoH1seIlUk/JUXPGibLE+g7/LpwG62GDVlci2sgsQKLbghB
+	 Wzz7sqZxki2Me39mOuyh4QPgSgR0wSmTv84n382CYCXreHsWqn4/ui4ficQ/ppBR29gS+
+	 B9L4sUikAh4XRdBV3KQkSRdRFSO/qyTAG9sdnJ5w/RhrP7JZrlJS8nlT0sje1J7LgVIMc
+	 LhhRbJFcAF64vnxMvSRNLqqwz+ZGNM2fNygucO+8hslnvD+ylNVqlyT0JJLWA2ImWOUv+
+	 yIdFsnrGAIDwS11TxbsTOmDu3dp7VSUQcv4pmgZ0At7WH65ESxgbJoeBhqJa8gD61LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797495333;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496227;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=LCJAF93SS/Qbx3ZwDNtJlsVUmfLJnU1MWjSJDy5Lvww=;
-	b=1wbzB6W6RBqYmQpglZVfs0EKLR5387xQeH19UvlWOCv3LmftnHoJHAZMsMZngSTiKe/S
-	 nnZPVtraO/iTbH9foYHIACKrIjo/9u19QvWku4AyEEk98tROaCCfcMnA3YnCfwotVo/qB
-	 ZNLc6vk8QZrW/622fjEn/rxPXqhnld2R1cdf1EeUbA/5GBhtJCwn4JDv9eBcu39VU3WZN
-	 3sL1UrP+oGYk6wpsPAMjYRUS4Ntj1KX+JY6yn2/BJEIAs4EnWP6eeCftbET3Ep2H1n/v8
-	 1BNcx13WMH7QUssL0RVv0cK1UkTIBH4eOtAOro4W5G5WdmbScA9FvEq6t6DOatKukdA==
+	bh=SrU7ZLGL+E2k7KfK284sO623QYE8gt4Pwk78DHtMLoE=;
+	b=tunUyRsTYr5bVs7SmiAWqQN+tecy6biFloHzlDvNFujZDxGVMAgROUCzHYcq09hs5qG0
+	 +zsAQvW/WQF0L8wF4WJAQvrhnHkj6LyYRy7dM3Dm1yj+5yZR1gItyjLDZfaMV3vRWS0Ri
+	 hKs7uGoNUZgnxJiQbrx843bluooyJjjobM4Ge0VJhWNp/S7HLGiCSJ3DXtYkIH0eulM/P
+	 YVroacaMppECc0moymWxOQdReJBY/lc6dytoJNwsB69f2cwxdIuV5xv06s90ghXWDhGR0
+	 7+dPcCHkHhB3s+I01F6v9M3rTijxg6pgB/3e0wbOBxShpD4rA/Gje2Iz6HqqKJZ31GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NeENZI0C;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U+vFyqXc;
+	arc=none smtp.remote-ip=209.85.215.171
+Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54A84606A32C
-	for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 08:15:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54A84606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C0E5606A329
+	for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 08:30:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C0E5606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NeENZI0C
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b413d04c93so321859a91.1
-        for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 00:15:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U+vFyqXc
+Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-ce3f51d444aso149981a12.0
+        for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 00:30:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797495332; x=1798100132; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797496227; x=1798101027; darn=lists.linux.dev;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LCJAF93SS/Qbx3ZwDNtJlsVUmfLJnU1MWjSJDy5Lvww=;
-        b=NeENZI0CyrVMl8UhSpgDE1rebwe0kNJZkk4eFDHnhl1JpyC1cRCYSMQ/WDea7V5Bxo
-         0k0zhpdNi7NIM1XjXRxkJfQTJKenUPZppnpA0oDOsed994U2/PNkazbRoKPBDGrntAg6
-         xexEE1UfcqHF+Bt4bFU75wY6rQsbTEsOC0FpuWq98kMOGKfpY2CSKvJGlqqUv2tWSMUR
-         2ir44hVAMioCGHVABS5hDXwKtXVGNGD4edfx34YlUXk2RdcQ+j9CJUvpbxopRxEG8S4O
-         +ojNn9KxvWC25f6E83KRYlmfMEW1MYz73BA0kAeFxc2EeeHUJhPW5G8gWFgXPXrOdEKp
-         ss0Q==
+        bh=SrU7ZLGL+E2k7KfK284sO623QYE8gt4Pwk78DHtMLoE=;
+        b=U+vFyqXcYnBJeEBbTBDFpSHXQwxhASrsl9E9PW1f9n5tM7hQytRF/LEqQ4sIxddd1U
+         OmtrLyOJSZRuPAZUKdcvh7rd3tea2/BbGLEdTfNuFrsbibllcPyy5QgY/co1nOvjlCRt
+         mhazPHh6CptBaeGzqMjRsnqGTpSQvlHTPAMRoEkTLBiDETifzi/klTALg5ZWMMX6CRFS
+         nWZOZw5qXSdqwjKzGQL4J+q9xgIt3vHUNBlnFHvYZvlDyCXduR52jiREHaMYOCqWmDTC
+         MREXQszRfpNFiWO0XpuocToWT6+wYa3eN1d7tOpKGS3xYy9DNvgkXsT8h+Lp/jXXkCGt
+         Wu+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797495332; x=1798100132;
+        d=1e100.net; s=20260707; t=1797496227; x=1798101027;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LCJAF93SS/Qbx3ZwDNtJlsVUmfLJnU1MWjSJDy5Lvww=;
-        b=OS6/iHFNMufgJEQXuwGamV/2kojp+cs+n4I74Xv0wfia4pw4k8e024zpayTpCoikhB
-         OSdy6c0xsBwGAKmC+lvuhGBIHr9vaTn3euyz/F1/TeDVt+uPXYkvfzlWsWboy5JamIsw
-         3YwOL3/N5+/5xFg6eypS5vMYtntf99ANd1tPnnu+p+Dxc780dNXNZx+ZFy+JQVjVoJoe
-         V+ZzrXdym+NHszKCiHbNIn2kTMBAS6StzLtL8kJujFwnS+YVuuTBO7lDsuaSAvmw4EZh
-         SYVGctrdZ4j7huiMvgmBtr/NaVHOjTpJHr66DEHd5/zDTVV9S3Vx8Pkhha9V82QcDVMn
-         1vMA==
-X-Forwarded-Encrypted: i=1; AL+hErGq4lgdZwt+skLPXYhxFYtSuj6WJ1JUYxwdk3so8KUaLIhTVs44rt1go6cS0HKBLTIqz1NQM9hFEV7dTg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGfHrmnbORqCmju/3ka5Xsn01mhNgnksGHcI+vluOarxE/LGRH6
-	+MtHWNskQAwYTmLQSv5LwPtcJUnPTTwcVX+ecQWND1x5fjFB2h5BOywo
-X-Gm-Gg: AZFdTZfiTenWq9GAYWcyfo7qqP/YwXY3QHKVyPAESCxdtJf13wUi3PNM9HqWQKbB2oA
-	+bsyAWc3pvitpEG3I0WB8M0RR/l4zcjqtHfVrKAPanS16NISIwn5SCMH4PnF16No9Ct5U+Tdcub
-	gifMMSIb18sRf6aQ0TlVp6FZ75dQ6ErVTBg0+OVtyS/56RYqz24LkCj0IoOlz9lf6dgPfpMhBni
-	1LYa9HRlp3JgimLJZi/anoik0sCvN0LAQT/ahJefvd335se9RG72KOi/3FN8hKD91KN0D9qXL1D
-	FSCC7RuLdPzPm8MbiDiLPE/DEXrUdKi9zDuBPR7IQBU3maoqZVNQ/kV2BuODzQnUu5KR+yUPm/F
-	8CINjZN+z5UGAq49yIff+3I1MxxuJwNcCDRH3jRlJP4zIR2p15AANdY5aviavKt1F0Z3rwIn3uf
-	9XbmGMIEDA7Yeo+a5sXbj8Eh6uVQEd3VRhZ9/aopJu0yH6sCn+YUKRCAhV0lrI+IsOGaOQebOWm
-	lklBhiw0hJcg0eTXqgg2VkTYEugeQybFTmFYPTUSl6jlpGYtpV3DoUDOm4lrb5LbFNeJAur1gF8
-	TFOxGdwA/ppgsGRIykBHbitW4nbPWO+Rm08HWMwKn/fKWwjlKIlstNZ/OXxiPjFZusQxpaQFP0k
-	JPOIdHzQqvb0xya0s1ZOBUFiykNRLBxlDOlllV1+AfwP0D8odoofBByWOeNWKsBVpQw==
-X-Received: by 2002:a17:90a:58f:b0:3b9:4632:5772 with SMTP id 98e67ed59e1d1-3b96fe3ad33mr651026a91.16.1797495332319;
-        Thu, 17 Dec 2026 00:15:32 -0800 (PST)
+        bh=SrU7ZLGL+E2k7KfK284sO623QYE8gt4Pwk78DHtMLoE=;
+        b=1Qy09YCiXmbA9JuagNnISmnZExujmJN/MLodR8T2o9s2NFdzAJmklrOmxAf41AyF21
+         pD8jeLVY3HPNawlU3Y7R/GYtyG0RiGBBjXux/789R+MaVFBJtEOLwv5+Hy/jxvOZ/n7i
+         dVrpCu08cbcndxdXQ5+xcDToEYOGINe3lmy5syyY/FLT5TbariW+JzROy0Hq3ktd5p5L
+         XWApn79/iUDXxnekVZk6jqrCQZHg/YRJIedQUE4NtXJVmrvFXSy6ZNbVf+Zl9vTw632z
+         ZcEODRKW33moj1kgCwiuVpZlB8PViP5Qi1eD0Pwbiq4l9xSBUXmZnp6+nASCls+w1moc
+         TOHA==
+X-Forwarded-Encrypted: i=1; AL+hErHzbfFtAZaAtDPfyqhkgnV2kw9LH/+L+YB9vpFZv0SAjOJQUYHdk66HGp6IqzF8PyRAFq63JJpAkDtpxg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uE2Hi+XY3UFvDqEwD1Rn/saEoBcPeSO03s78Lk9SBvroZIUnt7O
+	mFpEK/n3ZMxQ8NPCnrNKBVkJd0SLkNoXnqGudgK9B07rb5LsSMgOxc3Q
+X-Gm-Gg: AZFdTZfexDMF/euw6Oiv0wH/m+Y8kGwm9mzccjvwIR3Kng2/R67Mk9cn+OonNYHkadr
+	F5voR6NHEZV8qPGAsn+xk0UeGHt96oH/DTZsP34kVhc3J0RxoJSRqIyGG7gApRDJT3E8xdio6nC
+	9kMaL8rXG8kAOdX0dcX+ff6JFqCyRCO9B/xlx8uK7E/HyOZ+CunSmBU5vLJdud6BAH+fIub8DSe
+	zD7mi7ohgAXK7OoGv3k2XlP8O03creE15GOT7hcHwzn1QghoC1fTkdpAym9wrvlzmKBY2+vVYhg
+	p4jPaSHoNmc/U3vPNJMMDtfkdhX+7zw2vENEoSXaNAX3CVjxF4O/dwm5V5TPKR1zVFQg7SqnrlC
+	l++Tcu15VButtjqu1E9UEi4/zojE6TqvLWghvLUaMkI3M8y5Sh8lKDPnkH9Qq2uEwvFB5QUTMla
+	wCt7lp+5mzTQmJWfNO2bfFoty81OYP86m/EnkouVn8Xr3VEdy4O4QTz3TNL2fvUOcRwCXzIWW4v
+	h8jqPeP+f1BYGgcty8hacBVpzipZfYg/NY7iJLN6iNKCGNdi8Vub2V+ijssPIW8zee3uLwI5dp/
+	CiWQKhDjzWpSTwiBB9UYzh+C8KIsMoapiOVBkeuHcnXxXo6zlq6wOXfrU/JTNdP0OenzayD+KZw
+	u0+/+041pN/3Br2clCOwVxJUW0WZsD91xFoFH+04EWvk=
+X-Received: by 2002:a05:6a20:c914:b0:3de:71c4:a22b with SMTP id adf61e73a8af0-429e5fd5972mr981222637.1.1797496226714;
+        Thu, 17 Dec 2026 00:30:26 -0800 (PST)
 Received: from ?IPV6:2001:fb1:d9:ff42:b9fb:663b:514f:bfcf? ([2001:fb1:d9:ff42:b9fb:663b:514f:bfcf])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc2f8sm15257440a91.11.2026.12.17.00.15.28
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3e6d5786dsm3974407a12.6.2026.12.17.00.30.23
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 00:15:31 -0800 (PST)
-Message-ID: <d0a18e6a-f10a-442b-bf4f-fafd40d7e146@gmail.com>
-Date: Thu, 17 Dec 2026 15:15:25 +0700
+        Thu, 17 Dec 2026 00:30:26 -0800 (PST)
+Message-ID: <dcb33d4f-b541-46a6-887d-a12c0fd89ec2@gmail.com>
+Date: Thu, 17 Dec 2026 15:30:21 +0700
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -94,65 +94,108 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] crypto: sun8i-ce - add hmac(sha1) and hmac(sha256)
- support on H6/H616
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Corentin Labbe <clabbe.montjoie@gmail.com>,
+Subject: Re: [PATCH 3/4] crypto: sun8i-ce - enable hmac(sha1) on H6/H616
+To: sashiko-reviews@lists.linux.dev,
+ Corentin Labbe <clabbe.montjoie@gmail.com>,
  Herbert Xu <herbert@gondor.apana.org.au>,
  "David S. Miller" <davem@davemloft.net>, Chen-Yu Tsai <wens@kernel.org>,
  Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>, linux-crypto@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- linux-kernel@vger.kernel.org
+ Samuel Holland <samuel@sholland.org>
+Cc: linux-crypto@vger.kernel.org, linux-sunxi@lists.linux.dev
 References: <20261216-hmac-v1-0-c8228105579b@gmail.com>
- <20261216195526.GD2008@quark>
+ <20261216-hmac-v1-3-c8228105579b@gmail.com>
+ <sashiko-outbox-272921@kernel.org>
 Content-Language: en-US
 From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
-In-Reply-To: <20261216195526.GD2008@quark>
+In-Reply-To: <sashiko-outbox-272921@kernel.org>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 17/12/2569 BE 02:55, Eric Biggers wrote:
-> On Wed, Dec 16, 2026 at 06:34:24PM +0700, Woradorn Laodhanadhaworn wrote:
->> This series enables hardware-accelerated hmac(sha1) and hmac(sha256) on
->> Allwinner H6/H616 in the sun8i-ce Crypto Engine driver.
+On 16/12/2569 BE 18:47, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] crypto: sun8i-ce: uncleared HMAC key on DMA error in
+>   sun8i_ce_hash_prepare()
+> --
 > 
-> Has this been tested with any specific kernel feature, with benchmark
-> results showing that it actually improves performance over the existing
-> optimized CPU-based code?  In almost every case this style of offload
-> driver has actually turned out to be slower, sometimes by a lot.
+> commit 462249e006569ecb47b915c67c434a9063694f60
+> Author: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
 > 
-> Also note that SHA-1 is very outdated and rarely used anymore.
+> crypto: sun8i-ce - enable hmac(sha1) on H6/H616
 > 
-> - Eric
-
-Thank you for the review and feedback.
-
-I ran tcrypt (mode=400, klen=20/64/80) on H618 to compare 
-hmac-sha1-sun8i-ce against hmac-sha1-lib and 
-hmac-sha256-sun8i-ce against hmac-sha256-lib,
-and as you expected, the hardware offload driver is slower across all
-tested sizes.
-
-I also ran tcrypt (mode=400) to compare hashes offload driver that already 
-exist on sun8i-ce against CPU-based lib, sha*-sun8i-ce against sha*-lib, 
-and as expected, the offload driver can't outperform CPU-based.
-
-Given that, I'm curious about the longer term direction. Are we actively
-trying to phase out this style of offload driver when it can't outperform
-CPU-based code, and how should contributors think about existing hardware
-crypto engine like sun8i-ce going forward?
-
-Regarding this series.
-- I agree that SHA-1 is outdated, so I'm dropping patch 3.
-- Since hmac-sha256-sun8i-ce is slower than hmac-sha256-lib, I will drop 
-patch 3 as well.
-- However, I would like to keep patch 1 and 2, enable hardware padding,
-as free up an extra sg entry is still useful improvement for hash that 
-already supported by the driver.
-
-If that sound reasonable, I will rework on patch 1-2 stand on their own
-and send v2.
-
-Best regards,
-Woradorn
+> This commit adds hardware-accelerated hmac(sha1) support for the Allwinner
+> H6 and H616 Crypto Engine, passing the inner padded key in the first SG
+> entry and the block-sized key via t_ctr.
+> 
+>> diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
+>> index e7f8cbbd6d867..af14445410880 100644
+>> --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
+>> +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
+> 
+> [ ... ]
+> 
+>> @@ -403,6 +438,34 @@ static int sun8i_ce_hash_prepare(struct ahash_request *areq, struct ce_task *cet
+>>  	byte_count = areq->nbytes;
+>>  	j = 0;
+>>  
+>> +	if (hmac) {
+>> +		memcpy(rctx->ipad, tfmctx->ipad, bs);
+>> +		memcpy(rctx->key, tfmctx->key, bs);
+>> +
+>> +		rctx->ipad_len = bs;
+>> +		rctx->addr_ipad = dma_map_single(ce->dev, rctx->ipad, rctx->ipad_len,
+>> +						DMA_TO_DEVICE);
+>> +		cet->t_src[0].addr = desc_addr_val_le32(ce, rctx->addr_ipad);
+>> +		cet->t_src[0].len = cpu_to_le32(rctx->ipad_len / 4);
+>> +		if (dma_mapping_error(ce->dev, rctx->addr_ipad)) {
+>> +			dev_err(ce->dev, "DMA error on ipad\n");
+>> +			err = -EINVAL;
+>> +			goto err_unmap_result;
+>> +		}
+>> +
+>> +		byte_count += rctx->ipad_len;
+>> +
+>> +		rctx->key_len = bs;
+>> +		rctx->addr_key = dma_map_single(ce->dev, rctx->key, rctx->key_len,
+>> +						DMA_TO_DEVICE);
+>> +		cet->t_ctr = desc_addr_val_le32(ce, rctx->addr_key);
+>> +		if (dma_mapping_error(ce->dev, rctx->addr_key)) {
+>> +			dev_err(ce->dev, "DMA error on key\n");
+>> +			err = -EINVAL;
+>> +			goto err_unmap_ipad;
+>> +		}
+>> +	}
+> 
+> [ ... ]
+> 
+>> +err_unmap_key:
+>> +	if (hmac) {
+>> +		dma_unmap_single(ce->dev, rctx->addr_key, rctx->key_len,
+>> +			DMA_TO_DEVICE);
+>> +		memzero_explicit(rctx->key, rctx->key_len);
+>> +	}
+>> +
+>> +err_unmap_ipad:
+>> +	if (hmac) {
+>> +		dma_unmap_single(ce->dev, rctx->addr_ipad, rctx->ipad_len,
+>> +			DMA_TO_DEVICE);
+>> +		memzero_explicit(rctx->ipad, rctx->ipad_len);
+>> +	}
+>> +
+>>  err_unmap_result:
+> 
+> [Severity: Low]
+> Can rctx->ipad or rctx->key be left uncleared on a DMA mapping error?
+> 
+> Both buffers are copied from tfmctx before either is mapped.  If
+> dma_map_single() fails for rctx->ipad, the jump to err_unmap_result
+> skips memzero_explicit() on both buffers; if it fails for rctx->key,
+> err_unmap_ipad leaves rctx->key uncleared.
+> 
+> Since sun8i_ce_hash_run() returns immediately on prepare errors and
+> ahash_request_free() frees the request with kfree(), the key material
+> remains in the freed buffer.  Moving the memzero_explicit() calls to
+> err_unmap_result would cover both error paths.
+> 
+I think moving the memzero_explicit() calls to err_unmap_result make sense.
+It still needs to check hmac flag.
