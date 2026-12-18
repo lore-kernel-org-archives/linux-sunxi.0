@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797577197;
-	b=wDLT+c8FmxHMDKtEMtXXdBFbfWLtxn9BauD6apO0WGJJH4K4heVk7IJ+zsjELZHv3S8Q
-	 GoBQ0pwWu3vHJK1vuDLMjPb8UWr3pym367FYI95Zvi5I9O4DTr/tDkT4ymbQkXCv4DD1I
-	 ocX15fRqvkDyWw9vE9Um8HB/gmFM9e9f52EFr5mTtYH4220xAi0JzdLexMJmscKrYN8yk
-	 5xCBtIhdRrKbYM2kKjv8N6PfjDqawtKTYq9HKAtgR7xih+oypJjMDbuljAZwB+msHCKy3
-	 7hH9FDBka7dCsB3r6a/CgmKhZEsAmaBG7llYyL+56eFZy3ItDXI7uyxIuAQ15rmvRbw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797577197;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=lEyYbQah6GKaX9zKgKcmDe415yH9mCprLPIY7HaOqG0=;
-	b=Jop9taBrpeqRGFXPWMs3bZa+fj8mm6da+tPp9Uq3G9RTTtL8jathyrfAPwwQGZ/R4jah
-	 anSsLNrgGXzNVdYBKOtdEea8F+WxvlTHfpV+R93tVrJQBfrC+jTy5TQLdEg69NOOEOAlJ
-	 ZTb2TAYkOhnmw4axAxPgzfCKHCgS9p3Ca/kG/FfrEHeWlf5S50Sp06lQdeV5A7OTNFGIC
-	 fNu2L2Ocj8h3NbI8Q8Mi3V74Tas+U0i0HSSEYMupnh+IIyDdoAy1/msbxgWznjJxYranp
-	 TWfaqhX18xyHefnkdwEWzG1wL6Qd93qOJ7Dgw+/H+LuICMRQrodZzyBnyjMXDz4DS+w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgCCZb5k;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797579163;
+	b=NjRGBr4R/5M/Gx/rpuE5AH4/9ouVnwDgbucoDNNemQiPdus1QrZkvc4pRdXZcAN53rOZ
+	 z3W/6zHexMYO7DOUsPMmtI+9DCEiDZxFRmPR8wy+1d9js7Jn4w0UXtKhmHBKxDHUm1VHQ
+	 Lp4oQMbzRNj1bxQqE3gG3nH64gfMS0cZMrMuemMLpHC4Pt+aPONHgg3yEeQrOVPTxMGdT
+	 5SnL8F8YCkUNp9+mNc/QngpnvkQw/ScYDlts8ATjrFa5g6l20BN8SCeLz7YX9+7+lL2LV
+	 qPgub5HZwGYLxc8dGRLiWnDW5b0O25nrgZJ6IadJuyrwpfZ9a/xWoVfOL2wG2zxjR4A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797579163;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5RlbSAPpBd69JxxJjw9WaL44y779cUagewW5FnKsSyg=;
+	b=OG4rLoPhb4sgL1BKSBMgonwemfxBSdrcGDUb1E+dORvPVHK4h7hAUO7rkhUclIvZG4WW
+	 aeyIrTp8NM2MkyOUXRoLL3akfPFxaUdjzMHKvNCHrW5SJA9vYWJV/dWp2uOnxILUYC/5P
+	 2xb20Z8fLGCGzz9/5CWyfm4FnnOtTMSbOV4qiA1ArI5JGCcmebHcGRRIrB/PHhe2iNHFB
+	 Qre57qGquw8HQrNHoWTx+vKDmeDv0cakBg+6Rsv1r7x8ZmNoV/gJI8OlXYVoKEx21tE7j
+	 AZqoNivku2RFqIx7WRczcwq16BRgPHpSBUAoWdJUF808VvmDtwvHC86o3XoKg2zNwlg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwGWceJx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51167606A32F
-	for <linux-sunxi@lists.linux.dev>; Fri, 18 Dec 2026 06:59:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48CF6606A32D;
+	Fri, 18 Dec 2026 07:32:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgCCZb5k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBEDC1F000E8
-	for <linux-sunxi@lists.linux.dev>; Fri, 18 Dec 2026 06:59:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwGWceJx
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797579162;
+	b=rGGEp+mx6NloLUagNc1sj83q/oMlGLQNhBmxGovJ5BQkPXFD4nVQYQXHslXehS3jUEnk
+	 HK9G/A6/L1W0JzCJuP75X5Ld4xUyDYLRnG0+ZG8pozhvKHfJKhxKS4dT4D1Y1q3XzNWke
+	 QF6eZgzxhBlBBSayKunIFVGYcUHqPO1ogBBgHR/A6hpV7bKwXSXkVE4XEAk3w5DaDrG0x
+	 Kn5yg0dZQJ9pH/x8jRwhWkUDHCMixI6ClImyeH70Uru0vHBRXcI7DBOrVmsEYsDK6E4Pe
+	 O/vRT1X/hI8n+1drbk8DiFFP7DAt/ZXc0hlKGhwrn1ML0aa6MgXHBA5YWOlg4tYde7w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797579162;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5RlbSAPpBd69JxxJjw9WaL44y779cUagewW5FnKsSyg=;
+	b=h6zwEwMuEbIBQgLz9pDTOZThsywuZ6agXEIlxBWuhRdqUCP0F1J1xB4tlur2ooUHue/Y
+	 /+QRxJ9HcIt7sxwlDW/Co3LGMQjBHv42RjG4wmdCN0N/b6DoPZ5VZ08TdORLo/zer/OBF
+	 HcG7Xxx3WMJozWG8EAZdYG4uUoW/ZPk+4qDFsJasVik1EJVGtKU2WSf1gO4+cA38IwRBp
+	 6yI2/4sF98rRzqWPkvVTbLvd/53oiEp+I9+FThns9PResGuXaFl8esMdt+oVy1ksnO23K
+	 ivUYfEJFjcNn6O55wciaFuAh9ys05yNeyn7NhhVLrwO4lHLOjhllu5/Rixj0oqDDaVg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4C57F1F000D9;
+	Fri, 18 Dec 2026 07:32:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797577197;
-	bh=lEyYbQah6GKaX9zKgKcmDe415yH9mCprLPIY7HaOqG0=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=VgCCZb5kHDjsGf1GrPrQ9wILK7I98SHG7HSAK/+8jxYwtWZZphrjXm8L9tNjGRFzD
-	 Co5EbJi6dYa20VFPcF6WALg1fONb5b8QUxrUrwv7lVMXohQp2Yl5022ax723CkgRrm
-	 vjziKK5CLOvfHBdo8EWFBfEForFVrIYqEVu0+rb7XC1k0NsLvaUyiqNkf0ekIABxEL
-	 x9TH2ZJZTSPnrr5kWDTDIrNhdNHz4EWxZ5+iEJILmFlBZg4ncel2fnNT5uKhwj7FrP
-	 4Qe3awZag+PMhiZjg0oVFM5MtY4i2Dx47g/HbuqhLPfBbpN+of+O2Tq2dcwwnC/xff
-	 vnRy0fKUeddBQ==
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3bcc2169730so5079421fa.0
-        for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 22:59:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFo+pdFWVxyOZh+Pr+w5eXmev6SuaODTTPTO7B7na5VWMs/ZtTrPGI6rkoJp268gGCHlFHWJmLmHzo8LA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHDYzC6fgPdU1TRvKJhSE/nX3yh1e6yCf/Ne8WvcxppNJpC/UpX
-	mX86alOgAPYIahV4Ne25CE65CIRLR+B+PJWf0115FVw3haLQzI5bM5ognfMFIafjDfuV7/dUYca
-	vy6ggvm8nbSHrRKdEYOUmsT18ejWMlYE=
-X-Received: by 2002:a05:651c:a0d9:20b0:3ac:dd62:754d with SMTP id
- 38308e7fff4ca-3bba5cf31aamr6761421fa.17.1797577195373; Thu, 17 Dec 2026
- 22:59:55 -0800 (PST)
+	s=k20260515; t=1797579162;
+	bh=5RlbSAPpBd69JxxJjw9WaL44y779cUagewW5FnKsSyg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=OwGWceJxlJe/y/qf1t0SwiozgGt30ZUwbHR6mE8JXoGlYlctouv4vJe1wLZ23kUOp
+	 VlZuB4N/QTRl2ekGLGqCmlLM53/hISsvkMerkN6x2xTAmV+wvhdColcsAbwj4Ru8Iu
+	 T1IxKxBuOvt7JNkQi6fMBaYATGhWqxMP0DkicU1VrzVRy1GznJoY/bYVUgu8aAEgsB
+	 I4Rbt08d3EuvC1ptegtDzNRDo7Eryx4yPPE0bzBDFe6oS9vaFj92YNMC10WI0QJQFE
+	 F9Ke13AnWoY0WS+tBtQhfXlZIbTsizqpfNqvWq9O+EiK/26Zjbuys1xKD8wxjRQdQr
+	 QilJTyEQGhHGg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A344849669;
+	Fri, 18 Dec 2026 07:32:41 +0000 (UTC)
+From: Rajan Yadav via B4 Relay <devnull+rajanyadav0307.gmail.com@kernel.org>
+Date: Fri, 18 Dec 2026 01:32:37 -0600
+Subject: [PATCH v4] usb: musb: sunxi: Unregister the generic PHY after
+ dropping its reference
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,168 +83,196 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-submit-h616-uart-fifo-v1-v15-0-61903c94db4a@gmail.com>
- <20261217-submit-h616-uart-fifo-v1-v15-6-61903c94db4a@gmail.com>
- <CAGb2v67wHb7FO5Vdg+G0o7N=HLtPY5+5A6w_G==1CB8b71Djqw@mail.gmail.com> <CADvTj4qM=XGUOaAdNqZFAY1dpPbkZk9K=79MMLBE2Qa7E5uhSw@mail.gmail.com>
-In-Reply-To: <CADvTj4qM=XGUOaAdNqZFAY1dpPbkZk9K=79MMLBE2Qa7E5uhSw@mail.gmail.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Fri, 18 Dec 2026 14:59:43 +0800
-X-Gmail-Original-Message-ID: <CAGb2v65itDu52u0Wfg-jz80b3KEReUr432JmNNa6FKU53WXmpA@mail.gmail.com>
-X-Gm-Features: Aa3M54roh8zl7ZlvWoNq2OUVwNMtdHmqm8ATFc29RgiSfFdyAn3ZhNFo1YfruBg
-Message-ID: <CAGb2v65itDu52u0Wfg-jz80b3KEReUr432JmNNa6FKU53WXmpA@mail.gmail.com>
-Subject: Re: [PATCH v15 06/12] dt-bindings: serial: snps-dw-apb-uart: add
- Allwinner H616
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Benjamin Larsson <benjamin.larsson@genexis.eu>, Christian Marangi <ansuelsmth@gmail.com>, 
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>, Crescent Hsieh <crescentcy.hsieh@moxa.com>, 
-	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-musb-sunxi-unbind-v4-1-4c3edb431010@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAJThJGsC/33Nyw6CMBCF4VcxXVtDL5TqyvcwLnoZdIwUQ4FgC
+ O9uwYXGEJd/cuabkURoECI5bEbSQI8R65BCbjfEXU24AEWfmvCMK8ZYRqsuWhq7MCDtgsXgKTd
+ W+swr6wpF0t2jgRKHxTyd3x07ewPXztC8uGJs6+a5PO3ZvPvn94xm1GvOci1LJ408XiqD952rK
+ zL7Pf8InMk1gSfBFEpY0OCVtr+C+BbyNUEkwQonhIZ9UebltzBN0wuxJ/nASAEAAA==
+X-Change-ID: 20261110-musb-sunxi-unbind-2ab4d0d6bc76
+To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>
+Cc: regressions@lists.linux.dev, Zijun Hu <zijun.hu@oss.qualcomm.com>, 
+ Hans de Goede <hansg@kernel.org>, Chanwoo Choi <cw00.choi@samsung.com>, 
+ Maxime Ripard <mripard@kernel.org>, linux-usb@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Rajan Yadav <rajanyadav0307@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797579161; l=5846;
+ i=rajanyadav0307@gmail.com; s=20261103; h=from:subject:message-id;
+ bh=uNBNtapASZrWVAvju5Gxab2cK0jkYAC9drT3Kg+iEkM=;
+ b=alSjyKcZ9gIFs3FYIm/NcLi/ErOtvjQQPnGLclrYM27d1dF3awcr54bOf4VmyEl1tCK+gnUIm
+ 5aTHzgYPRW2CwXZgO812uZpV4/cQibHu+FfHWNUIpsIgj/zgchuUeo/
+X-Developer-Key: i=rajanyadav0307@gmail.com; a=ed25519;
+ pk=4ZPeiP5qrv2b44q/Obxi2koUS70Q6npbttJnpUoTlgg=
+X-Endpoint-Received: by B4 Relay for rajanyadav0307@gmail.com/20261103 with
+ auth_id=1391
+X-Original-From: Rajan Yadav <rajanyadav0307@gmail.com>
+Reply-To: rajanyadav0307@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 18, 2026 at 4:40=E2=80=AFAM James Hilliard
-<james.hilliard1@gmail.com> wrote:
->
-> On Thu, Dec 17, 2026 at 12:29=E2=80=AFPM Chen-Yu Tsai <wens@kernel.org> w=
-rote:
-> >
-> > Hi,
-> >
-> > On Fri, Dec 18, 2026 at 2:58=E2=80=AFAM James Hilliard
-> > <james.hilliard1@gmail.com> wrote:
-> > >
-> > > The H616 UART has 256-byte transmit and receive FIFOs, but its Design=
-Ware
-> > > component parameter register does not report the FIFO depth. Its opti=
-onal
-> > > register layout also differs from the generic DesignWare integration.
-> >
-> > I had my coding agent go through all the datasheets I have and also did
-> > some testing on the boards I have. It seems that the H6's and H616's
-> > UARTs are the same. So this generation should start with H6:
-> >
-> >
-> >   "allwinner,sun50i-h6-uart", "snps,dw-apb-uart"
-> >
-> >   "allwinner,sun50i-h616-uart", "allwinner,sun50i-h6-uart", "snps,dw-ap=
-b-uart"
-> >
-> > I mostly mapped out the basics for all the SoCs for sunxi using the
-> > datasheets. I'd prefer if we have a bit more time to do all the SoCs
-> > together, and not have to have awkward ordering (in terms of the histor=
-y
-> > of sunxi SoCs).
->
-> I was keeping most separate just to avoid too much churn when
-> working on this series, looks like it's merged now so I can try and
-> prepare a followup adding the rest of the SoCs.
+From: Rajan Yadav <rajanyadav0307@gmail.com>
 
-OK.
+Unbinding musb-sunxi gives a use-after-free (v7.4-rc1, KickPi K5C):
 
-> Should the driver itself have SoC specific matches for all compatibles
-> or just ones that need different compatibles due to needing different
-> size FIFO's for SoC's without FCC based FIFO sizes?
+  BUG: KASAN: slab-use-after-free in devm_usb_phy_release+0x2c/0x68
+  Freed by task 329: ... usb_phy_generic_unregister+0x10/0x1c
+                         sunxi_musb_remove+0x44/0x54
+  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000010
 
-Just the fallback ones, so A10, A31, H6, D1, and A523.
+remove() unregisters the generic PHY before devres drops the
+devm_usb_get_phy() reference, so usb_put_phy() reads freed memory. The
+probe error path for a failed musb-hdrc registration does the same. The
+reference can't be dropped in exit() instead; see commit 498dbd9aea20
+("usb: musb: sunxi: Fix accessing an released usb phy").
 
-Also if we want to keep it clean of duplicates, we might need to send
-fixes for 7.5 to make H616 and A733 use H6 and A523 fallbacks, respectively=
-.
+Let devres unregister the PHY, and add that action before
+devm_usb_get_phy(), so the reference is dropped first. glue->usb_phy is
+then only used in probe(), so make it a local variable.
+
+Tested on v7.4-rc7 with KASAN on the K5C: 12 unbind/bind cycles, no
+report. A test-only hook forcing the devm_usb_get_phy() and musb-hdrc
+registration failures gave no report and left no generic PHY device
+behind; without this patch, the musb-hdrc failure gives the
+use-after-free.
+
+Fixes: 744543c599c4 ("usb: musb: sunxi: Add support for the Allwinner sunxi musb controller")
+Fixes: 498dbd9aea20 ("usb: musb: sunxi: Fix accessing an released usb phy")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
+---
+Changes in v4:
+- Drop patches 2 and 3. They will follow as a separate series, with the
+  state sync discussed on v3 3/3.
+- Make glue->usb_phy a local variable in probe() (Sashiko), in this
+  patch instead of a later cleanup.
+- Add Fixes: 744543c599c4 for the probe error path (Sashiko).
+- Commit message: name the one probe error path with the bug; describe
+  the v7.4-rc7 tests, which now cover both probe error paths.
+- Link to v3: https://patch.msgid.link/20261215-musb-sunxi-unbind-v3-0-b3c338e97f5f@gmail.com
+
+Changes in v3:
+- No changes.
+- Link to v2: https://patch.msgid.link/20261214-musb-sunxi-unbind-v2-0-a763be8ed68b@gmail.com
+
+Changes in v2:
+- Rewrote the message and moved the AI note here; the code is unchanged.
+- Link to v1: https://patch.msgid.link/20261110-musb-sunxi-unbind-v1-0-d821584fc4a4@gmail.com
+
+Not tested: other sunxi SoCs (arm32 builds only), and glue unbind in
+host mode or with traffic.
+
+I used Claude Code (Anthropic, Opus 5.5) on this patch.
+It found the cause, wrote the fix and the tests.
+For v4 it made the code change, wrote the test-only hook, built the
+kernels, ran the v7.4-rc7 tests on my K5C over the serial console,
+and wrote this changelog.
+I reviewed the code, ran the first v7.4-rc1 tests, flashed the SD card
+and power cycled the board.
+---
+ drivers/usb/musb/sunxi.c | 35 ++++++++++++++++++++++-------------
+ 1 file changed, 22 insertions(+), 13 deletions(-)
+
+diff --git a/drivers/usb/musb/sunxi.c b/drivers/usb/musb/sunxi.c
+index a17b1c150626..381e2d52f90b 100644
+--- a/drivers/usb/musb/sunxi.c
++++ b/drivers/usb/musb/sunxi.c
+@@ -84,7 +84,6 @@ struct sunxi_glue {
+ 	struct clk		*clk;
+ 	struct reset_control	*rst;
+ 	struct phy		*phy;
+-	struct platform_device	*usb_phy;
+ 	struct usb_phy		*xceiv;
+ 	enum phy_mode		phy_mode;
+ 	unsigned long		flags;
+@@ -674,6 +673,11 @@ static const struct musb_hdrc_config sunxi_musb_hdrc_config_4eps = {
+ 	.ram_bits	= SUNXI_MUSB_RAM_BITS,
+ };
+ 
++static void sunxi_musb_unregister_usb_phy(void *usb_phy)
++{
++	usb_phy_generic_unregister(usb_phy);
++}
++
+ static int sunxi_musb_probe(struct platform_device *pdev)
+ {
+ 	struct musb_hdrc_platform_data	pdata;
+@@ -681,6 +685,7 @@ static int sunxi_musb_probe(struct platform_device *pdev)
+ 	struct sunxi_glue		*glue;
+ 	struct device_node		*np = pdev->dev.of_node;
+ 	const struct sunxi_musb_cfg	*cfg;
++	struct platform_device		*usb_phy;
+ 	int ret;
+ 
+ 	if (!np) {
+@@ -761,18 +766,28 @@ static int sunxi_musb_probe(struct platform_device *pdev)
+ 		return dev_err_probe(&pdev->dev, PTR_ERR(glue->phy),
+ 				     "Error getting phy\n");
+ 
+-	glue->usb_phy = usb_phy_generic_register();
+-	if (IS_ERR(glue->usb_phy)) {
++	usb_phy = usb_phy_generic_register();
++	if (IS_ERR(usb_phy)) {
+ 		dev_err(&pdev->dev, "Error registering usb-phy %ld\n",
+-			PTR_ERR(glue->usb_phy));
+-		return PTR_ERR(glue->usb_phy);
++			PTR_ERR(usb_phy));
++		return PTR_ERR(usb_phy);
+ 	}
+ 
++	/*
++	 * Registered before devm_usb_get_phy(), so that devres drops the
++	 * reference to the PHY before the PHY device is unregistered.
++	 */
++	ret = devm_add_action_or_reset(&pdev->dev,
++				       sunxi_musb_unregister_usb_phy,
++				       usb_phy);
++	if (ret)
++		return ret;
++
+ 	glue->xceiv = devm_usb_get_phy(&pdev->dev, USB_PHY_TYPE_USB2);
+ 	if (IS_ERR(glue->xceiv)) {
+ 		ret = PTR_ERR(glue->xceiv);
+ 		dev_err(&pdev->dev, "Error getting usb-phy %d\n", ret);
+-		goto err_unregister_usb_phy;
++		return ret;
+ 	}
+ 
+ 	platform_set_drvdata(pdev, glue);
+@@ -792,23 +807,17 @@ static int sunxi_musb_probe(struct platform_device *pdev)
+ 	if (IS_ERR(glue->musb_pdev)) {
+ 		ret = PTR_ERR(glue->musb_pdev);
+ 		dev_err(&pdev->dev, "Error registering musb dev: %d\n", ret);
+-		goto err_unregister_usb_phy;
++		return ret;
+ 	}
+ 
+ 	return 0;
+-
+-err_unregister_usb_phy:
+-	usb_phy_generic_unregister(glue->usb_phy);
+-	return ret;
+ }
+ 
+ static void sunxi_musb_remove(struct platform_device *pdev)
+ {
+ 	struct sunxi_glue *glue = platform_get_drvdata(pdev);
+-	struct platform_device *usb_phy = glue->usb_phy;
+ 
+ 	platform_device_unregister(glue->musb_pdev);
+-	usb_phy_generic_unregister(usb_phy);
+ }
+ 
+ static const struct sunxi_musb_cfg sun4i_a10_musb_cfg = {
+
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261110-musb-sunxi-unbind-2ab4d0d6bc76
+
+Best regards,
+--  
+Rajan Yadav <rajanyadav0307@gmail.com>
 
 
-ChenYu
-
-> >
-> > Here's what the diff would look like based on the current information I
-> > have:
-> >
-> > diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.=
-yaml
-> > b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> > --- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> > +++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> > @@ -51,6 +51,30 @@ properties:
-> >    compatible:
-> >      oneOf:
-> >        - items:
-> > +          - const: allwinner,sun5i-a13-uart
-> > +          - const: allwinner,sun4i-a10-uart
-> > +          - const: snps,dw-apb-uart
-> > +      - items:
-> > +          - enum:
-> > +              - allwinner,sun7i-a20-uart
-> > +              - allwinner,sun8i-a23-uart
-> > +              - allwinner,sun8i-a83t-uart
-> > +              - allwinner,sun8i-h3-uart
-> > +              - allwinner,sun8i-r40-uart
-> > +              - allwinner,sun8i-v3s-uart
-> > +              - allwinner,sun9i-a80-uart
-> > +              - allwinner,sun50i-a64-uart
-> > +          - const: allwinner,sun6i-a31-uart
-> > +          - const: snps,dw-apb-uart
-> > +      - items:
-> > +          - const: allwinner,sun50i-h616-uart
-> > +          - const: allwinner,sun50i-h6-uart
-> > +          - const: snps,dw-apb-uart
-> > +      - items:
-> > +          - const: allwinner,sun60i-a733-uart
-> > +          - const: allwinner,sun55i-a523-uart
-> > +          - const: snps,dw-apb-uart
-> > +      - items:
-> >            - const: renesas,r9a06g032-uart
-> >            - const: renesas,rzn1-uart
-> >            - const: snps,dw-apb-uart
-> > @@ -59,6 +83,13 @@ properties:
-> >            - const: renesas,rzn1-uart
-> >        - items:
-> >            - enum:
-> > +              - allwinner,suniv-f1c100s-uart
-> > +              - allwinner,sun4i-a10-uart
-> > +              - allwinner,sun6i-a31-uart
-> > +              - allwinner,sun20i-d1-uart
-> > +              - allwinner,sun50i-a100-uart
-> > +              - allwinner,sun50i-h6-uart
-> > +              - allwinner,sun55i-a523-uart
-> >                - allwinner,sun60i-a733-uart
-> >                - ambarella,cv75-uart
-> >                - anlogic,dr1v90-uart
-> > <------- cut ------>
-> >
-> >
-> >
-> > > Add a specific compatible to identify this fixed configuration, retai=
-ning
-> > > snps,dw-apb-uart as a fallback.
-> > >
-> > > Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> > > Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-> > > ---
-> > >  Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
-> > >  1 file changed, 1 insertion(+)
-> > >
-> > > diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uar=
-t.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> > > index f380cb0237a9..35555f3bd309 100644
-> > > --- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> > > +++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> > > @@ -59,6 +59,7 @@ properties:
-> > >            - const: renesas,rzn1-uart
-> > >        - items:
-> > >            - enum:
-> > > +              - allwinner,sun50i-h616-uart
-> > >                - ambarella,cv75-uart
-> > >                - anlogic,dr1v90-uart
-> > >                - brcm,bcm11351-dw-apb-uart
-> > >
-> > > --
-> > > 2.53.0
-> > >
-> > >
