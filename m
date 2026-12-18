@@ -1,55 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797581167;
-	b=TfE9Ium7/6DKD4fDq+H/qXPUe+q1aOJo7lHDPAM9OapaE8enkVE93L1otDqVXr/udo8I
-	 MaS/sHLVi26kORty7DGum+eC/wv5WDYFZdd5nWIbZjIS6wOKC4mC76PzDXVU829NToYCI
-	 LofrClYPLOqnr+cE4OQlmQhbnazKRhzSYnC5dPXwYG1A1YXfnECByG7Y4kQSpVAFw5cHn
-	 YHztqghNpg4EaKCVeut0gssebe2zprQxg0ZUJMUnQ9SerIdZZJfBaTYVKcJo0ndVItzxZ
-	 I3e48tRIdDCJ7Bx+056UwFjhSJMuMJLrvlUEgj52IRfYqi9ufmYefdjPTDq3p8ITIZQ==
+	t=1797582738;
+	b=Lx3IghklKwVo4u+3GvMhOkYdvSY5HYV/2bzFZmUsYT1J1V5hO0PAUi9XzLaFy1vwC+dB
+	 wVVTxWTnhMqO6dC1+2uO+yEwTv1t00t4O6eGfKf0smmG4pAJx8OndMLNiqH9xsFpHsGpw
+	 nmq3ddR3m5isUJCRMRZqPn3xsHPG2LoOfr1ilJZNalMxix4eKiwVfW4ffSujBPuMDIWOT
+	 vT0o6wkSG3Opmx6dCZkjxxknZwIU5xbn1hxthYNL4PxT6wnQHngtkLO4Y3APXZwNcIHIX
+	 5oSkD5RP5p26fcPrwKIRi0Cq0kOkBXcJVx/XYjEu46zIP2FecoW18bpUwFGsS7ZyQHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797581167;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Ck0fHRm5GoQgyz4Gc8Z7S5VnZRsl35UdM2goYJvA+Z8=;
-	b=vPYTVPziQzk0H7Zw/F4pV+QShRZV0fpiybBBQeU1OcyNMZw0PQ0bgVFjLAXcHS2NB8/6
-	 WXbmIQIRJr2EZxKaYDJBdxzLNRs8syJgiJbifmQAQNGaDkK2Z7HG320xmwWVwnM3l0Stj
-	 IOQr6IamiP1ajhP5G7VlVa4heRmrJniKQYWZbnXf0g91aL+/TvjQ7xOxCsnpmV3VG4yl5
-	 UNEX0GlTtNj+qtYyWjJ/5pmqs7fUia+4CGklwFwkoVdzDB2Hxl1NZET4XaDnz+TOUpwVZ
-	 IXTHeShjwX+Jref3JCfi2glD/XO7VsZiKwxCXKb+dEI9FLcVDkcGG6S+Lc58jbg9L1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797582738;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ngJApmRQA7b/aDRmRYXxuz1ohzNdlT2NsOZW1rpCX/0=;
+	b=ibObhhUGQAhOhElENRh9qN0Lr8jqmUYL+P51mEcU3mGFqgWfiABb9FiJhmk3pSQphjfd
+	 2l2k7F0rXxg6jE3VLM/vatKAYD53I7feIagZu6R0zDnktt8+4ZJDWca1uXFXSg0F7zbPv
+	 NPMTWbrkvMlFPFm77MGB5k0ZcgODv/Q8WlczBalV6af+DuCAixkI5tam+vUaPC5sJA0Oc
+	 hUX5gf4GLr1ZmyG1ylSF38lIuvitvnw22WQhMRcpzv16v9tsffO4NP68WSEiab6MBLSKt
+	 yQBGJgvixHVtR4OfX49UnSNZiKpx86o+HFCEpHgA0sBP4elDptO/b+Mj/b++qTqfQGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DgUMbo8/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JFijtrYs;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE213606A688
-	for <linux-sunxi@lists.linux.dev>; Fri, 18 Dec 2026 08:06:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C29C606A331
+	for <linux-sunxi@lists.linux.dev>; Fri, 18 Dec 2026 08:32:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C29C606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DgUMbo8/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 490E51F000DD
-	for <linux-sunxi@lists.linux.dev>; Fri, 18 Dec 2026 08:06:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797581167;
-	bh=Ck0fHRm5GoQgyz4Gc8Z7S5VnZRsl35UdM2goYJvA+Z8=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=DgUMbo8/WDsoyn6RXvTCFGe7AYS8qnNwGbIXerypXtLrTV+Skzbfv5pZE+1Zl6ocx
-	 o7rtVpm88qTGH3ug19bkpdx4juNWp8WafF6945gOpZOw3CWx0/FrnK98xTVF96tvMT
-	 cNFTOjCd1KQzgEEgXAatMbnmlqWzJ+AgmqrM+XvEhJmZny+PXEJEPp2iRQD02f4WKQ
-	 Le1/D3ppVGWD0iZzrOKBJOZUlBeD4IRIUyzx4nBtcTkYMyh2RARSaFoJSMjigTliLz
-	 JRAOoOnphOpPACcCPtjPD/IyQaQbrgHufH0jwK/nl9RE5j0TPW2hQvTVuP0z9/tNe4
-	 bLyw7Z13vQuDw==
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3bd18f1513fso2455111fa.1
-        for <linux-sunxi@lists.linux.dev>; Fri, 18 Dec 2026 00:06:07 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGXec2R9ZurFKCpmfoBCF9BcD4EepxPvzoH2Nv4vAVf0pBdvLrEzkdCeQDE09kbrf1Bq1ZjZQ2TEjkS1A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGrr3EURE/+l3PWXALKP3JlpreaVGokjNLx0KDCL8EwjBgH8WuG
-	pbA47K/TIvksojJttE6S/7QsT8OHTEInOVArTb4A/aKW14StRCEZz3jZAen+rzAh2isj2j+IckW
-	T9BofrDh/se+sOjA30sj262xjczQR3lM=
-X-Received: by 2002:a05:6512:1195:b0:5c3:7f98:6dc3 with SMTP id
- 2adb3069b0e04-5c55ac86c52mr1069258e87.36.1797581165699; Fri, 18 Dec 2026
- 00:06:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JFijtrYs
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so235674f8f.0
+        for <linux-sunxi@lists.linux.dev>; Fri, 18 Dec 2026 00:32:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797582736; x=1798187536; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ngJApmRQA7b/aDRmRYXxuz1ohzNdlT2NsOZW1rpCX/0=;
+        b=JFijtrYsHHBOfi//G8nbHyKhifa3Z7MNt80EXTAdUV4KFkoMtbX6wBUf1ZbqNOX718
+         JMcL2vuQUuRWPiFBIDsJ5CAcbWqsDXvshbKyL10dutn3L7sV99+lfWATvfdqKWHhSLng
+         eQHrgzgwsayLm31EbCv1exUZd9NXrNFa99fLZqkahn72AT+wAPWhJc/jkfD9Svz++bpy
+         2DCg7PnIYuy7k7XbtDsnb00DGVAWIifOf1L+P25j9Zooeq+OfJP/I50Pxa79FxJEfDah
+         UVK8iYA/ryM5K1oiCvdDVhpRyeaJpa/CmzBpEEpdEg+nOJswlJQa8DqrR4byURv4gxMq
+         T2eg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797582736; x=1798187536;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ngJApmRQA7b/aDRmRYXxuz1ohzNdlT2NsOZW1rpCX/0=;
+        b=rXdwavg7+uai16mqqTcVxdxpX/pp5Tw/f9NJN9U4PPPogRvtGbRcFWcU8Ov4ObT/xk
+         9btHU68FBI5h2L8LRJXuK1SacFKBJmkzJR5hpqneL140jpixNkR8Q5bPCA1WLpSMtTaS
+         faWjgeBDRlQfTIXrIvqmdezHRDYzQLz0FfeFt7CvYSHF0CXFJehkfSvGGFKltodgOPaX
+         eApYsSldYAkxLg/oCI5pKEEdQGnltcPlEvKXddL0yJDMVbw2R0PCROjdP2PvFe+SFzpE
+         q4nzyWHqffPJbpyvC0+EkqkV1vT5CPt4p+S18xv87c/2iwpnWFVx0iq8RhfAKLyWC/w6
+         njvw==
+X-Forwarded-Encrypted: i=1; AL+hErERZ7X0EG5VkMEHXWdmUR4rjiKB9Onrk8zx6ZhK8bqgtbrG0N41TgTMnIRaCdu3ZoTjkuLDnFp2mYOFSw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEQeZSSPRB6ABFHTiilFdD8CnexLPmo2JNm7LVJ2VtvLEiKTkIy
+	j/gU3fzINS0xbfcnjRIjE3PB4J9wV4CkyEf6ZtVMyQQH7EvwD0+cjO1m
+X-Gm-Gg: AZFdTZdF0tKrDEa1oUjOQTfrIpFIXQzZP0McKkFIADyKqLlEuyFZEFskAXb0omREpEo
+	zsBJi5XPuqJd/AfSP+EbKjp9vxKPKkl33SUrJ2zn8MT8NALeNZr4V19wHIsLZ1ux5SISxz/fOFu
+	h106TVvR1lUfSijdLP1aGHIMMNrQ4FIhYRaswkE0uaOlMblF0tuVD+FgvDzvTwu6nE4e5t8TF6n
+	w+J4Vpq2Yf4aER8BWMavp0EbkG/wxwYWOCDfVWQY1Kh3d4/LadnyMTdKFtOfjc8+Qo1LKwNne6c
+	1Dsr5WCVkTAuvHXzoCwbrfgCZWpMO2zAM+zNnmOkyLHDUPCqlvxT+5SsA/Y53yCh+f9zGpzRGSL
+	2ILCXYC/2i6oBP17kpUcae43N3H9CwWLJqOnQ09iSftj5UrfyUaa4tEQ6UTHdz3/WASh62Q/inx
+	6kamkAPrgYkz5rMDNQBflumrFRurBYPpmlKpvdPnSUs4B1LwH5mtmt9g23pfvA+nIS3nP3DLDJ5
+	5+8qL9lZnUkU4y9zEDYCjUf2l0RY4igQ9bbMEFRrl+kCeNAG2hKopbatb+PRwJXIY1HW/519MPl
+	WB3vcOliJaFomiJQMtkpvRbJepHReuZJB5WGJtn5M/MAjDpLHiaO5cqgD+RMxcjOPC1QUIxU
+X-Received: by 2002:a05:6000:2dc9:b0:4b5:7aed:6812 with SMTP id ffacd0b85a97d-4ec1d0dd3a7mr8511347f8f.4.1797582736228;
+        Fri, 18 Dec 2026 00:32:16 -0800 (PST)
+Received: from angelo-Precision-7550 ([87.120.97.30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e616sm19556541f8f.14.2026.12.18.00.32.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 00:32:15 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: James Hilliard <james.hilliard1@gmail.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	devicetree@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [PATCH v3] riscv: dts: allwinner: d1s-t113: Add UART compatible
+Date: Fri, 18 Dec 2026 09:32:13 +0100
+Message-ID: <20261218083213.1748415-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,134 +108,92 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213013127.3204917-1-alastair@d-silva.org>
- <20261213013127.3204917-2-alastair@d-silva.org> <20261218-thundering-automatic-sheep-e2ae79@quoll>
- <CAGb2v66_gwFQgQ=2Q70HKrZBPZ6StAP734atWKQw1tHVsa_mGg@mail.gmail.com> <b9c4d3136f9e2d5e426f997c6987ec84d89ce222.camel@d-silva.org>
-In-Reply-To: <b9c4d3136f9e2d5e426f997c6987ec84d89ce222.camel@d-silva.org>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Fri, 18 Dec 2026 16:05:51 +0800
-X-Gmail-Original-Message-ID: <CAGb2v64F8yGc5umw8_o5_qexrWDnt_MaEJMxcqZjqMfZPG7xVg@mail.gmail.com>
-X-Gm-Features: Aa3M54r0PVzqBHIaEMu_A4jGZhetp9ngx0HV3mSywULhLROmW_-ztpBFheNifrY
-Message-ID: <CAGb2v64F8yGc5umw8_o5_qexrWDnt_MaEJMxcqZjqMfZPG7xVg@mail.gmail.com>
-Subject: Re: [PATCH v3 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and OHCI
-To: "Alastair D'Silva" <alastair@d-silva.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Andre Przywara <andre.przywara@arm.com>, Enzo Adriano <enzo.adriano.code@gmail.com>, 
-	linux-sunxi@lists.linux.dev, Rob Herring <robh@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Alan Stern <stern@rowland.harvard.edu>, Samuel Holland <samuel@sholland.org>, 
-	Maxime Ripard <mripard@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Daniel Golle <daniel@makrotopia.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, linux-usb@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Fri, Dec 18, 2026 at 3:49=E2=80=AFPM Alastair D'Silva <alastair@d-silva.=
-org> wrote:
->
-> On Fri, 2026-12-18 at 14:52 +0800, Chen-Yu Tsai wrote:
-> > On Fri, Dec 18, 2026 at 2:22=E2=80=AFPM Krzysztof Kozlowski <krzk@kerne=
-l.org> wrote:
-> > >
-> > >
-> > > On Sun, 13 Dec 2026 12:31:20 +1100, Alastair D'Silva wrote:
-> > > > Add dedicated schemas for the Allwinner A733 USB 2.0 EHCI and OHCI =
-host
-> > > > controllers.
-> > > >
-> > > > The A733 EHCI controller requires five clocks (USB subsystem AHB,
-> > > > companion OHCI AHB, EHCI AHB, companion OHCI 12 MHz, and MSI-Lite2 =
-MBUS
-> > > > DMA) and two resets. The OHCI controller requires four clocks and o=
-ne
-> > > > reset.
-> > > >
-> > > > Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> > > > ---
-> > > >  .../usb/allwinner,sun60i-a733-ehci.yaml       | 77 +++++++++++++++=
-++++
-> > > >  .../usb/allwinner,sun60i-a733-ohci.yaml       | 72 +++++++++++++++=
-++
-> > > >  2 files changed, 149 insertions(+)
-> > > >  create mode 100644 Documentation/devicetree/bindings/usb/allwinner=
-,sun60i-a733-ehci.yaml
-> > > >  create mode 100644 Documentation/devicetree/bindings/usb/allwinner=
-,sun60i-a733-ohci.yaml
-> > > >
-> > >
-> > > Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.co=
-m>
-> >
-> > Rob was saying that the MSI-lite clock probably should be an interconne=
-ct
-> > or power domain provider. I would agree. The clock does not feed this
-> > peripheral directly.
-> >
-> >
-> > ChenYu
->
-> Agreed, this will affect a number of peripherals.
->
-> I asked Rob on the GMAC thread [1] how best to model the shared MSI-Lite
-> blocks (affecting A733 GMAC0, USB 2.0, and USB 3.0), but have not had a
-> reply yet. I also saw your note on the CCU thread [2].
->
-> Which DT representation vould you recommend for MSI-Lite0 and
-> MSI-Lite2?
->
-> 1. A "simple-pm-bus" node wrapping the masters behind each MSI-Lite
->    block and holding its MBUS/AHB clocks.
+Add the "allwinner,sun20i-d1-uart" compatible to the six UARTs, with
+"snps,dw-apb-uart" as the fallback. 8250_dw then reads the FIFO depth
+of each UART from its FIFO Clock Control register: 64 bytes on UART0,
+256 bytes on the others.
 
-simple-pm-bus is probably not the right one, since the bus view is only
-for the AHB side. Plus we also have peripherals like the GMAC that sit
-behind the MSI-Lite but have a dedicated MBUS (NSI) gate.
+The ARM T113 boards use this dtsi too, through sun8i-t113s.dtsi.
 
-And then we have peripherals not behind the MSI-Lite, but whose address
-is in between two peripherals that are. The whole design is just weird.
+Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+---
+The compatible is documented in tty-testing by commit 1a0defaa83220
+("dt-bindings: serial: snps-dw-apb-uart: add Allwinner D1"). The
+driver change is commit 031a3d6de3fb2 ("serial: 8250_dw: configure the
+Allwinner D1 UARTs"). With that binding, dtbs_check of the T113 and D1
+boards is clean.
 
-> 2. A power-domain provider node per MSI-Lite block (managing the MBUS
->    clock via pm_clk / genpd), referenced via "power-domains" from each
->    master (ehci0/1, ohci0/1, dwc3, gmac0).
->
-> 3. An interconnect provider for MSI-Lite (and NSI), referenced via
->    "interconnects".
+Changes in v3:
+- Sent alone, for the sunxi tree [Krzysztof Kozlowski].
+- The binding and the driver change now come from James Hilliard's
+  series, so patches 1 and 2 of v2 are dropped.
+- Link to v2: https://lore.kernel.org/r/20261217100130.2445917-4-angelo.compagnucci@gmail.com
 
-The NSI is definitely the interconnect provider. The MSI-Lite is a bit
-iffy, partially because it covers both the AHB side and the MBUS side.
-Also we don't have any information about the actual MSI-Lite bridge.
+ arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-So a power-domain provider covering the MBUS side (with the AHB side
-covered by proper clock parents) is probably the better compromise.
-We'd have a small stub driver that enables the clock (since there's
-no information about any other registers to poke).
+diff --git a/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi b/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
+index 13b1e57166040..ab023fd1b26f8 100644
+--- a/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
++++ b/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
+@@ -321,7 +321,7 @@ wdt: watchdog@20500a0 {
+ 		};
+ 
+ 		uart0: serial@2500000 {
+-			compatible = "snps,dw-apb-uart";
++			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
+ 			reg = <0x2500000 0x400>;
+ 			reg-io-width = <4>;
+ 			reg-shift = <2>;
+@@ -334,7 +334,7 @@ uart0: serial@2500000 {
+ 		};
+ 
+ 		uart1: serial@2500400 {
+-			compatible = "snps,dw-apb-uart";
++			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
+ 			reg = <0x2500400 0x400>;
+ 			reg-io-width = <4>;
+ 			reg-shift = <2>;
+@@ -347,7 +347,7 @@ uart1: serial@2500400 {
+ 		};
+ 
+ 		uart2: serial@2500800 {
+-			compatible = "snps,dw-apb-uart";
++			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
+ 			reg = <0x2500800 0x400>;
+ 			reg-io-width = <4>;
+ 			reg-shift = <2>;
+@@ -360,7 +360,7 @@ uart2: serial@2500800 {
+ 		};
+ 
+ 		uart3: serial@2500c00 {
+-			compatible = "snps,dw-apb-uart";
++			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
+ 			reg = <0x2500c00 0x400>;
+ 			reg-io-width = <4>;
+ 			reg-shift = <2>;
+@@ -373,7 +373,7 @@ uart3: serial@2500c00 {
+ 		};
+ 
+ 		uart4: serial@2501000 {
+-			compatible = "snps,dw-apb-uart";
++			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
+ 			reg = <0x2501000 0x400>;
+ 			reg-io-width = <4>;
+ 			reg-shift = <2>;
+@@ -386,7 +386,7 @@ uart4: serial@2501000 {
+ 		};
+ 
+ 		uart5: serial@2501400 {
+-			compatible = "snps,dw-apb-uart";
++			compatible = "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
+ 			reg = <0x2501400 0x400>;
+ 			reg-io-width = <4>;
+ 			reg-shift = <2>;
 
-> Also, following your comment on the CCU thread about AHB bus gates:
-> should bus-ehci0/1, bus-ohci0/1, and bus-otg be reparented under
-> ahb-usb-sys in ccu-sun60i-a733.c instead of listing ahb-usb-sys in the
-> EHCI/OHCI nodes?
+base-commit: c9700803be8261f3f0bb59c6032936a4c54ac95e
+-- 
+2.53.0
 
-Yes.
-
-I had my coding agent try to come up with a system bus diagram and fixes
-for the clock parents, but I haven't reviewed it yet. You can send your
-patches and I'll check them against the diagrams in the user manual and
-my agent's output.
-
-
-Thanks
-ChenYu
-
-> Once we agree on the structure, I will align the USB 2.0, USB 3.0, and
-> GMAC series to match.
-> [1] https://lore.kernel.org/r/20261211221313.1154022-1-alastair@d-silva.o=
-rg
-> [2] https://lore.kernel.org/r/CAGb2v64W76T0EiHYe8Gr1geJUF7qVb--f2c+66pukP=
-LoWHeiWg@mail.gmail.com
->
-> Cheers,
->
-> --
-> Alastair D'Silva
->
