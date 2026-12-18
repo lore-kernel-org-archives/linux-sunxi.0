@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797576746;
-	b=rwwOHSWSwPOlX4R67UoIWCSfD4KCHiVJ4Sg1MZzG1ToAgSTx15UPOwXgsOI+7cwMM2eu
-	 rqiixseSLg+HHZ8gT03FXDkEIAR65bEfLZI+HtGsPKqcicrPCrpSonPSgpaaJBtF1BjzJ
-	 Bu5XAdiWaDYF/bCrRtji/2eb6s9Nl16yKu2od8N5l9q3WkwXAgz4QC7dYejPlMPXOZYOM
-	 9ZZomuBRULRskAL8rpvHNGNrBC6LrLm5ElR+tt6BHK42k90+O9sL8pnJsrec6ULSM7cfu
-	 L9hfLEoZsDqc0hZVY5D6flXe4aXdVV72guCX9NaWNNZotB3pLOvzzfc8v/yt5S61FZA==
+	t=1797577197;
+	b=wDLT+c8FmxHMDKtEMtXXdBFbfWLtxn9BauD6apO0WGJJH4K4heVk7IJ+zsjELZHv3S8Q
+	 GoBQ0pwWu3vHJK1vuDLMjPb8UWr3pym367FYI95Zvi5I9O4DTr/tDkT4ymbQkXCv4DD1I
+	 ocX15fRqvkDyWw9vE9Um8HB/gmFM9e9f52EFr5mTtYH4220xAi0JzdLexMJmscKrYN8yk
+	 5xCBtIhdRrKbYM2kKjv8N6PfjDqawtKTYq9HKAtgR7xih+oypJjMDbuljAZwB+msHCKy3
+	 7hH9FDBka7dCsB3r6a/CgmKhZEsAmaBG7llYyL+56eFZy3ItDXI7uyxIuAQ15rmvRbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797576746;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797577197;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Fqr51GGCpHBRzT856YwdOvKyRKBjVp08F0YtMaSNdnM=;
-	b=alT0xTlgg2YAhUxvxbfqeT9d0YlU1mc+VzRNy6KgZwEDZJfPFETwJP4E2RXWb63zYJaE
-	 gO4NgemC9UM1Hr8E9tuuTySE2Bc8hlrp+lYdz+FAQIOa/ulT3i0/NiZRp13P2iNTTxTfX
-	 tp3R0VYcncGZGMNfRlKBoSvHpb1OKwRw0LRd8YKs1SK9pZlfio30GGZDNZOFHoSZX/Pwb
-	 B3oGnUkl0gEJC2W2o4B5JislAWd26JIhJGLM+YbQhaHsNt2ORh3Uc8t40iW7FJ2B0s2cC
-	 OmIh9En3SbgmMIRzbtnJWjJrgdDWeB8/d2GQnV3mXSzMRhAay79GAtX8vZjlwmwZfiw==
+	bh=lEyYbQah6GKaX9zKgKcmDe415yH9mCprLPIY7HaOqG0=;
+	b=Jop9taBrpeqRGFXPWMs3bZa+fj8mm6da+tPp9Uq3G9RTTtL8jathyrfAPwwQGZ/R4jah
+	 anSsLNrgGXzNVdYBKOtdEea8F+WxvlTHfpV+R93tVrJQBfrC+jTy5TQLdEg69NOOEOAlJ
+	 ZTb2TAYkOhnmw4axAxPgzfCKHCgS9p3Ca/kG/FfrEHeWlf5S50Sp06lQdeV5A7OTNFGIC
+	 fNu2L2Ocj8h3NbI8Q8Mi3V74Tas+U0i0HSSEYMupnh+IIyDdoAy1/msbxgWznjJxYranp
+	 TWfaqhX18xyHefnkdwEWzG1wL6Qd93qOJ7Dgw+/H+LuICMRQrodZzyBnyjMXDz4DS+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFaZT4rE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgCCZb5k;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F21D4606A339
-	for <linux-sunxi@lists.linux.dev>; Fri, 18 Dec 2026 06:52:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51167606A32F
+	for <linux-sunxi@lists.linux.dev>; Fri, 18 Dec 2026 06:59:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZFaZT4rE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA8181F008B5
-	for <linux-sunxi@lists.linux.dev>; Fri, 18 Dec 2026 06:52:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgCCZb5k
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBEDC1F000E8
+	for <linux-sunxi@lists.linux.dev>; Fri, 18 Dec 2026 06:59:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797576745;
-	bh=Fqr51GGCpHBRzT856YwdOvKyRKBjVp08F0YtMaSNdnM=;
+	s=k20260515; t=1797577197;
+	bh=lEyYbQah6GKaX9zKgKcmDe415yH9mCprLPIY7HaOqG0=;
 	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=ZFaZT4rEGHCM2eo/FC1oTf31LxCUfG6vEW4ZD+0lpzgPenUXNso3CgUV9H5kF94I5
-	 N+aKBGGIh7Jr9eqfn8NfwFxsdnxfQc+zmdZE7tquJJGcoMMRHESSfLz4ERylcTIGu3
-	 X+K9fUB63zCdYqhFrOSroCeGvI7zaW6HY99X//qfIrdz016fWjjLps5942zqiBHRtq
-	 D0dyVJjgzGk3vzn5+HHuJ7XcmMMd5+bL0ULwGHn87h+zqWXLyt9gH9Ay2WQr2omxGh
-	 CpYHPYPmF2EUax3xCETFpK5z/SWZq4cIoJLfFCVpvo731aGQVfx3zg8cHA6Qi2wKZQ
-	 kTsfqyx6z/h7w==
-Received: by mail-lj1-f177.google.com with SMTP id 38308e7fff4ca-3ace304021eso16156441fa.2
-        for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 22:52:25 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEZMBKSv+LfnlwtApfLBsc8ui6j2r8ztCMHExkHKctOq/iF7zi0K5Zmfi2IUw2wWIH6VXIAKZJqjpjlXQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGfxKsRyMKZ29ojMccybAVWRG+t08lpipMPiHl7SAC2snXHqr2L
-	QZeR3NDFfLS8eeiXrmJVvRKgLwADoJnFPjcSuzSzhcVOWfEFyIPL1Iukng6xoAjLbpNZ9ZEmZIo
-	fLdvupiKzKGk57IxPeI5R0tmkMuQcq7s=
-X-Received: by 2002:a05:651c:1581:b0:3b0:4272:9201 with SMTP id
- 38308e7fff4ca-3bba5500b77mr10222041fa.7.1797576743938; Thu, 17 Dec 2026
- 22:52:23 -0800 (PST)
+	b=VgCCZb5kHDjsGf1GrPrQ9wILK7I98SHG7HSAK/+8jxYwtWZZphrjXm8L9tNjGRFzD
+	 Co5EbJi6dYa20VFPcF6WALg1fONb5b8QUxrUrwv7lVMXohQp2Yl5022ax723CkgRrm
+	 vjziKK5CLOvfHBdo8EWFBfEForFVrIYqEVu0+rb7XC1k0NsLvaUyiqNkf0ekIABxEL
+	 x9TH2ZJZTSPnrr5kWDTDIrNhdNHz4EWxZ5+iEJILmFlBZg4ncel2fnNT5uKhwj7FrP
+	 4Qe3awZag+PMhiZjg0oVFM5MtY4i2Dx47g/HbuqhLPfBbpN+of+O2Tq2dcwwnC/xff
+	 vnRy0fKUeddBQ==
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3bcc2169730so5079421fa.0
+        for <linux-sunxi@lists.linux.dev>; Thu, 17 Dec 2026 22:59:56 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFo+pdFWVxyOZh+Pr+w5eXmev6SuaODTTPTO7B7na5VWMs/ZtTrPGI6rkoJp268gGCHlFHWJmLmHzo8LA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHDYzC6fgPdU1TRvKJhSE/nX3yh1e6yCf/Ne8WvcxppNJpC/UpX
+	mX86alOgAPYIahV4Ne25CE65CIRLR+B+PJWf0115FVw3haLQzI5bM5ognfMFIafjDfuV7/dUYca
+	vy6ggvm8nbSHrRKdEYOUmsT18ejWMlYE=
+X-Received: by 2002:a05:651c:a0d9:20b0:3ac:dd62:754d with SMTP id
+ 38308e7fff4ca-3bba5cf31aamr6761421fa.17.1797577195373; Thu, 17 Dec 2026
+ 22:59:55 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,58 +59,168 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261213013127.3204917-1-alastair@d-silva.org>
- <20261213013127.3204917-2-alastair@d-silva.org> <20261218-thundering-automatic-sheep-e2ae79@quoll>
-In-Reply-To: <20261218-thundering-automatic-sheep-e2ae79@quoll>
+References: <20261217-submit-h616-uart-fifo-v1-v15-0-61903c94db4a@gmail.com>
+ <20261217-submit-h616-uart-fifo-v1-v15-6-61903c94db4a@gmail.com>
+ <CAGb2v67wHb7FO5Vdg+G0o7N=HLtPY5+5A6w_G==1CB8b71Djqw@mail.gmail.com> <CADvTj4qM=XGUOaAdNqZFAY1dpPbkZk9K=79MMLBE2Qa7E5uhSw@mail.gmail.com>
+In-Reply-To: <CADvTj4qM=XGUOaAdNqZFAY1dpPbkZk9K=79MMLBE2Qa7E5uhSw@mail.gmail.com>
 Reply-To: wens@kernel.org
 From: Chen-Yu Tsai <wens@kernel.org>
-Date: Fri, 18 Dec 2026 14:52:11 +0800
-X-Gmail-Original-Message-ID: <CAGb2v66_gwFQgQ=2Q70HKrZBPZ6StAP734atWKQw1tHVsa_mGg@mail.gmail.com>
-X-Gm-Features: Aa3M54o12KSmKOz5xawVQYhlf2C9ikptt7TNNHWMNzuKa7EjJqmSpy8nRmixYBM
-Message-ID: <CAGb2v66_gwFQgQ=2Q70HKrZBPZ6StAP734atWKQw1tHVsa_mGg@mail.gmail.com>
-Subject: Re: [PATCH v3 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and OHCI
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: "Alastair D'Silva" <alastair@d-silva.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Andre Przywara <andre.przywara@arm.com>, Enzo Adriano <enzo.adriano.code@gmail.com>, 
-	linux-sunxi@lists.linux.dev, Rob Herring <robh@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Alan Stern <stern@rowland.harvard.edu>, Samuel Holland <samuel@sholland.org>, 
-	Maxime Ripard <mripard@kernel.org>, linux-arm-kernel@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Daniel Golle <daniel@makrotopia.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, linux-usb@vger.kernel.org
+Date: Fri, 18 Dec 2026 14:59:43 +0800
+X-Gmail-Original-Message-ID: <CAGb2v65itDu52u0Wfg-jz80b3KEReUr432JmNNa6FKU53WXmpA@mail.gmail.com>
+X-Gm-Features: Aa3M54roh8zl7ZlvWoNq2OUVwNMtdHmqm8ATFc29RgiSfFdyAn3ZhNFo1YfruBg
+Message-ID: <CAGb2v65itDu52u0Wfg-jz80b3KEReUr432JmNNa6FKU53WXmpA@mail.gmail.com>
+Subject: Re: [PATCH v15 06/12] dt-bindings: serial: snps-dw-apb-uart: add
+ Allwinner H616
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	=?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Benjamin Larsson <benjamin.larsson@genexis.eu>, Christian Marangi <ansuelsmth@gmail.com>, 
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>, Crescent Hsieh <crescentcy.hsieh@moxa.com>, 
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, 
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 18, 2026 at 2:22=E2=80=AFPM Krzysztof Kozlowski <krzk@kernel.or=
-g> wrote:
+On Fri, Dec 18, 2026 at 4:40=E2=80=AFAM James Hilliard
+<james.hilliard1@gmail.com> wrote:
 >
+> On Thu, Dec 17, 2026 at 12:29=E2=80=AFPM Chen-Yu Tsai <wens@kernel.org> w=
+rote:
+> >
+> > Hi,
+> >
+> > On Fri, Dec 18, 2026 at 2:58=E2=80=AFAM James Hilliard
+> > <james.hilliard1@gmail.com> wrote:
+> > >
+> > > The H616 UART has 256-byte transmit and receive FIFOs, but its Design=
+Ware
+> > > component parameter register does not report the FIFO depth. Its opti=
+onal
+> > > register layout also differs from the generic DesignWare integration.
+> >
+> > I had my coding agent go through all the datasheets I have and also did
+> > some testing on the boards I have. It seems that the H6's and H616's
+> > UARTs are the same. So this generation should start with H6:
+> >
+> >
+> >   "allwinner,sun50i-h6-uart", "snps,dw-apb-uart"
+> >
+> >   "allwinner,sun50i-h616-uart", "allwinner,sun50i-h6-uart", "snps,dw-ap=
+b-uart"
+> >
+> > I mostly mapped out the basics for all the SoCs for sunxi using the
+> > datasheets. I'd prefer if we have a bit more time to do all the SoCs
+> > together, and not have to have awkward ordering (in terms of the histor=
+y
+> > of sunxi SoCs).
 >
-> On Sun, 13 Dec 2026 12:31:20 +1100, Alastair D'Silva wrote:
-> > Add dedicated schemas for the Allwinner A733 USB 2.0 EHCI and OHCI host
-> > controllers.
-> >
-> > The A733 EHCI controller requires five clocks (USB subsystem AHB,
-> > companion OHCI AHB, EHCI AHB, companion OHCI 12 MHz, and MSI-Lite2 MBUS
-> > DMA) and two resets. The OHCI controller requires four clocks and one
-> > reset.
-> >
-> > Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> > ---
-> >  .../usb/allwinner,sun60i-a733-ehci.yaml       | 77 +++++++++++++++++++
-> >  .../usb/allwinner,sun60i-a733-ohci.yaml       | 72 +++++++++++++++++
-> >  2 files changed, 149 insertions(+)
-> >  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun=
-60i-a733-ehci.yaml
-> >  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun=
-60i-a733-ohci.yaml
-> >
->
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> I was keeping most separate just to avoid too much churn when
+> working on this series, looks like it's merged now so I can try and
+> prepare a followup adding the rest of the SoCs.
 
-Rob was saying that the MSI-lite clock probably should be an interconnect
-or power domain provider. I would agree. The clock does not feed this
-peripheral directly.
+OK.
+
+> Should the driver itself have SoC specific matches for all compatibles
+> or just ones that need different compatibles due to needing different
+> size FIFO's for SoC's without FCC based FIFO sizes?
+
+Just the fallback ones, so A10, A31, H6, D1, and A523.
+
+Also if we want to keep it clean of duplicates, we might need to send
+fixes for 7.5 to make H616 and A733 use H6 and A523 fallbacks, respectively=
+.
 
 
 ChenYu
+
+> >
+> > Here's what the diff would look like based on the current information I
+> > have:
+> >
+> > diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.=
+yaml
+> > b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+> > --- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+> > +++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+> > @@ -51,6 +51,30 @@ properties:
+> >    compatible:
+> >      oneOf:
+> >        - items:
+> > +          - const: allwinner,sun5i-a13-uart
+> > +          - const: allwinner,sun4i-a10-uart
+> > +          - const: snps,dw-apb-uart
+> > +      - items:
+> > +          - enum:
+> > +              - allwinner,sun7i-a20-uart
+> > +              - allwinner,sun8i-a23-uart
+> > +              - allwinner,sun8i-a83t-uart
+> > +              - allwinner,sun8i-h3-uart
+> > +              - allwinner,sun8i-r40-uart
+> > +              - allwinner,sun8i-v3s-uart
+> > +              - allwinner,sun9i-a80-uart
+> > +              - allwinner,sun50i-a64-uart
+> > +          - const: allwinner,sun6i-a31-uart
+> > +          - const: snps,dw-apb-uart
+> > +      - items:
+> > +          - const: allwinner,sun50i-h616-uart
+> > +          - const: allwinner,sun50i-h6-uart
+> > +          - const: snps,dw-apb-uart
+> > +      - items:
+> > +          - const: allwinner,sun60i-a733-uart
+> > +          - const: allwinner,sun55i-a523-uart
+> > +          - const: snps,dw-apb-uart
+> > +      - items:
+> >            - const: renesas,r9a06g032-uart
+> >            - const: renesas,rzn1-uart
+> >            - const: snps,dw-apb-uart
+> > @@ -59,6 +83,13 @@ properties:
+> >            - const: renesas,rzn1-uart
+> >        - items:
+> >            - enum:
+> > +              - allwinner,suniv-f1c100s-uart
+> > +              - allwinner,sun4i-a10-uart
+> > +              - allwinner,sun6i-a31-uart
+> > +              - allwinner,sun20i-d1-uart
+> > +              - allwinner,sun50i-a100-uart
+> > +              - allwinner,sun50i-h6-uart
+> > +              - allwinner,sun55i-a523-uart
+> >                - allwinner,sun60i-a733-uart
+> >                - ambarella,cv75-uart
+> >                - anlogic,dr1v90-uart
+> > <------- cut ------>
+> >
+> >
+> >
+> > > Add a specific compatible to identify this fixed configuration, retai=
+ning
+> > > snps,dw-apb-uart as a fallback.
+> > >
+> > > Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> > > Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+> > > ---
+> > >  Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
+> > >  1 file changed, 1 insertion(+)
+> > >
+> > > diff --git a/Documentation/devicetree/bindings/serial/snps-dw-apb-uar=
+t.yaml b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+> > > index f380cb0237a9..35555f3bd309 100644
+> > > --- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+> > > +++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+> > > @@ -59,6 +59,7 @@ properties:
+> > >            - const: renesas,rzn1-uart
+> > >        - items:
+> > >            - enum:
+> > > +              - allwinner,sun50i-h616-uart
+> > >                - ambarella,cv75-uart
+> > >                - anlogic,dr1v90-uart
+> > >                - brcm,bcm11351-dw-apb-uart
+> > >
+> > > --
+> > > 2.53.0
+> > >
+> > >
