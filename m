@@ -1,79 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797579163;
-	b=NjRGBr4R/5M/Gx/rpuE5AH4/9ouVnwDgbucoDNNemQiPdus1QrZkvc4pRdXZcAN53rOZ
-	 z3W/6zHexMYO7DOUsPMmtI+9DCEiDZxFRmPR8wy+1d9js7Jn4w0UXtKhmHBKxDHUm1VHQ
-	 Lp4oQMbzRNj1bxQqE3gG3nH64gfMS0cZMrMuemMLpHC4Pt+aPONHgg3yEeQrOVPTxMGdT
-	 5SnL8F8YCkUNp9+mNc/QngpnvkQw/ScYDlts8ATjrFa5g6l20BN8SCeLz7YX9+7+lL2LV
-	 qPgub5HZwGYLxc8dGRLiWnDW5b0O25nrgZJ6IadJuyrwpfZ9a/xWoVfOL2wG2zxjR4A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797579163;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5RlbSAPpBd69JxxJjw9WaL44y779cUagewW5FnKsSyg=;
-	b=OG4rLoPhb4sgL1BKSBMgonwemfxBSdrcGDUb1E+dORvPVHK4h7hAUO7rkhUclIvZG4WW
-	 aeyIrTp8NM2MkyOUXRoLL3akfPFxaUdjzMHKvNCHrW5SJA9vYWJV/dWp2uOnxILUYC/5P
-	 2xb20Z8fLGCGzz9/5CWyfm4FnnOtTMSbOV4qiA1ArI5JGCcmebHcGRRIrB/PHhe2iNHFB
-	 Qre57qGquw8HQrNHoWTx+vKDmeDv0cakBg+6Rsv1r7x8ZmNoV/gJI8OlXYVoKEx21tE7j
-	 AZqoNivku2RFqIx7WRczcwq16BRgPHpSBUAoWdJUF808VvmDtwvHC86o3XoKg2zNwlg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwGWceJx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48CF6606A32D;
-	Fri, 18 Dec 2026 07:32:43 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwGWceJx
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797579162;
-	b=rGGEp+mx6NloLUagNc1sj83q/oMlGLQNhBmxGovJ5BQkPXFD4nVQYQXHslXehS3jUEnk
-	 HK9G/A6/L1W0JzCJuP75X5Ld4xUyDYLRnG0+ZG8pozhvKHfJKhxKS4dT4D1Y1q3XzNWke
-	 QF6eZgzxhBlBBSayKunIFVGYcUHqPO1ogBBgHR/A6hpV7bKwXSXkVE4XEAk3w5DaDrG0x
-	 Kn5yg0dZQJ9pH/x8jRwhWkUDHCMixI6ClImyeH70Uru0vHBRXcI7DBOrVmsEYsDK6E4Pe
-	 O/vRT1X/hI8n+1drbk8DiFFP7DAt/ZXc0hlKGhwrn1ML0aa6MgXHBA5YWOlg4tYde7w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797579162;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=5RlbSAPpBd69JxxJjw9WaL44y779cUagewW5FnKsSyg=;
-	b=h6zwEwMuEbIBQgLz9pDTOZThsywuZ6agXEIlxBWuhRdqUCP0F1J1xB4tlur2ooUHue/Y
-	 /+QRxJ9HcIt7sxwlDW/Co3LGMQjBHv42RjG4wmdCN0N/b6DoPZ5VZ08TdORLo/zer/OBF
-	 HcG7Xxx3WMJozWG8EAZdYG4uUoW/ZPk+4qDFsJasVik1EJVGtKU2WSf1gO4+cA38IwRBp
-	 6yI2/4sF98rRzqWPkvVTbLvd/53oiEp+I9+FThns9PResGuXaFl8esMdt+oVy1ksnO23K
-	 ivUYfEJFjcNn6O55wciaFuAh9ys05yNeyn7NhhVLrwO4lHLOjhllu5/Rixj0oqDDaVg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797580158;
+	b=CoARfLVqJ/4fyyK45+WznHSyCB9cwiU+o/5njPJsiLQouKgrV5U4WB32qB8hEaFsfd8V
+	 K0WifI8iCSmlHiSJd1KDE3rKtNoaoOSGAJe2mKScVzkKoLX0QaEWA3ab1k9fQ9p2nc6vp
+	 0nlu8fyH+Tek0J+IscKXyVxVqaPi43XzU1VX3uV87kX+wjuS6KqYl44Iq45xXtioUxC14
+	 PGGpIENhFOyf4CQ+9whL/hBSpNHIfa4YuSJ3ssn/W2bIVjrBwhqiH4v/ZRtB3N817FtRj
+	 2dThEQspG5dGcdep9Mk+6TYCpuXdrA9TC/aNwVvSDVbpJnbBaUq2aLDbmWS9GcBgm2Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797580158;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=5vfJpt+f5ERfYY/tDe0S68g/QjnydA6gKkhoa0AzHx0=;
+	b=I0Q7vlQ504ZjN9c6lgkV6Yp2XK7zQ4S8ErLqq5UG8x+vAHmYqyuHDOJ5K5BG0ZL3FH5E
+	 J9O0rho4Wl38J6QDEPd/2uGO/O0kOdyZHlCOQ9AakacgZMAeqqzXwcQ1GGJkeLJ44nVlG
+	 wYDJBdArRJ3KrzZGxsiQDyiKWWQO1PuuifRa8cnqP4qhP2Wo4sd7PdJ5NrpLR8tJpKvWP
+	 1LC6OFGwWstQOXAa56ywynxZVzanwTt5J/7q1cPRbMnuVQztKuxlCzPyG4k4q78DkNeqG
+	 YqxY1k4h4LboiV36CTi3NbOenK7n+UojTEXyLnFCzcj11T629QVT/Hh3ZzL/vvIBccw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ou6aqqbL;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4C57F1F000D9;
-	Fri, 18 Dec 2026 07:32:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797579162;
-	bh=5RlbSAPpBd69JxxJjw9WaL44y779cUagewW5FnKsSyg=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=OwGWceJxlJe/y/qf1t0SwiozgGt30ZUwbHR6mE8JXoGlYlctouv4vJe1wLZ23kUOp
-	 VlZuB4N/QTRl2ekGLGqCmlLM53/hISsvkMerkN6x2xTAmV+wvhdColcsAbwj4Ru8Iu
-	 T1IxKxBuOvt7JNkQi6fMBaYATGhWqxMP0DkicU1VrzVRy1GznJoY/bYVUgu8aAEgsB
-	 I4Rbt08d3EuvC1ptegtDzNRDo7Eryx4yPPE0bzBDFe6oS9vaFj92YNMC10WI0QJQFE
-	 F9Ke13AnWoY0WS+tBtQhfXlZIbTsizqpfNqvWq9O+EiK/26Zjbuys1xKD8wxjRQdQr
-	 QilJTyEQGhHGg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A344849669;
-	Fri, 18 Dec 2026 07:32:41 +0000 (UTC)
-From: Rajan Yadav via B4 Relay <devnull+rajanyadav0307.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 01:32:37 -0600
-Subject: [PATCH v4] usb: musb: sunxi: Unregister the generic PHY after
- dropping its reference
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C33606A32E
+	for <linux-sunxi@lists.linux.dev>; Fri, 18 Dec 2026 07:49:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7C33606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=ou6aqqbL
+Received: from hawking.lan (ntp.lan [10.0.1.1])
+	by www.nmnhosting.com (Postfix) with ESMTPSA id 99864401AA;
+	Fri, 18 Dec 2026 18:49:05 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1797580145;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=5vfJpt+f5ERfYY/tDe0S68g/QjnydA6gKkhoa0AzHx0=;
+	b=ou6aqqbLo9HrWoFCeZTJ4U+Fq0ZkEWcVyflOfCMF6KMxj4l2cMOeR94s64q0WyFiVB3RRv
+	4DzhjBVAxVhFRgZX5oqTAC3gnrqBvlAC5ewsoylDfQ/499ixD6Eg5gjq5kcWpodiWqZBou
+	xChHCWcw3cDygI2up7c+JsYhczRWeVJenls5KELIepG08DcNU0+tBjRlT7vJJ1pNP29i+Z
+	qt0EzuXBnjckz5Ct8goEbV7vy1YuKP8CNUK0XeaGN/uwY+xMH9kRHof5nI1J/BsvVeiM9B
+	3y9Oafj35NWxNlBAxLX5ZdrMz4R4yFWRs7kuuFb9oC7xb33+jy/rc1ED//UBTg==
+Message-ID: <b9c4d3136f9e2d5e426f997c6987ec84d89ce222.camel@d-silva.org>
+Subject: Re: [PATCH v3 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and
+ OHCI
+From: Alastair D'Silva <alastair@d-silva.org>
+To: wens@kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, Andre Przywara	
+ <andre.przywara@arm.com>, Enzo Adriano <enzo.adriano.code@gmail.com>, 
+	linux-sunxi@lists.linux.dev, Rob Herring <robh@kernel.org>, Conor Dooley	
+ <conor+dt@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Alan Stern <stern@rowland.harvard.edu>, Samuel Holland
+ <samuel@sholland.org>, Maxime Ripard	 <mripard@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, 	devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Vinicius Pedrosa	
+ <vinicius.eduardo.pedrosa@gmail.com>, Daniel Golle <daniel@makrotopia.org>,
+  Jernej Skrabec <jernej.skrabec@gmail.com>, linux-usb@vger.kernel.org
+Date: Fri, 18 Dec 2026 18:49:05 +1100
+In-Reply-To: <CAGb2v66_gwFQgQ=2Q70HKrZBPZ6StAP734atWKQw1tHVsa_mGg@mail.gmail.com>
+References: <20261213013127.3204917-1-alastair@d-silva.org>
+	 <20261213013127.3204917-2-alastair@d-silva.org>
+	 <20261218-thundering-automatic-sheep-e2ae79@quoll>
+	 <CAGb2v66_gwFQgQ=2Q70HKrZBPZ6StAP734atWKQw1tHVsa_mGg@mail.gmail.com>
+Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
+ keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
+ VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
+ Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
+ KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
+ muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
+ fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
+ 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
+ QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
+ duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
+ KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
+ EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
+ DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
+ ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
+ N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
+ ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
+ MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
+ hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
+ SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
+ 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
+ uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
+ mPNRYYcR0u2mNy1EJII04w==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -83,196 +103,76 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-musb-sunxi-unbind-v4-1-4c3edb431010@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAJThJGsC/33Nyw6CMBCF4VcxXVtDL5TqyvcwLnoZdIwUQ4FgC
- O9uwYXGEJd/cuabkURoECI5bEbSQI8R65BCbjfEXU24AEWfmvCMK8ZYRqsuWhq7MCDtgsXgKTd
- W+swr6wpF0t2jgRKHxTyd3x07ewPXztC8uGJs6+a5PO3ZvPvn94xm1GvOci1LJ408XiqD952rK
- zL7Pf8InMk1gSfBFEpY0OCVtr+C+BbyNUEkwQonhIZ9UebltzBN0wuxJ/nASAEAAA==
-X-Change-ID: 20261110-musb-sunxi-unbind-2ab4d0d6bc76
-To: Bin Liu <b-liu@ti.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>
-Cc: regressions@lists.linux.dev, Zijun Hu <zijun.hu@oss.qualcomm.com>, 
- Hans de Goede <hansg@kernel.org>, Chanwoo Choi <cw00.choi@samsung.com>, 
- Maxime Ripard <mripard@kernel.org>, linux-usb@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Rajan Yadav <rajanyadav0307@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797579161; l=5846;
- i=rajanyadav0307@gmail.com; s=20261103; h=from:subject:message-id;
- bh=uNBNtapASZrWVAvju5Gxab2cK0jkYAC9drT3Kg+iEkM=;
- b=alSjyKcZ9gIFs3FYIm/NcLi/ErOtvjQQPnGLclrYM27d1dF3awcr54bOf4VmyEl1tCK+gnUIm
- 5aTHzgYPRW2CwXZgO812uZpV4/cQibHu+FfHWNUIpsIgj/zgchuUeo/
-X-Developer-Key: i=rajanyadav0307@gmail.com; a=ed25519;
- pk=4ZPeiP5qrv2b44q/Obxi2koUS70Q6npbttJnpUoTlgg=
-X-Endpoint-Received: by B4 Relay for rajanyadav0307@gmail.com/20261103 with
- auth_id=1391
-X-Original-From: Rajan Yadav <rajanyadav0307@gmail.com>
-Reply-To: rajanyadav0307@gmail.com
-Content-Transfer-Encoding: 7bit
 
-From: Rajan Yadav <rajanyadav0307@gmail.com>
+On Fri, 2026-12-18 at 14:52 +0800, Chen-Yu Tsai wrote:
+> On Fri, Dec 18, 2026 at 2:22=E2=80=AFPM Krzysztof Kozlowski <krzk@kernel.=
+org> wrote:
+> >=20
+> >=20
+> > On Sun, 13 Dec 2026 12:31:20 +1100, Alastair D'Silva wrote:
+> > > Add dedicated schemas for the Allwinner A733 USB 2.0 EHCI and OHCI ho=
+st
+> > > controllers.
+> > >=20
+> > > The A733 EHCI controller requires five clocks (USB subsystem AHB,
+> > > companion OHCI AHB, EHCI AHB, companion OHCI 12 MHz, and MSI-Lite2 MB=
+US
+> > > DMA) and two resets. The OHCI controller requires four clocks and one
+> > > reset.
+> > >=20
+> > > Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> > > ---
+> > > =C2=A0.../usb/allwinner,sun60i-a733-ehci.yaml=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 | 77 +++++++++++++++++++
+> > > =C2=A0.../usb/allwinner,sun60i-a733-ohci.yaml=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0 | 72 +++++++++++++++++
+> > > =C2=A02 files changed, 149 insertions(+)
+> > > =C2=A0create mode 100644 Documentation/devicetree/bindings/usb/allwin=
+ner,sun60i-a733-ehci.yaml
+> > > =C2=A0create mode 100644 Documentation/devicetree/bindings/usb/allwin=
+ner,sun60i-a733-ohci.yaml
+> > >=20
+> >=20
+> > Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+>=20
+> Rob was saying that the MSI-lite clock probably should be an interconnect
+> or power domain provider. I would agree. The clock does not feed this
+> peripheral directly.
+>=20
+>=20
+> ChenYu
 
-Unbinding musb-sunxi gives a use-after-free (v7.4-rc1, KickPi K5C):
+Agreed, this will affect a number of peripherals.
 
-  BUG: KASAN: slab-use-after-free in devm_usb_phy_release+0x2c/0x68
-  Freed by task 329: ... usb_phy_generic_unregister+0x10/0x1c
-                         sunxi_musb_remove+0x44/0x54
-  Unable to handle kernel NULL pointer dereference at virtual address 0000000000000010
+I asked Rob on the GMAC thread [1] how best to model the shared MSI-Lite
+blocks (affecting A733 GMAC0, USB 2.0, and USB 3.0), but have not had a
+reply yet. I also saw your note on the CCU thread [2].
 
-remove() unregisters the generic PHY before devres drops the
-devm_usb_get_phy() reference, so usb_put_phy() reads freed memory. The
-probe error path for a failed musb-hdrc registration does the same. The
-reference can't be dropped in exit() instead; see commit 498dbd9aea20
-("usb: musb: sunxi: Fix accessing an released usb phy").
+Which DT representation vould you recommend for MSI-Lite0 and
+MSI-Lite2?
 
-Let devres unregister the PHY, and add that action before
-devm_usb_get_phy(), so the reference is dropped first. glue->usb_phy is
-then only used in probe(), so make it a local variable.
+1. A "simple-pm-bus" node wrapping the masters behind each MSI-Lite
+   block and holding its MBUS/AHB clocks.
 
-Tested on v7.4-rc7 with KASAN on the K5C: 12 unbind/bind cycles, no
-report. A test-only hook forcing the devm_usb_get_phy() and musb-hdrc
-registration failures gave no report and left no generic PHY device
-behind; without this patch, the musb-hdrc failure gives the
-use-after-free.
+2. A power-domain provider node per MSI-Lite block (managing the MBUS
+   clock via pm_clk / genpd), referenced via "power-domains" from each
+   master (ehci0/1, ohci0/1, dwc3, gmac0).
 
-Fixes: 744543c599c4 ("usb: musb: sunxi: Add support for the Allwinner sunxi musb controller")
-Fixes: 498dbd9aea20 ("usb: musb: sunxi: Fix accessing an released usb phy")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rajan Yadav <rajanyadav0307@gmail.com>
----
-Changes in v4:
-- Drop patches 2 and 3. They will follow as a separate series, with the
-  state sync discussed on v3 3/3.
-- Make glue->usb_phy a local variable in probe() (Sashiko), in this
-  patch instead of a later cleanup.
-- Add Fixes: 744543c599c4 for the probe error path (Sashiko).
-- Commit message: name the one probe error path with the bug; describe
-  the v7.4-rc7 tests, which now cover both probe error paths.
-- Link to v3: https://patch.msgid.link/20261215-musb-sunxi-unbind-v3-0-b3c338e97f5f@gmail.com
+3. An interconnect provider for MSI-Lite (and NSI), referenced via
+   "interconnects".
 
-Changes in v3:
-- No changes.
-- Link to v2: https://patch.msgid.link/20261214-musb-sunxi-unbind-v2-0-a763be8ed68b@gmail.com
+Also, following your comment on the CCU thread about AHB bus gates:
+should bus-ehci0/1, bus-ohci0/1, and bus-otg be reparented under
+ahb-usb-sys in ccu-sun60i-a733.c instead of listing ahb-usb-sys in the
+EHCI/OHCI nodes?
 
-Changes in v2:
-- Rewrote the message and moved the AI note here; the code is unchanged.
-- Link to v1: https://patch.msgid.link/20261110-musb-sunxi-unbind-v1-0-d821584fc4a4@gmail.com
+Once we agree on the structure, I will align the USB 2.0, USB 3.0, and
+GMAC series to match.
+[1] https://lore.kernel.org/r/20261211221313.1154022-1-alastair@d-silva.org
+[2] https://lore.kernel.org/r/CAGb2v64W76T0EiHYe8Gr1geJUF7qVb--f2c+66pukPLo=
+WHeiWg@mail.gmail.com
 
-Not tested: other sunxi SoCs (arm32 builds only), and glue unbind in
-host mode or with traffic.
+Cheers,
 
-I used Claude Code (Anthropic, Opus 5.5) on this patch.
-It found the cause, wrote the fix and the tests.
-For v4 it made the code change, wrote the test-only hook, built the
-kernels, ran the v7.4-rc7 tests on my K5C over the serial console,
-and wrote this changelog.
-I reviewed the code, ran the first v7.4-rc1 tests, flashed the SD card
-and power cycled the board.
----
- drivers/usb/musb/sunxi.c | 35 ++++++++++++++++++++++-------------
- 1 file changed, 22 insertions(+), 13 deletions(-)
-
-diff --git a/drivers/usb/musb/sunxi.c b/drivers/usb/musb/sunxi.c
-index a17b1c150626..381e2d52f90b 100644
---- a/drivers/usb/musb/sunxi.c
-+++ b/drivers/usb/musb/sunxi.c
-@@ -84,7 +84,6 @@ struct sunxi_glue {
- 	struct clk		*clk;
- 	struct reset_control	*rst;
- 	struct phy		*phy;
--	struct platform_device	*usb_phy;
- 	struct usb_phy		*xceiv;
- 	enum phy_mode		phy_mode;
- 	unsigned long		flags;
-@@ -674,6 +673,11 @@ static const struct musb_hdrc_config sunxi_musb_hdrc_config_4eps = {
- 	.ram_bits	= SUNXI_MUSB_RAM_BITS,
- };
- 
-+static void sunxi_musb_unregister_usb_phy(void *usb_phy)
-+{
-+	usb_phy_generic_unregister(usb_phy);
-+}
-+
- static int sunxi_musb_probe(struct platform_device *pdev)
- {
- 	struct musb_hdrc_platform_data	pdata;
-@@ -681,6 +685,7 @@ static int sunxi_musb_probe(struct platform_device *pdev)
- 	struct sunxi_glue		*glue;
- 	struct device_node		*np = pdev->dev.of_node;
- 	const struct sunxi_musb_cfg	*cfg;
-+	struct platform_device		*usb_phy;
- 	int ret;
- 
- 	if (!np) {
-@@ -761,18 +766,28 @@ static int sunxi_musb_probe(struct platform_device *pdev)
- 		return dev_err_probe(&pdev->dev, PTR_ERR(glue->phy),
- 				     "Error getting phy\n");
- 
--	glue->usb_phy = usb_phy_generic_register();
--	if (IS_ERR(glue->usb_phy)) {
-+	usb_phy = usb_phy_generic_register();
-+	if (IS_ERR(usb_phy)) {
- 		dev_err(&pdev->dev, "Error registering usb-phy %ld\n",
--			PTR_ERR(glue->usb_phy));
--		return PTR_ERR(glue->usb_phy);
-+			PTR_ERR(usb_phy));
-+		return PTR_ERR(usb_phy);
- 	}
- 
-+	/*
-+	 * Registered before devm_usb_get_phy(), so that devres drops the
-+	 * reference to the PHY before the PHY device is unregistered.
-+	 */
-+	ret = devm_add_action_or_reset(&pdev->dev,
-+				       sunxi_musb_unregister_usb_phy,
-+				       usb_phy);
-+	if (ret)
-+		return ret;
-+
- 	glue->xceiv = devm_usb_get_phy(&pdev->dev, USB_PHY_TYPE_USB2);
- 	if (IS_ERR(glue->xceiv)) {
- 		ret = PTR_ERR(glue->xceiv);
- 		dev_err(&pdev->dev, "Error getting usb-phy %d\n", ret);
--		goto err_unregister_usb_phy;
-+		return ret;
- 	}
- 
- 	platform_set_drvdata(pdev, glue);
-@@ -792,23 +807,17 @@ static int sunxi_musb_probe(struct platform_device *pdev)
- 	if (IS_ERR(glue->musb_pdev)) {
- 		ret = PTR_ERR(glue->musb_pdev);
- 		dev_err(&pdev->dev, "Error registering musb dev: %d\n", ret);
--		goto err_unregister_usb_phy;
-+		return ret;
- 	}
- 
- 	return 0;
--
--err_unregister_usb_phy:
--	usb_phy_generic_unregister(glue->usb_phy);
--	return ret;
- }
- 
- static void sunxi_musb_remove(struct platform_device *pdev)
- {
- 	struct sunxi_glue *glue = platform_get_drvdata(pdev);
--	struct platform_device *usb_phy = glue->usb_phy;
- 
- 	platform_device_unregister(glue->musb_pdev);
--	usb_phy_generic_unregister(usb_phy);
- }
- 
- static const struct sunxi_musb_cfg sun4i_a10_musb_cfg = {
-
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261110-musb-sunxi-unbind-2ab4d0d6bc76
-
-Best regards,
---  
-Rajan Yadav <rajanyadav0307@gmail.com>
-
-
+--=20
+Alastair D'Silva
