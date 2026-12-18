@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797583394;
-	b=Q2pBv1jqA8AQSUcgbO+Vi0KHa6SUNpRtsqemYeMnCC8Pzdo9F2H4CsSWUn+hxPQSvDhS
-	 4a2qXdoNWjbISV0Oc6YCmgISNV/wzV7vkhIEaM90rRUQC5yrRFRCEEpTASRmjImeHP9Jv
-	 +Rybb0OyZeOOY+Qu5jqLza89MBmxDUL3P1S7kHYdFx6E3sqiD37qvU38QPBZ2Npi2uZXS
-	 +muAoac9qYTmK7eXy/AvQ11semSOkXDluwUICx8p2TnV6F2XxqjlgjagF9H+3boT/cTLh
-	 vnOekTCiGoPG/CeB0+4orVf5P1ar8bsgFjAuycoGJXYgcMnPThMwmgCWbdyGGYajFdw==
+	t=1797623368;
+	b=FI9/cqBjY0QmxYoVMNTk2yiQQmVwccQ7+e7jg4kz513fHAfDQX6a9rK+rPHgOzLGh1oa
+	 0wBth0Iu879ZLat8u+mi1WTVeen0AxOThuRlv9jHiepO58xDMZNqZJRPFJLD5wdFGkFP3
+	 8T1xQGfYdFsBVc0q67ZncQXCeO5+nDFpliQ0+zyMIwbgBIWF/tJKsfPfJIGZtFVVGFzhc
+	 uR8tVe527fFXaGolcMrzQT28Ulwtjz/aojPBH3H7nLL2+UGxCy5ZkV/Wi11noBIA8lFlJ
+	 5ciEhNKlpq+RLavWj8xeU4ZTOmvgVRLEt2Hla+SVrTUO2qT44IbgBa51mjzW0YVf6tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797583394;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ql3ebMQj9FvXbBtqmJ/2ORQH9lwIz4Hmc8ktOKh/dc8=;
-	b=KOkrHvEk4KP+56Vee2ZXbsbtBejXHME9YMs4DJ3oUgeGHAUOri1heYxL6kG1sIsk5Ozq
-	 zAOrI6pms8iyvcBg3SfBZ6c+Flu0neLAPwNAMi2nuMPuGyIqbKalTpgdm8igkvHjll5kQ
-	 y9Q9hGkMAaPYfqSMkPsm349jkTNtLa8zdC+f9LhiuexrT99ZgGbGZyHgv/m54JmTMsby/
-	 ten0U99+znQNlT+ymq6WbC1Ci8zssPETtAvW6BJuIGNjv3gOuQoFcsiqJgB/oHw3TDzTn
-	 bOGFO5CvJ7i5kaWaWJov8fZMQB3LQVNS8NeIePi9+JJQAqbJXL/5nJBF6pE0NqmdlFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797623368;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=swwTy2S9zexZNVfNqQpLJIi8e08WXcGvD0JSNLQjeRE=;
+	b=b4RdZwcOXDIHCt3aYCkH1qorQDytplyPYHozBgWAEfbC7qUByxI0n7AQeF8VaBJ97fe8
+	 biIX1eQZYtvCY3pfiRl5Z8yHT1WuYpgvhFo4VDIXP7RBMejfErDXCueCPkpDRzTp/XO8J
+	 2vfIDHjXRfSp9vDaCxn2AOpP/SaIGv7sJecw5pMCQdHwehKPKwN7grvHHYPCCqCuWBHKq
+	 N/yshg9UbNK3f3cc961ZKAD/CvS+aApzyFa2K3e3y0mWGB9DwMEY0Np34B5OotH9pO946
+	 ZwxvQ7cw0AqWcWnkK948o5z0hd2Wq89o4ZpMiN2atLF4/fnV8m14phYnmS6el7kCqbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMNQfUuM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lcmoZgsk;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC80F606A32D;
-	Fri, 18 Dec 2026 08:43:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23034606A33B
+	for <linux-sunxi@lists.linux.dev>; Fri, 18 Dec 2026 19:49:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 23034606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QMNQfUuM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13E3D1F000DA;
-	Fri, 18 Dec 2026 08:43:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797583394;
-	bh=ql3ebMQj9FvXbBtqmJ/2ORQH9lwIz4Hmc8ktOKh/dc8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QMNQfUuMaZ8faIXXRYNM1b0kHxMLMWgr4YeN5z6ZjV5MKlzTHqsvPkpEieetlibgq
-	 Ip8TGL5rnFM7XLCFXaaYZuWD7OLd5SdcIUOOo/dlYvv98IJ3DhTl/yQ/qQG2S7K8Ry
-	 FQ5vnSYmZX+YiLU90ecxzSZppDqeDsdJ3ySYM2IcgWn51NQuYveWdz4U+nUQ/aqdMj
-	 3M3E2wdDS5YZmYMKOirezuhHS3ODTUfSVgKh8GkkgN9lUEJJTogijpSIPhr/hN6A+0
-	 /9uYIZqPdHixblbWs6o8v0l0nPpu3Jpl03gxgAz5KXJ6qmRvYRIjFg6bAGWoThkZqs
-	 7zlWwlNZBwu/A==
-Message-ID: <sashiko-outbox-277018@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3] riscv: dts: allwinner: d1s-t113: Add UART compatible
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Angelo Compagnucci" <angelo.compagnucci@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261218083213.1748415-1-angelo.compagnucci@gmail.com>
-References: <20261218083213.1748415-1-angelo.compagnucci@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lcmoZgsk
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so7226055e9.1
+        for <linux-sunxi@lists.linux.dev>; Fri, 18 Dec 2026 11:49:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797623366; x=1798228166; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=swwTy2S9zexZNVfNqQpLJIi8e08WXcGvD0JSNLQjeRE=;
+        b=lcmoZgsknLDWsLW4xhSSSkdX+f7YISdGNMZvOSFeATSsYEwi0r6uvH+4R3DtGLjf0j
+         BriDj8Ow6RJMRWfPwbtwkA0Da3Gff4cT1l0VzniejJ7BgHAqKBy4nQhS0+YhqtwDPq1k
+         MQmKq99Vhcr+RB/691J0CE6K2SVP9vQbMXtGMlORAkpADX4qnw1Slv1BVLXGM9eNG4If
+         34EmJy7jvLNdicy0UfMpW+kehs7fOhDVFeedMiVPyY1TeB00cYHgg46Gr0KdQiAsSMEI
+         IdllqcLphdUvy1Xct0HakdQ2SRT5RmK6zCEmhod4MPUs0qCyyLNTBbpnvP8QzQ0gPm+G
+         TKGw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797623366; x=1798228166;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=swwTy2S9zexZNVfNqQpLJIi8e08WXcGvD0JSNLQjeRE=;
+        b=CC2BcqDi8ZJFuEKDkU0yL0Prh7JEFmSL061jR1rP5XYWifo1hDn4AARWBvjahgIo4Y
+         95r3RfeQY9CA8fAS3VXg3h0qvjy2taNArJ33LweNbAXtt4Mn6LPc1jupcJJwuUO4lVT+
+         oXL+USOKFiuY20NcQpqkghhQ6H3FjYOItADD+a/9Jn4HkC8cabZRV8ElJC/6yI/odNF3
+         Ic2UnGT7nn+2Q2oOT6vNZ/6ZrQW8C8BkXGGhT1aTr9JwhJ409mc5zO0aHOMhIKsqVLaS
+         kQMm/jMO1TIuSKXLfB9QTXh90cX5t8L6yKvpcC676GXeujCWkojxGYwKu/WyKC7X8e5B
+         wRTw==
+X-Forwarded-Encrypted: i=1; AL+hErFwwXFyrS1i4nWNhLuuFK6+YDob3MIf9GvkJTJxtEVhYI7m2rtUVS6JSnolk4tNoseAdErgW/N+hwb0HA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGNh+SSTXEJUQQ5EewSJjsiCovGwvbCYxlPmin7TNTIaQDkAnF3
+	VxwFP1zDcQFwb6q14rgzhJJOy1YFv0R2cZ/2cxY2EBb84N5Ov+T10HIx
+X-Gm-Gg: AZFdTZcud4GZEDh/1YI2rC6DG/+x/AGQMzLbZ1BjcspXrt0Dcgt9G9Eo9fdFIuiXdPC
+	BUGF8PnHGiPmljOF16c8XFA/6of/YKJkbjT1cHmas/r4jdUJx8FT4JuytJudLylHNSwIzxLD/gB
+	3DDeizjKpN3q5GzfHXeKgC84gI+ICXqbU2yRWZXZHueZLS4tc4CUQL9CX2o1ZyP4KIPIraQ8DmB
+	HtNlYnwzTHiVWQGTK1x49rVvop12/56Wjhi9/SShazjojx3NjgJlxl39/vu/VnVc8GFYd3XcA72
+	rzDCJylHPjmttd30T5ZOOMAOOnXcGEt+dalPW5F7MMwzeReKqA72zAcj7/Mn47EuXSYrZC3uhi+
+	pTSutpt7wmy+LTzlVU8mmRWthVGQD4sChj5yi3n4mYx9exYvRJLgSv/G4n+sCoEZSN4sIMzwmtv
+	+E7yvq7CHezpBtQTZ2QI9f/ESvntxRar4j4NSF8vRH9+4SSl9xRlWL9RtzOCFvoJ/Ilbue2iupZ
+	xeW6IyWJ2XcEHamCOj1u3sXyHomH8hM6pK97sEIlMfPs/GUJmrRpLnvNozu/K9n5nSPt6K51XWX
+	e5mNvW8phJbqpkMZ+PMnSPO4CBvRhgtAgPmMxC1raK6EZkkWzMLW+FZUer6NadS+XXHdxfWX
+X-Received: by 2002:a05:600c:45c3:b0:4bb:9457:3c93 with SMTP id 5b1f17b1804b1-4bdaddcd571mr21678215e9.2.1797623366312;
+        Fri, 18 Dec 2026 11:49:26 -0800 (PST)
+Received: from angelo-Precision-7550 ([87.120.97.30])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm17418485e9.0.2026.12.18.11.49.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 11:49:25 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Lukas Schmid <lukas.schmid@netcube.li>,
+	Michal Piekos <michal.piekos@mmpsystems.pl>,
+	Alex Studer <alex@studer.dev>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [PATCH] ARM: dts: allwinner: t113s: Add CPU OPP table
+Date: Fri, 18 Dec 2026 20:49:23 +0100
+Message-ID: <20261218194924.2943690-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,109 +105,94 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 08:43:13 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] riscv: dts: allwinner: enabling UART DMA drops RX via
-  sun6i_dma_tx_status()
-- [Medium] riscv: dts: allwinner: 256B UART FIFO triggers UB in
-  find_burst_size()
---
+The T113-S3 dtsi has CPU cooling maps but no OPP table. So cpufreq
+does not run, and the thermal zone has nothing to throttle.
 
-commit 7833b622c8d31a03199ac52b79f762236ce7c4de
-Author: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Add an OPP table from 480 MHz to 1104 MHz.
 
-riscv: dts: allwinner: d1s-t113: Add UART compatible
+The table stops at 1104 MHz:
 
-This commit adds the "allwinner,sun20i-d1-uart" compatible string to the
-six UART nodes in sunxi-d1s-t113.dtsi so 8250_dw detects their FIFO
-depths (64 bytes on UART0 and 256 bytes on UART1 through UART5).
+- The datasheet gives no maximum CPU frequency.
+- U-Boot already runs the CPU at 1008 MHz on all T113 boards.
+- 1104 MHz is the highest frequency tested: 1 hour of load on
+  both cores at a fixed 0.9 V, with no errors.
+- 1200 MHz is not stable at 0.9 V: the same test gives data
+  errors.
 
-> diff --git a/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi b/arch/ris=
-cv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
-> index 13b1e57166040..ab023fd1b26f8 100644
-> --- a/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
-> +++ b/arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi
-> @@ -321,7 +321,7 @@ wdt: watchdog@20500a0 {
->  		};
-> =20
->  		uart0: serial@2500000 {
-> -			compatible =3D "snps,dw-apb-uart";
-> +			compatible =3D "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
->  			reg =3D <0x2500000 0x400>;
->  			reg-io-width =3D <4>;
->  			reg-shift =3D <2>;
+VDD-CORE also supplies the rest of the SoC. The datasheet gives
+0.85 V to 0.99 V for it, 0.95 V typical. Boards in mainline use a
+fixed 0.88 V or 0.9 V regulator. So each OPP asks for the typical
+0.95 V, but accepts the whole datasheet range. Only the 1104 MHz OPP
+needs at least 0.9 V, the lowest voltage tested at that frequency.
 
-[Severity: High]
-Does enabling FIFO depth detection here cause silent RX data loss on
-non-console UARTs by activating sun6i-dma?
+Tested on a T113-S3 board only.
 
-Previously, p->fifosize stayed 0 on D1/D1s/T113s, so dw8250_probe() left
-up->dma NULL and UARTs ran in PIO mode.  Once 8250_dw populates
-p->fifosize, dw8250_probe() hooks up DMA using the existing dmas
-properties on uart0 through uart5.
+Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+---
+ arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi | 37 ++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
 
-When a non-console UART receives fewer than PAGE_SIZE bytes,
-serial8250_rx_dma_flush() calls dmaengine_pause(), __dma_rx_complete(),
-and dmaengine_terminate_async().  sun6i_dma_pause() does not record a
-paused state, so sun6i_dma_tx_status() returns DMA_IN_PROGRESS:
+diff --git a/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi b/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
+index 3ca0897353bec..766c1b4557dd9 100644
+--- a/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
++++ b/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
+@@ -21,6 +21,7 @@ cpu0: cpu@0 {
+ 			reg = <0>;
+ 			clocks = <&ccu CLK_CPUX>;
+ 			clock-names = "cpu";
++			operating-points-v2 = <&cpu_opp_table>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -30,10 +31,46 @@ cpu1: cpu@1 {
+ 			reg = <1>;
+ 			clocks = <&ccu CLK_CPUX>;
+ 			clock-names = "cpu";
++			operating-points-v2 = <&cpu_opp_table>;
+ 			#cooling-cells = <2>;
+ 		};
+ 	};
+ 
++	cpu_opp_table: opp-table-cpu {
++		compatible = "operating-points-v2";
++		opp-shared;
++
++		opp-480000000 {
++			opp-hz = /bits/ 64 <480000000>;
++			opp-microvolt = <950000 850000 990000>;
++			clock-latency-ns = <244144>; /* 8 32k periods */
++		};
++
++		opp-720000000 {
++			opp-hz = /bits/ 64 <720000000>;
++			opp-microvolt = <950000 850000 990000>;
++			clock-latency-ns = <244144>; /* 8 32k periods */
++		};
++
++		opp-912000000 {
++			opp-hz = /bits/ 64 <912000000>;
++			opp-microvolt = <950000 850000 990000>;
++			clock-latency-ns = <244144>; /* 8 32k periods */
++		};
++
++		opp-1008000000 {
++			opp-hz = /bits/ 64 <1008000000>;
++			opp-microvolt = <950000 850000 990000>;
++			clock-latency-ns = <244144>; /* 8 32k periods */
++		};
++
++		opp-1104000000 {
++			opp-hz = /bits/ 64 <1104000000>;
++			opp-microvolt = <950000 900000 990000>;
++			clock-latency-ns = <244144>; /* 8 32k periods */
++		};
++	};
++
+ 	gic: interrupt-controller@1c81000 {
+ 		compatible = "arm,gic-400";
+ 		reg = <0x03021000 0x1000>,
+-- 
+2.53.0
 
-drivers/tty/serial/8250/8250_dma.c:__dma_rx_complete() {
-	...
-	dma_status =3D dmaengine_tx_status(dma->rxchan, dma->rx_cookie, &state);
-	if (dma_status =3D=3D DMA_IN_PROGRESS)
-		return;
-	...
-}
-
-__dma_rx_complete() returns early without pushing dma->rx_buf to the TTY
-layer or clearing dma->rx_running, so dmaengine_terminate_async()
-discards the buffered RX bytes and leaves dma->rx_running stuck at 1
-until close/reopen, breaking users such as Bluetooth HCI on uart1.
-
-Should sun6i-dma be fixed to report DMA_PAUSED before enabling UART DMA
-here?
-
-> @@ -334,7 +334,7 @@ uart0: serial@2500000 {
->  		};
-> =20
->  		uart1: serial@2500400 {
-> -			compatible =3D "snps,dw-apb-uart";
-> +			compatible =3D "allwinner,sun20i-d1-uart", "snps,dw-apb-uart";
->  			reg =3D <0x2500400 0x400>;
->  			reg-io-width =3D <4>;
->  			reg-shift =3D <2>;
-
-[Severity: Medium]
-Can the 256-byte FIFO on uart1 through uart5 trigger shift-out-of-bounds
-undefined behavior in sun6i-dma's find_burst_size()?
-
-With p->fifosize set to 256, dw8250_probe() sets src_maxburst and
-dst_maxburst to p->fifosize / 4 (64).  On every RX and TX DMA transfer
-preparation, sun6i_dma_prep_slave_sg() -> set_config() passes 64 to
-find_burst_size():
-
-drivers/dma/sun6i-dma.c:find_burst_size() {
-	...
-	if (BIT(maxburst) & burst_lengths)
-		return maxburst;
-
-	/* Hardware only does power-of-two bursts. */
-	for (u32 burst =3D rounddown_pow_of_two(maxburst); burst > 0; burst /=3D 2)
-		if (BIT(burst) & burst_lengths)
-			return burst;
-	...
-}
-
-Evaluating BIT(64) is out-of-bounds undefined behavior on both 64-bit
-RISC-V D1/D1s and 32-bit ARM T113s (and BIT(32) on the next iteration is
-also out of bounds on 32-bit ARM), triggering UBSAN splats on every
-transfer preparation.
-
-Should find_burst_size() clamp maxburst to
-BITS_PER_TYPE(burst_lengths) - 1 before shifting?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218083213.1748=
-415-1-angelo.compagnucci@gmail.com?part=3D1
