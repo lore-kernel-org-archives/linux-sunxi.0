@@ -1,56 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797713270;
-	b=NR1aZ4xM3hJBebh574aTi+gjnPwbbXPPp+qoY4cvGnUOjRoA1SgMzqwc1N3W47Z/FGKY
-	 vabPz8D0cZvguK7wNrCvvh7dbpGS9/bBlphAEqtQfkD45BdK2cJR24N1/13dcC0LKQDB2
-	 If6Z0nvi95SDrZ3uiNxw0TZozVI1LGj3eWzufiQhmtizqxumV7zZi1yh1nMnFmRXLCrfM
-	 b5Z5+iAUhF/vIszvEz4ovyPlmprdznUAjiQh2G5squMuFsnsMdv6tgtRjZIFqiIIsfVRw
-	 VQoX2ZkxOMl81UPAI70lhJVLffzKPwVjQFn7sSuQq++iepl/6TOQKWGs7bAaGfafWgw==
+	t=1797713557;
+	b=onauRALLZwm0oLqIvU3hO51D/v0P1QO3/OHSsdcle9n/MxTUV3zqhE68CzU3hDC7Zc8w
+	 iQAT3ozq9W1rQ37YAQupXJxGC3p9Bxd+QKH7/T1efkk3vqW+xd4A/GxLvIAH4kg1NcCF6
+	 hVK22JLhShsd5WQdM5zc1vTlrCCANrosKW3zl/l93SAkBmCYiCbUcMbC400V9IjSsxKGJ
+	 JH8Ghxkhur+AZFuw6em29RiqdopJzHgWZT8JteF+aIzPCE1aR0LlHN5Qe8klbInVBT27G
+	 PEpbLXQ7FiqD8sK4GtamzBq2krlrhfFk5aX26ZHk2NzNXSzg2VsGY/cc3Ctwb892ZzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797713270;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=41+g7S6JEKAxHO65/f1atGivicG7ibFsftqgTS7kL9k=;
-	b=r28eS6x+ydaEecsmHVL1KRy8UYZNaA7TRWhXlh1TncnJkVMPu+1L/kWB+g5N9l+YmC4G
-	 BZGa8ziKQWBWWswQF00V09YbmyjqxlVqTYAbceLef37/1zXt3SoIRV3aT7L4VBEftOTbH
-	 aS+GQcLpvOX/5xNrgT5NqRQkSMKK+gMUx+HZeQTXwEqYrWx6i85SovDSx8505k4ds8FXT
-	 LIUqRzKmcnfEt8ksgcOUaZXCYDFWKkArcDfMf8qomtzL2GSnFAz3CRlM1TzKPWV36cXwW
-	 uCtOxvg16xV6AIGbr/AyTQKDpq/TAIGIp4/J2Zh8ceJPvA3RTqMlkW6vs9SoSPByaYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797713557;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=8FfPjxXmmG0NfsgyLstqMAlcMRw2LW/XtGh9+VrpSWk=;
+	b=wKmfonYPG1NB15K/aIkoF1AoLQt69VRjCQ9OMBRquPXiYHWn6OnmRG7TZqzRNPPujM7N
+	 w/RYTHFjfk0hWAvow6J3kj9rMgU9il6QL9WE9L+bqRV4a+UCBEgLlWcZxbUuzT0Eg2lxr
+	 YuYtqVR0gaiAh4nixFQzl2soMYFNQIqnGW1rWyzfe2wPrBJa+iaIZveS0mjjhMuXehp+z
+	 HYAu2U9Q5NoEkReNQhWTtyryWeq9RR3juemnSdv0gAHJBP4wFs6EjCcGX0rTvXvX38pOF
+	 7bRE8R22fKALc1Hzfi0CsnJs74PvALBvCd5KNIS0YnrtNJNFkLodjz09pK94C2soMtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GK1Vbcp6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Exusiz6I;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DE6D606A32F;
-	Sat, 19 Dec 2026 20:47:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAFE606A333
+	for <linux-sunxi@lists.linux.dev>; Sat, 19 Dec 2026 20:52:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CAFE606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GK1Vbcp6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB1851F000DA;
-	Sat, 19 Dec 2026 20:47:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797713269;
-	bh=41+g7S6JEKAxHO65/f1atGivicG7ibFsftqgTS7kL9k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GK1Vbcp6R0ZJf/wXYIN3hvxDDMdG4t0Ek6kP0CxocUKMeMAfJTAM6Oh/Ebm/rEmy1
-	 7OwPOifX6x4yymnRNRyKldphd9I1N1U7WkctVyPgGvjfRhO10m6W2W5JdEtYa13utx
-	 Q0MmAiSUcKcQYzZOkQvM5pkhhPj6MVyTdd6P5Oodsln5U4rQITOOJ/pDHZ1mf8qTYI
-	 MW/ybctdTpeF6H7uNwGOcWygYC9HrHhB4a8oujuK6Q/7nocz1e4BscWSGudLbWUm+H
-	 c2kYRg/byRnIfBtN13+H0EezJk1Tn40L5W4BgKmP/aBDJ2IP3Jt0Vb+kNh/R9YOmeB
-	 duPfGa6jD9TGQ==
-Message-ID: <sashiko-outbox-279824@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/6] ASoC: sunxi: Add Allwinner A100 audio codec driver
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Alexander Sverdlin" <alexander.sverdlin@gmail.com>
-Cc: linux-sound@vger.kernel.org, linux-sunxi@lists.linux.dev
-In-Reply-To: <20261219203215.343285-4-alexander.sverdlin@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Exusiz6I
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-49d05d51553so19652725e9.2
+        for <linux-sunxi@lists.linux.dev>; Sat, 19 Dec 2026 12:52:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797713555; x=1798318355; darn=lists.linux.dev;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=8FfPjxXmmG0NfsgyLstqMAlcMRw2LW/XtGh9+VrpSWk=;
+        b=Exusiz6I3O0PwJI9KS3zhPX5QLi4Duc03NvQUAF7rf4glqApQ52j92iliy+Lz6FeTQ
+         yaNsvwIwtmbfKOcHDqpSlp633QnxSjhwkdysVhRWrs9C3cpLIOMMFe/2zQ+Rb+nLHOlE
+         hCsvi0kS8Fr+oOAYNzcJ9Xz7J7oTfj66DQ6pKIp33Nd5yjGS0Ix3BWFTlJ74yed0qwZp
+         zyipQkI13kSm4iKgisQtdmCiZJS1vBLCLAjXHY97iSMBeT3RjwIb8uycUYvcXcvtg/pr
+         MVBKyu1ETeFlz3oAUjQwF8xaOUzp9Btj/qIUjJNZxlPAj8BjZ3e4+YV972C08TfvuDs7
+         +wmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797713555; x=1798318355;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8FfPjxXmmG0NfsgyLstqMAlcMRw2LW/XtGh9+VrpSWk=;
+        b=1a+19Bd37KHmIpqxp2rl8zTkYtbdUEwZ2O2y19qUvz+kuXbFFXstqa9ZotCQ3RSHBv
+         gGzPF6L95OsHjbOz7o/09q+6zVAyGECppeI4B/H01LhpUj+WCGh9GHdzonZ3GdHZpI7U
+         a6SkS+q/XPj2Y0S6QhEmPo39ivmMWtpPvcqpQxOu+zCyWtWhuwIXB9DWetQw6RCPd9zq
+         47rad0fOY0mnalrAsbe9KqVWryZRQ6RzR99hGGzO7VygHU9xqCIdnAIgwWRrmjDWr/ev
+         ibGZzDUqA59mIY37+Ihd0nf1vkX6Mbyvvf/9P0BOjGbF/swLUO3YljHzsAylu1dtdbU/
+         MsDg==
+X-Forwarded-Encrypted: i=1; AL+hErGKkHS2LTpq6e0uYwYyLixpVohCF537TPZEpVpXHvWUE5x2tWz0bABVx5LhPqN0X7KStRNk90vtp61hbA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGCGYHoTu9LsZJqvCTRCWoG1n3qWNMRI87JWA6xPAFG8kYlScWY
+	CitWp2MJkWEMQk1PwzxjGoYlDWGIjU2RDsSdfYSuOu0bvUFSG0+JBrKQ
+X-Gm-Gg: AZFdTZexrGPxGTSC2NRgy6yZvLqIAy96goLgoYcetbM1fdUB2zef6HwIkA8Qy14jLaQ
+	uaYvq6i/qKPe0nVbMXTFlK7jzvtHIPx/4br6Aw+Cu1VB3iolbhIefD1NnmrrBdNWhvH5qa02ZP0
+	gByJFk+aIQKt2bDaC5jS0vkjyCcJoaqBmsmXNeEt7AIMfkdUjJdd0ugnnBtdwFNgmJlTK2AuKyK
+	WaxudnqxKY0jqd2fgef/NIGOYZm9Gy0o7lHcVPduHAWFptS0JyDJkMLkj/0SxZyTmlSWBcPrzWY
+	s9kKp59NhjZWPWUYcVV/PtRBdFxuC4X4shnl5wY/e2CSkpVFU+tc+bT79kdFW0zjMrEJJOplcng
+	WbvZDIwQYddSzrAB21Gc24PBwqHAwcoYUHR/vDj6EFv7EI3UQvJtiSD9qc9RzTR3oIqPNKOf/Ys
+	bE0r7QKC/jbzSSXiyFC0A8tZ1zPVeUvAqrJV5KyQfdtHnEB4kmnHbA6ZJvbmwb2J5HgrxhMrNeJ
+	4xF2I9moGigX8DBhcOP8ihElpYNTbQYuge9RK+Q303dbDoHOLmRJeqxkOZSLHF1xu0XJpCbAZEf
+	Il8SM4PMJZtqlM9zmP87xkOTz2uhmIqGkV+nbPZzS8vuy9TPdBaASQuhDhqWDBd2jpjWMq4PoEJ
+	cbAdxUY7RTxH0V2t42W9zWlHwBbXxpw==
+X-Received: by 2002:a05:600c:198f:b0:4bb:a602:6c8b with SMTP id 5b1f17b1804b1-4bdb253c88fmr52066425e9.14.1797713554935;
+        Sat, 19 Dec 2026 12:52:34 -0800 (PST)
+Received: from giga-mm.lan (253.81.4.85.dynamic.cust.swisscom.net. [85.4.81.253])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d3a5f4sm37708705e9.15.2026.12.19.12.52.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 12:52:33 -0800 (PST)
+Message-ID: <ddb09d6851304c73e5d5a0ffd7b85c3d60e47e85.camel@gmail.com>
+Subject: Re: [PATCH 1/6] ASoC: dt-bindings: Add Allwinner A100 audio codec
+From: Alexander Sverdlin <alexander.sverdlin@gmail.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
+Date: Sat, 19 Dec 2026 21:52:32 +0100
+In-Reply-To: <sashiko-outbox-279819@kernel.org>
 References: <20261219203215.343285-1-alexander.sverdlin@gmail.com>
- <20261219203215.343285-4-alexander.sverdlin@gmail.com>
-Content-Type: text/plain; charset=utf-8
+	 <20261219203215.343285-2-alexander.sverdlin@gmail.com>
+	 <sashiko-outbox-279819@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -60,150 +103,68 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 20:47:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] ASoC: sunxi: component registered before DMAEngine PCM in
-  probe()
-- [Medium] ASoC: sunxi: missing reset assertion in
-  sun50i_a100_codec_probe()
-- [Medium] ASoC: sunxi: system suspend leaves clk_dac and clk_adc
-  enabled
-- [Medium] ASoC: sunxi: missing precious/readable/writeable_reg in
-  regmap config
---
+Hi!
 
-commit 8c2297fe0bd0dfc974421f418de99a9837ec442b
-Author: Alexander Sverdlin <alex@sverdlin.org>
+On Sat, 2026-12-19 at 20:38 +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] dt-bindings: sound: interrupts ordered before clocks in
+> =C2=A0 sun50i-a100-codec
+> --
+>=20
+> commit e0328944dbca2bb26a9539bb72dc3f3df21f4dff
+> Author: Alexander Sverdlin <alex@sverdlin.org>
+>=20
+> ASoC: dt-bindings: Add Allwinner A100 audio codec
+>=20
+> This patch adds the devicetree binding schema for the audio codec embedde=
+d
+> in the Allwinner A100 and A133 SoCs.
+>=20
+> > diff --git a/Documentation/devicetree/bindings/sound/allwinner,sun50i-a=
+100-codec.yaml b/Documentation/devicetree/bindings/sound/allwinner,sun50i-a=
+100-codec.yaml
+> > new file mode 100644
+> > index 0000000000000..a4e0aa56a3eb5
+> > --- /dev/null
+> > +++ b/Documentation/devicetree/bindings/sound/allwinner,sun50i-a100-cod=
+ec.yaml
+> > @@ -0,0 +1,125 @@
+>=20
+> [ ... ]
+>=20
+> > +properties:
+> > +=C2=A0 compatible:
+> > +=C2=A0=C2=A0=C2=A0 const: allwinner,sun50i-a100-codec
+> > +
+> > +=C2=A0 reg:
+> > +=C2=A0=C2=A0=C2=A0 maxItems: 1
+> > +
+> > +=C2=A0 interrupts:
+> > +=C2=A0=C2=A0=C2=A0 maxItems: 1
+> > +
+> > +=C2=A0 clocks:
+> > +=C2=A0=C2=A0=C2=A0 items:
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - description: Bus clock
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - description: DAC module clock
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - description: ADC module clock
+> > +
+> > +=C2=A0 clock-names:
+> > +=C2=A0=C2=A0=C2=A0 items:
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: bus
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: dac
+> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: adc
+>=20
+> [Severity: Low]
+> Should clocks and clock-names be listed before interrupts here, as well a=
+s
+> in the required list and the codec@5096000 example node?=C2=A0 The canoni=
+cal
+> property order across devicetree bindings places clocks and clock-names
+> ahead of interrupts (compatible, reg, clocks, clock-names, interrupts).
 
-ASoC: sunxi: Add Allwinner A100 audio codec driver
-
-This commit adds an ASoC driver for the audio codec embedded in the
-Allwinner A100 and A133 SoCs, exposing the playback and capture FIFOs
-along with the analog DAC, ADC, headphone, line-out, and microphone paths.
-
-> diff --git a/sound/soc/sunxi/sun50i-a100-codec.c b/sound/soc/sunxi/sun50i=
--a100-codec.c
-> new file mode 100644
-> index 0000000000000..f9c8220caccfe
-> --- /dev/null
-> +++ b/sound/soc/sunxi/sun50i-a100-codec.c
-
-[ ... ]
-
-> +static const struct regmap_config sun50i_a100_codec_regmap_config =3D {
-> +	.reg_bits		=3D 32,
-> +	.reg_stride		=3D 4,
-> +	.val_bits		=3D 32,
-> +	.max_register		=3D SUN50I_A100_CODEC_HMIC_STS,
-> +	.volatile_reg		=3D sun50i_a100_codec_volatile_reg,
-> +	.reg_defaults		=3D sun50i_a100_codec_reg_defaults,
-> +	.num_reg_defaults	=3D ARRAY_SIZE(sun50i_a100_codec_reg_defaults),
-> +	.cache_type		=3D REGCACHE_MAPLE,
-> +};
-
-[Severity: Medium]
-Should sun50i_a100_codec_regmap_config define precious_reg, readable_reg,
-and writeable_reg?
-
-Without them, reading /sys/kernel/debug/regmap/<dev>/registers while the
-codec is active reads SUN50I_A100_CODEC_ADC_RXDATA, popping samples from
-the capture FIFO and desynchronizing DMA, as well as reading write-only
-SUN50I_A100_CODEC_DAC_TXDATA.
-
-It also reads all unmodeled and reserved offsets up to
-SUN50I_A100_CODEC_HMIC_STS into the maple cache, causing every later
-regcache_sync() on runtime resume to write them back to hardware.
-
-[ ... ]
-
-> +static int sun50i_a100_codec_runtime_suspend(struct device *dev)
-> +{
-> +	struct sun50i_a100_codec *codec =3D dev_get_drvdata(dev);
-> +
-> +	regcache_cache_only(codec->regmap, true);
-> +	reset_control_assert(codec->rst);
-> +	clk_disable_unprepare(codec->clk_bus);
-> +	regulator_disable(codec->avcc);
-> +
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does system suspend leave clk_dac or clk_adc enabled when a PCM stream is
-open?
-
-sun50i_a100_codec_startup() enables clk_dac or clk_adc until
-sun50i_a100_codec_shutdown(), which snd_soc_suspend() does not call on
-open streams.
-
-Because DEFINE_RUNTIME_DEV_PM_OPS() uses this callback for system sleep,
-clk_dac, clk_adc, and their parent audio PLL stay enabled while
-codec->rst is asserted and codec->avcc is off, wasting sleep power and
-clocking a powered-down peripheral.
-
-[ ... ]
-
-> +	codec->rst =3D devm_reset_control_get_exclusive(dev, NULL);
-> +	if (IS_ERR(codec->rst))
-> +		return dev_err_probe(dev, PTR_ERR(codec->rst),
-> +				     "failed to get reset control\n");
-> +
-> +	codec->avcc =3D devm_regulator_get(dev, "avcc");
-> +	if (IS_ERR(codec->avcc))
-> +		return dev_err_probe(dev, PTR_ERR(codec->avcc),
-> +				     "failed to get avcc supply\n");
-> +
-> +	/* The hardware is off until the first runtime resume syncs the cache */
-> +	regcache_cache_only(codec->regmap, true);
-> +	sun50i_a100_codec_init(codec);
-
-[Severity: Medium]
-Will sun50i_a100_codec_probe() leave the hardware out of sync with the
-regmap cache if codec->rst is not asserted here?
-
-If a bootloader or kexec kernel leaves the codec out of reset with
-non-default register contents, the first
-sun50i_a100_codec_runtime_resume() will not reset the block via
-reset_control_deassert().
-
-Because regcache_mark_dirty() tells regcache_sync() to skip registers
-matching sun50i_a100_codec_reg_defaults[], those registers stay out of
-sync with the cache until a later suspend/resume cycle.  Asserting
-codec->rst before enabling runtime PM avoids this.
-
-[ ... ]
-
-> +	ret =3D devm_snd_soc_register_component(dev, &sun50i_a100_codec_compone=
-nt,
-> +					      sun50i_a100_codec_dais,
-> +					      ARRAY_SIZE(sun50i_a100_codec_dais));
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to register component\n");
-> +
-> +	ret =3D devm_snd_dmaengine_pcm_register(dev, NULL, 0);
-> +	if (ret)
-> +		return dev_err_probe(dev, ret, "failed to register PCM\n");
-
-[Severity: High]
-Can calling devm_snd_soc_register_component() before
-devm_snd_dmaengine_pcm_register() bind the sound card without DMAEngine
-PCM support?
-
-When simple-audio-card probes first and defers onto unbound_list_head,
-devm_snd_soc_register_component() registers both DAIs and synchronously
-calls snd_soc_card_rebind() before returning.
-
-snd_soc_add_pcm_runtime() then attaches only currently registered
-platform components without deferring for the missing dmaengine PCM
-component, leaving the card permanently bound without PCM DMA callbacks
-and breaking playback and capture.
-
-Calling devm_snd_dmaengine_pcm_register() first avoids this because the
-dmaengine component has no DAIs and will not trigger premature card
-binding.
+will fix in v2
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219203215.3432=
-85-1-alexander.sverdlin@gmail.com?part=3D3
+Alexander Sverdlin.
