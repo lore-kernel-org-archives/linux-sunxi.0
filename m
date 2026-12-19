@@ -1,57 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797700914;
-	b=x9H2+D8tqWjCX3od5h6N6TrjQyRy4Lon/pgrGAEYsXMJq/IMMmPtCWs8RtGfMfVGlork
-	 12/Awz9+NlEqXyIn32lc1QwFrBpVkfZWLu2ZtaB50MXn7rlsSvr9p+43xfi5UI8BTyEUF
-	 5XTWZ8pJxdi5KmPwsSk8rSy0BaZh9eyCv1KCOVUlp7ozz5C8+tObzgHBDA6L7FPSXBF2+
-	 1jXYmVaoBQowwcKGOVrXn3O+h1S4Q2BjuUwC45+f7Q04q7XYX5ECQiXfKEwrpqPVg0WBC
-	 ZSgadNr3ye+bhySEZcBt1ErXqM96JdKLoe9cu/p2kWMX8V3r5teMg4X+a00lY84p8Pg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797700914;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=YLjut7p6kywR8abEijaG9O7RQefNSAggVySRn7Kgt6Y=;
-	b=jQlUZLAtyTBMD3NP444oV42wmXdOzboPBIXHU+IAo9ApjEg8u+rCJ4TFKhWH92ypk2B7
-	 XlCGlIWnSUquKCtCPHnZZTcaTn3jELgF+q2ZQjx9xg1XkUDuL53xpIeYVJm/JOgJiIUWf
-	 kyW227aA3+OO7iDqsqkgxkyD2slO6SKmALvEeX1IVVtvkn4Xo45S4RdRWF0jWhIVew9lW
-	 2kZZ2q+DsChNKMUxCDWZLjFLmbL0vZZAQ/vfvxZyH+jNQgq20pwsA+5Z60cj/OrShhCpr
-	 70wYDwEu9kEZkKXkXWBROYu0zDnwHSHLOkTicj9ztL2o+fg5ZzR0cL4WHbLyhykry7A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3STY8Zn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797701037;
+	b=n2KVJAj011Mv7yaAX+W/aEvt/cBe1QUbrGpMym4u7Zsxf1bq32evmmes5nd6sA6IKo49
+	 C27PKTZDnti0JRbg3pt6mQelyYdjRIMLa0WoHmQm42BT/T2yH0r47D1EKbLO6XwjPaCk9
+	 yr08Gi7/HhCR/ZazYu2VT9RGy20IZ2y4ewnjN8T9yK/GjtY/tZyw/7i7zSGJohtaBPqiu
+	 wsEbh3Ya5LA78Aw66ID4M4pOG+d/e0EuQuc27Ir6OW7puJGr5AfwH3J0bEoyHJglnpxHn
+	 OAJGaiwqThVPhLEp+QM+SXEScATxkuoMSKPhpg16xDDy+iOGJrgH9fjMA8NNd5+uE2Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797701037;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=0HE9MAVJzr5OH44j6B4omG0WN36XpY//ftQnodekkpw=;
+	b=K+3uvQg1dJqyR0q8D4ZkL+fQ+PFe76MxqzTFmCNOEjaW+JDrpjLbS/wzYH4Zh8H36xAz
+	 h4IzYrdluYm3RVAZ7oYuzc88VO8SbVBs7DlWttB9cgos8jRh2IHNSt6EBLLS+o5WVhp+R
+	 OoVLGVz2GluCNJWrwEOrbDXrMt6qU0GG0mXlNgieFt6oCXPHNH0UZKz0gK3IL+0f4+Ktp
+	 zFFVJ9jiMeo6lXKJI3TTTac1zE4hG9yVORaXarcD/CVaKts25gkhOGcJQT5X9s9BebShy
+	 y031kz1wDoSJ28SydAx2MuGRYa+hu5gNiSnVnJXF3/ftSE2YsQrUcoXfTkhr11P5/PA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=G5yYUaZL;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66696606A32F;
-	Sat, 19 Dec 2026 17:21:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E89C606A332
+	for <linux-sunxi@lists.linux.dev>; Sat, 19 Dec 2026 17:23:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E89C606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=o3STY8Zn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C87131F000D9;
-	Sat, 19 Dec 2026 17:21:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797700914;
-	bh=YLjut7p6kywR8abEijaG9O7RQefNSAggVySRn7Kgt6Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=o3STY8ZnkE0/WKzRxBom4tho6vXt0nl1va8Ppirw6krh8cyfT05V0lwEUoc+QxOGa
-	 Uv6H+VzlMN0Ljbqwpi03rlby3C2YwHmLu2I1yTv67E+VrWWSMnH+3sLTfitXMnlvi0
-	 9LtlSpi8zp/1UGDDGV7gGKvEzL0V8J0Kz2l2qhyZZsycvXPa/kOAhlKBP+95fxaUaI
-	 2IZgpA8C0mCLmhS3BXMSeJaVLiZC0PF0P5pzP0zrkacnCCx8wiZIidbcyaUdYhi/I0
-	 LnQKS0UdVr6wWkBxSN6/JX5O4tMOGsyAefGLgu5nabOydfcS8KyWv/K8KhbLomokrZ
-	 AevLQcgtecaqg==
-Message-ID: <sashiko-outbox-279702@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 1/2] clk: sunxi-ng: d1: reparent CPUX during PLL
- changes
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Angelo Compagnucci" <angelo.compagnucci@gmail.com>
-Cc: linux-clk@vger.kernel.org, devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261219171015.1332043-2-angelo.compagnucci@gmail.com>
-References: <20261219171015.1332043-1-angelo.compagnucci@gmail.com>
- <20261219171015.1332043-2-angelo.compagnucci@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=G5yYUaZL
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 1DBA02001FC;
+	Sat, 19 Dec 2026 18:23:41 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797701027;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0HE9MAVJzr5OH44j6B4omG0WN36XpY//ftQnodekkpw=;
+	b=G5yYUaZLV4FOkSPOPYWgUfgq60Ze4mcDO1TiEUzbcP2lJeV4CSVYvrnuRNyIc3BAyjSHde
+	33Db6CLVsCkJtcA+NGgeycYVq/LNqSspSL/VQ2RQheT6nh6XRo3/CxvtQE6eHtBTmCInDQ
+	ncUYObzp91jxFjtcBn7v94Y9LDfNSHTC8rDtof2ZEW9TMLtA3w8kqIdwn1AkZpyn0cGbem
+	Ct4yFCV6ZSftVjWLwV59nQvdS1B2m8m+6uBW8E5UmA0f5SOileF3kVfUjbNCM+IY4QkhUF
+	ecXpL/9DEjJv2F+bvVQIW9C4scKkyLzh7yhtVLVCjhTOHDaCVDaOcFeMNyeKkQ==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797701027; a=rsa-sha256;
+	cv=none;
+	b=VJZK4mDPLUSN56EBbjyEwM54JaL5Bfquho09lWIePBahF/X5l9LhC7PLdcyY8EcGLMAHUn
+	C28vWIrz+gf3gxnl9OReCU3ilQE4aZ9aQELcVc9lsrxVAvecFYupYdaKSQkeR8+TttLCjc
+	jDOT4s+SU86ftNJqD5D73jfZbTnhHYQbyZP9U3l9aE0WExbmVD3gVVCBxD7m02SxkSgu48
+	pp2fX5pZqYYQq/VFltEvtvRYmGiqFr2dvNPZ6Dhir6Dc+N/C7NuCs1gwOQnbG4Qv/pQR58
+	GIo0ArdLqD+6WCYiPSipj/w0Nw4SMN2qL/lnNuUp/XuX6jTLb5VN7KGnQmDdtw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797701027;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0HE9MAVJzr5OH44j6B4omG0WN36XpY//ftQnodekkpw=;
+	b=KhVO7FqcB6JE+4xiQAhq4V+O+z3ynZCmWuHGCgXKdAB4CbYiBtV2BLoxXPux6+xQ0TcBGt
+	AkaOxgkL+/p9A07MYdvfDVMyypNr58+rhiYbVRL6l5Zd1s5wAuSxk4ndBb8LoqLZv1vWAV
+	4DyMo1qmsg6dddocYDxDGWcZ0KO+dwnXNwiRFMvFWFAA0jeAuZQb1MxunJ4cEIIOmeFPz5
+	WW2AmB5NuS6EuIIGayNUaD9lC7smtWP1uSUr4MPLDY7FUX4fS09nKQoGvID0b6e2NuwIhC
+	Ptx0WitGFvGVvWP+VcGPmIrSuCtPGz179eW7GJs6H8qtpxsjdCExmWTGcBX0sQ==
+Date: Sat, 19 Dec 2026 18:23:29 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: Vincent Mailhol <mailhol@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, linux-can@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH can-next] can: sun4i_can: add system suspend and resume
+Message-ID: <20261219-satisfied-wolf-of-popularity-9b3b94-mkl@pengutronix.de>
+References: <20261219171547.1341911-1-angelo.compagnucci@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -61,131 +87,88 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 17:21:53 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="fwhhwwjggz6a7574"
+Content-Disposition: inline
+In-Reply-To: <20261219171547.1341911-1-angelo.compagnucci@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] clk: sunxi-ng: unchecked notifier registration in
-  sun20i_d1_ccu_probe()
-- [Medium] clk: sunxi-ng: race publishing clocks before CPU notifiers in
-  d1 probe
-- [Low] clk: sunxi-ng: inaccurate commit message and missing Fixes
-  trailer
---
 
-commit a3d377f5cfa89aeddae63b916c5a85fdd1257cdc
-Author: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+--fwhhwwjggz6a7574
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH can-next] can: sun4i_can: add system suspend and resume
+MIME-Version: 1.0
 
-> clk: sunxi-ng: d1: reparent CPUX during PLL changes
+Thanks for you contribution!
+
+On 19.12.2026 18:15:47, Angelo Compagnucci wrote:
+> The driver has no PM callbacks. If the interface is up during a system
+> suspend, the controller keeps running with its clock on, and nothing
+> stops the network queue.
 >
-> The cpux clock of the T113 Cortex-A7 cores runs from PLL_CPUX, but
-> nothing moves it off the PLL while the PLL changes rate. Only the
-> RISC-V clock of the D1 has a mux notifier.
+> Add suspend and resume callbacks:
+> - on suspend, stop the queue, put the controller in reset mode, gate
+>   its clock and assert its reset. Any frame still waiting in the TX
+>   buffer is dropped.
+> - on resume, release the reset, enable the clock and start the
+>   controller again with the same bit timing.
 >
-> The T113 user manual (3.3.4.1, "Configuring the Frequency of
-> PLL_CPUX") gives these steps to change PLL_CPUX:
-> 1. Switch the CPU clock to PLL_PERI(1X).
-> 2. Change N and P.
-> 3. Write the Lock Enable bit (29) to 0, then to 1.
-> 4. Wait for the Lock bit (28).
-> 5. Switch the CPU clock back to PLL_CPUX.
->
-> Add the same notifiers as the other sunxi-ng drivers:
-> - a PLL notifier that re-locks PLL_CPUX after a rate change.
-> - a mux notifier that moves cpux to PLL_PERI(1X) during the change.
->
-> Register the PLL notifier first, so the CPUs only go back to a locked
-> PLL, as done for the H616 in commit 0ec5e7572ddc ("clk: sunxi-ng: h616:
-> register CPU PLL notifier before mux notifier").
->
-> No device tree has a CPU OPP table for the T113 yet, so cpufreq never
-> changes PLL_CPUX today. This is needed before one is added.
->
+> An interface that is down is left alone: it is already off.
+
+Can you tell us, how you've tested the patch?
+
 > Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-
-[Severity: Low]
-Is the last paragraph accurate about cpufreq never changing PLL_CPUX today?
-
-ccu-sun20i-d1.c is shared with D1 and D1s, and
-arch/riscv/boot/dts/allwinner/sun20i-d1s.dtsi already binds cpu0 to
-CLK_RISCV and opp_table_cpu, so cpufreq-dt scales PLL_CPUX on existing
-D1/D1s boards today.  This change actively fixes PLL_CPUX re-locking on
-D1/D1s cpufreq transitions and also runs sun20i_d1_cpux_nb during those
-rate changes.
-
-Since this fixes a bug on existing D1/D1s boards, should it carry:
-
-  Fixes: 35b97bb94111 ("clk: sunxi-ng: Add support for the D1 SoC clocks")
-
-> diff --git a/drivers/clk/sunxi-ng/ccu-sun20i-d1.c b/drivers/clk/sunxi-ng/=
-ccu-sun20i-d1.c
-> index e83d4fd40240f..a69eaaba6c3b2 100644
-> --- a/drivers/clk/sunxi-ng/ccu-sun20i-d1.c
-> +++ b/drivers/clk/sunxi-ng/ccu-sun20i-d1.c
-
-[ ... ]
-
-> @@ -1389,7 +1402,15 @@ static int sun20i_d1_ccu_probe(struct platform_dev=
-ice *pdev)
->  	if (ret)
->  		return ret;
-> =20
-> -	/* Reparent CPU during PLL CPUX rate changes */
-> +	/*
-> +	 * Re-lock PLL CPUX after any rate changes. Must be registered before
-> +	 * the mux notifiers, so the CPUs go back to a locked PLL.
-> +	 */
-> +	ccu_pll_notifier_register(&sun20i_d1_pll_cpux_nb);
+> ---
+>  drivers/net/can/sun4i_can.c | 66 +++++++++++++++++++++++++++++++++++++
+>  1 file changed, 66 insertions(+)
+>
+> diff --git a/drivers/net/can/sun4i_can.c b/drivers/net/can/sun4i_can.c
+> index 7765f4ef6ac89..227d0e7bac98a 100644
+> --- a/drivers/net/can/sun4i_can.c
+> +++ b/drivers/net/can/sun4i_can.c
+> @@ -911,10 +911,76 @@ static int sun4ican_probe(struct platform_device *p=
+dev)
+>  	return err;
+>  }
+>
+> +static int sun4ican_suspend(struct device *device)
+> +{
+> +	struct net_device *dev =3D dev_get_drvdata(device);
+> +	struct sun4ican_priv *priv =3D netdev_priv(dev);
 > +
-> +	/* Reparent the CPUs during PLL CPUX rate changes */
-> +	ccu_mux_notifier_register(pll_cpux_clk.common.hw.clk,
-> +				  &sun20i_d1_cpux_nb);
->  	ccu_mux_notifier_register(pll_cpux_clk.common.hw.clk,
->  				  &sun20i_d1_riscv_nb);
+> +	if (!netif_running(dev))
+> +		return 0;
+> +
+> +	netif_stop_queue(dev);
+> +	netif_device_detach(dev);
+> +
+> +	sun4i_can_stop(dev);
+> +	clk_disable_unprepare(priv->clk);
+> +	reset_control_assert(priv->reset);
+> +
+> +	/* A frame still in the TX buffer is lost */
+> +	can_free_echo_skb(dev, 0, NULL);
 
-[Severity: Medium]
-Should sun20i_d1_ccu_probe() check the return values of
-ccu_pll_notifier_register() and ccu_mux_notifier_register()?
+Can you use can_flush_echo_skb()?
 
-Both helpers forward to clk_notifier_register(), which allocates a struct
-clk_notifier via kzalloc_obj() on the first registration for pll_cpux_clk
-and returns -ENOMEM on failure.
-
-If ccu_pll_notifier_register() fails and a later mux registration succeeds,
-the CPUs switch back to an unlocked PLL_CPUX during cpufreq changes.
-Checking the return values and unwinding earlier registrations on failure
-avoids silent partial setup.
-
-[Severity: Medium]
-Can a concurrent clk_set_rate() reprogram PLL_CPUX before the mux bypass
-notifiers are registered?
-
-devm_sunxi_ccu_probe() publishes the CCU clocks via
-of_clk_add_hw_provider() before sun20i_d1_ccu_probe() registers any
-notifiers, and each clk_notifier_register() call drops prepare_lock
-between registrations:
-
-CPU0                              CPU1
-sun20i_d1_ccu_probe()
-  devm_sunxi_ccu_probe()
-    of_clk_add_hw_provider()
-  ccu_pll_notifier_register()
-    clk_prepare_lock()
-    ...
-    clk_prepare_unlock()
-                                  clk_set_rate(cpux_clk, ...)
-                                    clk_prepare_lock()
-                                    ccu_pll_notifier_cb()  <-- no mux bypass
-                                    clk_prepare_unlock()
-  ccu_mux_notifier_register()
-
-On an SMP system such as dual-core T113, a consumer probing on another CPU
-can change PLL_CPUX and toggle LOCK_ENABLE while CPUs are still clocked
-directly from PLL_CPUX, risking a hang.
-
-Any assigned-clock-rates for PLL_CPUX on the CCU node would also run in
-of_clk_set_defaults() before any of the notifiers are registered.
+Marc
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219171015.1332=
-043-1-angelo.compagnucci@gmail.com?part=3D1
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--fwhhwwjggz6a7574
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaya9iwAKCRDMOmT6rpmt
+0kCbAQDH6nOD1m+iyW+mNQg+tMahfesimzOjdAfpNRF7M3XXtQEA9BtRnSj+/O9H
+gDOxQYLtl4c/XJyGfClvksHVbKOdZws=
+=7acG
+-----END PGP SIGNATURE-----
+
+--fwhhwwjggz6a7574--
