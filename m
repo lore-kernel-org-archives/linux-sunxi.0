@@ -1,96 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797713557;
-	b=onauRALLZwm0oLqIvU3hO51D/v0P1QO3/OHSsdcle9n/MxTUV3zqhE68CzU3hDC7Zc8w
-	 iQAT3ozq9W1rQ37YAQupXJxGC3p9Bxd+QKH7/T1efkk3vqW+xd4A/GxLvIAH4kg1NcCF6
-	 hVK22JLhShsd5WQdM5zc1vTlrCCANrosKW3zl/l93SAkBmCYiCbUcMbC400V9IjSsxKGJ
-	 JH8Ghxkhur+AZFuw6em29RiqdopJzHgWZT8JteF+aIzPCE1aR0LlHN5Qe8klbInVBT27G
-	 PEpbLXQ7FiqD8sK4GtamzBq2krlrhfFk5aX26ZHk2NzNXSzg2VsGY/cc3Ctwb892ZzQ==
+	t=1797713590;
+	b=4SBp2m0MPvhWFjvDyMyEEZtR+U8N/PJCev5BRYAdNHeoJZbsMYj4p6Gd+UuY53+vKOwH
+	 aFEpIKI2bCE0ImqBpl1whVndYV8lz5sskdTACNWBLP77hGm5ywWqFRcUWr+UevrKpkzFI
+	 rILyPWZB4W3oOMP5Sva7rA7s2xE//TDk1pT0bh4iAAFHupv2L3QCLGVw8N3mPtPsLh1PJ
+	 8G8pmZXEfqEyp2rJ/Wjh6sol2hpIFZXJ5U8glOUUdi0jdc/LJE3ef/i3f9tI4VsE1dHDh
+	 5jvpLIjKFkx6Mtyb9GmBPmUCwfyGfP3eB+mGWTG4MQRTuQ2lp0E7+zRiYPtR23FmmFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797713557;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797713590;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
 	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=8FfPjxXmmG0NfsgyLstqMAlcMRw2LW/XtGh9+VrpSWk=;
-	b=wKmfonYPG1NB15K/aIkoF1AoLQt69VRjCQ9OMBRquPXiYHWn6OnmRG7TZqzRNPPujM7N
-	 w/RYTHFjfk0hWAvow6J3kj9rMgU9il6QL9WE9L+bqRV4a+UCBEgLlWcZxbUuzT0Eg2lxr
-	 YuYtqVR0gaiAh4nixFQzl2soMYFNQIqnGW1rWyzfe2wPrBJa+iaIZveS0mjjhMuXehp+z
-	 HYAu2U9Q5NoEkReNQhWTtyryWeq9RR3juemnSdv0gAHJBP4wFs6EjCcGX0rTvXvX38pOF
-	 7bRE8R22fKALc1Hzfi0CsnJs74PvALBvCd5KNIS0YnrtNJNFkLodjz09pK94C2soMtg==
+	bh=iv8/0gr309IZDS4/PaPx7mOXzOQ0AVJvOLVjowhJj7Q=;
+	b=yyY1+SU4qL+vUuWPiHJ9fgcXn572cQAQTW+404idaa8mgWJdqv7IyHGOk9s37QpaYLLT
+	 SkZ8KDG3YOmcsd+oXn5u+OlhIbXwIBqyvQYUIl3wK9Y50wLt9ij1F0Wj7RY4abt0aItSR
+	 oUTW42d5fyxA/mcCNEaA02I6icGlmLD1Bp1MyGM6zHKSUIrIGJfxR9ctg2X72ZKjdztB3
+	 USedgjjUZYHwdpRuPLQ0BLQgPEAs+Q3uytYKoFIk8ZL0rA2dN2XFqz6kAWPmZeSyIiV65
+	 Nk1PLVycqM062bvNhhbi2SzYXfZO7ho8r5+FtyghTw417r6QMzD9JHQnWzDFrB+ba/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Exusiz6I;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GizYqq3y;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAFE606A333
-	for <linux-sunxi@lists.linux.dev>; Sat, 19 Dec 2026 20:52:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CAFE606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B5B606A333
+	for <linux-sunxi@lists.linux.dev>; Sat, 19 Dec 2026 20:53:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6B5B606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Exusiz6I
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-49d05d51553so19652725e9.2
-        for <linux-sunxi@lists.linux.dev>; Sat, 19 Dec 2026 12:52:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GizYqq3y
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so2252720f8f.0
+        for <linux-sunxi@lists.linux.dev>; Sat, 19 Dec 2026 12:53:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797713555; x=1798318355; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797713588; x=1798318388; darn=lists.linux.dev;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
          :cc:subject:date:message-id:reply-to:content-type;
-        bh=8FfPjxXmmG0NfsgyLstqMAlcMRw2LW/XtGh9+VrpSWk=;
-        b=Exusiz6I3O0PwJI9KS3zhPX5QLi4Duc03NvQUAF7rf4glqApQ52j92iliy+Lz6FeTQ
-         yaNsvwIwtmbfKOcHDqpSlp633QnxSjhwkdysVhRWrs9C3cpLIOMMFe/2zQ+Rb+nLHOlE
-         hCsvi0kS8Fr+oOAYNzcJ9Xz7J7oTfj66DQ6pKIp33Nd5yjGS0Ix3BWFTlJ74yed0qwZp
-         zyipQkI13kSm4iKgisQtdmCiZJS1vBLCLAjXHY97iSMBeT3RjwIb8uycUYvcXcvtg/pr
-         MVBKyu1ETeFlz3oAUjQwF8xaOUzp9Btj/qIUjJNZxlPAj8BjZ3e4+YV972C08TfvuDs7
-         +wmA==
+        bh=iv8/0gr309IZDS4/PaPx7mOXzOQ0AVJvOLVjowhJj7Q=;
+        b=GizYqq3y0PmrQF44Jwbp0FgaZozGokJ+aO8UwkYgmxoMq6Yjwov13aOgeBlVdBrLSA
+         A19S71Tev8L6dSjbMg+t/OMvdQRoN9ynIgwbl+1IiHSMCxRxJXXZ6dB9ht/4bWpxCBC7
+         AvquScd3o4bMin+sJTl/f2XJve3bhy4RzA6nEBc/QWx/thIFUAqVzpz8mf/wSg/HcEK7
+         que6frV5dBt8RFRpaTWeBoOPrPMPE/7ayVey1WT/GVGE776qN9SLQ6/Vgy1JQiLzi/B+
+         p3Q5+30nkNfHSUH1QLbNw9nD+0BH640JfPOkrnNpSOSo7JJSo61PdHnXSpT0kOfMNVjg
+         m57g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797713555; x=1798318355;
+        d=1e100.net; s=20260707; t=1797713588; x=1798318388;
         h=mime-version:user-agent:content-transfer-encoding:content-type
          :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=8FfPjxXmmG0NfsgyLstqMAlcMRw2LW/XtGh9+VrpSWk=;
-        b=1a+19Bd37KHmIpqxp2rl8zTkYtbdUEwZ2O2y19qUvz+kuXbFFXstqa9ZotCQ3RSHBv
-         gGzPF6L95OsHjbOz7o/09q+6zVAyGECppeI4B/H01LhpUj+WCGh9GHdzonZ3GdHZpI7U
-         a6SkS+q/XPj2Y0S6QhEmPo39ivmMWtpPvcqpQxOu+zCyWtWhuwIXB9DWetQw6RCPd9zq
-         47rad0fOY0mnalrAsbe9KqVWryZRQ6RzR99hGGzO7VygHU9xqCIdnAIgwWRrmjDWr/ev
-         ibGZzDUqA59mIY37+Ihd0nf1vkX6Mbyvvf/9P0BOjGbF/swLUO3YljHzsAylu1dtdbU/
-         MsDg==
-X-Forwarded-Encrypted: i=1; AL+hErGKkHS2LTpq6e0uYwYyLixpVohCF537TPZEpVpXHvWUE5x2tWz0bABVx5LhPqN0X7KStRNk90vtp61hbA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGCGYHoTu9LsZJqvCTRCWoG1n3qWNMRI87JWA6xPAFG8kYlScWY
-	CitWp2MJkWEMQk1PwzxjGoYlDWGIjU2RDsSdfYSuOu0bvUFSG0+JBrKQ
-X-Gm-Gg: AZFdTZexrGPxGTSC2NRgy6yZvLqIAy96goLgoYcetbM1fdUB2zef6HwIkA8Qy14jLaQ
-	uaYvq6i/qKPe0nVbMXTFlK7jzvtHIPx/4br6Aw+Cu1VB3iolbhIefD1NnmrrBdNWhvH5qa02ZP0
-	gByJFk+aIQKt2bDaC5jS0vkjyCcJoaqBmsmXNeEt7AIMfkdUjJdd0ugnnBtdwFNgmJlTK2AuKyK
-	WaxudnqxKY0jqd2fgef/NIGOYZm9Gy0o7lHcVPduHAWFptS0JyDJkMLkj/0SxZyTmlSWBcPrzWY
-	s9kKp59NhjZWPWUYcVV/PtRBdFxuC4X4shnl5wY/e2CSkpVFU+tc+bT79kdFW0zjMrEJJOplcng
-	WbvZDIwQYddSzrAB21Gc24PBwqHAwcoYUHR/vDj6EFv7EI3UQvJtiSD9qc9RzTR3oIqPNKOf/Ys
-	bE0r7QKC/jbzSSXiyFC0A8tZ1zPVeUvAqrJV5KyQfdtHnEB4kmnHbA6ZJvbmwb2J5HgrxhMrNeJ
-	4xF2I9moGigX8DBhcOP8ihElpYNTbQYuge9RK+Q303dbDoHOLmRJeqxkOZSLHF1xu0XJpCbAZEf
-	Il8SM4PMJZtqlM9zmP87xkOTz2uhmIqGkV+nbPZzS8vuy9TPdBaASQuhDhqWDBd2jpjWMq4PoEJ
-	cbAdxUY7RTxH0V2t42W9zWlHwBbXxpw==
-X-Received: by 2002:a05:600c:198f:b0:4bb:a602:6c8b with SMTP id 5b1f17b1804b1-4bdb253c88fmr52066425e9.14.1797713554935;
-        Sat, 19 Dec 2026 12:52:34 -0800 (PST)
+        bh=iv8/0gr309IZDS4/PaPx7mOXzOQ0AVJvOLVjowhJj7Q=;
+        b=ZhJonCvFIS4uArJeugKz4qEK1IELRkmHVtNF0tZ4o1Nwc7I9h9lByJAFzablvNBskI
+         arNhOWaodeP8l/kVs53WHr7EJiOAT1UUARMlmbn2+mNRpNDb7Z8vbaPKa7UeAal0Bfa9
+         UtuWLBzSJUNcaJacYn7NT+6Cs2F3C8eiI874+yaA37+XD/7cwvn9C+PCKR6q5oRvtNFc
+         rkWN4SsNNrHRuvMx/t7vZOIQ/2dY8jc4gxWRDjwz1jC7vA+PRrh10tYbSAmZ3lL89OPO
+         1b32KFygM78qJCF/1hxTlW7paGgyBk7KnSISWAA1Ftx6S+i23ao3E+oKpvxcuUZ4Loe4
+         WLhQ==
+X-Forwarded-Encrypted: i=1; AL+hErG/nbv/plL1g+7cWmdEhUCABK4jU1Tir91uMj9Q3Y5hOnt1dgY/Qu+aKCHJDjLci5CthC3ElCnHjFe/Ng==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFX7nCr+Sn81WBeWk7lw5GYHA50a7vasvDmMaNO7xERT6jdndFJ
+	hmR434AFc0btoiU8b0oAAICCPSNgP2jL0CEZUJX8kHbzt5V2NCAm2KYx
+X-Gm-Gg: AZFdTZfjXW7S1a8WNdIXDwDmsEhUkTrHnzoQPvtf3E06tYGlurH2qNEU6yEenDMFKMq
+	dA2qK7t+F77RnKoYoV/fzzM/y3jf92faXzmouYemr+ol7+MDfh4z2oE01k/idr0VJW+XwiqFU1U
+	HRR3miEnITVtyWI/AQTFy+a95hs84tMGQ2LHR1sH1dfXCiGQ7X0d2JtBT/XpboJelE5SH8Nezuz
+	hd0ck9R+GR84xfkMlCkr+6JcPb4oWfQhZxIsd6bWX84+n5fs++r6RJP5U29cGhWCTIaiceRkDVm
+	DLfcTeSsGin56oNxdYAaldSnKc7M5qJUlJsIz9nVzlIiu1xAnYamMwruyaBwOP1F1H6d7XqXyPV
+	S7WVP2wYHqJxz+vyxwNEAxIrDcJR5+NMNKkKJXSnk9PcjLyKDKpReQ9CMDtFTB4z3qyzs5/Sqm2
+	Mnp69PzW4l5/ppvDQrEnO3hhZ7qU3P1NZd1QZccw9Hssf9Qei3TUFrM2uqOCNY4B4HmzQXNaR60
+	7aVnprTCgtiOyu2DMop8Ie+Yq8eN4lAU7dHj2pqyXzUhkRNqgmEJ8d+IopoxTDsoj9pulMM37ag
+	mqEpaZ9H+CeSFX9igv9khoZ841AL/1WEgXDtgiXM+55xY1dJ91uq1nm9ylR9h6607Bsqnqejrta
+	ARZQa75YqzoZdgDs0bYOPnUY39oR5Lg==
+X-Received: by 2002:a05:6000:40ce:b0:4a7:5873:c65b with SMTP id ffacd0b85a97d-4eee257b1b5mr4699746f8f.47.1797713588014;
+        Sat, 19 Dec 2026 12:53:08 -0800 (PST)
 Received: from giga-mm.lan (253.81.4.85.dynamic.cust.swisscom.net. [85.4.81.253])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d3a5f4sm37708705e9.15.2026.12.19.12.52.33
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eeeeffdd1dsm5429169f8f.54.2026.12.19.12.53.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 12:52:33 -0800 (PST)
-Message-ID: <ddb09d6851304c73e5d5a0ffd7b85c3d60e47e85.camel@gmail.com>
-Subject: Re: [PATCH 1/6] ASoC: dt-bindings: Add Allwinner A100 audio codec
+        Sat, 19 Dec 2026 12:53:06 -0800 (PST)
+Message-ID: <6a3c122cfa7402bd468678cce678718693b77cd0.camel@gmail.com>
+Subject: Re: [PATCH 4/6] arm64: dts: allwinner: a100: Add audio codec node
 From: Alexander Sverdlin <alexander.sverdlin@gmail.com>
 To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-Date: Sat, 19 Dec 2026 21:52:32 +0100
-In-Reply-To: <sashiko-outbox-279819@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev,
+ robh@kernel.org, 	conor+dt@kernel.org
+Date: Sat, 19 Dec 2026 21:53:06 +0100
+In-Reply-To: <sashiko-outbox-279822@kernel.org>
 References: <20261219203215.343285-1-alexander.sverdlin@gmail.com>
-	 <20261219203215.343285-2-alexander.sverdlin@gmail.com>
-	 <sashiko-outbox-279819@kernel.org>
+	 <20261219203215.343285-5-alexander.sverdlin@gmail.com>
+	 <sashiko-outbox-279822@kernel.org>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 User-Agent: Evolution 3.62.2 
@@ -106,63 +106,42 @@ MIME-Version: 1.0
 
 Hi!
 
-On Sat, 2026-12-19 at 20:38 +0000, sashiko-bot@kernel.org wrote:
+On Sat, 2026-12-19 at 20:40 +0000, sashiko-bot@kernel.org wrote:
 > Thank you for your contribution! Sashiko AI review found 1 potential
 > issue to consider:
-> - [Low] dt-bindings: sound: interrupts ordered before clocks in
-> =C2=A0 sun50i-a100-codec
+> - [Low] arm64: dts: allwinner: use generic audio-codec node name on
+> =C2=A0 sun50i-a100
 > --
 >=20
-> commit e0328944dbca2bb26a9539bb72dc3f3df21f4dff
+> commit 619e620de220371cc9c06c7055021b0d0e10499a
 > Author: Alexander Sverdlin <alex@sverdlin.org>
 >=20
-> ASoC: dt-bindings: Add Allwinner A100 audio codec
+> arm64: dts: allwinner: a100: Add audio codec node
 >=20
-> This patch adds the devicetree binding schema for the audio codec embedde=
-d
-> in the Allwinner A100 and A133 SoCs.
+> This commit adds the audio codec node and a disabled simple-audio-card
+> node linking its FIFO and analog DAIs to the sun50i-a100 devicetree.
 >=20
-> > diff --git a/Documentation/devicetree/bindings/sound/allwinner,sun50i-a=
-100-codec.yaml b/Documentation/devicetree/bindings/sound/allwinner,sun50i-a=
-100-codec.yaml
-> > new file mode 100644
-> > index 0000000000000..a4e0aa56a3eb5
-> > --- /dev/null
-> > +++ b/Documentation/devicetree/bindings/sound/allwinner,sun50i-a100-cod=
-ec.yaml
-> > @@ -0,0 +1,125 @@
+> > diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi b/arch/arm6=
+4/boot/dts/allwinner/sun50i-a100.dtsi
+> > index ba6020989ce97..6e62f2e8981cf 100644
+> > --- a/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi
+> > +++ b/arch/arm64/boot/dts/allwinner/sun50i-a100.dtsi
 >=20
 > [ ... ]
 >=20
-> > +properties:
-> > +=C2=A0 compatible:
-> > +=C2=A0=C2=A0=C2=A0 const: allwinner,sun50i-a100-codec
-> > +
-> > +=C2=A0 reg:
-> > +=C2=A0=C2=A0=C2=A0 maxItems: 1
-> > +
-> > +=C2=A0 interrupts:
-> > +=C2=A0=C2=A0=C2=A0 maxItems: 1
-> > +
-> > +=C2=A0 clocks:
-> > +=C2=A0=C2=A0=C2=A0 items:
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - description: Bus clock
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - description: DAC module clock
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - description: ADC module clock
-> > +
-> > +=C2=A0 clock-names:
-> > +=C2=A0=C2=A0=C2=A0 items:
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: bus
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: dac
-> > +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 - const: adc
+> > @@ -476,6 +490,21 @@ lradc: lradc@5070800 {
+> > =C2=A0=C2=A0=09=09=09status =3D "disabled";
+> > =C2=A0=C2=A0=09=09};
+> > =C2=A0=20
+> > +=09=09codec: codec@5096000 {
+> > +=09=09=09compatible =3D "allwinner,sun50i-a100-codec";
 >=20
 > [Severity: Low]
-> Should clocks and clock-names be listed before interrupts here, as well a=
-s
-> in the required list and the codec@5096000 example node?=C2=A0 The canoni=
-cal
-> property order across devicetree bindings places clocks and clock-names
-> ahead of interrupts (compatible, reg, clocks, clock-names, interrupts).
+> Should this node use the generic audio-codec@5096000 name instead of
+> codec@5096000?=C2=A0 The Devicetree specification and DTS guidelines expe=
+ct
+> generic node names such as audio-codec, and keeping the codec label
+> preserves all &codec phandle references.
 
 will fix in v2
 
