@@ -1,100 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797701968;
-	b=rHkqWb0k0ivC6d6v2pGJ8bR6bPlW0ixADSaugyCNSZY7Vc2Y4n8LHIy/8itVd7yie0+K
-	 BKgA68ogPpNsq6Iob6oFmV0NXTbAb1TcTdZY54iXUo/cRgvOZqkNj2nrKysjGrJtafeN7
-	 rYU2jBcWVe7TAO3d1Qj5NbTltV6la97PoVeFK+QKORFYkrnN3B9ybVt8q1eQDXnSq5AOE
-	 f5Q48RiZzLNFk/j0FiuupHWQJfI3L2Lgu5yL7YS7CerBoLFlcybxYVcyF13fNFcIsROC0
-	 JARLzSz/4DN2dHbFiHNe+zKjb45cVYvE2076q6fSpQMTO2qHEV9dSvgRpN3A8Uu0DaA==
+	t=1797712356;
+	b=k1i+3aGhg8r/z5mCis5shrl5UzCdd3JvB27r67IZ9+x6Rc0EUenkFVFUMSDp60TQZKk+
+	 Ocp9YfOLiGZnJOhSIccxSdMnW0GUw8KIJoBdnwApGYyVYGa/UIbELUyXFZB7tX74K/LM8
+	 TrTkxrR+rqv94ED58aqAqkYS363Q8vkLHLRjoBRDq2bhbN4BKJm2n7bhbRC/q08TSC+YO
+	 HAIETKGpYBYE0oOJc4UPssv/t/18d0kI3L3tzgdx0eznjLziwksqxUT/vmmm/Ub8VtLRr
+	 ihkluL1dnB+JtIvISaYPqkJg074GbC7L3oa0HJQ8AGzaL+3Bf3QvX7c1aD333xYYdsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797701968;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797712356;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oY/ieVe6rllMtB/GQ3VGIpTJmiYDGGyazYf3Hrxc7Mc=;
-	b=DyTLW1hgmO3Y1Zx87FmXU9DeRSpOZ58iBRxPFQxgEjP087TyrdwRzevWPef4+8sl1Dzy
-	 gLUE4KFrLLUGDFvUCbzjk62dAa259A5QhoaJhLZ+dhImzhJMTe2R6As7VmvbwF0Ftybq9
-	 4yAQ44r1zqiqegjY6YB4fb5ZdFnGXtmAkVICBMwI7apFEdIF2+0DVo9iklURC9M5kq0Dm
-	 Q9t/aKiGrtxnelE+IAdfSA771/DiTmw0UH/5E4MmN/22LT8yE/NYjwN9kfS7zpJP/H0+A
-	 kqLQaHDIvjjp3P0MO/vdCBN9sCL+FtNdImpx939ksFcct/1Q4N7gfelSSH5UYqKmV4A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=x8HTr+OLqisDVUCuLZF9u3eeY2h0ebhR6i5eS2huO2Q=;
+	b=rXSq/qfl+Zusx4+X2LTZ1uqct1wkKZxnTIE9eaoXTiIzmeqhTXwKye0OUVkAg/gOeF7z
+	 FjnSZMrBXRsnbX0sIWvGkrXETHUXh7kFgh/3F6XLGpyutlZl6qjdl/Pf6N67ob8oXKkT6
+	 /31JeYDW+ZYSDRhi1D4O1N0AhCdzENpvYmfHjPYOsItjWmxlU1HEFWwvSrihZbRw1DkBn
+	 Zhl8/77iQ+3IlZEjRgUXZQg6mqxgzFacL/m3+oOZoX+O1afwCkfhUt6Acmtsns4AX1Tyr
+	 NeO6M3S6xLydznMlgRqCyHBqOI1BUMm+5Pkahqb1QltVd0bgTG+0XGLfxis9MhWOeaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YlOl67q0;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XrOI9RAl;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 795C6606A32F
-	for <linux-sunxi@lists.linux.dev>; Sat, 19 Dec 2026 17:39:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 795C6606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF538606A332
+	for <linux-sunxi@lists.linux.dev>; Sat, 19 Dec 2026 20:32:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF538606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YlOl67q0
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so24776135e9.3
-        for <linux-sunxi@lists.linux.dev>; Sat, 19 Dec 2026 09:39:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XrOI9RAl
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc2532ec42so30018695e9.1
+        for <linux-sunxi@lists.linux.dev>; Sat, 19 Dec 2026 12:32:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797701967; x=1798306767; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oY/ieVe6rllMtB/GQ3VGIpTJmiYDGGyazYf3Hrxc7Mc=;
-        b=YlOl67q04ZQ2EXQ/+Pt+GfefQTdYaGZnRidQAtg+nLZYhr6rSZ0mljaFBjwYlPd2wx
-         ZJs0IF17UwHKBnYd/bJkNQNYVrPjhbUL73Lvbpt7T3hVlahdtn62MJN2JEq5WfWb6j10
-         kq98v4kApKEJSFSd3Wxg/NLdDyZxdxY9No5O7R2BESOW842kQVZL27vcO0TBTnQ6UkV4
-         lB1GfNe1fm/4nXrJOntuEkCe4hYl8aFN6FYV+unm7k9NovNrxUfF66ihyS5HMlaCNspm
-         2klTHIAzax/ARPedA7O09pUpxVIlH3hQBnIU4d3q5lsDGF8Gs8nScLZAdoyFYHsOk+bJ
-         el6A==
+        d=gmail.com; s=20260707; t=1797712353; x=1798317153; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=x8HTr+OLqisDVUCuLZF9u3eeY2h0ebhR6i5eS2huO2Q=;
+        b=XrOI9RAl6vfV21NauvXJcrIViiPbtrxKho0MNYEQX746poDhBKma/CUY5wNht+nviA
+         Ll3XFXwywRR2CEKYfXyDEelPqbWD8NfN8SZ5kNJf8XxrbE/95Ut2fmue4exEd/oGY7BM
+         MWgBT2wa7fF03/JHWn1CnA1XGISbFDc4u9OVZ5lQHah6YgZ3Y2o1wzvNaAnaIBiooi4K
+         6hChhnlH2xzjCTxbKbp7a76i+jnCz9YfYEc1pag9tUzyaDw100Rgb7S7L9dW2dUZunZI
+         qkoMv7NilVLDFtA65WSRd0t2hBJf9JJqp3NATUQSFBvByF7SJ4FSAqDig0Txhke6ShZt
+         Lzow==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797701967; x=1798306767;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oY/ieVe6rllMtB/GQ3VGIpTJmiYDGGyazYf3Hrxc7Mc=;
-        b=s6uMEodZj8Jc6XYyfKsok9ifZSTrMz4LneG1o1pn/febLas0FpNrbKAIS4VjHp0Uk5
-         gGT3lshqEY8lcQdHu1FQaawlHaXwebBw9Zo8ENWYkVHdiEE/jnnyqoAJjqfNg05jJdLq
-         AQo56j1tv6Xm8t0nGbE1YJtL5gcgmywxkPftyz1OaOqNVa/+HOxuLcMLYEV4fs2SlEDR
-         ajxwmTOVNLI3CucwcV7wJiTvLPHJTqb2vDDM36HB3tZn2WEqJ/8mAvc9xP1Us6+Sehyl
-         HrVqQbWPHb7AvaX4RmoD7jZ18Wj7oWEmWiylKNiHA1+WIQMNTmq9QFdTDAAw3noYnq+O
-         NgBQ==
-X-Forwarded-Encrypted: i=1; AL+hErHKNpBFEFb/hVLybwL9x+lOEF7ooCIDtdaHlekTrpw5f0NOWI65Db1vKC5HqJFCAQ0N50m7RI6kc6NWcA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGeQeOxK/RwCSJO8npSof5QbS6ZZ7Y+y0964SFsOa0q8sqMpIbP
-	o4pGqUADRO6eyUs6wdmO9cQb/iYIFmWkmbtQbTxzgWHQO+y+Y3mHok92
-X-Gm-Gg: AZFdTZfC70fWJLhG6t+sBT4f4w+oyToGIgR5zsNstRgUBshyYZQ3widG1r58l0DsAs+
-	QgcRi0Hbd2LhE5Q2zblMTRCFtBCdZAVjAtlb+Is+iiSlp1Zl7/92VUAXAIhJgbniNUOGBnL7my0
-	qxdULTjkbhy4gWczswgmZdzLa1sgDhWJzZ8UglMMHoOCgGIogqNxfMlCYbWDN+bAFTIThkuiIyE
-	vMKgi0TUxcpNRLFfSoX595l1riQ8uk6gbgyxuJ9AOiqH8M5pM3xyfAhz75bj408IjLVTWZUfKZ/
-	1wxJbFnzNgm8t+3YXaJXgp9Kr3dNMj8R3vCCNbDTCsV5KPverexm6WuQnWUOlVwz1cl4wUU9Wr4
-	FLRXzTm2DDmipYzqiWAB4E7mvGWr1RJLpueVzFaDZBcp86ap1PKqRgeHM6pH8myMRhkwKZ4ktcm
-	4c43FpMOWULITYvQna3sHWCC+EENm1AlI9a1sGBbsO3LMbmS9T0qKCe4j6Pm9haLRZe9FzlqMcc
-	mRf8TxSxYhXzjOW0jAi2ve27QVBLfqEN8qEVZ3j79VOlUrXBS5Epnom+XajFYCVPdga9nf17sKD
-	d/JHxysfrus5p8LZ15/4bVGSHaDmhzeoa63zEa5l4eC+7mVR786fKmsn0iW9ZP+3ppwZ7EM8Lwh
-	KK0fjADB2RHD1PxrV6g==
-X-Received: by 2002:a05:600c:4f12:b0:4bd:8110:259f with SMTP id 5b1f17b1804b1-4bdb25746d1mr42467485e9.31.1797701966824;
-        Sat, 19 Dec 2026 09:39:26 -0800 (PST)
-Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda3a8ccb2sm98656735e9.1.2026.12.19.09.39.25
+        d=1e100.net; s=20260707; t=1797712353; x=1798317153;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=x8HTr+OLqisDVUCuLZF9u3eeY2h0ebhR6i5eS2huO2Q=;
+        b=Aig1p3sy76bHjoEz/+uQiZgPWBdXnpoGGEpWLfsi6An/LnnBR634g7R73SJo0uepGe
+         eZYNqJm7mlK3Bb8kie0AO90hrB/Y3KSbqbcvTuZ6cHUiTT8Pms/pIvQge84BkSJAngWH
+         aBSoIghcbWv8sMNPNYuqRDMC4FGAkSMyR8/gb5SweuzdyIjredvL5iAZUG9VNWBd7UBn
+         6x/VloE82lPvLS76rNeWzm33Ijm3D3tb4zO63n6huvaVlrE1S52q36fCEizh8WIzTVaV
+         McRd9VP1gPliogJ1Y1faP7VibfXwx0zxkmaPa1+nx0iD+fTEbw812SRGBazjaj2wSRJY
+         DPqg==
+X-Forwarded-Encrypted: i=1; AL+hErEpcPLVTEg2OJ6nqeDSlfrCL7YMm92u6d3YUSVBqlNbTUE4ERTZiOXa3C/xDJOVPVQI1DuDoxZ5BA/Zww==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGkQAEV43vuiReF7wHLjQBkdeLN+4vtvk9Tbc05XdvjEhwQB97S
+	LjpCYzk5RZgcKU6rJmqtxBWmAOekl11eLiR9Smdn9/GFp/EJF6idXCAy
+X-Gm-Gg: AZFdTZcFCdBOUgit9jDW6EnCe4sxpt2d1gibbJ648zAGqzPzDU8rgH84nFG6Q9vV/0K
+	lzO/3WUih/afFk0MdE95XmFiz03/O0tEjy+cHmZneIn9aXmimx7/2ZpmN+hod9TFo3qrnTpStrl
+	nF/BfFuDk0kK+CM1i2nleZx07rozv0FjtL7QwvPWA/76D36hGmKP/1pSj2Q3/8kAjQLzp4z81Ad
+	H4NPjaB/gc2RCwnC2w8EYx/uSND8DQQaQ4jM36qSTmGhagdFNNvJ0HWmofIb0bl4hJkV2lRGKie
+	krD6bSiJYL44u5YoDraQ03fiWZryqp+te8CtH+O6gxzZ28sWyOwILf6jzUfNCSmaUNg7Yop1JVr
+	0fDNwPea2wejAjH6R5TyvTC01jsqdzfx5oUNLT9N/RAUBc7PCcuVg9wO6C3DzyKOtTELeuDsxcV
+	0XHveoFw7Ma0bs0BzliXH+s62hxzryFADEtC32Aw0YTaogehivwqWhAX/mG+TFUxxY9OXcr/LN5
+	HRsX+YjB0+zov2m1IonrpEbGX5wAMANGOg6C9K/lFLSR/5+792YNNWtfXQCpmTrt7ugqMKUZXl6
+	LGXE0ZPksA9bygPgdNi87cMvh2JG++QySFErM6dALIBa0quRDuMnBDUlF/EcWcWxJPxD4NCIt3P
+	r46e0yxgU6+zf4Iym0CnlP7Rfo/0j+3LRBU8ZpgPHfro=
+X-Received: by 2002:a05:600c:a085:b0:4a5:75d2:c104 with SMTP id 5b1f17b1804b1-4bdb256837fmr46497355e9.22.1797712353074;
+        Sat, 19 Dec 2026 12:32:33 -0800 (PST)
+Received: from localhost.localdomain (253.81.4.85.dynamic.cust.swisscom.net. [85.4.81.253])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb104a8f0sm59082095e9.12.2026.12.19.12.32.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 09:39:26 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Vincent Mailhol <mailhol@kernel.org>,
+        Sat, 19 Dec 2026 12:32:32 -0800 (PST)
+From: Alexander Sverdlin <alexander.sverdlin@gmail.com>
+To: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	linux-can@vger.kernel.org,
+	Samuel Holland <samuel@sholland.org>
+Cc: Alexander Sverdlin <alexander.sverdlin@gmail.com>,
+	linux-sound@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: Re: [PATCH can-next] can: sun4i_can: add system suspend and resume
-Date: Sat, 19 Dec 2026 18:39:24 +0100
-Message-ID: <20261219173924.1383605-1-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219-satisfied-wolf-of-popularity-9b3b94-mkl@pengutronix.de>
-References: <20261219171547.1341911-1-angelo.compagnucci@gmail.com> <20261219-satisfied-wolf-of-popularity-9b3b94-mkl@pengutronix.de>
+	linux-kernel@vger.kernel.org,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-clk@vger.kernel.org,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Subject: [PATCH 0/6] Add Allwinner A100/A133 audio codec support
+Date: Sat, 19 Dec 2026 21:32:03 +0100
+Message-ID: <20261219203215.343285-1-alexander.sverdlin@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -106,36 +114,53 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On 19.12.2026 18:23, Marc Kleine-Budde wrote:
-> Can you tell us, how you've tested the patch?
+This series adds support for the audio codec embedded in the Allwinner A100
+and A133 SoCs and enables it on the Baijie HelperBoard A133.
 
-On an Allwinner T113-S3 board, with a USBtin (MCP2515) on a PC as the
-other node, at 500 kbit/s. The kernel is v7.4-rc7 with this patch. The
-board only has s2idle, and the SoC RTC alarm wakes it after 8 s.
+The codec contains its own playback and capture FIFOs, so the driver
+registers a single component with two DAIs, the FIFO interface and the
+analog codec, which a simple-audio-card links together. It supports
+playback at 8 kHz to 192 kHz and capture at 8 kHz to 48 kHz, the headphone
+output, the line output, both microphone inputs, runtime PM and the DAC/ADC
+high-pass filters. Jack detection and the DRC block are not supported yet.
 
-- Frames in both directions before and after resume. After resume the
-  controller is ERROR-ACTIVE with both error counters at 0.
-- I wrote 0 to the interrupt enable register before suspend. After
-  resume it reads 0x7f, so resume ran sun4i_can_start().
-- A frame sent by the PC while the board sleeps is received after
-  resume: the PC retransmits it until the controller ACKs it again.
-- With the interface down, suspend and resume leave it down, and it
-  comes up and works afterwards.
-- Suspend and resume also work with a flooded bus (about 1900 frames/s
-  and 120 errors/s, from a missing termination).
+The line output can be wired single-ended or as a differential pair. In
+single-ended mode the line out volume and mute controls only act on
+LINEOUTLP, while LINEOUTLN keeps carrying the unattenuated, inverted
+signal, which matters for boards using both pins. The HelperBoard A133 sums
+both pins at its speaker amplifier input, so its speaker volume has to be
+set with the DAC volume.
 
-I didn't test suspend with a frame waiting in the TX buffer.
+Patches 1 and 3 are for the ASoC tree. Patch 2 is for the sunxi clk tree
+and is independent of the other patches. Patches 4-6 are for the sunxi tree
+and depend on the binding in patch 1.
 
->> +	/* A frame still in the TX buffer is lost */
->> +	can_free_echo_skb(dev, 0, NULL);
->
-> Can you use can_flush_echo_skb()?
+Tested on the Baijie HelperBoard A133: playback through the headphones and
+the speaker, and capture from both onboard and headset microphones.
 
-Yes, it fits better: it also counts the frame as dropped. It isn't
-exported, though: only the CAN core uses it. Is it OK to export it in
-a first patch, and use it here?
+Alexander Sverdlin (6):
+  ASoC: dt-bindings: Add Allwinner A100 audio codec
+  clk: sunxi-ng: a100: Allow audio codec clocks to set parent rate
+  ASoC: sunxi: Add Allwinner A100 audio codec driver
+  arm64: dts: allwinner: a100: Add audio codec node
+  arm64: dts: allwinner: a133: helperboard: Enable audio
+  arm64: defconfig: Enable Allwinner A100 audio codec as module
 
-The Sashiko review also points at races with the IRQ handler,
-restart_work and a running xmit. I'd cover them the way close does:
-disable the IRQ, cancel restart_work and use netif_tx_disable(). Is
-that the right approach?
+ .../sound/allwinner,sun50i-a100-codec.yaml    | 125 +++
+ .../arm64/boot/dts/allwinner/sun50i-a100.dtsi |  29 +
+ .../sun50i-a133-helperboard-core.dtsi         |   5 +
+ .../dts/allwinner/sun50i-a133-helperboard.dts |  31 +
+ arch/arm64/configs/defconfig                  |   1 +
+ drivers/clk/sunxi-ng/ccu-sun50i-a100.c        |   4 +-
+ sound/soc/sunxi/Kconfig                       |  12 +
+ sound/soc/sunxi/Makefile                      |   1 +
+ sound/soc/sunxi/sun50i-a100-codec.c           | 816 ++++++++++++++++++
+ 9 files changed, 1022 insertions(+), 2 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/sound/allwinner,sun50i-a100-codec.yaml
+ create mode 100644 sound/soc/sunxi/sun50i-a100-codec.c
+
+
+base-commit: 649e54c0362dfeaec1a2cd8d41331ffc93a471d4
+-- 
+2.56.1
+
