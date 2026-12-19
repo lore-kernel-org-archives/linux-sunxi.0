@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797712865;
-	b=F1B+QPaV9YMqCfyBER5AK9WIx91o8/1Kspk+NHFV1D6vOSyoK6jvrATLE954qPWmDV0V
-	 v2yI0lhIlvbW1AcSsBHJ08ClauFgbd/WRSLj+gdiqJ2tkmyyGWkUcWFv1JJ+Fk7aH84OY
-	 yG2KFRGZ1rj2KfPbnsY7b+Sf60trJaNAo9uP+py87TgpYWkF1v403WTmSRtb1eBPtyFij
-	 d8L9fOCZEB27bt+AdgnV7YRk31ItzqeNatRxPHvS6fWGdmnW3biZ0NsG+2x+UkC9yy+xu
-	 +bB1JvK3CnrW3/vzeQCdTSSCGAr9pXy8aCZnOjDNzGEwutRgyVFt7uLWamWWnAbQpNA==
+	t=1797713270;
+	b=NR1aZ4xM3hJBebh574aTi+gjnPwbbXPPp+qoY4cvGnUOjRoA1SgMzqwc1N3W47Z/FGKY
+	 vabPz8D0cZvguK7wNrCvvh7dbpGS9/bBlphAEqtQfkD45BdK2cJR24N1/13dcC0LKQDB2
+	 If6Z0nvi95SDrZ3uiNxw0TZozVI1LGj3eWzufiQhmtizqxumV7zZi1yh1nMnFmRXLCrfM
+	 b5Z5+iAUhF/vIszvEz4ovyPlmprdznUAjiQh2G5squMuFsnsMdv6tgtRjZIFqiIIsfVRw
+	 VQoX2ZkxOMl81UPAI70lhJVLffzKPwVjQFn7sSuQq++iepl/6TOQKWGs7bAaGfafWgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797712865;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797713270;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WiRVUQcY0Pjddmhk79H8k2FkWkFK4Og49sc0TLPowcM=;
-	b=eYVpKv3acuZqn7ZhGTrRNeWawoeyYpmKXdXvp3zOF/ghkIPdkk/IExEm0uj+aHSoy6SR
-	 4EZkpxgoucGcH8zntX7IzP4GejCQXtdYci+On2+sgdlRa/qsq2gtX8K2E2vGU4u+MSaPC
-	 ZZq15fUL3HJarJRJ65DRgnB0U+p8+5XGQs48sOrORgZ29fP91SfRSFmxUx2I02PjbTA5y
-	 HIFi637wibBgX+wC6k/I6j6yi/+rIRsWJwT1ljh35QeEiP9B5A9gqx55sVz+tS3spSVZa
-	 YYoV1+f5j874gxeaoWrI+Z08iPmf3uwS4IXC5HFthgDOZR8oamZE7OCfDJ1S2tTXj2A==
+	bh=41+g7S6JEKAxHO65/f1atGivicG7ibFsftqgTS7kL9k=;
+	b=r28eS6x+ydaEecsmHVL1KRy8UYZNaA7TRWhXlh1TncnJkVMPu+1L/kWB+g5N9l+YmC4G
+	 BZGa8ziKQWBWWswQF00V09YbmyjqxlVqTYAbceLef37/1zXt3SoIRV3aT7L4VBEftOTbH
+	 aS+GQcLpvOX/5xNrgT5NqRQkSMKK+gMUx+HZeQTXwEqYrWx6i85SovDSx8505k4ds8FXT
+	 LIUqRzKmcnfEt8ksgcOUaZXCYDFWKkArcDfMf8qomtzL2GSnFAz3CRlM1TzKPWV36cXwW
+	 uCtOxvg16xV6AIGbr/AyTQKDpq/TAIGIp4/J2Zh8ceJPvA3RTqMlkW6vs9SoSPByaYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+zSqjxa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GK1Vbcp6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC689606A32F;
-	Sat, 19 Dec 2026 20:41:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DE6D606A32F;
+	Sat, 19 Dec 2026 20:47:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C+zSqjxa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1443A1F000D9;
-	Sat, 19 Dec 2026 20:41:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GK1Vbcp6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CB1851F000DA;
+	Sat, 19 Dec 2026 20:47:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797712865;
-	bh=WiRVUQcY0Pjddmhk79H8k2FkWkFK4Og49sc0TLPowcM=;
+	s=k20260515; t=1797713269;
+	bh=41+g7S6JEKAxHO65/f1atGivicG7ibFsftqgTS7kL9k=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=C+zSqjxasrU1sRHoBWXPp/lDA42xucQY2Y5EtCQLxoPckOQxy1nmGX9WY6gC6h4Ph
-	 OJYz/aPCPT4jda7qOa69gsEGrz5vTfvrqvYzIASjxdQZqb3HTgI2ok3EspWmFCuMnc
-	 lariiXdpdim8xE376c0iNARf6UBEjW63m6BAi5CJc7GacoMJ6qLEYmIBTkcJM/xWQg
-	 VpBiuo47Da3CYdZeoBI6stnhIHwBpo19Qic9lW8jjKDP4UZzW+rohg70olnDOk5DUQ
-	 VNAcyS0I+ccVDp6xqkgd6D7F0fwCOJQPqvLFyOfUbJQon4oIUUl0UyztQUNcxa2SNp
-	 5i0VQctzHI5wA==
-Message-ID: <sashiko-outbox-279823@kernel.org>
+	b=GK1Vbcp6R0ZJf/wXYIN3hvxDDMdG4t0Ek6kP0CxocUKMeMAfJTAM6Oh/Ebm/rEmy1
+	 7OwPOifX6x4yymnRNRyKldphd9I1N1U7WkctVyPgGvjfRhO10m6W2W5JdEtYa13utx
+	 Q0MmAiSUcKcQYzZOkQvM5pkhhPj6MVyTdd6P5Oodsln5U4rQITOOJ/pDHZ1mf8qTYI
+	 MW/ybctdTpeF6H7uNwGOcWygYC9HrHhB4a8oujuK6Q/7nocz1e4BscWSGudLbWUm+H
+	 c2kYRg/byRnIfBtN13+H0EezJk1Tn40L5W4BgKmP/aBDJ2IP3Jt0Vb+kNh/R9YOmeB
+	 duPfGa6jD9TGQ==
+Message-ID: <sashiko-outbox-279824@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 5/6] arm64: dts: allwinner: a133: helperboard: Enable
- audio
+Subject: Re: [PATCH 3/6] ASoC: sunxi: Add Allwinner A100 audio codec driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexander Sverdlin" <alexander.sverdlin@gmail.com>
-Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261219203215.343285-6-alexander.sverdlin@gmail.com>
+Cc: linux-sound@vger.kernel.org, linux-sunxi@lists.linux.dev
+In-Reply-To: <20261219203215.343285-4-alexander.sverdlin@gmail.com>
 References: <20261219203215.343285-1-alexander.sverdlin@gmail.com>
- <20261219203215.343285-6-alexander.sverdlin@gmail.com>
+ <20261219203215.343285-4-alexander.sverdlin@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
@@ -61,74 +60,150 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 20:41:01 +0000
+Date: Sat, 19 Dec 2026 20:47:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: allwinner: missing pin-switches in helperboard
-  sound node
+Thank you for your contribution! Sashiko AI review found 4 potential
+issues to consider:
+- [High] ASoC: sunxi: component registered before DMAEngine PCM in
+  probe()
+- [Medium] ASoC: sunxi: missing reset assertion in
+  sun50i_a100_codec_probe()
+- [Medium] ASoC: sunxi: system suspend leaves clk_dac and clk_adc
+  enabled
+- [Medium] ASoC: sunxi: missing precious/readable/writeable_reg in
+  regmap config
 --
 
-commit 349ecac82c0cbeb7d945b40ae4bdb8c38b475409
+commit 8c2297fe0bd0dfc974421f418de99a9837ec442b
 Author: Alexander Sverdlin <alex@sverdlin.org>
 
-arm64: dts: allwinner: a133: helperboard: Enable audio
+ASoC: sunxi: Add Allwinner A100 audio codec driver
 
-This commit enables the A100 audio codec and sound card on the Baijie
-HelperBoard A133, wiring up the codec supplies, external speaker amplifier,
-and audio routing.
+This commit adds an ASoC driver for the audio codec embedded in the
+Allwinner A100 and A133 SoCs, exposing the playback and capture FIFOs
+along with the analog DAC, ADC, headphone, line-out, and microphone paths.
 
-> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a133-helperboard.dts b/=
-arch/arm64/boot/dts/allwinner/sun50i-a133-helperboard.dts
-> index 694c0cacf9064..d93dcb408f4ca 100644
-> --- a/arch/arm64/boot/dts/allwinner/sun50i-a133-helperboard.dts
-> +++ b/arch/arm64/boot/dts/allwinner/sun50i-a133-helperboard.dts
+> diff --git a/sound/soc/sunxi/sun50i-a100-codec.c b/sound/soc/sunxi/sun50i=
+-a100-codec.c
+> new file mode 100644
+> index 0000000000000..f9c8220caccfe
+> --- /dev/null
+> +++ b/sound/soc/sunxi/sun50i-a100-codec.c
 
 [ ... ]
 
-> @@ -127,6 +138,26 @@ &rgmii0_pins {
->  	drive-strength =3D <30>;
->  };
-> =20
-> +&sound {
-> +	simple-audio-card,name =3D "HelperBoard A133";
-> +	simple-audio-card,aux-devs =3D <&speaker_amp>;
-> +	simple-audio-card,widgets =3D "Headphone", "Headphone Jack",
-> +				    "Microphone", "Headset Microphone",
-> +				    "Microphone", "Internal Microphone",
-> +				    "Speaker", "Internal Speaker";
-> +	simple-audio-card,routing =3D "Headphone Jack", "HPOUTL",
-> +				    "Headphone Jack", "HPOUTR",
-> +				    "Speaker Amp INL", "LINEOUT",
-> +				    "Speaker Amp INR", "LINEOUT",
-> +				    "Internal Speaker", "Speaker Amp OUTL",
-> +				    "Internal Speaker", "Speaker Amp OUTR",
-> +				    "Internal Microphone", "MBIAS",
-> +				    "MIC1", "Internal Microphone",
-> +				    "Headset Microphone", "HBIAS",
-> +				    "MIC2", "Headset Microphone";
-> +	status =3D "okay";
+> +static const struct regmap_config sun50i_a100_codec_regmap_config =3D {
+> +	.reg_bits		=3D 32,
+> +	.reg_stride		=3D 4,
+> +	.val_bits		=3D 32,
+> +	.max_register		=3D SUN50I_A100_CODEC_HMIC_STS,
+> +	.volatile_reg		=3D sun50i_a100_codec_volatile_reg,
+> +	.reg_defaults		=3D sun50i_a100_codec_reg_defaults,
+> +	.num_reg_defaults	=3D ARRAY_SIZE(sun50i_a100_codec_reg_defaults),
+> +	.cache_type		=3D REGCACHE_MAPLE,
 > +};
 
 [Severity: Medium]
-Should this node declare simple-audio-card,pin-switches so userspace can
-independently disable or power down the headphone and speaker paths?
+Should sun50i_a100_codec_regmap_config define precious_reg, readable_reg,
+and writeable_reg?
 
-In sun50i-a100-codec.c, Headphone Amp and Line Out Amp are unconditional
-DAPM output drivers with no codec-level DAPM switches, and
-simple-audio-amplifier controls the PB7 enable GPIO solely through DAPM
-power state.
+Without them, reading /sys/kernel/debug/regmap/<dev>/registers while the
+codec is active reads SUN50I_A100_CODEC_ADC_RXDATA, popping samples from
+the capture FIFO and desynchronizing DMA, as well as reading write-only
+SUN50I_A100_CODEC_DAC_TXDATA.
 
-Without simple-audio-card,pin-switches, every playback stream powers on
-both outputs at once and plays simultaneously through headphones and the
-internal speaker, with no ALSA control to mute or power down either path
-independently.
+It also reads all unmodeled and reserved offsets up to
+SUN50I_A100_CODEC_HMIC_STS into the maple cache, causing every later
+regcache_sync() on runtime resume to write them back to hardware.
 
-Capture likewise enables both MBIAS and HBIAS with no switch to gate an
-unused microphone.  Listing "Headphone Jack" and "Internal Speaker" (and
-the microphone widgets) in simple-audio-card,pin-switches would let
-userspace select and power-gate each path.
+[ ... ]
+
+> +static int sun50i_a100_codec_runtime_suspend(struct device *dev)
+> +{
+> +	struct sun50i_a100_codec *codec =3D dev_get_drvdata(dev);
+> +
+> +	regcache_cache_only(codec->regmap, true);
+> +	reset_control_assert(codec->rst);
+> +	clk_disable_unprepare(codec->clk_bus);
+> +	regulator_disable(codec->avcc);
+> +
+> +	return 0;
+> +}
+
+[Severity: Medium]
+Does system suspend leave clk_dac or clk_adc enabled when a PCM stream is
+open?
+
+sun50i_a100_codec_startup() enables clk_dac or clk_adc until
+sun50i_a100_codec_shutdown(), which snd_soc_suspend() does not call on
+open streams.
+
+Because DEFINE_RUNTIME_DEV_PM_OPS() uses this callback for system sleep,
+clk_dac, clk_adc, and their parent audio PLL stay enabled while
+codec->rst is asserted and codec->avcc is off, wasting sleep power and
+clocking a powered-down peripheral.
+
+[ ... ]
+
+> +	codec->rst =3D devm_reset_control_get_exclusive(dev, NULL);
+> +	if (IS_ERR(codec->rst))
+> +		return dev_err_probe(dev, PTR_ERR(codec->rst),
+> +				     "failed to get reset control\n");
+> +
+> +	codec->avcc =3D devm_regulator_get(dev, "avcc");
+> +	if (IS_ERR(codec->avcc))
+> +		return dev_err_probe(dev, PTR_ERR(codec->avcc),
+> +				     "failed to get avcc supply\n");
+> +
+> +	/* The hardware is off until the first runtime resume syncs the cache */
+> +	regcache_cache_only(codec->regmap, true);
+> +	sun50i_a100_codec_init(codec);
+
+[Severity: Medium]
+Will sun50i_a100_codec_probe() leave the hardware out of sync with the
+regmap cache if codec->rst is not asserted here?
+
+If a bootloader or kexec kernel leaves the codec out of reset with
+non-default register contents, the first
+sun50i_a100_codec_runtime_resume() will not reset the block via
+reset_control_deassert().
+
+Because regcache_mark_dirty() tells regcache_sync() to skip registers
+matching sun50i_a100_codec_reg_defaults[], those registers stay out of
+sync with the cache until a later suspend/resume cycle.  Asserting
+codec->rst before enabling runtime PM avoids this.
+
+[ ... ]
+
+> +	ret =3D devm_snd_soc_register_component(dev, &sun50i_a100_codec_compone=
+nt,
+> +					      sun50i_a100_codec_dais,
+> +					      ARRAY_SIZE(sun50i_a100_codec_dais));
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to register component\n");
+> +
+> +	ret =3D devm_snd_dmaengine_pcm_register(dev, NULL, 0);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to register PCM\n");
+
+[Severity: High]
+Can calling devm_snd_soc_register_component() before
+devm_snd_dmaengine_pcm_register() bind the sound card without DMAEngine
+PCM support?
+
+When simple-audio-card probes first and defers onto unbound_list_head,
+devm_snd_soc_register_component() registers both DAIs and synchronously
+calls snd_soc_card_rebind() before returning.
+
+snd_soc_add_pcm_runtime() then attaches only currently registered
+platform components without deferring for the missing dmaengine PCM
+component, leaving the card permanently bound without PCM DMA callbacks
+and breaking playback and capture.
+
+Calling devm_snd_dmaengine_pcm_register() first avoids this because the
+dmaengine component has no DAIs and will not trigger premature card
+binding.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219203215.3432=
-85-1-alexander.sverdlin@gmail.com?part=3D5
+85-1-alexander.sverdlin@gmail.com?part=3D3
