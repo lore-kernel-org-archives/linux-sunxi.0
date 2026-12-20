@@ -1,63 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797806033;
-	b=HXjz8hH2/nyqVLG0lbuU3qG/BETQ32SQfEpqF6KoNJwETVgX3/A5i93sCpILHTY7AY+Z
-	 Xo7u93Yl03zfElX13RmufRrfaHjrZBNk06otmT7lko9hfzpf7NYdgiTXmwOGjFdAq34GK
-	 917syJNg0VjXdhmDSmyGQ7k4gJOUF9vtfF1Mr1cVOELXB4vHPqJxKRRAk3vtJ6Vnp8h9t
-	 9ozBxVhzl/ZPdYmz48GjKj9Cs2MjFCPDfAvYNJe6hjK22ROlCn7B5fFD2iTrFzw1VcCXA
-	 Vu2eVg8Skwcj9hA4LICo+pPU+jGiTZ9NMCOoT3TfiCDZBs+KukqxubOEFlS5PCNlrVg==
+	t=1797806041;
+	b=FV0RaWk+nmtdjl8YOTrrqkg0a27spsKRqYSFAMyxDnD1IXnkIUa6qUOqcSJIn1c+RF/B
+	 DG7SNQzJkQlYFJmALF9A/WsZwqzwMjjRs2OY7bTfTG6GbRbHLl1Mn6JZVOvKSHvRtSR6D
+	 HHAvY8jBD9UWHzs3R1sZRKa9+FpT156BMsaQxBiFR41rMzMiBFUDyrunhTNiKC1G+5pnG
+	 5YJ0/YCTDigZ/OmsW9+uaHQv/Z1hTvLlULDDVV3dWTPdMV0/Te3NYn3JqcIdVt6DJwuf1
+	 lrdujV0HGFAgCuNR4ua54E35c2vuKtuMvAaRdxLi3NWkYsW+EsZjcuECsg+dHN57ZyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797806033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797806041;
 	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=0KFiuUW+Rv0R2dB/Qa+93TACMCtvwBtfqqn5STcP5U4=;
-	b=wNuVYfvE0a4m3tfed6r1kg16bLXilHKpV4DLo8wnWK6F1CSUr4IlIy4/hpAzbDrpsLhZ
-	 DnSLtHkgRtTGdnuyk7LKGzk+h3D/GgwSLT559gvsCo/VG5C/JzJqnUmCd0rnaepG48iVI
-	 Hwurs3YpX1yGcSnHmObaQgLPi3NUVrYn0cRszHN2EXT62EmZHQjBN44TzO7td2egU/LVd
-	 eEKlZEmxfSXc8OdGfzdFy5v+QVzWOFogex1Vk0olqkUtSIBAOnmtd/QbHsujA7anOTNNf
-	 5W3ZqOvOfdLkg3mjGh47UpVfenEdr+iXetL+hNRNCYlVJLhNN1yrBUh8MBfgBMJTmfQ==
+	bh=8BxcIYB8383ylJ5BeUHyf3nN97IhWrLVqtkWKWoNArw=;
+	b=dzvquXia6xwF8vq+rLWsiFD9jgA4rV6x52cH9oF+WbI9YAzYbIS0sDt3JJD6/4SkZv21
+	 PD9IqrLRFEAtnR0iJd962D3IAXkrqR0QwCZhKQJFSIJC+TPZPxxPOzT+kP8mu0+C3/zYb
+	 FeXqjZx+dOo53u77N2wDmi397DZyKT5CahOLRGH6ViwiAmzNIsaRB6Um135Sldsd/I9tY
+	 APP6n/uZKU99x+Gmo/bRVdthwHTDBDfWshb0c3JIlBfGmKUvStygDq3hU9ThRUvx8ah74
+	 jJAZ8Z2EKHBRQ8FLAdn/wPrkyucSBpyaMCvKopAuAyLSPT1P/yv+kCAf8+IrUW8QRtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=dYGL3D3i;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=AOmwi8FL;
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 897A0606A32F
-	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 22:33:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 897A0606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86412606A32F
+	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 22:34:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86412606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=dYGL3D3i
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=AOmwi8FL
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id CB0F84467A;
-	Mon, 21 Dec 2026 09:33:44 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id E5A3F44A23;
+	Mon, 21 Dec 2026 09:33:50 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1797806024;
+	t=1797806030;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=0KFiuUW+Rv0R2dB/Qa+93TACMCtvwBtfqqn5STcP5U4=;
-	b=dYGL3D3irC7YAtSfpBE/ATKJO1gbRuuCtFydSuobaZua+XRvSUIqFrDXI/mkQYo9zgUtLz
-	K5WXv3KItAGIwu0tYiIoy3w8Si1byBWM2Lm1fRLhhwpOI97ywXSHbVsKNZWVDskrsnqGgN
-	I58R1sLmw3vX2PkryotCjK6x8fTMFZdNQHMnx/rymsH1gCoXWOiIFAEYH13RrdiD2wUKYn
-	dCvmrWhM8x4w1eOr8hk0diXXFXj8UHbFKt81+N0HRCkj+1Kj09pDM2JFlP+j3XYJtyYDIU
-	CLB4yZeh5UM6jD9WZPSpDUx9sju2Np7jyyjaW55figusWq33xcuQYja+qnxaRw==
-X-GPT-Reason: Legitimate personal/development mail: a kernel patch
-	"[PATCH v4 7/8] arm64: dts: allwinner: sun60i-a733-cubie-a7s: Enable USB 2.0 host" sent
-	by/from alastair@d-silva.org, which is one of the listed personal
-	mailboxes and matches the sender identity exactly (From and the
-	Signed-off-by line agree). The body is terse technical content
-	(adding a USB1 VBUS PM5 regulator and enabling usbphy/ehci1/ohci1
-	on a Radxa Cubie A7S) with no marketing copy, no credential or
-	payment request, and no URLs at all, so there is no link-domain
-	mismatch to evaluate. No urgency or fear tactics, no branding claims
-	needing verification, and no Reply-To anomaly shown.
+	bh=8BxcIYB8383ylJ5BeUHyf3nN97IhWrLVqtkWKWoNArw=;
+	b=AOmwi8FLHBOZ6cVXiPRAtes95WmCq6R6Z1vDhjB1Vq7PkN2uIghgkX0PkUpswyx82eOmBC
+	rlQDZJqVz87DaBxlBdVDNpNSOmfee8VY9IPXSr2+O7ciDz9DoZH9WSTMcWKw2Wp9QDl4mK
+	cBw+Vce/NNLR8H2Gqfe33712cKc+0ch+sru3I1IHJyCqZhWuQ947rBVgmjVbWzw4yLzJ01
+	VdY2z0bXCO1GQlh0F7CRCpOpNlV8H+DPiu8wkhyX/GYWyoS18TDp0WMQ8c5fejZ64q9whG
+	n5xPvcj+g0sSfa6VZl0unM5aPRF9RdSq1uIF1nD2S5uLvU+g0DVBmfs8jtBcvw==
+X-GPT-Reason: Legitimate technical email: the message is a kernel
+	patch submission ("[PATCH v4 8/8] arm64: dts: allwinner: sun60i-a733-cubie-a7z: Enable USB 2.0 host")
+	with a Signed-off-by trailer, which is typical developer/mailing-list
+	traffic rather than marketing. The sender domain d-silva.org matches
+	the listed personal addresses (alastair@d-silva.org is one of
+	them), and From and the sign-off identity are consistent with no
+	brand impersonation. There are no URLs at all, so no link-domain
+	mismatch or shortener can be flagged, and there are no credential,
+	payment, or bank-detail requests. No urgency, countdown, or fear-tactic
+	language ("act now", "device infected", "subscription expiring")
+	appears, and no marketing copy about health, supplements, crypto,
+	or gambling. Authentication results (SPF/DKIM/DMARC) are not shown
+	in the provided headers, but nothing in the content suggests a
+	spoofed or low-reputation promotional send, so spam probability
+	is very low.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
@@ -76,9 +81,9 @@ Cc: Vinicius Eduardo Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v4 7/8] arm64: dts: allwinner: sun60i-a733-cubie-a7s: Enable USB 2.0 host
-Date: Mon, 21 Dec 2026 09:32:53 +1100
-Message-ID: <20261220223254.3478569-8-alastair@d-silva.org>
+Subject: [PATCH v4 8/8] arm64: dts: allwinner: sun60i-a733-cubie-a7z: Enable USB 2.0 host
+Date: Mon, 21 Dec 2026 09:32:54 +1100
+Message-ID: <20261220223254.3478569-9-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220223254.3478569-1-alastair@d-silva.org>
 References: <20261220223254.3478569-1-alastair@d-silva.org>
@@ -93,37 +98,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the USB1 VBUS regulator (PM5) and enable usbphy, ehci1, and ohci1 on
-the Radxa Cubie A7S.
+Enable usbphy, ehci1, and ohci1 for the onboard USB Wi-Fi/BT bus on the
+Radxa Cubie A7Z.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../dts/allwinner/sun60i-a733-cubie-a7s.dts   | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ .../boot/dts/allwinner/sun60i-a733-cubie-a7z.dts     | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
-index 9f7100617038..b26b0b9289dd 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7s.dts
-@@ -56,6 +56,17 @@ reg_ps: regulator-ps-output {
- 		vin-supply = <&reg_vcc5v0_sys>;
- 	};
- 
-+	/* SGM2576 current-limited VBUS switch for the USB-A 2.0 port */
-+	reg_usb1_vbus: regulator-usb1-vbus {
-+		compatible = "regulator-fixed";
-+		regulator-name = "usb1-vbus";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		vin-supply = <&reg_vcc5v0_sys>;
-+		gpios = <&r_pio 1 5 GPIO_ACTIVE_HIGH>; /* PM5 */
-+		enable-active-high;
-+	};
-+
- 	reg_vcc5v0_sys: regulator-vcc5v0-sys {
- 		compatible = "regulator-fixed";
- 		regulator-name = "vcc5v0-sys";
-@@ -96,6 +107,10 @@ &cpu7 {
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+index 7db69cb83ddc..eba5d0d49631 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+@@ -99,6 +99,10 @@ &cpu7 {
  	cpu-supply = <&reg_dcdc3>;
  };
  
@@ -134,7 +121,7 @@ index 9f7100617038..b26b0b9289dd 100644
  &hosc {
  	clock-frequency = <26000000>;
  };
-@@ -125,6 +140,10 @@ &mmc0 {
+@@ -114,6 +118,10 @@ &mmc0 {
  	status = "okay";
  };
  
@@ -143,15 +130,14 @@ index 9f7100617038..b26b0b9289dd 100644
 +};
 +
  &pio {
- 	vcc-pb-supply = <&reg_swout2>;	/* via VCC-IO */
- 	vcc-pc-supply = <&reg_cldo5>;
-@@ -326,3 +345,8 @@ &uart0 {
+ 	/* VCC-IO */
+ 	vcc-pb-supply = <&reg_swout2>;
+@@ -338,3 +346,7 @@ &uart0 {
  	pinctrl-0 = <&uart0_pb_pins>;
  	status = "okay";
  };
 +
 +&usbphy {
-+	usb1_vbus-supply = <&reg_usb1_vbus>;
 +	status = "okay";
 +};
 -- 
