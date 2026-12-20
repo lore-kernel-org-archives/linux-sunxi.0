@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797735550;
-	b=Fs2ikNZAzTe5IehkC9EKUUiJ9OpeWzZd4BTId4LJgvjbtVwaa3nmFNybLb6C8FqPf17F
-	 FZHDW1PRNKRjED5kqs/3akoylg/x3aV/fSEnXEV3j17NsVPe/pSgSFLBQ0VkjEhTUbcMJ
-	 okGa+4mxSfp/AZ2Tf0rQFoPjQRiTT68Fjob4Y2SZrzm3UF7h6xjXY1oZWTX7Rixb21yAG
-	 shV+HCSqDK0DtgP5blmWTjKN7PqyCuOKRR+iBOb6/ou+gljMoaF11b3YRhbqtD+q+Ghwp
-	 wqVJPQXN9tWHwMWkLPR9jz0IC1+y+INvqhtCi+KauTKmiihR23Y293E9F+DW/vodAeA==
+	t=1797735551;
+	b=mBTQUQoY9SSDYnLVkBOM8+tw9JDJTrR9n6NeFQZ6HGRNBDuXNeTYTTq97iyRjr9+9bm9
+	 IamJuezZcKPV7SdTh2eJOUgHDmMUZfom9Fs06EJpQ6ObtD18mt+/LUKurOqCuxoCBeSMO
+	 JBw3Rhn+D80E0nFm40iagiPjNEn3O+wYWPRexTwJi6e+/TosyQrkR5nDIRha1hinIDS8b
+	 AZHrL8vTnDJ95gig6WGfN2jEJsKDPyhirRP9DYD3YG5pVvxi6aNrTaOg+Xur11E+mrwET
+	 HzMbR/QZ4pmgNJZS0JfbEDywACcTl9G0q3v8JUKnNbvPSjo6I5GebzISXQbbldEpdbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797735550;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797735551;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=UrasC8AkmSD4fZRD+1wctmVYTcHzVisYKeDrOz19DpQ=;
-	b=5mi7eqg3Savr6hKP5e3O9MtebQlO5QBxZ6qLHUEYVJ1eYlQTUaQbL00oOXNJ8ny58KFF
-	 ek4uv5JXdPF9cAqh4m1CuAlnCljzZZi4un8H61DBlneDntWDLHnAuyVtm8c8evIeymgB7
-	 u2VkcnUMxAakuI9isGWb1fE2HfDrqwa5uULZsPUtCtYt/YSi5CtyIiKd3W0nuf2nDwWU7
-	 GxBdb9sWYdSd/lIR2KpN7AowInNyc0mekuBshuB8bl9/xQ7GmUEKSnS+tCu6E6qlQM2ps
-	 J5b1Cack8B0M+ULjPSuBJsnNSxSbnx9/9xWsL0VSkO9v1xttej5uVcqcZmVfW8bYxFA==
+	bh=qEVajiS/MJtdZgkXsWtHgd7I2wCELrDNuPyrzhS4aPI=;
+	b=C0YSngSUA/azO3dOjW+bTZOP9OFaBgT+xwLB6epeK9gD24GxiKhdpjfo4zwl1rE/lJUG
+	 BoIWcSP9o+OkJYdIX2rDLG3tvUuuGBf8tuTyK1rG9ePzVTN+mOiEtqvQhnxv7I+HZJcRw
+	 UODZP6yErP0Nzko37WkFWMAw+R/XV+WpcFY4hoealqasOPKD9eVHAH3u3hHbVI+cgnYzx
+	 tuop7vHClNH34vfFi2KhIXRHmvMdMPdDSzHPjTrls1kdnZNciD+EQrs/fo/A1zazZ8XQt
+	 667GoVSSBRyEe4sHpCIRwi//N0mO6h6U2+JBfjwG9ysnQB9X9s28eyub6uwUC0a0Tew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ysp4vETg;
-	arc=none smtp.remote-ip=209.85.210.52
-Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vUQd3S+I;
+	arc=none smtp.remote-ip=209.85.210.45
+Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 027F5606A333
-	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 02:59:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 027F5606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57A9E606A32F
+	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 02:59:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57A9E606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ysp4vETg
-Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-86473d9d91eso1413116a34.3
-        for <linux-sunxi@lists.linux.dev>; Sat, 19 Dec 2026 18:59:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vUQd3S+I
+Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-8664d69383eso524714a34.3
+        for <linux-sunxi@lists.linux.dev>; Sat, 19 Dec 2026 18:59:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797735549; x=1798340349; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797735550; x=1798340350; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UrasC8AkmSD4fZRD+1wctmVYTcHzVisYKeDrOz19DpQ=;
-        b=ysp4vETgaLCLxSxz/CYjqA3NRDkmqcfYek7bwZK/Ag0/q7A9bowoou44rAd4lPXmXZ
-         NhOewloUTFkSN0cfrjqRv8tK6JSAz27pQ5R8BMzu0StWPiobksQ/s5mmtwd91hf9bAT7
-         RQURW9o+g0uv6OI0ZsIAB4fNiaMsGp9pGwYGOiNrppa5bL/8fBg5IgByoHID/oB1Adnb
-         hOAEf2yhcZp1Hc8V+k1k8hhlEfn1XktdNQym+nOxojr5vHWFpbhHdoFoWpcY3xG1m7Sz
-         sQy1QGngomDtnLAu8lz2qB/FKWpkelHeASpsRs1pE8HHxFew3Pw7KWuptDcO1cfHh9YU
-         qSqQ==
+        bh=qEVajiS/MJtdZgkXsWtHgd7I2wCELrDNuPyrzhS4aPI=;
+        b=vUQd3S+IOxtd5Cz8qWeXY5c5zlOdLauwGQy57PZl2gVS+tHWNJHg+J9dCt6AktKo5N
+         b0gA8n+rYfR+s0Yc/u49CieNFdzx06D5pnnsJyVhPjpMKKRabIiiNI5TSqF7/7QOie0F
+         /LsL9VQuPh2GwXJsYYJU0jQB1Ym85r1PzN3HsyP6o+N+9i/JQvg5ULkIyU/hWlDT71Q2
+         4aAtmB3r4vW07Gdtbf6aPjCQoJ94Zc3UJRHd/wdTYBd+dWNOSBAco/8re8fJr+J8etll
+         +/0oXarzAW3UOPEv8OKZe7C046imlp4UPThyu15y8Bg/FJdJm7o+Uofx8KvU0YoJFF+P
+         mt7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797735549; x=1798340349;
+        d=1e100.net; s=20260707; t=1797735550; x=1798340350;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UrasC8AkmSD4fZRD+1wctmVYTcHzVisYKeDrOz19DpQ=;
-        b=kFFOa7rXeTzFRHt5Z44zwj6B9PAW1O6CdViG6vLecLUxp7LjJjt7leJhx3osA5Gzve
-         xSJm3iu/NgaDwWxbKUjTeK0RNiwjL6hk2XFr4X4tieV2+kPNe23wK1o7BYQ2JKAJcDr9
-         z0IhQpXGrpasaiJTA1pUCzWkbYa7N8SQ4c4y92UEy7Hva4VDzL8dPvD4NyBvvDWxPSTR
-         eBkWABSTMZxQIyo4br9moiiDTy+H5bUMH0bl8wyoPJN/w8Mvr0gWjT6bX8UrfPpI9R/2
-         qVmcmbt522Y3VEWru2coYhQ6VSqP9cx3IZo6zE9vFHxLMSRJTgDrC9ZltqLmiU5onvP3
-         dyNw==
-X-Forwarded-Encrypted: i=1; AL+hErEdjB6hDU4U8KwvWIaRaUM5euHXzXjyixtXdW24uw4oK6Wc1+DPVe64E9vY5dem2SaNS8exX5ndUYUWXA==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEd9EBtW872Cx3/yyLNip6EIJSFd2sAXfpwSEzXaqsKiBoPj9q/
-	drRhPWm2xxSduQKAPA1JmzfcfWZ4WnBwBUHclcQuV3NBQB+WFNJQ++cJ
-X-Gm-Gg: AZFdTZes13Vj5msiz1hI4n7YL/KquPcqZcY1iNrM1WAtVL+0CvYaQxVG/ScjCeWZLyc
-	C1faF/4w9RpEu1D47Fu6PUgRBtGJEwMTPmlWB1cD0D2qLFDzO//RqRVGpkKp5RbRi0g7pkOAFDj
-	oYlAtCS4i9SHamnXU+ys+tvpRFDnn9Fc5/fNpJ/qKU+oaodKYi9rQLZXLFWfCPWrDgbupZS9vzj
-	l6NrrgNU0bfH5QtZuE4b0lOnhjPd//6zsvWsNYBqyREUMuqO5tYpiu1/CPrbMfrzRnejDAkWdZ9
-	NQ/9xj3rtH2reUbsdErgWE5DxEGpoRi9GEKC2g9aUQs4vQk2TG5cMfs13Va3PuzPdvXQ37HuuLZ
-	dPM7alMaTYiQe9KOclyjGcM0LGQ6T1nTQzo7mbBXgmOPdxw0X4Iw4+KwmPCBk8p1THJsNhQhcyU
-	WycEDxld6Du13D38CiK5GDXZqrCxaBfs79Iep3h/Z1A+EtEOmSnxOgtm3dVqtVGxPIYu/IT4AX2
-	dSAhWTcWURnl1eTPU1RAj1FVACh8WkoJooOGGQ/iY9pM2gRjiJ+aXqPokUgtaGRQv1u9JdP+Jlz
-	TKALe/omRS9tHhScYj9gLCHUEg1dJfZh9O1ALHxHPe1N5QCSaHRpCbkco55KFemCSAC9o33b43d
-	BV6ePkJtJiGqI4s36bIYHzSI5LrkLVIMDU5+BGkGRo429AoUbt5/oUMvui4rWMJy/aTzy8/3f2Z
-	4+cTQmOtTSL+4+QncxBljLhbos29ofxXE4IboZ1/kvABqsgDKwIJTxWwkw/IkbXRiCoN0kyK9Xd
-	zaGeQlYyqJOFLAgL/YCcE/p
-X-Received: by 2002:a05:6830:6412:b0:844:4959:e856 with SMTP id 46e09a7af769-8664e5c6c51mr2550097a34.11.1797735548901;
-        Sat, 19 Dec 2026 18:59:08 -0800 (PST)
+        bh=qEVajiS/MJtdZgkXsWtHgd7I2wCELrDNuPyrzhS4aPI=;
+        b=u4i0RpqJ9kDb6qxiv2H1IahhRH/CVkYcNHk91p+OEK7/zLtBGq4fiuhLZh3T2YRGg8
+         N+MyHhb1splWuJLkP44baojN2ZH3kVEyf7r/hn88iSicspqrZQ0n1/McLHi9eyDHDY4C
+         Vsj0m87X4Q36ATpjEpC7lwBtR4cZrVbxjpco26/4naEFtgwW2cNogTUt93Jq9eKLgExa
+         jIv7sMfE+sI/eeKWv82plG+x+c7pDo0XZwbajIQu5swqVy8Xt0Ertgj6jTS/Ecih/lzw
+         +6g4SUVB+ZCHfdPyLI8uMkFCC/Z1FJ/OttO76MlaKzTU0O6iCl9apQYpdLhj6scYfgmD
+         oCkA==
+X-Forwarded-Encrypted: i=1; AL+hErEe1jdDnVMiwRcxv+vSo6eILzZ0LZXyYaHKJK0XpsDUKYw15/VSOp54tfT37UeK15CS5FazwqxFMGgocg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEGsGcmCQwJFbAp4CMTKxn8+1xHH6y3K03T15oZdQWiIuxTZF9s
+	6uCf58mXJVgbu+XpRZlhNhtiJCmrNbyJqQANhsHTcex70NPDllGIo6LZ
+X-Gm-Gg: AZFdTZe+dZ0ldm5V5I17x64Qs7/FpgLDU69QZGNUIpF9vwZXQ7w0y/694cJY0rdEKOO
+	nScC96oZ0p2F/HQvTl02bN5NhRVeyB5dzihGB80ILEs3xuwTLIJmr8ZyMJpgmplbAachjof45KM
+	VYdibkiysz0k/zMOTo78OoXFrngfkPNJkHp1dVlfyGOQIhKsvx9LFfwz9j6tKw5N3Na/008oSLG
+	nFK+3PD3sgVLpZTu67JDPmhCdAmNcMbLegxOAZdxQ68vdXOVVRMURYc21WzI+iDCBUnfPltB6L7
+	mMxR8oTLiGeViYRFvrXmB7jb9eu51JWSszr/itdF9pBFvKsuSQCQdAsWzU3QByj1iByoziGH4ii
+	TJvkaWvSPvW/8AiUBHdfVG5Rch2fcdZvhFM8ZWMQESXIxrN3wxH584d1BNAw5zu2YgMN/X2KtO1
+	yQrLTcoUYzQzcKvh0Nh7rQxlhO91cTV7RjaPS4wZkcVfQDGcDf6pS+EZxs/nZ0EuKkBLazTFBrl
+	gAligWaD8EV45hncA8jNsaoj1CVWTkBZr/fWmyTSw+21nfRThaAmY/JgVQW0m46BVKS8jgTFQ6f
+	goAR56lWXm8+tis57A5XwoxFV4i8Je5VhGckSXvQtjqNJkD1KvsacA9WcFe01kP5wPjOjv+iG2t
+	m4BznX6dxuxw8/E4ESADbaKhIhJXZEIi30jN4qr5CGjC96mcTKNTTmIsmM9dLXveZaIcE0Uspbu
+	oneic6pgSsOfj/Ihm2FhI4Ju2tOQfsKirjRciVD+8HwzcwNgwWM4GAARBSR41aIzcnSC91DXw1q
+	Eo=
+X-Received: by 2002:a05:6820:a283:10b0:726:ab41:4f95 with SMTP id 006d021491bc7-72ec8a492c1mr1758879eaf.53.1797735550238;
+        Sat, 19 Dec 2026 18:59:10 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1e1fabsm3751305a34.18.2026.12.19.18.59.07
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1e1fabsm3751305a34.18.2026.12.19.18.59.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 18:59:08 -0800 (PST)
+        Sat, 19 Dec 2026 18:59:09 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sat, 19 Dec 2026 19:58:56 -0700
-Subject: [PATCH net-next v7 1/7] net: stmmac: check RX ring space before
- accounting descriptor errors
+Date: Sat, 19 Dec 2026 19:58:57 -0700
+Subject: [PATCH net-next v7 2/7] net: stmmac: dwmac-sun8i: deliver RX
+ checksum errors to the stack
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -97,7 +97,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-submit-sun8i-rxall-v1-v7-1-7caa457267d8@gmail.com>
+Message-Id: <20261219-submit-sun8i-rxall-v1-v7-2-7caa457267d8@gmail.com>
 References: <20261219-submit-sun8i-rxall-v1-v7-0-7caa457267d8@gmail.com>
 In-Reply-To: <20261219-submit-sun8i-rxall-v1-v7-0-7caa457267d8@gmail.com>
 To: netdev@vger.kernel.org, 
@@ -115,76 +115,267 @@ To: netdev@vger.kernel.org,
 Cc: Jakub Kicinski <kuba@kernel.org>, Sam Edwards <cfsworks@gmail.com>, 
  Oleksij Rempel <o.rempel@pengutronix.de>, 
  linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
- James Hilliard <james.hilliard1@gmail.com>
+ James Hilliard <james.hilliard1@gmail.com>, stable+noautosel@kernel.org
 X-Mailer: b4 0.17-dev
 
-When the RX ring is short of refilled buffers, polling can count the
-same CRC or length error more than once. Both the page-pool and AF_XDP
-paths decode the descriptor, updating the counters, before checking
-whether advancing the consumer would catch the refill index. If the
-check stops the poll, the next poll decodes the same descriptor again.
+The sun8i MAC drops packets with a bad IP or transport checksum before
+packet sockets or the protocol stack can see them, even with RX checksum
+offload disabled. Its error-forwarding bit controls Ethernet and IP
+errors together.
 
-Check the next index before decoding the descriptor. Keep it after the
-AF_XDP refill attempt, and advance the consumer only after DMA has
-returned ownership.
+On H616, IPv4 and IPv6 UDP frames with a valid checksum had RX status
+bit 5 set and bits 7 and 0 clear. Sending the same frames with a bad UDP
+checksum also set bit 0. This matches the checksum status encoding in
+the Allwinner driver. With error forwarding enabled, the old decoder
+discarded all 100 bad-checksum frames in each IP version.
 
-Fixes: 0bb05e6adfa9 ("net: stmmac: Prevent NULL deref when RX memory exhausted")
+Enable error forwarding and decode the sun8i RX status in both receive
+paths. Give checksum failures and unchecked packets to the stack with
+CHECKSUM_NONE. Continue to discard Ethernet errors, incomplete frames
+and lengths that cannot fit in the receive buffer.
+
+The H616 manual specifies that the MAC records source-address
+mismatches even when source filtering is disabled. In promiscuous
+EMAC_RX_FRM_FLT.RX_ALL mode, it admits destination-address misses and
+records that result in the descriptor. These bits cannot be used as
+additional drop conditions for a frame already passed to DMA,
+including one with a checksum error. VLAN status is metadata too.
+
+Count a runt once even if the MAC omits the length-error bit. A short
+frame alone does not explain an error summary.
+
+Have both stmmac_rx() and stmmac_rx_zc() use the optional MAC-specific
+RX status decoder when present. Only sun8i supplies one; the other MACs
+continue to use their descriptor-format decoder selected by the HW
+interface and its quirks.
+
+Set EMAC_RX_DO_CRC when enabling the receiver instead of setting it in
+the rx_ipc() callback. As before, the checker stays on when RXCSUM is
+disabled, so turning reporting back on can use the result already
+recorded in queued descriptors.
+
+Backports need commit ee0aace5f844 ("net: stmmac: Correctly handle Rx
+checksum offload errors") so the skb path honors CHECKSUM_NONE. Trees
+with the AF_XDP zero-copy receive path also need commit fcfc52fcf89a
+("net: stmmac: honour Rx checksum errors in the AF_XDP zero-copy path").
+Without the corresponding handoff fix, the stack can treat a forwarded
+packet with a bad checksum as already verified.
+
+Backports also need commit 834ec9530832 ("net: stmmac: drop split frames
+on AF_XDP zero-copy RX") or equivalent handling. The sun8i decoder
+returns discard_frame | rx_not_ls for a non-last descriptor. Both RX
+paths must test the discard bit and drop the remaining descriptors
+through the end of the frame. Count a split frame as one length error
+and retain the other error indications on its last descriptor.
+
+Fixes: 9f93ac8d4085 ("net-next: stmmac: Add dwmac-sun8i")
+Cc: <stable+noautosel@kernel.org> # Depends on checksum and split-frame handling
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 105 +++++++++++++++++++---
+ drivers/net/ethernet/stmicro/stmmac/hwif.h        |   2 +
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c |  12 ++-
+ 3 files changed, 106 insertions(+), 13 deletions(-)
 
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+index e1cd070914f0..91188b72d71f 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+@@ -197,6 +197,7 @@ static const struct emac_variant emac_variant_h616_emac1 = {
+ 
+ /* Used in RX_CTL1*/
+ #define EMAC_RX_MD              BIT(1)
++#define EMAC_RX_ERR_FRM		BIT(3)
+ #define EMAC_RX_TH_MASK		GENMASK(5, 4)
+ #define EMAC_RX_TH_32		0
+ #define EMAC_RX_TH_64		(0x1 << 4)
+@@ -657,6 +658,9 @@ static void sun8i_dwmac_core_init(struct mac_device_info *hw,
+ 
+ 	v = (8 << EMAC_BURSTLEN_SHIFT); /* burst len */
+ 	writel(v, ioaddr + EMAC_BASIC_CTL1);
++
++	/* Forward checksum failures to software before starting RX. */
++	writel(EMAC_RX_ERR_FRM, ioaddr + EMAC_RX_CTL1);
+ }
+ 
+ static void sun8i_dwmac_set_mac(void __iomem *ioaddr, bool enable)
+@@ -667,7 +671,7 @@ static void sun8i_dwmac_set_mac(void __iomem *ioaddr, bool enable)
+ 	r = readl(ioaddr + EMAC_RX_CTL0);
+ 	if (enable) {
+ 		t |= EMAC_TX_TRANSMITTER_EN;
+-		r |= EMAC_RX_RECEIVER_EN;
++		r |= EMAC_RX_RECEIVER_EN | EMAC_RX_DO_CRC;
+ 	} else {
+ 		t &= ~EMAC_TX_TRANSMITTER_EN;
+ 		r &= ~EMAC_RX_RECEIVER_EN;
+@@ -711,16 +715,9 @@ static void sun8i_dwmac_get_umac_addr(struct mac_device_info *hw,
+ 			    EMAC_MACADDR_LO(reg_n));
+ }
+ 
+-/* caution this function must return non 0 to work */
+-static int sun8i_dwmac_rx_ipc_enable(struct mac_device_info *hw)
++static int sun8i_dwmac_rx_ipc(struct mac_device_info *hw)
+ {
+-	void __iomem *ioaddr = hw->pcsr;
+-	u32 v;
+-
+-	v = readl(ioaddr + EMAC_RX_CTL0);
+-	v |= EMAC_RX_DO_CRC;
+-	writel(v, ioaddr + EMAC_RX_CTL0);
+-
++	/* The receiver always records the checksum result, even with RXCSUM off. */
+ 	return 1;
+ }
+ 
+@@ -1077,11 +1074,97 @@ static void sun8i_dwmac_set_mac_loopback(void __iomem *ioaddr, bool enable)
+ 	writel(value, ioaddr + EMAC_BASIC_CTL0);
+ }
+ 
++static void sun8i_dwmac_rx_error_stats(struct stmmac_extra_stats *x, u32 status)
++{
++	if (status & RDES0_DESCRIPTOR_ERROR)
++		x->rx_desc++;
++	if (status & RDES0_OVERFLOW_ERROR)
++		x->overflow_error++;
++	if (status & RDES0_RECEIVE_WATCHDOG)
++		x->rx_watchdog++;
++	if (status & RDES0_SA_FILTER_FAIL)
++		x->sa_filter_fail++;
++	if ((status & RDES0_FRAME_TYPE) && (status & RDES0_IPC_CSUM_ERROR))
++		x->ipc_csum_error++;
++	if (status & RDES0_COLLISION)
++		x->rx_collision++;
++	if (status & RDES0_CRC_ERROR)
++		x->rx_crc_errors++;
++	if (status & RDES0_MII_ERROR)
++		x->rx_mii++;
++	if (status & RDES0_LENGTH_ERROR)
++		x->rx_length++;
++}
++
++static int sun8i_dwmac_rx_status(struct stmmac_extra_stats *x, struct dma_desc *p)
++{
++	const u32 csum_mask = RDES0_IPC_CSUM_ERROR | RDES0_PAYLOAD_CSUM_ERR;
++	const u32 dma_errors = RDES0_DESCRIPTOR_ERROR | RDES0_OVERFLOW_ERROR;
++	const u32 wire_errors = RDES0_CRC_ERROR | RDES0_MII_ERROR |
++				RDES0_RECEIVE_WATCHDOG | RDES0_COLLISION |
++				RDES0_LENGTH_ERROR;
++	u32 status = le32_to_cpu(READ_ONCE(p->des0));
++	u32 len = FIELD_GET(RDES0_FRAME_LEN_MASK, status);
++	bool runt = len < ETH_ZLEN + ETH_FCS_LEN;
++	bool fits;
++
++	if (unlikely(status & RDES0_OWN))
++		return dma_own;
++	if (unlikely(!(status & RDES0_LAST_DESCRIPTOR)))
++		return discard_frame | rx_not_ls;
++
++#ifdef STMMAC_VLAN_TAG_USED
++	if (status & RDES0_VLAN_TAG)
++		x->vlan_tag++;
++#endif
++	if (unlikely(status & RDES0_DRIBBLING))
++		x->dribbling_bit++;
++	if (unlikely(!(status & RDES0_FIRST_DESCRIPTOR))) {
++		/* A split frame counts as one length error. */
++		sun8i_dwmac_rx_error_stats(x, status | RDES0_LENGTH_ERROR);
++		return discard_frame;
++	}
++
++	/* One buffer per chain descriptor; the reported length includes FCS. */
++	fits = len <= FIELD_GET(RDES1_BUFFER1_SIZE_MASK, le32_to_cpu(p->des1));
++	if (unlikely(runt && fits && !(status & (dma_errors | RDES0_LENGTH_ERROR))))
++		x->rx_length++;
++
++	/*
++	 * A source-address miss is reported even with source filtering disabled.
++	 * EMAC_FRM_FLT_RXALL accepts destination misses and reports them too.
++	 * Neither filter-result bit requires a software drop.
++	 */
++	if (unlikely(status & (RDES0_ERROR_SUMMARY | wire_errors | dma_errors))) {
++		sun8i_dwmac_rx_error_stats(x, status);
++		if (status & dma_errors)
++			return discard_frame;
++		/* An unexplained error summary is not a checksum verdict. */
++		if (!(status & wire_errors) &&
++		    (!(status & RDES0_FRAME_TYPE) || !(status & csum_mask)))
++			return discard_frame;
++	}
++
++	if (unlikely(!fits)) {
++		x->rx_desc++;
++		return discard_frame;
++	}
++	if (unlikely(runt || (status & wire_errors)))
++		return discard_frame;
++
++	/* Only a checked IP frame is eligible for CHECKSUM_UNNECESSARY. */
++	if (!(status & RDES0_FRAME_TYPE) || (status & (csum_mask | RDES0_DRIBBLING)))
++		return csum_none;
++
++	return good_frame;
++}
++
+ static const struct stmmac_ops sun8i_dwmac_ops = {
+ 	.core_init = sun8i_dwmac_core_init,
+ 	.set_mac = sun8i_dwmac_set_mac,
+ 	.dump_regs = sun8i_dwmac_dump_mac_regs,
+-	.rx_ipc = sun8i_dwmac_rx_ipc_enable,
++	.rx_ipc = sun8i_dwmac_rx_ipc,
++	.rx_status = sun8i_dwmac_rx_status,
+ 	.set_filter = sun8i_dwmac_set_filter,
+ 	.flow_ctrl = sun8i_dwmac_flow_ctrl,
+ 	.set_umac_addr = sun8i_dwmac_set_umac_addr,
+diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.h b/drivers/net/ethernet/stmicro/stmmac/hwif.h
+index ee139725dac2..f9a3494236a7 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/hwif.h
++++ b/drivers/net/ethernet/stmicro/stmmac/hwif.h
+@@ -323,6 +323,8 @@ struct stmmac_ops {
+ 	void (*set_mac)(void __iomem *ioaddr, bool enable);
+ 	/* Enable and verify that the IPC module is supported */
+ 	int (*rx_ipc)(struct mac_device_info *hw);
++	/* Override the descriptor format's RX status decoder if needed */
++	int (*rx_status)(struct stmmac_extra_stats *x, struct dma_desc *p);
+ 	/* Enable RX Queues */
+ 	void (*rx_queue_enable)(struct mac_device_info *hw, u8 mode, u32 queue);
+ 	/* RX Queues Priority */
 diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 951ff618d1a9..fde12a5f0ad7 100644
+index fde12a5f0ad7..7efead8d9ec8 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -5768,6 +5768,10 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
- 			dirty = 0;
- 		}
+@@ -5712,6 +5712,14 @@ static struct stmmac_xdp_buff *xsk_buff_to_stmmac_ctx(struct xdp_buff *xdp)
+ 	return (struct stmmac_xdp_buff *)xdp;
+ }
  
-+		next_entry = STMMAC_NEXT_ENTRY(entry, priv->dma_conf.dma_rx_size);
-+		if (unlikely(next_entry == rx_q->dirty_rx))
-+			break;
++static int stmmac_get_rx_status(struct stmmac_priv *priv, struct dma_desc *p)
++{
++	if (priv->hw->mac->rx_status)
++		return priv->hw->mac->rx_status(&priv->xstats, p);
 +
++	return stmmac_rx_status(priv, &priv->xstats, p);
++}
++
+ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
+ {
+ 	struct stmmac_rxq_stats *rxq_stats = &priv->xstats.rxq_stats[queue];
+@@ -5775,7 +5783,7 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
  		p = stmmac_get_rx_desc(priv, rx_q, entry);
  
  		/* read the status of the incoming frame */
-@@ -5776,12 +5780,6 @@ static int stmmac_rx_zc(struct stmmac_priv *priv, int limit, u32 queue)
+-		status = stmmac_rx_status(priv, &priv->xstats, p);
++		status = stmmac_get_rx_status(priv, p);
+ 		/* check if managed by the DMA otherwise go ahead */
  		if (unlikely(status & dma_own))
  			break;
- 
--		/* Prefetch the next RX descriptor */
--		next_entry = STMMAC_NEXT_ENTRY(rx_q->cur_rx,
--					       priv->dma_conf.dma_rx_size);
--		if (unlikely(next_entry == rx_q->dirty_rx))
--			break;
--
- 		rx_q->cur_rx = next_entry;
- 
- 		np = stmmac_get_rx_desc(priv, rx_q, next_entry);
-@@ -5971,6 +5969,10 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 		entry = next_entry;
- 		buf = &rx_q->buf_pool[entry];
- 
-+		next_entry = STMMAC_NEXT_ENTRY(entry, priv->dma_conf.dma_rx_size);
-+		if (unlikely(next_entry == rx_q->dirty_rx))
-+			break;
-+
+@@ -5976,7 +5984,7 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
  		p = stmmac_get_rx_desc(priv, rx_q, entry);
  
  		/* read the status of the incoming frame */
-@@ -5979,11 +5981,6 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
+-		status = stmmac_rx_status(priv, &priv->xstats, p);
++		status = stmmac_get_rx_status(priv, p);
+ 		/* check if managed by the DMA otherwise go ahead */
  		if (unlikely(status & dma_own))
  			break;
- 
--		next_entry = STMMAC_NEXT_ENTRY(rx_q->cur_rx,
--					       priv->dma_conf.dma_rx_size);
--		if (unlikely(next_entry == rx_q->dirty_rx))
--			break;
--
- 		rx_q->cur_rx = next_entry;
- 
- 		np = stmmac_get_rx_desc(priv, rx_q, next_entry);
 
 -- 
 2.53.0
