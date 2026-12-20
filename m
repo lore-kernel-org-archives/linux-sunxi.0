@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797762372;
-	b=S8bLtdVpufvbU0Ltnd2voP/Z9vlt+syRMUeaiRFYZWMXvVVJrXpIJKfNNcjyj9HW3SCw
-	 QFj/t/Wy3pdwd3WwmTeyP3pcQozNrfxQDqjw4U7XHF2IcY3yQhJ++GGDXpc2JFxZZ3ceD
-	 r7yx49oilG3cA/OjlR/LafYTrXM+Da9XbGFS1jzKBPGE+EFeaWk4nRuInNbFi+V2vTvig
-	 Zld2LtxH79gohX5yClK9RdSbJtxlZbXGBsPfVvHlwF7S5JTcdYND0IHXDWFDPB85aMo2L
-	 Q82zJ6rNrNgi4zxwkVGn1QhIulD+lCoseWo/qqITyUMMFsUKnI+ThAGSUpaL/lK01ZQ==
+	t=1797762874;
+	b=oq5uyCk0X+pQoF1CJzJSmbPyihbhmAGNK12bqfLvyn/4t61qP5e/3WwsCPlx3C2FOFmP
+	 PRlL7hPlcBZptvQZqtuK5t1YFOQX8wECaU/66DNvBzUm5gAEE6vlNAdqSWr9wPgKtyIwT
+	 m/hu5YKYTj7D8iYxrzpK+/e6MzYl3T+XO3zu7HhN/1XXh99MkCQWHF/ZNd5fzgMGX6CTd
+	 i+WZnQoxMw0hrMtStq5NEPSyYRtbLePQkjagLgoJvauHMulXd17iLTx28Zhf1yV7ZdSnQ
+	 /DnhyHNdcgmt/LKejtvkaMvh4io1nYq/fTrlnhbF/1TK3Im0SqrIx0K0N0dk3cDGIuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797762372;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XfgN6mc7ilY5bFaswQAj91X2iINvClCNQnGlVAkQ1ss=;
-	b=k1EFvKRB7xGNN2nIA52ou8XRh3Y9Rg6+Sl5+kIZNm9MUMVpub/DALwPJyE6cIIBmtgRR
-	 LESGRdcO5bgHFMGo95xamQW6YO84x2HC1beClScE28DoKmHZJ4vtMJ6K92ex0wgLkk/Jq
-	 07mplRoSjTlbkwPIOw2TMS04zes2y1c8wVUqwYVumEl8QvN4ncpluFWfMT5FPqXsVT7V3
-	 HnLfJTDnxyzD+ybcD5ZM+26Cj0qrQdyo2/WzTN9WpEjBxO6SBI2KnAoaK7NcahytPZigJ
-	 kKgklMBLrwiJKSm2PBjwaKsPN6r7Vo9i/ZRUWd+zpRLgnd3zestDFth6BVTFQFgARnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762874;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=MPSQiPKHwWYIQOZPjDvpxfnWfKypFwxqRcdyinpUmlM=;
+	b=V0Hnvr483ZbhrZkA+pD7wvMIls30C2miuRAr9r7V6+HAgtXC6eBS1/GamRyWbS9Uo9ai
+	 c3kvvRlcL6Uzp3c04K0aDKNYsoaDiXOHfotewNsIk+ARwBuYqnaz7hhlC6F+SPJNyEPMv
+	 H/BhU2urdhqI3n0Pt2uoqevYTTvHECm23r/vL83412kzz3tgFP7UGJ6FY2qsYnscNYbjk
+	 iIcKzSkWj9WFluJPoH9VZnWPo69UrAhNizMiu67/KXN1hhpEfWONeD4v86XCRqYezIHS1
+	 Ieu26F7tzGy62CIs0qY5E+URjP+O8+x9I2Z5bgCHk6jmQGrhcNwEG/Ra0QvqbNTyZSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBmPlrP2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMACIkZ0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305FA606A332
-	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 10:26:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67A38606A68A
+	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 10:34:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBmPlrP2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C782B1F008B5
-	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 10:26:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMACIkZ0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 813941F000DC;
+	Sun, 20 Dec 2026 10:34:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797762371;
-	bh=XfgN6mc7ilY5bFaswQAj91X2iINvClCNQnGlVAkQ1ss=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=HBmPlrP2zWYWFYr1VrLFscOuuahGlwYVkBDSfOiQU5RjTMi6gbfqycy0cz/Bh9DAW
-	 EbPV8ncVSiJ26v5GRw++wtVe1Y+d0m+g6WaedRu06Mv+aNEuOv7hEnu3mu0x37HQx3
-	 kmNwOQXL38YUIS8Sp9Jq5KIxB/eNqvugB7x3y630hpRbTiuXF2T8p2tlA4Dp1LA/OD
-	 Xn0uhG1KA2TSdufF37ZcxYn42GkpCLUgpRFlLdAOM39wsEQH/pMnxqzITjxhXCZs8+
-	 ybHbM4W5OWnxHMg50kvJiupcQ/0Ycvk4xpVsW+doiLtdY9A34hM72aSChiXUNbbGF4
-	 +vdlTgpulys6A==
-Received: by mail-lj1-f171.google.com with SMTP id 38308e7fff4ca-3aff86b9d91so27690801fa.2
-        for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 02:26:11 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHR7m6vWj7GOg4mCDLYJf+mtoxA2XMC4kkEjvFgCY9L5eWpIsXfqaQN0q8+GrqQBxpB/xlJsvVfiX+f1Q==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHbUBxW9qsaz++F7SLht0BWK9hVKNA301otbHbB25m3CvQcwpOD
-	ZxvgSTdfihsZVo96aa4dRkxN5cRziaU68Y0ycrsUQ00Tf/F1H5uF/PlJkDcReluPlXEQon1Osnq
-	EOkWr9bmk6J1I9EuFZGMYBxdPjxuXfDA=
-X-Received: by 2002:a2e:bc05:0:b0:3b0:2508:20bc with SMTP id
- 38308e7fff4ca-3be7261bea4mr7860751fa.15.1797762370141; Sun, 20 Dec 2026
- 02:26:10 -0800 (PST)
+	s=k20260515; t=1797762873;
+	bh=MPSQiPKHwWYIQOZPjDvpxfnWfKypFwxqRcdyinpUmlM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=mMACIkZ0XIX6rrIsPIWkHdfrRTNnUm1pNJb8O5vqTunKJf/TcrIbj4AOh0PlmWOgD
+	 /SiDKH1nyc7MBBz6IQTTGOgIQKea0xwyx752Zm9UXb0bwk5tVgwR8Fj3Ate3t1LLy1
+	 Dx9musvvdNpITDFcBdKEcyrNa4QBG2axOG7Avk67FXgTj8jfI84OEtaDqX+NDz3NkT
+	 f7bw1l2+9afhb+cH+XT1ebVXpISRm4FC3Si5N9HEU/+eS58hl8L1kpa3nu7fXZgYK4
+	 XMoyXk5SWsjubng1CEtOJe4dBICqta/mYwgUN/mviuU1eNTIpT1caYnbzokIw0mT+T
+	 woSi/5fyRPuyw==
+Message-ID: <sashiko-outbox-280263@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] ARM: sunxi: mc_smp: Use readl_poll_timeout_atomic()
+ under boot_lock
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Runyu Xiao" <runyu.xiao@seu.edu.cn>
+Cc: linux-sunxi@lists.linux.dev
+In-Reply-To: <20261220102556.4082589-1-runyu.xiao@seu.edu.cn>
+References: <20261220102556.4082589-1-runyu.xiao@seu.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,67 +60,59 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130020253.3574516-1-alastair@d-silva.org> <20261130020253.3574516-4-alastair@d-silva.org>
-In-Reply-To: <20261130020253.3574516-4-alastair@d-silva.org>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Sun, 20 Dec 2026 18:25:56 +0800
-X-Gmail-Original-Message-ID: <CAGb2v67kPe2R6vHJ=-308-o9eWrdLbg4B2zdumVTaySs_6wUkw@mail.gmail.com>
-X-Gm-Features: Aa3M54pqbsL5SR5vkWs-pDZiaDuaypjonpuHYhwGuKVumUDyaGIo6Saq0M-KKPE
-Message-ID: <CAGb2v67kPe2R6vHJ=-308-o9eWrdLbg4B2zdumVTaySs_6wUkw@mail.gmail.com>
-Subject: Re: [PATCH v2 3/4] arm64: dts: allwinner: sun60i-a733: Add Crypto
- Engine node
-To: "Alastair D'Silva" <alastair@d-silva.org>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>, "David S . Miller" <davem@davemloft.net>, 
-	Olivia Mackall <olivia@selenic.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Andre Przywara <andre.przywara@arm.com>, linux-crypto@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Date: Sun, 20 Dec 2026 10:34:33 +0000
 
-On Mon, Nov 30, 2026 at 10:03=E2=80=AFAM Alastair D'Silva <alastair@d-silva=
-.org> wrote:
->
-> Add the Crypto Engine v5 node to the Allwinner A733 SoC dtsi.
->
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> ---
->  arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
->
-> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/=
-boot/dts/allwinner/sun60i-a733.dtsi
-> index e062b08006da..bb0556ddee76 100644
-> --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-> @@ -546,6 +546,18 @@ mmc2: mmc@4022000 {
->                         status =3D "disabled";
->                 };
->
-> +               ce: crypto@4603000 {
-> +                       compatible =3D "allwinner,sun60i-a733-crypto",
-> +                                    "allwinner,sun55i-a523-crypto";
-> +                       reg =3D <0x04603000 0x1000>;
-> +                       interrupts =3D <GIC_SPI 168 IRQ_TYPE_LEVEL_HIGH 0=
->;
-> +                       clocks =3D <&ccu CLK_BUS_CE>, <&ccu CLK_CE>,
-> +                                <&ccu CLK_MBUS_CE>, <&hosc>;
-> +                       clock-names =3D "bus", "mod", "ram", "trng";
-> +                       resets =3D <&ccu RST_BUS_CE>;
-> +                       status =3D "disabled";
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] ARM: sunxi: 100 ms IRQ-disabled busy-wait in
+  sunxi_mc_smp_cpu_kill()
+--
 
-The crypto engine is internal without any external connections. There is
-no reason to have it disabled by default and then enable it per board.
+commit 4bf32890ac910c897f8771409b9b82753b4b41dd
+Author: Runyu Xiao <runyu.xiao@seu.edu.cn>
 
-> +               };
-> +
->                 r_ccu: clock-controller@7010000 {
->                         compatible =3D "allwinner,sun60i-a733-r-ccu";
->                         reg =3D <0x07010000 0x250>;
-> --
-> 2.53.0
->
->
+ARM: sunxi: mc_smp: Use readl_poll_timeout_atomic() under boot_lock
+
+This commit replaces readl_poll_timeout() with readl_poll_timeout_atomic() =
+in
+sunxi_mc_smp_cpu_kill() when polling for cluster L2 WFI while boot_lock is
+held.
+
+> diff --git a/arch/arm/mach-sunxi/mc_smp.c b/arch/arm/mach-sunxi/mc_smp.c
+> index 277f6aa8e6c25..084551aa08ae0 100644
+> --- a/arch/arm/mach-sunxi/mc_smp.c
+> +++ b/arch/arm/mach-sunxi/mc_smp.c
+> @@ -581,9 +581,9 @@ static int sunxi_mc_smp_cpu_kill(unsigned int l_cpu)
+>  		goto out;
+> =20
+>  	/* wait for cluster L2 WFI */
+> -	ret =3D readl_poll_timeout(cpucfg_base + CPUCFG_CX_STATUS(cluster), reg,
+> -				 reg & CPUCFG_CX_STATUS_STANDBYWFIL2,
+> -				 POLL_USEC, TIMEOUT_USEC);
+> +	ret =3D readl_poll_timeout_atomic(cpucfg_base + CPUCFG_CX_STATUS(cluste=
+r),
+> +					reg, reg & CPUCFG_CX_STATUS_STANDBYWFIL2,
+> +					POLL_USEC, TIMEOUT_USEC);
+>  	if (ret) {
+>  		/*
+>  		 * Ignore timeout on the cluster. Leaving the cluster on
+
+[Severity: Medium]
+Does switching to readl_poll_timeout_atomic() here busy-wait for up to 100 =
+ms
+with interrupts disabled?
+
+TIMEOUT_USEC is 100000 (100 ms) and boot_lock is held via spin_lock_irq().
+If CPUCFG_CX_STATUS_STANDBYWFIL2 is slow to assert or hits the non-fatal
+timeout handled below, the killing CPU spins in udelay() for up to 100 ms,
+stalling local interrupts, timer ticks, and cross-CPU IPIs.
+
+sunxi_mc_smp_cpu_kill() already drops boot_lock around usleep_range() earli=
+er
+when waiting for core WFI.  Could this drop boot_lock around
+readl_poll_timeout() and recheck sunxi_mc_smp_cluster_is_down(cluster) after
+reacquiring it before calling sunxi_cluster_powerdown(cluster)?
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220102556.4082=
+589-1-runyu.xiao@seu.edu.cn?part=3D1
