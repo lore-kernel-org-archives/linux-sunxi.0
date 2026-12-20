@@ -1,49 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797720013;
-	b=Q3ra5FESC8CJs/3YJcMghK/uPXIQ9bb7gK/YVegWbaz+xSNyu22k00QCLuhFKGEA5lms
-	 7c8seOjunIsAWQi9HEWpNmxn+/ln9tw1SfKPuSy+Gam4S6kwpKPGY2aO5awhAkRpCPybm
-	 RoKAFPknWwSZuBx68mInKh8vBoZxpXghc6UF7+ABlWrIwIQTcRZzZDJN8F75vI7oYc7/I
-	 80BYifNYrlIu7yZfsIbsJmt/BSj+qC5wtO6ENbkj6OcvlljGtfsJNEBbTjc0MovFdihmX
-	 aQKacmW3DTar3gCbxmsWDLSQ2CWSyOuTxWLMF9KaMb5OSEvbqp2VMAZyQW3KV3QmA0Q==
+	t=1797729581;
+	b=HCgeAaq8PxRdlsX5N4eTHsaCrKlJiYnVPL8NlFxnJ4Vij2jz3NWTHWgpzWGETqc+DM+I
+	 rnScW1DQHO9iZDShFs/tMeE7iqDBMmV/OsfIZ5vEWzvmJATpsYDvoCOMEMGGAfI8ibhro
+	 Z/ePShaiWLNDimH/DbK5uAdsgNj7rI3sPmQwQoliRzTzgbhWuO00aRZbY2HKgH/wICKsi
+	 UaGBlgrbvS99f8by8HOf450SdIxaVCB6hKUSh+RSlDm/g/1AB5X6J+VxvgRImrNJjOhIy
+	 03VKWqqKRW/Aituo6FYJQzSRrxkxznL4XWa/nstMLzkKhzAEVNMgQJc8sdZfzZC8MIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797720013;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=5TKrpxHSeLI1FU9fQSi6jqkMhdNrQhPG/RZPjektzQ8=;
-	b=U0pWbGD9eP20os7LQzqjnLDzwjB9UyS3VBCojmmaA4QMs0S70AIB1llh7myWaHR4REdd
-	 koDBmcctBw5QSuF/ThPUe3P6nInHoHl1v66kFnqyAEfervJys0zl3EyIBW1Bz1WorTPsB
-	 coomnNvInERIBRTXZN+icGIxX/SOX6Xw0r1DRuvwP8H8dHCTw3ef8tX8EkS/2FRSy7iiA
-	 D72kKD4JZb0PDEuhWC3B5niCtRXbgwYfiAw/2YbOeRIJ3b4/T9vKIUBOZiYz6VxAUDEoY
-	 AOOvFUjyzyhhdOx3r3jNqeMoa4Ohilnr+AdW8KoM4YaNarvwhHiv9kOW1ZeRLZ1hCLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797729581;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=W7INL1IsGuVyx8f7rmJOEqurpRQVcyrIEn/bqVv5sj4=;
+	b=ZTUrViJ3lrwQpUnjswq4KQXlSwYjJ5irPDb/U5Msr6obEXWhHPvEmxsI2lny20oo9ffO
+	 O3hZ0OgZpe6uFIzf+NmnZVNBxfdqLnUj5NfWM5+sFy8ibzMRuvaJqjEdWt4i8rh+ohe4h
+	 RRL5PJegSGj3M64UyCW+a6vg6+38oW15kZBFOKk515Wa4hTpmOxTWXt4z1yXf/XDvF3fu
+	 kavRUQni8FgMvrhIAdr4RcIj6O2i86W9+JmEINT3pzR5Q5xRcluvAwDddLX1Mhnn2nb7T
+	 sjJmLCWneHmGQ7Epf8cGTX8j71NEJBtm+bNOnOAjp48QRueTyp2a+onrdo0bCNREoHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEX2YXOV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A8Rq/1V4";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB644606A33C;
-	Sat, 19 Dec 2026 22:40:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33AE5606A32F;
+	Sun, 20 Dec 2026 01:19:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEX2YXOV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A9A11F000D9;
-	Sat, 19 Dec 2026 22:40:13 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A8Rq/1V4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D48B1F000D9;
+	Sun, 20 Dec 2026 01:19:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797720013;
-	bh=5TKrpxHSeLI1FU9fQSi6jqkMhdNrQhPG/RZPjektzQ8=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=IEX2YXOVhmycRGopx4sRDXivwhLycw5ZVtxfmBM5pViSImujzPkxcok9ht2fc7U00
-	 /4j65KeQxhm7dtb6FhGWiMvzB4NKiCfAYimGCkHLEKlJWUg7/PDt5x3tnmfTpTuMJp
-	 mpHdK+3G1ztj2Z0OLLp6PmacRRtHIh+jLadFfW2/o4GGemXBFutKAI2kVlboAhcIDE
-	 vqCgDGPBEDl04a+Ll/RrBs8mToYCLkoCUAmhaJRTQwneIGdyhRsNQaVKXiVgoaemsJ
-	 r6sX85EilN+xYZr2FSxCZWDDRi0xs3wumi4r6J8kX63C2xVFlc+stHbFeVgy3b7wMX
-	 CQeRZcHJ/adJQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB3B39D237B;
-	Sat, 19 Dec 2026 22:40:13 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1797729581;
+	bh=W7INL1IsGuVyx8f7rmJOEqurpRQVcyrIEn/bqVv5sj4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=A8Rq/1V42Ffc1IKFJmXQhMvK/PmSBFrVRDXRavqbB3BWPrlfI03GqP/xD3qNndkM+
+	 QGCkhP2jZPl8e6kFO9ZTsQpLXuAig4pbVQC7C9jkyiXMbijBJf3lWqlWVxyzyylE6/
+	 kUVCk8Q087YkCFwS7RBSef4p3J6ZLHC6akgcBmfPryksWIjT4IogcB8/iAzzCzFEB9
+	 2OrZRiy/hi1VsAaQL2V2w31phFlO1SKPZNpy9JvbU88LeTFXuPh2uhxBiPncxssdHp
+	 zDZRU3UcFK7HBqKMkvQRs26kFpkV0AKayNZHLEg87+vr2W0P3hEsiJ2DwuO2YcAuX1
+	 kIGDDPu+WhAnw==
+Date: Sat, 19 Dec 2026 17:19:39 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: netdev@vger.kernel.org, Maxime Chevallier
+ <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet
+ <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin
+ <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+ <alexandre.torgue@foss.st.com>, Chen-Yu Tsai <wens@kernel.org>, Jernej
+ Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>,
+ LABBE Corentin <clabbe.montjoie@gmail.com>, Willem de Bruijn
+ <willemb@google.com>, Nicolai Buchwitz <nbb@tipi-net.de>, Ong Boon Leong
+ <boon.leong.ong@intel.com>, Sam Edwards <cfsworks@gmail.com>, Oleksij
+ Rempel <o.rempel@pengutronix.de>, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, stable+noautosel@kernel.org
+Subject: Re: [PATCH net-next v6 0/7] net: stmmac: support ethtool rx-all on
+ sun8i
+Message-ID: <20261219171939.11b329c3@kernel.org>
+In-Reply-To: <20261215-submit-sun8i-rxall-v1-v6-0-784f50f01fcb@gmail.com>
+References: <20261215-submit-sun8i-rxall-v1-v6-0-784f50f01fcb@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -53,54 +69,16 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3 0/3] net: stmmac: preliminary RXC gating fixes
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179772001200.2503627.4323425345801176872.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 22:40:12 +0000
-References: 
- <20261215-stmmac-rxc-clock-fix-p0-v3-0-1abd8c0394ad@oss.qualcomm.com>
-In-Reply-To: 
- <20261215-stmmac-rxc-clock-fix-p0-v3-0-1abd8c0394ad@oss.qualcomm.com>
-To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, wens@kernel.org,
- jernej.skrabec@gmail.com, samuel@sholland.org, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, linux@armlinux.org.uk, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Hello:
+On Tue, 15 Dec 2026 12:04:28 -0700 James Hilliard wrote:
+> On H616 the PHY can count a bad-FCS frame even when it does not appear
+> in a packet capture. Enabling rx-all lets a capture see the complete
+> errored frames the MAC can forward. On this hardware, a 64-byte frame
+> with a bad FCS reaches DMA, but a 63-byte one does not, even with runt
+> forwarding enabled. Both lengths include the FCS.
 
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Tue, 15 Dec 2026 11:46:00 +0100 you wrote:
-> This is a preliminary series to fix MAC/DMA registers configuration
-> while RXC clock is gated. Please note EST and PTP configurations
-> are not fixed yet.
-> 
-> ---
-> Changes in v3:
-> - Fix possible race between stmmac_suspend() and
->   stmmac_set_rx_mode_async()
-> - Rely on stmmac_set_rx_mode() in stmmac selftests
-> - Move selftest changes in a dedicated patch
-> - Link to v2: https://lore.kernel.org/netdev/20261210-stmmac-rxc-clock-fix-p0-v2-0-eded2a70d723@oss.qualcomm.com/
-> 
-> [...]
-
-Here is the summary with links:
-  - [net-next,v3,1/3] net: stmmac: implement ndo_set_rx_mode_async callback
-    https://git.kernel.org/netdev/net-next/c/c8d543d9c844
-  - [net-next,v3,2/3] net: stmmac: selftests: program the RX filter synchronously
-    https://git.kernel.org/netdev/net-next/c/71683ce84c3e
-  - [net-next,v3,3/3] net: stmmac: keep RXC running while accessing VLAN registers
-    https://git.kernel.org/netdev/net-next/c/d9033222bd50
-
-You are awesome, thank you!
+No longer applies :(
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+pw-bot: cr
