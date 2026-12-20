@@ -1,92 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797806041;
-	b=FV0RaWk+nmtdjl8YOTrrqkg0a27spsKRqYSFAMyxDnD1IXnkIUa6qUOqcSJIn1c+RF/B
-	 DG7SNQzJkQlYFJmALF9A/WsZwqzwMjjRs2OY7bTfTG6GbRbHLl1Mn6JZVOvKSHvRtSR6D
-	 HHAvY8jBD9UWHzs3R1sZRKa9+FpT156BMsaQxBiFR41rMzMiBFUDyrunhTNiKC1G+5pnG
-	 5YJ0/YCTDigZ/OmsW9+uaHQv/Z1hTvLlULDDVV3dWTPdMV0/Te3NYn3JqcIdVt6DJwuf1
-	 lrdujV0HGFAgCuNR4ua54E35c2vuKtuMvAaRdxLi3NWkYsW+EsZjcuECsg+dHN57ZyQ==
+	t=1797806344;
+	b=HHyyP7XcNK6A3YXtknkHh3JgpQwlqujJqWaUyNv9q+4v4nR0Ily9x3mqRhJ9RkL6a2kF
+	 DgUJxywW2Afj9Yc8FwXj/TQwEIRUk0C5ZA6y4HRGcGyJ5grSVZ8rVf0dMkFQRNdfvJA9D
+	 TiVgC7Y3sRDvEsLnL8HFxB60nAvjOKpvKARnPhJzdnCWUnLH+zVU/lhb+9TQx8mD9VakN
+	 To9oiZwVbP4hwLppqaP1fIUboT+Bzn00Q2LpFwWoG59oKLURvxWM0VvdnBnHccRmOj7yL
+	 8bg28abcKkrJuk7E9n80v1a3bF8lZADJ4alJI82ozapzhu9goDlMquEyDIGJhxgAPew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797806041;
-	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=8BxcIYB8383ylJ5BeUHyf3nN97IhWrLVqtkWKWoNArw=;
-	b=dzvquXia6xwF8vq+rLWsiFD9jgA4rV6x52cH9oF+WbI9YAzYbIS0sDt3JJD6/4SkZv21
-	 PD9IqrLRFEAtnR0iJd962D3IAXkrqR0QwCZhKQJFSIJC+TPZPxxPOzT+kP8mu0+C3/zYb
-	 FeXqjZx+dOo53u77N2wDmi397DZyKT5CahOLRGH6ViwiAmzNIsaRB6Um135Sldsd/I9tY
-	 APP6n/uZKU99x+Gmo/bRVdthwHTDBDfWshb0c3JIlBfGmKUvStygDq3hU9ThRUvx8ah74
-	 jJAZ8Z2EKHBRQ8FLAdn/wPrkyucSBpyaMCvKopAuAyLSPT1P/yv+kCAf8+IrUW8QRtA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797806344;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=97xnmVme3VdwCrNTRMMhJ9yEpGpL9oS4hVsFu1Vj1Co=;
+	b=iPpwcCD2oeIkHXB0Mp8YQIaii+h+fP1pjGKgPj/Z5vdQpIfJodwfst4wyZ27qhwMmPsl
+	 HCYWMo9YNyt9MtWIgn/nR18qi1lfNb2y8ognShQo3AuZjiZOCafygceI8v1ZsECFtU9Qt
+	 KbRtQR7fCpOTKOWyB0h6KnGbYJ3mU7kzfEH2R7COiw3QqoKHBqhVhXrFl07x0fLuUrUqm
+	 BbuH+foC9STslegpbytfhh+qgL6GdfA0zGRzgHEAILbHDVjPl952FdUkVQWoEW9SLG40W
+	 PqGKNF1REdgf0tKnlnziigXpajpTCTDbN+crvzKgSj1Nf06IpQvRJCfjjsvbsff/rkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=d-silva.org;
-	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=AOmwi8FL;
-	arc=none smtp.remote-ip=119.15.109.137
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8MHaYDj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86412606A32F
-	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 22:34:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86412606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BEF606A6A1;
+	Sun, 20 Dec 2026 22:39:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=AOmwi8FL
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id E5A3F44A23;
-	Mon, 21 Dec 2026 09:33:50 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1797806030;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=8BxcIYB8383ylJ5BeUHyf3nN97IhWrLVqtkWKWoNArw=;
-	b=AOmwi8FLHBOZ6cVXiPRAtes95WmCq6R6Z1vDhjB1Vq7PkN2uIghgkX0PkUpswyx82eOmBC
-	rlQDZJqVz87DaBxlBdVDNpNSOmfee8VY9IPXSr2+O7ciDz9DoZH9WSTMcWKw2Wp9QDl4mK
-	cBw+Vce/NNLR8H2Gqfe33712cKc+0ch+sru3I1IHJyCqZhWuQ947rBVgmjVbWzw4yLzJ01
-	VdY2z0bXCO1GQlh0F7CRCpOpNlV8H+DPiu8wkhyX/GYWyoS18TDp0WMQ8c5fejZ64q9whG
-	n5xPvcj+g0sSfa6VZl0unM5aPRF9RdSq1uIF1nD2S5uLvU+g0DVBmfs8jtBcvw==
-X-GPT-Reason: Legitimate technical email: the message is a kernel
-	patch submission ("[PATCH v4 8/8] arm64: dts: allwinner: sun60i-a733-cubie-a7z: Enable USB 2.0 host")
-	with a Signed-off-by trailer, which is typical developer/mailing-list
-	traffic rather than marketing. The sender domain d-silva.org matches
-	the listed personal addresses (alastair@d-silva.org is one of
-	them), and From and the sign-off identity are consistent with no
-	brand impersonation. There are no URLs at all, so no link-domain
-	mismatch or shortener can be flagged, and there are no credential,
-	payment, or bank-detail requests. No urgency, countdown, or fear-tactic
-	language ("act now", "device infected", "subscription expiring")
-	appears, and no marketing copy about health, supplements, crypto,
-	or gambling. Authentication results (SPF/DKIM/DMARC) are not shown
-	in the provided headers, but nothing in the content suggests a
-	spoofed or low-reputation promotional send, so spam probability
-	is very low.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Alan Stern <stern@rowland.harvard.edu>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Vinicius Eduardo Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
-	=?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?= <paulojjj@gmail.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	linux-sunxi@lists.linux.dev,
-	linux-usb@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v4 8/8] arm64: dts: allwinner: sun60i-a733-cubie-a7z: Enable USB 2.0 host
-Date: Mon, 21 Dec 2026 09:32:54 +1100
-Message-ID: <20261220223254.3478569-9-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261220223254.3478569-1-alastair@d-silva.org>
-References: <20261220223254.3478569-1-alastair@d-silva.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l8MHaYDj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2BB31F000D9;
+	Sun, 20 Dec 2026 22:39:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797806344;
+	bh=97xnmVme3VdwCrNTRMMhJ9yEpGpL9oS4hVsFu1Vj1Co=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=l8MHaYDjQRRkQA3+UY12ryNwvA3q/Kpi3bE6qNdawNd14P/dYAnBena/895JhuuS/
+	 mnHfTMesJ6yJ8dvRmkcmJzB4l/aThk0C0idY+LcYlh54bN1mkDB6nE4xnctaw/qhrb
+	 Ed/JHLqfToqUq+EyQhxUB5BalFdDQBhVGFhIFiozNRn3Gb45bh2/wJM9Zpxc84+IfI
+	 WjYdW8stgzYQx6si8WFYVNtCPm1TZrlLIqLFFyV86FEykGwg+LVVSA+ElGMRMEW1xm
+	 4Cn7+ISzT5YjMfSonkFowotI8xKUI+GSuJgnhvgKTfAqstPCy95erUv1w4h7aEUq/J
+	 ctqv1DhA3y4Qw==
+Message-ID: <sashiko-outbox-280693@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/4] dt-bindings: power: Add Allwinner A733 MSI-Lite
+ MBUS bridge
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?QWxhc3RhaXIgRCdTaWx2YQ==?= <alastair@d-silva.org>
+Cc: linux-sunxi@lists.linux.dev, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261220222937.3460442-3-alastair@d-silva.org>
+References: <20261220222937.3460442-1-alastair@d-silva.org>
+ <20261220222937.3460442-3-alastair@d-silva.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -96,50 +61,75 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sun, 20 Dec 2026 22:39:03 +0000
 
-Enable usbphy, ehci1, and ohci1 for the onboard USB Wi-Fi/BT bus on the
-Radxa Cubie A7Z.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dt-bindings: power: MSI-Lite MBUS bridge modeled as power
+  domain controller
+- [Medium] dt-bindings: power: MSI-Lite schema forbids parent
+  power-domains property
+--
 
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- .../boot/dts/allwinner/sun60i-a733-cubie-a7z.dts     | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+commit 9d344a2699dfa453504d91190823e7481facc7ea
+Author: Alastair D'Silva <alastair@d-silva.org>
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-index 7db69cb83ddc..eba5d0d49631 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
-@@ -99,6 +99,10 @@ &cpu7 {
- 	cpu-supply = <&reg_dcdc3>;
- };
- 
-+&ehci1 {
-+	status = "okay";
-+};
-+
- &hosc {
- 	clock-frequency = <26000000>;
- };
-@@ -114,6 +118,10 @@ &mmc0 {
- 	status = "okay";
- };
- 
-+&ohci1 {
-+	status = "okay";
-+};
-+
- &pio {
- 	/* VCC-IO */
- 	vcc-pb-supply = <&reg_swout2>;
-@@ -338,3 +346,7 @@ &uart0 {
- 	pinctrl-0 = <&uart0_pb_pins>;
- 	status = "okay";
- };
-+
-+&usbphy {
-+	status = "okay";
-+};
--- 
-2.53.0
+dt-bindings: power: Add Allwinner A733 MSI-Lite MBUS bridge
 
+This commit adds the devicetree binding schema for the Allwinner A733
+MSI-Lite MBUS bridges, exposing each bridge as a power domain controller
+with AHB and MBUS clocks and resets.
+
+> diff --git a/Documentation/devicetree/bindings/power/allwinner,sun60i-a73=
+3-msi-lite.yaml b/Documentation/devicetree/bindings/power/allwinner,sun60i-=
+a733-msi-lite.yaml
+> new file mode 100644
+> index 0000000000000..e65b3ff4e404e
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/power/allwinner,sun60i-a733-msi-l=
+ite.yaml
+> @@ -0,0 +1,75 @@
+
+[ ... ]
+
+> +  '#power-domain-cells':
+> +    const: 0
+
+[Severity: Medium]
+Should the MSI-Lite MBUS bridges be modeled as power-domain providers?
+
+Hardware power gating on the A733 is already handled by pck600, which
+defines a switchable PD_USB2 domain.  Modeling MSI-Lite as another power
+domain conflicts with generic-ehci.yaml and generic-ohci.yaml, which cap
+power-domains at maxItems: 1 so USB 2.0 cannot reference both.
+
+Other intended consumer bindings such as allwinner,sun4i-a10-mmc.yaml,
+allwinner,sun50i-a64-dma.yaml, and allwinner,sun8i-a83t-emac.yaml do not
+allow attaching an MSI-Lite power-domains entry, so wiring them up fails
+dtbs_check.
+
+Could these MBUS DMA paths be described via interconnects or the CCU clock
+hierarchy instead?
+
+[ ... ]
+
+> +additionalProperties: false
+
+[Severity: Medium]
+If MSI-Lite remains a power-domain provider, does omitting power-domains
+with additionalProperties: false prevent MSI-Lite2 from chaining under its
+parent hardware power domain?
+
+MSI-Lite2 serves the USB 2.0 subsystem behind ahb-usb-sys and the switchable
+PD_USB2 domain in pck600.  Because generic-ehci.yaml and generic-ohci.yaml
+limit power-domains to a single entry, USB 2.0 nodes cannot reference both
+PD_USB2 and MSI-Lite2 directly.
+
+Per power-domain.yaml, a nested provider declares its parent via
+power-domains so it becomes a subdomain, which dtbs_check rejects here.
+Adding an optional power-domains property (or referencing power-domain.yaml#
+with unevaluatedProperties: false) would allow declaring the parent domain.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220222937.3460=
+442-1-alastair@d-silva.org?part=3D2
