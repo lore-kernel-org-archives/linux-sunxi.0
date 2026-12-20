@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797761861;
-	b=YIeEWKtf7utzXI90hCPGlHQW1adwe0hkewYnGPW9Qo+2l7pchOUV9Gy8xBhh6BQ8/A+B
-	 WOLQbDAXGFiA6vovqrcqqMm+5D9YCo/KfOVDJeUVgjktf8eesJET9mn8u0HHM21MU3fYw
-	 /qzyxeZYkoB6r8NdvlmRQMO80u4PnPkbhfs7edLt4sXG3f5hpYlAYMtzK2h9BT+ogyvSf
-	 vMFDiloxha6jrEaNGUHA8gGW+XFSGMIMFqrNqwNbWnhnDFuUp3ccqxbkXrEZudqFFWfCn
-	 uyM3OhlPtJUzvAJYrewFOXn+sa55apkQp8sroFjAZ8Ff9xRwrwymcE+G9Ck9eSZMRIA==
+	t=1797762362;
+	b=4j9q4CglCB1ovkI63QhtxPfEVP/ZdAfPm6Rhnra29GwpEUObPZltMZgOAsPf1RhYypIg
+	 Pa+hmxFUi/u1F4C9c2CadqSJnSXzvKh3vuCiKPYmhlUHhWv3X484hmyy9eML/1qaEvh7j
+	 zUrgb9TPv9iZaa6LN0ZAKKfu/CzWX6Th9dHeijsg5Odq5wvChCadAHNEC4073QNoe8n7T
+	 KIfX2oSLlYIxCOx5bdhJMBIU2Gk6Rb9OBxXS9bcnm4gI9frh2rZEUBEK73qIppuYDpoZ6
+	 kULpzXo/80C/NGEJs4u1d3+2XJCM1q5k7olO07zF92E0R5dAYJgChwWBBamP8qvuGog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797761861;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+0nC2KIsYqS4hSvhytXXqSzu4eE0Yx6v9cpgo5fdQ/A=;
-	b=tpF+wnpU5NW7UhZJa+Qy+EspTsucTJsWmZoGnOEIawglIxY0zxwzcWUVcTONYXIHN42U
-	 p+WEIv/ouJIvUqMbZs2yrAixLuwGebUjaJxpBAj/FbbH4D7hD0VXZZ128w4OAy/NWkns3
-	 LZMU1PwJ91QoS/iZvFi4Q26yjSpHjjov28h4RUiK0lvKeo95kyu4fsJwQcSzvK86w+pyp
-	 yN+ul9Ndu8Eg0CiJnXqI4y61mp9xEKD9C/uiTNyId2BV5GCPQb3SjfnLcUuN9qYQKZ2pb
-	 /FHnPn0NnxlzO4UvhihZ/Bzk1bHqjYolJ4EvYsQ5riXIXWfa20X9783/OlNXYNie4dg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797762362;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=iYBlLWfseWt8CiZ8nt9Txn/rX5iXymbtUqMm/yNoOMg=;
+	b=EkibHkCzC3gDitoh6aA8V9oXLLRttxWVna9a0dM4HbkRgrJNVk27MF7/8hEhRD0cNfEK
+	 l39/bOc9azCddjvgbkVFtHw7nkeS/MLcIwtjBvldm9Kp7dMAdiqTz35BddQlJl6kB98ks
+	 h1t8WM/cmf9JDEMboiy8idCm/IsmEWAtKgOaS/jqTDg68xeRPSIfWYexVsz1SosYZgs73
+	 dQCygisOBaYyGzgko5Ic5ylPJsACNWxL9xY5D4+uJRmnZLt0JyQ4nzI9i/W6Q4oiw1ems
+	 9Nc+SuIMceAq59otilmTkioxelVPAftAn/KZAmsCEcPznq/PAg6TzHlxNks3GWsj3+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8fO53Th;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=seu.edu.cn;
+	spf=pass smtp.mailfrom=seu.edu.cn;
+	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=MxcsYKVP;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD0AF606A31A
-	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 10:17:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D366606A325
+	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 10:26:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D366606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8fO53Th
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 897F11F000DE
-	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 10:17:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797761861;
-	bh=+0nC2KIsYqS4hSvhytXXqSzu4eE0Yx6v9cpgo5fdQ/A=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=d8fO53ThheDGKivQT460WJWkSUZ2sBrebLRrfVCkK9YF5q51qmZ2S/0JE1wvsP3uZ
-	 8gNmgve2k97PpOfBN0zghi8WyZDo+OvP6G5Uz7XI5ITyTv9uJgSqfH97IrX8Pjapm3
-	 HWjK3Q8CM5hsSY/7ktVBxAyvk456Zsf2HiWDGPh5D3F+m3l5M84HUjspoAvNpXSa2W
-	 3T2a8i4+YNrSmGJCbNQ+nOQgtwdWUdw2XuhtDCAqLQ315PIeWJE87cMuhA4rD/fFQx
-	 MlB57EDxHO7o0Cfu3Y/kLBe1zhyQuepWdVLFvB+bWpnPrwFLdpr3OPikDCF/TKjMmP
-	 lHG4jMQVkhLQQ==
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3be89e2dd94so7083141fa.0
-        for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 02:17:41 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHmYknrRNbo0KtpqkiclTAFBTmkQ7XMEztuzEGUcosPnPnokAs7B67JjYC3rkQBQ/Zdtczu960P1dZQzw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFHNP0a4LdgY8LSgprZBqmt09ILk6vrI5j13HnQM3wjXG9t5c1P
-	Opu5s06CwDYzoXnQGfwpIPlwAXDq+dvIXAChki/8YdspMFl23xiq9JxUUE2vjVXDSvvnQj/9+fo
-	wnnJu4CD7eTA5M5QeFy/I30J9h3d5kcM=
-X-Received: by 2002:a05:6512:a83:b0:5c5:7512:5857 with SMTP id
- 2adb3069b0e04-5c580a46ac3mr702893e87.39.1797761859927; Sun, 20 Dec 2026
- 02:17:39 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=MxcsYKVP
+Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 7190e988c;
+	Sun, 20 Dec 2026 18:25:57 +0800 (GMT+08:00)
+From: Runyu Xiao <runyu.xiao@seu.edu.cn>
+To: Russell King <linux@armlinux.org.uk>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Runyu Xiao <runyu.xiao@seu.edu.cn>,
+	Jianhao Xu <jianhao.xu@seu.edu.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH] ARM: sunxi: mc_smp: Use readl_poll_timeout_atomic() under boot_lock
+Date: Sun, 20 Dec 2026 19:25:56 +0900
+Message-Id: <20261220102556.4082589-1-runyu.xiao@seu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,56 +60,59 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261217-a733-dma-spi-v1-0-6c4db198b44e@baylibre.com>
-In-Reply-To: <20261217-a733-dma-spi-v1-0-6c4db198b44e@baylibre.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Sun, 20 Dec 2026 18:17:27 +0800
-X-Gmail-Original-Message-ID: <CAGb2v67FPtp3BrtBcZb6R-ESV07fkj7Qx1S1x+gdRuX-hC9EcQ@mail.gmail.com>
-X-Gm-Features: Aa3M54po9YUzviC9IEUot3_8yKVV8OvX_Ga77nBuLG9QsXCOdTXg4Yml2FfhDXY
-Message-ID: <CAGb2v67FPtp3BrtBcZb6R-ESV07fkj7Qx1S1x+gdRuX-hC9EcQ@mail.gmail.com>
-Subject: Re: [PATCH 0/3] arm64: dts: allwinner: a733: Add DMA and SPI support
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa292fc97fb03a1kunm9c35f055abaeb
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaSkJNVkgZSksZSEMeGRoeSlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pPSExVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=MxcsYKVPmsA0z0d6xySbc4jRlh9DPG33CmOCWJr3Dz61FBZ2WCBH9RuOcaANTJ+Wl/14q71ouqoBmmcO9umpZzm+Wb8FO8CQGoXbCidKlsyjl/0A8LoUlwm31lscX+O9PJX4v+ENOrHLI6Ua2lPYbcYTm6RpQgqT28Phqln09J0=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
+	bh=iYBlLWfseWt8CiZ8nt9Txn/rX5iXymbtUqMm/yNoOMg=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, Dec 18, 2026 at 4:12=E2=80=AFAM Jerome Brunet <jbrunet@baylibre.com=
-> wrote:
->
-> This series adds the DMA controller and the SPI controllers to the A733
-> dtsi, then enables the SPI-NOR flash of the Radxa Cubie A7A.
->
-> The DMA controller is part of this series because the SPI controllers
-> use it. The request lines of the UART and I2C controllers are described
-> as well.
->
-> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
-> ---
-> Jerome Brunet (3):
->       arm64: dts: allwinner: sun60i-a733: add dma support
->       arm64: dts: allwinner: sun60i-a733: add spi support
->       arm64: dts: allwinner: cubie a7a: add SPI-NOR support
+sunxi_mc_smp_cpu_kill() acquires boot_lock with spin_lock_irq() and then
+calls readl_poll_timeout() with a non-zero sleep interval (POLL_USEC =
+100 us) while waiting for cluster L2 WFI. Because readl_poll_timeout()
+sleeps via usleep_range(), calling it while holding a spinlock with
+interrupts disabled triggers a sleeping-in-atomic bug.
 
-Applied (with some tweaks) to sunxi/dt-for-7.6. This branch _will_ be
-rebased after v7.6-rc1 is released.
+Use readl_poll_timeout_atomic() instead, since boot_lock must remain
+held to serialize cluster power-down against concurrent secondary CPU
+bring-up.
 
->
->  .../boot/dts/allwinner/sun60i-a733-cubie-a7a.dts   |  15 ++
->  arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi     | 154 +++++++++++++++=
-++++++
->  2 files changed, 169 insertions(+)
-> ---
-> base-commit: c9700803be8261f3f0bb59c6032936a4c54ac95e
-> base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git =
-sunxi/for-next
-> change-id: 20261217-a733-dma-spi-ae52efab4a23
->
-> Best regards,
-> --
-> Jerome
->
+An LLM assisted with this patch. Our static analysis tool flagged this
+issue.
+
+Compile-tested only (ARCH=arm sunxi_defconfig W=1 build of
+arch/arm/mach-sunxi/mc_smp.o with Clang 21.1.8, zero warnings);
+runtime behavior was not tested.
+
+Fixes: 7cbea6327e76 ("ARM: sun9i: smp: Support CPU/cluster power down and hotplugging for cpu1~7")
+Cc: stable@vger.kernel.org
+Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
+---
+ arch/arm/mach-sunxi/mc_smp.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/arch/arm/mach-sunxi/mc_smp.c b/arch/arm/mach-sunxi/mc_smp.c
+index 277f6aa8e6c25..084551aa08ae0 100644
+--- a/arch/arm/mach-sunxi/mc_smp.c
++++ b/arch/arm/mach-sunxi/mc_smp.c
+@@ -581,9 +581,9 @@ static int sunxi_mc_smp_cpu_kill(unsigned int l_cpu)
+ 		goto out;
+ 
+ 	/* wait for cluster L2 WFI */
+-	ret = readl_poll_timeout(cpucfg_base + CPUCFG_CX_STATUS(cluster), reg,
+-				 reg & CPUCFG_CX_STATUS_STANDBYWFIL2,
+-				 POLL_USEC, TIMEOUT_USEC);
++	ret = readl_poll_timeout_atomic(cpucfg_base + CPUCFG_CX_STATUS(cluster),
++					reg, reg & CPUCFG_CX_STATUS_STANDBYWFIL2,
++					POLL_USEC, TIMEOUT_USEC);
+ 	if (ret) {
+ 		/*
+ 		 * Ignore timeout on the cluster. Leaving the cluster on
+-- 
+2.34.1
+
