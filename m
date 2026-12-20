@@ -1,57 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797730763;
-	b=OAciExmjFmrqXNo/9nqc/D68LRi+TjzUp0+zRi6NmKdRAYGdtpaiggpEUGNpFUI1GUyO
-	 XdG5Ms6Etg0LIWZvYvRAjryqDJI/evBs2CgG3Y4R9faKtxviLG7mOAFrU4F7y55RLR99S
-	 YMU6ICdnZQbXR/+EvaWX3u4AHOZgidKVQkBU5472UMQv5tcBdlyv624zyrthsB/mwg8ce
-	 d8zVozDFlQQMDWmATld01gHtQp2Xi3qxqmQ3HTa6cD94nglnZiUFpPIkNm5W0JYzV2w4d
-	 BLe7/6dg7rvD61HU10g39kemB4J7dUJfSxsYgWRtq1BRIKVmVRmgIFRGn9hRjzhy4fg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797730763;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ciuU+M+E4pNGly1dZ3ZNJ3qDIyO/I5Cm+WmN4J4AG4M=;
-	b=CXe9DV4BJGKvi+Vc6qoUcVJ06BVjb+RKVGsOpEdJKJb3nYw3Oze0Y1uPMVKFMscEVc+3
-	 v2MBLOQwHiD8ZOxKMSfzCmXLY/mhimLzYBiOYCw/gU4F4fjirz8DDemHczGaAVAgk+Z81
-	 A4wwyDt14yLyg6Q0atYLIfgnK/XOaxLfKWtVM1HouKlYOxzrB2PVvDRqX8Q8+NCawsbxt
-	 zATxOeC34gohuK0LNClmnqaX1NW5BCQMX/7mr2ac8if382ZtIB3yyj34CRHeKophnRNxk
-	 cxH1Eg4hio4S3COHB/i/pBq6K6uVQil1g87h0F3EvKoo01jvlcVcZrKh+G59zrtvccA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PxRVsk7H;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797730922;
+	b=28jlDjoeG4gLaiLI2+JySdATmuVH01nwMA6ihnF/yF8MrMqVrvyCzOlIxFKExW2LIYcx
+	 AVms+XdnYI7qTejYFmj9O1PQ629YJkJugHBfz5/zUR2AbYVIde0VSa6ldKDaToB+KF3JQ
+	 riDQ72b0S24cXm0p8yHUoXYcRdLNdsO/9gH/60HUw/hgeDnRYk94RHInGqwtKO7i8F2Vb
+	 nPLqMojyMOzLbJ4JaGrnN1zMOvwzO2qxMmQYHBb9SWiU0bKttD93O6ta/6XFK+J2CLENZ
+	 4qtHVBZ0uW7W8+LmoDmdHBBAwOHAiLjSrHIKHnrLua+3CxvJY6Wr+enn+ufIUyCMCuQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797730922;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=4L0rDuQAfHi5K7zNxM3stHUEL4Urm/XlpLvRLw3JjwM=;
+	b=jM2CKu5Lu0mjCMnjMLzxjiDT23FIDmsgiH/0eshkv0KL1YQIgVL4kD+dONmzpPR03YYr
+	 y4AgXTz8ySjPG5B1CwoTJxVeJ+LKTJbFGEIML2yyo31qCH+a9Heep/LaBjnDENMFlPBsv
+	 IpT+TO5iA94jjoqP4G33W9HQZYSiovOfRhZT0nnNMBGTFRYlOiNLi3WkJUaMXmevXr5rE
+	 pi7KKLv7yq4pY/FpD05isVc0kNtaFdihI6s9wJnv4EIc0GfgNZp6wp4qCEQgmxcfT4Rdi
+	 /NvHfRJDzGKY3/GGFyc7diFT7ZFVrrRLnp6vLZrtOKm7dv05Jnbhora70/SUQSbbDzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QKQ74voi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B667606A32F;
-	Sun, 20 Dec 2026 01:39:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 026C5606A32F
+	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 01:42:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 026C5606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PxRVsk7H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2ADE51F000D9;
-	Sun, 20 Dec 2026 01:39:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797730763;
-	bh=ciuU+M+E4pNGly1dZ3ZNJ3qDIyO/I5Cm+WmN4J4AG4M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PxRVsk7HA6mlCDgbHphoFTZGIDWwqSruyF5F7jIWK04izhCx/5t6EHOPC7ArYV6CT
-	 Mi0UqzOZdIvlWYkazfB/GvAI/VW4z7a2BgfjSAjavbfYyGeVRFS2S2fDjcTcW106cg
-	 kOBBfPjlS8Vo+vAUN8l12vxhLfH+uAG5wNuK1KBo+vR3+hu7+skVYFlcURu3H9SRgg
-	 hIByRuktbiioFmXtVlDuXXBBKZMRsvIzyt55w7qPqeQ1w6MoOZnaQqf2SiMRJ6YFLu
-	 uoOHV2O545cgW0rkGXH+z7FE+4W6nMt+iWdHXQmtzBEp24OZFULFTB7LbC570htLrz
-	 8H2jbkjLgKqmg==
-Message-ID: <sashiko-outbox-280023@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 11/16] dmaengine: virt-dma: share the DMAengine
- synchronization callback
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: dmaengine@vger.kernel.org, linux-sunxi@lists.linux.dev, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261219-submit-sun6i-dma-lifetime-next-v1-v6-11-46216713522a@gmail.com>
-References: <20261219-submit-sun6i-dma-lifetime-next-v1-v6-0-46216713522a@gmail.com>
- <20261219-submit-sun6i-dma-lifetime-next-v1-v6-11-46216713522a@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QKQ74voi
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 0DC9F2016D9;
+	Sun, 20 Dec 2026 02:41:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797730915;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4L0rDuQAfHi5K7zNxM3stHUEL4Urm/XlpLvRLw3JjwM=;
+	b=QKQ74voic0ld49BIqjmttpYP1kqpVCyMJ/tLQ8WoiImKCQ8AXQX9iaFfXPOLveoqvlVkS5
+	jOGCuUwB9Omnv8g9dYZWUZhHf+y5/AYHlZy1FdTtY8GH6BTJ73TxXZgz3saEp6kRpTKfD2
+	D1sM2ALrq+UxqoB+slKrDDiljfeo+cvrkWQDxx6lnZ7BUH6wsM+Kaz/q1gawUaHvNzAK29
+	ARXIEVbX0MbGHigexfaHKl1K8xibMnO0FUIiGlD7dWjiznHsQlw7TRNBmylb+Pz2LSvMFH
+	H5RnxlljSY6jlyUE0RZEnbz3RugMH+y7MnSzH5Cq9A0QPpwtA8Ncd5+ZTqEajg==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797730915; a=rsa-sha256;
+	cv=none;
+	b=AtqdlSh4kOjM3UColV9dADWf1Bj91zFHFC0hRo/oN+WEuR7/qRm65jB3CbuqRbIMj8Yq6v
+	o6k2xv7VcLLgPrsN1oeMpwgFiYl3sRXEWJfBdm2YutghNm06wAfk+PRpDhqcUwGcN01moe
+	S/52OJyFdbT2YZkRB4mRjzDjSjCgZapVrM4R8/biL3e7lW5aXD37TUrzU9ofBEVMcIAhjq
+	fJqC5u26LAQEAo7+fBOOMnxxiJ4OO+Br23T/PSxWyPNZ48dzsCxTOE9U9hroTjdBFQYph6
+	6AiGBsLsHX5Bb/QXbQ74lhSwi3Gnpq/Nh3Wlscznmu7Lkfny4D/uT886DihLcA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797730915;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4L0rDuQAfHi5K7zNxM3stHUEL4Urm/XlpLvRLw3JjwM=;
+	b=SY8/xCQG+sdkzCNw6yQm4H++UJKKKDYBa9m1srP710/RwVNwmvPN21Zkes++qAqM7fSAO+
+	m6AN4gDCTMLKxMVg3ZZMqmOcgt4QpMyFFF+A4rCKxov/Y1FBsDDcv4U4XHUN1MRc09RirR
+	SCW4PCAcVo2eDB1Qgq5zqvsZVUQqhz1PHkg/InQTmMWW1fZG8fzOye9RRDWabfAixrC/Y7
+	jSFYEg/st2K3fxbyNrkL9mjqsPK3ZexptOJW+/VBTgDRGC4MswVQ36b6iRCNiE0yEVZFp2
+	HiNQEaXniXJ6TUQEpMO07uGylayr2JFKWfdumuDUhc5qVjxnuFBnNOPhuzfeDg==
+Date: Sun, 20 Dec 2026 02:41:54 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: Vincent Mailhol <mailhol@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, linux-can@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH can-next] can: sun4i_can: add system suspend and resume
+Message-ID: <20261220-horned-durable-cassowary-58b049-mkl@pengutronix.de>
+References: <20261219171547.1341911-1-angelo.compagnucci@gmail.com>
+ <20261219-satisfied-wolf-of-popularity-9b3b94-mkl@pengutronix.de>
+ <20261219173924.1383605-1-angelo.compagnucci@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -61,65 +89,82 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 01:39:22 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="hk572u37u6226bnh"
+Content-Disposition: inline
+In-Reply-To: <20261219173924.1383605-1-angelo.compagnucci@gmail.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dmaengine: virt-dma: vchan_dma_synchronize() should be
-  out-of-line exported
---
 
-commit 7f164d9d510a3c10add7c20bdac69de68ef3414a
-Author: James Hilliard <james.hilliard1@gmail.com>
+--hk572u37u6226bnh
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH can-next] can: sun4i_can: add system suspend and resume
+MIME-Version: 1.0
 
-dmaengine: virt-dma: share the DMAengine synchronization callback
+On 19.12.2026 18:39:24, Angelo Compagnucci wrote:
+> On 19.12.2026 18:23, Marc Kleine-Budde wrote:
+> > Can you tell us, how you've tested the patch?
+>
+> On an Allwinner T113-S3 board, with a USBtin (MCP2515) on a PC as the
+> other node, at 500 kbit/s. The kernel is v7.4-rc7 with this patch. The
+> board only has s2idle, and the SoC RTC alarm wakes it after 8 s.
+>
+> - Frames in both directions before and after resume. After resume the
+>   controller is ERROR-ACTIVE with both error counters at 0.
+> - I wrote 0 to the interrupt enable register before suspend. After
+>   resume it reads 0x7f, so resume ran sun4i_can_start().
+> - A frame sent by the PC while the board sleeps is received after
+>   resume: the PC retransmits it until the controller ACKs it again.
+> - With the interface down, suspend and resume leave it down, and it
+>   comes up and works afterwards.
+> - Suspend and resume also work with a flooded bus (about 1900 frames/s
+>   and 120 errors/s, from a missing termination).
+>
+> I didn't test suspend with a frame waiting in the TX buffer.
+>
+> >> +	/* A frame still in the TX buffer is lost */
+> >> +	can_free_echo_skb(dev, 0, NULL);
+> >
+> > Can you use can_flush_echo_skb()?
+>
+> Yes, it fits better: it also counts the frame as dropped. It isn't
+> exported, though: only the CAN core uses it. Is it OK to export it in
+> a first patch, and use it here?
 
-This commit adds vchan_dma_synchronize() in drivers/dma/virt-dma.h so
-virt-dma drivers can assign it directly to device_synchronize instead of
-open-coding a wrapper around vchan_synchronize().
+Yes. A separate patch is the way to go here!
 
-> diff --git a/drivers/dma/virt-dma.h b/drivers/dma/virt-dma.h
-> index abf2ae737c30c..6329c58f285a3 100644
-> --- a/drivers/dma/virt-dma.h
-> +++ b/drivers/dma/virt-dma.h
-> @@ -250,4 +250,19 @@ static inline void vchan_synchronize(struct virt_dma=
-_chan *vc)
->  	vchan_dma_desc_free_list(vc, &head);
->  }
-> =20
-> +/**
-> + * vchan_dma_synchronize - DMAengine callback to synchronize a virtual c=
-hannel
-> + * @chan: DMA channel to synchronize
-> + *
-> + * Use as device_synchronize when device_terminate_all has stopped the c=
-hannel
-> + * and prevented new callbacks from being scheduled. This waits for call=
-backs
-> + * and frees terminated descriptors through vchan_synchronize().
-> + *
-> + * Context: non-atomic context, with no locks held that callbacks need.
-> + */
-> +static inline void vchan_dma_synchronize(struct dma_chan *chan)
-> +{
-> +	vchan_synchronize(to_virt_chan(chan));
-> +}
+> The Sashiko review also points at races with the IRQ handler,
+> restart_work and a running xmit. I'd cover them the way close does:
+> disable the IRQ, cancel restart_work and use netif_tx_disable(). Is
+> that the right approach?
 
-[Severity: Low]
-Should vchan_dma_synchronize() be defined out-of-line in
-drivers/dma/virt-dma.c and exported with EXPORT_SYMBOL_GPL() instead of
-being static inline?
+Probably yes. I haven't done any suspend/resume handlers since sashiko
+finds all the races :/
 
-Because drivers take its address for device_synchronize, making it static
-inline forces the compiler to emit a separate copy (with
-vchan_synchronize() inlined) in every translation unit that uses it,
-defeating callback sharing and growing kernel text.
+FYI:
+The bus-off restart handler races with the close callback, too. It
+probably needs rework in the CAN framework and in all drivers, too.
+That's on my todo list.
 
-Other shared callbacks such as vchan_tx_submit() and vchan_tx_desc_free()
-are exported from drivers/dma/virt-dma.c, and vchan_synchronize() already
-calls vchan_dma_desc_free_list() there, so exporting it adds no new
-dependency.
+regards,
+Marc
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-submit-sun=
-6i-dma-lifetime-next-v1-v6-0-46216713522a@gmail.com?part=3D11
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--hk572u37u6226bnh
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaycyXgAKCRDMOmT6rpmt
+0o3vAP0ZhwyIXbMFe3tlUk9yOSr8ylKTPVdrz+z6Uh4AfuId2AD/SQbnAWr4D3qZ
+3t8fsf0MS5F5CPnd+qdRL80yTL2YCgg=
+=VZyp
+-----END PGP SIGNATURE-----
+
+--hk572u37u6226bnh--
