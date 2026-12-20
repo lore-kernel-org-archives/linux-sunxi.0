@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797806012;
-	b=bLjbWyQmcA4cHCVtOGuw7Ukx8QxX8BY6IxW93dP9xGXUBrfLHv99G6osTtp6daDYN7+W
-	 +YwJT3DySFVpg2IkLXrN06Tz2L3m+VqGDlpArlrpKpApNaxG+QT4Dh9ocxMMvDCE9eNuS
-	 J2ll/j1GKBK91e7e/Z99mEz0yjpbtChbMYIndxWhBviBDuT78lgdqsRm0/z6Ap/m4/VDh
-	 H64kpKtvR8JKW1NibvekbY6bkMSwzTIEnPes8H3gPFp48JprZLLscPQDJHWREZgUElkwh
-	 VvDdDCxkeM2ZFxesZ1ENHZMaNCMxWH0znECMU4a50NV6Oh949JYQAUDmlLIchXw8hrg==
+	t=1797806020;
+	b=eMMnCEyhRmH8Ivezvg8vUZHnPCyMvQ5sW19LkcWgMR7vd1a6fCrNQmhOeaJ3nTzZrMe/
+	 VNdr6c8gRrcyP6rD+hSg+fzulM4yV3gGrw0nh4I0E4wrzW7NmFf5JzmX6cHuZRfuZAW7G
+	 KsVPgSVL1nMVXMPXA029scL1n2+/fnrfb2UIeTMk6tK3H2YAZLxEv0GIyg3UUjYlZLBQE
+	 yUOQDa1HfmG1lN640OXWWG7hQ7/mec4UMWGEJa+nD2semfLkuqcwqhNHc1QmhA8G2/3K/
+	 jGB7ddeXOxilAts/lS/fZ2uA2Ve+AUUd9AXtYpc9riOZBt4VAwIobDETSfJ8WG4n7vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797806012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797806020;
 	h=DMARC-Filter:Received:DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=subaop9WiltVox0vFKERce5arFJ2ugGTD+XAQZ0NjYE=;
-	b=U6341dSVs36B83aBJsO3t0j951yq4y9Q6b1+JbBkHu5sSxoQW6Fg0mVCvKeAbherGub1
-	 HVW4so9bdOGlAGOmdw4xlwwDJtpvHsT3hHtBoJusoGn5D2fQnXjaieWO2wFqI/GyXey+e
-	 aFk3dhgArJaGd4KDpVNcBwQmfJcwpPx3ldJO05796a59Ldq/13VSvzwWyjl9tnXy8B3nZ
-	 1ffWzcMDkFWKvx2mJvudkITRPZsDVgaQzOeRh5d80ojqmfaJrZQKZApIZhDxDi6y3rTiL
-	 KTEEhMmcn11qhzmT41SS38YXQfkC3K0K33PW8hFv5Hy0vlVvzBCSHForAYJb78WVmOg==
+	bh=HzoicD9uBfwMBw/bWFaQyERDwPYu9Vweyh2BI9GDJ6Q=;
+	b=XKUl0R1JaIxD4vfa8nVrUMuqsPOoKWzA4fU0vIyzoUVoPgZiL9O3eP6kXtk5R/ydzERp
+	 81W8HUh26/gbfVZMAuu2yx1j8XaH7YbSATxisn5FcbW06dXr0TBONbTYx5mln0kP6MAAH
+	 BdSc1zJgAE9l9G42KQWHtZUayBAZdzTowJNgNlCuHo3bqNN0M2f0oYuqS0ltckRzMM15j
+	 kpm6fCSi/DeUmgvMLA4tzHNJtTZVZVPygQdsEUxcRgNBY0I9In5OTJJBYqcQkldNbbtRm
+	 miUnIOLbnY3zJDG7XPHK+2haFVaYw88BjbDcwqm5bywN7kUkMV58uSythXi/YMQAlEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=d-silva.org;
 	spf=pass smtp.mailfrom=d-silva.org;
-	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="HiChozF/";
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b="eBF/PUrK";
 	arc=none smtp.remote-ip=119.15.109.137
 Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B37E606A31A
-	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 22:33:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B37E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25A47606A32F
+	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 22:33:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25A47606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=HiChozF/
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=eBF/PUrK
 Received: from Hawking.lan (hawking.lan [10.0.1.4])
-	by www.nmnhosting.com (Postfix) with ESMTP id 5891D4467B;
-	Mon, 21 Dec 2026 09:33:23 +1100 (AEDT)
+	by www.nmnhosting.com (Postfix) with ESMTP id 196394494C;
+	Mon, 21 Dec 2026 09:33:31 +1100 (AEDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
-	t=1797806003;
+	t=1797806011;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=subaop9WiltVox0vFKERce5arFJ2ugGTD+XAQZ0NjYE=;
-	b=HiChozF/OIgg4w2tovC0HN7qVm3XmsmNrewxHkGjOvU0h0qALDVIdgmlXWPVUkLqCMvvWo
-	lBnbZ/ZR3Hu3+UWbJ1HhDOMM4kesXy2pG12RhizgP1Qku67gfkuJPOpzi1ZuIHpSgXbM8u
-	c1AWvRun48pA8BAhTjSCntFQDO0I32Y1E8D+6I2fNuCULYdYYefnvPLaqIJ9SyddDtEK3C
-	J/oZ++lqT1J3ULr1pRmjYPlq6A9kHZtKG+hDtFrUEkGiBy7uMcSoKM2jK8r2kEc3ezpFve
-	Y0ghvpX8WxQEgkIsLW46CCsnAgx0+kcYHnDmd38qL8zVHJJvF3fJ08wNioUcKw==
-X-GPT-Reason: Legitimate technical/personal email: this is a Linux
-	kernel mailing list patch ("[PATCH v4 4/8] arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes")
-	authored and signed off by Alastair D'Silva <alastair@d-silva.org>,
-	who is a listed personal mailbox on this server, so sender and
-	mailbox domain match exactly. There are no URLs at all ("no urls found"),
-	so no link-domain mismatch or shortener is possible. No credential,
-	payment, or MFA request, no urgency/fear or countdown language, and
-	no marketing or "miracle cure" boilerplate — the body is pure
-	device-tree technical description (usbphy, ehci0/1, ohci0/1 nodes,
-	MSI-Lite2 power domain for MBUS DMA). Authentication results are
-	not shown in the provided headers, but nothing in the content suggests
-	phishing or unsolicited marketing.
+	bh=HzoicD9uBfwMBw/bWFaQyERDwPYu9Vweyh2BI9GDJ6Q=;
+	b=eBF/PUrKzc7jpoGbQBCM5ZmCWxmGrotyd76E6uHs97UKPxsP0G6Q/dnHfFXnoW+hZhTRbm
+	JcVQPW0gJLI0QyU2Bpj+LRgSW+utkmtSldGYj8QiDbIUKK8Ci3tima82/MYOcnKwWK7LUO
+	3YVRsk8oOhPdNvIeXysF3t/UFHnVBFHsg/bLW2tesdTJ7DVV1fuV4EtdHr8kE7tXE4nQi7
+	nsuonOOe3I3BADS2AFTBwPHeyIuB4HLFc33TgMckZBO2yWAY2OAdGezYH8zuwLSEquxV92
+	Bp6YDkUwUMIEUKBT0LezyGzLvZFX/VVUtgDkUiFDK61rGSnMTrfquWkpS7giNQ==
+X-GPT-Reason: Legitimate technical email — a Linux kernel patch
+	submission, not marketing. The message is a "[PATCH v4 5/8] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable USB 2.0 host" patch
+	description describing adding a USB1 VBUS regulator (PB8) and
+	enabling usbphy/ehci1/ohci1, with a Signed-off-by trailer matching
+	the From address alastair@d-silva.org, which is one of the listed
+	personal mailboxes on this domain. No URLs at all are present
+	("no urls found"), so there is no link-domain mismatch or shortener
+	to worry about. There is no urgency/scareware language, no credential,
+	bank-detail or payment-card request, and no promotional/marketing
+	copy or brand impersonation. Authentication results and Return-Path/Reply-To
+	anomalies are not shown in the provided headers, so they are treated
+	as neutral rather than as evidence either way.
 From: Alastair D'Silva <alastair@d-silva.org>
 To: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
@@ -78,9 +78,9 @@ Cc: Vinicius Eduardo Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Alastair D'Silva <alastair@d-silva.org>
-Subject: [PATCH v4 4/8] arm64: dts: allwinner: sun60i-a733: Add USB 2.0 host nodes
-Date: Mon, 21 Dec 2026 09:32:50 +1100
-Message-ID: <20261220223254.3478569-5-alastair@d-silva.org>
+Subject: [PATCH v4 5/8] arm64: dts: allwinner: sun60i-a733-orangepi-4-pro: Enable USB 2.0 host
+Date: Mon, 21 Dec 2026 09:32:51 +1100
+Message-ID: <20261220223254.3478569-6-alastair@d-silva.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261220223254.3478569-1-alastair@d-silva.org>
 References: <20261220223254.3478569-1-alastair@d-silva.org>
@@ -95,103 +95,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add the usbphy, ehci0, ohci0, ehci1, and ohci1 nodes for the Allwinner
-A733 SoC, referencing the MSI-Lite2 power domain for MBUS DMA.
+Add the USB1 VBUS regulator (PB8) and enable usbphy, ehci1, and ohci1 on
+the Xunlong OrangePi 4 Pro.
 
 Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
- .../arm64/boot/dts/allwinner/sun60i-a733.dtsi | 78 +++++++++++++++++++
- 1 file changed, 78 insertions(+)
+ .../allwinner/sun60i-a733-orangepi-4-pro.dts  | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-index 075ceb98aab0..4e060226ae67 100644
---- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-+++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-@@ -558,6 +558,84 @@ msi_lite1: power-controller@4026000 {
- 			#power-domain-cells = <0>;
- 		};
+diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+index 66c09d04f447..0824eab09ac9 100644
+--- a/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
++++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-orangepi-4-pro.dts
+@@ -46,6 +46,16 @@ reg_vcc5v: regulator-5v {
+ 		regulator-min-microvolt = <5000000>;
+ 		regulator-max-microvolt = <5000000>;
+ 	};
++
++	reg_usb1_vbus: regulator-usb1-vbus {
++		compatible = "regulator-fixed";
++		regulator-name = "usb1-vbus";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		vin-supply = <&reg_vcc5v>;
++		gpios = <&pio 1 8 GPIO_ACTIVE_HIGH>; /* PB8 */
++		enable-active-high;
++	};
+ };
  
-+		usbphy: phy@4100400 {
-+			compatible = "allwinner,sun60i-a733-usb-phy";
-+			reg = <0x04100400 0x100>,
-+			      <0x04101800 0x100>,
-+			      <0x04200800 0x100>;
-+			reg-names = "phy_ctrl",
-+				    "pmu0",
-+				    "pmu1";
-+			clocks = <&ccu CLK_USB01_REF>,
-+				 <&ccu CLK_USB01_REF>,
-+				 <&ccu CLK_BUS_OTG>;
-+			clock-names = "usb0_phy",
-+				      "usb1_phy",
-+				      "bus";
-+			resets = <&ccu RST_USB_PHY0>,
-+				 <&ccu RST_USB_PHY1>;
-+			reset-names = "usb0_reset",
-+				      "usb1_reset";
-+			#phy-cells = <1>;
-+			status = "disabled";
-+		};
+ &cpu0 {
+@@ -80,6 +90,10 @@ &cpu7 {
+ 	cpu-supply = <&reg_dcdc3>;
+ };
+ 
++&ehci1 {
++	status = "okay";
++};
 +
-+		ehci0: usb@4101000 {
-+			compatible = "allwinner,sun60i-a733-ehci";
-+			reg = <0x04101000 0x100>;
-+			clocks = <&ccu CLK_BUS_OHCI0>,
-+				 <&ccu CLK_BUS_EHCI0>,
-+				 <&ccu CLK_USB_OHCI0>;
-+			resets = <&ccu RST_BUS_OHCI0>,
-+				 <&ccu RST_BUS_EHCI0>;
-+			interrupts = <GIC_SPI 157 IRQ_TYPE_LEVEL_HIGH 0>;
-+			phys = <&usbphy 0>;
-+			phy-names = "usb";
-+			power-domains = <&msi_lite2>;
-+			status = "disabled";
-+		};
+ &hosc {
+ 	clock-frequency = <26000000>;
+ };
+@@ -94,6 +108,10 @@ &mmc0 {
+ 	status = "okay";
+ };
+ 
++&ohci1 {
++	status = "okay";
++};
 +
-+		ohci0: usb@4101400 {
-+			compatible = "allwinner,sun60i-a733-ohci";
-+			reg = <0x04101400 0x100>;
-+			clocks = <&ccu CLK_BUS_OHCI0>,
-+				 <&ccu CLK_USB_OHCI0>;
-+			resets = <&ccu RST_BUS_OHCI0>;
-+			interrupts = <GIC_SPI 158 IRQ_TYPE_LEVEL_HIGH 0>;
-+			phys = <&usbphy 0>;
-+			phy-names = "usb";
-+			power-domains = <&msi_lite2>;
-+			status = "disabled";
-+		};
+ &pio {
+ 	vcc-pb-supply = <&reg_swout2>;	/* via VCC-IO */
+ 	vcc-pc-supply = <&reg_cldo5>;
+@@ -357,3 +375,8 @@ &uart0 {
+ 	pinctrl-0 = <&uart0_pb_pins>;
+ 	status = "okay";
+ };
 +
-+		ehci1: usb@4200000 {
-+			compatible = "allwinner,sun60i-a733-ehci";
-+			reg = <0x04200000 0x100>;
-+			clocks = <&ccu CLK_BUS_OHCI1>,
-+				 <&ccu CLK_BUS_EHCI1>,
-+				 <&ccu CLK_USB_OHCI1>;
-+			resets = <&ccu RST_BUS_OHCI1>,
-+				 <&ccu RST_BUS_EHCI1>;
-+			interrupts = <GIC_SPI 159 IRQ_TYPE_LEVEL_HIGH 0>;
-+			phys = <&usbphy 1>;
-+			phy-names = "usb";
-+			power-domains = <&msi_lite2>;
-+			status = "disabled";
-+		};
-+
-+		ohci1: usb@4200400 {
-+			compatible = "allwinner,sun60i-a733-ohci";
-+			reg = <0x04200400 0x100>;
-+			clocks = <&ccu CLK_BUS_OHCI1>,
-+				 <&ccu CLK_USB_OHCI1>;
-+			resets = <&ccu RST_BUS_OHCI1>;
-+			interrupts = <GIC_SPI 160 IRQ_TYPE_LEVEL_HIGH 0>;
-+			phys = <&usbphy 1>;
-+			phy-names = "usb";
-+			power-domains = <&msi_lite2>;
-+			status = "disabled";
-+		};
-+
- 		msi_lite2: power-controller@4400000 {
- 			compatible = "allwinner,sun60i-a733-msi-lite";
- 			reg = <0x04400000 0x1000>;
++&usbphy {
++	usb1_vbus-supply = <&reg_usb1_vbus>;
++	status = "okay";
++};
 -- 
 2.53.0
 
