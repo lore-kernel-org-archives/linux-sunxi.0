@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797730019;
-	b=PNABZsjg3veYd7dojFxqM+mcz9dPWTTYcSxTJu9UB5bQKlbCUaApjnmvkiHQq7Q3Nn8c
-	 UocvZPjOZJQ9VWy3VXrNR324WbGPeQO5ScWm2LELQktBm9NxR71Xb6vulYdN1ofju/+fQ
-	 e7lpa5iCaIljpQcgpd+z1Hj9+V3g69Gi5jHY91YukV3ajrTUFOCBDsuiw/Udhf1sIaG+t
-	 QxSJ+BGZWa1ul7cdb7nP7t0vh+kC+Kao84EK+D8b8bK18029L1ICr9ikx7d3g3t8/KWiQ
-	 gRzbsqNzL4nbMuxjIc3jqWS/v+BJzL+cy6UW/jA0FJTDiBTtmsL1xpzk/VI+L1iM8hw==
+	t=1797730020;
+	b=etv/4vQRBEF8mOBJXgb/Vnoedd804u+e1dnxPHDrFicrVLgRduo6uDyx5ywh/SgpX484
+	 qQpEpNQmMxY8q+B8lpVoe8UodbCpp+OCLfgHiPnnFKVDRgvTrSO39ttmaN8gkn3ru9CU3
+	 6geDCBwlBdrF99UE0/t6TZFgdYbpkopHxkmvgFLLANoYR+WZuHYZDsrTEYz5w0ImlUlni
+	 XOvWDXXhpQ9PLK3WQ0ecTsQ27FZSS8fWX/8DpOrr/pzH1yZ2R31+Bb6v32zPa5MYM9U8/
+	 UYrJGLWJ4/6zLxaC4UuiDuzBCI9bTqUe8i8SI8aHJVyHx1N7IIl5rbSSwofpO+WYNIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797730019;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797730020;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=mL8jIi2fLCtzKqs9D0WHfRqg0rvankiwDuZ/AboC+zM=;
-	b=X90CDgBcOcvFZP3K41ANUWo634EKV2iS8+pLP9MMqjEzKrv0w1NI1M/6XUPaBqcWUfV+
-	 GEG46f/xWTR+puw+fopLYhXPNYUSY9AO/dN6bNHRAg2zIeZuOIGzFSPJkZHIszX1Xx8V7
-	 vSAlY5h+YY7i86+EgsWMbWXXCrtEp4T5fGG175U1C2ve2u0kj0xZekzaN0S8mmZqesuag
-	 rgTuwGurOiGFc0FpSzgwn0qhSVGpaoousdYnGlPQfjnjZvg/N9dSu54cDgdMYAPj5wMBD
-	 X2dRtk3XdZrj1/PKOBcvlrkP7uRGpcNypXds39R9ayaBf3RjDeUQpcJO6SLphKE+pnQ==
+	bh=vIMKVDKpIesves6Ez1nNmy7Kf9MOBAxqiMY6f4diAMc=;
+	b=3nmfVxQ7qTbmlnD5ERIyzBYZgpTNwz8wFHV4SkFGBbwOS9OlyT6/Wo8i8wRcsCVEMR1w
+	 bcujNiggp4hzrXoRr3XgGPe1mNuUkYy/eEyd1+fjPu4/mCY2se3J6ilGm05DlrzD5JhVy
+	 LE+MesfLNqEAjrbwFIHvYkcMo7AfwqgU7l5idW5h9licoCmqXpRMcAak+Qsi4IcYUG/ug
+	 NgJzMsRRwAcRbm19ywpjuSZAYzULoZPvNI4lqS30cuSBfhPhdSGPCNdqffmx+G7JcDrIj
+	 7EIQ3Pfdrw7ZBUHENKQyPUn6id7HLUYMJbKZ+efmmqq/s1vd1lywUJJqY6EORQbTuNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kXQJ29w6;
-	arc=none smtp.remote-ip=209.85.161.48
-Received: from mail-oo1-f48.google.com (mail-oo1-f48.google.com [209.85.161.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YisymX6i;
+	arc=none smtp.remote-ip=209.85.210.49
+Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D20B8606A687
-	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 01:26:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D20B8606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07974606A684
+	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 01:26:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07974606A684
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kXQJ29w6
-Received: by mail-oo1-f48.google.com with SMTP id 006d021491bc7-70059e4dab6so1675136eaf.3
-        for <linux-sunxi@lists.linux.dev>; Sat, 19 Dec 2026 17:26:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YisymX6i
+Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-8665653f0b6so238430a34.1
+        for <linux-sunxi@lists.linux.dev>; Sat, 19 Dec 2026 17:26:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797730018; x=1798334818; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797730019; x=1798334819; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mL8jIi2fLCtzKqs9D0WHfRqg0rvankiwDuZ/AboC+zM=;
-        b=kXQJ29w6ce9Ts0MAPOlBZC/1OhlB8E6LThGWIVId4W5vvhq3kk30b7Q6PEUn6IeLiG
-         RIYNEKhvEXY4e+zmMNE7n2BbWKrWAcsDWvW8FxfutJJMddXCfIDEMPHm/D3zOi0NEJhB
-         W5QwLotP+4eTOBUOgG074LeHV5fd8zBU7kcWCHAtphFRl/5SPagPyXOsoS/I/kQU5I0h
-         MKB0YyYzQA7P+KgAk00aBs8Lf7iyYuV0xzq+ZFFy94dzMi/otBi2VS8xEalNx1sE2Icm
-         AJgkPjQw0Xt/Titzva76yru5mM7jOwP0t5GB97ZJmV6iDWC3WWCzYuSfSmsuHpexFWCl
-         ZvQw==
+        bh=vIMKVDKpIesves6Ez1nNmy7Kf9MOBAxqiMY6f4diAMc=;
+        b=YisymX6iiV/143xWD5n4aUl7fzUUC/PtIzI8Odp8jUqrir0yd53o9NLVgXhh1dqY8L
+         iynHtdy1SK4rUJ1UONM93w0jvmgpA7ovJVOXjcJwhlA2wrg7PYE414IN8dbPuDQXcDmQ
+         8oYtFzbPa9VFK51XBW6sY+Rr0g3bSHuSIPbA3bZ5n9G7Omm/Pax6M73e5o+zLtfhNvC2
+         Ojm0cXAeDGQc/7y3u55BIHjEZ7HMPNJHEd4R/e3s+iKC7UGMDOOSBjxNUhmdEPgotHIc
+         NZ5nnj+5G6rqDn6t3j//uiIVFF8c7iK0UXOJoDmGXDVASIjt1qQjM1VojQefXTS/ukFE
+         FDEA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797730018; x=1798334818;
+        d=1e100.net; s=20260707; t=1797730019; x=1798334819;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mL8jIi2fLCtzKqs9D0WHfRqg0rvankiwDuZ/AboC+zM=;
-        b=rZOg1JKcg/VoU3PgsqCxyumSR9jEQ8BlBDO9+PyqJRFogf2UJaS5qLm4InAYh/HhJm
-         eWnNNzWj6FOmPtLJ/4hUC8Hys1fVa0P9utKLKL9Q7sLyeaIF8eWGgCXz7miGfd0bQK4i
-         CJs7KODItbujWCgtfTpUWhkPJrtSUNGHI/54DO1pJJUYp2S9IkNfAjgVHKMzlSu9xoge
-         6iJQTF4h+tq8DoSDHOkHMsvt/TISmDisV9uS/3QSi8t3TP6kBRIP0AxrOfFlz841/dDI
-         3BWu03jKZYIt9kYQMXRPWDirZMzu4WIGMXf9BXOd3Ye1EN9Z11bDYv+YUVmMA8CF0EGk
-         55xg==
-X-Forwarded-Encrypted: i=1; AL+hErELEcoWCY1kUUVp7+s13PhDsr/DLvGSrjKeikabEMHRM8cNKNTBfQTcXhBPSXZjDZO0vWvqDYf/BRH8tg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHyLi2HNrhI24jas+pfhoTgkVUSHykM8y76vkb+Iz7OYhpCdLXS
-	mvQiySYs1UUPOUW+i6gfVy92fRapGxpGSAWTQTjIplcd7D2o+F6zi9FF
-X-Gm-Gg: AZFdTZevvA5WtA9pF+wlbnuy+25asw4oKTnOoYY7t4/OG5Ujk3PLlAQXI0L0iKALxPh
-	Cf80PoG1TxN2e/7pzwmDIW5ksuEM36T91Apwto7gHwO92svVlI33hNmryUvutPXnXWp/24/jTNv
-	IEOSiZuapnmh96GgNDeHso2MHGY9T9VGmcIkv9kVI2s4B9biXcKT+eIfDR2s8ezw8aRa6M1BFr9
-	CCUosc7WPYZCocs/TLYgx18gaoBXbooAc2hVZ/K3p84rhNJJJq5rEJ5gzWxKYvcWuBgIJrw5Z3K
-	EKSx0qNGLdHbhoF1ipKWHNORSZx+0BNOspuGWcranN0TRzAB0JrnRlLgt/i8o9nIEcxGZ6Q9aXb
-	bJUqeal9XZmZIx7EGBXJrkbubhL+F187xNeYaZPT56cUpxuMUr2nM9jIGOJs5u/LehFW8t7Chn7
-	rq3MajcKIe+oJPHtLioC686cQAn5XYh1gvkmsfvb3p50iAxOxHdfgC62XHu6XyTGN4yC7zryKQ4
-	WjbJzfD3dqJk2qV2ooErjQGUtKSzAGbY+oCKYRCbyu1DPA8V0kpDBL6ma41+RSqXneVQUQOq+HW
-	AidPokctuz7EbwNHXviqS5TpBdu+DKcACgR7iHQVHQE5IFGynjXSI1ZW0gHhmqY0z0JBr8AeH6V
-	lO1NS0IU+5foXxzUGx0YgKi7mC59gAItTatn0Xdli3z0FutkwEdGCZSbnSDUPBNbxl35OmSxtV0
-	j1bq9aj2jwFSYoRCpRDPmWGGamROlt9/+YdaE1HciDy3G3hoCX/uCOMHrchl85NBAKahg3UBHTM
-	8d0
-X-Received: by 2002:a05:6820:1898:b0:729:2561:d6e8 with SMTP id 006d021491bc7-72ecb2e8ae9mr1853300eaf.88.1797730017737;
-        Sat, 19 Dec 2026 17:26:57 -0800 (PST)
+        bh=vIMKVDKpIesves6Ez1nNmy7Kf9MOBAxqiMY6f4diAMc=;
+        b=z94+ez0sbZc7NQ1T74x4MkIfpc0sDlwWANxZdzDISS2IFA75ks1MBwgG6SUKv4HW3p
+         45HsCntwBRCoVzRy1mupcAOHu+X+AjWaNzDm0AwKaZksJB7He7RXgKHDRayQ1i8Pu+LB
+         FBdKNp5ZTrL2FQP9DCp59Mon6D0RxiYdhGi8Y15bWeLa2L6TNtuOhCpAzWbbuL412hm5
+         +qjsDYXiocl+j82mlbFSjhHzs8xDXQWYMUgWA8aD9e0CDYAIhRzjPhe7cY1iThAoT+lw
+         rYUmL5Fl+Ychk9A0v8GKqvlsiUjuO7kslc+NcsdCGBlx3oAsPFKE0C5mCIdaaMEb0TcJ
+         f9ng==
+X-Forwarded-Encrypted: i=1; AL+hErE47Oq++2JzVz+FGqFoyiY7QXtbL0x9qbHY8s2LgYR0nsy4dGtU2H0AMPpUcANFuw+zEc3Y3rVKjMeLfA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFpycbQ7j0gNkpg0FvVyxMvQUPc1i0JQIJzMYNNsDSVSAhv2A2f
+	ZyLsjQXxFyVr/1yGVBFOXOCasOwT2dtxP8pV+qIlH7MVK2JmiP/1HOU/
+X-Gm-Gg: AZFdTZdnB+CIfnt2++1No+p/gG1377y8lxzSKC5bxwlarE3lcEvIRcOtdXNFJ3A1SLZ
+	WHfShMruYsWFrJ5LCF9FADNmsp1Ge2QdYLVBiZfb/jEdiSrThQFt3ubZjj75pskTwBAVaTy2lwl
+	33uDFwzyKTEOSrXJTRqXFR+iZkhCimlWcccQ018gFZsLNZ1jpadlYsz/b3bTflzJFbA0ewZ8nuc
+	nItF6PQFbWPAYjXQ4xmtRS3TSRltl4GdyUbRWJp83vXYNUSkG2nt0qGGu2POZN3/iVpT8412PYx
+	mFj1kM7/n6iKjPKvm2Eu4PiCa07rPG7QAuu9RMnDW4ZFj392WHYSyQusjkGT7by2qoYMljmSPkv
+	urNjYOaKCJIJSSn3UIsr4N+0TDcy0aRmh80rc0BDhsZ0b8P5VkqfUDrVZkyrVRcujpraNJSm1+w
+	V5k/FU219Kn5R/TR+tkrefggLzBIdhOMfZcVWvFu5gKREmlL1RivPNkqg6FXWalzLB5TT2TAhtG
+	5ARObDzvy1LQbdFtVUPiiJCFFdX358b3ccIO3LwCAWhN+UBe0jza59/NAYXj3XFKns+P0XCz1RP
+	TV/hKADZKFE9XZTspw84xcfddLPf2hil0KKyDMP3aC2pxbUPZcL1Cp1ZsaIaGGrkh75z0cKwXPy
+	P8PmpKmFHGs48Tb77bBByExVYnyOJPskuWOwz2pbZ9/iE0IY/AB14Tfg12NBSDNUu4t0/4Bgzdf
+	Cyh4n8t1u4T4QAUWyEMsW6mje9hxTLBysmqLR867iXa9YCB2K08W/Eea7EfQfX9RbukDc7p2qIe
+	wHO
+X-Received: by 2002:a4a:e913:0:b0:727:f320:2101 with SMTP id 006d021491bc7-72ec9ab28bdmr2167600eaf.29.1797730018980;
+        Sat, 19 Dec 2026 17:26:58 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6735cd86sm2632007eaf.3.2026.12.19.17.26.56
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6735cd86sm2632007eaf.3.2026.12.19.17.26.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 17:26:57 -0800 (PST)
+        Sat, 19 Dec 2026 17:26:58 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sat, 19 Dec 2026 18:26:12 -0700
-Subject: [PATCH v6 03/16] dmaengine: sun6i: handle the last partial
- interrupt bank
+Date: Sat, 19 Dec 2026 18:26:13 -0700
+Subject: [PATCH v6 04/16] dmaengine: sun6i: take the device lock before the
+ virtual channel lock
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -97,7 +97,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-submit-sun6i-dma-lifetime-next-v1-v6-3-46216713522a@gmail.com>
+Message-Id: <20261219-submit-sun6i-dma-lifetime-next-v1-v6-4-46216713522a@gmail.com>
 References: <20261219-submit-sun6i-dma-lifetime-next-v1-v6-0-46216713522a@gmail.com>
 In-Reply-To: <20261219-submit-sun6i-dma-lifetime-next-v1-v6-0-46216713522a@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
@@ -110,85 +110,89 @@ Cc: Hongling Zeng <zenghongling@kylinos.cn>,
  Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>, 
  dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- Sashiko <sashiko-bot@kernel.org>, Frank Li <Frank.Li@nxp.com>
+ James Hilliard <james.hilliard1@gmail.com>, Frank Li <Frank.Li@nxp.com>
 X-Mailer: b4 0.17-dev
 
-The number of physical channels need not be a multiple of the number
-covered by an interrupt-status register. H3 has twelve channels and
-eight channels per bank. Rounding down the number of banks leaves its
-channels 8 through 11 without completion handling.
+The pending queue is protected by sdev->lock, while virt-dma uses vc.lock
+for descriptor lists and cookies. issue_pending() and resume() currently
+take the device lock inside the virtual-channel lock when queueing work.
 
-Share the register dump's rounded-up bank count with the interrupt
-handler. Stop processing the last bank at num_pchans so unused status
-bits cannot index past the physical channel array. Use the configured
-bank size for both limits and the physical channel index.
+Take sdev->lock first in both paths, and inspect the physical-channel
+assignment after acquiring the locks. This establishes the nesting order
+needed to keep allocation and descriptor startup in one critical section.
+virt-dma preparation, submission and callback processing continue to use
+vc.lock independently.
 
-Fixes: f008db8c00c1 ("dmaengine: sun6i: Add support for Allwinner H3 (sun8i) variant")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/r/20260706065650.34B131F00A3A@smtp.kernel.org
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/dma/sun6i-dma.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ drivers/dma/sun6i-dma.c | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/dma/sun6i-dma.c b/drivers/dma/sun6i-dma.c
-index 6fc3a587d622..14daf3662aab 100644
+index 14daf3662aab..b7f2fc6c7060 100644
 --- a/drivers/dma/sun6i-dma.c
 +++ b/drivers/dma/sun6i-dma.c
-@@ -247,6 +247,11 @@ to_sun6i_desc(struct dma_async_tx_descriptor *tx)
- 	return container_of(tx, struct sun6i_desc, vd.tx);
+@@ -961,23 +961,24 @@ static int sun6i_dma_resume(struct dma_chan *chan)
+ {
+ 	struct sun6i_dma_dev *sdev = to_sun6i_dma_dev(chan->device);
+ 	struct sun6i_vchan *vchan = to_sun6i_vchan(chan);
+-	struct sun6i_pchan *pchan = vchan->phy;
++	struct sun6i_pchan *pchan;
+ 	unsigned long flags;
+ 
+ 	dev_dbg(dmaengine_chan_dev(chan), "vchan %p: resume\n", &vchan->vc);
+ 
+-	spin_lock_irqsave(&vchan->vc.lock, flags);
++	spin_lock_irqsave(&sdev->lock, flags);
++	spin_lock(&vchan->vc.lock);
++	pchan = vchan->phy;
+ 
+ 	if (pchan) {
+ 		writel(DMA_CHAN_PAUSE_RESUME,
+ 		       pchan->base + DMA_CHAN_PAUSE);
+ 	} else if (!list_empty(&vchan->vc.desc_issued)) {
+-		spin_lock(&sdev->lock);
+ 		list_add_tail(&vchan->node, &sdev->pending);
+-		spin_unlock(&sdev->lock);
+ 	}
+ 
+-	spin_unlock_irqrestore(&vchan->vc.lock, flags);
++	spin_unlock(&vchan->vc.lock);
++	spin_unlock_irqrestore(&sdev->lock, flags);
+ 
+ 	return 0;
+ }
+@@ -1065,25 +1066,23 @@ static void sun6i_dma_issue_pending(struct dma_chan *chan)
+ 	struct sun6i_vchan *vchan = to_sun6i_vchan(chan);
+ 	unsigned long flags;
+ 
+-	spin_lock_irqsave(&vchan->vc.lock, flags);
++	spin_lock_irqsave(&sdev->lock, flags);
++	spin_lock(&vchan->vc.lock);
+ 
+ 	if (vchan_issue_pending(&vchan->vc)) {
+-		spin_lock(&sdev->lock);
+-
+ 		if (!vchan->phy && list_empty(&vchan->node)) {
+ 			list_add_tail(&vchan->node, &sdev->pending);
+ 			tasklet_schedule(&sdev->task);
+ 			dev_dbg(dmaengine_chan_dev(chan), "vchan %p: issued\n",
+ 				&vchan->vc);
+ 		}
+-
+-		spin_unlock(&sdev->lock);
+ 	} else {
+ 		dev_dbg(dmaengine_chan_dev(chan), "vchan %p: nothing to issue\n",
+ 			&vchan->vc);
+ 	}
+ 
+-	spin_unlock_irqrestore(&vchan->vc.lock, flags);
++	spin_unlock(&vchan->vc.lock);
++	spin_unlock_irqrestore(&sdev->lock, flags);
  }
  
-+static u32 sun6i_dma_irq_banks(const struct sun6i_dma_dev *sdev)
-+{
-+	return DIV_ROUND_UP(sdev->num_pchans, sdev->cfg->num_channels_per_reg);
-+}
-+
- static u32 sun6i_read_irq_en(struct sun6i_dma_dev *sdev, u32 irq_reg)
- {
- 	return readl(sdev->base + irq_reg * sdev->cfg->irq_stride + sdev->cfg->irq_en_offset);
-@@ -269,9 +274,10 @@ static void sun6i_write_irq_stat(struct sun6i_dma_dev *sdev, u32 irq_reg, u32 st
- 
- static inline void sun6i_dma_dump_com_regs(struct sun6i_dma_dev *sdev)
- {
-+	u32 banks = sun6i_dma_irq_banks(sdev);
- 	int i;
- 
--	for (i = 0; i < DIV_ROUND_UP(sdev->num_pchans, sdev->cfg->num_channels_per_reg); i++) {
-+	for (i = 0; i < banks; i++) {
- 		dev_dbg(sdev->slave.dev, "Common register:\n"
- 			"chan num %d\n"
- 			"\tmask(%04x): 0x%08x\n"
-@@ -589,12 +595,14 @@ static void sun6i_dma_tasklet(struct tasklet_struct *t)
- static irqreturn_t sun6i_dma_interrupt(int irq, void *dev_id)
- {
- 	struct sun6i_dma_dev *sdev = dev_id;
-+	u32 channels_per_reg = sdev->cfg->num_channels_per_reg;
-+	u32 banks = sun6i_dma_irq_banks(sdev);
- 	struct sun6i_vchan *vchan;
- 	struct sun6i_pchan *pchan;
- 	int i, j, ret = IRQ_NONE;
- 	u32 status;
- 
--	for (i = 0; i < sdev->num_pchans / sdev->cfg->num_channels_per_reg; i++) {
-+	for (i = 0; i < banks; i++) {
- 		status = sun6i_read_irq_stat(sdev, i);
- 		if (!status)
- 			continue;
-@@ -604,8 +612,9 @@ static irqreturn_t sun6i_dma_interrupt(int irq, void *dev_id)
- 
- 		sun6i_write_irq_stat(sdev, i, status);
- 
--		for (j = 0; (j < sdev->cfg->num_channels_per_reg) && status; j++) {
--			pchan = sdev->pchans + i * sdev->cfg->num_channels_per_reg + j;
-+		for (j = 0; status && j < channels_per_reg &&
-+		     i * channels_per_reg + j < sdev->num_pchans; j++) {
-+			pchan = sdev->pchans + i * channels_per_reg + j;
- 			vchan = pchan->vchan;
- 			if (vchan && (status & vchan->irq_type)) {
- 				if (vchan->cyclic) {
+ static void sun6i_dma_free_chan_resources(struct dma_chan *chan)
 
 -- 
 2.53.0
