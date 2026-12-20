@@ -1,55 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774240;
-	b=SekP0kTQYLZRID3+W2REjnQu0SMnFZaRl2INm0yCxSCo3r0uzp3pFi7+kRJPyAtn4oEy
-	 YuEE64HIDuMKj6B3wuP1rHIZ79LkQkCt0Nv4jFG5egNEEPbSco0jTrdN0LaYdNkGg0rcE
-	 nTQy7BUZu3+JYLReALWT2kO6ilMPXevtVb8xHld5afL9kKmNOCV1W2g57HG06e50Edvvu
-	 au33KjTc0Qp21/oog9V5cdyrzKOlQ8BZQqXsLORC1vtJzF9utfHQne9ZXhcX8LnaKwEHb
-	 B+NG0v5NqQ9QsSDBlqnWlbjLwxIpkbShJL5KCEARlAlX6LUaxND/PtThkMNsswoiPWw==
+	t=1797777220;
+	b=ssJYRV5FPL1Uw93hwfGBhdDnKWLrDC2k7CRMVT0WZmn3LAr0Qhbj/a+xnXTAfjM4uX58
+	 z2tno6AAZKxsIlt657k7o8y/yuBtqd6EWbq5UPDt2umd932uD7M0+PrNiCR92riaNebtN
+	 +MRIGLmG0K1K/hr9RBvvliZaprLz+0mn81jAMiKEs6og8niSGUJk2glko2n2HUmPE182U
+	 QuptXJqfw9kuWl6lUdQJ6BK/tg1r+ZSqZacXVZdZgMclwLwTfUahH6HK1QzS0MrSYE7Bz
+	 2jp5luJGRvpVkzvtrMEzHYYXohtuTxNhMsRKsUi33iSpnM+dQWa8Pht2QLkpWa3kOdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774240;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=9cH+hvydHKXKfJI2SDZUNaEFq5RvQyBGQO+ulJwQ+9g=;
-	b=tyW9ANPGk88BonB58sXNqEuKaVH4OyS9M7PylAu/NyIrQjhwFl3yYtu7GLHEwzjPsGrq
-	 3Jk3nTbNzDbI7X6TcES4WTmQypKEAwHtb93mOc4HvXPjAfcYGCAD9HrdnHqzTeGNTIlzC
-	 DTPy9SDUCsLNZOYxh60O4vdqysKd30ReDLUzY208UUmEFTYaAs/pvYs+zjPGH94EbdPcN
-	 pnlM9JRf+qR3vHza+SaEB3yBG0BYypeFIr1w8+NXUBz+kEyWWWjPKPSooKTraNAAO1Y2f
-	 SvDV32IqDFUPsnkyaGFXC+aMFR0UnhHTIEnTi5hY5NaCDveLHrSec12OqANKxPIPLVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797777220;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=0/jMFkQZ0Q7scGzoB+0VyvsvFV0bx3/XdodJl8B0b3U=;
+	b=CO9yrZnBZV1oHJPG6EOnrj0+ryMMqsNWlfnr85vQ2Rs8I0oe5qMzyK1cvemQ8OtEOVd4
+	 wT2CNVsTLpEj9IO+UaBx8NHnz7RuVD1KPz2k0s0AXWDBpB3xBLAKtKxhmeOdlVyvhQZjs
+	 KPtYImZu34W9N3T2kpfbnmJO+AYaxiqVsaF9BnXm2KTpL6c/jmCOZV4BA6gbdryVpK4gK
+	 2yMAxk+UQN392Y/pb72PnQhqW+8wfNH6NnEm1walhEoTT3T5oCS4KJZWNS5+y2KkhWM5a
+	 R+ptLU84fM7Y/ZFAGJNmQr/z7NPDDZxK7hLBRF6ssYy9H0sF2TOFbpNd/TtH0xml1Lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPw9msPp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=AC4BSAwf;
+	arc=none smtp.remote-ip=209.85.221.45
+Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E065606A680
-	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 13:44:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC292606A31A
+	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 14:33:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC292606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aPw9msPp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAAAB1F000D9
-	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 13:43:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797774239;
-	bh=9cH+hvydHKXKfJI2SDZUNaEFq5RvQyBGQO+ulJwQ+9g=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=aPw9msPpFH2cWinWP+euKlWbrVLIro9tf87NkShAMFPtdoYXxwPt5inN7TTH5JTr4
-	 XB2e4wm7jtcGmXnyX9GpV91yx8Nl53WXPysYo1iGTMKC9XEXjKRwCMruR41w9J5Wqe
-	 KdUwJotKBKxM6sYhCV9etvTnz5g91anO/pQlglrJa287y7LrVXNdG6lnz6Cuvm1Z3G
-	 Y7U/naFRwL9VD9yhp/B/RgZBLELZR3ezc/XkOkTBrUQZ9XeKIkf1Y2fh1uJjKiF+v2
-	 mRSfLMXjy6TBwC+q+HtLgZQuJ+y5ne+qa3Q7VSY0WQgfXmKNLcc6/gXvz858hzrlCx
-	 7La1un1jfbkMA==
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3b01cbdd3c5so28606331fa.2
-        for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 05:43:59 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEFNKaqO1oq1GZMiA3y5XaIuOwrTt+lpmYYhRn7mPBsoZ1iFRQGxD4j3K47Ti4n9rYBBob+1MAFaKYv5A==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHhPRCgoGiSyDm8btUiYPCPHNBIeYCiEOFp1vImLmAyrKRQeTcj
-	1jf81S5rFsyigDpsRlqif8la2zZbtQZvwm+DJgHhClkVjKet65mHv/5Aw73I5VaGyBkUWT9/kwc
-	6/ygKR46SCkP/I5/XYaC6EYn4H/MXcnc=
-X-Received: by 2002:a2e:be23:0:b0:3bd:b2ea:c545 with SMTP id
- 38308e7fff4ca-3be6f6d184emr10548241fa.1.1797774238278; Sun, 20 Dec 2026
- 05:43:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=AC4BSAwf
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4efa6ffc0efso184310f8f.0
+        for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 06:33:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797777217; x=1798382017; darn=lists.linux.dev;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0/jMFkQZ0Q7scGzoB+0VyvsvFV0bx3/XdodJl8B0b3U=;
+        b=AC4BSAwfEdVASZu2rMu2V08g5e8SlgnNzXR2ITcIRKM25njqT2GRltWSRNZfjnAVkx
+         34cOaZVMUEYtrlPHdG8foUIIendXJuFZYAeyptmEL+Dacgc6nypsUcSRkhkdwPsHK/xD
+         Jzo38CL0dta++yFzUb9NgNpJ9fVast/8FXg9ipGbUdB0L6W9o2nrJAs3C0VBE5vF7zSp
+         5ITEhe9aPGInFg7bNSlgN8ToU23xJaA0wM0hvSZANelbo4jruUrq04/Hr+qv5TFdPgEa
+         BI08j4y+aPtKhvUPGLJ6OVPdL0guHW5ZhNDUnlv/phu4akyYOD38PKKSozL9XC1RyExO
+         68AQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797777217; x=1798382017;
+        h=content-type:mime-version:message-id:date:references:in-reply-to
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0/jMFkQZ0Q7scGzoB+0VyvsvFV0bx3/XdodJl8B0b3U=;
+        b=0hh+mBCkpblbCZHBREOQKYxl/gdanH6iv3Eb43yRX2gXIdfr/IIe5fHmwLtLD/8Wz5
+         ZXl36Qft0EF5gJrjMaRx9gxtY4pcJ/mdHJk5/rf654kltsLvoyDcNtebc90p2BfExpBT
+         Mdpx4OxbG1VqknaMSAux7Jb00F4T4LucL6x0pfujUv9cw4f/8ou4iGQ5BIByw0FlmF4m
+         NrzT3KbCr8qP3Fyhxh/1lspuAzm5MA/4OzK4BWYkNocogmjZ/AY/ZVWyIK/nlpPKXE08
+         vBoTMUSuIiBq+T1BmURzF2jeZGeD5kSo6FRlqQ6gPG+A/1aNbglLEYKkLtYL3wt6tTK9
+         NnZQ==
+X-Forwarded-Encrypted: i=1; AL+hErH+ZddfTsoIGRkclbJMi+SZmHN1+QlepOqBqomDGPHwdWRui8wsa4O1di+Q3vl6SVZdI7PXTYJWphwTMg==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGXEfobmd6p+4WrsJ5rLMXaNfJC4gm0R85JdcJE+Z8XOhD0LFsD
+	bADqxFju12CmKxOZIk16BJPGq4Mp6opdF5lhT0dqAhUpQ+sqoV/VqkgxkOHZK+AqZVg=
+X-Gm-Gg: AZFdTZfZUtVGNUm8zLh9Z1R5RgxYNkdtMQzAIQagrnkra4otfhTO4aIENVcfja03oUH
+	gGwsvuyFcoECp12kTqTEHfC8MbeS54/xM8v3jfo5XodyWeB4gRimWKSUv0Rune6AoTRoxaaRWBd
+	nPg2rCN4LKaLMOPhBsG/moAX3P+JuLFFW5ZBqYhNWzmIO86ArGHrzrHboioDt/4CwI/wgma7CBu
+	wALMhqjDPqn6/WVRZT64Is2ojPTEHCaxc95uihJzFBxKYAKW8lgIiG5GgKcwQAC00IfB2SOi+iR
+	9pxQOLdGiLeemF2DSGpGGJB84/rpz2I+Wjs5wmEThGZW3m6jpd45cTFKsVTW54f7Npza6B3WlDw
+	D9oioSwkjFeBVEmgVaZAyo3nJg8N4M2fQ+KFHaLVo6G3J3OlhTwZmNcqWVcE9xw2fd90QspGfKM
+	pQffehXu95Q1FXe6fpj8O7tD2y6KuIF5cm6GB9Cj4RBZ1n3mPxis0TYjs+qOIdmXdIIp8qXS96w
+	taL2BsRAGiyL18U29ugH/d7CYSi/+wsRpdo+5SFHmusL+VEO/IDZg4+VKKb7NauQHNsuLtjEkOS
+	SO2sYqmKzd+d6oRtEFEcbBlSD684qmNXArHdpQum9H5T+gGRISelKc6qeMmE/HLHz7HniQ==
+X-Received: by 2002:a05:6000:4a0a:b0:4b5:7aed:6812 with SMTP id ffacd0b85a97d-4eee122b3c0mr7793628f8f.4.1797777217034;
+        Sun, 20 Dec 2026 06:33:37 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef405b942dsm9683023f8f.20.2026.12.20.06.33.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 06:33:36 -0800 (PST)
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: wens@kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/3] arm64: dts: allwinner: sun60i-a733: add spi support
+In-Reply-To: <CAGb2v65p8kr5J9cR5chfedtdgxDJ_yOc9oymJsgWmBt3DQCYOA@mail.gmail.com>
+References: <20261217-a733-dma-spi-v1-0-6c4db198b44e@baylibre.com>
+ <20261217-a733-dma-spi-v1-2-6c4db198b44e@baylibre.com>
+ <CAGb2v65p8kr5J9cR5chfedtdgxDJ_yOc9oymJsgWmBt3DQCYOA@mail.gmail.com>
+Date: Sun, 20 Dec 2026 15:33:35 +0100
+Message-ID: <1jtsk82f9c.fsf@starbuckisacylon.baylibre.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,84 +101,143 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214221138.17409-1-paulojjj@gmail.com>
-In-Reply-To: <20261214221138.17409-1-paulojjj@gmail.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Sun, 20 Dec 2026 21:43:45 +0800
-X-Gmail-Original-Message-ID: <CAGb2v67-d+2k11nQyZtAuozQfg_pzPOX+w5nvCRQxLFkn0hb8g@mail.gmail.com>
-X-Gm-Features: Aa3M54ojLEe_cstC3vuZJWDTzNOD-dhkqJbMX2NtLJAEkQdUXRO_lu7o9TFZQO8
-Message-ID: <CAGb2v67-d+2k11nQyZtAuozQfg_pzPOX+w5nvCRQxLFkn0hb8g@mail.gmail.com>
-Subject: Re: [PATCH] arm64: dts: allwinner: sun60i-a733: Add watchdog node
-To: =?UTF-8?Q?Paulo_Jos=C3=A9_Rolim_Braga_Filho?= <paulojjj@gmail.com>
-Cc: Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Andre Przywara <andre.przywara@arm.com>, Enzo Adriano <enzo.adriano.code@gmail.com>, 
-	"Alastair D'Silva" <alastair@d-silva.org>, 
-	Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 
-On Tue, Dec 15, 2026 at 6:11=E2=80=AFAM Paulo Jos=C3=A9 Rolim Braga Filho
-<paulojjj@gmail.com> wrote:
->
-> Add the watchdog at 0x02050000. The address and interrupt (SPI 106) come
-> from the vendor BSP device tree. The vendor driver programs this block
-> with the same register layout as the A523 watchdog (control 0x0c, config
-> 0x10, mode 0x14, key 0x16aa), so the A523 compatible is the fallback.
->
-> Tested on a Radxa Cubie A7A: systemd's runtime watchdog drives it, the
-> board keeps running while the watchdog is pinged with a 10 s timeout,
-> and it resets 9-10 s after the pings stop.
->
-> Signed-off-by: Paulo Jos=C3=A9 Rolim Braga Filho <paulojjj@gmail.com>
-> Assisted-by: Claude:claude-opus-5-5 [Claude Code]
-> ---
-> The compatible was added to the binding by Nguyen Minh Tien's patch,
-> applied by Guenter Roeck for the watchdog tree:
-> https://lore.kernel.org/r/20261129162118.4157045-1-tien.nguyenminh@embedd=
-edlinux.blog
-> Without it, dtbs_check reports the compatible as undocumented; with it
-> applied locally, dtbs_check shows no warning for this node.
->
-> The same node (address, interrupt, clocks) is in the A733 dtsi of
-> Alastair's U-Boot series, so Cc'ing him in case he planned to post it.
->
-> Tested on v7.4-rc6 + sunxi/for-next (c9700803), with the A733 series
-> this board needs. Patch based on sunxi/dt-for-7.5.
+On Sun 20 Dec 2026 at 18:15, Chen-Yu Tsai <wens@kernel.org> wrote:
 
-Applied locally on sunxi/dt-for-7.6. This branch will be rebased after
-v7.5-rc1 is out.
+>
+> This property comes after the common ones, so after drive-strength.
+>
+>> +                               drive-strength = <20>;
+>
+> Maybe the drive strength should be left to the board to set? Let me know
+> what you think.
 
->  arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi | 9 +++++++++
->  1 file changed, 9 insertions(+)
+I'm not sure either. The drive strengh (and tolerable overshoot that
+goes with it) depend on the function and the actual HW. I think it
+makes sense to have a sane default. If another board needs somthing
+different, it can be overriden.
+
+I admit I've just picked the vendor value and checked that it worked.
+
 >
-> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi b/arch/arm64/=
-boot/dts/allwinner/sun60i-a733.dtsi
-> index e22223797..1bb30bd6d 100644
-> --- a/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733.dtsi
-> @@ -214,6 +214,15 @@ ccu: clock-controller@2002000 {
->                         #reset-cells =3D <1>;
->                 };
+>> +                       };
+>> +
+>> +                       /omit-if-no-ref/
+>> +                       spi0_cs0_pins: spi0-cs0-pins {
+>> +                               pins = "PC3";
+>> +                               function = "spi0";
+>> +                               allwinner,pinmux = <5>;
+>> +                               drive-strength = <20>;
+>> +                       };
+>> +
+>>                         uart0_pb_pins: uart0-pb-pins {
+>>                                 pins = "PB9", "PB10";
+>>                                 function = "uart0";
+>> @@ -507,6 +523,67 @@ i2c12: i2c@251c000 {
+>>                         status = "disabled";
+>>                 };
+>>
+>> +               spi0: spi@2540000 {
+>> +                       compatible = "allwinner,sun60i-a733-spi",
+>> +                                    "allwinner,sun55i-a523-spi";
+>> +                       reg = <0x02540000 0x1000>;
+>> +                       interrupts = <GIC_SPI 24 IRQ_TYPE_LEVEL_HIGH 0>;
+>> +                       clocks = <&ccu CLK_BUS_SPI0>, <&ccu CLK_SPI0>;
+>> +                       clock-names = "ahb", "mod";
+>> +                       dmas = <&dma 23>, <&dma 23>;
+>> +                       dma-names = "rx", "tx";
+>> +                       resets = <&ccu RST_BUS_SPI0>;
+>> +                       status = "disabled";
 >
-> +               wdt: watchdog@2050000 {
-> +                       compatible =3D "allwinner,sun60i-a733-wdt",
-> +                                    "allwinner,sun55i-a523-wdt";
-> +                       reg =3D <0x02050000 0x20>;
-> +                       interrupts =3D <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH 0=
->;
-> +                       clocks =3D <&hosc>, <&rtc CLK_OSC32K>;
-> +                       clock-names =3D "hosc", "losc";
-> +               };
-> +
->                 uart0: serial@2500000 {
->                         compatible =3D "allwinner,sun60i-a733-uart",
->                                      "snps,dw-apb-uart";
+> "status" is always the last property within the same node. (I know it's a
+> bit weird since technically the two *-cells properties apply to child nodes.)
 >
-> base-commit: 2f8e02bf2c902f1cd995dbd770c6c13ee8e65349
-> --
-> 2.54.1
 >
+> The ordering issues are fixed when applying.
+>
+
+Thanks a lot for this. I'll pay attention to this next time.
+
+>
+>> +                       #address-cells = <1>;
+>> +                       #size-cells = <0>;
+>> +               };
+>> +
+>> +               spi1: spi@2541000 {
+>> +                       compatible = "allwinner,sun60i-a733-spi-dbi",
+>> +                                    "allwinner,sun55i-a523-spi-dbi",
+>> +                                    "allwinner,sun55i-a523-spi";
+>> +                       reg = <0x02541000 0x1000>;
+>> +                       interrupts = <GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH 0>;
+>> +                       clocks = <&ccu CLK_BUS_SPI1>, <&ccu CLK_SPI1>;
+>> +                       clock-names = "ahb", "mod";
+>> +                       dmas = <&dma 24>, <&dma 24>;
+>> +                       dma-names = "rx", "tx";
+>> +                       resets = <&ccu RST_BUS_SPI1>;
+>> +                       status = "disabled";
+>> +                       #address-cells = <1>;
+>> +                       #size-cells = <0>;
+>> +               };
+>> +
+>> +               spi2: spi@2542000 {
+>> +                       compatible = "allwinner,sun60i-a733-spi",
+>> +                                    "allwinner,sun55i-a523-spi";
+>> +                       reg = <0x02542000 0x1000>;
+>> +                       interrupts = <GIC_SPI 26 IRQ_TYPE_LEVEL_HIGH 0>;
+>> +                       clocks = <&ccu CLK_BUS_SPI2>, <&ccu CLK_SPI2>;
+>> +                       clock-names = "ahb", "mod";
+>> +                       dmas = <&dma 25>, <&dma 25>;
+>> +                       dma-names = "rx", "tx";
+>> +                       resets = <&ccu RST_BUS_SPI2>;
+>> +                       status = "disabled";
+>> +                       #address-cells = <1>;
+>> +                       #size-cells = <0>;
+>> +               };
+>> +
+>> +               spi3: spi@2543000 {
+>> +                       compatible = "allwinner,sun60i-a733-spi",
+>> +                                    "allwinner,sun55i-a523-spi";
+>> +                       reg = <0x02543000 0x1000>;
+>> +                       interrupts = <GIC_SPI 27 IRQ_TYPE_LEVEL_HIGH 0>;
+>> +                       clocks = <&ccu CLK_BUS_SPI3>, <&ccu CLK_SPI3>;
+>> +                       clock-names = "ahb", "mod";
+>> +                       dmas = <&dma 26>, <&dma 26>;
+>> +                       dma-names = "rx", "tx";
+>> +                       resets = <&ccu RST_BUS_SPI3>;
+>> +                       status = "disabled";
+>> +                       #address-cells = <1>;
+>> +                       #size-cells = <0>;
+>> +               };
+>> +
+>>                 gic: interrupt-controller@3400000 {
+>>                         compatible = "arm,gic-v3";
+>>                         reg = <0x03400000 0x10000>, <0x03460000 0x100000>;
+>> @@ -736,5 +813,20 @@ rtc: rtc@7090000 {
+>>                         clock-names = "bus", "hosc", "ahb";
+>>                         #clock-cells = <1>;
+>>                 };
+>> +
+>> +               r_spi: spi@7092000 {
+>> +                       compatible = "allwinner,sun60i-a733-spi",
+>> +                                    "allwinner,sun55i-a523-spi";
+>> +                       reg = <0x07092000 0x1000>;
+>> +                       interrupts = <GIC_SPI 210 IRQ_TYPE_LEVEL_HIGH 0>;
+>> +                       clocks = <&r_ccu CLK_BUS_R_SPI>, <&r_ccu CLK_R_SPI>;
+>> +                       clock-names = "ahb", "mod";
+>> +                       dmas = <&dma 53>, <&dma 53>;
+>> +                       dma-names = "rx", "tx";
+>> +                       resets = <&r_ccu RST_BUS_R_SPI>;
+>> +                       status = "disabled";
+>> +                       #address-cells = <1>;
+>> +                       #size-cells = <0>;
+>> +               };
+>>         };
+>>  };
+>>
+>> --
+>> 2.53.0
+>>
+
+-- 
+Jerome
