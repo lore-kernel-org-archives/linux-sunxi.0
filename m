@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797756270;
-	b=ohF6hBKfyy+10OK5+9djUUIAQtfAhx2HtFeDkXzmN6J38yfo/GlZVfzZguVrj4hl44KH
-	 NaJLUwSlxwu0BXoxhh3z6r378CCBSu4UcT+b+921C6JV/FoddUwrMZYGwjwMxInrpbe/R
-	 EjuHk/A+DIQYCp/ga+SYiSvvFbpTAuFoXptFASibJ+WbFh84dPd7VJHkmLOHFS4dVAWJc
-	 80uWmBS5FW6xr6w4WOAxzjQg8waPFXNYfDs7gSJzG1IyG7AeHsuk1E3Cryk7m6N9anazS
-	 r57Hne7Zj3AA3Fa7GXx5BWBdSjqh+pQUWC5ui5XF+VDqpxQkbt+BI7t9sRdXg242oNw==
+	t=1797756272;
+	b=GeyrQQMhIikKItmEPSGOvtm2WtHFpM33AXdO3QfFBaxqlSYFgpYCnNdK09OkgycDkDAR
+	 JB+Wtyn6CxUCFyoXKbHkSpBC5Cflk/F4elV6RM3PP8nYQJwmfB/uouq7bmxk6nz3YQ8qh
+	 X+NeBx+ByMps/lzaTVMlGBw3P1z9KyNRbWMYH7+vuPb4bZP0UBarAgGxY2Cm5d9yR0g5A
+	 DRXPnaJxzgalckW+guNKF8Z/Z9/7ceKspFmUH7sVfHKuUvnKNxElqMR2UQaBsdYiKi8k2
+	 BO5y0x1kySQrOGXwkbvTeUOxHCtJaE3n00z5K1YHoe8b8vWNmjpqPRlNluLfwPqmjUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797756270;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797756272;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=qQ8zicxcHUP/y5mj47DQVJmDBMGT2ja4fqzcEt0uTFE=;
-	b=adckQQuGRbXjaiONWPnm24LD6ZFS9Ns9D8XGZiqzWLz9fvWs74XLW1wiTKbZ0ezoWwOc
-	 3lb/HWjgTHOht9VhGma3SVL01rajvQdP9oOrU18rSj/ybVaSX1eAecubv68VO6kAIRXNO
-	 K6eThgj4PITaNoHpiiJZ4y1HHLesvO00oA1AsgJTtDq3The96bZvxVLCzHCU9wJHwP+Jb
-	 GXseVKXFoapJDdhpxM0IGmWuonk2W9/tr1a5ZangLtH8LdU2i/keD+hP6BJ/mumQWJczY
-	 MRoZkAhK7bze3im6rayjwN2dR1PDccrtztLXozIimjmbB2YUlwxi1uOyhilzdGBuM6Q==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3JArR7TLhI9+dCP4VANBWiBiMLISYYyGrXC6rdGYZBU=;
+	b=jkabtYMNK0JlwumvcPIWvMX1nKwpqi8RaGnlVKhHENfge1tyxAiVBawPJMjyM/OxgMK9
+	 V5+djw+FnC7UtOpKJ/Bw+yKQijbJWtSyGngoksOvu6in0A5J2445/m2+PDm6F+VF23JZt
+	 uSynoEfQulwJHLyDSWHBylxsz48/pnW7/qasX8pGLrkT2qFcY8aO0GElazadeNK23X9uN
+	 FOK/3ehTAab1gEcOb0/Y3X10JpoY2AhB7hks75rvMoYqe8Mw6iNk0VM6sDTs5cAjViPK+
+	 Up6SMCFrpS/UW13J0ivpFlgPTZwbWY5s0yEDQhHQq+RCR6PbHEyM7PYwbkTarah+G6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NtitmzlV;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSI3pp7N;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E25B606A31A
-	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 08:44:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E25B606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1A63606A32F
+	for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 08:44:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1A63606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NtitmzlV
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso608106f8f.1
-        for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 00:44:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSI3pp7N
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4ed55f28ac3so1227963f8f.2
+        for <linux-sunxi@lists.linux.dev>; Sun, 20 Dec 2026 00:44:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797756269; x=1798361069; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qQ8zicxcHUP/y5mj47DQVJmDBMGT2ja4fqzcEt0uTFE=;
-        b=NtitmzlVxyOOdYA+0r8FeLxX6NjY/uAPxDGkzRw25wBU5ORXiu08vRehrJtpRzFrMr
-         6uqKBfJ8JhdBOtcURZ1qLKqjMgIKuAQbRsZKHJG7TOmh8GJZxN+bUBgPArXyLf3iJk6S
-         YDZs8kk6Me4CzZTWzGdvm+S49G/ekWf6+iJ3keH0BpBKrLeAs5z/Xn9xS3wjG1sAxVyk
-         WmeSAcVt08hXJCgDOmY626y0PDx/S+cQEF4JLPC6w1sYpFp/arU2udr18uY2pXL6DrFp
-         1uOk1WLnnleexs9dbcszwau12SKt4HFu2CFhIApFCy8oE6+HNPysYDWVd4GBlKKa2lzf
-         sVFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797756269; x=1798361069;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797756270; x=1798361070; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qQ8zicxcHUP/y5mj47DQVJmDBMGT2ja4fqzcEt0uTFE=;
-        b=i/po5zEL3zrz9Ys9OG80GR2Un2iw/fs7lzJYMRDUHS6tapUmjdLegbUiKrgtsAOkZ0
-         XOQRThSjKEl4WhvJ3QEzKf9KFRyV2bbzqhvzgRVdBznuB0+Ls8icgNNtqq3wrRoNv2cQ
-         x24M6IlxEbmPhM1ZMB0JVptF6/NNzrtDByDRs2tspBZpzq/IrdagKtKA6QF7V2pJt+3X
-         8+TSB222JrZ475V5vb+pIqRPILdH89Uk8ab/ScYkg1mnkkOol66mRUbPBboDd7MwC2bK
-         aNcc0AXtC6xSNTgNIGjLVgzB5by8JlTXeoH+kM93CD3vXsYXOEFacSIo4wDFEExo/CMD
-         tpcw==
-X-Forwarded-Encrypted: i=1; AL+hErG7nQvPido/9lOGKVSaitUr+LVlwaTEqjtAZXjKXzlHs3ki7S+Rj0ZBD/QsTFI8yVnoKHbLLTPUWNOv2g==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGSCP7/PoifcJO/QSwJExdixu2xfG4CGhvdDiVHBvZ8skJuz+0b
-	X5qEwHc+Ke9Wjf61K6rkW6lufsg/EV2tX5n4nGOnVKizusU5gAwynLzs
-X-Gm-Gg: AZFdTZcttxFLtrl0GJ5gtRmM0wrZlWZmaNRspBfIiXZdjU9hRyxg5moooo6+HIOuSrd
-	AnPx63KBcEkRujK1J6y7Y102MWy4z7nuqdviUb+AY1biP5dThUeh8YbZHCPsulsLZn3zkDkR3BP
-	lqSXaqYEOHc1XBq0SIeBEIT0SiclmZww/3fBYXuFpFu0rA6vH7/rLB7rgBNhu5f6dKqcrhU853O
-	W+YVKXjEJtsSwLAHsmivPQG3lqXyWqrH4HwmQLhAtG8bTWQYlke38qlmpJgSU3zZWoSLf18z7Pa
-	eYO6pMRMtTZAvIU1HsJn66Fc6AhbiUR9aoYPeXS6O7x7/Whxvaq674Dbc2HAHE3UFQHPMExK4nq
-	bnJanVfIXEWb2d0TDxT+Hr/kk5AY5Y1jPs1sVUPr615Z0JpY3hreaqZYrqTvw1NND0G4RE5G99X
-	evSy+uF492hWGtOyRYtKLJxDr5GVit+3qQi+ci3kM42o0odZK26lS3S7OvM0NGM6UBaM81hzQVz
-	bqhHxSw1ncNrXOlWyoh/sLm9x1FdcbPspXfvQM7yxg9IrHjGyhkPYF01wsXNvAUZ9JEL6xBpdbx
-	xaqkpBymTLn+FFra1KhmnReIAzDTd2lFtu119d7GyAZET/8F6h+PmLP4OZqz6Ivkx9S008S7
-X-Received: by 2002:a05:6000:4a0a:b0:4ed:ae18:d4c3 with SMTP id ffacd0b85a97d-4eee4625afemr6436921f8f.43.1797756268674;
-        Sun, 20 Dec 2026 00:44:28 -0800 (PST)
+        bh=3JArR7TLhI9+dCP4VANBWiBiMLISYYyGrXC6rdGYZBU=;
+        b=jSI3pp7NJiPnWh1up/6y87VJnK5EPApjm50y5OOI8p6wBG8jgo1anFK40R5YvFaZoy
+         QgZTYxh4EUr6tACIC9rw1OQjC4oB34Fdj3mjGvbLDV0VGoAWq5AnN7V0iUUXYoxjSosX
+         /6RZQbPrUbJ5pXenpBQIXb3M/WDa9iBH1y1rJ1yS/mZFk2fJYn5d6CRF9Gb3+QihfCXK
+         Oe50yp8l/ZEyXFayKso22cd9r3akXjogCJTHtGx6nB7+zkir1DcEn3V6PnyI1/57y9LS
+         GR8vd6VdKPa0EH/LWnYxZhJVn3xUYykgOVgvcqBER63G3/EOrANSlGBwphds/gGrbbuV
+         8qxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797756270; x=1798361070;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3JArR7TLhI9+dCP4VANBWiBiMLISYYyGrXC6rdGYZBU=;
+        b=Tk7WH6Qgj/GdAGqRRLFu+3K+AU7rcgcFznLjTFoD4B70sspNJDGa/FB7R0+AfpU8V7
+         tqwZ4hTQPqZQHJhGEy3AnhouoxEgVmJP0Z0GXULRxdOMjuHsUPvZZrIa3NLLA72mFFVx
+         8IuHeN28fkPI4tV7UVZgzC+qW7Di2sxYd70oYOEkRK+ex5on8n7FAMOOnwZssvIOwfFd
+         YCzr/0ImeHZp6n+T1ebvz4KoC3tdhaNMebFvwBe9nLxuPLfpAFe4hZhONeqFPOHQ1BUh
+         crf+MkOv4/H4hJriEpLvp5M/decERaE6yqTWsyRNnKTFpzMoIW8R+2UR4E7CWPptK9RH
+         sEEw==
+X-Forwarded-Encrypted: i=1; AL+hErFE/rxH/8XP/oMZxvdTesQkWuggH2iKDudoSopOUG2GXR1gR5R/3rigej21eqJJlznyObsP1wkealoiXw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uEUvbo6tXlbqreabJXv6QlItDLz7xsL9Uf8fv9ijrR8e6M92TB8
+	+VwQJtua/2MgHaFoeoNzxFnsdsSJShgqsOkIYjdOVDwWvXL0NjKlxzWq
+X-Gm-Gg: AZFdTZe22wkqUxNzk0FQh1LigcO7Ad5f6ZPvhcSuDdorBOrRjQTgzOJfIvBSOC+ysuC
+	jeW7MG9KpWJNbVLUrieVNdzf1tewBVtLeByrKWJDNryAwBg4nKmm4P2zhnkJTPZG6p2DnaaalY5
+	HPaBK3obnlP8RXA6I1760OKAQn/aaqg9WSgzOM4CoNREJTgGV9VoD1K1kT2XTCVIR20owRaROpn
+	S0Uhoc3JQ9+0t4tL1Ioy3oMzk3buSk6ij390dbPOchG/LwgS7w4JXb8y2iNHhUJpgbd3WxX3kIv
+	iosiJIOQnQRu7b9HVcXzUTdfaEzbl0Ac6JvhYs+wryEkmXSLUogrWK2OOF8fjTinFA0PKv0lSJh
+	oDDs+/xhGSJFKMRJbHmhM/sbsFgo+Um3ZbmAz2U+7HHR7XTRIxPmtgRjJfVyYXPFIEfCJxsnGfp
+	DcS5ipexVO/sebth8QrBEfMZocNFLKXjLWRS8AR8pAvhM5l0vsgATUGO4aY5SpD71R5eEd1xiP9
+	hIdumPg+kO7tr50d6pSx2OECa+9+kk+uyMIcqPE0oTw6NXi6r/4oD5lfr3Eh6t/km7CA1CC+cfS
+	K0cj312YL7j6CDeSYpPImROICEsfSxJwx7hqX+W70DW46QXVM30Q14+qSKdO8Z9TQx8dQsl7
+X-Received: by 2002:a05:6000:4304:b0:4ef:6d76:b6a with SMTP id ffacd0b85a97d-4ef6d76156fmr4904826f8f.27.1797756269948;
+        Sun, 20 Dec 2026 00:44:29 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef902c4529sm4703466f8f.28.2026.12.20.00.44.27
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef902c4529sm4703466f8f.28.2026.12.20.00.44.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 00:44:28 -0800 (PST)
+        Sun, 20 Dec 2026 00:44:29 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Marc Kleine-Budde <mkl@pengutronix.de>,
 	Vincent Mailhol <mailhol@kernel.org>
@@ -87,10 +88,12 @@ Cc: Chen-Yu Tsai <wens@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
 	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH can-next v2 0/2] can: sun4i_can: add system suspend and resume
-Date: Sun, 20 Dec 2026 09:44:24 +0100
-Message-ID: <20261220084426.3333841-1-angelo.compagnucci@gmail.com>
+Subject: [PATCH can-next v2 1/2] can: dev: export can_flush_echo_skb()
+Date: Sun, 20 Dec 2026 09:44:25 +0100
+Message-ID: <20261220084426.3333841-2-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261220084426.3333841-1-angelo.compagnucci@gmail.com>
+References: <20261220084426.3333841-1-angelo.compagnucci@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -102,27 +105,32 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The sun4i_can driver has no PM callbacks. This series adds system
-suspend and resume.
+can_flush_echo_skb() frees all the echo skbs and counts them as
+dropped. Only the CAN core uses it now.
 
-Patch 1 exports can_flush_echo_skb(). The driver uses it to drop the
-frame still waiting in its TX buffer, and to count it.
+Export it, so a driver can use it too. The next user is the sun4i_can
+driver: on suspend, it drops the frame still waiting in its TX buffer.
 
-Patch 2 adds the callbacks.
-
+Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+---
 Changes v1 -> v2:
-- new patch 1: export can_flush_echo_skb() [Marc Kleine-Budde]
-- patch 2: fix the races found by the Sashiko review
-- patch 2: keep the bus-off state across a suspend
+- new patch [Marc Kleine-Budde]
 
-Angelo Compagnucci (2):
-  can: dev: export can_flush_echo_skb()
-  can: sun4i_can: add system suspend and resume
+ drivers/net/can/dev/skb.c | 1 +
+ 1 file changed, 1 insertion(+)
 
- drivers/net/can/dev/skb.c   |  1 +
- drivers/net/can/sun4i_can.c | 73 +++++++++++++++++++++++++++++++++++++
- 2 files changed, 74 insertions(+)
-
+diff --git a/drivers/net/can/dev/skb.c b/drivers/net/can/dev/skb.c
+index 738d5968dfa68..382ca332b51b1 100644
+--- a/drivers/net/can/dev/skb.c
++++ b/drivers/net/can/dev/skb.c
+@@ -39,6 +39,7 @@ void can_flush_echo_skb(struct net_device *dev)
+ 		}
+ 	}
+ }
++EXPORT_SYMBOL_GPL(can_flush_echo_skb);
+ 
+ /* Put the skb on the stack to be looped backed locally lateron
+  *
 -- 
 2.53.0
 
