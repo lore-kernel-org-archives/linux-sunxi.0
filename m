@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873221;
-	b=hKEfXBYMwC65XOU7J1+hz4Ut68iyKLKbPVo8uqdBZLogq6y5YZhnYbq8gp1yvWbbNyBa
-	 /fLbZfBVjPfy/OlYEbxBL8ptdpc4DC47PsqQlPZ7FZ4Sh3W66dUMRGzHBoJnTAn92w5Xm
-	 wDYg1RlxPy3SyGH98U5+tl5/ortcpcyrc+mH30M6AeGWv2pAGIBf9jp0GtrVOe3CfSg7I
-	 Lkwmy4/ql3RwdTPhHlsbfKQLFP9cmYVDQEhH5oqZnyFtbQx64fNHkPqlo/lfQ/bJcfv1x
-	 SWwXt+zSxJHxtebejCX+LCiJFvsaffYKRqyDo2TTPoQmNBlNh9oFO1BkyqozuNXFnJg==
+	t=1797873457;
+	b=smvvtw8yx86DRfX7bnC7BOsEb0yjv77ipx+tJWgn+I3K/RuOas+pPTjrdfxJOWb0nL7V
+	 i+Q/UASUwwPOHN5opjd7LTEKDXWyG5kCUUHEhLb/59Qyj/l2VZ7DgfTQLwtWFwu5paRJi
+	 S6abJeRXYRQS9ANHrIGRiSzATCpXH1Ztkoit67qOk1xPMQfZmcyR+1LYq/VGj879hT7Sl
+	 6HEC2AAEsFx2pEFWqA/+CyxOl7VMvc1J0dVvhA74YczNPGQSQN3hBwGsA652V9fZY9PqZ
+	 kYLIkXZyz789Ujcb1eI6WxA43IYzCr+xNxs96F3f0rJMOwDGktJ4QAK5awa5atREFYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873221;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873457;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=sGKGrZeryKY0ObcJCMHAG05fj4JLsyvFQ3EtVdPR6/Y=;
-	b=xdfz/eDCzkmr7Yvt3C1SUYU3DzuS85DoIGwDDS/X9aAZQcfrLV97ZYonQ+Z9iSpKRXqf
-	 BZnlOB1exovalChfjWzHWkR0rlW1n7t+Uj71o0wkhgO5sxlUIWw5kma8w+SaNiTY62bJ2
-	 rW598BLVe4TzmGvZN2fdPCPTkEJ9bl0+D0jfZ/bC2FrwouPFyu1RrfYDZNYkHvuaAmUIS
-	 RRfm4yIzamnLZrQw5dF9Tbevnal8EZAiznKzn108PXZ6wXxQMfq58pD3ygOGfO+GoK8FI
-	 c/BpFqKoqpgfMVQPlA95FAcCU4gqsdc9ZwqutLQ3agYRfYZn/OsF4somMl3Zklj8eow==
+	bh=0Gvg1bNn95AJXQN2J5CviTL+hH78mxjLb1FSAVHvHd4=;
+	b=HDNMdxIJafFj/lgHf6N7h4zU7X3Vikql4spKTr2u7PRTEa2SSBkLHQawz9+u937qy8Xi
+	 oUuzS15iavo3Q3+/iRn5rOyYaqhRitLJTaD0MH281jlJzI+lF6w55PCKfxdEQq+2g1+hN
+	 ebF1SP1EfWLmbnPooG25DTlqeqeqR5b79VwiGTHuoJP4o836iMPRys61iR65QvozOsOS0
+	 mFx4GziLf58W+GvtkwefXWf3SjvvxkqZCDe1GPnT2lqPoaxNtyFrSosQp2meNDbmPXdv6
+	 Rv/yPEqthTDJu1rnHVbBpWKmsWMeWBKnnd9huLvJmBNu0L27Z9M86a/3CRBiLSo7FSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCqvnDDu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmdOBmLz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4C4960A2610;
-	Mon, 21 Dec 2026 17:13:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B6B660A260E;
+	Mon, 21 Dec 2026 17:17:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCqvnDDu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D1161F000D9;
-	Mon, 21 Dec 2026 17:13:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KmdOBmLz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A69FB1F008B4;
+	Mon, 21 Dec 2026 17:17:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873221;
-	bh=sGKGrZeryKY0ObcJCMHAG05fj4JLsyvFQ3EtVdPR6/Y=;
+	s=k20260515; t=1797873457;
+	bh=0Gvg1bNn95AJXQN2J5CviTL+hH78mxjLb1FSAVHvHd4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=OCqvnDDuhVzm9JR/v8OKmf53+xUYgSzuFvfcToiFA1PrscGgHg1faICVEtAGYjht3
-	 eSMhHkbC0wBq65y6gYKKuSTfeWaN+ypp2GEWgWEP/euQjQIILPQTsYvzG1p4E2YIRd
-	 biNF6xbGgrmgyhe9MAlasDPvH/ZBl4zCg7fAAs4Wit0ywGWnGZsNzGAFYMOk1yW7dD
-	 IUmIOTkL7AUXju6M8UFGdQjGR1c+YOWamW+q73ENFPY+f/Q11KbCpnaUXi6IUkOZAi
-	 UVl3P25BY+3MhSIsHznfmdW9CE1a/ONU57Z/bb0ddVw122opCq5RJKW5Y2BN75H1ui
-	 1eyg99684Xg7A==
-Message-ID: <sashiko-outbox-281999@kernel.org>
+	b=KmdOBmLzrKBROxOEDj/WA2FWVAA248TZDIQm5bB+lrxx3BhavM06dXKiN5a1S5AXh
+	 caKsA6LdySkihBPMr6apdgWKSQEFrYyfGdE+/jdi4Sri8Xq8F6ZCcbVgmUTTai0mjj
+	 zt6RDVnKsD9Cu/tpY80Wu/A8/wObi8LLYCaCD64MTUz/VmTbNyL6X1VKwkepJGU5lC
+	 4zvk37BLDVq6mTkrQCeXrXTdLc5NdDXqZlJYT9mQ+qGuhYATCuuTkSvhQlDBdplcV2
+	 3HgXQy/IYh/pB5iystpGmi2dWZlKPD5wnc6kIhMX/7GUAWpzeY7KAEFLb9uevNxlhP
+	 VTWdW8lZxvXnA==
+Message-ID: <sashiko-outbox-282005@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/7] mailbox: sun55i: Add Allwinner A523 message box
- driver
+Subject: Re: [PATCH v4 4/7] remoteproc: sunxi: Add Allwinner A523 XuanTie
+ E906 driver
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tim Michals" <tcmichals@gmail.com>
 Cc: linux-sunxi@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261221165702.2096171-3-tcmichals@gmail.com>
+In-Reply-To: <20261221165702.2096171-5-tcmichals@gmail.com>
 References: <20261221165702.2096171-1-tcmichals@gmail.com>
- <20261221165702.2096171-3-tcmichals@gmail.com>
+ <20261221165702.2096171-5-tcmichals@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
@@ -61,268 +61,88 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 17:13:40 +0000
+Date: Mon, 21 Dec 2026 17:17:36 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] mailbox: sun55i: stale TX IRQ after timeout drops succeeded
-  held message
-- [Medium] mailbox: sun55i: sun55i_msgbox_tx_irq() lacks active-channel
-  check
-- [Medium] mailbox: sun55i: missing MMIO read-back in
-  sun55i_msgbox_shutdown()
-- [Medium] mailbox: sun55i: missing MMIO read-back in
-  sun55i_msgbox_probe()
-- [Medium] mailbox: sun55i: missing MMIO read-back before EOI in IRQ
-  handlers
-- [Low] mailbox: sun55i: unbalanced deassert on shared resets in probe()
+- [Medium] remoteproc: sunxi: unlocked RMW on shared R-PRCM remap
+  register
+- [Medium] remoteproc: sunxi: stale mailbox state persists across stop
+  and restart
 --
 
-commit e8618805584f682ae3ca0c0e395ade81ff5f0d7f
+commit aa0ab68ade177ec74453cece157fbdfcae58b81f
 Author: Tim Michals <tcmichals@gmail.com>
 
-mailbox: sun55i: Add Allwinner A523 message box driver
+remoteproc: sunxi: Add Allwinner A523 XuanTie E906 driver
 
-This commit adds a mailbox controller driver for the Allwinner sun55i
-(A523) message box, providing 12 channels across the CPUS, HiFi4 DSP,
-and XuanTie E906 RISC-V coprocessors with interrupt-driven RX and TX
-completion.
+This commit adds a remoteproc driver for the XuanTie E906 RISC-V core on
+Allwinner A523, A527, and T527 SoCs, handling power domains, resets, clocks,
+SRAM mapping, reserved memory carveouts, and mailbox-based virtio kicks.
 
-> diff --git a/drivers/mailbox/sun55i-msgbox.c b/drivers/mailbox/sun55i-msg=
-box.c
+> diff --git a/drivers/remoteproc/sunxi_rproc.c b/drivers/remoteproc/sunxi_=
+rproc.c
 > new file mode 100644
-> index 0000000000000..6aaccc865f1b8
+> index 0000000000000..79b96ef6596b2
 > --- /dev/null
-> +++ b/drivers/mailbox/sun55i-msgbox.c
-
-[ ... ]
-
-> +	en =3D sun55i_msgbox_readl(base + SUN55I_MSGBOX_WRITE_IRQ_ENABLE(route-=
->remote_n));
-> +	pend =3D sun55i_msgbox_readl(base + SUN55I_MSGBOX_WRITE_IRQ_STATUS(rout=
-e->remote_n));
-> +
-> +	for (p =3D 0; p < SUN55I_CHANS_PER_PROC; p++) {
-> +		int n =3D tx->local_n * SUN55I_CHANS_PER_PROC + p;
-> +
-> +		if (!(en & pend & SUN55I_MSGBOX_WR_IRQ_PEND_BIT(p)))
-> +			continue;
-
-[Severity: Medium]
-Can sun55i_msgbox_tx_irq() call mbox_chan_txdone() on an unbound sibling
-channel and dereference a NULL chan->cl?
-
-WRITE_IRQ_ENABLE lives in the remote processor bank and tx->irq is shared
-across all four channels on a route.  If remote firmware sets a write IRQ
-enable bit for an unbound sibling channel that was previously freed with
-queued TX messages, mbox_clean_and_put_channel() leaves chan->msg_count
-non-zero while setting chan->cl to NULL.  When sun55i_msgbox_tx_irq()
-calls mbox_chan_txdone() -> tx_tick() -> msg_submit(), msg_submit()
-dereferences chan->cl->tx_prepare in hardirq context.
-
-Checking that channel n is started and not shutting down before setting
-done (while still masking and acking the unexpected IRQ bit) would prevent
-this.
-
-[ ... ]
-
-> +		/* Level: mask it before acking */
-> +		en &=3D ~SUN55I_MSGBOX_WR_IRQ_EN_BIT(p);
-> +		sun55i_msgbox_writel(en, base + SUN55I_MSGBOX_WRITE_IRQ_ENABLE(route->=
-remote_n));
-> +		sun55i_msgbox_writel(SUN55I_MSGBOX_WR_IRQ_PEND_BIT(p),
-> +				     base + SUN55I_MSGBOX_WRITE_IRQ_STATUS(route->remote_n));
-> +		__set_bit(p, &done);
-> +	}
-> +
-> +	spin_unlock_irqrestore(&mbox->lock, flags);
-
-[Severity: Medium]
-Will the level-triggered write IRQ re-fire spuriously here because the
-posted MMIO writes are not read back before GICv3 EOI?
-
-On ARM64, writel() uses Device-nGnRE with early write acknowledgement,
-and gic_eoi_irq() only writes ICC_EOIR1_EL1 without flushing posted
-writes to peripheral banks behind the r_ccu and mcu_ccu bridges.  At the
-end of a TX burst when mbox_chan_txdone() submits no further message, the
-level-high interrupt line can still be asserted at EOI and re-trigger
-sun55i_msgbox_tx_irq() with IRQ_NONE.
-
-sun55i_msgbox_rx_drain() has the same gap for the final route
-(local_n =3D=3D 2) in sun55i_msgbox_irq(), where no subsequent read from the
-ARM bank flushes the write to READ_IRQ_STATUS before EOI.  Reading back
-the status or enable register before returning from each handler flushes
-the posted writes.
+> +++ b/drivers/remoteproc/sunxi_rproc.c
 
 [ ... ]
 
 > +	/*
-> +	 * The core calls send_data() only with no request active, so a message
-> +	 * still held here is one it gave up on (a blocking send timed out):
-> +	 * drop it rather than send it after this newer one.
+> +	 * The remap register sits in the PRCM block and is shared with the DSP,
+> +	 * so map it without claiming the region.
 > +	 */
-> +	__clear_bit(n, &mbox->tx_held);
-> +
-> +	/*
-> +	 * Writing a full FIFO corrupts its count, so never do it. If full,
-> +	 * hold the message and arm the write IRQ to send it once a slot frees.
-> +	 * Returning 0 ensures the mailbox core tracks active_req and does not
-> +	 * leave dangling pointers in msg_data.
-> +	 */
-> +	full =3D sun55i_msgbox_tx_count(mbox, remote_id, remote_n, p) >=3D SUN5=
-5I_FIFO_MAX;
-> +	if (!full) {
-> +		sun55i_msgbox_writel(msg, mbox->regs[remote_id] +
-> +				     SUN55I_MSGBOX_MSG_FIFO(remote_n, p));
-> +	} else {
-> +		mbox->tx_held_msg[n] =3D msg;
-> +		__set_bit(n, &mbox->tx_held);
-> +	}
+> +	res =3D platform_get_resource_byname(pdev, IORESOURCE_MEM, "remap");
+> +	if (!res)
+> +		return dev_err_probe(dev, -EINVAL,
+> +				     "missing 'remap' register\n");
+> +	priv->remap_va =3D devm_ioremap(dev, res->start, resource_size(res));
 
 [Severity: Medium]
-Can a stale TX interrupt after a blocking timeout falsely complete a new
-held message and cause the next send to silently drop it?
+Can the unlocked read-modify-write on priv->remap_va in sunxi_rproc_prepare=
+()
+and sunxi_rproc_unprepare() clobber concurrent updates to this shared
+register?
 
-When a blocking mbox_send_message() times out, the mailbox core clears
-chan->active_req and returns -ETIME without notifying the driver, leaving
-tx_held and the write IRQ armed.  Because sun55i_msgbox_tx_irq() drops
-mbox->lock before calling mbox_chan_txdone(), a subsequent send can race
-with the stale completion:
-
-CPU0                                 CPU1
-mbox_send_message(msg1) -> -ETIME
-  (tx_held[n] and WR_IRQ stay set)
-                                     sun55i_msgbox_tx_irq()
-                                       lock(&mbox->lock)
-                                       write tx_held_msg[n] (msg1) to FIFO
-                                       unlock(&mbox->lock)
-mbox_send_message(msg2)
-  sun55i_msgbox_send_data(msg2)
-    FIFO full (refilled by msg1)
-    tx_held_msg[n] =3D msg2
-    set tx_held[n]
-                                       mbox_chan_txdone()
-                                         completes msg2 with 0
-mbox_send_message(msg3)
-  sun55i_msgbox_send_data(msg3)
-    __clear_bit(n, &mbox->tx_held)   <-- msg2 silently dropped
-
-msg2 returns success to its caller even though it was never written to
-the hardware FIFO, and either the next send or sun55i_msgbox_shutdown()
-discards it.  msg1 is also sent after its caller received -ETIME.
+Both functions run sunxi_rproc_readl() and sunxi_rproc_writel() under
+rproc->lock, which does not serialize against another consumer such as a
+HiFi4 DSP driver updating other bits in the same R-PRCM register.  Exposing
+a raw 4-byte slice of the shared R-PRCM block via reg also locks an
+unclaimable overlapping mapping into the DT ABI.  Modeling the PRCM block as
+a syscon and toggling bit 1 with regmap_update_bits() would serialize
+cross-driver updates and avoid the overlapping region.
 
 [ ... ]
 
-> +	spin_lock_irqsave(&mbox->lock, flags);
-> +	set_bit(n, &mbox->shutting_down);
-> +	val =3D sun55i_msgbox_readl(base +
-> +				  SUN55I_MSGBOX_READ_IRQ_ENABLE(local_n));
-> +	val &=3D ~SUN55I_MSGBOX_RD_IRQ_EN_BIT(p);
-> +	sun55i_msgbox_writel(val,
-> +			     base + SUN55I_MSGBOX_READ_IRQ_ENABLE(local_n));
-> +	__clear_bit(n, &mbox->tx_held);
-> +	__sun55i_msgbox_tx_irq_enable(mbox, remote_id, remote_n, p, false);
-> +	spin_unlock_irqrestore(&mbox->lock, flags);
-> +
-> +	/* The handler delivers outside the lock: let it finish */
-> +	synchronize_irq(mbox->irq);
-> +
-> +	/* Release the line only if this channel's startup() got it */
-> +	if (test_and_clear_bit(n, &mbox->tx_irq_held))
-> +		sun55i_msgbox_tx_irq_put(mbox, local_n);
-
-[Severity: Medium]
-Should sun55i_msgbox_shutdown() read back READ_IRQ_ENABLE and
-WRITE_IRQ_ENABLE before unlocking and calling synchronize_irq()?
-
-Neither spin_unlock_irqrestore() nor synchronize_irq() flushes posted
-Device-nGnRE writes across AXI/AHB bridges on ARM64, and reading
-WRITE_IRQ_ENABLE on the remote bank does not flush the earlier write to
-the ARM bank.  If an interrupt fires while either disable write is still
-in flight, synchronize_irq() can return before the handler runs, allowing
-the ISR to observe chan->cl =3D=3D NULL in mbox_chan_received_data() or
-tx_tick() after mbox_clean_and_put_channel() tears down the channel.
-
-sun6i_msgbox_shutdown() reads back its enable register before calling
-synchronize_irq() for this reason, as added in 41cdea157165 ("mailbox:
-sun6i-msgbox: Synchronise IRQ during channel shutdown").
-
-[ ... ]
-
-> +	for (i =3D 0; i < SUN55I_MAX_PROCESSORS; i++) {
-> +		rst =3D devm_reset_control_get_shared_by_index(dev, i);
-> +		if (IS_ERR(rst))
-> +			return dev_err_probe(dev, PTR_ERR(rst),
-> +					     "failed to get reset %d\n", i);
-> +
-> +		ret =3D reset_control_deassert(rst);
-> +		if (ret)
+> +		/* One channel: kicks to the core and notifications from it */
+> +		priv->mbox_chan =3D mbox_request_channel(&priv->cl, 0);
+> +		if (IS_ERR(priv->mbox_chan)) {
+> +			ret =3D PTR_ERR(priv->mbox_chan);
+> +			priv->mbox_chan =3D NULL;
 > +			return dev_err_probe(dev, ret,
-> +					     "failed to deassert reset %d\n", i);
-> +	}
-
-[Severity: Low]
-Does leaving these shared reset controls deasserted leak
-rstc->deassert_count?
-
-For shared reset controls, Documentation/driver-api/reset.rst requires
-reset_control_deassert() and reset_control_assert() calls to be balanced,
-and devm_reset_control_release() only drops the handle reference without
-asserting.  If another consumer shares any of these reset lines, each
-probe deferral, probe failure, or bind/unbind cycle leaks
-rstc->deassert_count, preventing the line from ever being asserted or
-causing reset_control_reset() to fail with -EINVAL.
-
-Unlike sun6i-msgbox, which uses exclusive reset controls where
-deassert_count is unused, this driver requests shared handles.  If this
-driver is the sole Linux owner and intends to leave the lines deasserted,
-fetching all four exclusive handles before deasserting any would avoid
-the leak.
-
-[ ... ]
-
-> +	for (local_n =3D 0; local_n < SUN55I_NUM_ROUTES; local_n++) {
-> +		const struct sun55i_route *route =3D
-> +			&sun55i_msgbox_routes[local_n];
-> +		void __iomem *base =3D mbox->regs[SUN55I_PROC_ARM];
-> +		void __iomem *wr_en =3D
-> +			mbox->regs[route->remote_id] +
-> +			SUN55I_MSGBOX_WRITE_IRQ_ENABLE(route->remote_n);
-> +		u32 val =3D sun55i_msgbox_readl(wr_en);
-> +		int p;
-> +
-> +		sun55i_msgbox_writel(0, base + SUN55I_MSGBOX_READ_IRQ_ENABLE(local_n));
-> +		sun55i_msgbox_writel(U32_MAX, base + SUN55I_MSGBOX_READ_IRQ_STATUS(loc=
-al_n));
-> +
-> +		for (p =3D 0; p < SUN55I_CHANS_PER_PROC; p++)
-> +			val &=3D ~SUN55I_MSGBOX_WR_IRQ_EN_BIT(p);
-> +		sun55i_msgbox_writel(val, wr_en);
-> +	}
-> +
-> +	/* The ARM bank interrupt signals messages received by this processor */
-> +	irq =3D platform_get_irq_byname(pdev, "arm");
-> +	if (irq < 0)
-> +		return irq;
-> +
-> +	ret =3D devm_request_irq(dev, irq, sun55i_msgbox_irq, 0,
-> +			       dev_name(dev), mbox);
+> +					     "failed to request mailbox\n");
+> +		}
 
 [Severity: Medium]
-Is an MMIO read-back needed here before devm_request_irq() unmasks the
-ARM bank interrupt?
+Does keeping priv->mbox_chan open across sunxi_rproc_stop() and
+sunxi_rproc_unprepare() leave stale mailbox TX state behind when the core is
+restarted?
 
-devm_request_irq() unmasks the interrupt in the GIC before
-devm_mbox_controller_register() runs, while every chan->cl is still NULL.
-If firmware or an earlier kernel left a read interrupt armed, the posted
-Device-nGnRE writes to READ_IRQ_ENABLE and READ_IRQ_STATUS may not have
-landed before the GIC unmasks the line, allowing sun55i_msgbox_irq() to
-run and dereference chan->cl in mbox_chan_received_data().
+If the E906 hangs and stops draining its 8-entry RX FIFO while the host
+keeps kicking, the 8th kick fills the FIFO, arms the RV write IRQ in
+sun55i_msgbox_send_data(), and leaves chan->active_req pending in the
+mailbox core.  Subsequent kicks then accumulate in chan->msg_data[] up to
+MBOX_TX_QUEUE_LEN.
 
-Reading back READ_IRQ_ENABLE from the ARM bank (and WRITE_IRQ_ENABLE from
-each remote bank) after clearing them would flush the posted writes
-before requesting the interrupt.
+Because sunxi_rproc_free_mbox() only runs on probe failure or driver
+removal, neither sun55i_msgbox_shutdown() nor mbox_clean_and_put_channel()
+runs when the core is stopped and powered off.  On the next boot, new kicks
+either fail immediately with -ENOBUFS or flush up to 20 stale kicks from the
+previous run into the new firmware once it reads from its FIFO.  Releasing
+the channel on stop or unprepare and re-requesting it on prepare or start
+would reset both the mailbox core and sun55i-msgbox cleanly across runs.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221165702.2096=
-171-1-tcmichals@gmail.com?part=3D2
+171-1-tcmichals@gmail.com?part=3D4
