@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872266;
-	b=2DFSEeXXP9g2CPbi3cq9Q3kGhx0me2cpOsYD5z5/aOluPjkPspEeJLLSIHqMgzZ6reuZ
-	 49cmEJgA+IT/nsF3nIC9hMoce3TjGboc2yje3Q8O3JHADQeaTlST2npY0o75791c1Uqni
-	 J057wwlrHU7atCyfWTE9owPFItZG5J+FgW1xaQuK6bwWZA/WRt/lpGNKsbKEk/SgPzfwI
-	 KIHbCepG6vFuZ8nru+u2OcTfqsg1HdXvliXYamiJkBV3NdUHhVuhO8V2mxzohFbYgMmOe
-	 0YgQdKqeMVrBt/c5bFdoDn4HtBTaN4agipqUeY+MquXajLop25ddQYPAJBstr92iXYg==
+	t=1797872269;
+	b=GYxX7ZEnlsztSHzF6RWiu9CT3y8Tc7pRe622XVjJ2Uh7sjYKGVLQ4Hc8Bvz2DNgqfedt
+	 fBx0Z5oXr9wgT0KE+WyQhxrZHfn8ZORxVZRlpEly0BMHiSFE2j8TCoX1iFw0ez3T00W7u
+	 /tAE2UemmIUq5bW+Vv60Uk3QE+UEYkCDr9oDR+oDNmuy+lWLuiPoqs8qaHk3Ock3zn6Fv
+	 fLMFbWDRgQWuDnYuyo9/+bE9rlfTFPs8RczmZxdMgsdB8sGPrgRMKyqGMIyH+77gLyteR
+	 7x9oX/OiiLk2nPEjAYYUTkFoFKmkHxwE3u8x5640KHk+MqIcKGgWwIOyHNVAPKA6isg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797872269;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=n8E00KM15RTQcpCON6TA/g9dJOQbEYiBwI1vtW2XUrI=;
-	b=hsKcrzVncP9LcBeb7BSXNHvVNyDPzb0ZCjLhTdCxxt258XuudpQOveWXF/WOpi3SKk44
-	 3bE1miCsXXCJYnI7iVsj1FfIu8Kg0AHcfuONN2ytG3zR+F8ckuDQb4W91uC9zaVNUFmQe
-	 dwkEKRbARVQ86IzL6YhwiiwwjJ3X0kLVZVug1AppfPoBGYQZT5SJv4MGdAf2SpDt18TB9
-	 dHnesz0rFlVMp02Uu5ZiWaIEcdTuGzC3OuJvQkQIbjW1X+cl5dyXNk3TrlweU94tJfVdz
-	 wb4Xg7S91wDL+D2vDwHbN4qmhUdZzY/4v+smvumm89CEvz9G1NoG9UwmHBxOmy6uImw==
+	bh=l+KBTC74Uzf6dVwpKWr8R892QpxKxdYz7cf0rKi9fSc=;
+	b=GZASN4+6JB1kYF+RMmUuLUqGQveYpagOCBwXey6x841dgL7X38fVHzjz6xbNK4yyp9/f
+	 wuzZ5JdhUprmg95FGI/4tQeP2ghjegCiPf0pv3Bwoz89GB3GxaRw2WqzXOi8uoxZalfH1
+	 20X8r+w28mKArSbjoAZ4nCbMZMiOkQTclw/vwcE3WK5Ja1n8IPy/qv5LGIpax5PM9Aknk
+	 rSzG4PwTiM9AlGeo6LqI12D9Vgv/Fd43UGoWnR3q66iFKRnUPmvZKgbw7g2HX4rZ20YdO
+	 iavy3EkRlRoZsJbocukgR2w5vQuAsWECzyBKdisSIWbDJ1BbO9+DxNRP+XjUSrxcFZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nFFRXwrA;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ZR/9vcWQ";
 	arc=none smtp.remote-ip=209.85.161.53
 Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C23E4606A682
-	for <linux-sunxi@lists.linux.dev>; Mon, 21 Dec 2026 16:57:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C23E4606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAF52606A6B0
+	for <linux-sunxi@lists.linux.dev>; Mon, 21 Dec 2026 16:57:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAF52606A6B0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nFFRXwrA
-Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-734e9f2ab98so607139eaf.3
-        for <linux-sunxi@lists.linux.dev>; Mon, 21 Dec 2026 08:57:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZR/9vcWQ
+Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-7309ee564feso248387eaf.0
+        for <linux-sunxi@lists.linux.dev>; Mon, 21 Dec 2026 08:57:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797872265; x=1798477065; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1797872268; x=1798477068; darn=lists.linux.dev;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=n8E00KM15RTQcpCON6TA/g9dJOQbEYiBwI1vtW2XUrI=;
-        b=nFFRXwrAA2SI72DZMorovwrwpriBdTYvemhkwvFPpFZYjOXmSuwVVdvtD5jJUSXeox
-         tH59CjlgXP3k+syNBnJJCQcNmvHox1NeurVRbLAbKHLWq6tYP0zW3NSK8EF1Rpkw9+GS
-         eENO4mKf+9y41KwBeOxeX/G5KDF6TlzQn9GEQfmWdhFGubrCGr0AHL3KauN6sYsQAruN
-         mI8fEC3AHqOhNhQR3PMJyg13dUbP3Fnzh//ztwp33gY9y0k+uYQl/m5/DMVqD0E6QWGA
-         Rb+2UfhuaFxn5/GYuAVRMBG9GmPiIt1ekbNUNiAhXQ0m1VIhu8IdQhqA65qY/jKRy/Zq
-         VHlA==
+        bh=l+KBTC74Uzf6dVwpKWr8R892QpxKxdYz7cf0rKi9fSc=;
+        b=ZR/9vcWQlS5J67zPkVRMCBEShdR7/XELSIvXklcZgOgvCgQtdy4u9N805BJPupvfnN
+         ty58Yp6jJ5GwqbjWmNOxUtdVNaNxEnmvHHBiE4CdfISALoAv+8KlQCMNnGJhqJVrpMiX
+         J3HGcm5pAknml6hmUMo4UaUKVXb2hL8nQa7Ql8nssEm+ucoyoBSzHw5zEOVlvfVPhl+8
+         RHzUowLcLF7rebZ4ch56AjlmIVYYIJfl/SnAS9pN/3pPBt1wYUNyr9V6tjtjig1iaNG2
+         2HsT/D/GSoIfErX0Iu1ytUx299Xn4m1UEOapWZDLS4PG3m+aVqMbGHB2AwLrYYoFRkf6
+         WRVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797872265; x=1798477065;
+        d=1e100.net; s=20260707; t=1797872268; x=1798477068;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n8E00KM15RTQcpCON6TA/g9dJOQbEYiBwI1vtW2XUrI=;
-        b=1aV0/8Y1DNkLIZtZ3UJYR+IBVtAtp07NihnDgVCBj1u3AciHyF3rn7uUDI0ZD3Tafe
-         VpNIIon2A5VqIVBQ9jvtQMWYWZkDtdEGUxS1ePo311uVK7kFZRCB6y36ox1+NEoq3l3C
-         LFEsDMS95x/J6M66upmaL+gvZ6SNfZ/sMx/fP0aNqXDurpOTDhP130MAroKEMA7BA1b2
-         6C3uPNTDmvmOZ8w7ckhI5CGYHQjWehttszF10g3+JnnpUv7jXY6E1nqOaVlMskF/Lxm6
-         iEJy8zFoyBhL/TMjIEAzBfyVU6yOlJL0OoHR9BnN5j/i9XrvhNV4TGViHKRfhwp5IdSJ
-         /KNQ==
-X-Forwarded-Encrypted: i=1; AL+hErFl4zCXENVBCS8ovyfEOUlq30Wy50ILqEn8Yr0ZqyHWAt7yNQ5hGahti2AG+zPBLVjnST8PTTg+y29jgw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHqhJdzhmiHk4szGhbV8C+qN1sCVBdi9RGO2VMjTd6Oah0yvWly
-	kNwxYKa+hahuiXJOGi151umB9sVp+StYU18E4Mao1MZtMcKpTQ45W3an
-X-Gm-Gg: AZFdTZdYXZt4hT58fCnG6JxHw6n8rUIS+BZCVfrhFxoH9yT7tQddMIP0wiDyDDbbdeo
-	bJ8GAaI5LRRD1/KyFuej/jv6w4eu3Zw5DfqgHNGM2itYNqtf7+9UxwRAmJT8LLxgyXHXzm+KEdi
-	5h7KjrY6iBgK9zhW5LJZAryEmus+5tqC8H8Bt9cHV8fxS3mzJE5S9niqd9E2Qid9yRY5YF0tUBk
-	6WIS/hJhacOv77JKb3qGhb+YHAJa7fBNP5nsGfW1qVncVOz1aRTp450QhUol6PRF4MCL61AP95h
-	0+Fuu3XD097Dk6U8sFccaxP2AiAJ+C7rjI9HDsQxeIcpDYOV+v2VC5WA05Jn8Fv8mOm231FC6lX
-	ox7Da6w75q8iZtduktDyGzRHMJHxj2ZZAdvaNlgFBfnS3lpzKTVhi2Q1lEHxTamMPls7MUewnY/
-	WpoOG8db9XISU6+KAROFs3bmkEft9ZPUjdJK3Zr5ynkK6xWdTmBxCRtJNTt/n08YmFrkPDv7tw5
-	JA2CBQO2SB7Xi4N8vQfpCyBj6yf/KMbuuvkIfWCvFpP+o3gJAOmCzM63tN/dll5+r8CVDbbJDse
-	tiERtlayd+jLHl1O9bmeFWWuU4JHL5ZXc9IkWnW1CjfSRIv8V8nJFhJcKZvY8y1jsGQctXj1uZy
-	6tqvsynt4vFsv
-X-Received: by 2002:a4a:ec41:0:b0:717:da:ba40 with SMTP id 006d021491bc7-72ec6a37acbmr5172847eaf.26.1797872264825;
-        Mon, 21 Dec 2026 08:57:44 -0800 (PST)
+        bh=l+KBTC74Uzf6dVwpKWr8R892QpxKxdYz7cf0rKi9fSc=;
+        b=BvlTdzscN5ddtaVnpbxaCUvklMc7nD35k/5tvhaTYkzFy7e6PvZRNiASRD3pM+aDg/
+         EFCE+waCPlR/jF237OzqX3Mk/zPpiPoW69lZO2uDWxIQ3wWPyEzDESYvMThk4w/afsld
+         t//shS1BuiTJ7w4D4VI2lK4zrxMjATRxMxfXlX1hexS7vtPdxTUMMfZfesjRoq1G+BFs
+         chTBCFrg/bRg7yH8WYvbEHX73R7hp4xSWR3qut9Bz6lELUjPHSrY3gBidZQcx9ZAJhp0
+         +g4YtFn50MHHQJs7lzf6YH2WPCM8s2wXG0vEr8RDjOD4Uo4GzaytVquHfH9M9fMm/EeO
+         YT1g==
+X-Forwarded-Encrypted: i=1; AL+hErFhutcTcrBhnWt3WU65iZJA2hLvPl7274DiGB0lM5Onn2+MKTyI6vk3K+Egmgx7KReihHQFEQ1CgcwNOA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGFwsn9qV55gz0OieEg8z3nzZSsceBTjYZ3bqwKiELD2HTfJkoo
+	DDm0ZyewIcy/3BAAIHK6pDmuePUUxJVelnR9hvFNVO8YHuM9ab2PU1RW
+X-Gm-Gg: AZFdTZcB1hUY4KadHRsGND34X0t9O9qrpeyak86WleQnDbTN//3WO3/krFHsISgoLZn
+	0jMphGj2qdG5ZED18XPDVQxaCK8AgnrFfOvuwcID4BYuxfhE3KfaKxmOo39oNAFmaJ5XkdkA6+7
+	BTuwvPgZDtta3dqmZ4jHYdgSiVN98kV6Qqcoz6aAPRjJwdewM7CQsKuRo3mMv1FtDXYKtHL4D1Z
+	MXvho/hPhKpSg2fGWMI9JStRvb2i4lsyKbDAkh4y7ywIpy4brlFun9iPKRYU1ly9nprkPMd16mA
+	YndVg0xC5X7Va5XS94rGAir2uPKk+6ayofjjIJPkbmPq1YtgQ8ldkr0iPws52AAOhsKAUKaYfCz
+	pgM+ZCwGA8D5cGWjC9o2TJZVXPzrFy16dvrNLzVnh1tssFIa7UybSCFDGH/zJu/yx86QT3W95ZD
+	+FZXqmxFNSYS/g/ugfS1T+CMFqlmUXQVY/VSw0FmAiQbN6aNJPgus4DWH2f+gZ2xkQfcMA1Bw5U
+	4cCKFVOE/tl8AI7w3z/v64P4EE4RrOVCZ2orVL01CtEsV1AtjnJ2Y0sBhaWkl6NRbzYM4uXkgSj
+	XUt0bdnSUFAFa6ZMgmJgA1VYIch+HNGl+JbbJI1LmjGYFnYvi6s2fb6Z4lCtpdgtB63ph7o9nBZ
+	JKhsUFMCQbvkwSzeVhyIo8kih6jU2jDVT4Q==
+X-Received: by 2002:a05:6820:3094:b0:71a:d047:6555 with SMTP id 006d021491bc7-73966109952mr370977eaf.23.1797872267804;
+        Mon, 21 Dec 2026 08:57:47 -0800 (PST)
 Received: from hp ([71.12.40.102])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e683e5a62sm5685590eaf.7.2026.12.21.08.57.43
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e683e5a62sm5685590eaf.7.2026.12.21.08.57.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:57:44 -0800 (PST)
+        Mon, 21 Dec 2026 08:57:47 -0800 (PST)
 From: Tim Michals <tcmichals@gmail.com>
 To: Jassi Brar <jassisinghbrar@gmail.com>,
 	Bjorn Andersson <andersson@kernel.org>,
@@ -96,9 +96,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Tim Michals <tcmichals@gmail.com>
-Subject: [PATCH v4 3/7] dt-bindings: remoteproc: Add Allwinner A523 RISC-V remote processor
-Date: Mon, 21 Dec 2026 10:56:57 -0600
-Message-ID: <20261221165702.2096171-4-tcmichals@gmail.com>
+Subject: [PATCH v4 5/7] arm64: dts: allwinner: a523: Add message box and remoteproc nodes
+Date: Mon, 21 Dec 2026 10:56:59 -0600
+Message-ID: <20261221165702.2096171-6-tcmichals@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221165702.2096171-1-tcmichals@gmail.com>
 References: <20261221165702.2096171-1-tcmichals@gmail.com>
@@ -113,216 +113,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The Allwinner A523, A527 and T527 (sun55i) contain a T-Head XuanTie E906
-RISC-V core. It runs from a dedicated 256 KiB SRAM and can use a second
-256 KiB SRAM and DRAM; a bit in a PRCM remap register shares a further
-512 KiB SRAM (SRAM A3_2) with its subsystem. Its reset vector is set in
-its configuration block.
+Add the message box node, with its four register banks, bank clocks
+and resets, bank interrupts, and the XuanTie E906 remoteproc node,
+with the MCU CCU clocks and resets, the RISC-V and SRAM power domains
+and message box channel 9.
 
-Describe the configuration block, both SRAMs and the remap register,
-the bus, core and SRAM clocks, the configuration, core, SRAM and debug
-resets, the RISC-V and SRAM power domains, one message box channel and
-the reserved memory regions (a pool for virtio, DRAM for firmware, a
-trace buffer).
+The remoteproc node is disabled; a board enables it together with its
+firmware name and reserved memory regions.
 
 Signed-off-by: Tim Michals <tcmichals@gmail.com>
 
 ---
 Changes in v4:
-- Drop the crash interrupt: the A523 has no line for it. Reported on v2
-  too; v3 did not remove it (Krzysztof)
-- memory-region: the description says why the regions depend on the
-  firmware, not on the SoC, and so why the property is optional and
-  only the virtio pool is required when it is present. Firmware that
-  runs only from the two SRAMs and does not use virtio needs none, and
-  firmware without a trace buffer needs no trace region. v2 and v3 did
-  not say it (Krzysztof). It also says which layouts are not supported
-- memory-region-names requires memory-region
-- mboxes: the description says when it is needed
+- None
 
 Changes in v3:
-- File renamed to allwinner,sun55i-a523-rproc.yaml to match the
-  compatible
-- reg and reg-names are a fixed list of four (cfg, sram-a3-0,
-  sram-a3-1, remap), all required (Krzysztof); the SRAMs are named as
-  in the T527 manual (SRAMA3_0, SRAMA3_1); the description says the
-  remap bit shares SRAM A3_2, not SRAM space 1
-- clocks and resets are fixed lists, no minItems (Krzysztof); add the
-  debug reset. The msgbox and parent clocks and the msgbox reset are
-  dropped: they belong to the message box node
-- Add the RISC-V and SRAM power domains
-- One message box channel; mbox-names dropped. mboxes is optional: a
-  user can drive the message box from userspace (UIO) instead
-- The crash interrupt description says the A523 has no dedicated line
-  for it; it is the only interrupt, so no interrupt-names
-- memory-region[0] is a shared-dma-pool; the example has the memory
-  regions
-- "schema" dropped from the subject (Krzysztof)
-- Jernej Skrabec and Samuel Holland dropped from the maintainers; the
-  MAINTAINERS entry moves to the driver patch
+- Message box: all four banks with their clocks and resets; the DSP and
+  CPUS bank addresses were swapped in v2; remote bank interrupts
+  corrected to SPI 181/174/205
+- Message box: interrupt-names
+- Remoteproc: debug reset, RISC-V and SRAM power domains, one message
+  box channel; the message box clock and reset moved to the message box
+  node; reg-names sram-a3-0 and sram-a3-1
 ---
- .../allwinner,sun55i-a523-rproc.yaml          | 152 ++++++++++++++++++
- 1 file changed, 152 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/remoteproc/allwinner,sun55i-a523-rproc.yaml
+ .../arm64/boot/dts/allwinner/sun55i-a523.dtsi | 47 +++++++++++++++++++
+ 1 file changed, 47 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/remoteproc/allwinner,sun55i-a523-rproc.yaml b/Documentation/devicetree/bindings/remoteproc/allwinner,sun55i-a523-rproc.yaml
-new file mode 100644
-index 000000000000..372665b3aab7
---- /dev/null
-+++ b/Documentation/devicetree/bindings/remoteproc/allwinner,sun55i-a523-rproc.yaml
-@@ -0,0 +1,152 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/remoteproc/allwinner,sun55i-a523-rproc.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+index 78e16af38dff..d15349d739b9 100644
+--- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
++++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+@@ -603,6 +603,31 @@ dma: dma-controller@3002000 {
+ 			#dma-cells = <1>;
+ 		};
+ 
++		msgbox: mailbox@3003000 {
++			compatible = "allwinner,sun55i-a523-msgbox";
++			reg = <0x03003000 0x1000>,
++			      <0x07120000 0x1000>,
++			      <0x07094000 0x1000>,
++			      <0x07136000 0x1000>;
++			reg-names = "arm", "dsp", "cpus", "rv";
++			clocks = <&ccu CLK_BUS_MSGBOX>,
++				 <&mcu_ccu CLK_BUS_MCU_DSP_MSGBOX>,
++				 <&r_ccu CLK_BUS_R_MSGBOX>,
++				 <&mcu_ccu CLK_BUS_MCU_RISCV_MSGBOX>;
++			clock-names = "arm", "dsp", "cpus", "rv";
++			resets = <&ccu RST_BUS_MSGBOX>,
++				 <&mcu_ccu RST_BUS_MCU_DSP_MSGBOX>,
++				 <&r_ccu RST_BUS_R_MSGBOX>,
++				 <&mcu_ccu RST_BUS_MCU_RISCV_MSGBOX>;
++			reset-names = "arm", "dsp", "cpus", "rv";
++			interrupts = <GIC_SPI 0 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 181 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 174 IRQ_TYPE_LEVEL_HIGH>,
++				     <GIC_SPI 205 IRQ_TYPE_LEVEL_HIGH>;
++			interrupt-names = "arm", "dsp", "cpus", "rv";
++			#mbox-cells = <1>;
++		};
 +
-+title: Allwinner A523 XuanTie E906 RISC-V Remote Processor
+ 		sid: efuse@3006000 {
+ 			compatible = "allwinner,sun55i-a523-sid",
+ 				     "allwinner,sun50i-a64-sid";
+@@ -1142,5 +1167,27 @@ npu: npu@7122000 {
+ 			resets = <&mcu_ccu RST_BUS_MCU_NPU>;
+ 			power-domains = <&ppu PD_NPU>;
+ 		};
 +
-+maintainers:
-+  - Tim Michals <tcmichals@gmail.com>
-+
-+description:
-+  The Allwinner A523, A527 and T527 (sun55i) SoCs contain a T-Head XuanTie
-+  E906 RISC-V core next to the Cortex-A55 cluster. The core runs from a
-+  dedicated 256 KiB SRAM, can also use a second 256 KiB SRAM and DRAM,
-+  and a remap register shared with the HiFi4 DSP shares a further 512 KiB
-+  SRAM (SRAM A3_2) with the core's subsystem. Its reset vector is set in a
-+  register of its configuration block, and it exchanges notifications with
-+  the Cortex-A55 host through the message box.
-+
-+properties:
-+  compatible:
-+    const: allwinner,sun55i-a523-rproc
-+
-+  reg:
-+    items:
-+      - description: Configuration block, including the boot address register
-+      - description: SRAM A3_0, the core's dedicated SRAM space 0
-+      - description: SRAM A3_1, the core's SRAM space 1
-+      - description: SRAM remap control register
-+
-+  reg-names:
-+    items:
-+      - const: cfg
-+      - const: sram-a3-0
-+      - const: sram-a3-1
-+      - const: remap
-+
-+  clocks:
-+    items:
-+      - description: Configuration block bus clock
-+      - description: RISC-V core clock
-+      - description: MCU public SRAM bus clock
-+
-+  clock-names:
-+    items:
-+      - const: bus
-+      - const: core
-+      - const: sram
-+
-+  resets:
-+    items:
-+      - description: Configuration block reset
-+      - description: RISC-V core reset
-+      - description: MCU public SRAM reset
-+      - description: RISC-V debug module reset
-+
-+  reset-names:
-+    items:
-+      - const: cfg
-+      - const: core
-+      - const: sram
-+      - const: debug
-+
-+  mboxes:
-+    description:
-+      Message box channel to the RISC-V core. Each channel has a FIFO in
-+      each direction, so it carries notifications both ways. Required only
-+      when exchanging notifications with the host.
-+    maxItems: 1
-+
-+  firmware-name:
-+    maxItems: 1
-+
-+  memory-region:
-+    description:
-+      Reserved memory shared with the E906. Which regions are needed
-+      depends on the firmware, not on the SoC; firmware that runs only from
-+      the two SRAMs and does not use virtio needs none. When the property is
-+      present, the first region is always the virtio vring and buffer pool,
-+      a shared-dma-pool, in DRAM or in one of the E906 SRAMs. A region for
-+      firmware code and data in DRAM, and then a trace buffer, may follow
-+      in that order. Firmware with a DRAM region or a trace buffer but no
-+      virtio pool is not supported.
-+    minItems: 1
-+    items:
-+      - description: Virtio vring and buffer pool, a shared-dma-pool
-+      - description: Firmware code and data in DRAM
-+      - description: Trace buffer
-+
-+  memory-region-names:
-+    minItems: 1
-+    items:
-+      - const: vram
-+      - const: dram
-+      - const: trace
-+
-+  power-domains:
-+    items:
-+      - description: RISC-V core power domain
-+      - description: SRAM power domain
-+
-+  power-domain-names:
-+    items:
-+      - const: riscv
-+      - const: sram
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - clocks
-+  - clock-names
-+  - resets
-+  - reset-names
-+  - power-domains
-+  - power-domain-names
-+
-+dependencies:
-+  memory-region-names: [ memory-region ]
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/sun55i-a523-mcu-ccu.h>
-+    #include <dt-bindings/power/allwinner,sun55i-a523-ppu.h>
-+    #include <dt-bindings/reset/sun55i-a523-mcu-ccu.h>
-+
-+    remoteproc@7130000 {
-+        compatible = "allwinner,sun55i-a523-rproc";
-+        reg = <0x07130000 0x1000>,
-+              <0x07280000 0x40000>,
-+              <0x072c0000 0x40000>,
-+              <0x07010364 0x4>;
-+        reg-names = "cfg", "sram-a3-0", "sram-a3-1", "remap";
-+        clocks = <&mcu_ccu CLK_BUS_MCU_RISCV_CFG>,
-+                 <&mcu_ccu CLK_MCU_RISCV>,
-+                 <&mcu_ccu CLK_BUS_MCU_PUBSRAM>;
-+        clock-names = "bus", "core", "sram";
-+        resets = <&mcu_ccu RST_BUS_MCU_RISCV_CFG>,
-+                 <&mcu_ccu RST_BUS_MCU_RISCV_CORE>,
-+                 <&mcu_ccu RST_BUS_MCU_PUBSRAM>,
-+                 <&mcu_ccu RST_BUS_MCU_RISCV_DEBUG>;
-+        reset-names = "cfg", "core", "sram", "debug";
-+        power-domains = <&ppu PD_RISCV>, <&ppu PD_SRAM>;
-+        power-domain-names = "riscv", "sram";
-+        mboxes = <&msgbox 9>;
-+        memory-region = <&riscv_vram>, <&riscv_dram>;
-+        memory-region-names = "vram", "dram";
-+        firmware-name = "riscv-firmware.elf";
-+    };
++		rproc: remoteproc@7130000 {
++			compatible = "allwinner,sun55i-a523-rproc";
++			reg = <0x07130000 0x1000>,
++			      <0x07280000 0x40000>,
++			      <0x072c0000 0x40000>,
++			      <0x07010364 0x4>;
++			reg-names = "cfg", "sram-a3-0", "sram-a3-1", "remap";
++			clocks = <&mcu_ccu CLK_BUS_MCU_RISCV_CFG>,
++				 <&mcu_ccu CLK_MCU_RISCV>,
++				 <&mcu_ccu CLK_BUS_MCU_PUBSRAM>;
++			clock-names = "bus", "core", "sram";
++			resets = <&mcu_ccu RST_BUS_MCU_RISCV_CFG>,
++				 <&mcu_ccu RST_BUS_MCU_RISCV_CORE>,
++				 <&mcu_ccu RST_BUS_MCU_PUBSRAM>,
++				 <&mcu_ccu RST_BUS_MCU_RISCV_DEBUG>;
++			reset-names = "cfg", "core", "sram", "debug";
++			power-domains = <&ppu PD_RISCV>, <&ppu PD_SRAM>;
++			power-domain-names = "riscv", "sram";
++			mboxes = <&msgbox 9>;
++			status = "disabled";
++		};
+ 	};
+ };
 -- 
 2.53.0
 
