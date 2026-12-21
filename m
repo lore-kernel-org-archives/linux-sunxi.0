@@ -1,56 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797808998;
-	b=i6rxmX6M/K/f6+M6ImCjUr5E5AXBKKGrfjqsavRF2rvjbVDdxrxy4axmrVGflR3huqkN
-	 6VJjofORQFs9JGq8NLoiwARwCLSCKphvWayvH281WjJeXbFaCLOtUC076qSQoIuEbXSF/
-	 S6ZnCFZZTM97Pklppxxp8I+Gcpis7wgY8aN0u2rmdY8FagBwyp8JEAuAwGtGFXiVEAu6I
-	 n7qISlUM6Tr1M0+lM0IJsFVJYwABpZm0gEqoff7u+h7auow4LInPmjrAxFWWs1K9Cozru
-	 ZGuJzSse7VjZ8CEn9v7WvZGiuDn5WSr61gwHgNzFi8w6t2w8EQhNTVf9h3eRBuSrDkw==
+	t=1797813049;
+	b=jKY//E1GN37jReE8YWPvsdwMl/8HRqUGC9EWsMdWQ9C47TVWPYOW7rC8H13+zjKlJjxP
+	 bmDAiypGe2pOqHsizdPqo3CAvzpzrJ7tC7c7pcFhzBznj6XodUPWJ5kNJMvgDIr3UO8o5
+	 Aea6P69yvy2EhBMndPqXYDwwszQJWeeDH/d2cM/eSUw3b9HjjgZtbxYcQo3ZtjGbPVjXW
+	 QjgKK4Tc2sn24DShunk5hnOcgi8aoIJM/HBXlPvbBxH59/A32MWRTJgEczUWq2AP1Cs2p
+	 idqMUbICSGw+sml6oVCD2beTjPxUCqQ3h7b7bB95cL4HNMWAfn/+dc4WH2gQNackCYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797808998;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FGkv0WM1PUYZ17QtUTPnyYR6t0paPsIkm9grYcpQvpY=;
-	b=Jw1W1jYBJh2HSfCRjuy3hZEV8xHjhEAo3e1MFZ6OkWAdJ8uUxgWYq84xbv28p49iN29J
-	 jkDGyA+Lu+FVK8rdr3Wc+04701bNGgI98t5D+kobsImeHh4d+/hNAT49vGUeYmY44LbfL
-	 qKvIFsxXokDAttf8NPTjMQNfUaFcRimev9qDcVgvXwgCEnWv0PgkVMqlNrzI68mHwWmEF
-	 P4jGLYpcFSRZ4Q8WuSFgEbsD4GoU27jQa9uezqpJyqsN5y1/rBhQDvarajCxBEIH/mhv3
-	 JJ8lb0xGcXySKS2eNCO2B7dlT2v9dNWAb9V8W7/ZYWh7TmFVtmXYT/pE9ehO06/O8aQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797813049;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=cz6ABRpcVxBeOsEySJims+2iWUz4aiFzb515WQm9ZaI=;
+	b=nFIQ0pFVrBzocMmRUUz8a0C1DIop+1bdM+1DdhT5xs0RiImTi86Ro/k1OUQBi9kwxstX
+	 VDUMQ6ALoESsoRY1o3R3/pvI/x16xUVbpgHMsQx5dFc1v6jsdfNmFXJhy270pvTO8cMyl
+	 QMcu7aSllyV8GoSwg+K8eGRDaBUQo5+u9NGatGn41T84Qu/fAeIDM0Zc46bDFAG+zDzuk
+	 jE7O9OqwZC5bzLcqaZ+NiLEkJXUfPQY7MU0hH0XhuthAwwVtYhXqISQDar8Ps08gJY5WR
+	 +Y8nuC4l4h0Q8cfOqBseS4lqgA8Q9B2++4yFfWheNgsPsfpUtxwZBgvw9JuyqiTV8GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SvqmgRRH;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17C22606A31A;
-	Sun, 20 Dec 2026 23:23:17 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="BKx/yJkk";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80ECA606A32F
+	for <linux-sunxi@lists.linux.dev>; Mon, 21 Dec 2026 00:30:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80ECA606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SvqmgRRH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 933961F000D9;
-	Sun, 20 Dec 2026 23:23:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797808997;
-	bh=FGkv0WM1PUYZ17QtUTPnyYR6t0paPsIkm9grYcpQvpY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=SvqmgRRHz1YmVB8W85Ajx7fWMdQy2X8Bn8taMZJo8DV5d3xuGAZvZwJK/7HnLn441
-	 8IZO7y/y+wwLTP2SGjVbqesSd+GdGnfVvC8+djtnphy+yEatKX+DzcQu/7FPEqTDZC
-	 eRLnDV5lFDt8tJHpv0nblrc3MEylIVZ5+tDT/54B1iBTGfRVm66oQUQYbqFIhtYyn4
-	 MzSTRUc+oPKSA+x9WIjFWXWuNKTI7SvEdYU03M6dqdl9VwuH98ijvSRztwg0dilTNI
-	 8CE9IHsFzcm8QPJCppujc97d7StiZYEch4g7Y+s7FIupxpIaWwKlAuc9kS9YGIcpeR
-	 VvMsA0P99eTjA==
-Message-ID: <sashiko-outbox-280711@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] arm64: dts: allwinner: a64: enable HDMI output on
- Pinebook
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bastian Germann" <bage@debian.org>
-Cc: devicetree@vger.kernel.org, linux-sunxi@lists.linux.dev, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261220231107.29000-1-bage@debian.org>
-References: <20261220231107.29000-1-bage@debian.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BKx/yJkk
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DD3151477;
+	Sun, 20 Dec 2026 16:30:38 -0800 (PST)
+Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 59B0A3F85F;
+	Sun, 20 Dec 2026 16:30:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797813041; bh=I0xk92/clyh4SBGApjV0gj0bD0BQAEekJR1o8HtRXb0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=BKx/yJkkmTAw9B99yCZ/EimWfsIgOxwiegFBCgpaUJRXmLrztzCSg0oy9XDsSUfYy
+	 RzHuCLsG1aQNrr4XvZUVBl8+batyAd0gCrb6/kS9LCVFbuDOlKKBK8OSgKrgf/Ea1z
+	 Ey1LKfW5GUvSSieqCJIPHgCDSQV9NeuF1HQjbABI=
+Date: Mon, 21 Dec 2026 01:29:58 +0100
+From: Andre Przywara <andre.przywara@arm.com>
+To: Alastair D'Silva <alastair@d-silva.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
+ <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Greg
+ Kroah-Hartman <gregkh@linuxfoundation.org>, Alan Stern
+ <stern@rowland.harvard.edu>, Rob Herring <robh@kernel.org>, Krzysztof
+ Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Vinicius Eduardo Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Paulo
+ =?UTF-8?B?Sm9zw6k=?= Rolim Braga Filho <paulojjj@gmail.com>, Arnd Bergmann
+ <arnd@arndb.de>, linux-sunxi@lists.linux.dev, linux-usb@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and
+ OHCI
+Message-ID: <20261221012958.49b9dcef@ryzen.lan>
+In-Reply-To: <20261220223254.3478569-2-alastair@d-silva.org>
+References: <20261220223254.3478569-1-alastair@d-silva.org>
+	<20261220223254.3478569-2-alastair@d-silva.org>
+Organization: Arm Ltd.
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -60,61 +72,206 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 23:23:17 +0000
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] arm64: dts: allwinner: Pinebook HDMI conflicts with eDP on
-  CLK_PLL_VIDEO0
---
+On Mon, 21 Dec 2026 09:32:47 +1100
+Alastair D'Silva <alastair@d-silva.org> wrote:
 
-commit 21d6fb10d267e50efa058d2bd9eb4a287b73d08f
-Author: Bastian Germann <bage@debian.org>
+Hi,
 
-arm64: dts: allwinner: a64: enable HDMI output on Pinebook
+> Add schemas for the Allwinner A733 USB 2.0 EHCI and OHCI host
+> controllers.
+> 
+> Each controller uses its peripheral clocks, resets, PHY, and the
+> MSI-Lite2 power domain for MBUS DMA access.
+> 
+> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> ---
+>  .../usb/allwinner,sun60i-a733-ehci.yaml       | 78 +++++++++++++++++++
+>  .../usb/allwinner,sun60i-a733-ohci.yaml       | 73 +++++++++++++++++
+>  2 files changed, 151 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
+>  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
+> new file mode 100644
+> index 000000000000..51d46b576b2c
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
+> @@ -0,0 +1,78 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-ehci.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Allwinner A733 USB EHCI Controller
+> +
+> +maintainers:
+> +  - Alastair D'Silva <alastair@d-silva.org>
+> +  - Chen-Yu Tsai <wens@kernel.org>
+> +  - Jernej Skrabec <jernej.skrabec@gmail.com>
+> +  - Samuel Holland <samuel@sholland.org>
+> +
+> +allOf:
+> +  - $ref: usb-hcd.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: allwinner,sun60i-a733-ehci
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    items:
+> +      - description: Companion OHCI AHB bus clock
+> +      - description: EHCI AHB bus clock
+> +      - description: Companion OHCI 12 MHz module clock
 
-This commit adds the mini HDMI connector node and enables the HDMI
-controller on the Pine64 Pinebook.
+But having just three clocks would be supported by the existing generic
+binding? So in this case Rob's comment on v2 to use a separate binding
+wouldn't apply, since he was apparently aiming at not wanting to
+support more than 4 clocks?
 
-> diff --git a/arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts b/arch=
-/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts
-> index 86d44349e0951..6a9f2c4f96434 100644
-> --- a/arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts
-> +++ b/arch/arm64/boot/dts/allwinner/sun50i-a64-pinebook.dts
+The fact that patches 2 and 3 do not add anything to the driver code
+except the compatible seems to support that.
 
-[ ... ]
+So can't we use the existing generic binding, add the platform
+specific compatible, but keep the generic fallback? This would also
+mean no driver changes at all - as we always did in the past with new
+Allwinner SoCs, at least for the host controller part.
 
-> @@ -134,6 +145,17 @@ &ehci1 {
->  	status =3D "okay";
->  };
-> =20
-> +&hdmi {
-> +	hvcc-supply =3D <&reg_dldo1>;
-> +	status =3D "okay";
-> +};
+Cheers,
+Andre
 
-[Severity: High]
-Does enabling &hdmi introduce a CLK_PLL_VIDEO0 conflict with the internal
-eDP panel on &tcon0?
+> +
+> +  resets:
+> +    items:
+> +      - description: Companion OHCI AHB bus reset
+> +      - description: EHCI AHB bus reset
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  phys:
+> +    maxItems: 1
+> +
+> +  phy-names:
+> +    const: usb
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - resets
+> +  - interrupts
+> +  - phys
+> +  - phy-names
+> +  - power-domains
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
+> +
+> +    usb@4200000 {
+> +        compatible = "allwinner,sun60i-a733-ehci";
+> +        reg = <0x04200000 0x100>;
+> +        clocks = <&ccu CLK_BUS_OHCI1>,
+> +                 <&ccu CLK_BUS_EHCI1>,
+> +                 <&ccu CLK_USB_OHCI1>;
+> +        resets = <&ccu RST_BUS_OHCI1>,
+> +                 <&ccu RST_BUS_EHCI1>;
+> +        interrupts = <GIC_SPI 159 IRQ_TYPE_LEVEL_HIGH 0>;
+> +        phys = <&usbphy 1>;
+> +        phy-names = "usb";
+> +        power-domains = <&msi_lite2>;
+> +    };
+> diff --git a/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
+> new file mode 100644
+> index 000000000000..b8f23e8e532c
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
+> @@ -0,0 +1,73 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-ohci.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Allwinner A733 USB OHCI Controller
+> +
+> +maintainers:
+> +  - Alastair D'Silva <alastair@d-silva.org>
+> +  - Chen-Yu Tsai <wens@kernel.org>
+> +  - Jernej Skrabec <jernej.skrabec@gmail.com>
+> +  - Samuel Holland <samuel@sholland.org>
+> +
+> +allOf:
+> +  - $ref: usb-hcd.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: allwinner,sun60i-a733-ohci
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  clocks:
+> +    items:
+> +      - description: OHCI AHB bus clock
+> +      - description: OHCI 12 MHz module clock
+> +
+> +  resets:
+> +    maxItems: 1
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  phys:
+> +    maxItems: 1
+> +
+> +  phy-names:
+> +    const: usb
+> +
+> +  power-domains:
+> +    maxItems: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - clocks
+> +  - resets
+> +  - interrupts
+> +  - phys
+> +  - phy-names
+> +  - power-domains
+> +
+> +unevaluatedProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
+> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+> +    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
+> +
+> +    usb@4200400 {
+> +        compatible = "allwinner,sun60i-a733-ohci";
+> +        reg = <0x04200400 0x100>;
+> +        clocks = <&ccu CLK_BUS_OHCI1>,
+> +                 <&ccu CLK_USB_OHCI1>;
+> +        resets = <&ccu RST_BUS_OHCI1>;
+> +        interrupts = <GIC_SPI 160 IRQ_TYPE_LEVEL_HIGH 0>;
+> +        phys = <&usbphy 1>;
+> +        phy-names = "usb";
+> +        power-domains = <&msi_lite2>;
+> +    };
 
-On the Pinebook, &tcon0 is pinned to CLK_PLL_VIDEO0_2X with
-CLK_SET_RATE_NO_REPARENT and CLK_SET_RATE_PARENT, so it cannot reparent
-away from pll-video0.  On the A64, hdmi_phy also only has CLK_PLL_VIDEO0
-as its PLL parent, and tcon1_clk and hdmi_clk default to pll-video0.
-
-When booting with an HDMI display attached, mode_set runs for both tcon0
-and tcon1 before sun4i_tcon_channel_set_status() calls
-clk_rate_exclusive_get().  tcon1 and hdmi then reprogram pll-video0 to the
-HDMI rate after tcon0 sets its divider, breaking the internal eDP display.
-
-Sequential enablement fails too: if tcon0 locks pll-video0 first, hdmi_phy
-cannot match the HDMI TMDS clock; if tcon1 locks it at 297 MHz first,
-sun4i_rgb_mode_valid() rejects the eDP panel modes with MODE_CLOCK_LOW.
-
-The commit message also compares this to the PineTab, but PineTab drives
-its DSI panel through CLK_PLL_MIPI rather than sharing CLK_PLL_VIDEO0
-directly with tcon0.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220231107.2900=
-0-1-bage@debian.org?part=3D1
