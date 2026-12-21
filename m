@@ -1,67 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797884293;
-	b=HPwx5cutlQsny30DTTcL56b5zeElj5E91rVwobitWea7wnbZAVayvPER1Yf6C+wRPeCU
-	 8v1nPRvRCxi5MZNPxxS307mrK5lPg3S+vkEEGETulGi0Z/nSx+9U6CHtlHd9jSf2lmQpj
-	 XGkxCpHqm1T5faOu7k1vTmHv33QImD3fuumbxoKzLZMQ4RLc02/cbGTtVrPtd9eVkwxqJ
-	 YLPco0MpovZO1HpF3gVCsIIlIIw3jYlWIx3CjNmZeDE6LE4itF7KQGUEiGvUStZroZAzN
-	 r6+tSw1Ai/ucKerSoQN/NR/vQ7v0SsRGUXPju4yVAq5ggChjJ8De3gj2hgsohbKmKzA==
+	t=1797890387;
+	b=ZB5KVXTj7lS7UogEuGUMrD1jz03TE5BS7Jcfw32Z2CiwTYh4AyI3r9ssWEVvel35M+5v
+	 zrtpUEVUlJTT2ycENkcSz8h2oV8mIx1uAw7d9Xypnlnu7rYYNSSzhVLMrCfrTcTu50kKq
+	 /ggHKmVcttSbmHHIDTAT7pAlLwwyA+tTZtf5Zz9Ncul/NThUssogodNn2bw0GC43tdMPC
+	 G5ivspRZxVYRAzCYvzg9ezOPCYZ1cpySNkDuTPsySp4xEd2Zygs5mQd+td5acb3Rwtm2T
+	 Hi46ULcctE/4tUUJ8p7jbqiNRP32jaKTY8+6d3UhhA+MQZ4OU8SdUtcZiCDir5uAWIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797884293;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=F7+480y5Adt/L0ZISDkdqskDao7TijG8x99FjYlrFfE=;
-	b=fgW/tKGFo2A7+VGXolIqyWF1ljhghPfggKkQNq2UtmDf7wPINdR/AtCR6bGlnwiMbaFk
-	 84Wd43Frnq3ZN7a0zWMJ0+x+Se7lBGqCX+Ox1Dx93boQcvvV6RrlKnIIITICwN9+Ek4cB
-	 J/hxL83X9v2YYcEDMZwLPq0oFI60GwfOGo51vw7VQOI5akowVR1z4x0EtUKR2gL1VPVbs
-	 nBZ8K1TlG6IMoiUiezYVYaxhSfMLzse5XtFoN7rnBXcFJYZCXuEB63TNJ3Ve4g3XjfPbE
-	 1rvY8K1JxFxNjIespgXwupkd8CdgqbO+/wg6vGLXMqZ/McOQfpc12Wqg9mQstbl8Hhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797890387;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=bZAiHznbth+ui8QD/pbq5HxkI6Kqi5YaZHv1XbiLwmw=;
+	b=zk/+yqun2PzAvS8c36YYjTldC0ZT+YF4S6Z1TxjAucirJRvWffa8h3LhdQa4jkjn/hvi
+	 L93n34ps8hSlh8TQzPYXZBIEMKqtzqUY9iIo8liGwIpuL0VafaQiJlA/KRc1BTaxX7fJX
+	 YMQMw1XNQl3K9GCnxgO0CyhAphiRwgyrvOghkAZOtM3zjnxpTY4K1Zfz1RkKoJXZbwgKj
+	 eQY/d90a1yTEdqzTUzOiKNqnU+C9/j1m5iHtmjj2QuDBVrNr7ocDwvHFHOsj7OkCv1vzK
+	 AXfGKula2t4ls1qF1hdqyg9LR/PplKGuVJjgLqtD5fVMTezvi19bLWc9w4QPdL71R7A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCzqW5Hp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKJRPEvO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 444EF606A31A;
-	Mon, 21 Dec 2026 20:18:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A38606A31A;
+	Mon, 21 Dec 2026 21:59:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LCzqW5Hp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED2D1F000D9;
-	Mon, 21 Dec 2026 20:18:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BKJRPEvO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0916B1F000DA;
+	Mon, 21 Dec 2026 21:59:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797884293;
-	bh=F7+480y5Adt/L0ZISDkdqskDao7TijG8x99FjYlrFfE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LCzqW5Hpu4r994x2GBmej3lj2qeGWs2xPp42QU6Zp1bqnKdZeQ8zU3wHTq2AvlRf6
-	 syiwM4KO2w6A8PpMkCH282cRWZnzV/M5IHRWO4wPxgsPTL4pqN3xnW30vkI5iPVryc
-	 jzjyJbjT6ocBtWqPuPHlFNYXgWbKGdbjb2K3EX7WAjRvnGbGgkX9ZCX9qcGilD6ofb
-	 /vBRi5ybYNNv93CtbYLOcwGRdBrR63z+qchZtVOBz9wzn5gsXPPjy0twQqzSHjMLO8
-	 kiP3UolmapseIE19F0VQ+8OLqacSEV8KxspdLLc1OY9alDnwoMS73G7QiE+cpU9tcE
-	 ZAf9wDL45XPMw==
-Date: Mon, 21 Dec 2026 20:18:07 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Stephen Boyd <sboyd@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Junhui Liu <junhui.liu@pigmoral.tech>,
-	Andre Przywara <andre.przywara@arm.com>,
-	linux-sunxi@lists.linux.dev, linux-clk@vger.kernel.org,
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/4] dt-bindings: power: Add Allwinner A733 MSI-Lite MBUS
- bridge
-Message-ID: <20261221-scope-bonelike-d1d294aa0874@spud>
-References: <20261220222937.3460442-1-alastair@d-silva.org>
- <20261220222937.3460442-3-alastair@d-silva.org>
+	s=k20260515; t=1797890387;
+	bh=bZAiHznbth+ui8QD/pbq5HxkI6Kqi5YaZHv1XbiLwmw=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=BKJRPEvOuehnRl7tBPTlvFLXoBSpt60MfY/7hGoD/laHfnXO3mjFunO0SNGfYkbZi
+	 txTEz9HiQtSeYPQ36EMVFoi28Wo8UKRUSi3wFUapJLGFf+EvZIjJVxOe9gURwfbtwL
+	 h/a6oe82ZL1FfQY4hhrCu8v7s3/e/XRBeXoisKgfYXUDreesaTKvw8dciHW/SJCgV7
+	 YFHbiME3F2F7AxmmZjc97fNKVvdd+eSAnlbdiozZc/nHf4WP00w/b2RdbxZ6E5+icG
+	 EY9yOVPH144vT/Z+E6+jaNPfeDJs9NVn6oN6VGcc6nW81c2ksMfxuYqHrexIJQeMzp
+	 r+oxjkft6OAIg==
+Subject: Re: [PATCH can-next v2 1/2] can: dev: export can_flush_echo_skb()
+From: netdev-bot+sashiko@kernel.org
+To: angelo.compagnucci@gmail.com
+Cc: mkl@pengutronix.de, mailhol@kernel.org, wens@kernel.org,
+ jernej.skrabec@gmail.com, samuel@sholland.org, linux-can@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+ kuba@kernel.org
+Date: Mon, 21 Dec 2026 21:59:46 +0000
+Message-ID: <179789038654.3130.16760932688168439055@kernel.org>
+In-Reply-To: <20261220084426.3333841-2-angelo.compagnucci@gmail.com>
+References: <20261220084426.3333841-2-angelo.compagnucci@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -71,135 +63,78 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="OGn4XgXusgRYG193"
-Content-Disposition: inline
-In-Reply-To: <20261220222937.3460442-3-alastair@d-silva.org>
 
---OGn4XgXusgRYG193
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-On Mon, Dec 21, 2026 at 09:29:35AM +1100, Alastair D'Silva wrote:
-> Add the devicetree binding for the Allwinner A733 MSI-Lite MBUS bridge
-> power domain controllers. Peripheral nodes reference these domains so
-> shared MBUS bridge clocks stay enabled during DMA.
->=20
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> ---
->  .../power/allwinner,sun60i-a733-msi-lite.yaml | 75 +++++++++++++++++++
->  1 file changed, 75 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/power/allwinner,sun=
-60i-a733-msi-lite.yaml
->=20
-> diff --git a/Documentation/devicetree/bindings/power/allwinner,sun60i-a73=
-3-msi-lite.yaml b/Documentation/devicetree/bindings/power/allwinner,sun60i-=
-a733-msi-lite.yaml
-> new file mode 100644
-> index 000000000000..e65b3ff4e404
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/power/allwinner,sun60i-a733-msi-l=
-ite.yaml
-> @@ -0,0 +1,75 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/power/allwinner,sun60i-a733-msi-lite.=
-yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Allwinner A733 MSI-Lite MBUS bridge power domain controller
-> +
-> +maintainers:
-> +  - Alastair D'Silva <alastair@d-silva.org>
-> +
-> +description:
-> +  The Allwinner A733 SoC routes DMA traffic from peripheral subsystems t=
-o DRAM
-> +  through three MSI-Lite MBUS bridges (MSI-Lite0 for GMAC0/DMAC0/CE, MSI=
--Lite1
-> +  for storage controllers, and MSI-Lite2 for USB 2.0). Each bridge expos=
-es a
-> +  4 KiB MMIO register region and has dedicated AHB and MBUS clocks and r=
-eset
-> +  lines.
-> +
-> +properties:
-> +  compatible:
-> +    const: allwinner,sun60i-a733-msi-lite
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    items:
-> +      - description: AHB register interface clock
-> +      - description: MBUS master gate clock
-> +
-> +  clock-names:
-> +    items:
-> +      - const: ahb
-> +      - const: mbus
-> +
-> +  resets:
-> +    items:
-> +      - description: AHB register interface reset
-> +      - description: MBUS bridge reset
-> +
-> +  reset-names:
-> +    items:
-> +      - const: ahb
-> +      - const: mbus
-> +
-> +  '#power-domain-cells':
-> +    const: 0
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - resets
-> +  - reset-names
-> +  - '#power-domain-cells'
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
-> +    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
-> +
-> +    msi_lite0: power-controller@4600000 {
+Low priority / nit picks for your consideration:
 
-Drop the label if there's a respin.
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+- [Low] This patch exports can_flush_echo_skb() in
+  drivers/net/can/dev/skb.c (lines 27-42) for drivers to use, but the…
 
-> +        compatible =3D "allwinner,sun60i-a733-msi-lite";
-> +        reg =3D <0x04600000 0x1000>;
-> +        clocks =3D <&ccu CLK_BUS_MSI_LITE0>,
-> +                 <&ccu CLK_MBUS_MSI_LITE0>;
-> +        clock-names =3D "ahb", "mbus";
-> +        resets =3D <&ccu RST_BUS_MSI_LITE0_AHB>,
-> +                 <&ccu RST_BUS_MSI_LITE0_MBUS>;
-> +        reset-names =3D "ahb", "mbus";
-> +        #power-domain-cells =3D <0>;
-> +    };
-> --=20
-> 2.53.0
->=20
+--
 
---OGn4XgXusgRYG193
-Content-Type: application/pgp-signature; name=signature.asc
+can: dev: export can_flush_echo_skb()
 
------BEGIN PGP SIGNATURE-----
+This commit exports can_flush_echo_skb() so CAN drivers can call it. The
+first driver user will be sun4i_can, which uses it on suspend to drop the
+frame still waiting in its TX buffer.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymJfwAKCRB4tDGHoIJi
-0mL3AQCYKBA68MbtqHi7TVzj0rdu6Tlgp/WL5BiIKTUibV0QDgEAgKLPtE9B2u8O
-m0kmhBCE4UvN9SPCoy4MnuQKQezrzwQ=
-=pHzQ
------END PGP SIGNATURE-----
+> diff --git a/drivers/net/can/dev/skb.c b/drivers/net/can/dev/skb.c
+> index 738d5968dfa68..382ca332b51b1 100644
+> --- a/drivers/net/can/dev/skb.c
+> +++ b/drivers/net/can/dev/skb.c
+> @@ -39,6 +39,7 @@ void can_flush_echo_skb(struct net_device *dev)
+>  		}
+>  	}
+>  }
+> +EXPORT_SYMBOL_GPL(can_flush_echo_skb);
 
---OGn4XgXusgRYG193--
+[Severity: Low]
+This isn't a bug, but now that can_flush_echo_skb() is a public API,
+should it have a comment of its own that states its contract?
+
+The only comment above it is the "Local echo of CAN messages" block. That
+block covers IFF_ECHO fallback for the whole echo skb section. It doesn't
+say that the function frees every pending priv->echo_skb[] entry and counts
+each one in tx_dropped and tx_aborted_errors.
+
+The function also takes no lock while it walks priv->echo_skb[] and updates
+dev->stats. The neighbouring exported helper can_put_echo_skb() documents
+the locking rule:
+
+    /* Put the skb on the stack to be looped backed locally lateron
+     *
+     * The function is typically called in the start_xmit function
+     * of the device driver. The driver must protect access to
+     * priv->echo_skb, if necessary.
+     */
+
+The only place the flush's locking assumption is written down is in the
+core caller, can_restart() in drivers/net/can/dev/dev.c:
+
+    /* No synchronization needed because the device is bus-off and
+     * no messages can come in or go out.
+     */
+    can_flush_echo_skb(dev);
+
+That reasoning holds only for the bus-off restart path. A driver that calls
+this export before it stops its xmit path and its TX-done interrupt would
+race with both of them on priv->echo_skb[].
+
+The planned sun4ican_suspend() user does stop both first, with
+disable_irq(), cancel_delayed_work_sync(), netif_tx_disable() and
+sun4i_can_stop(), so nothing in the tree is affected today.
+
+Would a short kernel-doc comment help here? It could say that the function
+drops all pending echo skbs, updates the TX drop and abort stats, and that
+the caller must make sure TX and TX completion can't touch priv->echo_skb[]
+concurrently.
+
+>  
+>  /* Put the skb on the stack to be looped backed locally lateron
+>   *
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220084426.3333841-1-angelo.compagnucci%40gmail.com
