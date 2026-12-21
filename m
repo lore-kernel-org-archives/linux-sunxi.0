@@ -1,108 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873164;
-	b=NtzGndcNwWbuhFxc2OFwqkX3Da2clyZT0zqK4ggIySUrLUKN9BGROSMoXz3DxlcODRjK
-	 FxQuv3C+HB07/1wxYOlylmrr/DyN8c+BSRFUlY7DRb5WV7eE+fmknWMD9hINKab8oruZi
-	 Ar2ivqldJ53quWJxvgknRyeLjXC6N7Lg8r0dxPgyVWVz1B51ZtNYrIwodakyfqYsfMhia
-	 S23GD1IJlLDH8G0fKin18fkKzHCmfBTXCYSXOd3eRhywNcibGxKfHEm06rsl0pFudE6hS
-	 49u6Wi48ndImdrRSo4EQAC63EgVioX58gIBi43lhnp9jL9/x2jxpADJCOP/LZzROSJw==
+	t=1797873221;
+	b=hKEfXBYMwC65XOU7J1+hz4Ut68iyKLKbPVo8uqdBZLogq6y5YZhnYbq8gp1yvWbbNyBa
+	 /fLbZfBVjPfy/OlYEbxBL8ptdpc4DC47PsqQlPZ7FZ4Sh3W66dUMRGzHBoJnTAn92w5Xm
+	 wDYg1RlxPy3SyGH98U5+tl5/ortcpcyrc+mH30M6AeGWv2pAGIBf9jp0GtrVOe3CfSg7I
+	 Lkwmy4/ql3RwdTPhHlsbfKQLFP9cmYVDQEhH5oqZnyFtbQx64fNHkPqlo/lfQ/bJcfv1x
+	 SWwXt+zSxJHxtebejCX+LCiJFvsaffYKRqyDo2TTPoQmNBlNh9oFO1BkyqozuNXFnJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873164;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=3OzPqZ+nNiybxH/XNRXdb1P29IWPLNuOpjQ8c1VgAMI=;
-	b=o2c9y8OcPQohyTgSY50Np2GJ8DCB7+s/IZvpfpcXJkgtH+r/bUAnBJ65I6dD1MRAkgHU
-	 bGwaTk05XK1E4a7ngVQZqTGAuWgSKI+cR3sapzdNj6E4hDqs/0yPehY9h1x9jTukGOmGT
-	 GmbT/SjDSt3yDZCglHAVTOV/wWABEt+gfrWqIisCtmKjoOm05+rsBdI8TOHJcuir9mC1x
-	 6t9a9SZ3HP1+kUDRNs1vb15aIsqulBkx4rOvb38yU0ShuliwNL5lPnyZjvrrFBnvklWNl
-	 3idOmzbtKGGDG22TTHBpML+wgVI83sDqgAxXUuqLsoKKQForQ8V+JqbQHiULkDN7D5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873221;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=sGKGrZeryKY0ObcJCMHAG05fj4JLsyvFQ3EtVdPR6/Y=;
+	b=xdfz/eDCzkmr7Yvt3C1SUYU3DzuS85DoIGwDDS/X9aAZQcfrLV97ZYonQ+Z9iSpKRXqf
+	 BZnlOB1exovalChfjWzHWkR0rlW1n7t+Uj71o0wkhgO5sxlUIWw5kma8w+SaNiTY62bJ2
+	 rW598BLVe4TzmGvZN2fdPCPTkEJ9bl0+D0jfZ/bC2FrwouPFyu1RrfYDZNYkHvuaAmUIS
+	 RRfm4yIzamnLZrQw5dF9Tbevnal8EZAiznKzn108PXZ6wXxQMfq58pD3ygOGfO+GoK8FI
+	 c/BpFqKoqpgfMVQPlA95FAcCU4gqsdc9ZwqutLQ3agYRfYZn/OsF4somMl3Zklj8eow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VLEQbrZo;
-	arc=none smtp.remote-ip=209.85.210.43
-Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCqvnDDu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4327B606A31A
-	for <linux-sunxi@lists.linux.dev>; Mon, 21 Dec 2026 17:12:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4327B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4C4960A2610;
+	Mon, 21 Dec 2026 17:13:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VLEQbrZo
-Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-866709790c8so473616a34.0
-        for <linux-sunxi@lists.linux.dev>; Mon, 21 Dec 2026 09:12:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797873163; x=1798477963; darn=lists.linux.dev;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3OzPqZ+nNiybxH/XNRXdb1P29IWPLNuOpjQ8c1VgAMI=;
-        b=VLEQbrZoEyiOtIf9McZ3f1oXExerTx7PLZlXDDXq0ImZRRJX6E3zjreMChQ1L1NZXv
-         /+QtPspHNAMYZCCqZVDmJqEXQ8YxXmDK3a2FqgXKxjWnJU18va4g7/v5cAcWmyYdZdCE
-         U111ijs6b+E9juntCFtGKIu5EVWPzyOhWBbaV03TU01sH6hEWyh9C5osMpfZYL9u712u
-         +k8zCyHw86MEpGp8/jv7EIfvSwPHYqg0gEJWjhf3JS70PT8Dja1kJrMXZiKQ/ngretwt
-         ssradFp9teGFy67kLN+s0Pv3EJtYyRguSLQc6U2K0LnzNeEhPEkvTA4XuMd9FTKLy16N
-         Ya6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797873163; x=1798477963;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3OzPqZ+nNiybxH/XNRXdb1P29IWPLNuOpjQ8c1VgAMI=;
-        b=tKPxs7iQaOEoUfmYGkj2BlIiKdLKKOigrGnlDl/NJW000I+kBjrFfXi+9xmVkCUM30
-         MdsR9u+jjQTuUzjOxRR8+x6IdeGRsvPO6RS8kS58J238PIZhqVpA+M3W5SmpBYzlE0+z
-         oKA4If0eGmg9Q0vymWWtww6zn4NYkcLCCp8pK7BTojSh6hgOll95CBb3HNiAXB0h5ajg
-         2mOsPSugPqUUKxBlf08mmVQ9/UeC8gVdvqhp2VLAISWeDHDqZAFznEhG2EUGY3VeN03K
-         5eszTsNOozr59xigO8rnXi+AvehoNrRrJZmsaAyMjPKO8+iBhIi/Bkew5JAq126P3N96
-         dbaw==
-X-Forwarded-Encrypted: i=1; AL+hErFfROibNqBqeT2JGT43otn390sYbR8XkVRIaY7UN5sOjLRue5900THfOVQ3xqPykA8ICYBAbzWJALygyg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFChV4DeSogzqjPj0KXNgbZ3PmWVh0cLYhPOGdVdmqkLGJQrt8p
-	L8IydVUjrqa+MOuyr8+g+FK8QNtiKxJfT7+2C+ebxn4dSW6/+LgrXQ7f
-X-Gm-Gg: AZFdTZeFl4QtCoyDXTOoXQEZ9UxThi08YanT5a+T/qxf4OOGbcwOtczYvk4BMJKDpSJ
-	YOXkN6G5Lu77wZuQ8pkJBEg1b8i9Svf2jxLn6StyevKrDuN3qAAtMLEHG/Sli8nLxOBJJgJ4gKa
-	jR11HQH0/osqDwIEB/+gF69DlTUWddmSy77me/gvoTngzo6IybuIiTxaO9cOZk09Y4QmHCOftl4
-	h/PofZJ7Gq30s89yvygAD80inChSJ80Kz3XYAq4SbdlooWzLdElf0J2HBV1WAq1Zea5cJHa4LUU
-	mIKRSOntk9GU1IyyyHKY5Z7xsmHWoMV9y08jule66ZTd2l000PHp80m/5NoKkLa6s8RiiUNIExz
-	plihHBVwdGazFfJ3h7SLRJJntN6L7W9uruUD2gWMb21Oz9IXX0YGufFTw2jEfbBujNcIvCZDAeb
-	gc7ebala8CtAO2U8xMwFIZkCii3y5xNfs8Z+reBslGQXqkQ92vgLneV5vUFRhvG4XG0cIjzTRWi
-	4M02TzxjJ14W3kK41Ijq4j/uL5neli6Y+0p17idekAOKCy3MUq7Z/LWhlfYji9ejXSmPNXeDVt6
-	JjoSoNzq3yP2lt2fskDgrA8lV17zDD9u7HF9yOz0kids8/XHHKeMiW7UjzEDUGwceS9IM5NF+LV
-	+C4nFdGVmJi7L
-X-Received: by 2002:a05:6830:a20c:20b0:862:c62a:aa92 with SMTP id 46e09a7af769-8664ba30c53mr4260407a34.8.1797873163077;
-        Mon, 21 Dec 2026 09:12:43 -0800 (PST)
-Received: from hp ([71.12.40.102])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8666655dc92sm4557980a34.18.2026.12.21.09.12.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 09:12:42 -0800 (PST)
-From: Tim Michals <tcmichals@gmail.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Tim Michals <tcmichals@gmail.com>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	linux-sunxi@lists.linux.dev,
-	linux-remoteproc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 3/7] dt-bindings: remoteproc: Add Allwinner A523 RISC-V remote processor
-Date: Mon, 21 Dec 2026 11:12:26 -0600
-Message-ID: <20261221171226.2103024-1-tcmichals@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261102-warping-victorious-shrew-7cee1e@quoll>
-References: <20261101185735.762559-1-tcmichals@gmail.com> <20261101185735.762559-4-tcmichals@gmail.com> <20261102-warping-victorious-shrew-7cee1e@quoll>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OCqvnDDu
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D1161F000D9;
+	Mon, 21 Dec 2026 17:13:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797873221;
+	bh=sGKGrZeryKY0ObcJCMHAG05fj4JLsyvFQ3EtVdPR6/Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OCqvnDDuhVzm9JR/v8OKmf53+xUYgSzuFvfcToiFA1PrscGgHg1faICVEtAGYjht3
+	 eSMhHkbC0wBq65y6gYKKuSTfeWaN+ypp2GEWgWEP/euQjQIILPQTsYvzG1p4E2YIRd
+	 biNF6xbGgrmgyhe9MAlasDPvH/ZBl4zCg7fAAs4Wit0ywGWnGZsNzGAFYMOk1yW7dD
+	 IUmIOTkL7AUXju6M8UFGdQjGR1c+YOWamW+q73ENFPY+f/Q11KbCpnaUXi6IUkOZAi
+	 UVl3P25BY+3MhSIsHznfmdW9CE1a/ONU57Z/bb0ddVw122opCq5RJKW5Y2BN75H1ui
+	 1eyg99684Xg7A==
+Message-ID: <sashiko-outbox-281999@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 2/7] mailbox: sun55i: Add Allwinner A523 message box
+ driver
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Tim Michals" <tcmichals@gmail.com>
+Cc: linux-sunxi@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261221165702.2096171-3-tcmichals@gmail.com>
+References: <20261221165702.2096171-1-tcmichals@gmail.com>
+ <20261221165702.2096171-3-tcmichals@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -112,38 +61,268 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Mon, 21 Dec 2026 17:13:40 +0000
 
-On Mon, Nov 02, 2026 at 11:19:54AM +0100, Krzysztof Kozlowski wrote:
-> and here, same comments as for v2.
+Thank you for your contribution! Sashiko AI review found 6 potential
+issues to consider:
+- [Medium] mailbox: sun55i: stale TX IRQ after timeout drops succeeded
+  held message
+- [Medium] mailbox: sun55i: sun55i_msgbox_tx_irq() lacks active-channel
+  check
+- [Medium] mailbox: sun55i: missing MMIO read-back in
+  sun55i_msgbox_shutdown()
+- [Medium] mailbox: sun55i: missing MMIO read-back in
+  sun55i_msgbox_probe()
+- [Medium] mailbox: sun55i: missing MMIO read-back before EOI in IRQ
+  handlers
+- [Low] mailbox: sun55i: unbalanced deassert on shared resets in probe()
+--
 
-Yes, v3 did not explain why memory-region can have fewer than three
-entries. v4 does.
+commit e8618805584f682ae3ca0c0e395ade81ff5f0d7f
+Author: Tim Michals <tcmichals@gmail.com>
 
-Which regions are needed depends on how the firmware loaded into the
-E906 is built, not on the SoC:
+mailbox: sun55i: Add Allwinner A523 message box driver
 
-- vram: the virtio vring and buffer pool, a shared-dma-pool. Needed
-  only by firmware that uses virtio (rpmsg). The pool can be in DRAM
-  or in one of the E906 SRAMs.
-- dram: firmware code and data in DRAM. Needed only by firmware linked
-  to run from DRAM; firmware linked to the two SRAMs has no DRAM
-  sections.
-- trace: the trace buffer. Needed only by firmware that has one.
+This commit adds a mailbox controller driver for the Allwinner sun55i
+(A523) message box, providing 12 channels across the CPUS, HiFi4 DSP,
+and XuanTie E906 RISC-V coprocessors with interrupt-driven RX and TX
+completion.
 
-So firmware that runs only from the SRAMs and does not use virtio
-needs no memory-region at all. When the property is present, vram is
-always first, then dram and trace, in that order. v4 says this in the
-binding description, the same way xlnx,zynqmp-r5fss describes its
-optional virtio regions. fsl,imx-rproc also has minItems: 1 on
-memory-region-names since commit ebb21cc5d1c0 ("dt-bindings:
-remoteproc: imx_rproc: Document memory-region-names to avoid implicit
-ABI").
+> diff --git a/drivers/mailbox/sun55i-msgbox.c b/drivers/mailbox/sun55i-msg=
+box.c
+> new file mode 100644
+> index 0000000000000..6aaccc865f1b8
+> --- /dev/null
+> +++ b/drivers/mailbox/sun55i-msgbox.c
 
-The crash interrupt is dropped: the A523 has no line for it.
+[ ... ]
 
-v4: https://lore.kernel.org/r/20261221165702.2096171-1-tcmichals@gmail.com
+> +	en =3D sun55i_msgbox_readl(base + SUN55I_MSGBOX_WRITE_IRQ_ENABLE(route-=
+>remote_n));
+> +	pend =3D sun55i_msgbox_readl(base + SUN55I_MSGBOX_WRITE_IRQ_STATUS(rout=
+e->remote_n));
+> +
+> +	for (p =3D 0; p < SUN55I_CHANS_PER_PROC; p++) {
+> +		int n =3D tx->local_n * SUN55I_CHANS_PER_PROC + p;
+> +
+> +		if (!(en & pend & SUN55I_MSGBOX_WR_IRQ_PEND_BIT(p)))
+> +			continue;
 
-Thanks,
-Tim
+[Severity: Medium]
+Can sun55i_msgbox_tx_irq() call mbox_chan_txdone() on an unbound sibling
+channel and dereference a NULL chan->cl?
+
+WRITE_IRQ_ENABLE lives in the remote processor bank and tx->irq is shared
+across all four channels on a route.  If remote firmware sets a write IRQ
+enable bit for an unbound sibling channel that was previously freed with
+queued TX messages, mbox_clean_and_put_channel() leaves chan->msg_count
+non-zero while setting chan->cl to NULL.  When sun55i_msgbox_tx_irq()
+calls mbox_chan_txdone() -> tx_tick() -> msg_submit(), msg_submit()
+dereferences chan->cl->tx_prepare in hardirq context.
+
+Checking that channel n is started and not shutting down before setting
+done (while still masking and acking the unexpected IRQ bit) would prevent
+this.
+
+[ ... ]
+
+> +		/* Level: mask it before acking */
+> +		en &=3D ~SUN55I_MSGBOX_WR_IRQ_EN_BIT(p);
+> +		sun55i_msgbox_writel(en, base + SUN55I_MSGBOX_WRITE_IRQ_ENABLE(route->=
+remote_n));
+> +		sun55i_msgbox_writel(SUN55I_MSGBOX_WR_IRQ_PEND_BIT(p),
+> +				     base + SUN55I_MSGBOX_WRITE_IRQ_STATUS(route->remote_n));
+> +		__set_bit(p, &done);
+> +	}
+> +
+> +	spin_unlock_irqrestore(&mbox->lock, flags);
+
+[Severity: Medium]
+Will the level-triggered write IRQ re-fire spuriously here because the
+posted MMIO writes are not read back before GICv3 EOI?
+
+On ARM64, writel() uses Device-nGnRE with early write acknowledgement,
+and gic_eoi_irq() only writes ICC_EOIR1_EL1 without flushing posted
+writes to peripheral banks behind the r_ccu and mcu_ccu bridges.  At the
+end of a TX burst when mbox_chan_txdone() submits no further message, the
+level-high interrupt line can still be asserted at EOI and re-trigger
+sun55i_msgbox_tx_irq() with IRQ_NONE.
+
+sun55i_msgbox_rx_drain() has the same gap for the final route
+(local_n =3D=3D 2) in sun55i_msgbox_irq(), where no subsequent read from the
+ARM bank flushes the write to READ_IRQ_STATUS before EOI.  Reading back
+the status or enable register before returning from each handler flushes
+the posted writes.
+
+[ ... ]
+
+> +	/*
+> +	 * The core calls send_data() only with no request active, so a message
+> +	 * still held here is one it gave up on (a blocking send timed out):
+> +	 * drop it rather than send it after this newer one.
+> +	 */
+> +	__clear_bit(n, &mbox->tx_held);
+> +
+> +	/*
+> +	 * Writing a full FIFO corrupts its count, so never do it. If full,
+> +	 * hold the message and arm the write IRQ to send it once a slot frees.
+> +	 * Returning 0 ensures the mailbox core tracks active_req and does not
+> +	 * leave dangling pointers in msg_data.
+> +	 */
+> +	full =3D sun55i_msgbox_tx_count(mbox, remote_id, remote_n, p) >=3D SUN5=
+5I_FIFO_MAX;
+> +	if (!full) {
+> +		sun55i_msgbox_writel(msg, mbox->regs[remote_id] +
+> +				     SUN55I_MSGBOX_MSG_FIFO(remote_n, p));
+> +	} else {
+> +		mbox->tx_held_msg[n] =3D msg;
+> +		__set_bit(n, &mbox->tx_held);
+> +	}
+
+[Severity: Medium]
+Can a stale TX interrupt after a blocking timeout falsely complete a new
+held message and cause the next send to silently drop it?
+
+When a blocking mbox_send_message() times out, the mailbox core clears
+chan->active_req and returns -ETIME without notifying the driver, leaving
+tx_held and the write IRQ armed.  Because sun55i_msgbox_tx_irq() drops
+mbox->lock before calling mbox_chan_txdone(), a subsequent send can race
+with the stale completion:
+
+CPU0                                 CPU1
+mbox_send_message(msg1) -> -ETIME
+  (tx_held[n] and WR_IRQ stay set)
+                                     sun55i_msgbox_tx_irq()
+                                       lock(&mbox->lock)
+                                       write tx_held_msg[n] (msg1) to FIFO
+                                       unlock(&mbox->lock)
+mbox_send_message(msg2)
+  sun55i_msgbox_send_data(msg2)
+    FIFO full (refilled by msg1)
+    tx_held_msg[n] =3D msg2
+    set tx_held[n]
+                                       mbox_chan_txdone()
+                                         completes msg2 with 0
+mbox_send_message(msg3)
+  sun55i_msgbox_send_data(msg3)
+    __clear_bit(n, &mbox->tx_held)   <-- msg2 silently dropped
+
+msg2 returns success to its caller even though it was never written to
+the hardware FIFO, and either the next send or sun55i_msgbox_shutdown()
+discards it.  msg1 is also sent after its caller received -ETIME.
+
+[ ... ]
+
+> +	spin_lock_irqsave(&mbox->lock, flags);
+> +	set_bit(n, &mbox->shutting_down);
+> +	val =3D sun55i_msgbox_readl(base +
+> +				  SUN55I_MSGBOX_READ_IRQ_ENABLE(local_n));
+> +	val &=3D ~SUN55I_MSGBOX_RD_IRQ_EN_BIT(p);
+> +	sun55i_msgbox_writel(val,
+> +			     base + SUN55I_MSGBOX_READ_IRQ_ENABLE(local_n));
+> +	__clear_bit(n, &mbox->tx_held);
+> +	__sun55i_msgbox_tx_irq_enable(mbox, remote_id, remote_n, p, false);
+> +	spin_unlock_irqrestore(&mbox->lock, flags);
+> +
+> +	/* The handler delivers outside the lock: let it finish */
+> +	synchronize_irq(mbox->irq);
+> +
+> +	/* Release the line only if this channel's startup() got it */
+> +	if (test_and_clear_bit(n, &mbox->tx_irq_held))
+> +		sun55i_msgbox_tx_irq_put(mbox, local_n);
+
+[Severity: Medium]
+Should sun55i_msgbox_shutdown() read back READ_IRQ_ENABLE and
+WRITE_IRQ_ENABLE before unlocking and calling synchronize_irq()?
+
+Neither spin_unlock_irqrestore() nor synchronize_irq() flushes posted
+Device-nGnRE writes across AXI/AHB bridges on ARM64, and reading
+WRITE_IRQ_ENABLE on the remote bank does not flush the earlier write to
+the ARM bank.  If an interrupt fires while either disable write is still
+in flight, synchronize_irq() can return before the handler runs, allowing
+the ISR to observe chan->cl =3D=3D NULL in mbox_chan_received_data() or
+tx_tick() after mbox_clean_and_put_channel() tears down the channel.
+
+sun6i_msgbox_shutdown() reads back its enable register before calling
+synchronize_irq() for this reason, as added in 41cdea157165 ("mailbox:
+sun6i-msgbox: Synchronise IRQ during channel shutdown").
+
+[ ... ]
+
+> +	for (i =3D 0; i < SUN55I_MAX_PROCESSORS; i++) {
+> +		rst =3D devm_reset_control_get_shared_by_index(dev, i);
+> +		if (IS_ERR(rst))
+> +			return dev_err_probe(dev, PTR_ERR(rst),
+> +					     "failed to get reset %d\n", i);
+> +
+> +		ret =3D reset_control_deassert(rst);
+> +		if (ret)
+> +			return dev_err_probe(dev, ret,
+> +					     "failed to deassert reset %d\n", i);
+> +	}
+
+[Severity: Low]
+Does leaving these shared reset controls deasserted leak
+rstc->deassert_count?
+
+For shared reset controls, Documentation/driver-api/reset.rst requires
+reset_control_deassert() and reset_control_assert() calls to be balanced,
+and devm_reset_control_release() only drops the handle reference without
+asserting.  If another consumer shares any of these reset lines, each
+probe deferral, probe failure, or bind/unbind cycle leaks
+rstc->deassert_count, preventing the line from ever being asserted or
+causing reset_control_reset() to fail with -EINVAL.
+
+Unlike sun6i-msgbox, which uses exclusive reset controls where
+deassert_count is unused, this driver requests shared handles.  If this
+driver is the sole Linux owner and intends to leave the lines deasserted,
+fetching all four exclusive handles before deasserting any would avoid
+the leak.
+
+[ ... ]
+
+> +	for (local_n =3D 0; local_n < SUN55I_NUM_ROUTES; local_n++) {
+> +		const struct sun55i_route *route =3D
+> +			&sun55i_msgbox_routes[local_n];
+> +		void __iomem *base =3D mbox->regs[SUN55I_PROC_ARM];
+> +		void __iomem *wr_en =3D
+> +			mbox->regs[route->remote_id] +
+> +			SUN55I_MSGBOX_WRITE_IRQ_ENABLE(route->remote_n);
+> +		u32 val =3D sun55i_msgbox_readl(wr_en);
+> +		int p;
+> +
+> +		sun55i_msgbox_writel(0, base + SUN55I_MSGBOX_READ_IRQ_ENABLE(local_n));
+> +		sun55i_msgbox_writel(U32_MAX, base + SUN55I_MSGBOX_READ_IRQ_STATUS(loc=
+al_n));
+> +
+> +		for (p =3D 0; p < SUN55I_CHANS_PER_PROC; p++)
+> +			val &=3D ~SUN55I_MSGBOX_WR_IRQ_EN_BIT(p);
+> +		sun55i_msgbox_writel(val, wr_en);
+> +	}
+> +
+> +	/* The ARM bank interrupt signals messages received by this processor */
+> +	irq =3D platform_get_irq_byname(pdev, "arm");
+> +	if (irq < 0)
+> +		return irq;
+> +
+> +	ret =3D devm_request_irq(dev, irq, sun55i_msgbox_irq, 0,
+> +			       dev_name(dev), mbox);
+
+[Severity: Medium]
+Is an MMIO read-back needed here before devm_request_irq() unmasks the
+ARM bank interrupt?
+
+devm_request_irq() unmasks the interrupt in the GIC before
+devm_mbox_controller_register() runs, while every chan->cl is still NULL.
+If firmware or an earlier kernel left a read interrupt armed, the posted
+Device-nGnRE writes to READ_IRQ_ENABLE and READ_IRQ_STATUS may not have
+landed before the GIC unmasks the line, allowing sun55i_msgbox_irq() to
+run and dereference chan->cl in mbox_chan_received_data().
+
+Reading back READ_IRQ_ENABLE from the ARM bank (and WRITE_IRQ_ENABLE from
+each remote bank) after clearing them would flush the posted writes
+before requesting the interrupt.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221165702.2096=
+171-1-tcmichals@gmail.com?part=3D2
