@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873054;
-	b=SPKj8/3QFYQ+TONnDfBBminqZf3BTsUyVdshYg2fLquZOvF6HaNfiJUrmO7vCrLmFs5b
-	 Noh+xe3UjIJMNMH8KKj/GSnVHdqFAX0+GXuFJdwdveLN/yJvWSgk1M3uJ/BG1jbO3jkZr
-	 mOsw/Mt1CfPiRNiQZnKRHIX4gRJ41LRX4kMvHLpNq8X2sG5l/qs/oQ7aNcsP6RzISVHMt
-	 qTq11Xyz8mlNn1gR0PMca1alicoFyM+0RBw1FXHSuC8wIGh2qKLuvsbI9n377+oW3HeXn
-	 /rzaHxZ6Ba0iKRPIb2jEJgmZTnPA2Se9f3u5e9z939kyu8g32/t16Lz6sG7nHFNjd0g==
+	t=1797873155;
+	b=smW8QGH9oi3OlZ6H0TysO5Zc0Czksx+ltapfRNQ4Fypt131SXKozzq5MnJD2iPTLA4Iu
+	 G6t+RbPhXYflYV3h+1tM+29O6EGs0A8H10lyaB3dTXaO3ifvt89XUhD03C6nCzzby+KcZ
+	 pyWP3AH+KnT88bVvLpBH6Ve/L6DmEIvBWaDYmDmklDVnM18r3fHM9GxO9ipJ/xlhNCXlr
+	 Ec3/Z+cq33263rxcOVx0i1X/6z0Lp4XD14+If4ll80tdwF7/kwsS+DmjFnjdX0ZV+HcUW
+	 FRhueE0DpqEItuHEr21MMYNl9BCWBBYQy4JPtKB/GdOJHA0+SxGQORRitlRo0nPsU/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873054;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873155;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=xfVkI4Km2nBXaxL29KPyNkuZvw3JNSmO1jhYOc325Gw=;
-	b=L0E9ha5Jc3c9FEq5BXrGYMTvlw0cqb2usStofAVU2v8Wj3EH92x80ssPyV7XEXkYLr8+
-	 4NQ6oRNXWBUYI9K6ujjc0wrUEVqiO2XZXIm5GW/4+ELtjm1BV9mqaUK3DCddA8S4AA/30
-	 P8Yvxz0LJa8ytE0JKim3EneUy5HnVkIjROCRyXdQZDgf4XPvfpw/Bejm7gOF6RS6MHkTa
-	 aWzWvTvE9d/O9A5KDwv5fvfZF3M+nfXfKb8FVHyosQ06BKnLzoWYOlmXgclqDTaR4aqMg
-	 ucv1AoJaeW4uh8IiCSsIFuH4y2Q/eE30hShRy4E+y+TTuEz7w9fzxxxWAysR2RXXFeA==
+	bh=zDcaMirf6ZKqcmIjOUYiY926vX4kH5m+N/Jmlf38MDw=;
+	b=1Nu7z38xhngBU4+v0xX796FCb+myF4ak7NqHpuoR1phOCTbEXlxWxfy4ynN//CWEbTar
+	 v6eruTP+pTDDrOUWSgTb0fbE64rVJMgNCEdZa+Z2Z6XhDCid5//ZfpZPzac2isqVva0/0
+	 VefoF7VhmePF7iEN6hCcOjFHba/OMb5fm9ZGUwdULzXQpLtyAQ7nofrLnXBOBuNVLzi/r
+	 /3I2aY7IG4WKHFudD6NXIGoYqh9wy1WCiOT0Iu6aSJeQ+e5UINaIWwY7QS94DM4FwLHH/
+	 OEAYeHzDqb29NApLa58nX1NE3wLa+KqM+8ioJIGhyL7gl/S19yg6mZJAZw4qcWlw6UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PxHXUiQQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L73jRSG+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9AA2606A31A;
-	Mon, 21 Dec 2026 17:10:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 478DE606A31A;
+	Mon, 21 Dec 2026 17:12:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PxHXUiQQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DC7C1F000D9;
-	Mon, 21 Dec 2026 17:10:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L73jRSG+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBC391F000D9;
+	Mon, 21 Dec 2026 17:12:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873054;
-	bh=xfVkI4Km2nBXaxL29KPyNkuZvw3JNSmO1jhYOc325Gw=;
+	s=k20260515; t=1797873155;
+	bh=zDcaMirf6ZKqcmIjOUYiY926vX4kH5m+N/Jmlf38MDw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=PxHXUiQQQFPEjDAQFcOYhKl8fbQj1Un74J6lKc6N3GYa1idZdp4tiP5vqRLo2xBkO
-	 SJhsoB3Qsbam3ge8uPVgBqxhd1nN1QDTDfH67CTDwiz7lKuxkxP0XFRPnjYHntUwR9
-	 rsKtkKUh9vcFFmizGfws7dFNHaF9p6JcgTURnj4qFsc/x6NZuUgeaTO+LrUu+4ewD4
-	 e+qUh/07z+JpT7nFBqM5DLHWdKUMFb7pWs/U7THf4/rxvXg9DF9oyoZnwJ4gAtSXaE
-	 2p20PTpSQAmtRlpatSRGtn1bCNaYvP7n5EnrQqyGcjVM0kkzq934xdMhe2wRS0sen4
-	 haOZvmynPA5DQ==
-Message-ID: <sashiko-outbox-281997@kernel.org>
+	b=L73jRSG+qI1mL1pFaqO9SRovlBiG3VA1yYVUepOYZ4bjDYEcZ4G44Jxr/XymOlg0p
+	 fjujzIbg0VWjQnD7qTRbwI+lX1Dh3LTRlckqglomjMI8cXNrdZO1MOctY/qszHz7XC
+	 WOD6FyKbWrIbJlzC3FkKYvTGfwhpnzxrAfx/nFgfNCP8bE3SQMPSXjVVbiHSsbZlvl
+	 B33tM3HtiHdCDnpOuzrjyZHpMtDqvvR6zMHq+zBLAz6JaWMhoQaKCpNuzYO4RX9uP5
+	 icuO8OwpQnhqLqkAFsiwb+4tA650szNG8nOMET3nXvXhQ/KcFfIAoL5khGW9sE+iPw
+	 TnF8ReTQ09z8w==
+Message-ID: <sashiko-outbox-281998@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 5/7] arm64: dts: allwinner: a523: Add message box and
- remoteproc nodes
+Subject: Re: [PATCH v4 7/7] remoteproc: sunxi: Add KUnit tests
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tim Michals" <tcmichals@gmail.com>
 Cc: linux-sunxi@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261221165702.2096171-6-tcmichals@gmail.com>
+In-Reply-To: <20261221165702.2096171-8-tcmichals@gmail.com>
 References: <20261221165702.2096171-1-tcmichals@gmail.com>
- <20261221165702.2096171-6-tcmichals@gmail.com>
+ <20261221165702.2096171-8-tcmichals@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
@@ -61,57 +60,128 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 17:10:53 +0000
+Date: Mon, 21 Dec 2026 17:12:34 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] arm64: dts: allwinner: a523: raw shared PRCM reg in rproc
-  instead of syscon
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] remoteproc: sunxi: kunit: static software_node reuse causes
+  UAF
+- [Low] remoteproc: sunxi: kunit: swnode freed before reset controller
+  unregistration
 --
 
-commit 15fd89c9c6b49a16f4a55433b2f5b9a578006977
+commit 24eeecdac7bcd2d4520cb0575a3a35af4b0799db
 Author: Tim Michals <tcmichals@gmail.com>
 
-arm64: dts: allwinner: a523: Add message box and remoteproc nodes
+remoteproc: sunxi: Add KUnit tests
 
-This commit adds the message box and XuanTie E906 remoteproc device nodes
-to the Allwinner A523 SoC dtsi.
+This commit adds 25 KUnit tests for the Allwinner sunxi remoteproc driver,
+using KUnit static stubs for MMIO along with fake clocks and a fake reset
+controller on a software node.
 
-> diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/=
-boot/dts/allwinner/sun55i-a523.dtsi
-> index 78e16af38dff5..d15349d739b97 100644
-> --- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
-> +++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+> diff --git a/drivers/remoteproc/tests/sunxi_rproc_kunit.c b/drivers/remot=
+eproc/tests/sunxi_rproc_kunit.c
+> new file mode 100644
+> index 0000000000000..c75b648b83b47
+> --- /dev/null
+> +++ b/drivers/remoteproc/tests/sunxi_rproc_kunit.c
 
 [ ... ]
 
-> @@ -1142,5 +1167,27 @@ npu: npu@7122000 {
->  			resets =3D <&mcu_ccu RST_BUS_MCU_NPU>;
->  			power-domains =3D <&ppu PD_NPU>;
->  		};
+> +static const struct software_node mock_rst_node =3D {
+> +	.name =3D "sunxi-rproc-test-rst",
+> +	.properties =3D (const struct property_entry[]) {
+> +		PROPERTY_ENTRY_U32("#reset-cells", 1),
+> +		{ }
+> +	},
+> +};
+
+[ ... ]
+
+> +static void mock_remove_swnode(void *dev)
+> +{
+> +	device_remove_software_node(dev);
+> +}
 > +
-> +		rproc: remoteproc@7130000 {
-> +			compatible =3D "allwinner,sun55i-a523-rproc";
-> +			reg =3D <0x07130000 0x1000>,
-> +			      <0x07280000 0x40000>,
-> +			      <0x072c0000 0x40000>,
-> +			      <0x07010364 0x4>;
-> +			reg-names =3D "cfg", "sram-a3-0", "sram-a3-1", "remap";
+> +static struct device *mock_swnode_device(struct kunit *test, const char =
+*name,
+> +					 const struct software_node *node)
+> +{
+> +	struct device *dev =3D kunit_device_register(test, name);
+> +
+> +	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, dev);
+> +	KUNIT_ASSERT_EQ(test, device_add_software_node(dev, node), 0);
+> +	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, mock_remove_swnod=
+e, dev), 0);
+> +	return dev;
+> +}
 
 [Severity: Medium]
-Should the shared remap register at 0x07010364 be exposed through a syscon
-phandle rather than as a raw reg entry on the remoteproc node?
+Can reusing the static mock_rst_node and mock_rproc_node across consecutive
+tests trigger a use-after-free under CONFIG_DEBUG_KOBJECT_RELEASE?
 
-Register 0x07010364 sits in the R-PRCM block and is shared with the HiFi4
-DSP, with the E906 driver owning only bit 1.  Passing it as a raw reg entry
-forces sunxi_rproc_register_mem() to map it unclaimed via devm_ioremap(),
-and sunxi_rproc_prepare()/sunxi_rproc_unprepare() do unlocked RMWs on it.
+At test exit, device_remove_software_node() drops the swnode's kobject
+refcount to zero via swnode_put() without unlinking it from swnode_kset.
+With CONFIG_DEBUG_KOBJECT_RELEASE enabled, kobject_release() delays
+__kobject_del() and software_node_release() by 1 to 4 seconds.
 
-Once a HiFi4 DSP driver or R-PRCM syscon node is added, the reg ranges will
-overlap and concurrent updates to other bits in 0x07010364 will race.
-Exposing the R-PRCM block as a syscon lets consumers serialize updates with
-regmap_update_bits() without overlapping reg declarations.
+When the next test immediately calls device_add_software_node() with the
+same static software_node, software_node_to_swnode() matches the dying
+swnode by pointer equality and swnode_get() increments its zero refcount,
+causing a refcount addition-on-0 warning before the delayed release frees
+the swnode while later tests are still using it.
+
+Registering the static software nodes once in suite_init (and unregistering
+them in suite_exit), or allocating unnamed per-test software_node structs,
+avoids re-acquiring a dying swnode.
+
+> +
+> +static struct mock_providers *use_mock_providers(struct kunit *test,
+> +						 struct test_context *ctx)
+> +{
+
+[ ... ]
+
+> +	/* The reset controller; every line starts asserted */
+> +	rst_dev =3D mock_swnode_device(test, "sunxi-rproc-test-rcdev",
+> +				     &mock_rst_node);
+> +	mp->rcdev.ops =3D &mock_rst_ops;
+> +	mp->rcdev.owner =3D THIS_MODULE;
+> +	mp->rcdev.dev =3D rst_dev;
+> +	mp->rcdev.nr_resets =3D NR_RST;
+> +	for (i =3D 0; i < NR_RST; i++)
+> +		mp->asserted[i] =3D true;
+> +	KUNIT_ASSERT_EQ(test,
+> +			devm_reset_controller_register(rst_dev, &mp->rcdev), 0);
+
+[Severity: Low]
+Does teardown remove and free rst_dev's software node while mp->rcdev is
+still registered on reset_controller_list?
+
+mock_swnode_device() adds mock_remove_swnode() after
+kunit_device_register()'s unregister action, while
+devm_reset_controller_register() ties reset_controller_unregister() to
+rst_dev's devres cleanup inside device_unregister().  Because
+reset_controller_register() caches dev_fwnode(rst_dev) in mp->rcdev.fwnode
+without taking a reference, a concurrent reset lookup can race with the
+inverted teardown:
+
+CPU0 (kunit teardown)             CPU1 (concurrent probe)
+mock_remove_swnode(rst_dev)
+  device_remove_software_node()
+    swnode_put()  (frees swnode)
+                                  reset_control_get()
+                                    __reset_find_rcdev()
+                                      device_is_compatible(rcdev->dev, ...)
+                                        <-- use-after-free
+device_unregister(rst_dev)
+  devres_release_all()
+    reset_controller_unregister()
+
+Unregistering mp->rcdev via a KUnit action added after mock_swnode_device(),
+or moving mock_remove_swnode() to a devm action registered before
+devm_reset_controller_register(), keeps teardown in reverse order.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221165702.2096=
-171-1-tcmichals@gmail.com?part=3D5
+171-1-tcmichals@gmail.com?part=3D7
