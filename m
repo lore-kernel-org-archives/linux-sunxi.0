@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797872910;
-	b=YnM3xD63YQpQzni5in2stWj46heAgn6Ab28tpnPabEYs/hAl75kwXE/uYU+MHAW46txD
-	 2AbXdS2uyMABf7m3Qh8rG2/Cwg64S8S7iZFYHpH9brjS+E1Y/ETD6RiCBMFStrNnx/E92
-	 g9cPwmo278/PGoyP2scztIIJtHm8d80rzhKFSPel33mZaSbrllff+/rR2lGrHE6hAkZwx
-	 Y0CoDkspZwDz4kOF2Skhqxv8ZOWCNYVR8U6saKYak9Awn5aGxeTRsNfyNWcrJ9kuf/zQi
-	 ftoizMiHyvzQsXQh7goWCFFCbWAjKl26tHiGLngTwSanIoq/9qlNx4WVYnaKizjIRJA==
+	t=1797873054;
+	b=SPKj8/3QFYQ+TONnDfBBminqZf3BTsUyVdshYg2fLquZOvF6HaNfiJUrmO7vCrLmFs5b
+	 Noh+xe3UjIJMNMH8KKj/GSnVHdqFAX0+GXuFJdwdveLN/yJvWSgk1M3uJ/BG1jbO3jkZr
+	 mOsw/Mt1CfPiRNiQZnKRHIX4gRJ41LRX4kMvHLpNq8X2sG5l/qs/oQ7aNcsP6RzISVHMt
+	 qTq11Xyz8mlNn1gR0PMca1alicoFyM+0RBw1FXHSuC8wIGh2qKLuvsbI9n377+oW3HeXn
+	 /rzaHxZ6Ba0iKRPIb2jEJgmZTnPA2Se9f3u5e9z939kyu8g32/t16Lz6sG7nHFNjd0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797872910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873054;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=xQhtDUgaVDX7sfokGZTCrXbvOwHbxKDTytpRfBFpoqc=;
-	b=0DKgEfERhDstAxyelIlR9GY1i6lxOfIS39nLhlDCv18uoUULw1M4rLsJbJ5l4RYWLKBs
-	 XjLHeYJN4u+uBkBBL90xWsqIWaWIDeWuHGsl1cmc/T/nEmZ7MRB8FYIfPvBCfVj+JRvC8
-	 zvI8b9iId2u+Ip2CV44CVl8k0FdsLOtcxeJHXXMoAKhHr+wCWP2jAKl4s3jsYRfPGEfEN
-	 XbQNMeqvXG8JbM9B0x+YkNoQoCQBqfhr8nlDoZwSd2AHGAolVsBOFf+mL9ESVpYcz3y6P
-	 lG44VSNf+kDfgmX0ctSv6lIUImINbHSieG5aCTDNGb+Jj1hEOTrAKq4P+5t0JiiRGdQ==
+	bh=xfVkI4Km2nBXaxL29KPyNkuZvw3JNSmO1jhYOc325Gw=;
+	b=L0E9ha5Jc3c9FEq5BXrGYMTvlw0cqb2usStofAVU2v8Wj3EH92x80ssPyV7XEXkYLr8+
+	 4NQ6oRNXWBUYI9K6ujjc0wrUEVqiO2XZXIm5GW/4+ELtjm1BV9mqaUK3DCddA8S4AA/30
+	 P8Yvxz0LJa8ytE0JKim3EneUy5HnVkIjROCRyXdQZDgf4XPvfpw/Bejm7gOF6RS6MHkTa
+	 aWzWvTvE9d/O9A5KDwv5fvfZF3M+nfXfKb8FVHyosQ06BKnLzoWYOlmXgclqDTaR4aqMg
+	 ucv1AoJaeW4uh8IiCSsIFuH4y2Q/eE30hShRy4E+y+TTuEz7w9fzxxxWAysR2RXXFeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5OFZ7s5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PxHXUiQQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9417F606A31A;
-	Mon, 21 Dec 2026 17:08:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9AA2606A31A;
+	Mon, 21 Dec 2026 17:10:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j5OFZ7s5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC7BB1F000D9;
-	Mon, 21 Dec 2026 17:08:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PxHXUiQQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DC7C1F000D9;
+	Mon, 21 Dec 2026 17:10:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797872910;
-	bh=xQhtDUgaVDX7sfokGZTCrXbvOwHbxKDTytpRfBFpoqc=;
+	s=k20260515; t=1797873054;
+	bh=xfVkI4Km2nBXaxL29KPyNkuZvw3JNSmO1jhYOc325Gw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j5OFZ7s57gK1cazlimbzWRW2eduJ/1NEU3Tv5DVK5iv746x59VqSLGhBLKZ95cSCj
-	 nuExXY2ckQBQDrg9paGNf4GBk8M2ksH2I29sXE3mCDQQVevjpI1BmgnY9zyqQh9+9B
-	 mvyDIoUv8QPBdaJ9s5pvYAXUIJPJbKV1pDmXivNOkYzCDvBuKzfIGRdEbEeesOFxX/
-	 +Nt6h3x/yoWnOCS4NoiLPC0tRr3nhUftk1unTlqUTednKMFoRUs9kdMkG6E2/5OBD5
-	 S1nlEXN2WAm72nKybZNrXsys0Vbn/z2x3tvf5aDB+zH0aBjVUuPfJyiFKHk0RY5mLD
-	 iiYSjByWqJTYw==
-Message-ID: <sashiko-outbox-281995@kernel.org>
+	b=PxHXUiQQQFPEjDAQFcOYhKl8fbQj1Un74J6lKc6N3GYa1idZdp4tiP5vqRLo2xBkO
+	 SJhsoB3Qsbam3ge8uPVgBqxhd1nN1QDTDfH67CTDwiz7lKuxkxP0XFRPnjYHntUwR9
+	 rsKtkKUh9vcFFmizGfws7dFNHaF9p6JcgTURnj4qFsc/x6NZuUgeaTO+LrUu+4ewD4
+	 e+qUh/07z+JpT7nFBqM5DLHWdKUMFb7pWs/U7THf4/rxvXg9DF9oyoZnwJ4gAtSXaE
+	 2p20PTpSQAmtRlpatSRGtn1bCNaYvP7n5EnrQqyGcjVM0kkzq934xdMhe2wRS0sen4
+	 haOZvmynPA5DQ==
+Message-ID: <sashiko-outbox-281997@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 6/7] mailbox: sun55i: Add KUnit tests
+Subject: Re: [PATCH v4 5/7] arm64: dts: allwinner: a523: Add message box and
+ remoteproc nodes
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Tim Michals" <tcmichals@gmail.com>
 Cc: linux-sunxi@lists.linux.dev, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261221165702.2096171-7-tcmichals@gmail.com>
+In-Reply-To: <20261221165702.2096171-6-tcmichals@gmail.com>
 References: <20261221165702.2096171-1-tcmichals@gmail.com>
- <20261221165702.2096171-7-tcmichals@gmail.com>
+ <20261221165702.2096171-6-tcmichals@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
@@ -60,56 +61,57 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 17:08:29 +0000
+Date: Mon, 21 Dec 2026 17:10:53 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] mailbox: sun55i: missing __force on __iomem casts in KUnit tests
+- [Medium] arm64: dts: allwinner: a523: raw shared PRCM reg in rproc
+  instead of syscon
 --
 
-commit c6a542b7db2212e4e7aa4bee624a131155e532e3
+commit 15fd89c9c6b49a16f4a55433b2f5b9a578006977
 Author: Tim Michals <tcmichals@gmail.com>
 
-mailbox: sun55i: Add KUnit tests
+arm64: dts: allwinner: a523: Add message box and remoteproc nodes
 
-This commit adds a KUnit test suite for the Allwinner sun55i message box
-driver, using KUnit static stubs to redirect register accesses to mock
-banks and a dummy irq chip for TX-done line tests.
+This commit adds the message box and XuanTie E906 remoteproc device nodes
+to the Allwinner A523 SoC dtsi.
 
-> diff --git a/drivers/mailbox/tests/sun55i_msgbox_kunit.c b/drivers/mailbo=
-x/tests/sun55i_msgbox_kunit.c
-> new file mode 100644
-> index 0000000000000..e546f4efd3e23
-> --- /dev/null
-> +++ b/drivers/mailbox/tests/sun55i_msgbox_kunit.c
+> diff --git a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi b/arch/arm64/=
+boot/dts/allwinner/sun55i-a523.dtsi
+> index 78e16af38dff5..d15349d739b97 100644
+> --- a/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
+> +++ b/arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi
 
 [ ... ]
 
-> +/* The mock register behind a driver address: bank, port n, offset */
-> +static u32 *mock_decode(void __iomem *addr, int *bank, u32 *n, u32 *reg)
-> +{
-> +	struct mock_msgbox_fixture *fix =3D kunit_get_current_test()->priv;
-> +	uintptr_t a =3D (uintptr_t)addr;
+> @@ -1142,5 +1167,27 @@ npu: npu@7122000 {
+>  			resets =3D <&mcu_ccu RST_BUS_MCU_NPU>;
+>  			power-domains =3D <&ppu PD_NPU>;
+>  		};
+> +
+> +		rproc: remoteproc@7130000 {
+> +			compatible =3D "allwinner,sun55i-a523-rproc";
+> +			reg =3D <0x07130000 0x1000>,
+> +			      <0x07280000 0x40000>,
+> +			      <0x072c0000 0x40000>,
+> +			      <0x07010364 0x4>;
+> +			reg-names =3D "cfg", "sram-a3-0", "sram-a3-1", "remap";
 
-[ ... ]
+[Severity: Medium]
+Should the shared remap register at 0x07010364 be exposed through a syscon
+phandle rather than as a raw reg entry on the remoteproc node?
 
-> +static struct mock_msgbox_fixture *create_mock_fixture(struct kunit *tes=
-t)
+Register 0x07010364 sits in the R-PRCM block and is shared with the HiFi4
+DSP, with the E906 driver owning only bit 1.  Passing it as a raw reg entry
+forces sunxi_rproc_register_mem() to map it unclaimed via devm_ioremap(),
+and sunxi_rproc_prepare()/sunxi_rproc_unprepare() do unlocked RMWs on it.
 
-[ ... ]
-
-> +	for (i =3D 0; i < SUN55I_MAX_PROCESSORS; i++)
-> +		fix->mbox.regs[i] =3D (void __iomem *)fix->regs[i];
-
-[Severity: Low]
-Should both of these casts use __force to avoid Sparse address-space
-warnings?
-
-In mock_decode(), casting void __iomem * directly to uintptr_t drops the
-__iomem qualifier, and in create_mock_fixture(), casting fix->regs[i] to
-void __iomem * adds it.  Using (__force uintptr_t)addr and
-(__force void __iomem *)fix->regs[i] keeps make C=3D1 builds clean.
+Once a HiFi4 DSP driver or R-PRCM syscon node is added, the reg ranges will
+overlap and concurrent updates to other bits in 0x07010364 will race.
+Exposing the R-PRCM block as a syscon lets consumers serialize updates with
+regmap_update_bits() without overlapping reg declarations.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221165702.2096=
-171-1-tcmichals@gmail.com?part=3D6
+171-1-tcmichals@gmail.com?part=3D5
