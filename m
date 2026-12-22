@@ -1,55 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797922155;
-	b=vdz4biFb1fjQQSB1qXzHgXYySobC6iktNuGjnP9IuIQhW1FwDXLfsocjHAq08Z8jTmcz
-	 dJbnJwbooaQvlf4btJBOj1yFbYqdSb2P46YU80nE1ICMNXI8Q2gFGu8pUO4mraiZmtqWW
-	 zZOinlt8RG3I4fYQV6F9wWIFryKh/GovqqU7wKnOpX19tuigoSh8st8ip3eJZDsFsYGb1
-	 D4ri3zTncLynv2ZQ3ueBbZEM7a6UBOhiJC7EyK10kX6n1E25Be1M2PF47U5qGwsm1/Sco
-	 g0aJHmjwb09uGYt/r5wXnboAilP777ZF8Rct60f1NLNYUNTiRiuSmujZgfOJbdzxbig==
+	t=1797928062;
+	b=GNC5pVgY5LVWG12igIm7LiFiO8z6hNm7ulmiXoF23o81OjwU23Japctfy17nOiQi8v9U
+	 kos0Bx7fwDlEDJpE71Qxq0WA7yxeRgwPYc0YnO7zE1AR+ASQpGZ7Nj835GzvyHLGr93x8
+	 VNakOi1CDmz3TrNLeIZQJF/uuTVOcx1BR+YrS0qUPDjAcd5q7URgoc7uWVa6BYIrVIZUR
+	 ptd6DxLuxALpOih9eaD1lOrwOjH6zfcCsZ5jph4CHOvNkJMqK5nqML0pMZ82EU0fizltz
+	 OLIFCaEus7Djwet7l36aGCjvtnX8fHEssxLi0uC/3U8lRtZp+CuH5o/Az3SYp8SjH9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797922155;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iUAI+qeMStiAlegE+w5FTrHTdFJWEbDP1APmK4+pKCg=;
-	b=OTXZaM3x9XWwCK7m5vHA4k0twGGOl04mfvcc+XXngYLpf9zCtYW8IWaAYFbUwVdIQQC2
-	 eXIIed1tE7RvqVr2JG4AgvKVNTb9F/2bUQ2Ne4MbaOagVw+s2P+Q1tJofJYAmJPcVlq1R
-	 +BhFvv7ZhZG5fP86fG5iauUWegY2J/rKqNk9l7pKrEs5m1fWcB4HWZnK/Bofs+FSh64vu
-	 iRcS4AcGAsbzBqAme/5HAaot1E98hcO0JrSG8ZTw0vBTi28WxIXZ9YmAP4I2hKvANDerg
-	 Xt84xF1ROzX0f90ccGgjW7yuTR3A/af3bKxle5I49Npe/0/iNQ54q0YXDrZpG+K+MHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797928062;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=q/16eQuRSBT5Y+ZBCPh/GjhwpFWmWUVomMKLWgOJt2s=;
+	b=SIr7U126HnUjyuVJrxZuefviIHEDcwTo0vSjryn/ufGaNIHCTHmNhuzPLfgSVIRsUxd2
+	 6Ef5aQIt+XyhU0xSQqw6byohHMCQBn6xXHjs27qSu/6c7sWlkIaPVlZ3iY/Mj12sF67GN
+	 SMJtp6jAUMiEHDZ02ASKSyoqDINFFXd3yq7YskYomZ6+rbOdzio7GZk8IQchQNSm8ShPl
+	 Imp3KZIx4vwdsHlhdg9K98fPTh27k1hOEBuCjpuKiJ3dTAgGYyiC2IG99w4FcaQAUb0/K
+	 HAqAiuYpm+X+gzOHVA6vNHU/qf4rBfC1Esj/NnMVakDQ/IdDs92+06XNw8mHPfid7nQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnT5F6KW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwAe9Goh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB984606A337
-	for <linux-sunxi@lists.linux.dev>; Tue, 22 Dec 2026 06:49:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D92606A31A;
+	Tue, 22 Dec 2026 08:27:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnT5F6KW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6C1A1F00AE7
-	for <linux-sunxi@lists.linux.dev>; Tue, 22 Dec 2026 06:49:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwAe9Goh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C75151F000DA;
+	Tue, 22 Dec 2026 08:27:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797922155;
-	bh=iUAI+qeMStiAlegE+w5FTrHTdFJWEbDP1APmK4+pKCg=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=PnT5F6KWzm0A8evNdznZqxvjYltAMEhVNbuXoB1yhRMowTJKViMsSYxM0fxkNCBM+
-	 qD6hpcKQMA7iO9ho+Qw4pEcJLvR7YTy1Ygyzrd1mZgDjT/Pj0/ueUQxJPLhuYT+IwH
-	 /DtGS7u2Z6RmVzM04Qkgn/6dmVTj0calNzfmGGG+a18O5EXBtdHtCMwyA68+tOAecW
-	 OZdLRQrYiSxmwBSyuEIIffc0fhHmEmsF88vYMNn9SvM22970FYnPw+Y21W6U1DHfj4
-	 MGCIlrMEMUUUL3SEvlaD80Na2zXJtXgErAgZKjJ3DfvV1BSSWhrQoMNVABSgnK6Ipi
-	 CzmqEwiS40/6A==
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b02ef6d489so4520741fa.0
-        for <linux-sunxi@lists.linux.dev>; Mon, 21 Dec 2026 22:49:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHXWHl/ti/kJBscXU5sARAFUXCazqbLjEmxt3PISkIZyeuFfchlwYMyTDIjHvIC9bTMD+MSEbnRLkL/TQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGETvYkncWFW4rx9umQEsYGeuBth0eqUuodvjuZOBojUwoCMTVf
-	NGRrQWbSDCr4A7k2cx0ZeVnmrZucUxJC6Ih0volsUepC6DXSeoZ6aIaAtNkdhfqlhqp7IoMdEIj
-	2xst2iSFEdtdiGcrQQlF//zeAM6Czlt0=
-X-Received: by 2002:a05:6512:4017:b0:5c5:6d79:7a6 with SMTP id
- 2adb3069b0e04-5c5a3cfdcf3mr242218e87.35.1797922153852; Mon, 21 Dec 2026
- 22:49:13 -0800 (PST)
+	s=k20260515; t=1797928062;
+	bh=q/16eQuRSBT5Y+ZBCPh/GjhwpFWmWUVomMKLWgOJt2s=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gwAe9Gohj1PiqWiZG/Jc13AM5oc5MBUB6cnr5lXpzE785afNnwIle9vgcXnWTVuam
+	 Clv9sLGJp6Mqhsy7LbO9WXX7JtRcrjV/Cl3oEWR/3qtHpQdXVrKCyKG+AJ01owzVqe
+	 l3eVMj/wQ3wRAZaWaZnlA847iNLqFANK3nLeuL4YJC3zAzB6aOQb/yVJUSEkIBQorf
+	 GWO4n0D01UqYTDJwtpZ0cKEX5g0ZZyiwDl8Y9q1hYOwaGsYgjENotHLSuvrYzOH5qE
+	 ZfnJsrw26GXQAb/N09rW9urWTqy8a+zCVu4L1Ryp1pTd4nxCb8cqGJuam2NwhtFWXW
+	 pc5eeTRJbhwcg==
+Date: Tue, 22 Dec 2026 09:27:39 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Tim Michals <tcmichals@gmail.com>
+Cc: Samuel Holland <samuel@sholland.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Mathieu Poirier <mathieu.poirier@linaro.org>, 
+	linux-remoteproc@vger.kernel.org, Chen-Yu Tsai <wens@kernel.org>, linux-sunxi@lists.linux.dev, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/7] dt-bindings: mailbox: Add Allwinner A523 message
+ box
+Message-ID: <20261222-thankful-daring-caracara-797d15@quoll>
+References: <20261221165702.2096171-1-tcmichals@gmail.com>
+ <20261221165702.2096171-2-tcmichals@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,73 +63,39 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261220222937.3460442-1-alastair@d-silva.org>
- <20261220222937.3460442-4-alastair@d-silva.org> <ayjgGTXc-0aznhDa@monoceros>
-In-Reply-To: <ayjgGTXc-0aznhDa@monoceros>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Tue, 22 Dec 2026 14:49:00 +0800
-X-Gmail-Original-Message-ID: <CAGb2v64pxzWX9Rt1HY=9=g35c1H6z8q3o1YD+L3SHcrWoGpYGQ@mail.gmail.com>
-X-Gm-Features: Aa3M54rhHT4x862QejXeAOXXX3-cDDz21B2N8ZuwN6DQ1sRSWUmdC4tI6NiOSc0
-Message-ID: <CAGb2v64pxzWX9Rt1HY=9=g35c1H6z8q3o1YD+L3SHcrWoGpYGQ@mail.gmail.com>
-Subject: Re: [PATCH 3/4] pmdomain: sunxi: Add Allwinner A733 MSI-Lite power
- domain driver
-To: =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: "Alastair D'Silva" <alastair@d-silva.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, Stephen Boyd <sboyd@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Junhui Liu <junhui.liu@pigmoral.tech>, 
-	Andre Przywara <andre.przywara@arm.com>, linux-sunxi@lists.linux.dev, 
-	linux-clk@vger.kernel.org, linux-pm@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-On Mon, Dec 21, 2026 at 4:20=E2=80=AFPM Uwe Kleine-K=C3=B6nig
-<u.kleine-koenig@baylibre.com> wrote:
->
-> Hello,
->
-> On Mon, Dec 21, 2026 at 09:29:36AM +1100, Alastair D'Silva wrote:
-> > +#include <linux/mod_devicetable.h>
-> > +[...]
-> > +#include <linux/platform_device.h>
->
-> Please don't include <linux/mod_devicetable.h> as that introduces many
-> definitions (and thus build dependencies) that you don't need in this
-> driver. <linux/platform_device.h> already provides of_device_id, so you
-> can just drop <linux/mod_devicetable.h>.
->
-> > [...]
-> > +static const struct of_device_id sun60i_msi_lite_of_match[] =3D {
-> > +     { .compatible =3D "allwinner,sun60i-a733-msi-lite" },
-> > +     {}
->
-> Most of these structs use { } instead of {}.
->
-> > +};
-> > +
-> > +static struct platform_driver sun60i_msi_lite_driver =3D {
-> > +     .probe =3D sun60i_msi_lite_probe,
-> > +     .driver =3D {
-> > +             .name =3D "sun60i-msi-lite",
-> > +             .of_match_table =3D sun60i_msi_lite_of_match,
-> > +             /* Power domains cannot be removed if in use. */
->
-> Is that something that the subsystem should enforce without every driver
-> having to set this flag? Is this a good enough excuse not to have a
-> .remove() callback?
-
-I imagine many of the critical subsystems could have this set by default.
-clk, pinctrl, reset, pmdomain, regulators, anything that hands out a
-reference to a critical resource.
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261221165702.2096171-2-tcmichals@gmail.com>
 
 
-ChenYu
+On Mon, 21 Dec 2026 10:56:55 -0600, Tim Michals wrote:
+> The Allwinner A523, A527 and T527 (sun55i) message box connects the
+> Cortex-A55 host with the HiFi4 DSP, the CPUS power management core and
+> the XuanTie E906 RISC-V core. Each processor has its own register bank.
+> A sender writes a message into the receiving processor's bank, and a
+> channel has an 8-entry FIFO in each direction.
+> 
+> The host bank has 12 channels, four for each remote processor. The
+> binding lists all four banks, since the host writes to and reads the
+> FIFO status of the remote banks, and lists the bank interrupts in the
+> same order: the host bank read interrupt and the write interrupts of
+> the three remote banks, which every A523 has. Each bank has its own bus
+> clock and reset, and an unclocked bank drops writes, so all four are
+> described.
+> 
+> Signed-off-by: Tim Michals <tcmichals@gmail.com>
+> 
+> ---
+> Changes in v4:
+> - Drop allwinner,tx-done-irq: it only chose how the driver detects TX
+>   done, on hardware every A523 has (Krzysztof, Sashiko)
+> [...]
 
-> > +             .suppress_bind_attrs =3D true,
-> > +     },
-> > +};
-> > +builtin_platform_driver(sun60i_msi_lite_driver);
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
+
+
+
+
