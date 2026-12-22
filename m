@@ -1,85 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797932919;
-	b=414PVySUIIwLgspjnK3ARPiUXwFvJozULlFHpnqqkMLY55XxEvkb2Y7gMndDgdnUMazU
-	 /k7CDgtMSbR5OBnB1hPxOidYw9XUH27lVOokv6u2flxnQLDBQgBKBcef1csN4/CpJwkif
-	 yWHfbA8nNqXLBUaL+8ik+UypOXGOVe9BhqjqEWMDD2iSXNdpCyYx89eqNhI648vAoULUZ
-	 vLIEXkwwvD1wyjO1xL9J/kqjhb5lidNtgQ+ktGg9soVvQdEVRu3NZ7bFYTuLBI/Wg35bz
-	 vRQuhO0L7xYQxFdinkM89WgFCm+xK+HWd6e/NJ2GsLWYixY7Ku19gBgX06rb5zQI5wg==
+	t=1797934857;
+	b=nEzd4X4I5Jo+QAi8S19a2Y1NBDeH7kSFdD2IWKzZSd5yZOfPG0J6AjuDymWqgsEoVIIT
+	 SSVkqD7ed65EG06nhooHePJb4t3K46H/1yBnMQ9UGCMU6/TPc2VMmwXxTNXs/GPzpgdJj
+	 6i4SiMn+H7NVes6OcnfborUJLfjsyIT5HVOOCIJgH8sffZYWLchrSeOeWMdf8l71nbsqg
+	 50zyQtCGjg3bNiRXM586mrRhTWnMgK5lPTAlpPL4WRY5onQb9IYk9fhQna2SnUIADPQ1X
+	 vPXwWt3PgRCwsVIzAU8Ev2yOf5YU0omhA5dv0oFdR9aT1Qyy+soo+wSPCSkU5hz3IQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797932919;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=27dqUFB1VQMCh+qt2iluFGGB66tdtEF+EDi+0NpeOYY=;
-	b=FzmkGcIrMVUsOETEObrH5wlzBbldKoQj0bG2RG2We2QUGovQ15nFYwDACo8eGpdYRJQg
-	 hx+RS/YJGeUP1msRC147Ldvg/Jr6sX+WlT/y74zVYadc8YzbifUZomEvEc2mbmw5Oqv5Z
-	 wes2G3RDrhufkDO7Yq/5CQU35w1+JsQ4rmc76bc1gFrEf7kniAH7ru3jYir5fGCndcNfm
-	 aS0lBGLUwqMdEEV1Dyj7oeRWspQifwbSuwLcJPBbhV0payVRco6h1bW2sJaGGw2X3eCKm
-	 X/ea/YpIsOpoKOlERrZJVANb1uYueo+gy91DnNQt4MVyU6HhCxNUv0U3yyhE1/vOEuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797934857;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=l/sbcwMrg8nAzcAKI+VENYHOz52dOCwOIJEZ4y2eZpI=;
+	b=kXFyN0hp+K9zkz3e5BuQVFGL1iUPyxwv/0Y6BQYOawplQuby0Vm1u/vrtVOc/zRL0v8H
+	 wSkbSlZKs/YbejfDUtaTrPDpS7tXoiqFugb8I+T3CjyOOMSzjakGQOuesvNsIHVynVlqI
+	 om5p1SbCvkataE7mZiltn/ioShZD1dLzUnDRAniHWCwfH/w5U4buru0vq/C5EWK5fKA5S
+	 1v5tH6j3sI4nmyWUl3zBxiBC2mRD3G0UsWK8RgCnu8j1qR/ABdu6+xt84TeSLqlXLmu8u
+	 4NbHYtlRCPoFMEFANgzUEW8eGkrk3n+/mwLNx8Z8FpNwE3H2QWGLmxWeOC9rLJK1HJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JD0Vrevh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94DA0606A689;
-	Tue, 22 Dec 2026 09:48:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JD0Vrevh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9702C1F000D9;
-	Tue, 22 Dec 2026 09:48:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797932919;
-	bh=27dqUFB1VQMCh+qt2iluFGGB66tdtEF+EDi+0NpeOYY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JD0VrevhuI80oNjmKFcDSYzDIoAb2MFwT6jIvdi4CQAi5QFDFGKGuDKkqAXdNQ3w+
-	 gztRh8NWuwlSdMjqMILWxoJmPOlywEo+x7IzkospHapNxGX2s91AVrIqhMMEtSe+bb
-	 jzf9802RHOj8C/CowVdFFXquQe5j9pV+1RWW6oUW6j4bC+HkkD6d3qC8C0WzP6OMVO
-	 tVOKIh4mDaP//m32pkBUU4HmPCj5cIOr2fiUwASZKhFzu4pOWtkZ2JGxz1yl3KU9FK
-	 Sx+b9BdBc6xZujreLpqPZqQGSscAZ293nKhSLCzFd1SAtO4VdqllQghNo9FE4ADDbP
-	 g71GBgq+gcHYQ==
-Date: Tue, 22 Dec 2026 10:48:37 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Joseph Telaak <joseph@telaak.dev>
-Cc: =?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Parthiban Veerasooran <parthiban.veerasooran@microchip.com>, 
-	Shawn Guo <shawnguo@kernel.org>, Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
-	Paul Cercueil <paul@crapouillou.net>, Yixun Lan <dlan@kernel.org>, 
-	Marcin Wojtas <marcin.s.wojtas@gmail.com>, Felix Fietkau <nbd@nbd.name>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Kevin Hilman <khilman@baylibre.com>, 
-	Fabio Estevam <festevam@gmail.com>, Jakub Kicinski <kuba@kernel.org>, 
-	Christophe Roullier <christophe.roullier@foss.st.com>, Lorenzo Bianconi <lorenzo@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
-	Claudiu Beznea <claudiu.beznea@microchip.com>, Marcello Sylvester Bauer <marcello.bauer@9elements.com>, 
-	linux-kernel@vger.kernel.org, Oleksij Rempel <o.rempel@pengutronix.de>, 
-	linux-arm-kernel@lists.infradead.org, Sascha Hauer <s.hauer@pengutronix.de>, 
-	Konrad Dybcio <konradybcio@kernel.org>, linux-rockchip@lists.infradead.org, 
-	linux-amlogic@lists.infradead.org, Florian Fainelli <f.fainelli@gmail.com>, 
-	Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Wei Fang <wei.fang@nxp.com>, Paolo Abeni <pabeni@redhat.com>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Eric Dumazet <edumazet@kernel.org>, 
-	Alexey Charkov <alchark@flipper.net>, linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Chen-Yu Tsai <wens@kernel.org>, 
-	Maxime Ripard <mripard@kernel.org>, Nicolas Ferre <nicolas.ferre@microchip.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Bjorn Andersson <andersson@kernel.org>, devicetree@vger.kernel.org, 
-	Michal Gorlas <michal.gorlas@9elements.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	linux-riscv@lists.infradead.org, Stefan Wahren <wahrenst@gmx.net>, 
-	Heiko Stuebner <heiko@sntech.de>, Frank Li <frank.li@nxp.com>, NXP Linux Team <linux-imx@nxp.com>, 
-	Conor Dooley <conor+dt@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>, spacemit@lists.linux.dev, 
-	imx@lists.linux.dev, Vladimir Oltean <olteanv@gmail.com>, 
-	Clark Wang <xiaoning.wang@nxp.com>, linux-sunxi@lists.linux.dev, 
-	Vivian Wang <wangruikang@iscas.ac.cn>, David Wu <david.wu@rock-chips.com>, 
-	linux-mediatek@lists.infradead.org, Inochi Amaoto <inochiama@gmail.com>, 
-	Claudiu Manoil <claudiu.manoil@nxp.com>, Shenwei Wang <shenwei.wang@nxp.com>, 
-	Gerhard Engleder <gerhard@engleder-embedded.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	Po-Yu Chuang <ratbert@faraday-tech.com>
-Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
- bindings that use them
-Message-ID: <20261222-benevolent-jellyfish-from-ganymede-fb6e0e@quoll>
-References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CED5606A31A
+	for <linux-sunxi@lists.linux.dev>; Tue, 22 Dec 2026 10:20:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CED5606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xfvH7-000000005LP-3tTd;
+	Tue, 22 Dec 2026 10:20:52 +0000
+Date: Tue, 22 Dec 2026 10:20:46 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Guenter Roeck <linux@roeck-us.net>
+Cc: Yang Siyuan <hsyysy@163.com>, Wim Van Sebroeck <wim@linux-watchdog.org>,
+	linux-watchdog@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4] watchdog: sunxi_wdt: stop the watchdog across system
+ suspend
+Message-ID: <179793472232.162685.10946289177337190571@makrotopia.org>
+References: <ece4aa08-fb86-4f76-b4b8-a9351a71df14@roeck-us.net>
+ <20261118005048.385059-1-hsyysy@163.com>
+ <164e54ff-8a1f-4841-92eb-7fe1b7815a64@roeck-us.net>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -89,39 +57,15 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+In-Reply-To: <164e54ff-8a1f-4841-92eb-7fe1b7815a64@roeck-us.net>
 
+On Tue, Nov 17, 2026 at 08:24:27PM -0800, Guenter Roeck wrote:
+> Applied.
 
-On Tue, 08 Dec 2026 22:47:17 -0500, Joseph Telaak wrote:
-> ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
-> single mac-address cell, and every Ethernet binding includes it. A
-> device with a cell of its own, such as the factory calibration of the
-> RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
-> common schema rejects any other name, and loosening it would let every
-> binding that does not narrow the properties accept any cell.
-> 
-> Define the properties in each binding that uses them, and drop them
-> from the common schema. Those are the 16 bindings with nodes that take
-> their MAC address from nvmem, in net-next or queued in linux-next,
-> ethernet-switch-port.yaml for the switch ports that do, and four
-> bindings that listed the properties as "true", leaving the constraint
-> to the common schema. Each allows the single mac-address cell, as
-> before. The users were found by running dtbs_check on both trees, on
-> arm, arm64, mips and riscv, the only architectures whose device trees
-> use nvmem cells, without the properties in the common schema.
-> 
-> A binding that does not list the properties no longer allows them, so a
-> board can take its MAC address from nvmem only where its controller's
-> binding does.
-> [...]
+Could this be marked for stable?
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
-
-
-
-
+Any s2idle suspend longer than the 16s timeout ends in a watchdog
+reset on effected platforms; with this patch on 6.18.y, suspends
+survive normally, and it applies cleanly to 6.18.y and 6.12.y.
