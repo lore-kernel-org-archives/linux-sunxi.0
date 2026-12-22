@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797943192;
-	b=tx98wrJMK62d7WqRCiB5iA7kAjsPahZo/Ydk4K2/IZFFgHBGhX92OpB5aRj3OP8iGI7M
-	 aaXonQrG5ojtWtwaQWPlDKu6D0i1nooXQC1g+dIRkdOqtWMvYFndGenWLfu/v0iRTNvWw
-	 2SLPC5q0PT29fT+AANbiDBhINY+jV1pBgp+1adUlSnE9tgSqLluZJ50lpf3CdwMPVmzLJ
-	 V8roP7t5GmavDXfRSZROJRwGan81UdpGnC8W+Gugw8VxqYuej2nTGrIZVOGluRVOmXamn
-	 IrX8afExP5EvGB/Vbl16TxelqhbvXRFUK8DbN95U7aZ9lD9O4yjuSn2NYY9L8ESP1+A==
+	t=1797943524;
+	b=KTyPMmwQpU/W7WqzQelKz43hKoTnp7rBZkoDAsscBwnkc8ppqh+3Mjeo9lZksPj0KGVm
+	 j5FeTBRB755eWG+nXcEJojK6TWjsJJfbgpH5hj2riLWH+X6mPz8+CBIqkpjuP8UiizzGD
+	 ofq8tLHltbY1AGhxKP4X8HM0gakQji0C1q54UTE7Md+pANLZyzjJLDWQ45TtRbxAtDCZo
+	 iYOHBFNzj+5kUsBcC47dxG1gvJWjamHXl5PnlYyXLYZ7mnehL12q7zIX0Ej3GRh9vnFpp
+	 W1L6msUzB10sQe39X+poHq5FYI7S3GImVJir9eC/W52fvQeb5SNrTwteNqf/7ztQbkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797943192;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0HHbIjZ0FkPQ8PfrxNJkWEM4Q9ZbxXm7yACOe5yUCC8=;
-	b=rYn2bqBaur/P8Gbo2tEeCBd0kMqn/UcrLPC1cwt4JUoDyv9tzteYlrmm+GWmj4+K4Hi4
-	 ILYvBrWk6q4R4Y3cSeJfhFVk9cShUZ5h5F8Y25dLhSMDoOt12eGVBiGE4+QCEkdGTRkdc
-	 4XV3aqzSLEREIXike1ZzpdbESDt3oIcOu/Za5QRJdt0weTbFJyiXEBBsCTPMeRuh4IhoU
-	 z9kQLMMMMkyJzJLkJoOggCmsCsGoIqXGPq71q9vRCfH/oQFAIXJq+cGiTfZdHZnKZUANI
-	 LjzcY4bw00HZ4CjJe6taGSQlcGEuvkXfbCv7C5+2+GViafYsVj/4HbbpUlUS1SUyiGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797943524;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=kCEWRuOHfF7N0eL9fGGBQI4ICdbtloyazMfMHkCKIvM=;
+	b=P94fGs2p697uk+36Q1scp6P2aJPDJyS66Z1b5431KL0nvAFqKgJFjV/+35diDgvEXB6q
+	 5hTZEImRpgqCj8sf608w1cXPcJMxoC/2HqA0t454V8jAi/rD9s7Op+rUnn+kGVqoYcVuS
+	 2Q9QfZYSNn6BJr3yymyp3fPpzVrqEkN0KjQQa3skZbRVyrUVQyf5aXFcoVZWVv2THRmXJ
+	 wJeiu4xSLYHa51rliHHV+r0uvfLPiwgwSZO3tO9PWIWwD7VoSZSoiG70LNOXTkqNMaG51
+	 EjBqrKn9aNRBz1jyIq+lCW6GTVsoZs0iKzw+F6NHeB5IWMF/bKuYmLzYUV4xTmLf8cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ld81MyEq;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXUkspuP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 300EC606A334
-	for <linux-sunxi@lists.linux.dev>; Tue, 22 Dec 2026 12:39:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 300EC606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF3BB606A31A
+	for <linux-sunxi@lists.linux.dev>; Tue, 22 Dec 2026 12:45:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ld81MyEq
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ee2f54783bso558778f8f.3
-        for <linux-sunxi@lists.linux.dev>; Tue, 22 Dec 2026 04:39:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797943190; x=1798547990; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0HHbIjZ0FkPQ8PfrxNJkWEM4Q9ZbxXm7yACOe5yUCC8=;
-        b=Ld81MyEq7gbCFRGIMulEVOTbibBxHZFdq86JBVauvM1dq/oD/7P1BR70zE0R/b4U4w
-         v5shRSIdkM3mPsKnWzJIBAZ20SxohwUAs0enJo/klamuUzCPDhHE60sDlui7vZmyi3Eu
-         DANQREnS/LrXNcPPIWBfL3VgW4ntZhSTs0GDoXoCRGPUyxsVb9d1N/zPXJHbz0ogyENG
-         86AYxKU51Pd9Uyoz1JZfFlkw1VdPnx5epYl06X0aTMGBOWUoGOV0DKW7NOBE0+JL1Auk
-         xfdQ7Tz25BPH6skEUKRw1h8nAnLjuA27aXnBstUlxaMaLzK7jhFF92MXctlNY+xsG5Ir
-         qpRg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797943190; x=1798547990;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0HHbIjZ0FkPQ8PfrxNJkWEM4Q9ZbxXm7yACOe5yUCC8=;
-        b=XaQPptD3svjoL3oQ98T8kbIHXKxEubMzkY7LsmAUpxv2k0mB2uS1SW3anMTu4367S2
-         7xxDJR/bFYYET3+DBH45ZjIYIo7Mjgwmh89d3D8HcXvRGBodBBZT40MJgD42z2hRDv8o
-         awATJGEnHbbatA9xSrdTEF37YmkOHJpHQShE/f9HjSkgDimruJEHguXAVF9kX0h3kHGR
-         +uWGoYiaeY3zFqcN+A6TAJjNI2Pg+fBvYjJvTplR1ZJnHmUsmX7UuMks66iP6ctlAuwC
-         LBcw2rwXtGQJKNBTrJHN/GlsqFgxMGXSA19yE06ezT8Umq5PI6DFk5emH4VssY26gXZG
-         eR8g==
-X-Forwarded-Encrypted: i=1; AL+hErGKfYMzpnjI7yK8sVbswFD0Rz8ev40YoC4xnfs1CalF7yH1nQcaHKhOE7ZtNZ/7Qc5ZGltT12llHR4MFw==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEUrKgagmKdZVguZi+1tWqR3SblS7Xb56VjV4clgcIXpzz1SGpG
-	L+VL2dSezrfUulzgVDNZNGhFCYmSaV5c/JsDmotn+P/cMsUOWwb1MOw9
-X-Gm-Gg: AZFdTZdQmjU9/OZ3Bsl3JVXyCzHcSk+x6FjobMCSoNfJ2IUKyMwkL5/FF4mcRkXLT5+
-	vph+bZmchgOtBf6m7/2zG2j3VjxkVrEgnyQkrs/1xZR66xyeWwcq2YL5jPtJJ/88c8WdZz8V1vt
-	GnUSNv/a8mS33hmoypTp47I4hDmhwfE7i688zpZ6J8ntQZ/6rOn6sHAOGpy3FZwOjEvRjylHaKu
-	kUu70+9he1yZ3+AbxoCAtZllcMHwF0LPQC6/qNMwP+XGLGv9ZhAwkQmPTFcOoHX+T2GPNifestc
-	0PHRhsAhe9TGHxYYBCU0c1DzEQdqPm+/13faoc8+J5dUcIrx1TaRYi11ep5Lesjfc1CP1xxx40P
-	nEU0VG5tRn+JR4NUMcEwcGmaVrHOUfnJfQa7yEfyWQEaz51kSQdYVpA3P+bsFiStnORZJ69yRLJ
-	wCD604RdliJTq/iwzUrs/rLGtRyMfQTBR7hcZUwsoGJF/aYWBosel0T+AknQim0Ldqg9a41+Xt1
-	TP5P6gV2ADBYt+uf4FCyu0ztd2KwqfA7oRuIwdIDHWQfOp2aD5b65j21TENbZGTKdVJHSjtPlhP
-	CQRu/I4Nt5CzOPVTeU48pwYu268PB4pewnjrBo3A1S1rTT5zPw3ODXwyv5N0iz8kvQsfHVVFHxC
-	wd8Gqt1puPkDZckXuEIx9LuYcV7ZGRMyupo20/yTPdbaFuEfLPAYm6sI=
-X-Received: by 2002:a05:600c:3b05:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bdcf8bd559mr38752155e9.6.1797943190482;
-        Tue, 22 Dec 2026 04:39:50 -0800 (PST)
-Received: from lorenzcoder.home (217-149-165-214.nat.highway.telekom.at. [217.149.165.214])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f95dcsm296568765e9.7.2026.12.22.04.39.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 04:39:50 -0800 (PST)
-From: Lorenz Barta <lorenz.b.barta@gmail.com>
-To: Maxime Ripard <mripard@kernel.org>,
-	Paul Kocialkowski <paulk@sys-base.io>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	Lorenz Barta <lorenz.b.barta@gmail.com>
-Subject: [PATCH] staging: media: sunxi: cedrus: align arguments with open parenthesis
-Date: Tue, 22 Dec 2026 13:39:43 +0100
-Message-ID: <20261222123943.32535-1-lorenz.b.barta@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OXUkspuP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42BB41F000D9;
+	Tue, 22 Dec 2026 12:45:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797943524;
+	bh=kCEWRuOHfF7N0eL9fGGBQI4ICdbtloyazMfMHkCKIvM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=OXUkspuPOuRdr8fIy2+PH0M4RMhC7nQ4tt/B+wmmslEY5d5UDmjrzBkZtW1vlvXPa
+	 8dkSfC3NW7AkBrJdXP5V4vJrMSLZPkMSSWAhXNjEzUwuo8m+3yZ+iJUGw53p60/Mh4
+	 l2T0HBSi+i/FIk+q2vgVx1uIwRgfT8t1E+H0WUC031+WGryppwDQUGGy9vjLOQattm
+	 DQnqUeW0IGPMPDDaxaKkVusBwTQ50XJDk1k+9MNHN+/s3b8avS0HEEfvF9ZmYXQ1T6
+	 Mc794OtzGDX6EQa9VJWNaZtyF3CJIB3qCNaqWZhzcdwpR1wbx90j+BZX3WOSu/UAdK
+	 urS6k7tEdaHUA==
+Message-ID: <sashiko-outbox-284295@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] staging: media: sunxi: cedrus: align arguments with
+ open parenthesis
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Lorenz Barta" <lorenz.b.barta@gmail.com>
+Cc: linux-sunxi@lists.linux.dev, media-ci@linuxtv.org
+In-Reply-To: <20261222123943.32535-1-lorenz.b.barta@gmail.com>
+References: <20261222123943.32535-1-lorenz.b.barta@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -104,87 +60,67 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 22 Dec 2026 12:45:23 +0000
 
-Align multi-line function call arguments with the opening parenthesis in
-cedrus_device_run() to match the Linux kernel coding style. Some lines
-exceed 100 columns due to long V4L2 control macro names.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] staging: media: cedrus: alignment in cedrus_device_run() exceeds
+  100 columns
+--
 
-Signed-off-by: Lorenz Barta <lorenz.b.barta@gmail.com>
----
- .../staging/media/sunxi/cedrus/cedrus_dec.c   | 34 +++++++++----------
- 1 file changed, 17 insertions(+), 17 deletions(-)
+commit fdee42f3cad641e7e5bc21b9a3729c993b9465d2
+Author: Lorenz Barta <lorenz.b.barta@gmail.com>
 
-diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_dec.c b/drivers/staging/media/sunxi/cedrus/cedrus_dec.c
-index 9f8b0555b..48bcae4e3 100644
---- a/drivers/staging/media/sunxi/cedrus/cedrus_dec.c
-+++ b/drivers/staging/media/sunxi/cedrus/cedrus_dec.c
-@@ -42,48 +42,48 @@ void cedrus_device_run(void *priv)
- 	switch (ctx->src_fmt.pixelformat) {
- 	case V4L2_PIX_FMT_MPEG2_SLICE:
- 		run.mpeg2.sequence = cedrus_find_control_data(ctx,
--			V4L2_CID_STATELESS_MPEG2_SEQUENCE);
-+							      V4L2_CID_STATELESS_MPEG2_SEQUENCE);
- 		run.mpeg2.picture = cedrus_find_control_data(ctx,
--			V4L2_CID_STATELESS_MPEG2_PICTURE);
-+							     V4L2_CID_STATELESS_MPEG2_PICTURE);
- 		run.mpeg2.quantisation = cedrus_find_control_data(ctx,
--			V4L2_CID_STATELESS_MPEG2_QUANTISATION);
-+								  V4L2_CID_STATELESS_MPEG2_QUANTISATION);
- 		break;
- 
- 	case V4L2_PIX_FMT_H264_SLICE:
- 		run.h264.decode_params = cedrus_find_control_data(ctx,
--			V4L2_CID_STATELESS_H264_DECODE_PARAMS);
-+								  V4L2_CID_STATELESS_H264_DECODE_PARAMS);
- 		run.h264.pps = cedrus_find_control_data(ctx,
--			V4L2_CID_STATELESS_H264_PPS);
-+							V4L2_CID_STATELESS_H264_PPS);
- 		run.h264.scaling_matrix = cedrus_find_control_data(ctx,
--			V4L2_CID_STATELESS_H264_SCALING_MATRIX);
-+								   V4L2_CID_STATELESS_H264_SCALING_MATRIX);
- 		run.h264.slice_params = cedrus_find_control_data(ctx,
--			V4L2_CID_STATELESS_H264_SLICE_PARAMS);
-+								 V4L2_CID_STATELESS_H264_SLICE_PARAMS);
- 		run.h264.sps = cedrus_find_control_data(ctx,
--			V4L2_CID_STATELESS_H264_SPS);
-+							V4L2_CID_STATELESS_H264_SPS);
- 		run.h264.pred_weights = cedrus_find_control_data(ctx,
--			V4L2_CID_STATELESS_H264_PRED_WEIGHTS);
-+								 V4L2_CID_STATELESS_H264_PRED_WEIGHTS);
- 		break;
- 
- 	case V4L2_PIX_FMT_HEVC_SLICE:
- 		run.h265.sps = cedrus_find_control_data(ctx,
--			V4L2_CID_STATELESS_HEVC_SPS);
-+							V4L2_CID_STATELESS_HEVC_SPS);
- 		run.h265.pps = cedrus_find_control_data(ctx,
--			V4L2_CID_STATELESS_HEVC_PPS);
-+							V4L2_CID_STATELESS_HEVC_PPS);
- 		run.h265.slice_params = cedrus_find_control_data(ctx,
--			V4L2_CID_STATELESS_HEVC_SLICE_PARAMS);
-+								 V4L2_CID_STATELESS_HEVC_SLICE_PARAMS);
- 		run.h265.decode_params = cedrus_find_control_data(ctx,
--			V4L2_CID_STATELESS_HEVC_DECODE_PARAMS);
-+								  V4L2_CID_STATELESS_HEVC_DECODE_PARAMS);
- 		run.h265.scaling_matrix = cedrus_find_control_data(ctx,
--			V4L2_CID_STATELESS_HEVC_SCALING_MATRIX);
-+								   V4L2_CID_STATELESS_HEVC_SCALING_MATRIX);
- 		run.h265.entry_points = cedrus_find_control_data(ctx,
--			V4L2_CID_STATELESS_HEVC_ENTRY_POINT_OFFSETS);
-+								 V4L2_CID_STATELESS_HEVC_ENTRY_POINT_OFFSETS);
- 		run.h265.entry_points_count = cedrus_get_num_of_controls(ctx,
--			V4L2_CID_STATELESS_HEVC_ENTRY_POINT_OFFSETS);
-+									 V4L2_CID_STATELESS_HEVC_ENTRY_POINT_OFFSETS);
- 		break;
- 
- 	case V4L2_PIX_FMT_VP8_FRAME:
- 		run.vp8.frame_params = cedrus_find_control_data(ctx,
--			V4L2_CID_STATELESS_VP8_FRAME);
-+								V4L2_CID_STATELESS_VP8_FRAME);
- 		break;
- 
- 	default:
--- 
-2.53.0
+staging: media: sunxi: cedrus: align arguments with open parenthesis
 
+This commit re-indents multi-line function call arguments in
+cedrus_device_run() to align with the opening parenthesis.
+
+> diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_dec.c b/drivers/st=
+aging/media/sunxi/cedrus/cedrus_dec.c
+> index 9f8b0555b7dc5..48bcae4e39ba4 100644
+> --- a/drivers/staging/media/sunxi/cedrus/cedrus_dec.c
+> +++ b/drivers/staging/media/sunxi/cedrus/cedrus_dec.c
+> @@ -42,48 +42,48 @@ void cedrus_device_run(void *priv)
+>  	switch (ctx->src_fmt.pixelformat) {
+>  	case V4L2_PIX_FMT_MPEG2_SLICE:
+>  		run.mpeg2.sequence =3D cedrus_find_control_data(ctx,
+> -			V4L2_CID_STATELESS_MPEG2_SEQUENCE);
+> +							      V4L2_CID_STATELESS_MPEG2_SEQUENCE);
+>  		run.mpeg2.picture =3D cedrus_find_control_data(ctx,
+> -			V4L2_CID_STATELESS_MPEG2_PICTURE);
+> +							     V4L2_CID_STATELESS_MPEG2_PICTURE);
+>  		run.mpeg2.quantisation =3D cedrus_find_control_data(ctx,
+> -			V4L2_CID_STATELESS_MPEG2_QUANTISATION);
+> +								  V4L2_CID_STATELESS_MPEG2_QUANTISATION);
+>  		break;
+
+[ ... ]
+
+>  		run.h265.entry_points =3D cedrus_find_control_data(ctx,
+> -			V4L2_CID_STATELESS_HEVC_ENTRY_POINT_OFFSETS);
+> +								 V4L2_CID_STATELESS_HEVC_ENTRY_POINT_OFFSETS);
+>  		run.h265.entry_points_count =3D cedrus_get_num_of_controls(ctx,
+> -			V4L2_CID_STATELESS_HEVC_ENTRY_POINT_OFFSETS);
+> +									 V4L2_CID_STATELESS_HEVC_ENTRY_POINT_OFFSETS);
+
+[Severity: Low]
+Is aligning these calls to the opening parenthesis worth the line-length
+regression?
+
+Before this change, all 17 continuation lines stayed well under 80 columns
+and aligned in a single column.  Aligning to the opening parenthesis pushes
+all 17 lines past the 80-column preferred limit in
+Documentation/process/coding-style.rst and 10 of them past 100 columns.
+
+The longest line (entry_points_count) reaches 118 columns, trading
+checkpatch --strict parenthesis alignment checks for 10 default line-length
+warnings.  Varying field name lengths also make the control macros zig-zag
+across columns, hurting readability.
+
+Leaving the existing indentation as-is, or using local pointers to the
+codec-specific run structs, would avoid exceeding the line-length limit.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222123943.3253=
+5-1-lorenz.b.barta@gmail.com?part=3D1
