@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938915;
-	b=xKsUOdpdVJ9ya83YZHoHNW7aC38mXQm++dvMhPNzEkA2+1DG08IjkMILIiiWvpSL+siV
-	 i7Ux+uEezSLDEuEwdLzpsTv7KV/MQC08vZUcoLTBhKS+BVNzzH6r9B3jUL8mFqMTboa1v
-	 ndzSkIKX7q95aW1PlPLk6XiJj8Q9/AHi4zjQ58077lEIvcQlZusClIQI9o4syrDeq7M+j
-	 kaTmQ7Y/7NDbEJCKJk+xk5VI8mMPex95GvJesUgmsFYOJopenKDtGwY6lCt5IlCy9MZN1
-	 JtvrgtNHmBKX84WsOb8mxOJZrITthl2bTyjM2vt9I8Z092Ve9sTn5H+6BLgv4Lh7lfQ==
+	t=1797939631;
+	b=TicqRjj/PjSiRz1vDMccBF3cq6mpeTkJ8I8UUrvV07jMAMtE1BN+SifUWb+mjLTBLRWK
+	 rpmt8c0QDlMUD8GVQwCLAX0UnputeD/Y/ivsMfG849rSWKHIQxXr/mReHlSCRscE4zkh6
+	 Et+c0oBSpdtm44XS2Pa2z+OFS3sAy2rWrCC4HTI8/oSMx2TlMY07XNOfxZNdaZqL5UT8f
+	 BAOM8L/A2UlBRUwmHIC04bDfwRqZ/4E2ucVVXDk2y5btn/AnRGSL0YaGu1M6x1HI0IeCb
+	 +tVm6qKzaG7GWF2b2VgJSeearqtSvthWoL8XWwpILI5ba2ZwVmj0S0N5MXLae/zPVxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797939631;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xAOQO7B95Yo1xdFa4X557sC6+fDkRw00al6iRanj/AA=;
-	b=WPjJDxpqoluezzjm8YtNe2gz4I8wDFmW+uPvTSofY8s6DcHOCzbJIKeBgYvOATd/BTg3
-	 aBe1ZdDcB0/YnQL+XU8zgnS9Y9v/XPlUaGoZoOdFVSyQ7oijBNacFW0zggewfhEMuvtbn
-	 Ljbyxu9fW80RKxeTdZDV9uPPSOUb34XxaU5j6s8qzxwF3gGmwsDSaQiig3RFlx0P5zbTe
-	 B7ii3vY1aJMu+ABkJIJAn0XF/zXWMQPDD9YlyXeI++YsPqVTkHQrN37EZpCYkAl4GglzL
-	 xdOLm9Bpbc7GSnCrm4sqp5AxDttdwrqVA8Ai7Y3C21Eues31XABXoAKY2v7SIF3W0xg==
+	bh=q/w/z9MDc/SJWyUX7ARoE1WobC5rDeEuGh08+cJUkYw=;
+	b=HNnWo3NBU+I+Esciy859jQqZCVdi5xUdiK6kMoyCY7zFMURKHV+0atfR73pymDvx0zxJ
+	 xsPPd6SZUp8Wnj5zRC5mvHqh+Zc+LIWMXlQm6N6Hq+eoHFLmRFqfGqZi9dhr/u+UFSwLD
+	 ZmNX0lenZLXZtIAQRAhctCQApAFEGIEBkcFgwf8cYmhz3auOHL9kppxZSA815FrVPiK0T
+	 rcxb756CGfxVek3dygx6QB11S+cwIhWNwtGsd9rmpqWkDQKvQwDAvoPTbr/4IH5rjhZiU
+	 Owj9t5FIAk7KodL3cGktfxt46OIwPXm0l/EqOxNq+Zkx9DEbs8yjrrDfyrzustqKxzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ll0CD5A3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNzHDSS3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC588606A31A;
-	Tue, 22 Dec 2026 11:28:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFAE8606A681;
+	Tue, 22 Dec 2026 11:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ll0CD5A3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00AA61F000DA;
-	Tue, 22 Dec 2026 11:28:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VNzHDSS3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C78281F000D9;
+	Tue, 22 Dec 2026 11:40:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797938914;
-	bh=xAOQO7B95Yo1xdFa4X557sC6+fDkRw00al6iRanj/AA=;
+	s=k20260515; t=1797939630;
+	bh=q/w/z9MDc/SJWyUX7ARoE1WobC5rDeEuGh08+cJUkYw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ll0CD5A37xtfSkFgJ7vjj5FDYC3qQZRZS/hgPzabtlbX9CHnQ8Z71sWxZDy8b4PnQ
-	 rAK1mkWwJUsOLc6fF/64AfkiYspttd9jq33oh3ktT9tSMrCrYbpOwkLjNWPKxwP2ld
-	 s6aLQuEO1iwFOf4Exvw2HZRvId4haHLKAu8FOSOfF/TryfJQhhcnV0bo7R8f7tJKg4
-	 x3asvTgMIgwpSq+4+WvQVfoKb+2GFk8Ye8P9CJ7KZjUA0Xy6Le7YjdisClqlht26xG
-	 AR87ZYN9w5vD1bHaM10Dbt1GJ7fZPTBZC5cQ/aARB0HMQvNwWno2dzPCywomTXWPs+
-	 EtHAV0zLC52mg==
-Date: Tue, 22 Dec 2026 12:28:31 +0100
+	b=VNzHDSS3161Fh0tS+jvz1n0vm1SmfEaoz8BabN6paOv4ISnbQ266tQ7XctCjAudeN
+	 wtH4iV7knWKsmWZAtcbvhIORu6JP7CFh8uFQKe+L9pKDTyIe6aHvCdSEFumPNlYQRu
+	 jwlti94APXKt4NxxlaD/tfNQtPQ/fu6AD1eKDpzBaW5oiFA6O7IC4fA1M9XKec3QgO
+	 tEanVKg/NBk/O8KoIpeo5/j0GdIf+qkLY7MmI/nAAlBKwXsGFiGr550nTTIDUclCrO
+	 O/9RVQx4+RCT9Y84kSEUoxMmRfzOwaDLPFIY8qVnWvt0bYTe2v+sl46TgOQoKQsGmn
+	 aosYJHqQUVQaQ==
+Date: Tue, 22 Dec 2026 12:40:28 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Alexander Sverdlin <alexander.sverdlin@gmail.com>
-Cc: Mark Brown <broonie@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+To: Mikhail Kalashnikov <iuncuim@gmail.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>, 
 	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Maxime Ripard <mripard@kernel.org>, 
+	Andre Przywara <andre.przywara@arm.com>, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
 	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/6] ASoC: dt-bindings: Add Allwinner A100 audio codec
-Message-ID: <20261222-huge-tidy-chinchilla-9d4c6d@quoll>
-References: <20261219203215.343285-1-alexander.sverdlin@gmail.com>
- <20261219203215.343285-2-alexander.sverdlin@gmail.com>
+Subject: Re: [PATCH 2/3] dt-bindings: arm: sunxi: Add WalnutPi 2B board
+Message-ID: <20261222-favorite-relaxed-angelfish-b08cea@quoll>
+References: <cover.1797812116.git.iuncuim@gmail.com>
+ <4cf8c81c4eaf17a4b0ac9b71d485ee3b6be91e65.1797812116.git.iuncuim@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -63,35 +63,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261219203215.343285-2-alexander.sverdlin@gmail.com>
+In-Reply-To: <4cf8c81c4eaf17a4b0ac9b71d485ee3b6be91e65.1797812116.git.iuncuim@gmail.com>
 
-On Sat, Dec 19, 2026 at 09:32:04PM +0100, Alexander Sverdlin wrote:
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/sun50i-a100-ccu.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/reset/sun50i-a100-ccu.h>
-> +
-> +    codec: codec@5096000 {
-> +        compatible = "allwinner,sun50i-a100-codec";
-> +        reg = <0x05096000 0x330>;
-> +        interrupts = <GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH>;
-> +        clocks = <&ccu CLK_BUS_AUDIO_CODEC>,
-> +                 <&ccu CLK_AUDIO_DAC>,
-> +                 <&ccu CLK_AUDIO_ADC>;
-> +        clock-names = "bus", "dac", "adc";
-> +        resets = <&ccu RST_BUS_AUDIO_CODEC>;
-> +        dmas = <&dma 7>, <&dma 7>;
-> +        dma-names = "rx", "tx";
-> +        #sound-dai-cells = <1>;
-> +        avcc-supply = <&reg_aldo1>;
-> +        cpvin-supply = <&reg_eldo1>;
-> +    };
-> +
-> +    sound {
-> +        compatible = "simple-audio-card";
+On Mon, Dec 21, 2026 at 08:45:32AM +0800, Mikhail Kalashnikov wrote:
+> Document the compatible for the WalnutPi 2B board, which is based on
+> the Allwinner T527 SoC.
+> 
+> Assisted-by: OpenCode:DeepSeek-V4.1-Flash
 
-Drop node, not relevant here.
+Please run scripts/checkpatch.pl on the patches and fix reported
+warnings. After that, run also 'scripts/checkpatch.pl --strict' on the
+patches and (probably) fix more warnings. Some warnings can be ignored,
+especially from --strict run, but the code here looks like it needs a
+fix. Feel free to get in touch if the warning is not clear.
 
 Best regards,
 Krzysztof
