@@ -1,59 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797928062;
-	b=GNC5pVgY5LVWG12igIm7LiFiO8z6hNm7ulmiXoF23o81OjwU23Japctfy17nOiQi8v9U
-	 kos0Bx7fwDlEDJpE71Qxq0WA7yxeRgwPYc0YnO7zE1AR+ASQpGZ7Nj835GzvyHLGr93x8
-	 VNakOi1CDmz3TrNLeIZQJF/uuTVOcx1BR+YrS0qUPDjAcd5q7URgoc7uWVa6BYIrVIZUR
-	 ptd6DxLuxALpOih9eaD1lOrwOjH6zfcCsZ5jph4CHOvNkJMqK5nqML0pMZ82EU0fizltz
-	 OLIFCaEus7Djwet7l36aGCjvtnX8fHEssxLi0uC/3U8lRtZp+CuH5o/Az3SYp8SjH9w==
+	t=1797932181;
+	b=zYCT2UoAx3/z0HBURbrICCvGmvo3C2oIt0e6K8jYKs4+/hQAet42fzjw7mvTdAWwEU/S
+	 6G6Q8aCPsGE7NKn2j4OjuARoOUZQT3Ul2DDWYdenkZAdOFS2swuPNP4lq3UKlbbmSwS0F
+	 u48F089kP+UpPtosY45+GWffUBHmJym9iaaMyCsmhATb27I8KQ26AmCQNMPLN2062ms0g
+	 NznokhT/B3SVNwr9P7QQoCqU2Ub03RpXblGC+SVpY+tAOU2JDXYK14KN7FO2jQhbZ9wjQ
+	 0GN77B6WNGtfmciDYFKVHZc0dA67WGhZWPf3h9Oul/7XVBxrw7JLDCzTFeib5FrWeyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797928062;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=q/16eQuRSBT5Y+ZBCPh/GjhwpFWmWUVomMKLWgOJt2s=;
-	b=SIr7U126HnUjyuVJrxZuefviIHEDcwTo0vSjryn/ufGaNIHCTHmNhuzPLfgSVIRsUxd2
-	 6Ef5aQIt+XyhU0xSQqw6byohHMCQBn6xXHjs27qSu/6c7sWlkIaPVlZ3iY/Mj12sF67GN
-	 SMJtp6jAUMiEHDZ02ASKSyoqDINFFXd3yq7YskYomZ6+rbOdzio7GZk8IQchQNSm8ShPl
-	 Imp3KZIx4vwdsHlhdg9K98fPTh27k1hOEBuCjpuKiJ3dTAgGYyiC2IG99w4FcaQAUb0/K
-	 HAqAiuYpm+X+gzOHVA6vNHU/qf4rBfC1Esj/NnMVakDQ/IdDs92+06XNw8mHPfid7nQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797932181;
+	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=SBymr03IY48n8j5Ll9CSgRyF4xSoe8EGbBl6J9hSR1g=;
+	b=RvaUoc+OnDCzQVjpINLURzZveeJ+0FilQ32qHdPpwLZsfPJ4nC75Ly03mLU6pbBJUzgr
+	 M6bHWkIUrWuwIZmIddACJlVEXGhj3j7MiwuPbQ5B0xcZ0UF7weRYBffq0iXJK2oWv3Bvx
+	 ZasP5MgDPfAzvPwfSiUTB3WZjcd6oeI9ZzsoiiXrnhXmDgq7ZuEst9pz5DCT/7Vwcv0pl
+	 txHlp+/iFyx5P4RqTUHVkqHImhYqfQWBk0lAVKPCAOby33dC1dAYxYBny/ph1/k7pchSo
+	 MXGRwpj/Cd+xc8ky2CQ8kJA1hmD4c3Rp2OdtYIN56+HjJoviposJgs+SPiPzoTshg/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwAe9Goh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D92606A31A;
-	Tue, 22 Dec 2026 08:27:42 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwAe9Goh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C75151F000DA;
-	Tue, 22 Dec 2026 08:27:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797928062;
-	bh=q/16eQuRSBT5Y+ZBCPh/GjhwpFWmWUVomMKLWgOJt2s=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gwAe9Gohj1PiqWiZG/Jc13AM5oc5MBUB6cnr5lXpzE785afNnwIle9vgcXnWTVuam
-	 Clv9sLGJp6Mqhsy7LbO9WXX7JtRcrjV/Cl3oEWR/3qtHpQdXVrKCyKG+AJ01owzVqe
-	 l3eVMj/wQ3wRAZaWaZnlA847iNLqFANK3nLeuL4YJC3zAzB6aOQb/yVJUSEkIBQorf
-	 GWO4n0D01UqYTDJwtpZ0cKEX5g0ZZyiwDl8Y9q1hYOwaGsYgjENotHLSuvrYzOH5qE
-	 ZfnJsrw26GXQAb/N09rW9urWTqy8a+zCVu4L1Ryp1pTd4nxCb8cqGJuam2NwhtFWXW
-	 pc5eeTRJbhwcg==
-Date: Tue, 22 Dec 2026 09:27:39 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Tim Michals <tcmichals@gmail.com>
-Cc: Samuel Holland <samuel@sholland.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Mathieu Poirier <mathieu.poirier@linaro.org>, 
-	linux-remoteproc@vger.kernel.org, Chen-Yu Tsai <wens@kernel.org>, linux-sunxi@lists.linux.dev, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
-	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, devicetree@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 1/7] dt-bindings: mailbox: Add Allwinner A523 message
- box
-Message-ID: <20261222-thankful-daring-caracara-797d15@quoll>
-References: <20261221165702.2096171-1-tcmichals@gmail.com>
- <20261221165702.2096171-2-tcmichals@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A68C7606A334
+	for <linux-sunxi@lists.linux.dev>; Tue, 22 Dec 2026 09:36:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A68C7606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xfuZn-000000004zd-15pb;
+	Tue, 22 Dec 2026 09:36:05 +0000
+Date: Tue, 22 Dec 2026 09:36:02 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>, bui duc phuc <phucduc.bui@gmail.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Ryan Walklin <ryan@testtoast.com>,
+	Andre Przywara <andre.przywara@arm.com>, linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+	linux-sound@vger.kernel.org
+Cc: stable@vger.kernel.org, Marcus Cooper <codekipper@gmail.com>,
+	Philippe Simons <simons.philippe@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: [PATCH v2 0/2] clk/ASoC: sunxi: fix H616 audio PLL and codec clock
+ rates
+Message-ID: <cover.1797902264.git.daniel@makrotopia.org>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -63,39 +66,53 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261221165702.2096171-2-tcmichals@gmail.com>
+
+The H616 CCU reports the audio PLL at half its real frequency since its
+sigma-delta table was added, and the H616 codec support was tuned on
+top of that, so the two errors cancel for the analogue codec. Other
+users of the audio PLL run at the wrong rate: sun4i-spdif plays at
+twice the requested rate once the codec has moved the PLL to its
+sigma-delta setting, and an I2S driver for the Audio Hub that asks for
+24.576 MHz gets 49.152 MHz.
+
+Patch 1 corrects the CCU rates, patch 2 doubles the module clock the
+H616 codec requests. Either patch alone makes the codec play at the
+wrong speed, so the two must be applied and backported together. I
+suggest the series goes through the sunxi clk tree with an ack from
+Mark for patch 2; taking it through ASoC with an ack for patch 1 works
+just as well.
+
+Tool use: the root cause analysis, the patches and the text of the
+mails were produced with an AI coding assistant (Claude Code) during a
+longer session, which was asked to bring up HDMI audio on an H618 TV
+box, then to find out why the analogue codec played at half speed after
+the CCU correction, and to prepare this fix. It measured the PLL, the
+module clock and the DAC drain rate on the hardware with devmem and the
+AC_DAC_CNT counter, and checked them against the PLL formula of the
+H616 manual and against the vendor-derived H616 codec driver carried by
+Armbian, which requests twice the table rate. Pitch and channel order
+were checked by ear. The v2 split and texts were prepared the same way;
+the code is unchanged from v1, and the measurements in the notes of the
+patches are those of v1.
+
+Changes since v1:
+- Split into a clk patch and an ASoC patch, as requested by Jernej
+  Skrabec.
+
+Link to v1:
+https://lore.kernel.org/all/cover.1795815223.git.daniel@makrotopia.org/
+
+Daniel Golle (2):
+  clk: sunxi-ng: h616: Fix the audio PLL sigma-delta rates
+  ASoC: sunxi: sun4i-codec: Double the H616 module clock rate
+
+ drivers/clk/sunxi-ng/ccu-sun50i-h616.c | 4 ++--
+ sound/soc/sunxi/sun4i-codec.c          | 8 ++++++++
+ 2 files changed, 10 insertions(+), 2 deletions(-)
 
 
-On Mon, 21 Dec 2026 10:56:55 -0600, Tim Michals wrote:
-> The Allwinner A523, A527 and T527 (sun55i) message box connects the
-> Cortex-A55 host with the HiFi4 DSP, the CPUS power management core and
-> the XuanTie E906 RISC-V core. Each processor has its own register bank.
-> A sender writes a message into the receiving processor's bank, and a
-> channel has an 8-entry FIFO in each direction.
-> 
-> The host bank has 12 channels, four for each remote processor. The
-> binding lists all four banks, since the host writes to and reads the
-> FIFO status of the remote banks, and lists the bank interrupts in the
-> same order: the host bank read interrupt and the write interrupts of
-> the three remote banks, which every A523 has. Each bank has its own bus
-> clock and reset, and an unclocked bank drops writes, so all four are
-> described.
-> 
-> Signed-off-by: Tim Michals <tcmichals@gmail.com>
-> 
-> ---
-> Changes in v4:
-> - Drop allwinner,tx-done-irq: it only chose how the driver detects TX
->   done, on hardware every A523 has (Krzysztof, Sashiko)
-> [...]
-
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
-
-
-
-
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+-- 
+2.56.1
