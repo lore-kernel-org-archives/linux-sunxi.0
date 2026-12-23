@@ -1,57 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798045467;
-	b=WMTVAX85NPgerDMaTmqZgLXsV9Ch6S8w7m4sd4Qz0OLhFVI8Lk13y0v3eq+LfieowOvx
-	 ljI25kg4bnfP7egty3xBWusvSND9RCESDsShIJIVltptKfXt63J/s0XRcWthMR7q7/5XO
-	 LL7o5nmJBzjq071jej1yUlLcxuvms6i6xpQMbKzKsnuBP0E8q7IjP/Q7XcNVAuhvmha6f
-	 wAEAEpZsBI60+7S8s/i5BePukRfOzODhYCO+YN0yLk8psqaRez8Eiyfn0eZjNSYN2pRcg
-	 uaPVr3Bwv2fv1ewa3b8QwHkGkoP9GwVthvBA7VyIMEEVaXyyL8/VZdg8JxqW4gQZbVg==
+	t=1798045722;
+	b=Qck8cVbMG1fuLVn9cmXkNQte2R/775Qmng/6nfnOOVVDfkjmTb7yQLuxr7PzFtLbyHBk
+	 wne+/ROlUel8/+pcJEgSclAQ8TpkVw8xQ2AWdd0NhIhJcPv2MBa2nfOLaF0P0GIV1nDte
+	 SzjMB3CdQkFU/QJQJmNW9OFBkOESNA5pf79yeUcB5pHsxN8eCAuIqZFUAsOIu1Fh/Z6DD
+	 aSlOHWRNFi8ePqOm24xMVxlxjbEwI6M6MOiUckGgwBDedwmCbooT/tG0c+EWOaYxCgWfR
+	 OND8+mWwNXzabGNKF0SZNTKoD4JKmTSILnKJ2jp/acObHorS6M/JFubAulxMGlzd9zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798045467;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=91Yt8vKprflJsAHI5yKk1Lnm5+x2P2e+omzRPm2hfAY=;
-	b=soCEi6swwN3jxP4YACBBE/k3Womp1dvAdTszbcqjEeKeeapZgADK752C+vdH+dstilGK
-	 gZQwLTtWPvfO7Oh6PbY+kin3406HVy93WTmfSTUDKuU5eQspUQgOyHv4KYI6Ngh5cWa0L
-	 PgIYIAMNVTiLzC/kXkMWS36NAtIsa6JUbBKMftmyJjlOn8DBjbJ+SiqjMX84AFZ6o+6nd
-	 e2oOtRSUwu9vPdqqG4u9ypFLoxdp/u8rj0m4BxBLZIwDpPBzKEdPTa/Y8EO6TcEcvBwJO
-	 ZwTKjoogn7OlLR50h36PdVCpkcRxwScs32jxXWDhRSo9SUUozvwnw2ymUesHLncFJYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798045722;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=PvbsBjVn2phHCB549Wnl5aZ+o/RzgZmsHJ/foMB+pUk=;
+	b=iaoKwtjNWiXdEHZmes9Jnsm1KD2596M5Sdpdpr03O0ZEDZexzqV9Yz0LE5AcINxb92UG
+	 yJd/P6WeYYlwSQGQB94T5BqQcE78vRdOQt2FZqILspKqKl+MwzEIVuMvCqwA1oPubw2Xz
+	 YMIz0CNNlfJXCBmZZFjUoSmoe+EwSa26sDIt9rdMAAhaBAT+Tli2BomvNEVcrpa+6peCx
+	 qtiencJzKBeD3WjsfEah5qCdHHWwmHwyV3LmF5l9hjdwivMV041rnhFN0ljq9o/rK5wZ7
+	 UBWLKylVJowMsL6S3fCf4vVrDax0OF3CvZuKy0SVV+F3vrT4rBARg/FRuX1/Rc7s1bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oByaLB+W;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cW74Cs4I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 471EA606A31A;
-	Wed, 23 Dec 2026 17:04:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8735606A31A;
+	Wed, 23 Dec 2026 17:08:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oByaLB+W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D47A91F000DA;
-	Wed, 23 Dec 2026 17:04:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cW74Cs4I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55BA11F000D9;
+	Wed, 23 Dec 2026 17:08:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798045466;
-	bh=91Yt8vKprflJsAHI5yKk1Lnm5+x2P2e+omzRPm2hfAY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oByaLB+WeHt4euhDs0ZbZnmHNFef2AqdSJhPGS1czIzHxSJbqv9rBulFnZ1Ho9SXG
-	 hvTBj+aBIAxQvuFDlY1GQvvpIWuRy2OqNkG/YZOyCjYvuYHnEo/6Mey/bImAEC2q+M
-	 SmQ5SUTn3tLdpFqbJpHeqOFSXLZ0rFJC2vocmrzO+KicjZfXBAhz3mEvtYtJhwyX2t
-	 St9k+aFY10icGOsMJOWO8s21NQm/164HOrvjZk9qU5Y4NHcLHJPmWOeHcm7KjLDc09
-	 f6JUM7nFSnkeJJJDsPpVilc8qB1LzTRspVCSEwgF7tBRp2KbX7Yi3QbpiUdB4ajMza
-	 JOM1ogt7RuqSw==
-Date: Wed, 23 Dec 2026 22:34:18 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	linux-phy@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] phy: sun4i-usb: don't touch PHY0 from the detect work
- after phy_exit()
-Message-ID: <ayv-85146MRaysYs@debian>
-References: <20261208135332.2032644-1-vinicius.eduardo.pedrosa@gmail.com>
+	s=k20260515; t=1798045722;
+	bh=PvbsBjVn2phHCB549Wnl5aZ+o/RzgZmsHJ/foMB+pUk=;
+	h=From:To:Cc:Subject:Date;
+	b=cW74Cs4IDNko9QvqibTI/I/adP9KDX+4ydRzazXJP4Ti7/4YVle7UIUwe45B4nbCF
+	 G7GzvgWqOlUUvLXZObLt/IMyhsJ90Y6l0n5Iryw/36Gqje5XNGI/w3lC5CB+UvYN5G
+	 G/bggRfFSWCwDPVji9SW+LIGaNkC3/dWhAT8NaFFeqYRPWdqo02oTKiG9J4Dh0NJQP
+	 b9yGAbJehFR3nHYHGNztHMmDNWYCT1cTPV/IxeGDlOh7JYXGdeJVkKe8Sn/KxgaNRi
+	 BYBmy+7jio/K7VI/nTwJ5oHaLRayfFnRETZ2y+XLZzqn0+mR8k0tM8Z2vK+wuEzDgk
+	 3s1HXfLj5SJOQ==
+From: Chen-Yu Tsai <wens@kernel.org>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	netdev@vger.kernel.org,
+	Jernej Skrabec <jernej@kernel.org>,
+	Samuel Holland <samuel@sholland.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	LABBE Corentin <clabbe.montjoie@gmail.com>,
+	Arun Iyengar <aiyengar1990@gmail.com>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Nicolai Buchwitz <nb@tipi-net.de>
+Subject: [PATCH net v2 0/4] net: stmmac: Fix DMA threshold mode and TX underflow handling
+Date: Thu, 24 Dec 2026 01:08:30 +0800
+Message-ID: <20261223170835.89622-1-wens@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -61,34 +70,72 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261208135332.2032644-1-vinicius.eduardo.pedrosa@gmail.com>
 
-On Tue, Dec 08, 2026 at 10:53:32AM -0300, Vinicius Pedrosa wrote:
-> sun4i_usb_phy0_id_vbus_det_scan() drops the PHY0 mutex before it
-> forces the session end, sets the PMU passby bits and re-routes PHY0,
-> and doesn't check phy0_init again. phy_exit() takes the same mutex and
-> can finish in that window: the work then writes PMU and OTG routing
-> registers of a PHY that was already shut down, and sets the passby bits
-> sun4i_usb_phy_exit() has just cleared.
-> 
-> Do those accesses under the mutex and only while phy0_init is still
-> set. The extcon notifications stay outside the lock as before. A
-> work that was already running when PHY0 is exited and initialised
-> again may still apply one sample taken before the exit, as it did
-> before. The run that init queues samples again and corrects it.
-> 
-> This race was found by code inspection while reviewing the PHY0
-> clock lifetime. It has not been reproduced on hardware. The change
-> was checked with an interleaving model and a W=1 build.
-> 
-> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Hi,
 
-As Sashiko mentioned, this needs a Fixes tag.
+This v2 series fixes four DMA threshold-mode and TX underflow handling
+bugs in stmmac and dwmac-sun8i found while developing and testing jumbo
+frame and cut-through / threshold DMA support.
 
-- Mani
+Per Maxime's review on v1, Patches 5-6 (the irq_ctrl_lock -> reg_lock
+rename, dwmac-sun8i DMA control serialization, and dwmac-sun8i TX
+underflow threshold bumping, which depends on the serialization) have
+been moved out to a separate net-next series with the lock rename split
+into its own patch.
+
+Changes since v1:
+- Move v1 Patches 5-6 to a separate net-next series (splitting the lock
+  rename from the dwmac-sun8i serialization per Maxime's review).
+- Carry Maxime's Reviewed-by tags on Patches 1-3 and tighten commit
+  messages across the series.
+- Patch 2: Note in the commit body that the following threshold-
+  comparison fix is needed alongside the encoding swap for exact tc
+  boundary values.
+- Patch 3: Note in the commit body that threshold mode requires
+  snps,force_thresh_dma_mode (unused in in-tree Allwinner DTs) and that
+  the default tc = 64 changes from 128/96 B to 64/64 B.
+- Patch 4: On enhanced-descriptor cores, defer
+  stmmac_enable_dma_transmission() via a per-queue tx_q->tx_resume flag
+  and schedule TX NAPI after updating the threshold, sampling and
+  clearing tx_q->tx_resume before the cleaning loop in
+  stmmac_tx_clean() so enh_desc_get_tx_status()'s TX FIFO flush
+  completes before TX DMA resumes. Drop Maxime's Reviewed-by tag due to
+  the code changes.
+- Link to v1:
+  https://lore.kernel.org/r/20261214173815.1457826-1-wens@kernel.org
+
+Testing summary (on netdev/net main):
+- Rockchip RK3328 (ROC-RK3328-CC, arm64, DWMAC1000, 1 Gbps): verified
+  default store-and-forward mode and snps,force_thresh_dma_mode (2 live
+  TX underflows with zero stalls and zero TCP timeouts).
+- Allwinner A20 (Banana Pi M1+, arm32, sun7i-dwmac / DWMAC1000 without
+  HW DMA feature register, ring mode, 1 Gbps): verified default SF mode
+  and snps,force_thresh_dma_mode (Patch 1 disabling tx-checksumming,
+  32 MiB SHA-256 TCP, 2,422 live TX underflows stepping q0_tx_threshold
+  128 -> 320, zero stmmac_tx_err() calls or resets).
+- Allwinner H3 (Banana Pi M2+, arm32) and H616/H618 (Orange Pi Zero 2 /
+  Zero 3, arm64, dwmac-sun8i): verified Patch 1 disabling
+  tx-checksumming, Patches 2-3 RX/TX threshold register encoding and
+  comparisons across tc = 32..512, and Patch 4 together with the
+  follow-up net-next sun8i underflow series.
+
+Thanks
+ChenYu
+
+Arun Iyengar (1):
+  net: stmmac: dwmac-sun8i: Fix the RX_TH threshold encoding
+
+Chen-Yu Tsai (3):
+  net: stmmac: Disable TX checksum offload in forced threshold DMA mode
+  net: stmmac: dwmac-sun8i: Fix DMA RX/TX threshold comparisons
+  net: stmmac: Resume TX DMA after underflow in
+    stmmac_bump_dma_threshold()
+
+ drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 21 +++++-----
+ drivers/net/ethernet/stmicro/stmmac/stmmac.h      |  1 +
+ drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 49 ++++++++++++++++++++---
+ 3 files changed, 55 insertions(+), 16 deletions(-)
 
 -- 
-மணிவண்ணன் சதாசிவம்
+2.53.0
