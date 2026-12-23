@@ -1,49 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797969607;
-	b=WMdIGtT8QHm0PvIwRnxU7eUlI1QifR9hi4FXDDaXVvqb3MfVzuRLecXNseSgc/7ybcb4
-	 sDzfnsOJ36YtfFkHD+MrOb+AzmYF0WxTUaXN47BhUZ1FVlPs4qf+nySgPTsJNX24e+9Bj
-	 VIKKFQ3gWTUJIPObyAHcBL+QtTz2pcfFOVjwhgG2woS0xZG9Tp3LhQrpNAhHxA7U9Gv6M
-	 QZsscGFOrbbNK5drjOmMNvn1kL/YtmyblUIuLzI2CKpnpVfzXGu82ctP4fYoACbDEaa3G
-	 qDIceQcSz4XytUb3YumKaDjdavjCOEZnFsmNKwcrZ+CucFrWpm6ShJs7i9Z0RCATV3A==
+	t=1797985622;
+	b=msWjNcCE0iTUa9IthqsizCG2T8HEhHcSYx1XRg3WxBCT5cjUbze1eix9K6+fL5FEl5bz
+	 GpFbPHL/zpV0zIzHVVlUhZx1mYad0aD6KCaFRX4ixcI6JZ7WMiPgbsSLyystKJeh26Zb9
+	 vowwotbqBcVijG/DsEJsu6j71Ld7a9X4jN6KLnqYniL1OhPprLU5WNuN6C7s2Uy0w6Yiq
+	 drX2fdw/dA+utSrqMWu9LGX2ZvJKWNA0q2wtvTu1Gru4vNYTPk6VF972kOjYUDq9DKLPm
+	 YzuO1fjH+i+KTHJcTKK2rVN/iWn7PP5hlBWHd5Ez2SOBMH5NgAd3IX3bA8Mirwl+/Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797969607;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=7LpK0giJY76PPEr6A4s/Tec3Ua6PtNXfDvfZGhbIrlQ=;
-	b=Cg/ELwS0mJevaIUC+Ri2LcyPsfJAMaajS/hqmbBhuTdPgMQg5fwHCm8DanthylaKrHue
-	 vrEZX8MwmMqv3P8dKA8umpsH0H0WtbXb7ta2MfDuQT6ZfkMKNn8rVUL9IW/I6HvZ5T6Vb
-	 QSZWtbsbzk4dwPgqj4/BtQ2V+2OR2lR3WvjCaDrh5PVpOdu2QMXlj/oUD/XYkrk0kuUw+
-	 gnDtjA/UkwN7nNY3W7pnTZNNhYrlEDGJKlFVJWUPeSzC6cWKtHoz29A4JKOpi45+vKDLf
-	 3gNeNgh8uS6NLN2fuTjBKC7FDj8nvwMhyRELuhwOPUnr7oBZp2oxD+IyoegPZFCFs2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797985622;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=I7cIYjSMt6drHVY/eNGt2cC7Uy8Yv6H1nqNE49umDwQ=;
+	b=hIRLZEDxfWqzHQqGlSaAKID8217zlgtSDPm72EnN7JypxGq+b7r0+9b79RgF6ZBMMtoC
+	 y6j3MnoAvJjTdE6EP1vsYhTZLR6GjGoxk27TIZynt/Kg1NU+Kf/eXUon3SXBDx7F1ulD8
+	 8NJOtDEnNrns6na1CMRZJG3HCidZbhuxWahTUKDte5OqdgElZ9LieAZkOGzmsOGzm8r7D
+	 elAtm3xqi6KoHkYVWJ14UwMa7OKChmVU4eErMc8wGShR6/ohinyLxqvKmV+GKGriV2TyO
+	 72mp3RddcNjK/Cyex3AghOjL5AlKrG1SLLn2qgiVvdDO04/zNatjcgT1qy87TyHCG2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ku360Qkj;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RUU+S8lI;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 717E5606A33D;
-	Tue, 22 Dec 2026 20:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D1AF606A31A
+	for <linux-sunxi@lists.linux.dev>; Wed, 23 Dec 2026 00:26:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D1AF606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ku360Qkj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 398961F000DD;
-	Tue, 22 Dec 2026 20:00:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797969607;
-	bh=7LpK0giJY76PPEr6A4s/Tec3Ua6PtNXfDvfZGhbIrlQ=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=Ku360QkjSi4O4nW/BjCc1rCHjK1ZaRiepMHyKYn6PKaMds/2ZKRBjShtWZEtjGJU8
-	 IAwpGqbGE4ukH+IKnKR+mI828yD9wzfVMFmrvVV11F18GU19E3GqekZcNu7NNFnWvO
-	 G0nBCuUsihi65sqXau2HlZUqH2Bt71xcV0Gt/H6S9CIGunL1/ALvp9ScMCvabwnlYZ
-	 1fS8FBgWW2jFuiprdya9HUdGSyKqvPQ/qIOsdheZzY1ZkZZuo7tRw42VIFsHeUVu+g
-	 ayGQDLKxrt+hic8WuuiwCgj5mh+6e2JNSQ6BXepCR8BrYkY/5JmhUH2qVYTphLH45s
-	 zTJCLql8euEeA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 263C5380823D;
-	Tue, 22 Dec 2026 20:00:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=RUU+S8lI
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=I7
+	cIYjSMt6drHVY/eNGt2cC7Uy8Yv6H1nqNE49umDwQ=; b=RUU+S8lIxgXSyQnjL2
+	TYMKwd9XqlrLZkfFd+tqbRm6t+s+ulvVUtK70iWuhqnL/hVPfBVLCnHFASgkntY0
+	k7V7GSEZzW4D84GS4aACMPuZ/Px6KwaS2HzpSS2cwoJTE0n3lPhcsDcKbG6Vf2Me
+	hJfLkKnw/fPM8E8HBEbOS+Ivo=
+Received: from SYPC (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3H1gyFStriynuRg--.46555S2;
+	Wed, 23 Dec 2026 08:26:27 +0800 (CST)
+From: Yang Siyuan <hsyysy@163.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	linux-phy@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] phy: sun4i-usb: use dev_err_probe for reset and vbus regulator
+Date: Wed, 23 Dec 2026 08:26:18 +0800
+Message-ID: <20261223002618.1899012-1-hsyysy@163.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -54,68 +67,57 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
- bindings that use them
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179796960576.1176163.3628500829197101805.git-patchwork-notify@kernel.org>
-Date: Tue, 22 Dec 2026 20:00:05 +0000
-References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
-In-Reply-To: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
-To: Joseph Telaak <joseph@telaak.dev>
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, wens@kernel.org, jernej.skrabec@gmail.com,
- samuel@sholland.org, neil.armstrong@linaro.org, khilman@baylibre.com,
- rafal@milecki.pl, olteanv@gmail.com, claudiu.manoil@nxp.com,
- wei.fang@nxp.com, xiaoning.wang@nxp.com, s.hauer@pengutronix.de,
- mohd.anwar@oss.qualcomm.com, heiko@sntech.de, dlan@kernel.org,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
- parthiban.veerasooran@microchip.com, inochiama@gmail.com,
- jbrunet@baylibre.com, martin.blumenstingl@googlemail.com,
- bcm-kernel-feedback-list@broadcom.com, frank.li@nxp.com,
- shenwei.wang@nxp.com, kernel@pengutronix.de, festevam@gmail.com,
- troy.mitchell@linux.spacemit.com, mripard@kernel.org, f.fainelli@gmail.com,
- nicolas.ferre@microchip.com, claudiu.beznea@microchip.com,
- paul@crapouillou.net, gerhard@engleder-embedded.com,
- ratbert@faraday-tech.com, shawnguo@kernel.org, linux-imx@nxp.com,
- marcin.s.wojtas@gmail.com, lorenzo@kernel.org, nbd@nbd.name,
- o.rempel@pengutronix.de, andersson@kernel.org, konradybcio@kernel.org,
- david.wu@rock-chips.com, wangruikang@iscas.ac.cn,
- christophe.roullier@foss.st.com, wahrenst@gmx.net, alchark@flipper.net,
- michal.gorlas@9elements.com, marcello.bauer@9elements.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-sunxi@lists.linux.dev, linux-amlogic@lists.infradead.org,
- imx@lists.linux.dev, linux-arm-msm@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,
- spacemit@lists.linux.dev, linux-mediatek@lists.infradead.org
+X-CM-TRANSID:_____wD3H1gyFStriynuRg--.46555S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7trW3XF4UWr48uw48uFy7Awb_yoW8Ar15pF
+	4DKF12yF9ayrySqrW7J347Z3WrKw1DKF4xKr48Gwn3XF1DXFsrur43Ka1j9FZ0kr1kGFZ5
+	JFZ3Xa4jkFZYqrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07j0WlkUUUUU=
+X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7hP2K2srFTNzhwAA3y
 
-Hello:
+Suppress misleading "failed to get reset usb0_reset" and "Couldn't get
+regulator usbN_vbus" error messages during deferred probe. The PHY
+driver correctly defers and succeeds on retry, but the bare dev_err()
+prints an error at KERN_ERR level even for EPROBE_DEFER.
 
-This patch was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+Switch to dev_err_probe() which demotes EPROBE_DEFER to debug level
+while preserving error messages for real failures.
 
-On Tue, 08 Dec 2026 22:47:17 -0500 you wrote:
-> From: Joseph Telaak <joseph@telaak.dev>
-> 
-> ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
-> single mac-address cell, and every Ethernet binding includes it. A
-> device with a cell of its own, such as the factory calibration of the
-> RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
-> common schema rejects any other name, and loosening it would let every
-> binding that does not narrow the properties accept any cell.
-> 
-> [...]
+AI assistance: the code change and commit message were drafted with
+the help of an AI coding assistant (Claude), then reviewed and edited
+by the submitter.  Compile-tested for arm64 (phy-sun4i-usb.o) with GCC.
 
-Here is the summary with links:
-  - [net-next] dt-bindings: net: Move nvmem-cells into the bindings that use them
-    https://git.kernel.org/netdev/net/c/ac2d0345734b
+Signed-off-by: Yang Siyuan <hsyysy@163.com>
+---
+diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c b/drivers/phy/allwinner/phy-sun4i-usb.c
+index f26eed0..dc69e6d 100644
+--- a/drivers/phy/allwinner/phy-sun4i-usb.c
++++ b/drivers/phy/allwinner/phy-sun4i-usb.c
+@@ -791,19 +791,16 @@ static int sun4i_usb_phy_probe(struct platform_device *pdev)
+ 		if (IS_ERR(phy->reset)) {
+ 			if (PTR_ERR(phy->reset) == -ENOENT)
+ 				break;
+-			dev_err(dev, "failed to get reset %s\n", name);
+-			return PTR_ERR(phy->reset);
++			return dev_err_probe(dev, PTR_ERR(phy->reset),
++					     "failed to get reset %s\n", name);
+ 		}
+ 
+ 		snprintf(name, sizeof(name), "usb%d_vbus", i);
+ 		phy->vbus = devm_regulator_get_optional(dev, name);
+ 		if (IS_ERR(phy->vbus)) {
+-			if (PTR_ERR(phy->vbus) == -EPROBE_DEFER) {
+-				dev_err(dev,
+-					"Couldn't get regulator %s... Deferring probe\n",
+-					name);
+-				return -EPROBE_DEFER;
+-			}
++			if (PTR_ERR(phy->vbus) == -EPROBE_DEFER)
++				return dev_err_probe(dev, -EPROBE_DEFER,
++					"Couldn't get regulator %s\n", name);
+ 
+ 			phy->vbus = NULL;
+ 		}
 
-You are awesome, thank you!
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.56.1
 
