@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798045729;
-	b=EhC/qAjwcCJ+6ciEsVKijOsPe5D9Gm250O7hF0rcB6URvdEna951t0nJ7j3E+pBnc+mc
-	 oxMpw2bLSFhYOfq3ueBOd63lCIBEmOmlGEajnOh1iqbNhWHQDExxm3g0UTHooHrZ3d0hp
-	 iF+aQD7KJK10h0EC0CSh/alH5kGXGUAjafHj97r5r1KNfacCH075tliD36wTdaerPYwg5
-	 3N5YxN6OTOiJRsVSJkNLa2z7tWWyF3578VXXyJUVFsu93V/PaKUb5VN4JconTawza5z0s
-	 8OaH82gpXc/kPMlpdbBx60T3FCL5Id01T2bauLj0a2UD4GCoVCOwszVgDU72xHFOEkA==
+	t=1798045733;
+	b=WvOek23YMUFpRI9PVWA4W2I7ToslB2J6X1K+5dlrpMmwMei1NDeHi6dzZxyNTEJiiqFC
+	 B5smkEjK0e2751VJ/6Nr1iEw14XNt7Y6j33adkNOZNfrkyPho/KyY0zhrByUECamjrYri
+	 iSsb3F1rQcKYhOSH//JhLc0xp31TDTKypjhTDRNMn9xKee4WFL3CkhVOpbdS+NRu/+0It
+	 aW1up+5YrgM2hd0mrvNFoGXmQBBOKjJnGRgruQHFVeM+Kcg8OXHvC9Z9VJoV1Rg9F3uEk
+	 Tr9jQLAMQ33q6q04diPBQ8d5LfDEj9ewxoJ5GJHtNvH0xhjhfp+8BSvtVOtoDJg1WUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798045729;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798045733;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=fgDtvSxGdSPzpWwfV9/SKhWC2lzyq49lRL1amunkedk=;
-	b=UZVUT6Nd0wiPeNTXfd53YHWGaUTf14kqjqbuR/LQSaS1104NxaYz/1yF6YckwltYOxx/
-	 8J0KzyiXgZ6Ww6NxxufpeTEC4blb6QA+RUpVw4M+W1PujVpSBEqGt9tMiOTuK4H6BpL27
-	 H+KkiPJRd+wSwK7ImFaxA4sun8mSM0Z/gZbLZG4jnPA3fZJA9lRWVk0TqgJaz8nAPBpK8
-	 y+SVOYiBA2sx9aPxTZI1KAL1uzaeMUYySHNWSl1R47p0FNesue/0oPRXWSC9QCcuM7j/b
-	 U22yimElyKvWLrb3O5LH3dC7WoRj2wCtuLmV/pMP1YkKPzbjm7VTsqQqD7RhAO+LIew==
+	bh=+CTnwkvliGFwyf/UH2yJ90RRLFGNOrrHrrTbe0kj3Vs=;
+	b=t0LasxMs+/wLkAOrJyeEpnrhVcHGX9/zv9ujmczSSMF4cvituM3hMabMR8Z6/c34YWxr
+	 SeEB/Jzv/oBrIXdYRywBV4b7DBivaxfTGjInNT8A/GmX5XtEKUsovHnvfPQ4Oo5H+j/Ro
+	 CGd5HUoQEBShMijTETihQA8trcczQ+Qez1Aau60bRH2h3eKadvVzmMt4ZaF0oyMrbgGHJ
+	 V4RUZWahz0jLv7cT9WkHfVOImppU6N1A6YToQEEdsOrLIwWOUebOVES9W3thICUrYu65a
+	 xwfKcC1Q5ZvrmYEV44HJBlOSPJpXaOkmq73nnBqSsXPqk3iliez9z3a93T1Ep1iOmug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vsfbl5Xu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+aJZlNH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 407B7606A31A;
-	Wed, 23 Dec 2026 17:08:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3279D606A333;
+	Wed, 23 Dec 2026 17:08:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vsfbl5Xu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D7BD1F000DB;
-	Wed, 23 Dec 2026 17:08:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U+aJZlNH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E6561F000E8;
+	Wed, 23 Dec 2026 17:08:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798045729;
-	bh=fgDtvSxGdSPzpWwfV9/SKhWC2lzyq49lRL1amunkedk=;
+	s=k20260515; t=1798045732;
+	bh=+CTnwkvliGFwyf/UH2yJ90RRLFGNOrrHrrTbe0kj3Vs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Vsfbl5XuWfGef8Yx6tNErBUbB5hKIB7+9AlJRN5GzzoSl++ICHB97Fsp07cpQ6cBC
-	 6tfjbbXMCzt6gDJWJl6SRdHUbqUnEljyKiR/ZmnwPfaCKkk8lLVAQGLVJZ/1m9dk0M
-	 7CwUETl7KL+FZevGGmPnHiZuMFNZLoEqoC2jQlfISzF5+Hnv0i+jKpjM+IXw3mRrEn
-	 UOj725/PouJPKWZxMgevWhRP++ywfoilxO/wfhlskgZVTf0Ewo812kdGp0TtYoXE85
-	 RUYlJ9NlMsYhw75btEYM2QERZPh/nV4TDpqUtN095bgDRfeKYZmnoSwf8ebu6dzzt3
-	 5qWfcBKEsihpA==
+	b=U+aJZlNHqzscmBYkwOueva8dzHDltdzwAfPh1I5XCPUri95qUs1FuZ76hI0FLYO8N
+	 2dtqJONdjUQ67MXnklqpuATCTzEgJo8zlkIUtJJMpDpC3VJQ+XVOzan2KdXQYLt/CL
+	 2jT+eATkK2p6HdQTvMcnN7htiSN5oqr9Egd2PXRHHg1GDMQwlCD7e6gQKkyFHKYlg5
+	 aj9gnUy+b4jpiJTRcEKxtuh7r+ONIgYCu4ZOg9tcxHCJ4Am/Li+FclJ2k+WD3F7jY8
+	 4j+dfykZ8Z4fSTBiUMcDDAeO5w44+31GBxLsIkT+yy1bdcB6wIZlnhDzwx13ynIzZ3
+	 9BaKqaLo1puEA==
 From: Chen-Yu Tsai <wens@kernel.org>
 To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -46,20 +46,20 @@ To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
 	Eric Dumazet <edumazet@google.com>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>
-Cc: Arun Iyengar <aiyengar1990@gmail.com>,
+Cc: Chen-Yu Tsai <wens@kernel.org>,
 	netdev@vger.kernel.org,
-	Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej@kernel.org>,
 	Samuel Holland <samuel@sholland.org>,
 	Andre Przywara <andre.przywara@arm.com>,
 	linux-sunxi@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	LABBE Corentin <clabbe.montjoie@gmail.com>,
+	Arun Iyengar <aiyengar1990@gmail.com>,
 	James Hilliard <james.hilliard1@gmail.com>,
 	Nicolai Buchwitz <nb@tipi-net.de>
-Subject: [PATCH net v2 2/4] net: stmmac: dwmac-sun8i: Fix the RX_TH threshold encoding
-Date: Thu, 24 Dec 2026 01:08:32 +0800
-Message-ID: <20261223170835.89622-3-wens@kernel.org>
+Subject: [PATCH net v2 3/4] net: stmmac: dwmac-sun8i: Fix DMA RX/TX threshold comparisons
+Date: Thu, 24 Dec 2026 01:08:33 +0800
+Message-ID: <20261223170835.89622-4-wens@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261223170835.89622-1-wens@kernel.org>
 References: <20261223170835.89622-1-wens@kernel.org>
@@ -74,61 +74,87 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Arun Iyengar <aiyengar1990@gmail.com>
+In sun8i_dwmac_dma_operation_mode_rx() and
+sun8i_dwmac_dma_operation_mode_tx(), the strict `<` threshold checks
+shift exact boundary values (32/64/96 RX, 64/128/192 TX) up by one step
+and leave values at or above the maximum threshold (128 RX / 256 TX)
+programmed as 0 (wrapping EMAC_TX_TH back down to 64 bytes if
+stmmac_bump_dma_threshold() bumps priv->tx_threshold to 256).
 
-The EMAC RX_CTL1 RX_TH field (bits 5:4) encodes 00 = 64 bytes and
-01 = 32 bytes (H616 user manual v1.0, 6.5.10; 10 = 96 and 11 = 128 bytes
-as in the driver). The driver has the first two swapped.
+Use `<=` with a final `else` branch for the maximum threshold, matching
+dwmac1000_dma.c.
 
-The values are only used in RX threshold mode, which stmmac selects only
-when the snps,force_thresh_dma_mode property is set. No Allwinner device
-tree sets it, so no in-tree board is affected. The following threshold-
-comparison fix is also needed alongside this patch so exact threshold
-values map to the intended hardware encodings.
+Threshold mode is only used when snps,force_thresh_dma_mode is set in
+Devicetree (no in-tree Allwinner Devicetree sets it, so no in-tree board
+is affected). For forced-threshold users with the default tc = 64, TX
+now programs 64 bytes instead of 128 and RX programs 64 bytes instead of
+96.
 
-Discovered during datasheet and code inspection while working on
-dwmac-sun8i jumbo frame support, and hardware-tested on Allwinner
-H616/H618.
+Discovered by an AI code review agent while working on jumbo frame TX
+threshold mode on Allwinner H616, reproduced via ethtool -d register
+readback, and hardware-tested on Allwinner H616/H618.
 
 Fixes: 9f93ac8d4085 ("net-next: stmmac: Add dwmac-sun8i")
-Signed-off-by: Arun Iyengar <aiyengar1990@gmail.com>
-Reviewed-by: Chen-Yu Tsai <wens@kernel.org>
-Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
 Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-[wens@kernel.org: Added discovery background, hardware test results,
- and note on the follow-up comparison fix]
 Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 ---
 Testing details:
 - Live reproduction on Allwinner H616 (Orange Pi Zero 2) with
-  snps,force_thresh_dma_mode before this fix: tc = 31 (< 32) programmed
-  EMAC_RX_CTL1 = 0x41D00000 (00 = 64 B instead of 32 B), and tc = 63
-  (< 64) programmed EMAC_RX_CTL1 = 0x41D00010 (01 = 32 B instead of
-  64 B).
-- After this fix (verified together with the following threshold-
-  comparison fix) on Allwinner H616 (Orange Pi Zero 2) and H618 (Orange
-  Pi Zero 3): swept module parameter tc across 32, 64, 96, and 128 and
-  verified EMAC_RX_CTL1[5:4] (0x10/0x00/0x20/0x30) via ethtool -d.
+  snps,force_thresh_dma_mode before this fix (ethtool -d):
+  - Default tc = 64 shifted up to EMAC_TX_CTL1 = 0x40000100 (128 B) and
+    EMAC_RX_CTL1 = 0x41D00020 (96 B).
+  - tc = 96 shifted up to EMAC_RX_CTL1 = 0x41D00030 (128 B).
+  - tc = 128..512 fell off all `<` branches and wrapped EMAC_RX_CTL1 to
+    0x41D00000 (64 B).
+- After this fix on Allwinner H616 (Orange Pi Zero 2) and H618 (Orange
+  Pi Zero 3): swept module parameter tc across 32, 64, 96, 128, 192,
+  256, and 512 and verified EMAC_RX_CTL1[5:4] (0x10/0x00/0x20/0x30,
+  clamped at 0x30) and EMAC_TX_CTL1[10:8] (0x000/0x100/0x200/0x300,
+  clamping at 256 without wraparound) via ethtool -d.
 ---
- drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../net/ethernet/stmicro/stmmac/dwmac-sun8i.c    | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-index e1cd070914f0..90d0b3822cbd 100644
+index 90d0b3822cbd..5936b6af4482 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-@@ -198,8 +198,9 @@ static const struct emac_variant emac_variant_h616_emac1 = {
- /* Used in RX_CTL1*/
- #define EMAC_RX_MD              BIT(1)
- #define EMAC_RX_TH_MASK		GENMASK(5, 4)
--#define EMAC_RX_TH_32		0
--#define EMAC_RX_TH_64		(0x1 << 4)
-+/* RX_CTL1 RX_TH encoding (H616 UM 6.5.10): 00 = 64, 01 = 32 bytes */
-+#define EMAC_RX_TH_32		(0x1 << 4)
-+#define EMAC_RX_TH_64		0
- #define EMAC_RX_TH_96		(0x2 << 4)
- #define EMAC_RX_TH_128		(0x3 << 4)
- #define EMAC_RX_FLOW_CTL_TH_ACT	GENMASK(21, 20)
+@@ -553,13 +553,13 @@ static void sun8i_dwmac_dma_operation_mode_rx(struct stmmac_priv *priv,
+ 	} else {
+ 		v &= ~EMAC_RX_MD;
+ 		v &= ~EMAC_RX_TH_MASK;
+-		if (mode < 32)
++		if (mode <= 32)
+ 			v |= EMAC_RX_TH_32;
+-		else if (mode < 64)
++		else if (mode <= 64)
+ 			v |= EMAC_RX_TH_64;
+-		else if (mode < 96)
++		else if (mode <= 96)
+ 			v |= EMAC_RX_TH_96;
+-		else if (mode < 128)
++		else
+ 			v |= EMAC_RX_TH_128;
+ 	}
+ 
+@@ -589,13 +589,13 @@ static void sun8i_dwmac_dma_operation_mode_tx(struct stmmac_priv *priv,
+ 	} else {
+ 		v &= ~EMAC_TX_MD;
+ 		v &= ~EMAC_TX_TH_MASK;
+-		if (mode < 64)
++		if (mode <= 64)
+ 			v |= EMAC_TX_TH_64;
+-		else if (mode < 128)
++		else if (mode <= 128)
+ 			v |= EMAC_TX_TH_128;
+-		else if (mode < 192)
++		else if (mode <= 192)
+ 			v |= EMAC_TX_TH_192;
+-		else if (mode < 256)
++		else
+ 			v |= EMAC_TX_TH_256;
+ 	}
+ 	writel(v, ioaddr + EMAC_TX_CTL1);
 -- 
 2.53.0
 
