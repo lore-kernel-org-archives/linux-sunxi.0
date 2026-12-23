@@ -1,61 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798028601;
-	b=1x9HzHJItKW6ST7LxNhZM0/SQk0G3/TJlf9RKw93tz5VDHLAEHii/iX6FiuvfIxRIouD
-	 p7qDJ1c/erIwspf6QRrbtShTw61ceug/drLt9jcg3SbaVBLeGl+dI1a3XzlbMMPojiz9S
-	 rnlV6K4208vc9Yk09LvnhDktMKDWKuA7UVo9/O85k0m4AUevVH9OZXudVdvCwjtJQ6pb3
-	 pobCPRJitL44ZPAm9TKBVLxalwyRku0b2dKoTPomC+PSDtwx8W99Ooz0PISXiXdGsWaDC
-	 pQ0O3gm33+f9D4ky/VjeCIkjv8IT6dqcydcoGgSN5+yWbQ1BJk0jooAVT364Ybe5k4g==
+	t=1798044913;
+	b=rXMRcbPh2nCY1RtOCc+06JzZqFSROeytMUP4JGfALSZQj8esc5/RM8o64Bejlgv+q+gU
+	 lytc7SBLrsQUust4Rx7OwJxxMaTlPcga7wZPPoRK88PRw161/AI7rM3grhEacCVp7UECw
+	 cMBHAQdoH2S1e+keOaxRM9XoXRaxjsurU1QK7/i0SfW+fzoxZmnB8IZlvSfMj7KOiqSl4
+	 skOnZ7dVOE0ncNfcluMbZka30Jk1/wX7ENyS40IWIKrobMEBXHojzvqMmelLmn7u2LWmL
+	 acdUuGGGAe3LIeQqnagK3jhv62pXmS7XP0UHysQSk5tEXffK3ZdrTU6E5JVCs9UQLfg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798028601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798044913;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=MD7nDw8LEEHhSomFmXDTVaqWAcyhAPvA/jshOP3jVBs=;
-	b=AkEIszCN3qePe8/pnr9lVvHDMhccA6Cf8TJLNnZ1sf74Za08L5X5WG1AjuhC55IkHlNC
-	 glBW/fpdtqNzAdRPnziBnRtx0xfqjpU0421Te1nyw58Tbsv7yZ7bHbho82P2GW+/l684a
-	 rf5qDoZA3ZiBiXw6igWs9bmxMV1cSlIjII/amDApmK7kJydU0a5IBthkzqxvTgzElNEhX
-	 SsAsc78DwhsTVGRE3O7bM54FxeIPpwh6MWSxxqLr9omXPSkb64z22DlJlrIikUA1wSuH2
-	 0Gbo02weD8EIZKMvvPTRnaWwdjj32vrHpSNVfb3KBdjr5Bwb2aZ8ymgyq3uY3sUX0ng==
+	bh=yuAhpLPzXxmSjJDlQ9rCV5z9xy9aeZ/oqYOEKxRqIwc=;
+	b=2IZxbGm1hUHeJoyn5e49QJnprPEID8t8nVK6yZ+ltbfDDNmR/M1ud4ZodPCxR6sLvUfI
+	 NwMhN4s6B9A1A6V7w8OTWaj/l5eOclWsu9pwib7W55WOP+Hi46uw3lttNYJLntXCa25AC
+	 sbIj1lpLSNzn7nXuQ43nU3i4drOW72etzvFzLPDTxve1Bo+j4SXn7O/I3ZV06Q88FwbTQ
+	 X/qwRYjRdAZXDjxPvK8t6gj+i+bt81vawjmiaXL7emT5afxK3j6ALNQh5xBQbVUYEEBw4
+	 v2fHph5FFIoDv7BWf3hctbik/GnSuV0DsWOlcDKE0kR7G+Nc9qYiNd2HNYdltswFJqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxnFu15y;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dTB/VXWB";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB86606A336;
-	Wed, 23 Dec 2026 12:23:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E042606A31A
+	for <linux-sunxi@lists.linux.dev>; Wed, 23 Dec 2026 16:55:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxnFu15y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EBBC1F000DD;
-	Wed, 23 Dec 2026 12:23:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dTB/VXWB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A7E61F000D9;
+	Wed, 23 Dec 2026 16:55:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798028601;
-	bh=MD7nDw8LEEHhSomFmXDTVaqWAcyhAPvA/jshOP3jVBs=;
+	s=k20260515; t=1798044912;
+	bh=yuAhpLPzXxmSjJDlQ9rCV5z9xy9aeZ/oqYOEKxRqIwc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UxnFu15ysHuscu54KHJatDoBER4266WJUjc4x42KxKlH4rXw0f//P8RTOlvgcciq8
-	 mtwC4gBbOoc5aThu8gwHwY97MuVkIJSzxVgEcUDC/obySLSrChJ4RUpjaCaU+B6V0r
-	 CnAWk3rG7IdChAgXM4GURz1hXL2DWKhCxZCOCJ67a5l55ABtHltYgXmN71+ZhA7ITD
-	 LhwsPVmvUBvG8c0FEBM+6hOx6XYxsImqzOcyGYE411eWnNy/3qqDyqOBvZb4jFCskN
-	 7PdCNShsEVrULjIZKAwsMSSG7aDnE1uYthx6mu6P3BecbOk7EyheEqc3wbzEkZpbZP
-	 4fOyf6lRGdB3w==
-Date: Wed, 23 Dec 2026 17:53:10 +0530
+	b=dTB/VXWBM4cPobI6GCKLxr6E9Z6BHYohB7Y+hvvFOsCi38GaK0uz87Lj2ZV9nY2nL
+	 gp87JZFucy9AkBYreaCted7OyF0jCn8cFJweyfyq+n5GYbV5P85gy5AlMff/HkYl8k
+	 Y9x0DGjBL8lifqqCT1JdI5IAxlLbphJ0RxbK/JXEcQp8FoeOXg+tdEiByUDD+tYg2Z
+	 OgZEd1hBkv+1y1SdmGeNiYIAmBLzgOvwNjrRcBfawujRcE2ymMDyPl9+xPzgBaegWm
+	 9k8jj8hXS7igDxeAEmpfKRGU95rG5CyV7CrzpLdzt50/WcQJQwPbQp81o0ypbZF37A
+	 dX7meUvAEvEcA==
+Date: Wed, 23 Dec 2026 22:25:05 +0530
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
-Cc: Bin Liu <b-liu@ti.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Felipe Balbi <balbi@ti.com>, Hans de Goede <hansg@kernel.org>, 
-	Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Maxime Ripard <mripard@kernel.org>, Kishon Vijay Abraham I <kishon@kernel.org>, 
-	Andre Przywara <andre.przywara@arm.com>, linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org
-Subject: Re: [PATCH v3 3/3] phy: sun4i-usb: Fix phy2->clk2 reference
- imbalance in sun4i_usb_phy_init()
-Message-ID: <ayu9INgFPN9NP7iW@debian>
-References: <20261125-usb-sunxi-reset-fix-v3-0-855c43694f78@roadbobek.com>
- <20261125-usb-sunxi-reset-fix-v3-3-855c43694f78@roadbobek.com>
+To: Chen-Yu Tsai <wens@kernel.org>
+Cc: Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Jernej Skrabec <jernej@kernel.org>, 
+	Samuel Holland <samuel@sholland.org>, linux-phy@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	=?utf-8?Q?Ond=C5=99ej?= Jirman <megi@xff.cz>, Andre Przywara <andre.przywara@arm.com>
+Subject: Re: [PATCH] phy: sun4i-usb: Avoid polling just for ID pin without
+ OTG mode
+Message-ID: <ayv8ntuV5F2ZOPjn@debian>
+References: <20261206043129.1383610-1-wens@kernel.org>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -68,21 +64,18 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261125-usb-sunxi-reset-fix-v3-3-855c43694f78@roadbobek.com>
+In-Reply-To: <20261206043129.1383610-1-wens@kernel.org>
 
-On Wed, Nov 25, 2026 at 02:11:18PM +0000, Bobek Brzeczyszczykiewicz wrote:
-> In sun4i_usb_phy_init(), the needs_phy2_siddq path enables phy2->clk2
-> to access the REG_HCI_PHY_CTL PMU register for PHY2, but then disables
-> phy->clk2 instead of phy2->clk2.
+On Sun, Dec 06, 2026 at 12:31:28PM +0800, Chen-Yu Tsai wrote:
+> On some devices only the ID pin is hooked up, and there is no VBUS
+> sensing or control, with VBUS directly tied to system 5V. On these
+> devices we typically just force the OTG controller to host mode only.
 > 
-> This leaks a prepare/enable reference on phy2->clk2 while prematurely
-> disabling phy->clk2, causing a clock disable/unprepare underflow when
-> sun4i_usb_phy_exit() later runs.
+> There is no point in polling just the ID pin if the result is never
+> going to be used. So skip polling if the mode is not OTG and the ID pin
+> is the only thing that needs to be polled.
 > 
-> Disable and unprepare phy2->clk2 instead of phy->clk2.
-> 
-> Fixes: b45c6d80325b ("phy: sun4i-usb: Introduce port2 SIDDQ quirk")
-> Signed-off-by: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+> Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
 
 Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
