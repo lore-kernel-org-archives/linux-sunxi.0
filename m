@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798083723;
-	b=Vg49B3q5ozibuG/tE1skF/TukBUU7xg//4bf1TOe20Itd9HqW/aM5gOZcg0hJ0kqy2W2
-	 9KOsmfh/rbVDB8js8YQP4dcvxSfXDs639N6gVcGwGOjD3yJrus+wAwuXvAqGU7I98yphm
-	 Klz9KB0AtHMAhWemwiK43al1ly1xVOAGYmpLAL9pMCx4hJtVEUTkyB1iRIE86Y+/hT8Gs
-	 YF5fqky3Cap8nhqbmNjMfiK6SkA4NqoTbKTjmr2CZ8iYe3LF1aaHNVhcJ3UHttH0Jjzsn
-	 6ZElVIPMaBJ4gBxbRd7ZMn2zJvo50ka656nGkfeVYlrwOjVauhH9jOI+bxMf95vIOdA==
+	t=1798083725;
+	b=A+a/Man1Z2GY5gDQZSdYOIzs9iWWYR1KTYU4M+7HRvX5xKwATMu/VjUbMkhDr0YJHBcw
+	 BQcy5XtWgXHkqHV2BQiHWxau2rBfYuNitdgx+y7M57ms4MEOHbDJq+5/ywharvwXuxxnp
+	 BgKxDJwB6MPasPzU/X/E1UUcuW+JWi3SGRYi52SsHY87mVBRkJmLGszrvi5PnO9JMhBl3
+	 JmJf28OgubDlnGIfPa2jQofBTNn5lGUESuv8GYVZX2RGXSl6HThxJfdfVYCfqalakfAo4
+	 JBz0FO1oYE95upQtJWFjPNz0QmBaBju2vXtF0hds23Npc+RM+Ga9dELYc3Y0neNrH1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798083723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798083725;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=Q4rur2UbmICGdbne+WWbwRFCXvh2w5D++esaU4XrxWM=;
-	b=E2iaFxTA2DbaTSMsAWIzpZeCJalhSrgeo4jcoYJmkjxMlb7dZ9hNGm6CUBsJpZsRoTJ7
-	 nIAwOD+637Jr9fumGg8sZ06sXoZNq9LmjoySKQuCHivlqmFZd6HHUPFXVxg4DaJWi71Wc
-	 +S2OC63BoOOnrOmUFdkknYt4XgsvAUZr/mTWL+mTFQUYaO4dr3wYX3BBViVSouoj3Tl82
-	 N06wKYVNb7g9IDH2iyc86a3UFC6ukTfDMcqEe11uenktlpHBQdMIJ1sKAuDEdGnFmZKws
-	 QBmeX78JfR5y3zZL+kp7hociWif/KbsEvXbfy0ZxxarU6aV6l6QWeji+T+2qkp5LItA==
+	bh=9T9rbeKaRRTrF2/FjPxysVe+zQjyjp47QKI9/7wnctg=;
+	b=BhSvS48YqncZaW4OeJCjuFcpk4MevpsB9tFMk5mlGMK5QQB5q3dbVx2zjhSq+9XX/Din
+	 Z71TlJ7adJfrK63D0RGWmiVfH8rmyyNif4w9NdQtHmKu8EW/mg/V1NcjgybaM+G/Uu9rp
+	 8VricuZtwUivTo5PH9GMBZAaG2YDLGUG95GVEggjxrSMKH1kHuL5+yPI6aiU43sS5jxzG
+	 HImi3qgEFGrUWD29MDPTQGk25iF/AGy4FPplJ0x6NHkdIjmn3Uok7TwcUVh6c3jLobj6y
+	 jwW/VjC+F7O7PJhB5hIyWBUVsnW6meeDkFyXardeIg7j+ol86Gc/ebRj6KtDrpGSWmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F47Vt+q7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fd3a6jB6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3472E606A31A;
-	Thu, 24 Dec 2026 03:42:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31538606A31A;
+	Thu, 24 Dec 2026 03:42:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F47Vt+q7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F21031F000D9;
-	Thu, 24 Dec 2026 03:42:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fd3a6jB6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7B991F000DA;
+	Thu, 24 Dec 2026 03:42:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798083723;
-	bh=Q4rur2UbmICGdbne+WWbwRFCXvh2w5D++esaU4XrxWM=;
+	s=k20260515; t=1798083724;
+	bh=9T9rbeKaRRTrF2/FjPxysVe+zQjyjp47QKI9/7wnctg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=F47Vt+q7SaoXWxnJ83pQWwOq016SxLAnxdNDe5S5WrxdMCLyAU6NWLogWJ5uO6D+F
-	 N+0m86e9JtCiNx59gjL1sBfO+JSSRr8vfYhZCwOrpSi9r7OuaVpo3a+uusNb+n9VNY
-	 d5TpmYYmum7syw22FsfoxP9z5CmfbsR4MxYBlos1YxZtfW/OOM3AJJgVatiy6fLMbv
-	 StnxNuZap7qx+psIFN5w+SJRArOriC8p0YMOXBGYIRFjhNmk3ZKPq841mwtYrUvzqW
-	 E5J5rXxU/DsbzjxyByiDHsGan4glR1VbX/JEikIfY6p4utHb7T90pim9jc/qtqVE6J
-	 ZPG3Mr14uVTiA==
-Subject: Re: [PATCH net-next v7 1/7] net: stmmac: check RX ring space before
- accounting descriptor errors
+	b=Fd3a6jB6ulvJouR7B48dVsuBM2oFXxPzBbm9wzSXMV6AmKWSs7sEdWQ3bcSxfvq2L
+	 m2kwFeo7Vu8bx5ZFhGufo2WqFjdE0EEzjZSJhXNSG/IveBfF1IrE8OTIsWs2/cqKVA
+	 uxLua2gAH3wlhthqB6FvLylRScV63HTSBvguHErCg3fSQI7vrXFQNoHyRJqAqEQtGa
+	 9sfyAVa6nUUOin+qgAgG/P7P5WQoNlDnWI4r4V8ec8LXNESTk2pWvGzRncz28dElad
+	 cdvQoF6zPHwvhtnlALTNoY/CxncewK/KbzkTaUc6oDdKlvS2XhnUNLdJyk9YqdMdS/
+	 G63WF6Xs9dkHg==
+Subject: Re: [PATCH net-next v7 5/7] net: stmmac: dwmac-sun8i: serialize
+ receive control updates
 From: netdev-bot+sashiko@kernel.org
 To: james.hilliard1@gmail.com
 Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
@@ -51,10 +51,10 @@ Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
  clabbe.montjoie@gmail.com, willemb@google.com, boon.leong.ong@intel.com,
  kuba@kernel.org, cfsworks@gmail.com, o.rempel@pengutronix.de,
  linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-Date: Thu, 24 Dec 2026 03:42:01 +0000
-Message-ID: <179808372146.179043.4417973051129799128@kernel.org>
-In-Reply-To: <20261219-submit-sun8i-rxall-v1-v7-1-7caa457267d8@gmail.com>
-References: <20261219-submit-sun8i-rxall-v1-v7-1-7caa457267d8@gmail.com>
+Date: Thu, 24 Dec 2026 03:42:03 +0000
+Message-ID: <179808372323.179043.2228533745422115217@kernel.org>
+In-Reply-To: <20261219-submit-sun8i-rxall-v1-v7-5-7caa457267d8@gmail.com>
+References: <20261219-submit-sun8i-rxall-v1-v7-5-7caa457267d8@gmail.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,71 +74,78 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The commit message understates what was broken.
+- [Low] The new comment on struct mac_device_info::reg_lock
+  (drivers/net/ethernet/stmicro/stmmac/common.h:656) says the lock…
 
 --
 
-net: stmmac: check RX ring space before accounting descriptor errors
+net: stmmac: dwmac-sun8i: serialize receive control updates
 
-This patch moves the next_entry == rx_q->dirty_rx check in stmmac_rx() and
-stmmac_rx_zc() so it runs before the RX descriptor is decoded. Before the
-patch, a completed descriptor could be decoded on one poll, and its
-counters bumped, without cur_rx advancing. The next poll then decoded the
-same descriptor again.
+This patch takes the per-MAC spinlock around the EMAC_RX_CTL0/EMAC_TX_CTL0
+read-modify-writes in sun8i_dwmac_set_mac() and sun8i_dwmac_flow_ctrl().
+This keeps an XDP-triggered MAC stop/start from undoing the negotiated RX
+pause setting. It also renames irq_ctrl_lock to reg_lock and removes the
+file-level "no locking is necessary" note from dwmac-sun8i.c.
 
-> net: stmmac: check RX ring space before accounting descriptor errors
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
+> index cc59293fae40c..443f45b1a9258 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/common.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+> @@ -653,10 +653,8 @@ struct mac_device_info {
+>  	bool additional_32_addr;
+>  	bool additional_64_addr;
 >
-> When the RX ring is short of refilled buffers, polling can count the
-> same CRC or length error more than once. Both the page-pool and AF_XDP
-> paths decode the descriptor, updating the counters, before checking
-> whether advancing the consumer would catch the refill index. If the
-> check stops the poll, the next poll decodes the same descriptor again.
+> -	/* This spinlock protects read-modify-write of the interrupt
+> -	 * mask/enable registers.
+> -	 */
+> -	spinlock_t irq_ctrl_lock;
+> +	/* Protects interrupt enables and sun8i RX/TX control RMWs. */
+> +	spinlock_t reg_lock;
 
 [Severity: Low]
-Is the description in the subject and body narrower than the problem being
-fixed?
+Is this comment broader than what the lock actually covers?
 
-The repeated decode is this call in stmmac_rx() and stmmac_rx_zc():
+In dwmac-sun8i.c, reg_lock is only taken around the EMAC_TX_CTL0 and
+EMAC_RX_CTL0 read-modify-writes in sun8i_dwmac_set_mac() and
+sun8i_dwmac_flow_ctrl().
 
-    status = stmmac_rx_status(priv, &priv->xstats, p);
+The other sun8i TX/RX control registers, EMAC_TX_CTL1 and EMAC_RX_CTL1,
+are still read-modify-written without reg_lock. For example, in
+sun8i_dwmac_dma_start_tx():
 
-The rx_status callbacks don't only count CRC and length errors. They also
-update xstats for good frames. For example,
-dwmac4_wrback_get_rx_status() in dwmac4_descs.c does this:
+    v = readl(ioaddr + EMAC_TX_CTL1);
+    v |= EMAC_TX_DMA_START;
+    v |= EMAC_TX_DMA_EN;
+    writel(v, ioaddr + EMAC_TX_CTL1);
 
-    if (rdes1 & RDES1_IPV4_HEADER)
-        x->ipv4_pkt_rcvd++;
-    if (rdes1 & RDES1_IPV6_HEADER)
-        x->ipv6_pkt_rcvd++;
-    ...
-    if (rdes2 & RDES2_L3_FILTER_MATCH)
-        x->l3_filter_match++;
+The same unlocked pattern shows up in
+sun8i_dwmac_enable_dma_transmission(), sun8i_dwmac_dma_stop_tx(),
+sun8i_dwmac_dma_start_rx(), sun8i_dwmac_dma_stop_rx(),
+sun8i_dwmac_dma_operation_mode_rx() and
+sun8i_dwmac_dma_operation_mode_tx().
 
-It also updates the PTP message type counters, ip_csum_bypassed, and
-error counters other than CRC and length, such as rx_gmac_overflow,
-rx_watchdog, ip_hdr_err and the SA/DA filter failure counters.
-enh_desc_get_rx_status() and ndesc_get_rx_status() follow a similar
-pattern.
+A later patch in the series adds sun8i_dwmac_set_rx_all(), which does an
+EMAC_RX_CTL1 read-modify-write. It relies on RTNL rather than reg_lock, and
+this comment is still the same at the end of the series.
 
-On XGMAC, dwxgmac2_get_rx_status() returns before counting anything for
-error frames:
+This patch also removes the file-level note in dwmac-sun8i.c:
 
-    if (unlikely((rdes3 & XGMAC_RDES3_ES) && (rdes3 & XGMAC_RDES3_LD)))
-        return discard_frame;
+    /* General notes on dwmac-sun8i:
+     * Locking: no locking is necessary in this file because all necessary locking
+     *		is done in the "stmmac files"
+     */
 
-    if (rdes2 & XGMAC_RDES2_L3FM)
-        x->l3_filter_match++;
-    if (rdes2 & XGMAC_RDES2_L4FM)
-        x->l4_filter_match++;
+Together, the new comment and the removed note suggest that reg_lock now
+covers every sun8i RX/TX control read-modify-write.
 
-So on that hardware, only good-frame counters were double counted. CRC
-and length errors were never affected there.
+Could the comment name only the RX_CTL0/TX_CTL0 enable and flow-control
+updates, so a later change doesn't assume the CTL1 registers are protected?
 
-The code change fixes all of these counters, because the dirty_rx check
-now runs before stmmac_rx_status(). Could the subject and commit message
-say that every xstats counter updated while decoding the descriptor could
-be counted twice, including counters for good frames, and not only CRC or
-length errors?
+>  };
+>
+>  struct stmmac_rx_routing {
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261219-submit-sun8i-rxall-v1-v7-0-7caa457267d8%40gmail.com
