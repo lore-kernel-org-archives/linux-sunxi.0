@@ -1,57 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798132174;
-	b=EeINtjloCACunhaactSgB8Yn8YHkRHdWDiw7T7VBT3TqfCODo44nu4PsKrwR8T1IK6HR
-	 OmD2jzZqmrvWklLEjjV7rxzpe2ggwPxYhvG5NYppN5QEoguGOAXCaiWtrA7NopiVZd0eL
-	 8KG799YEhiSjXkf0J7Fmhz9eOdzmKTFfDSGfLLz3me6zVriL3wo7/XuBO9QKNBOrAXX8h
-	 3xgBr/37waKZRi68S4OjvPt6bNWTJjuVp+lJ8GbEANW1Tyxy4iPpksfnfSmpHEpxwdjLf
-	 v/5NytFMWXaS8Elitpn1/+vpmxMx5Uw7inJIsENEDMK9wKXGkL6hKDggguiXGaAp6YA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798132174;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=e4EkTd9/6sQQ7dRgg/QScKURNyRi2JG7Iuw5fXfIKgo=;
-	b=O6dX2nBHKhdEAiNLbTOFACGdfWoAZrkjqxcfuwtuhc9B/RQNoFhuUdLRXSscxqOJwcaU
-	 s7uQ94xVu7+M54Wl2TTvw54D8h3Xsh4+BVBQ0GZf39ECjbgiuadLY9AIGAPH6deq3XOMf
-	 LaLjyspaBK2sjDU+shrTQMubYvFgD+kafrVFjw8ns7w2Ym78Kc170uO/kTfaepYf3pfAA
-	 +w83Qm5bdIq001lGCOoB67u9UgQwv0fy6FbjO/ZPgAwgcJwYHmAC0YX/NwvUna+/94aTO
-	 52SwyxlvRAebPeUSqB9dllZMfKoT4CmzceTwMt3V1aK8lErZf7IgcU5VtDe88HWvPzA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ognOGKid;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798132579;
+	b=Z7E8DR9bs4uupwGft7wTwSIVh6VhimDaEpIozYqe5wKGQpgx4yzRmAysvbqKebQG4Ruz
+	 0RWknW/hophDi1/EfyiMG12rb8tS4v95Rhiy4ALBKXcq9Zold0q2Hkqsn4SW2av53QvkG
+	 GuDrUHG5pFrrTuhZpygP49X8oOOh0sMohGPIWMEUmz+BGoYOYY4AWmoXTwNayBHmdf4Bz
+	 Ku6i0lTnQnZc33OBczYB3N2qBmZfIeLGXKwtE5V4WM4BFyTlNNuUgS8M7MeYbASZDBgV/
+	 ZxNuUoMU0mbgusgg03H8UJhEol2tMv7lsR8w7Ok5a5j0hs+CbCgoBxAuY/BreZvQl3w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798132579;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
+	b=ciz4HpJNHOFqyiq8Wf2iQ2/xGv0fA/AnKmFioYaaynNYXeiaw8d4tzRn+UGPQTfNlm17
+	 57V8NdYZE4NxmFVW00unVw+fGYc9AFSLoXDUFJOvSIRoDTT6cLTBDn0GLNmLSfR9wbWd1
+	 vHRVEZEJr2CclBqekaaLOjKGY8AVAJX2Hv7HONA+mgoQBF+qkOelmxGSDTKtvAqEmVb2f
+	 1SpFGFHH6xj1mriFqxhJ01kgFVI9e9gzRDGOyQJ89C9jPPzUyust/SUQEEwY+tqb+VxOj
+	 mRjkicfPiEuELXx97mlMQ7Dwa8PHiU73emtsbnPBjf0Rzdy3HvXlD0GsTXFt9o+E5nA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Po/y+FFm";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FF5B606A31A
-	for <linux-sunxi@lists.linux.dev>; Thu, 24 Dec 2026 17:09:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B2A9606A337
+	for <linux-sunxi@lists.linux.dev>; Thu, 24 Dec 2026 17:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B2A9606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ognOGKid
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 168B61F000DC;
-	Thu, 24 Dec 2026 17:09:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798132174;
-	bh=e4EkTd9/6sQQ7dRgg/QScKURNyRi2JG7Iuw5fXfIKgo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ognOGKidjGOosqsF+31JKeWvFpiNqffHXkC5nzpNRtbUKM0vg403doMH3DgyifWxE
-	 413WOEi/2J+GqxeRdLgycVlhePwJ2XO2upUffH6OsJcYHIpo345T4FJSlPeoIQ2+WW
-	 zrCo2UjOAAM8vjfObP/d+7g/vo9EeD+uKDZOBGCP0QDAHCsM5xl+GDKRVMvfJySaJw
-	 hSqtyzr97UCbgYFn1NA+ZGI981w5R/qxLtnPm8CU489IcZ5uNaBvHs43p8UZgCS6gR
-	 NSX1zNKt6Xkyptqs72VS4LOiua02Vi2uiNPK6N+tra3i0Yn2nZ8is2gWdxT53N1I7D
-	 ciuNkOYLEXuyg==
-Message-ID: <sashiko-outbox-287555@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v2 4/4] net: stmmac: Resume TX DMA after underflow
- in stmmac_bump_dma_threshold()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Chen-Yu Tsai" <wens@kernel.org>
-Cc: linux-sunxi@lists.linux.dev
-In-Reply-To: <20261223170835.89622-5-wens@kernel.org>
-References: <20261223170835.89622-1-wens@kernel.org>
- <20261223170835.89622-5-wens@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Po/y+FFm
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b9515fb1b8so1803605a91.3
+        for <linux-sunxi@lists.linux.dev>; Thu, 24 Dec 2026 09:16:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798132579; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pfcl0lLvsd0eNJQ+U39FAPahQsrC5xHORlmN7fNoohbMVSKmr+olFbOsE2Cja8WZuP
+         Ra9epXDe44Axguzc56a3q2gRPVV5bdvZ/J3kn62nAsAGCzLFEc2UCAq3ERuXqqLa7LUy
+         HyPRGt2r6mE/yfK9IQ1aNAWRiMIyrf9gWpumijyaK9Cg60hMfXWrJfp+OiVVRKUpS+IS
+         1pHtk1H4rabRtluswTW7OwfC72x1e+V1NH9VNtxinnL7SehSNTJIddZbYEu/STLa3Rn2
+         M9NAligKUrGfZPJiTz+oDj//0V+Otf1khATCkzQUTOJ4ySzQ1iHQyJF6PYYJXvFLPjnJ
+         dWaw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
+        fh=EEAoOP4aST+YWJsGvMLkEBDn/ZfnDZ8vdC7aVojPrqA=;
+        b=sTevwD9Dw38TWK/k+YFxrX2qw8UHgH5B//KKWoFW9SluJnwftSKOJpGZxKt/vRhghL
+         Ede4Ki/XQA8bVUypa7adpnwVPnJ3X6ixVxVXCBnaLvetmLkSUWdMjrAfrosUELfh9HS4
+         xed9xWYN+AdkLJp0Kg54xM3xoGUz0WEkDHSUQzIEYGSbf1niCFxGkbDqakiS/7ZvfEdi
+         JcMgjZ0oV1x5SOd7wJUZaeCO1Liyf7stc+lWWRMuCGWhLUO0Gj8F7vNa9QPtxUaFD1bi
+         5dajHZWqSZt7x/hnzTCgE+hGwSFQWj1VIInXAtZQmjK3umYc9oof1wCEMSPc8kZB6S51
+         eu7Q==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798132579; x=1798737379; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
+        b=Po/y+FFmz8l1OndFq5DFM0W2OLyOieDG8nQmCFBKrk9A1VBfZRdcK3ux6vIOXYRFPX
+         xKISy+aAOk9e1yhi9g0X3+HjroA3nX9qaLuF2gy+6YSqoEQBD1elmsqNOq1wsVELeO4c
+         1rLcUsy7Dvc/c3chpR6ZpLy08Gae+sT9ttv3bDy4hU3AIVV3+bf/v04SkAnk4PLrRR5v
+         er4MMRnC1KN07MHtmz2pMTx9mvBg3BCwhicUrznYalIO4iT26MFCpP6qsbnAel153WXt
+         Sv6pqY1tkw8wUQbxYs4QJ7ZSa8Vu1aJaIRudgwHnehTnfOzGoBgHSoAE+mfR3LZEyTLR
+         L2/g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798132579; x=1798737379;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=9OzniWKjFEP8XanONml6tH4vGO/4BJzpGdG4aoIox9E=;
+        b=h8wvwvN3Fo80yylab8XptaqVVpcpOb9cOxU9J2wKZcDrsSyZeQDFJ90gyNr4al2i3f
+         rvY9PA0OWbdoWmtjE5Ck2PYf8ZZn8egcrBaFXSJwIBr3NL2k7ikvmbUZ8K0VEoKJsZK5
+         29AdXN1l+E5cL+VUptbSzz3qFGfBzL2M/XAiP9CAB/UA8zvIS2HmcMJHu6a9JGokOGgA
+         D6OPy9ZICsHbi/edm0+Uw4INcR8l+QbwEJ3ZYCLH5PMYQlF+gUrnhJ3HBI78RlVW7kHH
+         vfdWuZWCzpobbRIccFnOPQP7hwUDi2YZqHDZTvdKmYuRhOIHC+NXssY+0du7NIrBmpOM
+         zBOA==
+X-Forwarded-Encrypted: i=1; AL+hErFm0+XNgECnAEMcQOo2M5+pyH1y8/Uqp4+G60aXg/XT6OTDFJdWd1CWICLWoX3hOS09Ou7fOZZGkLet9w==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGv2Hgd7e9dPE9lkcAs6mJ/EO6ouL4QfUk+rWNMm279iEPBw9qH
+	YJHmSCn0Q3ISFKuClzXwdYDaFM9Kko7BbjSTl8rEtEXx27tUpxJdF3TZzSGfPxa2CNSUddYVG3l
+	SKKGUF7DAlTgCWojDTBX0uPFiv4p5jvM=
+X-Gm-Gg: AZFdTZeqye8fRBDYRCnWmHopn0cIOwiv5Afk1OpXBUZWfyp+aZgArllXgoHs1Ncuy6t
+	+qDclHTEHkMEZBqNTKfiKpjkCXWuX3C4d9kXvWHozEVWkC/6VaQSzL5veEQF2bhGUprbOa+MSfm
+	SITTLvFXFpbuI3pc0pK/A6ooLo+hsMPy5p/VCfGaE4cncmbn8/cONU+Oz4oqoIvum+rXNpBrIHU
+	nTjCQWU1VlVsHrfNHCI3QmVA0n8DNzdwVI7kdjybYLIPoguj4fRP5leq+brN7IoWPCKzKTheCyb
+	BYCanZ8X1dUPa3GgRPBa7vU2Wx4DIrygERYl4+1YFaZtOR9JV3x/Peyu/pK32393SQ5KE4MgRXg
+	2TvN+GiZogXnfesNFqm+whPFwO80xjwj0OlXakXpyG6cXtDen1nVJXHDtfb9Kpn1QjobKDZyA9f
+	vm76JhiopAGSN0ydtbfQVY0apeAhKtklJfNBk=
+X-Received: by 2002:a17:90b:17c2:b0:3bb:9469:3fa3 with SMTP id
+ 98e67ed59e1d1-3bbbb44e530mr9448083a91.11.1798132578682; Thu, 24 Dec 2026
+ 09:16:18 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -61,97 +104,38 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 17:09:33 +0000
+References: <20261210182619.377618-1-pmazzini@gmail.com> <CAL_Jsq+ZMV6XK6auQ=PjOm+RCycWPqm-_MSiWB7kEz_7S_gMsQ@mail.gmail.com>
+In-Reply-To: <CAL_Jsq+ZMV6XK6auQ=PjOm+RCycWPqm-_MSiWB7kEz_7S_gMsQ@mail.gmail.com>
+From: Pablo Mazzini <pmazzini@gmail.com>
+Date: Thu, 24 Dec 2026 17:15:50 +0000
+X-Gm-Features: Aa3M54rjM0FH9d6pBKpupYO2_r_4sKchJMFpRlUjemk_oymFSNVMVB3YVA3BRfc
+Message-ID: <CAAxh=js=o_fA7PaOoxkW+w9VwRtv34gRL05N1QorKbJbPh8obw@mail.gmail.com>
+Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from
+ the first one that has IRQs
+To: Rob Herring <robh@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Andre Przywara <andre.przywara@arm.com>, "Alastair D'Silva" <alastair@d-silva.org>, 
+	Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] net: stmmac: tx_resume placed in second cacheline of
-  stmmac_tx_queue
-- [Low] net: stmmac: sun8i EMAC comment and log claim unreachable
-  underflow path
---
+Hi Rob,
 
-commit e2febe0a3bc19ac6a5af5f29c688bc7f0113ebac
-Author: Chen-Yu Tsai <wens@kernel.org>
+On Thu, Dec 24, 2026 at 1:39 PM Rob Herring <robh@kernel.org> wrote:
+> There's warnings in linux-next related to this or something else that went in:
+> [... quoted warnings ...]
+> Please investigate and fix.
 
-net: stmmac: Resume TX DMA after underflow in stmmac_bump_dma_threshold()
+This is a merge problem in the pinctrl tree, not the patches. The
+current for-next merge, 0ddc3f619a63, resolved the conflict between this
+series (fixes) and the V861 binding (devel) with the old file, dropping
+both changes.
 
-This commit issues a TX DMA poll demand at the end of
-stmmac_bump_dma_threshold() so TX DMA exits the suspended state after a
-TX FIFO underflow.  On enhanced-descriptor cores, it defers the poll
-demand to stmmac_tx_clean() via a per-queue tx_resume flag and schedules
-TX NAPI so the TX FIFO flush runs first.
+Linus, the file from your earlier for-next, 38ba73aad949, is right; with
+it, dtbs_check is clean.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/e=
-thernet/stmicro/stmmac/stmmac.h
-> index a3701a8034600..c88c7d7747786 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-> @@ -81,6 +81,7 @@ struct stmmac_tx_queue {
->  	unsigned int dirty_tx;
->  	dma_addr_t dma_tx_phy;
->  	u32 mss;
-> +	atomic_t tx_resume;
->  };
-
-[Severity: Low]
-Should tx_resume be placed right after dirty_tx instead of after mss?
-
-In struct stmmac_tx_queue, dma_etx is cacheline-aligned on SMP, so on
-64-bit systems the fields through dirty_tx occupy 60 bytes and leave a
-4-byte padding hole before dma_tx_phy and mss in the next cacheline.
-Appending tx_resume after mss puts it in that second cacheline.
-
-stmmac_tx_clean() reads tx_q->tx_resume on every TX NAPI poll across
-all stmmac controllers, and stmmac_tso_xmit() writes tx_q->mss in the
-same cacheline.
-
-Moving tx_resume immediately after dirty_tx fills the existing 4-byte
-hole in the first cacheline at zero struct-size cost.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
-net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 7389fb5812738..9501d58102510 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-
-[ ... ]
-
-> @@ -2897,6 +2897,34 @@ static void stmmac_bump_dma_threshold(struct stmma=
-c_priv *priv, u32 chan)
->  		stmmac_set_dma_operation_mode(priv, thresh, SF_DMA_MODE, chan);
-> =20
->  	priv->tx_threshold[chan] =3D thresh;
-> +
-> +resume:
-> +	/* TX FIFO underflow suspends the TX DMA engine on legacy DWMAC and
-> +	 * sun8i EMAC until a transmit poll demand is issued after clearing
-> +	 * the underflow status bit. For enhanced descriptors, defer the
-> +	 * poll demand until stmmac_tx_clean() finishes flushing the TX FIFO
-> +	 * in enh_desc_get_tx_status().
-> +	 */
-
-[Severity: Low]
-Is the sun8i EMAC mention in this comment and the commit message
-accurate for this tree?
-
-stmmac_bump_dma_threshold() is only called on tx_hard_error_bump_tc
-from stmmac_dma_interrupt() and stmmac_msi_intr_tx(), or on
-tx_err_bump_tc from stmmac_tx_clean().
-
-In dwmac-sun8i.c, sun8i_dwmac_dma_interrupt() sets tx_hard_error (never
-tx_hard_error_bump_tc) on EMAC_TX_UNDERFLOW_INT, sun8i_dwmac_dma_init()
-does not enable that interrupt, and dwmac-sun8i uses ndesc_ops, so this
-path is unreachable on dwmac-sun8i in the current tree.
-
-Because EMAC_TX_UNDERFLOW_INT is only observed alongside RX or TX
-interrupts, the fallback status[chan] =3D=3D tx_hard_error check in
-stmmac_dma_interrupt() also misses it when handle_rx or handle_tx is
-set.
-
-Dropping the sun8i EMAC reference from the comment and commit message
-would keep them consistent with this tree.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261223170835.8962=
-2-1-wens@kernel.org?part=3D4
+Thanks,
+Pablo
