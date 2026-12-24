@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798112692;
-	b=pvK/mJ6D/QC6wYmI6f3quyG96c73FLJlZvTG2wUkJ8AuJT61ogNrnhxgdfhI62M44vN2
-	 9UkH+FNn8CRU8uKNzQf0x/dRMHyqGW3GH6l9Faauv70aQxO4dIwOI0shtvXWU6VW5daSG
-	 c42VIBpg6LwhNIVMxSR/ZCKRR7k0mzn9iSYX0KVosD7jfYwMNiemhS8U60wneVXeWgDR9
-	 55S+cCohNR+Mutf6cgGD5C8XMsJ8+B4C1OY0l5n1y2gOoSgV71pdNLpszyoHuJB5dik1e
-	 1KVDE7QwJc7tb5lOGgBun+uPVEMXlF9JlicJAJIFHTVSfKj/QjDBKXWFC1bJGQUmOgQ==
+	t=1798119582;
+	b=csdjOSwtxwYSgwlHXOtsOXNsO27bnukRhFEAc+3z02GhrnYbKSccnJ7VXNPwqyoVL7iD
+	 Zx3Ip0g6KFXYdZAKOEYU1rNfpCj+k0A2pb2xwLa0ISNS6Q4axwctymg5hfkMSqH8AlLJr
+	 RDR3SBYU2jgQp1VcpHMlBAGkX653nmOu2p4l3oqcsIzDasgxsD6noWhl84yHBbiAWu/+h
+	 jix2JHOggSpekB04OCJnLfNmK12I+t3rCSkWWdetZ+DZuvvg3pVLHUzsWa9A6wpAigmcU
+	 LNEOFB8GjKPsrlsXsFVF+g0RPwMiZpwexcv8Hj97i7MCTDWrI+OB5/v/jAnG030A7PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798112692;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FUYNoQ+JqAvbhN5eDz9+WqTTE5tr3JNM7YHtp5CszTo=;
-	b=mFcZvWkp/V+sYGKwzDLg4lpE42aQk8hnDCwFv3d6IVkbQ3MilAg+XZ8j9oUd8Hu65sCh
-	 5VH8/6qBepmo+oaK/kgQk5cW65WcWBCbORolu4A7n4YFWs2FQpGOQFnF4Zzxy8DaOnkMk
-	 LaLvzOpAsECI4ErVdQxXHq9XdAxZdBiHT3XcuCEE3GkcO3CU8PiHTLpMdZ72Eo811xQAG
-	 vtYRCDdEWnfDgA3eRiskZK565pTBls/uiGiQzpwDcxtGi0pa5jCfa4MVIj4fjmOyX7VLg
-	 3O5Kh5rSrZs6Y3/GwvoMuUQ8oWldCL6o+9hk7HrjWLm/w00qaUD5fbUSpTGHATMivZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798119582;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=zYoGilN9BQsddpp57Sszr61N/uBZCtMPUAh5K8oUIHs=;
+	b=4ISMziHOPSqzy6N7u+okRTWMRaQLdNccJOfY8FPuW/V3LyMosPN4Ol6wD5RF0YMGF/ct
+	 tuxksHLXuiAxXF7mPqZkyX/ZBGgsb7Qd2y7Tuxu7PQ20xB/f6L8/3rdAttzTSVM35Ujgr
+	 BY9wzIxpYSDhajb7lLHKilF012NM9Llf6or+A53eLEzBu5CjIkZLSnQyxHH8hKXYdx0ga
+	 tkCn3Y3ry7U4GhJZlQaWuRzgeAyVOwtOK4/Q1FjU7uOSt5S6bBBqSFm4zgohsL0t992F6
+	 BJwN/MRMznAKlzaPzhdypgsF7AYhgeoM+409oPZfLbAsXDMAEYQhppg5km4PoT7Jnlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQt5lKdh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsb0+7MH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F5A7606A31F;
-	Thu, 24 Dec 2026 11:44:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CF3A606A31A
+	for <linux-sunxi@lists.linux.dev>; Thu, 24 Dec 2026 13:39:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bQt5lKdh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BF7C1F000D9;
-	Thu, 24 Dec 2026 11:44:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsb0+7MH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 293851F008B5
+	for <linux-sunxi@lists.linux.dev>; Thu, 24 Dec 2026 13:39:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798112691;
-	bh=FUYNoQ+JqAvbhN5eDz9+WqTTE5tr3JNM7YHtp5CszTo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bQt5lKdhzqkA4ivZeTsYAu+Q4YIUI+yfh6RlSJ4SfDbhegtb/w7qcWqDA9UHmKDX4
-	 RBuT1bbof6isq+B7VPxjt/X4051pEqfW6HB8BVarZdnPDi2axS+7pLjjMBkkVGJrqm
-	 IiMRLtc0y15//0RM9YFa5Jn1F9aihRDd1+slcLiIdpS3sIk8OwCve0MjZNMOcRBp62
-	 G+lreVBbngz9g7h8a9UeSvwiExsoTVC3tDtJnfDV3XAEBji6D6jHk1VQ0CkkWonLzN
-	 gB8gj0JsX+zsbnDJWcd5WX98gSm/wPKlVGITuZu6zcEEnlCu7h7BY+x5aTGAletCTZ
-	 TX704urQcLBlQ==
-Message-ID: <sashiko-outbox-287253@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 1/3] usb: musb: sunxi: Assert reset before
- deasserting on init
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bobek Brzeczyszczykiewicz" <admin@roadbobek.com>
-Cc: linux-usb@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-phy@lists.infradead.org, vkoul@kernel.org, neil.armstrong@linaro.org, olteanv@gmail.com
-In-Reply-To: <20261224-usb-sunxi-reset-fix-v4-1-efb9ae349374@roadbobek.com>
-References: <20261224-usb-sunxi-reset-fix-v4-0-efb9ae349374@roadbobek.com>
- <20261224-usb-sunxi-reset-fix-v4-1-efb9ae349374@roadbobek.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1798119582;
+	bh=zYoGilN9BQsddpp57Sszr61N/uBZCtMPUAh5K8oUIHs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=hsb0+7MHfjb3namtUpUZwETVL28xzhUefX4Og+bQ301RZTlvUimVPuxmjPypsqzNW
+	 5HkpsRJtQEUV2la6vhVznVMsIWI6a5b4Mt3eYDQ4yDNDjMfymLDqisFQd7WNTXEIyc
+	 H6bY/bXRrXmF5YR5Skc0qZYxhZ/z8bPINYLqCt30VeEupMr5n2Q1DgH8mv429eH/V1
+	 R3dYDHYWVDSnXzDZj/P5sfEJwxnVA+bEiku1fGxdNCuVQdha0N51oH9GvmXNFV5ua9
+	 yGUe+KEg4XWzr1HbrKv76427UTtYtiJF4sdLzOz+wapMzCkhEEP+bdLNfOHbnd1SkV
+	 +PlA/pyiDt9Qw==
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c59f8a10782so258581466b.2
+        for <linux-sunxi@lists.linux.dev>; Thu, 24 Dec 2026 05:39:42 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF5+XSbenBy2JPXmHDqCyZnH9I8pQSUSw+Qo0Ht1bSNx5AWIC9V+rVWjjaAZPPifpm/FwCV534NXZKvvA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHSE07jw2xW02ToYn8POe59q9aSj2N8lFDE98c1CydT2q8iGm4d
+	VrkaN7n56mFDIHHfaO9ebouiGYX6L3x2Nx7MIx18qg4JS1ZUhXa/dFMEqEX0uqyIdwfNBeLc+pR
+	pwUlyeFolKivHs98BBE6YEgBvZr3blg==
+X-Received: by 2002:a17:907:a0c9:b0:c56:c2ac:cd22 with SMTP id
+ a640c23a62f3a-c59ea7f915cmr609509466b.26.1798119580757; Thu, 24 Dec 2026
+ 05:39:40 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -61,47 +59,94 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 24 Dec 2026 11:44:51 +0000
+References: <20261210182619.377618-1-pmazzini@gmail.com>
+In-Reply-To: <20261210182619.377618-1-pmazzini@gmail.com>
+From: Rob Herring <robh@kernel.org>
+Date: Thu, 24 Dec 2026 07:39:29 -0600
+X-Gmail-Original-Message-ID: <CAL_Jsq+ZMV6XK6auQ=PjOm+RCycWPqm-_MSiWB7kEz_7S_gMsQ@mail.gmail.com>
+X-Gm-Features: Aa3M54oyx2v4YYleaat6aIA4WxEeG1QfXohs13i_w5RMytESSHA77mNohm-Gjv8
+Message-ID: <CAL_Jsq+ZMV6XK6auQ=PjOm+RCycWPqm-_MSiWB7kEz_7S_gMsQ@mail.gmail.com>
+Subject: Re: [PATCH RESEND v5 0/3] pinctrl: sunxi: number the IRQ banks from
+ the first one that has IRQs
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+	Andre Przywara <andre.przywara@arm.com>, "Alastair D'Silva" <alastair@d-silva.org>, 
+	Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] usb: musb: sunxi: use fsleep() instead of usleep_range() in
-  sunxi_musb_init()
---
+On Thu, Dec 10, 2026 at 12:26=E2=80=AFPM Pablo Mazzini <pmazzini@gmail.com>=
+ wrote:
+>
+> The DT pinctrl helper numbers the first IRQ bank 1 on SoCs without
+> PortA. The A523 got a DT interrupt for its unimplemented PA bank to work
+> around that, the A733 would need the same, and on both PK is written
+> past the end of irq_array.
+>
+> Number the IRQ banks from the first one that has IRQs, map them to the
+> hardware with irq_bank_map on the A523 and A733, and drop the PA
+> interrupt from the binding and the A523 DT. The B288 (IRQ banks on PB,
+> PD, PF and PG) then needs no made-up interrupt.
+>
+> v5 RESEND:
+> - rebased on the pinctrl fixes branch (Andre), so 1/3 and 2/3 no longer
+>   carry the V861 context
+> - add Chen-Yu's ack on 3/3
+>
+> v5:
+> - rebased on the pinctrl for-next branch (Andre), keeping the V861
+>   irq_reg_base in 1/3 and its minItems: 1 in 2/3
+> - 1/3: add Fixes tags and Andre's tags
+>
+> v4:
+> - rebased on the pinctrl fixes branch, where the A733 no longer sets
+>   irq_read_needs_mux
+> - 1/3: only start counting the IRQ banks at -1, comment the A523 and
+>   A733 maps, and explain both in the commit message (Andre)
+> - 2/3, 3/3: add Fixes tags, reword 3/3 (Andre)
+> - add the review and test tags
+>
+> v3 RESEND:
+> - rebased on v7.4-rc1, no changes
+> - add Rob's ack on 2/3
+>
+> v3:
+> - apply irq_bank_map to the A733 register layout too (Sashiko)
+>
+> v2:
+> - give the A523 and A733 an irq_bank_map, and drop the PA interrupt
+>   from the binding and the A523 DT
+>
+> Pablo Mazzini (3):
+>   pinctrl: sunxi: dt: number the IRQ banks from the first one that has
+>     IRQs
+>   dt-bindings: pinctrl: sun55i-a523: one interrupt per implemented bank
+>   arm64: dts: allwinner: a523: drop the PA GPIO interrupt
+>
+>  .../bindings/pinctrl/allwinner,sun55i-a523-pinctrl.yaml   | 8 ++++----
+>  arch/arm64/boot/dts/allwinner/sun55i-a523.dtsi            | 3 +--
+>  drivers/pinctrl/sunxi/pinctrl-sun55i-a523.c               | 6 +++++-
+>  drivers/pinctrl/sunxi/pinctrl-sun60i-a733.c               | 6 +++++-
+>  drivers/pinctrl/sunxi/pinctrl-sunxi-dt.c                  | 4 ++--
+>  drivers/pinctrl/sunxi/pinctrl-sunxi.h                     | 7 ++++---
+>  6 files changed, 21 insertions(+), 13 deletions(-)
 
-commit cf139e4191ac9934815a461ce983d26070425266
-Author: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+There's warnings in linux-next related to this or something else that went =
+in:
 
-usb: musb: sunxi: Assert reset before deasserting on init
+      4 (allwinner,sun55i-a523-pinctrl): interrupts:
+[[0,69,4],[0,71,4],[0,73,4],[0,75,4],[0,77,4],[0,79,4],[0,81,4],[0,83,4],[0=
+,85,4],[0,140,4]]
+has less than 11 items
+      3 (allwinner,sun60i-a733-pinctrl): interrupts:
+[[0,69,4,0],[0,71,4,0],[0,73,4,0],[0,75,4,0],[0,77,4,0],[0,79,4,0],[0,81,4,=
+0],[0,83,4,0],[0,85,4,0],[0,87,4,0]]
+has less than 11 items
 
-This commit asserts the controller reset line briefly before deasserting
-it in sunxi_musb_init() when SUNXI_MUSB_FL_HAS_RESET is set, clearing
-any stale MUSB state left by a bootloader.
+Please investigate and fix.
 
-> diff --git a/drivers/usb/musb/sunxi.c b/drivers/usb/musb/sunxi.c
-> index a17b1c150626b..ea8f3ee9fa508 100644
-> --- a/drivers/usb/musb/sunxi.c
-> +++ b/drivers/usb/musb/sunxi.c
-
-[ ... ]
-
-> @@ -239,6 +240,10 @@ static int sunxi_musb_init(struct musb *musb)
->  		goto error_sram_release;
-> =20
->  	if (test_bit(SUNXI_MUSB_FL_HAS_RESET, &glue->flags)) {
-> +		ret =3D reset_control_assert(glue->rst);
-> +		if (ret)
-> +			goto error_clk_disable;
-> +		usleep_range(10, 20);
-
-[Severity: Low]
-As reported by Greg Kroah-Hartman on v2 [1], should this use fsleep(10)
-instead of usleep_range(10, 20)?  For delays of 10 microseconds or less,
-fsleep() uses udelay() and avoids the hrtimer setup overhead of
-usleep_range().
-
-[1] https://lore.kernel.org/r/2026120358-doorbell-isolation-91c8@gregkh
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261224-usb-sunxi-=
-reset-fix-v4-0-efb9ae349374@roadbobek.com?part=3D1
+Rob
