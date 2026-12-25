@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798186047;
-	b=GwgjcY+59qWvy51n7TqygGzvLlO9nYgg/VBx/6aLkZoU22tisePPhOKYAgGjJfru9T4F
-	 FqH61JMEvqpCEyOC+PPeYDXNb2QeJfmVTwO2RvLhxaZILrUm2iSIu0xRydoTPrIQr7lPq
-	 9VgKR0WaCYb9dMBn2UBH3pd0JbQ3y72XqW09C+NgjH1x31e5kjWp5R6rUCK8Eni1EJFzz
-	 5CFALci4g9HuUOA9r4QY9MV5bFsDfmI+X1hr1BwZmyMLlEnhqwQMu9fg3RsyWvtHitZet
-	 RU1oFGnPjJEvLnQOk3IyFbGiiKwzI4jH6BjXpwa26ougkVyHjyXWOdyYHqOcRvILXCw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798186047;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=y2XuWEUxtHeqXnvw2EawWet64uUatYW9xc8lUg4HeYQ=;
-	b=EV+SEUr6MGma11QrI5+6H80q6ORkwtW0y4HvpdKNSBUyiPMbk3uie/0EfsRphYIqUtS8
-	 N/uO52hfE2uEVIPpOzEqhad43IZOWybOfsAsSmdVWF1+EQ7a0BY+m4de1IdDt2utMP9kO
-	 EUjh9BW5OZydOjIcr1C4UMv20OZ9UspJKhtTaWhPLss+FDZ9xavet1s8+Z4Xv9x3W1oqC
-	 uPP4dxTqf07/Mz/QN9omTYIBQo6PR3Vyxxc6DDbR88yOAvC7PafNf2sjOu7pzHkM+6Vmd
-	 Ku/p8o71AsvobjsRYpa9+Y5o5mbkncakJ7ximeF0Yj+YwQQb6eX3cTyT0Vbvgs6b/fQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dl3CE6Bv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798195351;
+	b=YLRzvU/n+QRXn7VF0eYeERDakbEsGWNRvXx0it9VVL3OyK9//sQq56i3cqDp5Rh76vYf
+	 GyFcl+zQAX0v8ZF1CmJhPkkwkPgZiHO9P468bY12KCeQsekpvb+q+tzZ4HamC0ChtYB88
+	 gH+sRhCpTTsXeCb572fuRW6koHNOLjBEOdv25ATWUUujqI76DaK0cJ0BPEFfv6+ZMIQ+3
+	 UiIQ5Ev5hocjj9EF0krcEZM8viGVrzc+7sqhkQ/S3Aa4yLtyuG94iAK4XC4cMs1YODojQ
+	 xCK46CKXh/i69AajcSGwXnvejZsOvoG9kaqHf+MXTzIsd734o/XkSWrLfnCXuEFYBOw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798195351;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=sjDzlIN3b/URvHVWPhQ+G6L5KFN1VXcU4MnctxSw1Rw=;
+	b=Lb5GBGbcvUfHkFIEQ2MfQds8RWhFhMGO15RVYWnOYSDB/MQ50ogeyQK1vry6421FP7ar
+	 MRTsHG3cP6qPGbBI7f4JuWLBLTsxW3lGriqZsayRzhLenS3ClBvJB4uXnAVzq7Ukk/Jn+
+	 PjQw5jSDuzpjLCY7cKDovlFTgHL0ycGZ16ezBno0lCpZ0mGJYHMJxm9mTKgLGLLuyp56w
+	 xmIRvaYnxFJ0qbWM2Kh9RLzoT7oemvKy+S80UMlPkHr1j1QrRilTGaQNcQ2cP0Tl7WPOW
+	 jyOOIrlHwBRv7akSV/C1qhfbcHlxU1pedkdenDLGQU6i1C30W6MB9oJ3wD6kl6Qt3EQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cD8hMfJp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.181
+Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 332EC606A31F
-	for <linux-sunxi@lists.linux.dev>; Fri, 25 Dec 2026 08:07:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 910F2606A320
+	for <linux-sunxi@lists.linux.dev>; Fri, 25 Dec 2026 10:42:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 910F2606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dl3CE6Bv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FE071F000D9;
-	Fri, 25 Dec 2026 08:07:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798186046;
-	bh=y2XuWEUxtHeqXnvw2EawWet64uUatYW9xc8lUg4HeYQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dl3CE6BvOHi31swOuAJz03iQgxabh4fkFXR7Gc3WTRgXc8jrZL57bdwlEn0F7XuJc
-	 9cEZSdwbXsz1FpSWuRUIkCQBLOEAn3+mGuVahNehudqiweA46AkuHGtGoISuZaLQEk
-	 AT3EA1kPdf2dJI3nlWhVlT5ygRLwbZKDC8avOXd6eANRGJkgo6687MXgVAaqABdMFW
-	 FUFPoYRBPKy3zy7QzrsKI5Sf7IacaH23KEmMY9huyvGUJd6oo5myN0pPsODnQCfhFM
-	 fYMzeJLjsMqiJx9/U1GGYl2Gx1pePIdKp5+/loIYKuv8cid4bwdXU3WhHEB32uuhUN
-	 83gWyHs3oaPOA==
-Message-ID: <sashiko-outbox-288043@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 7/7] media: cadence: csi2rx: power off on remove
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Cong Nguyen" <congnt264@gmail.com>
-Cc: linux-sunxi@lists.linux.dev, media-ci@linuxtv.org
-In-Reply-To: <20261225074749.299670-8-congnt264@gmail.com>
-References: <20261225074749.299670-1-congnt264@gmail.com>
- <20261225074749.299670-8-congnt264@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cD8hMfJp
+Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f7607efdb3so30963725ad.3
+        for <linux-sunxi@lists.linux.dev>; Fri, 25 Dec 2026 02:42:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798195351; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HBaZJUCFrvqEq9Ao83HawlkwUuRsmlBR2onlOprhO/b0uxQWtm5KCcVB12AnW8rAJv
+         B72kp3x4RjYEZWuENO1FfCIO/lU8qpyFKnJBql1BIGTse/Fc6lNZeBLIj+LQLeqXeSJX
+         96e3ID1g2SwjakEj1pB7CO9ZrYRlmOoL0dQMv640IaWYCweD4huCymQsgk2AQ/5S9v5W
+         Sg+BZUwhwfJgtPB1lHYYpGi6CEiRDbywesCiVDETwgy7yidWEqYivdwMB5d58+V82aC7
+         q8VyMyP+CLJoRCxF6TCJa5pGON3yYkp1Wd9leuwM2AXOJ1JrTwvi0BGgei/2cvsMNdUi
+         6Faw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=sjDzlIN3b/URvHVWPhQ+G6L5KFN1VXcU4MnctxSw1Rw=;
+        fh=IwY+y2AjH6dYKKjsmiav6oGYmzWfmATwEqkeJbB/5OA=;
+        b=ssQvghNYaXXwwBlbffG4GAHUVPbuIRfgKeCix9bmPTcZ79gPSFbIDttgdEN4Htsom0
+         nmQcbeOssQA3T1aTj5m8AYTTmSLShifnuIWA8WWFRNjOu4Ylz7P8A6+i5oVaoAjFcRjA
+         ifrm+NoMmoY2WqnToW3SFXCEmENi8W9203t6RW2woM54BaUOmfHilSJ8QzP7IUCg77Ln
+         qHb72qlKJ82LzE2tW4G23rea9EBJAD5/fBeun9VWGtLeaMAi69ezLp05zf7Wpz8Jh6c9
+         JzCATmVr7NtBQCo6Mc05IePxQ882Y9DKxNdBgXba+X/N/BRj+Ju5gwISjsNCsQyA/8Lf
+         +6+w==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798195351; x=1798800151; darn=lists.linux.dev;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sjDzlIN3b/URvHVWPhQ+G6L5KFN1VXcU4MnctxSw1Rw=;
+        b=cD8hMfJpc/g6BBWsMJikES2zc+WhSHbVE9kwDA07McdPIqD3Am8s3pPENxxIaZbCk1
+         isbe3LEHqlxTXGxrKlSW6TAseXOYGdADHLm1H0QjyR9U3xMkvcy2VMob7Qd30Tu8DwTg
+         /JCOzWfVBnRT9pWaCl/h/v1783+HkYaoMfvy9DBMzuNj55/GVbqWhdeIwbrMfcIv+Df/
+         omXT+yTQRnm9E04E83El7g1ud2xnQyBw0JJ/0AiD1/hFx+CvRShvQ4HfzL6QkPTvj+aW
+         I4AwQZ8NcEGOFWWnewxUjm7xJ4IgXr3UMd0bdA7HHa68ULgGvBpaa6TWis3KYD5RhlC8
+         KwoQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798195351; x=1798800151;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=sjDzlIN3b/URvHVWPhQ+G6L5KFN1VXcU4MnctxSw1Rw=;
+        b=q2n7wQJxibsd8dgMHBOKw4Szq/4yBelGMf5cxwe+RhC7whq/11zuToHi5qp1KGZ6/2
+         1V2n01KLQES2cpebM8bXc83nIK1O6aAnNlNtDSnQ4TPKqv/F+zCLHmuTUu1SCJq6mQN9
+         7wv7MW5rjzzEgK+jq6s2eFgt4MhM/CcBgCgnEjJeAQ5SD13uqnPVD3ppNRvVSMWg3+5j
+         uqfQ+DCPcK0A4MUn7rJA+Wbiy4wKfHLp7EVce0htF4cY3A4JfqRWnhYUpVLTFEk5v/sw
+         daX6HMldBHBd+cZYajf2KM/cqlW17yOzg25A6ryuVhqxFIhNHQ3/hRnvPGMaGJBr2Iea
+         2fsA==
+X-Forwarded-Encrypted: i=1; AL+hErFhdkEKq4VJLPV2m/9QTval1nsioVUPFl3y7lFdgZhyHoWur0A8gSIlOqkd5wEKAXpRi1VyluaLq2Vasw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGQR7WmXx13ZcZ0oSFAJ4f8klSCQ5jxcnmVsguP5ELQMbouLqs3
+	BEBQ8Y71h/ROTn/Ukp8px0b+ulH+6Saa1FjZLSG3ACr6S0X4kFoa6u4mq8YEfRYt0MffbNAU6Z1
+	nF5MNM8eZZ4Xv4x1WmEMA1V0H1zN3bh4=
+X-Gm-Gg: AZFdTZc9t5pNuTdw8tuLdj25SrVNYLREme8oD4bAzp6gvy6MB/KwpCiJcPBxjX08PON
+	caBCm+045Ifcc/f0qoiUO8ZKtL7wZoEFsS7qfQdGZqQ+DducdhUjvq7tUfZ4UTy/ueBFWPHNr2z
+	mDRA5Vy2HQPmXMdyql9xDqWHSrHftX76qu6q1YgTmjkxp0DkPMzeNLkvwnIYT+elMvNC1NCjmaK
+	U6yCs1Gw2/qPM+05TJELTqVRFZaWzMAHIXKSkv2qrvsYRfesNCrnKxUdHD+M9tFXBbFSW1jdCxM
+	DZA5bFUUZNOCtCZUEGDevNx+cKuyG7sTUA8qCFDkq+pmzQtsecRru7KCyTBFvAnEY5E4dJomipV
+	RtcSEdav2wbwkeohU10aEOPRW6N/PYvNWeGXgGv2HV/qVqvFKwW1X2JXPT+yuJSeUDtLgrrUksY
+	zjzeoHb9yd74vP/B/ArRimyNxcPXJ+SvShfg==
+X-Received: by 2002:a17:902:ea0e:b0:2f0:3c38:9133 with SMTP id
+ d9443c01a7336-2f77236efa2mr96059565ad.43.1798195350832; Fri, 25 Dec 2026
+ 02:42:30 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -60,65 +104,27 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 08:07:26 +0000
+References: <6b9ab8fa-b483-46fa-bb93-6940b4b578f7@floating-gate.com>
+In-Reply-To: <6b9ab8fa-b483-46fa-bb93-6940b4b578f7@floating-gate.com>
+From: Pablo Mazzini <pmazzini@gmail.com>
+Date: Fri, 25 Dec 2026 10:42:03 +0000
+X-Gm-Features: Aa3M54pJkzZnIFTCzFylSaz0MTqLRHDtLeX_s-GCGkJTIhgrBe9vg5fmhdi3-GY
+Message-ID: <CAAxh=jvMzahSh-jYtq942aigQ-JCJwD5c2KFPoHo3UDew+Sj4w@mail.gmail.com>
+Subject: Re: [REGRESSION] Linux 7.3.11 boot failure on Radxa Cubie A5E due to
+ missing pinctrl fix
+To: Kanta Imai <work@floating-gate.com>
+Cc: stable@vger.kernel.org, gregkh@linuxfoundation.org, 
+	regressions@lists.linux.dev, linux-sunxi@lists.linux.dev, 
+	linux-gpio@vger.kernel.org, linusw@kernel.org, sashal@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] media: csi2rx: csi2rx_remove() suspends clocks before
-  error_irq is freed
---
+On Fri, Dec 25, 2026 at 5:36 AM Kanta Imai <work@floating-gate.com> wrote:
+> Could e7876aaca263 be reverted in 7.3.y until the corresponding
+> pinctrl fix can be backported?
 
-commit 65a166651857924920ec80800e7819e3fd549398
-Author: Cong Nguyen <congnt264@gmail.com>
+Yes. The three patches of the series need to go together, but only
+the DT one was picked for stable, so it is better to revert it.
+6.18.y has the same problem (123a453356bc), please revert it there
+too.
 
-media: cadence: csi2rx: power off on remove
-
-This commit powers off the CSI2RX controller in csi2rx_remove() by calling
-csi2rx_runtime_suspend() and marking the device runtime suspended when it is
-still runtime active.
-
-> diff --git a/drivers/media/platform/cadence/cdns-csi2rx.c b/drivers/media=
-/platform/cadence/cdns-csi2rx.c
-> index 733ee3da8333f..e575ecd4bf8f0 100644
-> --- a/drivers/media/platform/cadence/cdns-csi2rx.c
-> +++ b/drivers/media/platform/cadence/cdns-csi2rx.c
-> @@ -1092,6 +1092,12 @@ static void csi2rx_remove(struct platform_device *=
-pdev)
->  	v4l2_subdev_cleanup(&csi2rx->subdev);
->  	media_entity_cleanup(&csi2rx->subdev.entity);
->  	pm_runtime_disable(csi2rx->dev);
-> +
-> +	if (!pm_runtime_status_suspended(csi2rx->dev)) {
-> +		csi2rx_runtime_suspend(csi2rx->dev);
-> +		pm_runtime_set_suspended(csi2rx->dev);
-> +	}
-
-[Severity: Medium]
-Can csi2rx_runtime_suspend() gate p_clk and assert resets while
-csi2rx->error_irq is still active?
-
-csi2rx_probe() registers csi2rx_irq_handler() with devm_request_irq(), so
-the IRQ is only freed by devres_release_all() after csi2rx_remove() returns.
-If the device is unbound while streaming, CSI2RX_ERROR_IRQS_MASK_REG stays
-unmasked while csi2rx_runtime_suspend() disables p_clk:
-
-CPU0                                CPU1
-csi2rx_remove()
-  csi2rx_runtime_suspend()
-    clk_disable_unprepare(p_clk)
-                                    csi2rx_irq_handler()
-                                      readl(CSI2RX_ERROR_IRQS_REG)
-                                        <-- unclocked MMIO access
-devres_release_all()
-  free_irq()
-
-Accessing the APB registers with p_clk gated or p_rst asserted hangs the bus
-or triggers a fatal SError on SoCs such as TI K3, where error_irq is
-level-triggered and no resets are present.
-
-Masking the error interrupts and freeing or disabling csi2rx->error_irq
-before csi2rx_runtime_suspend() would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225074749.2996=
-70-1-congnt264@gmail.com?part=3D7
+Thanks for the report and the bisection.
