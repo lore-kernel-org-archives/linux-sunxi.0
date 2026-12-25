@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798184878;
-	b=DGqNO8wt8c09HM0CEKLTjg3VIirmrCMC+zDPnHACTc5Ll3SzbvvwIwReI1xnR62h6OM5
-	 ugRkpTSTJCcYuQ83gJPymrEYBruyEEyQ3mZWN6PNJ1bkVB42Zwu6njx6qTQOTBGRNyOOy
-	 x9GOZfoqV3hlnrXifs6xnH4GQgHrboKGdfaTl4cm1lQGk5bat/PeXo9IEYwdgypjkV6EN
-	 BvDzSfOCpb49fT3Qia5eKmtW8GNGBTGbGi1f60uoMk27Ql556LHEsDjeHWs50Zk9R9SSG
-	 WkbqWd6Ct+86f5sPnJj+LoxrJv2D0CUVHhuHzHSBilfhcEaWttKJzKSb1GLh9gyw0Og==
+	t=1798184882;
+	b=phPR3x8JQ2uSAsrD5MtR3XjZ7N0fcsf87au8ngjUCyZJ7ddsFaYtIx6w3GdzhENIUgmG
+	 pVsv4eXqtLVn39b+jR4cGS7HNpasECfr3S/34xjEz/NuVb/fpQAKplTjGVLXcG+Qslb9F
+	 8U+c0NScBJ5jxFbiq9DkVQAY6mHILaInV63yx231qisvxuMbwxRr7LlCkrPU6o83XSuMm
+	 ZLQViGyci/XhGKfAN+RDgWkbvIUs+LxoXkUnp2aWz9aZ9XPGZymPchypsowSQTk9k+C0G
+	 JMt2GtvNCy4Ya9ISF2wyVmWH88iDjWCCa7TM7kvNf0/XXLBW7OdbPjGyfUUkZt7n8LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798184878;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798184882;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xH5E4V42gW7T83w5AsVUUvUg1uh9ENceqkUqOtl9DgU=;
-	b=2Au19fSO4TNpv7bb10RHaTNp2R+WdQrd0fb5WyqPDKnIfahey6TTuTsxuhczRE9c6k1j
-	 g17fc4bwDv/2OmNfE8zq0KGzdktzIikJGaNzMuw3cMcIM4JY6Q9HuV3nY4JpWHHBsTEiP
-	 IZVQZU+t5k7wYma5m0yxl/V3Ay12JNWBZtbPExJAL9g3puZpKwf42CHeYPRD4+H/Qi4kC
-	 157QRDMsYJlaRQ7hpfEho8g0QJsCnWmAGZKx/ZGjBaELwLD3SikyFR+fp+i3eKO7FO3hO
-	 nZmVropzYJlOkl3VxoPkxdfMQ33OlUfKfBB8uviMOW/LyOLyYtWu0WrF5m+FV8getRA==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YOk8pvna7BZnZveG7Zb80CTWF4/aVZ2DwXU0CsPdBk4=;
+	b=BTZW5l5rqWVbzSyTZB/ulubOdNKyi/YuVNjSjbKqrP0TB6cUhUeCUsPlIARsISeafK3/
+	 TNCqu9Jb33xqAASg0khoZ7+VTXdlJlBXbYrY0zjGkZE/rM32hZW1hPsklfiLkRtUoV+2Q
+	 fSQ2xZMsqggbp2GHYwpTievLIdby+Xt+FzMIb/ttsAayS5xFX1Le9oPLKaf6dpkfV6B2c
+	 W77aY2Ei2/asR4L7xObNgFHAByq6GouR4krpGNRR5HlbuVLC7xX/g25ZQTkXl2Cdbiuwp
+	 cWpj3vR7cHmOKyQmd+aFEGqYI7nMxzwracpOkRC6MDxPmOlCAq0BORYatEPqcwWcf3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k86DjmOq;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEIY4tIC;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D658606A320
-	for <linux-sunxi@lists.linux.dev>; Fri, 25 Dec 2026 07:47:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D658606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09201606A329
+	for <linux-sunxi@lists.linux.dev>; Fri, 25 Dec 2026 07:48:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09201606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k86DjmOq
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38acbc73b74so3391321eec.0
-        for <linux-sunxi@lists.linux.dev>; Thu, 24 Dec 2026 23:47:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lEIY4tIC
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a456f1491so398731eec.1
+        for <linux-sunxi@lists.linux.dev>; Thu, 24 Dec 2026 23:48:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798184877; x=1798789677; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xH5E4V42gW7T83w5AsVUUvUg1uh9ENceqkUqOtl9DgU=;
-        b=k86DjmOqH3D6f0CmBk4Dh6xAyBHJ4Pz9M4EKdhoCeKWULP5xTOAJX5AI7CnfzHGAOq
-         /yuA45N/sRh1ci8BKODyNRx0jwMmD3Ik9IWH6vYtL/SNxC7W6d/ffrDO8LTwKL8wSTkm
-         CUxW2Q3gVWAtb0pSO9N8eymI0t+VvRRv2cOmJueu5M7DYJYEn1/BiT/SHMdvah/DNWBm
-         Cec3/z8PmlTfNwStyjf5JtkUqzfnqKdqg4sZdaNfdST4t9DQDlwgtw8wrO0GdLt9AHf5
-         g2gJmc/RtEhjo0GCAjbX6Q6cia3WJeTHf9UTQofmb/S7nUBm/XtB77aG5M28Q9mVgxwP
-         9CLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798184877; x=1798789677;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798184881; x=1798789681; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xH5E4V42gW7T83w5AsVUUvUg1uh9ENceqkUqOtl9DgU=;
-        b=O+wDtRLQhzdLK7+y7c/4cUXqDVgEv9JC6R3f4v50D3XXqreyT1dyVvTuycuk2gZEKq
-         sAukSDe8Q5u14fwQTEJT9O4mSmjc8KqMkhYdUveao72Sr96QRguHSn3GI6Zevv3YirBa
-         +ogwhL/a0YxdMaGtW5KljMaXLbjHNTBcO83I0b3ZVc9jN9UOm3NQ6COU2JBRC3TALl9o
-         q2wfhGjrbwIgpEVNLaiVJGt5Mh2xBS1RFp02LRZZz6ljlkPOPfQ6qVem9iUD8qbDjaxB
-         81D43rjmQ+5YkxKChAQ3hgBeurBpIOQVL8Mm+M5NjqLtBA9EgRperC/2mXQW3+3YkYlt
-         AvSQ==
-X-Forwarded-Encrypted: i=1; AL+hErEPZ/5+L1EsX3j/2qjfYFhiEC8qu+6dLIvY0zemkNjPHZ/R5goYd0ToBTsdGxed022kvWKfPiuqGQ+8yQ==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGQVw424glOz5bBEEwBJwFkAVl/2ZWxSzDgGBsxDdl9f2qO6reO
-	TupthB8i2hzGS93Hb4VwX/ggqm2lqJETctVqKnLH0TGl5Q4zYFHDLXii
-X-Gm-Gg: AZFdTZeywOGrRlXZmT5F5YoAKKZXDr4iB5hSOhEuWMyoCTJwBkbnL0qgs+r2ssIe2Gv
-	zMelKLcdZrBE96L/Cx3KZ/GJJwUUmnE2DP86y5ill/TThFDzaYTlxekfdnBjERCCXnIhpmjm2f4
-	xWzqvMTourkMsG857j4id64eNkP2OyR2bIcEJL+5fNV1fWbFU02sOhiaOHSWBWdr+wvRMv0VWpO
-	hPZd4uDZgEH2l5JHwdCHbnTEl8wPxcqMBL0k0X+eQEKpLJDuPJexu2PRlWBIykOOZC2haE2NjeT
-	PPCHYhM1F7dh/ZtF6Wgf1PuixwwMk73LMDhgkAsBnBKEiPN4vVNfcSuZO6BlCPYatupdz7XWpHW
-	4+GS4ughCtZhNjBv7+yDGx6d5LnGTmnWAlH33OkxYDekXtpMp1DPfREaqdNqCzJPfMDRS0o+f3n
-	CM9Fgv0U1Za0YrKo1eleAWP2Nhq/qK7ei+W5xdD9vucfQxl5bd6g0z7uTK0esu0/YWh5Vim3s7z
-	KScQls1TO/ZRzk0A22c3mo1uwG4RlSO6g7i1uhwxEel3nJq5VmjiDOdhomCPLWxip4Z5ovF1VHN
-	XYclhGwrBWm/pgjLHd4FrutU0aTGEVrwg+KzhX1hhXgp4Po=
-X-Received: by 2002:a05:693c:41cb:20b0:38d:2bad:2267 with SMTP id 5a478bee46e88-38d2bad262bmr2301126eec.9.1798184877349;
-        Thu, 24 Dec 2026 23:47:57 -0800 (PST)
+        bh=YOk8pvna7BZnZveG7Zb80CTWF4/aVZ2DwXU0CsPdBk4=;
+        b=lEIY4tICD9NUlxm8hJpICbk2gPx6nwKxhnJDtYntcVP7OWcKZGBTIPk0Cf83P8fBlY
+         GHKYGfuvbiny22WVxOpxD3mk+jrgQXu+Yo1APC7CnPB9rPljZQwq5CwLb75ThSgl++8p
+         sdCA4K8cZ1DphwLxXhg23LllXOexcbMHBW8xJsjqxWhWWMBFsuylkLusd44u+E0t+MWl
+         aSwqI2op3S1OiIzSe4T6TH7HfnvaA1Xlw+uhj7NR9sinfzDZ/bPOvGT9xZOvCLzVn4t9
+         6ZUhRKsT3hGIPRXfRmx6zbYoq1EHMs0N4h6z8A6uwKIXMaG8sVaToFfs9awv4sULrXGi
+         8Emg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798184881; x=1798789681;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YOk8pvna7BZnZveG7Zb80CTWF4/aVZ2DwXU0CsPdBk4=;
+        b=R/CSEdj8F1k4/znZsmVkItriSy2nnaixU4NuRSYhCi7Ut4dxJp1gYCYghQ3vw939Hv
+         387Mhf2ERV94G7/cU2WVA4pbHAN0QXxkm+Pn/fF2bdYEt4cT4PC5ti0+dvVnKLVTVzwM
+         8aHIKD+e1nxHs/ESFfeGwaxYU4QiWSz8D+0ky2uoTlYpY7F+P9gahnMBTMCRS+wuupj5
+         xs0y0z909GC907EqrSIaJAmieblWWNM14hO/D63uTww/YCg0Osajsh555Mvovna9L7ri
+         OFRTEgPy1fkmEfi+7R1z1FhcZVNNGq3sK9iOi77/J3ENffJMW3dp0jEtqti5VmOPP6Tk
+         fdhw==
+X-Forwarded-Encrypted: i=1; AL+hErF+5e5yzoXIhMwATcauuUVNEIjMUotct88zOI88WM29DEtNkcMMRi/ICWL58D+uanKZQQBNAmDNVRTAuA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uF9DEEbdbQmTm1eUueCn3vR0SSY4v+SmUBweNx9oa0QljcM9pKf
+	PkF5GZQa11doqbAx+k9SZh4SzZvl0Xm/3YLQq4U+R4Ga6QONDoBTn+Ht
+X-Gm-Gg: AZFdTZeeB5dvOF4jNI9PhoW3viW1wF5piQVl4j4LYfYkhDOtHV/N1Pw7nziC/neU7uQ
+	wsmw9uBS7WokLOyibYhcSihGcLSBuHhGaXYrvACQMiDtiHgeOLSV8HyYRnKUCbCgcyzPLxoMz3Y
+	7r/9tfXX1zD/9hcMTlYh7SJugA7VEF3RZ+4sVjWY/ApcHLQG0k+fkEjWMq5xZbWddKe+n58lw3Y
+	7pp65cfCAFoeV0FV/bLYpU0kR38tALGOkRitRBxY6JsUwSUV8dcZj7xsdevvYbBABciI8N3g17E
+	3bvwkxwTg7CWxQqg9zz1SD+Zxr0q/9GPp71w36HGFTniu5xavGZlv4HArjsQSnUm4v1oLk5nSN3
+	CBE85D4J6cO99TgkyAVrc7mN6wj/NXW53GzT/PpyouMszudkbtuyYdzlB7k3iBveNelZ0KcsiJO
+	TfypIsI9QNyHkzlzr5k/uCzoaGGIM+BrEnEUbetpcYXgqEuQktlexxUfmFDsjT69+w1d+b02j5F
+	uVoImhuAIhrEDCcbtC079lMHSEz40GKMgSKht+fOUvEwvO3op6Lun4CHFOD3SlD7K713wu/OTdq
+	/mV5jpzc0B4aBjqh0t8kQWpZQlPLGblDRZWuXuDWqP2kMQ==
+X-Received: by 2002:a05:7300:5bab:b0:389:ade8:b005 with SMTP id 5a478bee46e88-38b182068a6mr16916161eec.9.1798184881104;
+        Thu, 24 Dec 2026 23:48:01 -0800 (PST)
 Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm71766450eec.24.2026.12.24.23.47.53
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm71766450eec.24.2026.12.24.23.47.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 23:47:57 -0800 (PST)
+        Thu, 24 Dec 2026 23:48:00 -0800 (PST)
 From: Cong Nguyen <congnt264@gmail.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Sakari Ailus <sakari.ailus@linux.intel.com>,
@@ -91,10 +92,12 @@ Cc: Alain Volmat <alain.volmat@foss.st.com>,
 	linux-sunxi@lists.linux.dev,
 	linux-stm32@st-md-mailman.stormreply.com,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/7] media: platform: power off CSI controllers on remove
-Date: Fri, 25 Dec 2026 14:47:42 +0700
-Message-Id: <20261225074749.299670-1-congnt264@gmail.com>
+Subject: [PATCH 1/7] media: stm32: csi: move remove() after the PM callbacks
+Date: Fri, 25 Dec 2026 14:47:43 +0700
+Message-Id: <20261225074749.299670-2-congnt264@gmail.com>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261225074749.299670-1-congnt264@gmail.com>
+References: <20261225074749.299670-1-congnt264@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -106,37 +109,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These five media platform CSI drivers call pm_runtime_disable() on
-remove without powering the controller off if it is still runtime
-active. Because pm_runtime_disable() does not invoke the runtime suspend
-callback, clocks, resets, or regulators enabled in runtime resume can
-remain enabled after driver removal.
+Move stm32_csi_remove() below the runtime PM callbacks and the PM ops
+so that the next patch can call stm32_csi_runtime_suspend() from it
+without a forward declaration.
 
-For each driver, if the device is not already runtime suspended, call
-its runtime suspend callback and mark it suspended with
-pm_runtime_set_suspended(). For stm32-csi and cdns-csi2rx, moving
-remove() below the PM callbacks is split into its own patch. For
-stm32-csi (which does not depend on CONFIG_PM), guard the call with
-IS_ENABLED(CONFIG_PM).
+No functional change intended.
 
-Compile-tested only (x86_64 COMPILE_TEST, W=1).
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+---
+ drivers/media/platform/st/stm32/stm32-csi.c | 22 ++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-Cong Nguyen (7):
-  media: stm32: csi: move remove() after the PM callbacks
-  media: stm32: csi: power off on remove
-  media: sun6i-mipi-csi2: power off on remove
-  media: sun8i-a83t-mipi-csi2: power off on remove
-  media: sun6i-csi: power off on remove
-  media: cadence: csi2rx: move remove() after the PM callbacks
-  media: cadence: csi2rx: power off on remove
-
- drivers/media/platform/cadence/cdns-csi2rx.c  | 32 +++++++++++--------
- drivers/media/platform/st/stm32/stm32-csi.c   | 27 +++++++++-------
- .../platform/sunxi/sun6i-csi/sun6i_csi.c      |  6 ++++
- .../sunxi/sun6i-mipi-csi2/sun6i_mipi_csi2.c   |  6 ++++
- .../sun8i_a83t_mipi_csi2.c                    |  6 ++++
- 5 files changed, 53 insertions(+), 24 deletions(-)
-
+diff --git a/drivers/media/platform/st/stm32/stm32-csi.c b/drivers/media/platform/st/stm32/stm32-csi.c
+index e71142634a17..a03de0da306f 100644
+--- a/drivers/media/platform/st/stm32/stm32-csi.c
++++ b/drivers/media/platform/st/stm32/stm32-csi.c
+@@ -1065,17 +1065,6 @@ static int stm32_csi_probe(struct platform_device *pdev)
+ 	return ret;
+ }
+ 
+-static void stm32_csi_remove(struct platform_device *pdev)
+-{
+-	struct stm32_csi_dev *csidev = platform_get_drvdata(pdev);
+-
+-	v4l2_async_nf_unregister(&csidev->notifier);
+-	v4l2_async_nf_cleanup(&csidev->notifier);
+-	v4l2_async_unregister_subdev(&csidev->sd);
+-
+-	pm_runtime_disable(&pdev->dev);
+-}
+-
+ static int stm32_csi_runtime_suspend(struct device *dev)
+ {
+ 	struct stm32_csi_dev *csidev = dev_get_drvdata(dev);
+@@ -1128,6 +1117,17 @@ static const struct dev_pm_ops stm32_csi_pm_ops = {
+ 		       stm32_csi_runtime_resume, NULL)
+ };
+ 
++static void stm32_csi_remove(struct platform_device *pdev)
++{
++	struct stm32_csi_dev *csidev = platform_get_drvdata(pdev);
++
++	v4l2_async_nf_unregister(&csidev->notifier);
++	v4l2_async_nf_cleanup(&csidev->notifier);
++	v4l2_async_unregister_subdev(&csidev->sd);
++
++	pm_runtime_disable(&pdev->dev);
++}
++
+ static struct platform_driver stm32_csi_driver = {
+ 	.driver	= {
+ 		.name = "stm32-csi",
 -- 
 2.25.1
 
