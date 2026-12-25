@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798185524;
-	b=Ltl30qqSyuYawyxMkk8KfjbA42dSta/OHhaski6o18XSBYcqUaibAyLXari1Ecv9tbel
-	 CMTvjHyLPWjvacGlJtOoAiM7QQVavEJNADjQR3zDQQRWgkA5DboXgwnsGjHh+dQRKyXm9
-	 KMjEhlrolGC1veHdt+KpKmYhA4mtwqwPbYZb1Z9M/ALed0iWQu4VCoB22E1qdypwgmPF6
-	 tOKwsej+y992OVJte4onHtFmIS1YrrMCZZP/iHMsNgKw1vOtbtNOP32e33fS4bZ3kkV/8
-	 jaIEee71AtkbKCp1KhoYrJSQgV8flsn5yfK3Vobti/nbTyeev90JWqWrfrqpPTvLYeA==
+	t=1798186047;
+	b=GwgjcY+59qWvy51n7TqygGzvLlO9nYgg/VBx/6aLkZoU22tisePPhOKYAgGjJfru9T4F
+	 FqH61JMEvqpCEyOC+PPeYDXNb2QeJfmVTwO2RvLhxaZILrUm2iSIu0xRydoTPrIQr7lPq
+	 9VgKR0WaCYb9dMBn2UBH3pd0JbQ3y72XqW09C+NgjH1x31e5kjWp5R6rUCK8Eni1EJFzz
+	 5CFALci4g9HuUOA9r4QY9MV5bFsDfmI+X1hr1BwZmyMLlEnhqwQMu9fg3RsyWvtHitZet
+	 RU1oFGnPjJEvLnQOk3IyFbGiiKwzI4jH6BjXpwa26ougkVyHjyXWOdyYHqOcRvILXCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798185524;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798186047;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=tQwQD4gQvQXgaQj/+dGDX8GXIHr7UKav07B0C2q8YY0=;
-	b=GJnJLPKA/fP9Tu6ijIUgQ5uijb3BNDqZHECd1h6vfpBhluiCZU2r8HTEtVWKbA6olBmN
-	 z5WxvlJjpH8vuUDRrW04tn25PzqE8bSkYBwXnnQyB0zFn7UeD91VR9+RgmBS5dnxmA1nE
-	 qX+C4hlQ7UElY3XoFYHJJTmeMujEBF+SCI+ud2xzNzlZxxB4SOQRi6VrHUpTKIrcY/8Hk
-	 QlM06nvZ0PW9MGDLbbPurofdWzuXgRQJIyG1CFXqLoxc8CZyMFfZO/A+R/6cn/rmQW9/w
-	 I9TwbQnG5RxZIZnr4VmoKvtwhg0lay7M9skavXRtqVus10HxfW1DEOFGs4RPbIy4mzg==
+	bh=y2XuWEUxtHeqXnvw2EawWet64uUatYW9xc8lUg4HeYQ=;
+	b=EV+SEUr6MGma11QrI5+6H80q6ORkwtW0y4HvpdKNSBUyiPMbk3uie/0EfsRphYIqUtS8
+	 N/uO52hfE2uEVIPpOzEqhad43IZOWybOfsAsSmdVWF1+EQ7a0BY+m4de1IdDt2utMP9kO
+	 EUjh9BW5OZydOjIcr1C4UMv20OZ9UspJKhtTaWhPLss+FDZ9xavet1s8+Z4Xv9x3W1oqC
+	 uPP4dxTqf07/Mz/QN9omTYIBQo6PR3Vyxxc6DDbR88yOAvC7PafNf2sjOu7pzHkM+6Vmd
+	 Ku/p8o71AsvobjsRYpa9+Y5o5mbkncakJ7ximeF0Yj+YwQQb6eX3cTyT0Vbvgs6b/fQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WyIaniuA;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dl3CE6Bv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07CAF606A31A
-	for <linux-sunxi@lists.linux.dev>; Fri, 25 Dec 2026 07:58:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 332EC606A31F
+	for <linux-sunxi@lists.linux.dev>; Fri, 25 Dec 2026 08:07:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WyIaniuA
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC9C31F000D9;
-	Fri, 25 Dec 2026 07:58:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dl3CE6Bv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9FE071F000D9;
+	Fri, 25 Dec 2026 08:07:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798185523;
-	bh=tQwQD4gQvQXgaQj/+dGDX8GXIHr7UKav07B0C2q8YY0=;
+	s=k20260515; t=1798186046;
+	bh=y2XuWEUxtHeqXnvw2EawWet64uUatYW9xc8lUg4HeYQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WyIaniuASOdi38bVY/FrGktni5z8C6dbKTtjmOLl5OcZZy3qaKvq12ZDpzcQqpA/e
-	 kqy493gqiS6eciZelfAvK2CJgJaX+UxkV8RJMEbDJ33/JZVdtQF+6TC5VLABWVWyB0
-	 iEniXWk/SgdFAGG9SU1PeiBFgJ3RAyJkKz4QAcclGwFw1R1NniZZhfKpNikEgVhHal
-	 cJZlWKUuZGBpObndsKxXBhyqyGr1tBg/RuY6JgMhFhfmLxG5WFcKWcHjYHwppEUEpG
-	 E2Lz64snS5OszGO2SJNbSouticAhNNNn2D1DMzdISunYUKCJd0o8EYT15TCrY7p2p/
-	 X+5ZDXhLJJ8yg==
-Message-ID: <sashiko-outbox-288033@kernel.org>
+	b=dl3CE6BvOHi31swOuAJz03iQgxabh4fkFXR7Gc3WTRgXc8jrZL57bdwlEn0F7XuJc
+	 9cEZSdwbXsz1FpSWuRUIkCQBLOEAn3+mGuVahNehudqiweA46AkuHGtGoISuZaLQEk
+	 AT3EA1kPdf2dJI3nlWhVlT5ygRLwbZKDC8avOXd6eANRGJkgo6687MXgVAaqABdMFW
+	 FUFPoYRBPKy3zy7QzrsKI5Sf7IacaH23KEmMY9huyvGUJd6oo5myN0pPsODnQCfhFM
+	 fYMzeJLjsMqiJx9/U1GGYl2Gx1pePIdKp5+/loIYKuv8cid4bwdXU3WhHEB32uuhUN
+	 83gWyHs3oaPOA==
+Message-ID: <sashiko-outbox-288043@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/7] media: stm32: csi: power off on remove
+Subject: Re: [PATCH 7/7] media: cadence: csi2rx: power off on remove
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Cong Nguyen" <congnt264@gmail.com>
 Cc: linux-sunxi@lists.linux.dev, media-ci@linuxtv.org
-In-Reply-To: <20261225074749.299670-3-congnt264@gmail.com>
+In-Reply-To: <20261225074749.299670-8-congnt264@gmail.com>
 References: <20261225074749.299670-1-congnt264@gmail.com>
- <20261225074749.299670-3-congnt264@gmail.com>
+ <20261225074749.299670-8-congnt264@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
@@ -60,73 +60,65 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 07:58:40 +0000
+Date: Fri, 25 Dec 2026 08:07:26 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] media: stm32: csi: power off before IRQ teardown in
-  stm32_csi_remove()
+- [Medium] media: csi2rx: csi2rx_remove() suspends clocks before
+  error_irq is freed
 --
 
-commit ec040f95c8be6aa5d68930236dd25d701fbaf066
+commit 65a166651857924920ec80800e7819e3fd549398
 Author: Cong Nguyen <congnt264@gmail.com>
 
-media: stm32: csi: power off on remove
+media: cadence: csi2rx: power off on remove
 
-This commit updates stm32_csi_remove() to call stm32_csi_runtime_suspend()
-and mark the device as runtime suspended if it is still runtime active when
-the driver is removed.
+This commit powers off the CSI2RX controller in csi2rx_remove() by calling
+csi2rx_runtime_suspend() and marking the device runtime suspended when it is
+still runtime active.
 
-> diff --git a/drivers/media/platform/st/stm32/stm32-csi.c b/drivers/media/=
-platform/st/stm32/stm32-csi.c
-> index 774957c7f0bac..1c00f176d4482 100644
-> --- a/drivers/media/platform/st/stm32/stm32-csi.c
-> +++ b/drivers/media/platform/st/stm32/stm32-csi.c
-> @@ -1127,6 +1127,11 @@ static void stm32_csi_remove(struct platform_devic=
-e *pdev)
->  	v4l2_async_unregister_subdev(&csidev->sd);
-> =20
->  	pm_runtime_disable(&pdev->dev);
+> diff --git a/drivers/media/platform/cadence/cdns-csi2rx.c b/drivers/media=
+/platform/cadence/cdns-csi2rx.c
+> index 733ee3da8333f..e575ecd4bf8f0 100644
+> --- a/drivers/media/platform/cadence/cdns-csi2rx.c
+> +++ b/drivers/media/platform/cadence/cdns-csi2rx.c
+> @@ -1092,6 +1092,12 @@ static void csi2rx_remove(struct platform_device *=
+pdev)
+>  	v4l2_subdev_cleanup(&csi2rx->subdev);
+>  	media_entity_cleanup(&csi2rx->subdev.entity);
+>  	pm_runtime_disable(csi2rx->dev);
 > +
-> +	if (IS_ENABLED(CONFIG_PM) && !pm_runtime_status_suspended(&pdev->dev)) {
-> +		stm32_csi_runtime_suspend(&pdev->dev);
-> +		pm_runtime_set_suspended(&pdev->dev);
+> +	if (!pm_runtime_status_suspended(csi2rx->dev)) {
+> +		csi2rx_runtime_suspend(csi2rx->dev);
+> +		pm_runtime_set_suspended(csi2rx->dev);
 > +	}
->  }
-> =20
->  static struct platform_driver stm32_csi_driver =3D {
 
 [Severity: Medium]
-Can calling stm32_csi_runtime_suspend() here turn off clocks and regulators
-while stm32_csi_irq_thread() is still active?
+Can csi2rx_runtime_suspend() gate p_clk and assert resets while
+csi2rx->error_irq is still active?
 
-stm32_csi_get_resources() registers stm32_csi_irq_thread() with
-devm_request_threaded_irq(), so free_irq() does not run until
-devres_release_all() executes after stm32_csi_remove() returns.
+csi2rx_probe() registers csi2rx_irq_handler() with devm_request_irq(), so
+the IRQ is only freed by devres_release_all() after csi2rx_remove() returns.
+If the device is unbound while streaming, CSI2RX_ERROR_IRQS_MASK_REG stays
+unmasked while csi2rx_runtime_suspend() disables p_clk:
 
-If the driver is unbound while streaming is active,
-v4l2_async_unregister_subdev() does not stop the stream or mask CSI
-interrupts, leaving stm32_csi_irq_thread() able to access registers after
-the clocks and regulators have been disabled:
+CPU0                                CPU1
+csi2rx_remove()
+  csi2rx_runtime_suspend()
+    clk_disable_unprepare(p_clk)
+                                    csi2rx_irq_handler()
+                                      readl(CSI2RX_ERROR_IRQS_REG)
+                                        <-- unclocked MMIO access
+devres_release_all()
+  free_irq()
 
-CPU0                              CPU1
-stm32_csi_remove()
-  pm_runtime_disable()
-  stm32_csi_runtime_suspend()
-    clk_bulk_disable_unprepare()
-    regulator_bulk_disable()
-                                  stm32_csi_irq_thread()
-                                    readl_relaxed(... + STM32_CSI_SR0)
-                                      <-- unclocked/unpowered MMIO
-device_unbind_cleanup()
-  devres_release_all()
-    free_irq()
+Accessing the APB registers with p_clk gated or p_rst asserted hangs the bus
+or triggers a fatal SError on SoCs such as TI K3, where error_irq is
+level-triggered and no resets are present.
 
-Unclocked MMIO accesses to STM32_CSI_SR0/SR1 and STM32_CSI_FCR0/FCR1 can
-trigger a bus fault, SError abort, or SoC bus hang.  Quiescing the CSI
-hardware and disabling or freeing the IRQ before calling
-stm32_csi_runtime_suspend() would avoid this window.
+Masking the error interrupts and freeing or disabling csi2rx->error_irq
+before csi2rx_runtime_suspend() would avoid this.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225074749.2996=
-70-1-congnt264@gmail.com?part=3D2
+70-1-congnt264@gmail.com?part=3D7
