@@ -1,77 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798178227;
-	b=1cdvVVOuG35fDl+mCb6vBAdhL8s+h7CuysOrnr29MC3JnSL8GQ2L+IbhmzpI9vqJXTPV
-	 LhUdhEkD/wfgRZheQbeODtTniLNxu6EaUbZzFJeQ/GVbnZ4HQaWElAZ0tSXUv/q+culS8
-	 e8WpKbn43lB8FmAg74Snnds+uIUtw2EcSXIslRJdHppgb9gAV4mIHiJqtWZ1y/JpaealC
-	 mnnyEWPRFO0ffQXKeUKqpRzg3Jiu2Igyz02AnlW5IXWncn8EpcHJoIE79f/DR6QoDEajV
-	 Y0EGGUb1bweHVFKjccXee/BMUexvlMqucfwlowCr4ZJ+VJLMxY74UHxSeyP0E/KzFSw==
+	t=1798184878;
+	b=DGqNO8wt8c09HM0CEKLTjg3VIirmrCMC+zDPnHACTc5Ll3SzbvvwIwReI1xnR62h6OM5
+	 ugRkpTSTJCcYuQ83gJPymrEYBruyEEyQ3mZWN6PNJ1bkVB42Zwu6njx6qTQOTBGRNyOOy
+	 x9GOZfoqV3hlnrXifs6xnH4GQgHrboKGdfaTl4cm1lQGk5bat/PeXo9IEYwdgypjkV6EN
+	 BvDzSfOCpb49fT3Qia5eKmtW8GNGBTGbGi1f60uoMk27Ql556LHEsDjeHWs50Zk9R9SSG
+	 WkbqWd6Ct+86f5sPnJj+LoxrJv2D0CUVHhuHzHSBilfhcEaWttKJzKSb1GLh9gyw0Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798178227;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
-	 X-Forwarded-Encrypted:X-Received:MIME-Version:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=2YuV4T/S3ymqyisSXL7/GUMd9DPx0O2/8OTjV7s6UKc=;
-	b=0vkJ5srsJ/Th0Xx/aZAfoZleCTLoFHD/0ikjiAV//AjTCDoCwdRk/v/R0rHqWSbfb6je
-	 4R1PTTdyRbgbAJ9ANcFUnSLuaNkKmqkH+G5JQE5drHon3y1bZMh+CDzUlcXcI400uC+We
-	 wQYWfcwM2gd7rawYwVeLaLKWTtM6Hu6UkQY6BQ5ypjI0DX3DcGF05a/DzSGOQ6VJ9XRwV
-	 iWTl26ihKukw/3iPtdHtdpm7ATWUsHcz15X3zzozSnqG8X/aw8zfHUFrtvhmJ0hcvZ47F
-	 NNerqO1+RuO5nVQzTDbih6Mmj6PDIPep0iBcmjmKNlO8fF2YhJoJdVR0sN9at+Wn+ew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798184878;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=xH5E4V42gW7T83w5AsVUUvUg1uh9ENceqkUqOtl9DgU=;
+	b=2Au19fSO4TNpv7bb10RHaTNp2R+WdQrd0fb5WyqPDKnIfahey6TTuTsxuhczRE9c6k1j
+	 g17fc4bwDv/2OmNfE8zq0KGzdktzIikJGaNzMuw3cMcIM4JY6Q9HuV3nY4JpWHHBsTEiP
+	 IZVQZU+t5k7wYma5m0yxl/V3Ay12JNWBZtbPExJAL9g3puZpKwf42CHeYPRD4+H/Qi4kC
+	 157QRDMsYJlaRQ7hpfEho8g0QJsCnWmAGZKx/ZGjBaELwLD3SikyFR+fp+i3eKO7FO3hO
+	 nZmVropzYJlOkl3VxoPkxdfMQ33OlUfKfBB8uviMOW/LyOLyYtWu0WrF5m+FV8getRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=floating-gate.com;
+	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k86DjmOq;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77040606A322
-	for <linux-sunxi@lists.linux.dev>; Fri, 25 Dec 2026 05:57:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77040606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=floating-gate.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D658606A320
+	for <linux-sunxi@lists.linux.dev>; Fri, 25 Dec 2026 07:47:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D658606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so1385242b3a.1
-        for <linux-sunxi@lists.linux.dev>; Thu, 24 Dec 2026 21:57:07 -0800 (PST)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k86DjmOq
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38acbc73b74so3391321eec.0
+        for <linux-sunxi@lists.linux.dev>; Thu, 24 Dec 2026 23:47:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798184877; x=1798789677; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=xH5E4V42gW7T83w5AsVUUvUg1uh9ENceqkUqOtl9DgU=;
+        b=k86DjmOqH3D6f0CmBk4Dh6xAyBHJ4Pz9M4EKdhoCeKWULP5xTOAJX5AI7CnfzHGAOq
+         /yuA45N/sRh1ci8BKODyNRx0jwMmD3Ik9IWH6vYtL/SNxC7W6d/ffrDO8LTwKL8wSTkm
+         CUxW2Q3gVWAtb0pSO9N8eymI0t+VvRRv2cOmJueu5M7DYJYEn1/BiT/SHMdvah/DNWBm
+         Cec3/z8PmlTfNwStyjf5JtkUqzfnqKdqg4sZdaNfdST4t9DQDlwgtw8wrO0GdLt9AHf5
+         g2gJmc/RtEhjo0GCAjbX6Q6cia3WJeTHf9UTQofmb/S7nUBm/XtB77aG5M28Q9mVgxwP
+         9CLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798178227; x=1798783027;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=2YuV4T/S3ymqyisSXL7/GUMd9DPx0O2/8OTjV7s6UKc=;
-        b=eoqToUUBzYlwX0fzqul+3BEMkzpj+MGBQ7FKbrFeyE+llyEV+29ajCHkOcJJ9N50AL
-         F4WGunP6nn1xOGnfHZwdGUCNXgOz4WdQkmoZK6d+EQwEla9B0xANZynu1mXMvlCMplXj
-         4R9gJFyW0HaGoOg+BFkreRbagjFOeK03jrL9INRxv+/3XRKiUAfXPqzjHmaV6yJgcQv4
-         Dzv9fdJjlI9Hk0hNualnlvvPNbsahaPZl06FjX6Nfs8aL4Kqcq+ZjloeebuklGSa5gN2
-         0pfjWgec4TjaNNQKmasDrJddLL96v9NSXfiY8EbnEs71r8sQkZrMNQGocJSYwsSPW8io
-         psNw==
-X-Forwarded-Encrypted: i=1; AL+hErFzc4brhST74UAffThX0HwyM+AmOSwjs0XbcZH/ROWRPksODnvEfp0uOkbpIjy+dIQiUFQcNTsdbLdOKg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uHZ75nv4fp2OOJ+Lv07vrGsM9adoQZSxQEu8D4uvtTg6E+7datS
-	TcNJIwZPBz33QY1aq8QDFbjlCYmo1JTqzeS/Cybl6SvkhTz5Y4JbuoTVXkJjP5NF
-X-Gm-Gg: AZFdTZcp0ae6wLkD1fxt0+yWgtYCdMykE3+GR+YlvMk9DSlDlfozJyMv4+YlHAGiQkW
-	xKKdkKyI073P4uq2WVj1XSh0vojgqOtnx4imXFZkMDx770ndUs5irUBHq3LGNHbvmIEUuSX/jbo
-	OyEe3iE0fiCbMR4jCSbREyRukvSDQpnTe2GpMYjhknimH+arE4ZCRpcE8ZJhGjyTChlTdIvispj
-	pLzMSaagqVyIMgp1iubTrwyP3MmXC3SMOssh5y6iMydmRM0jwPrAaMP5TE3d22CF7cslDI+VGAq
-	NtrNGSn/shTADzwWAdGM323J3YjkFGARUuWq6FprogEAoN8k8/94Kj1tmqr7WmgzspR1ynjZg5V
-	z6CzgQdIIQtJFhJZFr6vVHbFNx9Z1bmT8b7GY8LARYVKS9xNlPUiNK1AvsCz4Nz/v7ukD7boXSP
-	d4oRM+Y6TTNYMuoih5LuxeiCz3MrNEYKIabP6NLoTvwnjyglKYO4PkAYV/0Ynzn64dFWfOE9Bnn
-	pTF2pZvAIWvN94ep+hCAiaRhV1EB/FpicbWsdeWNn8tg3PVT985TvtjISmgCyAisoXbZQtC/iWj
-	K3/AIrWXM4gsqP991xo2IZ4tXIUiP1SEdlnuSXYOOfF9rTPabi6JCoAYTzG0FRup6bi+WrQD/1y
-	ZIyKTy3pnvROlKL0+gqsXNL6znmg8D+LkaEJc
-X-Received: by 2002:a05:6a00:847:b0:8e9:301c:89d1 with SMTP id d2e1a72fcca58-8f274bc8ac7mr9310594b3a.1.1798178226813;
-        Thu, 24 Dec 2026 21:57:06 -0800 (PST)
-Received: from mail-dl1-f52.google.com (mail-dl1-f52.google.com. [74.125.82.52])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24629fbd3sm14112410b3a.54.2026.12.24.21.57.05
-        for <linux-sunxi@lists.linux.dev>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 24 Dec 2026 21:57:05 -0800 (PST)
-Received: by mail-dl1-f52.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so4709362c88.1
-        for <linux-sunxi@lists.linux.dev>; Thu, 24 Dec 2026 21:57:05 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEWDRn3asIe3y9Xl3XYUW5SzYvddGys8jFjEzxhfoaaB6ij/z0rKBK5a9UL3IPr7do6Wi1vC0ODpKWSWQ==@lists.linux.dev
-X-Received: by 2002:a05:7023:e4a:20b0:1b6:1ed4:a15 with SMTP id
- a92af1059eb24-1c9b731b864mr10088257c88.15.1798178224800; Thu, 24 Dec 2026
- 21:57:04 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798184877; x=1798789677;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=xH5E4V42gW7T83w5AsVUUvUg1uh9ENceqkUqOtl9DgU=;
+        b=O+wDtRLQhzdLK7+y7c/4cUXqDVgEv9JC6R3f4v50D3XXqreyT1dyVvTuycuk2gZEKq
+         sAukSDe8Q5u14fwQTEJT9O4mSmjc8KqMkhYdUveao72Sr96QRguHSn3GI6Zevv3YirBa
+         +ogwhL/a0YxdMaGtW5KljMaXLbjHNTBcO83I0b3ZVc9jN9UOm3NQ6COU2JBRC3TALl9o
+         q2wfhGjrbwIgpEVNLaiVJGt5Mh2xBS1RFp02LRZZz6ljlkPOPfQ6qVem9iUD8qbDjaxB
+         81D43rjmQ+5YkxKChAQ3hgBeurBpIOQVL8Mm+M5NjqLtBA9EgRperC/2mXQW3+3YkYlt
+         AvSQ==
+X-Forwarded-Encrypted: i=1; AL+hErEPZ/5+L1EsX3j/2qjfYFhiEC8qu+6dLIvY0zemkNjPHZ/R5goYd0ToBTsdGxed022kvWKfPiuqGQ+8yQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uGQVw424glOz5bBEEwBJwFkAVl/2ZWxSzDgGBsxDdl9f2qO6reO
+	TupthB8i2hzGS93Hb4VwX/ggqm2lqJETctVqKnLH0TGl5Q4zYFHDLXii
+X-Gm-Gg: AZFdTZeywOGrRlXZmT5F5YoAKKZXDr4iB5hSOhEuWMyoCTJwBkbnL0qgs+r2ssIe2Gv
+	zMelKLcdZrBE96L/Cx3KZ/GJJwUUmnE2DP86y5ill/TThFDzaYTlxekfdnBjERCCXnIhpmjm2f4
+	xWzqvMTourkMsG857j4id64eNkP2OyR2bIcEJL+5fNV1fWbFU02sOhiaOHSWBWdr+wvRMv0VWpO
+	hPZd4uDZgEH2l5JHwdCHbnTEl8wPxcqMBL0k0X+eQEKpLJDuPJexu2PRlWBIykOOZC2haE2NjeT
+	PPCHYhM1F7dh/ZtF6Wgf1PuixwwMk73LMDhgkAsBnBKEiPN4vVNfcSuZO6BlCPYatupdz7XWpHW
+	4+GS4ughCtZhNjBv7+yDGx6d5LnGTmnWAlH33OkxYDekXtpMp1DPfREaqdNqCzJPfMDRS0o+f3n
+	CM9Fgv0U1Za0YrKo1eleAWP2Nhq/qK7ei+W5xdD9vucfQxl5bd6g0z7uTK0esu0/YWh5Vim3s7z
+	KScQls1TO/ZRzk0A22c3mo1uwG4RlSO6g7i1uhwxEel3nJq5VmjiDOdhomCPLWxip4Z5ovF1VHN
+	XYclhGwrBWm/pgjLHd4FrutU0aTGEVrwg+KzhX1hhXgp4Po=
+X-Received: by 2002:a05:693c:41cb:20b0:38d:2bad:2267 with SMTP id 5a478bee46e88-38d2bad262bmr2301126eec.9.1798184877349;
+        Thu, 24 Dec 2026 23:47:57 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a393391sm71766450eec.24.2026.12.24.23.47.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 23:47:57 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Hans Verkuil <hverkuil@xs4all.nl>
+Cc: Alain Volmat <alain.volmat@foss.st.com>,
+	Paul Kocialkowski <paulk@sys-base.io>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/7] media: platform: power off CSI controllers on remove
+Date: Fri, 25 Dec 2026 14:47:42 +0700
+Message-Id: <20261225074749.299670-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -81,70 +104,39 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: =?UTF-8?B?5LuK5LqV5a+b5aSn?= <kimai@floating-gate.com>
-Date: Fri, 25 Dec 2026 14:56:53 +0900
-X-Gmail-Original-Message-ID: <CAANDXbVamja++QricUuL7fNHOD-D94rSNts_WhssHwABtrNMow@mail.gmail.com>
-X-Gm-Features: Aa3M54ovFNezdjqZcK4jfK-BDWplrc1s6KOSrLtgrZtjr5fnqEVUDjt1GhPrICU
-Message-ID: <CAANDXbVamja++QricUuL7fNHOD-D94rSNts_WhssHwABtrNMow@mail.gmail.com>
-Subject: [REGRESSION] Linux 7.3.11 boot failure on Radxa Cubie A5E due to
- missing pinctrl fix
-To: stable@vger.kernel.org
-Cc: gregkh@linuxfoundation.org, regressions@lists.linux.dev, 
-	linux-sunxi@lists.linux.dev, linux-gpio@vger.kernel.org, pmazzini@gmail.com, 
-	linusw@kernel.org, sashal@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hi,
+These five media platform CSI drivers call pm_runtime_disable() on
+remove without powering the controller off if it is still runtime
+active. Because pm_runtime_disable() does not invoke the runtime suspend
+callback, clocks, resets, or regulators enabled in runtime resume can
+remain enabled after driver removal.
 
-I have confirmed a regression in Linux 7.3.11 on the Radxa Cubie A5E
-(Allwinner A527).
+For each driver, if the device is not already runtime suspended, call
+its runtime suspend callback and mark it suspended with
+pm_runtime_set_suspended(). For stm32-csi and cdns-csi2rx, moving
+remove() below the PM callbacks is split into its own patch. For
+stm32-csi (which does not depend on CONFIG_PM), guard the call with
+IS_ENABLED(CONFIG_PM).
 
-Test results using the same board and USB root filesystem:
+Compile-tested only (x86_64 COMPILE_TEST, W=1).
 
-  * Vanilla Linux 7.3.10: boots successfully, SSH accessible.
+Cong Nguyen (7):
+  media: stm32: csi: move remove() after the PM callbacks
+  media: stm32: csi: power off on remove
+  media: sun6i-mipi-csi2: power off on remove
+  media: sun8i-a83t-mipi-csi2: power off on remove
+  media: sun6i-csi: power off on remove
+  media: cadence: csi2rx: move remove() after the PM callbacks
+  media: cadence: csi2rx: power off on remove
 
-  * Vanilla Linux 7.3.11: fails to boot successfully.
+ drivers/media/platform/cadence/cdns-csi2rx.c  | 32 +++++++++++--------
+ drivers/media/platform/st/stm32/stm32-csi.c   | 27 +++++++++-------
+ .../platform/sunxi/sun6i-csi/sun6i_csi.c      |  6 ++++
+ .../sunxi/sun6i-mipi-csi2/sun6i_mipi_csi2.c   |  6 ++++
+ .../sun8i_a83t_mipi_csi2.c                    |  6 ++++
+ 5 files changed, 53 insertions(+), 24 deletions(-)
 
-  * Linux 7.3.11 with e7876aaca263 reverted: boots successfully, SSH accessible.
+-- 
+2.25.1
 
-All three builds used the official kernel.org source tarballs and
-equivalent kernel configurations. No additional kernel source patches
-or out-of-tree modules were used, except for the revert in the third
-test.
-
-With vanilla 7.3.11, the LED heartbeat was observed on the first
-attempt but not on the second. The USB root partition remained
-byte-for-byte identical to the original image after both attempts,
-with no persistent boot logs. As UART is unavailable on my board, I
-could not determine the exact failure stage.
-
-The culprit is:
-
-e7876aaca263bc59982821b2c60f5239976888e5
-("arm64: dts: allwinner: a523: drop the PA GPIO interrupt")
-
-This commit depends on the following upstream driver fix, which
-appears to be missing from 7.3.y:
-
-c91d61f68440579b3cf7d802e939217c336ac938
-("pinctrl: sunxi: dt: number the IRQ banks from the first one that has IRQs")
-
-Removing the PA interrupt entry without the corresponding pinctrl
-driver changes leaves the IRQ bank numbering inconsistent.
-
-This backport dependency was also raised during the original patch review:
-https://patchwork.armbian.eu/project/patchwork/patch/20261210152926.355111-4-pmazzini@gmail.com/
-
-Detailed test results, kernel configurations, build audits, and boot
-logs are available here:
-https://github.com/canta-9142/cubie-a5e_7-3-11_regression-test/blob/main/RESULTS.md
-
-Reproducible NixOS test configurations are available in the same repository.
-
-Could e7876aaca263 be reverted in 7.3.y until the corresponding
-pinctrl fix can be backported?
-
-#regzbot introduced: e7876aaca263bc59982821b2c60f5239976888e5
-
-Thanks,
-Kanta Imai
