@@ -1,56 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.46.175.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798249991;
-	b=A+WAzZe9BWzng/FF7GfYBMabo1IblWPhyHckiibWLOtijtJ/zCRlQnHBOoG8+/ohez0p
-	 ZMNP2ugZiXdDqjMJNqL6dpJO23qsb4ZMDsrz3xJA1cky/meE307H1WpHXWu/oJf93QjAl
-	 +9YYPIcLF2PBVN37ghqluZYHo9sv9nIJdXwf7SU0wU8eFGd77aUf/9snRxHtOhTzcCtip
-	 jgP0+45YC1oLUQC8sd2plujA9RJBQplu1GKlF2SGXQCEoq5gWq9yjG7SEbjRk/mDhajL+
-	 NFS7q6yRYNp3IvqnDbBaIsHRta8ZBizDhY2C6YbUzAqaM9qwXs5dQGwoA1cS/tAbWyA==
+	t=1798251506;
+	b=Jh8e0cyFWLADMhVwNA+shCsLapdeLt0N76wUF0Fmovk3pNppZvpBYISMQhCHKS0Skvv/
+	 F9GooEl4P2io8QKL7+Ri/y5DiyM9ZKqSWFnqY1fo36T4Yv0v70okqHGSEmH4JYpgp6TJW
+	 /9o/mauk7/XqfbyNZmBr3JQmtrmORgV/mupG3H2C8TVpDY0N60596n4TcbU49Ld6EkLcz
+	 DupBf42IgIBhV3eB0pFTWD38WDNtMJK2vijRe8RItg69A0PhfTRdNmAYJeg87NMBwxjyZ
+	 xnMsdrR+P6PVwtaC/GGV0+GuCDfpwXndKVnKfo4h33XnKxKRv+itWqm/WQUpjDI1u6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798249991;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=ugSc3f+6yaXiiKvW/5lWt3djThJ+wm0eCLM5X0/FwHs=;
-	b=E211s/Hjvsrqj3J0MJlu73iicFwj7pMsuwIJTOcMwaNPCCRUIkPrac8GZl3fXsDdydyt
-	 NJdhgSJznrncVgmoVkShYBfnCPiu01Ti2UyKdXkt87NakgD1lD7NlACvOcdC0fcsm6Qj4
-	 Xi86CKXmM311HFq7rHqGigXQe82IcuM3Cm455qt/qc/BQ2N2yaFACmJHrqy1t9G9LMwAd
-	 7F7ZUa8nDn+NxcPay/DRH4U/ZRgvrneABx3GwIqJVHPUsbtahED4PCx+aS/bzHEanF3H2
-	 0Az5v5RLt7aVY0mT0jDCDihI92D5mgfpXH2l6XOIzV32FAbxaxs9ihS7Wqu77w3OW9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798251506;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=/316ZFHaqCGmezNsbXCZrt1zC3ALaSfe4W86lHnvCKg=;
+	b=B0LqRT510OotnAAdFulSRdjPBgRXe8e/20EEGTmhvIsTuYUs/0lih5aE83MHLC+rn0w0
+	 iY9CmhcLX1ICv+zEkA5t1ARvhqiJJCXy7CLrECO5ktrk2mXsG0ck3GdYA201nNALcmFqI
+	 enaNV9317bG/9to9gKKPzz7NFOACadri3TNiNI0SsNkLSCI7rBuQwW5RrfMs5EVXCW42K
+	 1PZEFYOPSUzDILV7ZqJdbCCV41ZDrnBSN4BtZt95Y7ZlVnFNOzWEffveO3mrWIf+LiQZw
+	 xdPqlX9ij1L7yEpd9+YEXL2XknIE/82XmcBIlFeYD1kQwHaicCLNJ8mwsqJtLKNkFCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dz/wHceM";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lucidmail.xyz;
+	spf=pass smtp.mailfrom=lucidmail.xyz;
+	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=AajPhV8q;
+	arc=none smtp.remote-ip=78.46.175.68
+Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46DAF606A31A
-	for <linux-sunxi@lists.linux.dev>; Sat, 26 Dec 2026 01:53:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E66606A31A
+	for <linux-sunxi@lists.linux.dev>; Sat, 26 Dec 2026 02:18:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9E66606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lucidmail.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucidmail.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dz/wHceM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1A751F000D9;
-	Sat, 26 Dec 2026 01:53:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798249990;
-	bh=ugSc3f+6yaXiiKvW/5lWt3djThJ+wm0eCLM5X0/FwHs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dz/wHceM29eB3JcigA8CRFiYJvIVcZoLTfBweX7Wr6F3yOxCwGe/29WR7rT98u6O8
-	 cfa2P6V55TmMzk21ts4En7pxHsWj4MqlmF+4kK9p60SB2UDJsL7ioDeqoWKnqruGzQ
-	 MjnGUSXVF0wkrWdUosT61yjFSjoKdh0NrDraOwNbIsAG5Rg6jv7wPltUbbfkkSz3fz
-	 oB6gq+oTyjB5ukNvkf4QvW/2LI2Uod6gj3W0L2Ff4hE9Tdp1f25LK61oumKWw66S6U
-	 k0FkTe853yyuK/fw3rQgv5J/cl0XxyuzQBVZZW7Y7onyUsw0KunsSIGn5KyMWOfKZa
-	 P9iqKX+HQ2WGQ==
-Message-ID: <sashiko-outbox-288591@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] mmc: pwrseq_simple: Fall back to GPIOs when no reset
- controller can be made
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Leonard Widler" <leow149@lucidmail.xyz>
-Cc: linux-sunxi@lists.linux.dev
-In-Reply-To: <20261226014629.440806-1-leow149@lucidmail.xyz>
-References: <20261226014629.440806-1-leow149@lucidmail.xyz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=AajPhV8q
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 443BE17803E;
+	Sat, 26 Dec 2026 03:18:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
+	s=dkim; t=1798251502; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=/316ZFHaqCGmezNsbXCZrt1zC3ALaSfe4W86lHnvCKg=;
+	b=AajPhV8qGyvFtxrd2OumPT4WWAqtoePJ/aHLexMeSL+IahaMHZ1beOPnDA714ea/rPvnVV
+	BEduVCDyoqcBUZMcsLRRyL2XAbj2DpU/ldGy72EWs36ne9wULJj5xJcVWN6Jxg/lusQku0
+	E/lslWEkU9Nsvl4J82UR80T6dLtIvy5+Wgr5kUu1UM5lu+9s63LDZ24Nu/beY2Zj7S3m2O
+	5Or/Pvhq3R/2qDJ0p+TlwEFqJmURyn+Khgg4CHPa79quk0nJFUwhs0gbX0LjtMhm2A0kn7
+	1SXT9g8fgtf6oZZSSZ2EOkt3ze0L/jK4S7ZG+eUdxq7UEaAVQWXI7uhIdO7mOg==
+From: Leonard Widler <leow149@lucidmail.xyz>
+To: Rajan Yadav <rajanyadav0307@gmail.com>
+Cc: Andre Przywara <andre.przywara@arm.com>,
+	Alexander Sverdlin <alex@sverdlin.org>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Yangtao Li <tiny.windzz@gmail.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Cody Eksal <masterr3c0rd@epochal.quest>,
+	Paul Kocialkowski <paulk@sys-base.io>,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/6] sunxi: A133: Add CPU speed grade detection and OPP table
+Date: Sat, 26 Dec 2026 03:18:15 +0100
+Message-ID: <20261226021815.451136-1-leow149@lucidmail.xyz>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261118-a133-series-v2-0-8bcec9c9aadf@gmail.com>
+References: <20261118-a133-series-v2-0-8bcec9c9aadf@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -60,79 +75,53 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 01:53:10 +0000
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] mmc: redundant -ENOENT fallback in mmc_pwrseq_simple_probe()
---
+Hi Rajan,
 
-commit 9aeffeb9b6c5174372022d32cdbc8cb68cc2a016
-Author: Leonard Widler <leow149@lucidmail.xyz>
+> - A133P: the TrimUI Smart Pro (an "A133 Plus") stock kernel selects a
+>   grade named "c0", which neither vendor table I have contains. I found
+>   no published table or selection rule for it, so the A133P is not
+>   covered; it can be added when such data appears.
 
-mmc: pwrseq_simple: Fall back to GPIOs when no reset controller can be made
+I have a TrimUI Smart Pro and can provide both.
 
-This commit treats -ENOENT from devm_reset_control_get_optional_shared() in
-mmc_pwrseq_simple_probe() as no reset controller so the driver falls back to
-controlling the reset GPIO directly.
+Selection rule, from disassembling the stock kernel: if the marking ID
+(low 16 bits of the SID word at 0x00) is 0x8000, it uses c0, regardless of
+the bin. My device reads 0x8000, with die revision 6, and the stock kernel
+logs "using table: c0". If I read patch 3 right, it would treat this chip
+as a normal part and use one of a3-a6.
 
-> diff --git a/drivers/mmc/core/pwrseq_simple.c b/drivers/mmc/core/pwrseq_s=
-imple.c
-> index c95cf16628ac1..acc49906cb3c6 100644
-> --- a/drivers/mmc/core/pwrseq_simple.c
-> +++ b/drivers/mmc/core/pwrseq_simple.c
-> @@ -137,7 +137,13 @@ static int mmc_pwrseq_simple_probe(struct platform_d=
-evice *pdev)
->  	ngpio =3D of_count_phandle_with_args(dev->of_node, "reset-gpios", "#gpi=
-o-cells");
->  	if (ngpio =3D=3D 1) {
->  		pwrseq->reset_ctrl =3D devm_reset_control_get_optional_shared(dev, NUL=
-L);
-> -		if (IS_ERR(pwrseq->reset_ctrl))
-> +		/*
-> +		 * -ENOENT: the GPIO cannot be wrapped as a reset controller
-> +		 * (e.g. #gpio-cells =3D <3>), drive it directly below.
-> +		 */
-> +		if (PTR_ERR(pwrseq->reset_ctrl) =3D=3D -ENOENT)
-> +			pwrseq->reset_ctrl =3D NULL;
-> +		else if (IS_ERR(pwrseq->reset_ctrl))
->  			return dev_err_probe(dev, PTR_ERR(pwrseq->reset_ctrl),
->  					     "reset control not ready\n");
->  	}
+The c0 voltages, from the device tree of the running stock kernel
+(target, min, max in uV where it lists three values):
 
-[Severity: Medium]
-Can devm_reset_control_get_optional_shared() still return -ENOENT from the
-reset-gpio fallback path?
+   408 MHz   900000
+   600 MHz   900000
+   816 MHz   900000
+  1008 MHz   900000
+  1200 MHz   937500  937500  940000
+  1416 MHz  1020000 1020000 1025000
+  1608 MHz  1100000
+  1800 MHz  1180000 1180000 1187500
+  2000 MHz  1250000 1250000 1257500
 
-Commit 586a87701101 ("reset: core: honour optional resets when the GPIO
-fallback returns -ENOENT") already converts -ENOENT from
-__reset_add_reset_gpio_device() into NULL when the reset is optional:
+There is no 1320, 1464 or 1512 MHz in c0.
 
-drivers/reset/core.c:__fwnode_reset_control_get() {
-    ...
-	ret =3D __reset_add_reset_gpio_device(fwnode, &args);
-	if (ret) {
-		fwnode_handle_put(args.fwnode);
-		if (ret =3D=3D -ENOENT && optional)
-			return NULL;
-		return ERR_PTR(ret);
-	}
-    ...
-}
+I use this table up to 1800 MHz on my device, with a 7.4 based kernel. It
+passed short load tests with checked results, but no long-term tests. I
+left out 2000 MHz, because 1.25 V is above the 1.2 V recommended maximum
+for VDD_CPU in the A133 datasheet. I haven't found a datasheet for the
+A133P.
 
-Because of that, this -ENOENT check is unreachable for non-two-cell
-reset-gpios specifiers, and the new comment and commit message contradict
-the current reset core behavior.
+The CPU supply on this device is a TCS4838, not the PMIC. It has 12.5 mV
+steps, so I had to allow 1025000 as the target for 1416 MHz.
 
-The only remaining path that returns ERR_PTR(-ENOENT) for an optional reset
-is a provider lookup or xlate failure in __reset_control_get_from_provider()
-when a resets property is present, which this check would silently swallow
-instead of failing probe.
+Would you like to add this to your series? Otherwise I can send a patch on
+top of it. I'm happy to test either on my device.
 
-For older stable kernels, backporting commit 586a87701101 ("reset: core:
-honour optional resets when the GPIO fallback returns -ENOENT") fixes this
-in the reset core for all optional consumers.
+I used an AI assistant (Claude Code) to analyze the stock firmware and to
+draft this mail.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226014629.4408=
-06-1-leow149@lucidmail.xyz?part=3D1
+Thanks,
+Leonard
