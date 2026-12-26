@@ -1,56 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=119.15.109.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798252127;
-	b=4/7rZDmiFsgjKvq7LDiDOIo8pRNSM7fmjYJItjblgZxnOY3MGpEP+5nZZhyd/WuwG8o2
-	 ISs5zi1QtpWFYcn7ScIKuB5LR45/mkZvI9eKQdXdTq+DaS0J+E53PZ9EW1bO2Du3qHqfR
-	 olP5GmKk5X+RS0JfRONP1LRageeHHysq5N2YYHRY5anuuDhC0ctUYwpoEtW8bA3DiVi9C
-	 9vk7WzLo4Mj+16sLocXeAnZrIS5h2FHQXfhidunEtr056h+2MWPB/giDfgxC068gB0U3D
-	 2RbnMF/79oRKFLdx2EwdOAycgkYlqoL+ncj5KB2d8VNoFWQRD7AFYVY8OXorWgqzvvw==
+	t=1798261300;
+	b=IaJO/Jsyo2HQQcagphVflKInnZKP3LyyUjboH4uzSEVhTDf3RbFHpnbiv2SgViaJglt/
+	 k16p72Q9ge5Pyi8AkSyiogHZJpwM8QUFxtZ0oqoBhNcvtNnPzFt5/93XGOtyyLiU8AUJY
+	 CSGcNE8Q4R523zSCZzpxPIEPhRZjO9TU8JMaUSu1fJZ4+vFPpb+PFLm8maQZUbdGuL0cl
+	 iGxwTBdsZFt+aYfAAgSVjcSiUs6Tg/IUFX5B90Wx7WQ0yVCpMsa5QTvOqo0WLh7HXx3Xc
+	 7XA5DzJ+RSb0rHGn1uTsEU5OWckfh5pQ0kqXBmNSr8x3AnArNHO069eIsVOq9VDq0lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798252127;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=F4xMCa/P0ts3/E8vBwSDT9Y619UQ+PaY97vCiwkuEUY=;
-	b=qvlghfU+Rtw7pHNfhGuDRP6glw4UMdfZ/4nMsZSy0NeesWbKkmnZ0U66oSmBlt5Mj+qx
-	 /2ZptFxGkiyuOQf5BBcDj14P6N0nAJANtcfDSL4UpabzDMwBSm+DiDenjzu/2MLMwnMVx
-	 JpqbXxO8F3ZWERpTgAaqdTMOrQ8+e6TdgO6lFtlK5eeX0GnfUAxL/PhKuJYsiCCYsHmMR
-	 rYnMiHcEbuBMUX0VwpKnUuQMzIIJkWjewogbtubOR8hs1b7G+zRIUTAIVzBi7wHXJX1xE
-	 iDRg5yr3I5xcmF+xHysB56MWNWpLKyBnx3U4niR1c7xamaPu0ybqnWv+B5K/OilLfkQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798261300;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=pw9rRNo2N1FMgHJ/10m0gcphSYT2f3IjpCod5IDoT7k=;
+	b=5rSfNUHjGZVGSBBmbWH6L4BbRLxw9dTtlrv0PQyvBGZPhUiWcW101uNPIy3Ysxv5T8Xi
+	 Y/GaRK/LCIu9etVyQX9n8eQsV8XW4J94lyReAtKQPRF9rX4WEQ9wSdYJWlj4fdsKrULqB
+	 Jnx8+20V2gieu+AAth+nRI5MaEkrKRBnBE3reo5kxQdxAWUy+i5oTWF7tStfKJFXZw/KV
+	 oxAGo5qPXLju9oTWJmIy09IhPeQ7URRvgAqnAZgpTRu6fUiPedd5vla035DG65QhbCNsP
+	 n1D0pjj2dBA2hYcQowHj7X+P1GxUfbjyh3f3dX3rz3b59jr7jpYeeylSWOaqfUt++JQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dJx1/yYF";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=d-silva.org;
+	spf=pass smtp.mailfrom=d-silva.org;
+	dkim=pass header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=bVtO0oYV;
+	arc=none smtp.remote-ip=119.15.109.137
+Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 834FB606A31A
-	for <linux-sunxi@lists.linux.dev>; Sat, 26 Dec 2026 02:28:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08B02606A31F
+	for <linux-sunxi@lists.linux.dev>; Sat, 26 Dec 2026 05:01:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08B02606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=d-silva.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=d-silva.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dJx1/yYF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18C361F000D9;
-	Sat, 26 Dec 2026 02:28:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798252127;
-	bh=F4xMCa/P0ts3/E8vBwSDT9Y619UQ+PaY97vCiwkuEUY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dJx1/yYFyejgZnYs+ydmaPR3Ai2gvnQC6dvlswbeC8zEiFRGCQGY2tPT+38f+o3Ts
-	 LynSYU4ZgA+Mq87ba7Vp5AeT3QV8uxpiZXJwpKGithz4XiiJyNrQ/TPlGCgx/SXhzD
-	 mj/rXTrI60I0SOV8Liar544x6EzTbbOx6q8hd4ocL0zQ+UAQnAero1N5Jm4Pwya1QR
-	 sl411tBNH6hhxIpcmT7ypd0Lb2KAl7zgV6WvaIRu2fumq3MyT2aeG3RUSMeGdzPKdg
-	 jSFTF1e1MkhLD9q3rTmLPVm9WxEDhErn/egORIYFEZo70afd0rGY3lWq3OIQuP97Ps
-	 5sAolEgedP88g==
-Message-ID: <sashiko-outbox-288600@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] power: supply: axp20x_battery: Read the AXP717 charge
- current from its own register
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Leonard Widler" <leow149@lucidmail.xyz>
-Cc: linux-sunxi@lists.linux.dev
-In-Reply-To: <20261226021841.451303-1-leow149@lucidmail.xyz>
-References: <20261226021841.451303-1-leow149@lucidmail.xyz>
-Content-Type: text/plain; charset=utf-8
+	dkim=pass (2048-bit key, unprotected) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=bVtO0oYV
+Received: from hawking.lan (ntp.lan [10.0.1.1])
+	by www.nmnhosting.com (Postfix) with ESMTPSA id D966340697;
+	Sat, 26 Dec 2026 16:01:27 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1798261288;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=pw9rRNo2N1FMgHJ/10m0gcphSYT2f3IjpCod5IDoT7k=;
+	b=bVtO0oYVCPuqlJ3zkgkLBJhwJdLEqj9Jy9/kUNM//W/XR5u4T+WZ3zEyYZLWBTXysZZl3w
+	4ekLyGefTETJZn4S7Gtcr/PfsXx2cBzNBZSGu/YtZuWCLY93ephIqC3ZlQAfUoAbYrlVih
+	slNeRWesjVSog9BfSzYOziJgm2CIUdrR5BbK7qoZ1s10+IqgAu+H9dFf9qERw472o+uS8o
+	cM1aQq54E9OX/Ktpak7kxVe8cBbyreqP2iMsU7zUC1PMhBzrX6n3Qxmo/wrMi5u67bhUzj
+	qIirlhzT7V++5SnzUT7ZgvaXYqbkBsZVp+XNXnAzzznthjic5V4G2S9twxtqBg==
+Message-ID: <0331d271ae9adf417a7829533f9ab74b47e8f497.camel@d-silva.org>
+Subject: Re: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value
+ on A733
+From: Alastair D'Silva <alastair@d-silva.org>
+To: wens@kernel.org, Enzo Adriano <enzo.adriano.code@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Jernej Skrabec <jernej@kernel.org>, 
+ Samuel Holland <samuel@sholland.org>, Andre Przywara
+ <andre.przywara@arm.com>, Norman Herms <dockseed@proton.me>,  Vinicius
+ Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, linux-gpio@vger.kernel.org,
+ linux-sunxi@lists.linux.dev, 	linux-arm-kernel@lists.infradead.org
+Date: Sat, 26 Dec 2026 16:01:27 +1100
+In-Reply-To: <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
+References: <20261221131357.2904549-1-wens@kernel.org>
+	 <20261224-0345Z-a733-pinctrl-auto-reply@gmail.com>
+	 <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
+Autocrypt: addr=alastair@d-silva.org; prefer-encrypt=mutual;
+ keydata=mQINBGactvoBEADBFM2HqfQUUM4j40ZQPyYzmnM8S6zrycO0ipDDPMs7nZMzyzGzOdqfS
+ VB/tuYvZOOKVWzJuWJ5aT/YyHx54r3L+D5hTkEG0sXPVJky3yTS9sbHEMSLBHb8TVVuhPVPuieV4g
+ Nkqg5POMTidk8xAw50WpV++tUlewXVSciehnuCQPXhXMP7FcCh4uO8LdN7E8m7ir1LafKTFfoWPah
+ KVT8NGG9r+ucrFcN5F+VnHxTDaI68yRPkNdtUWmp22wIX1KwDCtKFrndYO4p5Hv2hlDKomsuIIHHn
+ muQGRwuh0xpf0nVJNF8ETZHMzxQLfo3e/HvxBFOTkwY9w7CuuQFZchbhS0I3PfmGT0+jiNcdfqjDC
+ fPPB5uhy+DkR6wO72vuwFYUrpU2mdliDSdKEtWBHulnXMJjpBOXetfIwhI8G2dTVg59lN5i9DvJZc
+ 7y1Sp+qfZQ4P9qpYZyQEKR4GNDOdnm6F2LW2cZkcyAU/Ii765zdDMTQMIzZNSxT/FcDd0K1voTNRl
+ QHbQw+kmIMhzSv2JefcC9oNbE0XYzcBDNP5T3O/4itOQ90GCKQEPAbIPeBjlQif7kkyvo/H6yv4s9
+ duuK7zbJD9AID/+KGLkpU3p68VDB/C2ZSb9rQz3p1CJNSfsX/CPk7sPqA7RKZ4a2B0hSJ2pJCncNZ
+ KXtMlkkm/FmewARAQABtCdBbGFzdGFpciBEJ1NpbHZhIDxhbGFzdGFpckBkLXNpbHZhLm9yZz6JAl
+ EEEwEKADsWIQTQGemDFwqYyU/dBWv75AdnjVo60gUCZpy2+gIbAwULCQgHAgIiAgYVCgkICwIEFgI
+ DAQIeBwIXgAAKCRD75AdnjVo60qHZEACJnLfpS71Hk8bX0CLCNJ5wgqdZD3pBHEdbv9Ux9kRlZp4a
+ ZFwlg9ltwBjl2dZP3PLtD9xQdsdYKVippKd5a7ZZC2y81oDaHjeC9LnPYn8+ce3mGE/+gRyoNfToY
+ N06DeUNJKSlZ9t11UIqZCgfp12u16/Yrigy8C4ihEeHXlLhNX6JkeJR5gsHXJnC7vSuMZY+Qz2R72
+ ZidWg+cd2WDMGop5sbTvc+55q94A7vTMlWzaix5HdbEUA3sd2U0dMBju5QodRGGhDQMcCu64TydRD
+ MtMzzOk9ThJ036ze3HASWGOppyQmaw58k+XNzbHlr9Sc1LsFUNF7zpWXac2rzlywbyRAdFIT/TC76
+ hy9zOkwIo2nwA/tdIwLx1j0UZPpAMQmcDUvJqZh6sE+fv6HN0yMPr+sSYJmriMt8Z6leCEHQXOHVI
+ SI5z5FvV3coMmHYRq6aXpfs/8SLiYgkV3B0HE/E18Y3j1OkeLYoqIH1VfzQZeCSL/S77NYvk60/MV
+ 1HFSyqLdUR3uWZI4uZzoEcMoB0GX33uCTp2Ntc00+wSntwekCUQLCMLUb7dZrbpVuobHoWWtkiD2I
+ uE5kAiaVwwwzM0BUwiM6VzVoKbeECz93rdsNtwoDqM0NtzoISC46H/BKVQ9mRNXDO4ThEBpJ4H2Tn
+ mPNRYYcR0u2mNy1EJII04w==
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -60,52 +97,128 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 02:28:46 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] power: supply: axp20x_battery: redundant get_ccc callback in
-  struct axp_data
---
+On Fri, 2026-12-25 at 01:29 +0800, Chen-Yu Tsai wrote:
+> On Fri, Dec 25, 2026 at 12:34=E2=80=AFAM Enzo Adriano
+> <enzo.adriano.code@gmail.com> wrote:
+> >=20
+> > Hi Chen-Yu,
+> >=20
+> > On Mon, Dec 21, 2026 at 09:13:56PM +0800, Chen-Yu Tsai wrote:
+> > > - Writing 0b10 (0xaaaaaaaa) enables adaptive mode as intended, restor=
+ing
+> > > =C2=A0 1.8 V eMMC at 150 MHz 8-bit HS200 while keeping 3.3 V banks (S=
+D card
+> > > =C2=A0 on PF and RGMII Gigabit Ethernet on PH) working simultaneously=
+.
+> >=20
+> > Could we check PC on the Cubie A7S before changing all the banks on
+> > both PIO controllers? Norman reported that with PC left at 0b10 by
+> > the boot chain, mmc_select_hs400es failed with -110 on his A7S [1].
+> > Both 0b01 and 0b11 worked for him.
+>=20
+> AFAIK, HS400 is not supported in mainline, but HS200 is probably a good
+> enough test case.
+>=20
+> > That's a different failure from the -EILSEQ at 50 MHz on the A7A.
+> > Norman, could you check whether your A7S still reaches HS400ES with
+> > this patch, and whether HS200 works if you limit it to that mode?
+> >=20
+> > > which states that the GPIO groups default to adaptive mode and that
+> > > "In adaptive mode, each bit is set as 10 in GPIO_POW_MOD_SEL."
+> >=20
+> > Which revision are you using? In A733 User Manual V1.00, section
+> > 18.14.4.6 gives 3.3 V as the default and says to use 0b01 for adaptive
+> > mode except on C/E/K, where it says 0b10. Section 18.14.3.6 gives 2
+> > for adaptive mode, but the tables in 18.14.6.1 and 18.14.7.20 list
+> > 0b01 as auto and 0b10 as 3.3 V.
+>=20
+> Mine is v0.92.
+>=20
+> > Could you share GPIO_POW_MOD_SEL (0x02000040) and GPIO_POW_VAL
+> > (0x02000048) on the A7A for the failing and working cases, and check
+>=20
+> On my Radxa Cubie A7A:
+> - VER_REG (0x03000024, read with bit 15 set): 0x19038100 -> bits [2:0] =
+=3D 0
+> =C2=A0 (Rev A)
+> - GPIO_POW_VAL (0x02000048): 0x01045440 (unchanged across all
+> =C2=A0 GPIO_POW_MOD_SEL settings):
+> =C2=A0=C2=A0=C2=A0 PC/PE/PK (1.8 V)=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 =3D 00
+> =C2=A0=C2=A0=C2=A0 PD/PF/PG/PH/PJ/VCCIO (3.3 V) =3D 01
+> - SGPIO_POW_VAL (0x07025348): 0x00000005 (PL/PM 3.3 V =3D 01)
+>=20
+> > whether changing just PC (bits 5:4 of GPIO_POW_MOD_SEL) is enough?
+>=20
+> Testing all four 2-bit values in GPIO_POW_MOD_SEL on both a 1.8 V bank
+> (PC, eMMC 150 MHz HS200) and a 3.3 V bank (PH, RGMII GbE):
+>=20
+> =C2=A0 value | PC (1.8 V eMMC) | PH (3.3 V RGMII) | Rev A meaning
+> =C2=A0 ------+-----------------+------------------+---------------
+> =C2=A0=C2=A0 0b00 | PASS=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0 | FAIL=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 | forced 1.8 V
+> =C2=A0=C2=A0 0b01 | FAIL (-110)=C2=A0=C2=A0=C2=A0=C2=A0 | PASS=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | forced 3.=
+3 V
+> =C2=A0=C2=A0 0b10 | PASS=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0 | PASS=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 | auto (default)
+> =C2=A0=C2=A0 0b11 | FAIL (-110)=C2=A0=C2=A0=C2=A0=C2=A0 | PASS=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | forced 3.=
+3 V
+>=20
+> Meanwhile, Norman's Cubie A7S results (PC failing HS400ES at 0b10 and
+> passing at 0b01/0b11; PF using 0b01=3Dauto, 0b10=3D3.3 V, 0b11=3D1.8 V) m=
+atch
+> the Rev B table in 18.14.6.1 -- including on PC.
+>=20
+> > PF and PH working at 3.3 V would be consistent with either fixed
+> > 3.3 V or auto. One other bank to check is PG on the Cubie A7Z, where
+> > sun60i-a733-cubie-a7z.dts specifies a 1.8 V supply.
+>=20
+> Well that only narrowly covers the current boards. The driver should
+> work regardless of what the board wants. Maybe some board wants 1.8V
+> for other pin groups.
+>=20
+> The crazy part is that it seems there are different revisions for the
+> chip, as seen in the vendor BSP:
+>=20
+> A733 Rev B (SUNXI_SOC_VER_B, VER_REG 0x03000024 bits [2:0] =3D=3D 1) chan=
+ged
+> the withstand-voltage logic compared to Rev A (bits [2:0] =3D=3D 0):
+> - BSP pinctrl-sun60iw2.c switches from SUNXI_PCTL_HW_TYPE_4 (Rev A) to
+> =C2=A0 SUNXI_PCTL_HW_TYPE_10 (Rev B, setting auto_power_detect_mode_rever=
+se).
+> - U-Boot board_sun60iw2.c inverts GPIO_POW_VAL on Rev B for every bank
+> =C2=A0 except C/E/K (0 =3D 3.3 V, 1 =3D 1.8 V), whereas Rev A uses 0 =3D =
+1.8 V,
+> =C2=A0 1 =3D 3.3 V on all banks.
+>=20
+> Norman, Paulo, Enzo, Alastair: could you check VER_REG (0x03000024 with
+> bit 15 set), GPIO_POW_VAL (0x02000048) and SGPIO_POW_VAL (0x07025348) on
+> your A7S / A7A / A7Z / Orange Pi 4 Pro boards? For example:
+>=20
+> =C2=A0 ORIG=3D$(devmem 0x03000024)
+> =C2=A0 devmem 0x03000024 32 $(printf "0x%08x" $((ORIG | 0x8000)))
+> =C2=A0 devmem 0x03000024
+> =C2=A0 devmem 0x03000024 32 $ORIG
+> =C2=A0 devmem 0x02000040
+> =C2=A0 devmem 0x02000048
+> =C2=A0 devmem 0x07025340
+> =C2=A0 devmem 0x07025348
+>=20
 
-commit 2bf6e3dcabf30f6d56ab8b36ca1efc76fcc5ee9b
-Author: Leonard Widler <leow149@lucidmail.xyz>
+On my Xunlong Orange Pi 4 Pro (7.4.0-rc7-next-20261218+):
+- VER_REG (0x03000024, read with bit 15 set): 0x19038101 -> bits [2:0] =3D =
+1 (Rev B)
+- GPIO_POW_MOD_SEL (0x02000040): 0x05555555
+- GPIO_POW_VAL (0x02000048): 0x020FF8C0
+- SGPIO_POW_MOD_SEL (0x07025340): 0x00055555
+- SGPIO_POW_VAL (0x07025348): 0x0000000E
 
-power: supply: axp20x_battery: Read the AXP717 charge current from its own =
-register
-
-This commit adds a per-variant get_ccc callback to struct axp_data and
-uses it in axp20x_power_probe() so AXP717 reads its initial max_ccc from
-AXP717_ICC_CHG_SET instead of AXP20X_CHRG_CTRL1.
-
-> diff --git a/drivers/power/supply/axp20x_battery.c b/drivers/power/supply=
-/axp20x_battery.c
-> index 4af1a209c9cf3..463ad3e23ea39 100644
-> --- a/drivers/power/supply/axp20x_battery.c
-> +++ b/drivers/power/supply/axp20x_battery.c
-> @@ -100,6 +100,7 @@ struct axp_data {
->  	unsigned int	ccc_mask;
->  	bool		has_fg_valid;
->  	const struct	power_supply_desc *bat_ps_desc;
-> +	int	(*get_ccc)(struct axp20x_batt_ps *batt, int *val);
->  	int	(*get_max_voltage)(struct axp20x_batt_ps *batt, int *val);
->  	int	(*set_max_voltage)(struct axp20x_batt_ps *batt, int val);
->  	int	(*cfg_iio_chan)(struct platform_device *pdev,
-
-[Severity: Low]
-Does struct axp_data need a new get_ccc callback?
-
-All four variant tables already populate ccc_reg, ccc_mask, ccc_scale, and
-ccc_offset (0 for axp717_data), and ccc_reg and ccc_mask are unused.  Both
-axp20x_get_constant_charge_current() and axp717_get_constant_charge_current=
-()
-do the same masked read and linear scaling.
-
-Reading axp->data->ccc_reg and masking with axp->data->ccc_mask in
-axp20x_get_constant_charge_current() would fix axp20x_power_probe() for
-all variants without adding a single-caller function pointer, and would
-also allow dropping axp717_get_constant_charge_current().
+Cheers,
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261226021841.4513=
-03-1-leow149@lucidmail.xyz?part=3D1
+Alastair D'Silva
