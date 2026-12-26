@@ -1,71 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.46.175.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798251506;
-	b=Jh8e0cyFWLADMhVwNA+shCsLapdeLt0N76wUF0Fmovk3pNppZvpBYISMQhCHKS0Skvv/
-	 F9GooEl4P2io8QKL7+Ri/y5DiyM9ZKqSWFnqY1fo36T4Yv0v70okqHGSEmH4JYpgp6TJW
-	 /9o/mauk7/XqfbyNZmBr3JQmtrmORgV/mupG3H2C8TVpDY0N60596n4TcbU49Ld6EkLcz
-	 DupBf42IgIBhV3eB0pFTWD38WDNtMJK2vijRe8RItg69A0PhfTRdNmAYJeg87NMBwxjyZ
-	 xnMsdrR+P6PVwtaC/GGV0+GuCDfpwXndKVnKfo4h33XnKxKRv+itWqm/WQUpjDI1u6w==
+	t=1798251529;
+	b=W1jz6LgkOQ3WoqJogDT1U40y/5dMBNAiop+lH9XWNIGfb9+jgjnbeWQ4raugTHGNojQy
+	 Du0gNJj1w4b865vXm53jBaBtsLYcuEzG4Hy70TotwzImrGtRhEeM4LTNHHCaRHQq6XjIA
+	 UAFUucKNhgc2vwhQrIu4TZp87wNillkuJNdCkufxtDehuQuKamVtt7UEx0VzBT1OLJ9tv
+	 pEDVM7n5TEEy+mfqlKra3ugY/HzHj8Bi3xoHtJS1kR9LGV9RxNLlbF5jIUIzRRhFer2rn
+	 ceste0UTeY/FRYbHCV7cv3bj4EUptcA8EAVdV+K/b7QTvBsUBFXj1BjiILzT0W9ig4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798251506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798251529;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=/316ZFHaqCGmezNsbXCZrt1zC3ALaSfe4W86lHnvCKg=;
-	b=B0LqRT510OotnAAdFulSRdjPBgRXe8e/20EEGTmhvIsTuYUs/0lih5aE83MHLC+rn0w0
-	 iY9CmhcLX1ICv+zEkA5t1ARvhqiJJCXy7CLrECO5ktrk2mXsG0ck3GdYA201nNALcmFqI
-	 enaNV9317bG/9to9gKKPzz7NFOACadri3TNiNI0SsNkLSCI7rBuQwW5RrfMs5EVXCW42K
-	 1PZEFYOPSUzDILV7ZqJdbCCV41ZDrnBSN4BtZt95Y7ZlVnFNOzWEffveO3mrWIf+LiQZw
-	 xdPqlX9ij1L7yEpd9+YEXL2XknIE/82XmcBIlFeYD1kQwHaicCLNJ8mwsqJtLKNkFCA==
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=KTkPrGL8mStzGFZ4PWNKajnTX5Dl0xLVzxYXBT6khSk=;
+	b=pIDNjf1ikrhVSDg4flz4V44YVkRt4v5gUHM6QZAOwKS0j41ydp17+2iJDRZCogbu7ZNc
+	 Lr3e95YEGjib/thOYGewXiC+/DnQ1nRX7PyNsmhlYPN5z0RZKTp9i8NF+NvzHSZfhwTD1
+	 UvpHEK0ewxgKmV//dhWdA6ThFQdcytNsUY592JR2tGgfTqVYvUG6CDnHMrMvvkpNByhXk
+	 RxGEiORVu6ToQuuTZQz5arMr7aJjNLja72uoGRNbbUplWjXXWU0MjMmjknGop4z9cqylM
+	 wVVqrDCR3UwfjN29pyCB7CzSXl4RBca8kc0LlpHSGUx3zU5rRMImX2Wl79YFDPliWMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=lucidmail.xyz;
 	spf=pass smtp.mailfrom=lucidmail.xyz;
-	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=AajPhV8q;
+	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=YVEhEmKP;
 	arc=none smtp.remote-ip=78.46.175.68
 Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E66606A31A
-	for <linux-sunxi@lists.linux.dev>; Sat, 26 Dec 2026 02:18:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9E66606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D091606A31F
+	for <linux-sunxi@lists.linux.dev>; Sat, 26 Dec 2026 02:18:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D091606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lucidmail.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucidmail.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=AajPhV8q
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 443BE17803E;
-	Sat, 26 Dec 2026 03:18:20 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=YVEhEmKP
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DDFDB17803E;
+	Sat, 26 Dec 2026 03:18:45 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
-	s=dkim; t=1798251502; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=/316ZFHaqCGmezNsbXCZrt1zC3ALaSfe4W86lHnvCKg=;
-	b=AajPhV8qGyvFtxrd2OumPT4WWAqtoePJ/aHLexMeSL+IahaMHZ1beOPnDA714ea/rPvnVV
-	BEduVCDyoqcBUZMcsLRRyL2XAbj2DpU/ldGy72EWs36ne9wULJj5xJcVWN6Jxg/lusQku0
-	E/lslWEkU9Nsvl4J82UR80T6dLtIvy5+Wgr5kUu1UM5lu+9s63LDZ24Nu/beY2Zj7S3m2O
-	5Or/Pvhq3R/2qDJ0p+TlwEFqJmURyn+Khgg4CHPa79quk0nJFUwhs0gbX0LjtMhm2A0kn7
-	1SXT9g8fgtf6oZZSSZ2EOkt3ze0L/jK4S7ZG+eUdxq7UEaAVQWXI7uhIdO7mOg==
+	s=dkim; t=1798251526; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=KTkPrGL8mStzGFZ4PWNKajnTX5Dl0xLVzxYXBT6khSk=;
+	b=YVEhEmKPnB8TPcyxHw2ClotwqMUd3w7iHvahroFGuJO8mviytWMkgZ2B1YjbGCFj9qRMGJ
+	zJTNQ8X5bP7MlfLBh/Ng8+ctff/wIDe3xEou8pg/TNnllE88cZkxMF2lnV52GtT8eHwTB+
+	KDZI8ypm7CSuGpZ2kVpY6HioRFOtIFPUXKblmq4MenwjHihS95bvDY/LbV1LUJoW1tiQK4
+	5fVk1qtYXDn54K27AGx25uaznk+THSe14sQqUbEBZA/U02B98O2UpOi3VHZAcTAdug86IQ
+	pwyLydPo6nCUjyV4yq6LWg9kA4XQbMYohUrYRJBnXv2XJmvboPcdRtogMgkGRQ==
 From: Leonard Widler <leow149@lucidmail.xyz>
-To: Rajan Yadav <rajanyadav0307@gmail.com>
-Cc: Andre Przywara <andre.przywara@arm.com>,
-	Alexander Sverdlin <alex@sverdlin.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Yangtao Li <tiny.windzz@gmail.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Cody Eksal <masterr3c0rd@epochal.quest>,
-	Paul Kocialkowski <paulk@sys-base.io>,
+To: Sebastian Reichel <sre@kernel.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	Chris Morgan <macromorgan@hotmail.com>,
 	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/6] sunxi: A133: Add CPU speed grade detection and OPP table
-Date: Sat, 26 Dec 2026 03:18:15 +0100
-Message-ID: <20261226021815.451136-1-leow149@lucidmail.xyz>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] power: supply: axp20x_battery: Read the AXP717 charge current from its own register
+Date: Sat, 26 Dec 2026 03:18:41 +0100
+Message-ID: <20261226021841.451303-1-leow149@lucidmail.xyz>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261118-a133-series-v2-0-8bcec9c9aadf@gmail.com>
-References: <20261118-a133-series-v2-0-8bcec9c9aadf@gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -78,50 +67,87 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Rajan,
+At the end of probe, max_ccc is refreshed from the hardware with
+axp20x_get_constant_charge_current(), which reads AXP20X_CHRG_CTRL1
+(0x33) for every variant. On the AXP717 the charge current lives in
+ICC_CHG_SET (0x62) and 0x33 reads 0, so max_ccc ends up 0.
 
-> - A133P: the TrimUI Smart Pro (an "A133 Plus") stock kernel selects a
->   grade named "c0", which neither vendor table I have contains. I found
->   no published table or selection rule for it, so the A133P is not
->   covered; it can be added when such data appears.
+From then on, constant_charge_current_max accepts only 0 and rejects every
+other value with -EINVAL. Writing 0 to pause charging therefore leaves the
+battery unable to charge until the driver probes again.
 
-I have a TrimUI Smart Pro and can provide both.
+Add a per-variant get_ccc callback and use it in probe.
 
-Selection rule, from disassembling the stock kernel: if the marking ID
-(low 16 bits of the SID word at 0x00) is 0x8000, it uses c0, regardless of
-the bin. My device reads 0x8000, with die revision 6, and the stock kernel
-logs "using table: c0". If I read patch 3 right, it would treat this chip
-as a normal part and use one of a3-a6.
+Tested on the TrimUI Smart Pro (DT limit 1 A, register 960 mA): 0,
+960000 and 512000 are accepted and land in 0x62 (0x00/0x0f/0x08),
+1024000 is rejected as above the limit, and an inline USB meter shows the
+input current go from ~60 mA back to ~1.1 A when charging is resumed.
 
-The c0 voltages, from the device tree of the running stock kernel
-(target, min, max in uV where it lists three values):
+The code and this description were written with Claude Opus 5.5, an AI
+coding assistant.
 
-   408 MHz   900000
-   600 MHz   900000
-   816 MHz   900000
-  1008 MHz   900000
-  1200 MHz   937500  937500  940000
-  1416 MHz  1020000 1020000 1025000
-  1608 MHz  1100000
-  1800 MHz  1180000 1180000 1187500
-  2000 MHz  1250000 1250000 1257500
+Fixes: 6625767049c2 ("power: supply: axp20x_battery: add support for AXP717")
+Cc: stable@vger.kernel.org
+Signed-off-by: Leonard Widler <leow149@lucidmail.xyz>
+---
+ drivers/power/supply/axp20x_battery.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-There is no 1320, 1464 or 1512 MHz in c0.
+diff --git a/drivers/power/supply/axp20x_battery.c b/drivers/power/supply/axp20x_battery.c
+index 4af1a209c..463ad3e23 100644
+--- a/drivers/power/supply/axp20x_battery.c
++++ b/drivers/power/supply/axp20x_battery.c
+@@ -100,6 +100,7 @@ struct axp_data {
+ 	unsigned int	ccc_mask;
+ 	bool		has_fg_valid;
+ 	const struct	power_supply_desc *bat_ps_desc;
++	int	(*get_ccc)(struct axp20x_batt_ps *batt, int *val);
+ 	int	(*get_max_voltage)(struct axp20x_batt_ps *batt, int *val);
+ 	int	(*set_max_voltage)(struct axp20x_batt_ps *batt, int val);
+ 	int	(*cfg_iio_chan)(struct platform_device *pdev,
+@@ -1032,6 +1033,7 @@ static const struct axp_data axp209_data = {
+ 	.set_max_voltage = axp20x_battery_set_max_voltage,
+ 	.cfg_iio_chan = axp209_bat_cfg_iio_channels,
+ 	.set_bat_info = axp209_set_battery_info,
++	.get_ccc = axp20x_get_constant_charge_current,
+ };
+ 
+ static const struct axp_data axp221_data = {
+@@ -1045,6 +1047,7 @@ static const struct axp_data axp221_data = {
+ 	.set_max_voltage = axp22x_battery_set_max_voltage,
+ 	.cfg_iio_chan = axp209_bat_cfg_iio_channels,
+ 	.set_bat_info = axp209_set_battery_info,
++	.get_ccc = axp20x_get_constant_charge_current,
+ };
+ 
+ static const struct axp_data axp717_data = {
+@@ -1057,6 +1060,7 @@ static const struct axp_data axp717_data = {
+ 	.set_max_voltage = axp717_battery_set_max_voltage,
+ 	.cfg_iio_chan = axp717_bat_cfg_iio_channels,
+ 	.set_bat_info = axp717_set_battery_info,
++	.get_ccc = axp717_get_constant_charge_current,
+ };
+ 
+ static const struct axp_data axp813_data = {
+@@ -1070,6 +1074,7 @@ static const struct axp_data axp813_data = {
+ 	.set_max_voltage = axp20x_battery_set_max_voltage,
+ 	.cfg_iio_chan = axp209_bat_cfg_iio_channels,
+ 	.set_bat_info = axp209_set_battery_info,
++	.get_ccc = axp20x_get_constant_charge_current,
+ };
+ 
+ static const struct of_device_id axp20x_battery_ps_id[] = {
+@@ -1133,7 +1138,7 @@ static int axp20x_power_probe(struct platform_device *pdev)
+ 	 * Update max CCC to a valid value if battery info is present or set it
+ 	 * to current register value by default.
+ 	 */
+-	axp20x_get_constant_charge_current(axp20x_batt, &axp20x_batt->max_ccc);
++	axp20x_batt->data->get_ccc(axp20x_batt, &axp20x_batt->max_ccc);
+ 
+ 	return 0;
+ }
 
-I use this table up to 1800 MHz on my device, with a 7.4 based kernel. It
-passed short load tests with checked results, but no long-term tests. I
-left out 2000 MHz, because 1.25 V is above the 1.2 V recommended maximum
-for VDD_CPU in the A133 datasheet. I haven't found a datasheet for the
-A133P.
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.98.0
 
-The CPU supply on this device is a TCS4838, not the PMIC. It has 12.5 mV
-steps, so I had to allow 1025000 as the target for 1416 MHz.
-
-Would you like to add this to your series? Otherwise I can send a patch on
-top of it. I'm happy to test either on my device.
-
-I used an AI assistant (Claude Code) to analyze the stock firmware and to
-draft this mail.
-
-Thanks,
-Leonard
