@@ -1,57 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798299066;
-	b=ReX/zQDKO1thpx0IRD7DlYgmKvecb85Xzc2DhauXmlgotVP079pMmec5gImBPDt3rAVG
-	 LEsHEJciYTbly7XVgPonZcMmSZZTE+q++Qo/PW7LeJ3BG+avhXqOonbKw0ulcQ83Yf2tc
-	 GI1hMA8YLbwu2Ha0UotPY0AcC/eI9uAHb4OLyoOAIH/t06i/50Jz/+d38o5+xy/0oTwxQ
-	 C1xwfFYx6OU8sKN6m79AISvUaBjvPoelV9gyQJRRqy4v9YtOKSdqWf0icM9J/VdLphVqs
-	 NBZYskHaN3+W+Ylt6amW775wEkBFP2tSydwiHMh+FEhZv1/tt5l7xflAUnWpPgbeDnA==
+	t=1798303018;
+	b=zu/5/WG0J1PCqWd1H+/+G0mTMOwnFWDXEDaUZuWksG8e22SZftK09HCiLyFNSUiyJ03Y
+	 YrSxJm2YGRYK4DV3TSlIV7hZdEYXRcLTdq90dPzNkIjiEXM/5unK3cgI3y4OvwXmUBHSv
+	 iaFa6zfawCP7e5P+wzHQczTOcldzYeXlOvk89tFqIFtrWKWsoFxlELj2ZGw9NuZIzINyo
+	 mk++JLVbLTpKWpBJ1MCGoSIZ/yFUCAOKq/rdOoA8bLZkRTiVOVrhtuHW/i1Kp7+bD2WMe
+	 8faXWZzjroRE9+zH8isnBx7rd1CBMQXMEm5O09MGquFCssApgAyfTiHx0kTt17kUYpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798299066;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XdLniKmkF7onX9lpgOWxx91L+Geowumz/JH4o9CzAJc=;
-	b=i0W+lc9fcp02XX8o8sWrYtQ7yZeZVaxgz68mPvmskP7+zNxcGd5I7bx3/05jTq8xP6qS
-	 NJlSl3pZFD1hapNbyUSm64W6XAHTmXLmyZAw5pWTdOkWUptQU8Vj00Ktt2iGsG77nb9kW
-	 1/JXHXHN5qI9rLaN2ADNk8wI/Vtq0eeneL8Wy1nMU/pA3jZS3xnUR4ha4MT9d8aYspyEW
-	 wFEHPQ/XCQWyLOKgolzBCF4IAQkhz8rZlobUOLHYM8Me9xxGPEG2yqN3/gczfQUfdJlWo
-	 m3miOIqeO4CYj5Oq96xPYSnt/KshpApAEbeNEdO+734nMtLlbVUsCuq8o4e30wLvE0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798303018;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:From:To:Cc:Subject:Date:
+	 X-OQ-MSGID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=aYQO7yKyIfc7j9bs8qtqz25Iz40YBo8GYKvE5r3zccM=;
+	b=nXS4I9PjpVzF6B/crj459mRtKOJ6zpkQG/dUiKg2gs0XBbPPH8zF1/Djw3F4wJZNLHVw
+	 P1PvAsj1hOXsGcVeF832UDjC5xx15UnRNtJNh1BQz+pe14d5uq+HsZuQEtt7U+KoqJMDU
+	 /2f1wo8DO5fwe6GHR5gzKys9GBbHUK03wbRnwO7J21zYPVZ7LKRcyccd1TxXcXb9FCV+j
+	 5XLU0io7j/XYqCAGkcF39nPFvkRviqdZ8q2j4xr8UE93oPFvDkbuojiUBS3Dwq1+LDwit
+	 A0hWxaAAIj6sNrJjmX1yA/xHbZ73M2CsTHizsC+Srdj7SN5Wave8+UdPFBqyML9QvrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtlMJVmr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VCPrPOyS;
+	arc=none smtp.remote-ip=162.62.58.69
+Received: from out162-62-58-69.mail.qq.com (out162-62-58-69.mail.qq.com [162.62.58.69])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BFBC606A31A
-	for <linux-sunxi@lists.linux.dev>; Sat, 26 Dec 2026 15:31:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77C3D606A31A
+	for <linux-sunxi@lists.linux.dev>; Sat, 26 Dec 2026 16:36:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77C3D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtlMJVmr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A7D01F000D9;
-	Sat, 26 Dec 2026 15:31:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798299065;
-	bh=XdLniKmkF7onX9lpgOWxx91L+Geowumz/JH4o9CzAJc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=ZtlMJVmrvhRgAOdPeBUFh6led4jTlRurkvkFgIlNZNkuCqeI0HF6NS1i9bIrYUrYC
-	 6pw24xK7rz1Sw2hmWa2Va1MYwvzwshADAbtUsxhuB85qd4DX0oWPREcklvlI0uXvGP
-	 h+tPqvVBGW4nVw3uAtO34Osnxv0i7VJqu4RYAN//2bfxNCsE6/YUDOkBhAK/pYXP5z
-	 Ug1raJJeha7H+yEFwVC7Hj2xNIt0KEW5ongpP92Qhy9+p7hLik1QblieaoFqjm1AZ1
-	 NFlSBxPyEgsRubgpx1zVIKfR2qnABspprg/7LfDhTwjHZwOz5y5B4B4RBZOKoSJfiq
-	 /+jkRiMYDeQoA==
-Message-ID: <sashiko-outbox-289064@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] mtd: rawnand: micron: Enable scrambling for
- MT29F64G08CBABA
-Reply-To: sashiko-reviews@lists.linux.dev
-To: conleylee@foxmail.com, linux-mtd@lists.infradead.org, miquel.raynal@bootlin.com, vigneshr@ti.com
-Cc: richard@nod.at, linux-sunxi@lists.linux.dev
-In-Reply-To: <tencent_8C44BE37164C95F26EA935E915E0B1217A0A@qq.com>
-References: <20261226144549.74490-1-conleylee@foxmail.com>
- <tencent_8C44BE37164C95F26EA935E915E0B1217A0A@qq.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=VCPrPOyS
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1798303011;
+	bh=aYQO7yKyIfc7j9bs8qtqz25Iz40YBo8GYKvE5r3zccM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=VCPrPOyS8r4ZGm3qzKTZ09bdQxF/g+VbW0Fc0BCDGyVmzxLFaGOHZkl7luA1zZztU
+	 d2hDdotVrp9cPMUz/yPSU9TAQD33oXH3kC19lU3+xrMixZsCnHl8j5Bk55uzPquw5L
+	 vIY3xlXPPPUmHzIeiQt4eiXUHucHctGsL0GSzk1Q=
+Received: from BROOKSLI-MC5.tencent.com ([2409:8a55:4e3a:fa20:b1d7:5f93:3cf3:418c])
+	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
+	id 8E406E3B; Sun, 27 Dec 2026 00:35:36 +0800
+X-QQ-mid: xmsmtpt1798302936tcodsrz97
+Message-ID: <tencent_5D0314F494C66D99360D1554B1F97AC4BE0A@qq.com>
+X-QQ-XMAILINFO: MhK4DKsBP06iMZnzDHcTuFrc8WeVo6Q8ZhF3wWspbJgG10/gnd7Ca8X0R44pdZ
+	 RnB1C41WwazrvpxRAUcI0pUXyrlgnlD+ClYhfluNLDCpHCMt2i79fDwx1AI3epzdEtMo5Gy7Hv0g
+	 epfTWqP0r+2F5PZi7iw8P8oPjXe/oeH0dVX7ABx0+1QnQQrlYXVGUyevqrRkfGxvw+s/gxAIssxj
+	 Gu2Y/6a1VdI0SMrvQvcZf4qGBLZSorfTjvYQu9lD5Jo8A8mx70Z4kHaXRMqVdSIO3U/yjhkLLT8b
+	 EzOksRU0L7EsPPnvs55jhH80VN1r8DkuiYOikODF3d7S89W4LmeRFbwpDzG8dljvFDnTevaEESSc
+	 FO9hRuA8/FmsU6eplUuVM8XRtuVLe259VJCqvVWDUmibBT/ueiliQ60/fKgFFO1fqoxr3jNYKPvG
+	 hCehmrFahclIF7EE2+WV0/vcMNf1svHmFzXa7ptLiZTG7w6B/FtHedmqKnONuH7TEm7gwRFMMOMi
+	 8yfI0NftIzwXsyJ1VMIfzMRD4zBO+2AkDLzVjU1UBr58oqdaMsjgxAWNqL+IieHXDJJVCm3CwrTu
+	 Bm7h8JGQDffDCc7MNGvehvnAk7NNPpl2zBC6zb0I4OrpKO2CGzBvhRW/J7CDuygzBoctQbfxktd7
+	 CV9HsGVdWWBes+5M6WbfW/1r6UPNQYnXSgNKT4f39U7yiDKtIh3zZynez0qy0Ry0kQiGPYdhWjBz
+	 bSavw0eoo298DKVRJRvNrwHwRAN0KsGqmpEByciKYanTvDeAX1Mf08rEWqCPtBKJuh9xvgoCTmq2
+	 mnHSa1qcTieLNN6xkPUJqr9h8gMzSL2l4weV/ml6t1ofDMM3f994duX325bk3SGDjgix1oZZDndV
+	 bArocM1aRyLLHW4a0idQ+kyh8pF5kGQTjY0skPiP5kV58UOzZj6e4Hl66Ljw9Tm+JMAHCq5triMU
+	 n8rWJn/uxqU3u+TdTCzg2QJEmzFRs9VZjbMa8bUImEkya4k9V1r6qu9Y8Jz0bvcezVUQQsRyH6My
+	 zEJEj30ZGUZq2eoD6U+5XQB0uu5iTW52Jz40co+9dFueTaVwwUxDaqiFh8OVw6R4OKQTRoslLhKo
+	 tA8exhklVXhwZXntRbksmNAJvW5w==
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+X-QQ-USESPAMBG: true
+From: conleylee@foxmail.com
+To: linux-mtd@lists.infradead.org,
+	miquel.raynal@bootlin.com,
+	vigneshr@ti.com
+Cc: richard@nod.at,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Conley Lee <conleylee@foxmail.com>
+Subject: Re: [PATCH v2] mtd: rawnand: micron: Enable scrambling for MT29F64G08CBABA
+Date: Sun, 27 Dec 2026 00:35:35 +0800
+X-OQ-MSGID: <20261226163535.17289-1-conleylee@foxmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261226152142.90562-1-conleylee@foxmail.com>
+References: <20261226152142.90562-1-conleylee@foxmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -61,63 +86,37 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 26 Dec 2026 15:31:05 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] mtd: rawnand: unconditional scrambling in micron_nand_init()
-  breaks flash ABI
---
+From: Conley Lee <conleylee@foxmail.com>
 
-commit 4fb8af73fa946865b0bcf71c69ae90673b1c03fa
-Author: Conley Lee <conleylee@foxmail.com>
+Please ignore v1 and v2 of this patch. The test results reported there were
+misleading: the "0xFF programming fails without scrambling" observation came
+from a contaminated NAND state (residual scrambling/LFSR data and an
+incomplete erase), not from a genuine program-disturb failure.
 
-mtd: rawnand: micron: Enable scrambling for MT29F64G08CBABA
+I re-ran the experiments on a clean, freshly erased NAND region
+(0xC0000000..0xC1000000, 16MiB, 8 eraseblocks) using mtd_debug write/read
+(which does not skip all-0xFF pages), comparing scrambling disabled vs enabled
+with identical kernels except the NAND_NEED_SCRAMBLING flag:
 
-This commit sets NAND_NEED_SCRAMBLING in micron_nand_init() when the ONFI
-model string matches "MT29F64G08CBABA".
+  Pattern / test                   scrambling OFF        scrambling ON
+  ---------------------------------------------------------------------
+  alternating 0x00/0xFF pages,     MATCH, ~4000 bit      MATCH, ~4000 bit
+  read x3 (per 8KB page)           corrected per read    corrected per read
+                                   0 ECC failures        0 ECC failures
+  all-0xFF pages, read x3          MATCH, ~658 bit       MATCH, ~3900 bit
+                                   corrected per block   corrected per read
+                                   0 ECC failures        0 ECC failures
 
-> diff --git a/drivers/mtd/nand/raw/nand_micron.c b/drivers/mtd/nand/raw/na=
-nd_micron.c
-> index 8807b8aade41c..476fcc0a5c6a5 100644
-> --- a/drivers/mtd/nand/raw/nand_micron.c
-> +++ b/drivers/mtd/nand/raw/nand_micron.c
-> @@ -499,6 +499,11 @@ static int micron_nand_init(struct nand_chip *chip)
->  	if (mtd->writesize =3D=3D 2048)
->  		chip->options |=3D NAND_BBM_SECONDPAGE;
-> =20
-> +	if (chip->parameters.model &&
-> +	    !strncmp(chip->parameters.model, "MT29F64G08CBABA",
-> +		     sizeof("MT29F64G08CBABA") - 1))
-> +		chip->options |=3D NAND_NEED_SCRAMBLING;
-> +
->  	ondie =3D micron_supports_on_die_ecc(chip);
-> =20
->  	if (ondie =3D=3D MICRON_ON_DIE_MANDATORY &&
+With controlled conditions, scrambling OFF does not cause uncorrectable ECC
+failures on uniform 0xFF or alternating 0x00/0xFF pages. The Micron datasheet
+does not specify a scrambling requirement, and ONFI does not advertise one.
 
-[Severity: High]
-Can unconditionally setting NAND_NEED_SCRAMBLING in micron_nand_init()
-break on-flash backwards compatibility for existing boards using
-MT29F64G08CBABA?
+Therefore there is currently no evidence that MT29F64G08CBABA needs
+NAND_NEED_SCRAMBLING on the Allwinner sunxi NFC, and this patch should not be
+applied. I am re-evaluating whether any scrambling-related quirk is needed at
+all.
 
-MT29F64G08CBABA is already probed via ONFI without scrambling.  Enabling
-NAND_NEED_SCRAMBLING in sunxi_nand turns on hardware LFSR scrambling in
-sunxi_nfc_randomizer_enable() and bad-block marker de-scrambling in
-sunxi_nfc_hw_ecc_get_prot_oob_bytes().
+Sorry for the noise.
 
-Any existing board with unscrambled flash contents, an on-flash BBT, or a
-bootloader-shared partition will then hit uncorrectable ECC errors and
-corrupted bad-block marker reads.
-
-Because micron_nand_init() is controller-agnostic, this also affects
-non-sunxi drivers that honor NAND_NEED_SCRAMBLING, such as meson_nand in
-meson_nfc_cmd_access() and meson_nfc_read_page_hwecc().
-
-Since scrambling is not required by the Micron datasheet or ONFI
-parameter page, should this be enabled per board via the nand-randomizer
-devicetree property in Documentation/devicetree/bindings/mtd/nand-chip.yaml
-instead?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/tencent_8C44BE37164=
-C95F26EA935E915E0B1217A0A@qq.com?part=3D1
