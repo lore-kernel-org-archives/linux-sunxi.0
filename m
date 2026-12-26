@@ -1,61 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.46.175.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798237565;
-	b=V/giv6iwCyELWt+uEoj95zHJU/UL2mGWHoq8Dfy4/Jcc6A4zPAwzlBEFOtk3ooT+BiWs
-	 B4aLmvjyCiWNB5OnkO8l55Vz/vp0AErEJm9sQ35N/sbBEVkNCeXLFOZkh6VJGr5+Ao5qm
-	 IT177NsIkITy6ghKcrVQLUTdGktGPlRVEhxGgAvRrlznqVMlrJ119ratA26LSMbgIuSpd
-	 TcKW8PkfRENMuqN4ZygBxw/pCZsa8P89sZJP+UMeyi+MFNja2hHn4ur5XNKhNKWBjTe78
-	 jZQkBOUl+wh4l8nLEyihCEFbJs1JNU/DYY8jX+AyLr/EcrqgMZ6bnlYvZKKaZD/ZgBQ==
+	t=1798249601;
+	b=qDp0tSU3GorV/FlzAjxpo/fqdUuozwpVsev8MDiKPLlR4G2wG4F68QVdX6dKkbz3SGzc
+	 HgSi7yexm71+ERsfbhxz4KR0FZAZGDNH+05GQMfntDnmss3F1u7EJ8z+q6m4Ntl+h0rTA
+	 ce3ThIZF0Dy0KDAk0EFH7WwJaRITpZKnA21oaBRmVIMAHgi2PEtJmpv1oYUYwjlpgvKPI
+	 rHku7go5UGHG0U+3I8VYFuAmKm5VgdS9NidqzPBr6QVxIrZIieK+fJnKC5fKG+TBvznm2
+	 ah8ZZkC2gIJAvOGjPipXb8OAcT62k5eoCyIbyNO26OimzJZPwAWcQle23oQdGG357hA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798237565;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6iX7ecfgc4Y3bhSokOcQMCiPoNb2CnPLws0ZGqkR67s=;
-	b=BsXCTMlgUU0VK19dViVKHo3EZx49bLk7YtOIJ4/utzh+ZC+UkD57NaZRsmw2KNXP5c0x
-	 /CFe0RcgZjcbdW7CcQU/iodHN7/Kuwo8leXYM5p4lpZNoHPD7dliVMgoAsWeiC5yJzWs8
-	 IwU6phYvlQuW2yEndkUJ0qj+brIfFLVtMDbVojewW56rrWm/AoJzmdg+z6/NfGl4X36lz
-	 ONKCbz0tSh6hChicmY3CAxIjXD6iIpGGFhN1vANASOT8nAaQXMX8I0gpcKmt6lfuUqFwY
-	 O53r7xGlAq1p/oKfhMIPoRLleB3CCWiFza13l1nHutZzGP/S1M04WcqHX5LDlRZcLWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798249601;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=g8BPfkUiIeH+jmvlf0hidpTEBqZymXC9mN4es0hNMgQ=;
+	b=3KLvMMR9O/d/MKt1W2eMrXPpmlZdt98Ix7b0uYwr580W45V15WGjMHwr6Ak/4nfWtSqg
+	 Ps3T9nJYdfe9ziMn6GERsE7cq1nsm0EpZLYEIP+NkQgIpZNodBiqKQsM/KUuY9BVoYADp
+	 d9PlWLfZCojaVHpqZXFNkBIKDtyVsP38MAk/GUZaOmDsYNIJyqlcvwCrgL2af0ScRrkUc
+	 e5dP+TrVJ4sBLWlxpF62TSuxA7Hf41hFa707/s4aqNqx1JX3t+NnPLrZ7e4tjsc5dWUtT
+	 ZTVb7AXl91N131JnBFsZzGuoK1jghnamOwDy2Ghsi8VTtuSK18x8XKE6ubyFc15c1zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hc3/zju0";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lucidmail.xyz;
+	spf=pass smtp.mailfrom=lucidmail.xyz;
+	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=bcpwO6Yh;
+	arc=none smtp.remote-ip=78.46.175.68
+Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A0B0606A31A;
-	Fri, 25 Dec 2026 22:26:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D6E606A31F
+	for <linux-sunxi@lists.linux.dev>; Sat, 26 Dec 2026 01:46:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2D6E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lucidmail.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucidmail.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hc3/zju0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5AA51F000D9;
-	Fri, 25 Dec 2026 22:26:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798237564;
-	bh=6iX7ecfgc4Y3bhSokOcQMCiPoNb2CnPLws0ZGqkR67s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=hc3/zju0CVf17G5Nt2Ps+Kw2RI502Hh2jCfZWFsi6RjZLY6GN3sSmXHEds9ht6moI
-	 ySPlaBcTdNUw2op5a5vwq6X9NijfMZTHVf8jjjSXD6mCRMPa+jzDk7LtEMWml2YLni
-	 QoH41tf5psHTQTC3lUY1Mo1lvaRdHTQZSQ9yHvSYUxTq3aiAVTaXKFQonK87PJocuS
-	 u0FfSVINDr2iv8TCJW9JP239GmgnhraJ7fZfpOGXXVx0icL/ZyD0oLgoR5T5lSPHAu
-	 Iw34ZTcMTYjv7p13Zxi9jb+Yg/Bkim2uS4WrGZkGQGlwG3CZQkmwdXc82jzVmAuDMy
-	 KCxfeEfV3YiZQ==
-From: Sasha Levin <sashal@kernel.org>
-To: =?UTF-8?q?=E4=BB=8A=E4=BA=95=E5=AF=9B=E5=A4=A7?= <kimai@floating-gate.com>,
-	stable@vger.kernel.org
-Cc: Sasha Levin <sashal@kernel.org>,
-	gregkh@linuxfoundation.org,
-	regressions@lists.linux.dev,
+	dkim=pass (2048-bit key, unprotected) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=bcpwO6Yh
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2489317806D;
+	Sat, 26 Dec 2026 02:46:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
+	s=dkim; t=1798249592; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=g8BPfkUiIeH+jmvlf0hidpTEBqZymXC9mN4es0hNMgQ=;
+	b=bcpwO6Yh0SoLvxJ296cQ/0LzwYi8Vq+3knOiCw49At5i8jBc7yA2tf4Vq+XAyda+JyGrLT
+	F2lYhXfD+brE+Hr4HP0W4mSPs5QDyKn6v2drGp1d9OFFmpJIvVVkXR93SZS+E/xxM2WrV7
+	fPo/gkAy2wbNLGIFO+Udg1KEkax8UDl4uzoESVXYTejdrZIvulfSXmLlRcYAGr7k9QY9ES
+	uhSALlRn3MO5Fu2ecukBuv79eoDzXk+0AabzWmLM9Emct2hWHJrAgQlEVhM+oGcXgYMxqU
+	mLnFM5YxU8/ipfKmLnOJEed1/YEmm/k+a4qij9mpu0haPWdh4EWVK0XS9CH92A==
+From: Leonard Widler <leow149@lucidmail.xyz>
+To: Ulf Hansson <ulfh@kernel.org>
+Cc: linux-mmc@vger.kernel.org,
 	linux-sunxi@lists.linux.dev,
-	linux-gpio@vger.kernel.org,
-	pmazzini@gmail.com,
-	linusw@kernel.org
-Subject: Re: [REGRESSION] Linux 7.3.11 boot failure on Radxa Cubie A5E due to missing pinctrl fix
-Date: Fri, 25 Dec 2026 17:25:52 -0500
-Message-ID: <2026-12-25-1-daily-reply-r2-0005@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <CAANDXbVamja++QricUuL7fNHOD-D94rSNts_WhssHwABtrNMow@mail.gmail.com>
-References: <CAANDXbVamja++QricUuL7fNHOD-D94rSNts_WhssHwABtrNMow@mail.gmail.com>
+	linux-kernel@vger.kernel.org,
+	Marc Taylor <marctaylor700@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] mmc: pwrseq_simple: Fall back to GPIOs when no reset controller can be made
+Date: Sat, 26 Dec 2026 02:46:29 +0100
+Message-ID: <20261226014629.440806-1-leow149@lucidmail.xyz>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -65,16 +63,61 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Fri, Dec 25, 2026 at 02:56:53PM +0900, 今井寛大 wrote:
-> Could e7876aaca263 be reverted in 7.3.y until the corresponding
-> pinctrl fix can be backported?
+Since pwrseq_simple asks the reset core for a reset control when there is
+a single reset GPIO, the probe fails on boards whose GPIO controller does
+not use two-cell specifiers: the reset-gpio helper only handles
+two-cell GPIO specifiers and returns -ENOENT for anything else. All
+Allwinner pin controllers use three cells, and arm64 defconfig has
+CONFIG_RESET_GPIO=m, so an mmc-pwrseq-simple with one reset GPIO, the
+usual SDIO Wi-Fi setup, no longer probes on them.
 
-Queued the revert for 7.3 and 6.18, thanks. 6.18.y has the same commit,
-as Pablo pointed out.
+Treat -ENOENT as "no reset controller" and drive the GPIO directly, as the
+driver does without CONFIG_RESET_GPIO. With a single reset GPIO and
+CONFIG_RESET_GPIO enabled, -ENOENT only comes from
+__reset_add_reset_gpio_device() refusing a specifier that is not two
+cells; a missing property or CONFIG_RESET_GPIO=n already give NULL.
 
+The same failure was reported on the Anbernic RG35XX Plus (H700) [1], in a
+thread about teaching the reset core three-cell specifiers. That is the
+larger change; this one restores the previous behaviour and is small enough
+for the stable kernels.
+
+[1] https://lore.kernel.org/r/CAKNLDZPXzah6h_rj3YmZtf+WvAbFRNVxr2XGnRnuUpfMH-PB0A@mail.gmail.com
+
+The code and this description were written with Claude Opus 5.5, an AI
+coding assistant.
+
+Fixes: 73bf4b7381f7 ("mmc: pwrseq_simple: add support for one reset control")
+Cc: stable@vger.kernel.org
+Signed-off-by: Leonard Widler <leow149@lucidmail.xyz>
+---
+ drivers/mmc/core/pwrseq_simple.c | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/mmc/core/pwrseq_simple.c b/drivers/mmc/core/pwrseq_simple.c
+index c95cf1662..acc49906c 100644
+--- a/drivers/mmc/core/pwrseq_simple.c
++++ b/drivers/mmc/core/pwrseq_simple.c
+@@ -137,7 +137,13 @@ static int mmc_pwrseq_simple_probe(struct platform_device *pdev)
+ 	ngpio = of_count_phandle_with_args(dev->of_node, "reset-gpios", "#gpio-cells");
+ 	if (ngpio == 1) {
+ 		pwrseq->reset_ctrl = devm_reset_control_get_optional_shared(dev, NULL);
+-		if (IS_ERR(pwrseq->reset_ctrl))
++		/*
++		 * -ENOENT: the GPIO cannot be wrapped as a reset controller
++		 * (e.g. #gpio-cells = <3>), drive it directly below.
++		 */
++		if (PTR_ERR(pwrseq->reset_ctrl) == -ENOENT)
++			pwrseq->reset_ctrl = NULL;
++		else if (IS_ERR(pwrseq->reset_ctrl))
+ 			return dev_err_probe(dev, PTR_ERR(pwrseq->reset_ctrl),
+ 					     "reset control not ready\n");
+ 	}
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
 -- 
-Thanks,
-Sasha
+2.98.0
+
