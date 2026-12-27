@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798392593;
-	b=yvSO7XaUpzLvaVokpETkBV1D+wCEemdds03VViurXtMAEN1Ppxusb6qX0V5x8q5418a5
-	 jrLqnKwAu3U/ehITq57qSwvmXE9EZgZ8MxRGspgb303JI7pEnQZFAQj2sz0ABTRwIcEhi
-	 Ud/IIjZjl8EFgVZAThOX7Y3rHfUizBHiM1G9NwBfW2OB3dW+ccjH90uA0YqY6v/mag6UJ
-	 9DkfQvX+fTairAhyPGuRtdDmXL7oD7H/A1m9J3A4HkZG6tmHDQlX1VclemStvQUS55q5G
-	 BPbOZIc55ZMkyLACg+kXMggA7PyFlcfkDYGbvy1isLmg7Z7I/LmqdUwJNqqqeonLRcw==
+	t=1798392595;
+	b=n/n/ic8GySLft0M5MLc1REvLk8nuDpY+E4lN1vVmjUtWxWkHSItcbBCHNsON2QcJhKgs
+	 fce645ybn3/T08Ck2b6aKpEh5h0G3KfajlfMx+e7L7KG5jBNFNdAjcvTlnt4FSUCTCqY1
+	 HmGa3lHD3orKuur4uKbYIARJnvyrYGxvuY9f3FFtfaXI45Nbsh4/S6Pps/EXhaIS47Eab
+	 fGfLXDWisgoEwckPeVJXrSSCY5oR3u793gSjjxkM+r953UwSx1B6ijDZAiV5y5YKqsLwf
+	 4vgirE/EY3AtcLF1J/GpbwA6rGzgjvFFL8LMfDPLRW41Yep7Yvh5WAZNPeXV7ogdJGg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798392593;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798392595;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=2SRGMEDLJpoXkOVmovQfm7mFcQS+LrfR2dl/4Nfa+m4=;
-	b=VjwGLct2rxTjWxZ6t1SkbLum5ErsQwHYXH5xndXpDm7Q5oXnF4URpnxsEBc34wg7vydh
-	 owutVirosLiXT6lXOD+MsVKhk8S0fngmcVCr7sTMEIBKYuB9vH+Uu1HZpkE+5GZOaF3/8
-	 WOHV5vsHyapv6DPbEwD/U3FCmdWd1K+jU+o7HjgA27Lz7nLJL9eEpVJr2IGJT1pUWSwQc
-	 INlV56DZorBuDWTn2vhElZLLn6m7eQH8f3mJ9qyFjWhl8eHS0YR1jsLHF7mRgLG5zNE+a
-	 elptByrDS62uokmgYteHh/2gPdGvi/Ylohi2SPzorF45AiJSfydvYPfML4f+t0g8U7A==
+	bh=HsgXeEnoUTerIQ2MM8SrRbU5yskUjRtb0422D3y4wzI=;
+	b=Ey5cp4J0jOoMWaKa/7hSYicK+4twnXhxul+IveL8fI4l6XFISBkn5R0Emk34NyZaDmqE
+	 curbORu8QrbT94GoS+xnj5cutgr1zFGULGotUOstsBzoUV3BznxmUQUm0XciO5aGKvsJJ
+	 449fz8jDp7FgmSG4+Z2qB21UalhRwdDq8FN7XZRvKQSf2koxdIt+39QeodUkurDUEyhhu
+	 9nNDNvzWgWKd3GgWCxU7TS3YIHziIDw9gRdbAQ75IMYJS9E3gzzsBZZJtPL8wW9a8vd+y
+	 E8GvdjcUtvr957zZaT+AJg1KiVLyvtJY17APsM42s3PU6A9lXpGubGZJMSghL0fypAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSLdDKai;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7GSgq5d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770EE606A31A;
-	Sun, 27 Dec 2026 17:29:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1179B606A32C;
+	Sun, 27 Dec 2026 17:29:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XSLdDKai
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 419A51F000D9;
-	Sun, 27 Dec 2026 17:29:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C7GSgq5d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B18041F000D9;
+	Sun, 27 Dec 2026 17:29:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798392593;
-	bh=2SRGMEDLJpoXkOVmovQfm7mFcQS+LrfR2dl/4Nfa+m4=;
+	s=k20260515; t=1798392594;
+	bh=HsgXeEnoUTerIQ2MM8SrRbU5yskUjRtb0422D3y4wzI=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=XSLdDKai4YU+9aoYuIn7Wt2EK8F0oLj+3BMogMVkqkxixfQSLC1/ymlLFg2n4i6Xz
-	 qs6UZP0QNsP5poNhG+q3Va6fyclfdQC/NwONwosFYhy0PtAGC6BRIlmbYJCG1IP7xj
-	 c0UbjsfXlgc9Y7xLgKk41xjgTd8FN5LuFL6uRfQ4x579w3VRCVBXpcMdqCxPJ/7WGk
-	 U50Q7A7fHPnS78gmCg21QtOYg7N1y9MFEnX9jmcsdJf2bpVj98VNu/LSOaGCXeD2Lw
-	 E3aOzY/mJafdAHAjCWId8EIhfBsP32fkCK1VaWlbraOq/3P1BUYaFRUgzCMRwBPA9W
-	 iOgnTMyWE6mBA==
-Subject: Re: [PATCH net v2 2/4] net: stmmac: dwmac-sun8i: Fix the RX_TH
- threshold encoding
+	b=C7GSgq5dEHgb2Zp+UbwkfIzOxz9+r37eYdr7Pp0f1jh0NRW/xE2PWPpmRozbYfybq
+	 1mn0haNXuoNyxAwnUHukBSRJWI+GfFqP0zThZSNqECBCIY+g08wgpJF1EqmiCjFyJU
+	 dXkoBADJs97aEybSiSz+bbckbb0hGCbWwEfM+WgCCBrQ6GHBpXsioP/eY9zKc86qhc
+	 tW+pyR7XcE1nmEsdbDuFH7nguK/lzq0skvjHA3mMA63DcpVC8b7orKU09n2+9CuBq/
+	 xG65UXN14md1Q4mrZj2Q3gwtwhWDIOHaSkFINmt0pfpQzcuy3ibfyCw+eyh1sLLvvs
+	 yAwoBaN7S8RDA==
+Subject: Re: [PATCH net v2 3/4] net: stmmac: dwmac-sun8i: Fix DMA RX/TX
+ threshold comparisons
 From: netdev-bot+sashiko@kernel.org
 To: wens@kernel.org
 Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -50,11 +50,11 @@ Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  andre.przywara@arm.com, linux-sunxi@lists.linux.dev,
  linux-arm-kernel@lists.infradead.org, clabbe.montjoie@gmail.com,
  aiyengar1990@gmail.com, james.hilliard1@gmail.com, nb@tipi-net.de
-Date: Sun, 27 Dec 2026 17:29:51 +0000
-Message-ID: <179839259181.179043.12002415273977015087@kernel.org>
-In-Reply-To: <20261223170835.89622-3-wens@kernel.org>
-References: <20261223170835.89622-3-wens@kernel.org>
-X-sashiko-severity: Medium
+Date: Sun, 27 Dec 2026 17:29:53 +0000
+Message-ID: <179839259326.179043.10056790647081914772@kernel.org>
+In-Reply-To: <20261223170835.89622-4-wens@kernel.org>
+References: <20261223170835.89622-4-wens@kernel.org>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-sunxi@lists.linux.dev
@@ -67,90 +67,115 @@ List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+- [Low] The commit message cites a TX failure path that cannot occur on
+  dwmac-sun8i.
 
-- [Medium] At this commit, sun8i_dwmac_dma_operation_mode_rx() in
-  drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c (lines 556-563)…
+Pre-existing issues:
+- [Medium] This problem wasn't introduced by this patch, but a TX FIFO
+  underflow on dwmac-sun8i never raises the programmed EMAC_TX_TH…
 
 --
 
-net: stmmac: dwmac-sun8i: Fix the RX_TH threshold encoding
+net: stmmac: dwmac-sun8i: Fix DMA RX/TX threshold comparisons
 
-This commit swaps the EMAC_RX_TH_32 and EMAC_RX_TH_64 values so they match
-the RX_TH field encoding in the H616 user manual (00 = 64 bytes, 01 = 32
-bytes). The values are only used in RX threshold mode, which stmmac selects
-when snps,force_thresh_dma_mode is set. The commit message notes that a
-following threshold-comparison fix is also needed for exact threshold values.
+This commit changes the RX and TX DMA threshold comparisons in dwmac-sun8i
+from strict less-than to less-than-or-equal, with a final else branch for the
+maximum threshold. Exact boundary values are no longer shifted up by one step,
+and values at or above the maximum no longer wrap to the 0 encoding. With
+snps,force_thresh_dma_mode and the default tc = 64, TX now programs 64 bytes
+instead of 128 and RX programs 64 bytes instead of 96.
+
+> and leave values at or above the maximum threshold (128 RX / 256 TX)
+> programmed as 0 (wrapping EMAC_TX_TH back down to 64 bytes if
+> stmmac_bump_dma_threshold() bumps priv->tx_threshold to 256).
+
+[Severity: Low]
+This isn't a problem in the code, but can stmmac_bump_dma_threshold() ever be
+reached on dwmac-sun8i?
+
+Its callers in stmmac_main.c only call it when the status contains
+tx_hard_error_bump_tc or tx_err_bump_tc:
+
+stmmac_dma_interrupt() and stmmac_msi_intr_tx()
+    require tx_hard_error_bump_tc
+
+stmmac_tx_clean()
+    requires tx_err_bump_tc
+
+The sun8i interrupt handler reports an underflow as plain tx_hard_error:
+
+drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c:sun8i_dwmac_dma_interrupt()
+	if (v & EMAC_TX_UNDERFLOW_INT) {
+		ret |= tx_hard_error;
+		x->tx_undeflow_irq++;
+	}
+
+The normal descriptor ops used by sun8i return plain tx_err from
+ndesc_get_tx_status() in norm_desc.c, so stmmac_tx_clean() doesn't request a
+bump either.
+
+The TX wraparound itself looks real, but it seems to need the driver to probe
+with module parameter tc >= 256 and snps,force_thresh_dma_mode set.
+
+Could the commit message name that trigger instead? As written, it also
+implies that sun8i raises the threshold automatically after a TX underflow.
 
 > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-> index e1cd070914f03..90d0b3822cbd0 100644
+> index 90d0b3822cbd0..5936b6af44828 100644
 > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
 > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-> @@ -198,8 +198,9 @@ static const struct emac_variant emac_variant_h616_emac1 = {
->  /* Used in RX_CTL1*/
->  #define EMAC_RX_MD              BIT(1)
->  #define EMAC_RX_TH_MASK		GENMASK(5, 4)
-> -#define EMAC_RX_TH_32		0
-> -#define EMAC_RX_TH_64		(0x1 << 4)
-> +/* RX_CTL1 RX_TH encoding (H616 UM 6.5.10): 00 = 64, 01 = 32 bytes */
-> +#define EMAC_RX_TH_32		(0x1 << 4)
-> +#define EMAC_RX_TH_64		0
+
+[ ... ]
+
+> @@ -589,13 +589,13 @@ static void sun8i_dwmac_dma_operation_mode_tx(struct stmmac_priv *priv,
+>  	} else {
+>  		v &= ~EMAC_TX_MD;
+>  		v &= ~EMAC_TX_TH_MASK;
+> -		if (mode < 64)
+> +		if (mode <= 64)
+>  			v |= EMAC_TX_TH_64;
 
 [Severity: Medium]
-Does this regress tc=32 until the comparison fix is applied?
+This is a pre-existing issue and was not introduced by this patch, but can
+sun8i recover from a TX FIFO underflow by raising EMAC_TX_TH?
 
-With snps,force_thresh_dma_mode set, stmmac_dma_operation_mode() passes the
-tc module parameter unchanged as the RX mode:
+As noted above, sun8i_dwmac_dma_interrupt() in dwmac-sun8i.c and
+ndesc_get_tx_status() in norm_desc.c never return the bump_tc flags. The
+threshold programmed from tc at probe then stays in place however often the
+FIFO underflows.
 
-	if (priv->plat->force_thresh_dma_mode) {
-		rxmode = tc;
+The existing tx_hard_error recovery also looks mostly ineffective here.
+sun8i_dwmac_dma_init() doesn't enable the underflow interrupt:
 
-At this commit, sun8i_dwmac_dma_operation_mode_rx() in dwmac-sun8i.c still
-uses strict comparisons with no final else:
+	writel(EMAC_RX_INT | EMAC_TX_INT, ioaddr + EMAC_INT_EN);
 
-	if (mode < 32)
-		v |= EMAC_RX_TH_32;
-	else if (mode < 64)
-		v |= EMAC_RX_TH_64;
-	else if (mode < 96)
-		v |= EMAC_RX_TH_96;
-	else if (mode < 128)
-		v |= EMAC_RX_TH_128;
+An underflow is then normally noticed only alongside an RX or TX completion,
+when handle_rx or handle_tx is also set in the status. In that case the
+equality test in stmmac_dma_interrupt() fails and stmmac_tx_err() is skipped:
 
-For exact threshold values, RX_TH in EMAC_RX_CTL1 then becomes:
+drivers/net/ethernet/stmicro/stmmac/stmmac_main.c:stmmac_dma_interrupt()
+		} else if (unlikely(status[chan] == tx_hard_error)) {
+			stmmac_tx_err(priv, chan);
+		}
 
-	tc		before		after
-	32		01 (32)		00 (64)
-	64 (default)	10 (96)		10 (96)
-	96		11 (128)	11 (128)
-	>= 128		00 (32)		00 (64)
+This patch increases the exposure. With snps,force_thresh_dma_mode and the
+default tc = 64, the comparison above now selects 64 bytes where the old code
+selected 128. There is no automatic step-up if 64 bytes is too low for the
+memory latency of a given board.
 
-For tc=32, the swapped macros and the strict comparison previously cancelled
-out and gave the 32 byte encoding. With only the macros corrected, tc=32 now
-selects 64 bytes.
+The later commit "net: stmmac: Resume TX DMA after underflow in
+stmmac_bump_dma_threshold()" in this series only changes stmmac.h and
+stmmac_main.c, so its resume logic doesn't appear to be reached on sun8i.
 
-The wrong encodings for exact values of 64, 96 and 128 aren't introduced by
-this patch, as those cases take the same branches before and after it.
-
-The later patch in this series, "net: stmmac: dwmac-sun8i: Fix DMA RX/TX
-threshold comparisons", resolves this by using <= with a final else. That
-leaves bisection to this commit, or a stable backport of this patch without
-the later one.
-
-Would it make sense to fold the two patches together, put the comparison fix
-first, or otherwise make sure they are backported as a pair?
-
->  #define EMAC_RX_TH_96		(0x2 << 4)
->  #define EMAC_RX_TH_128		(0x3 << 4)
+Should sun8i_dwmac_dma_interrupt() return tx_hard_error_bump_tc for
+EMAC_TX_UNDERFLOW_INT, as dwmac_dma_interrupt() does for DMA_STATUS_UNF, and
+should the underflow interrupt be enabled as well?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223170835.89622-1-wens%40kernel.org
