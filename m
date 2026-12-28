@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798451337;
-	b=bzLJbnC/Gf9xNNHZ/lZ3U9POhfcns8Uf5VJmWnzHDVdHKt1pDasoyfeDpzyu1nhADNYV
-	 SkpUWPT1TbseLbIzFbvs23F4Ys5Ac/TV5ayhKgZ2HU0LYJbcgzjsor5Q+rYkHBZ7fn5AB
-	 bqT3B+37OI+S0q1ChZcu8Da5dgj2yoRF08Eumzhqi0V3oWpuEwANLN9sCZasLccBAnL27
-	 6N8s4QVBTScEugzLz+TrIqUyZY0DwJ4hvOSDAzrzoQ6N7W9YyHrpJAcNBtQmgeCeHw624
-	 2jg6UGpvRAaEtosE2XzLwJctG088U0yqAKsyvrYSAyYf3ZQA5DlUQVXlbXZnrwUXB6g==
+	t=1798454397;
+	b=RbUfmeClAilcv/qn+BMHTLvouo6BjMS13VfF+PIbMzGgDCuuYXRChZDSQsUhviNT4TqT
+	 UoI/DXKsepbmC7toLHC3DaYpvvOxL7v6huOlpoyDL8Z+TSDCotpZ4orEgvtNUgjnT6cQy
+	 q44hRem0jeKh/1jUd4Sl2EH3kH1UMZfIpZrk98Xs27cI7FY/TAJMHXg407iIlaKQiblY9
+	 moRQGHI7FUNrYkkD8v8jHeoRX15U0U+bBr5e83NFg1Pi/0n6uRgeUSQlXseqQUxkCqUfl
+	 9ffcUvE2oF0zUKy7vzYexRwLK5KwhQnVkK8qDUYWDL++oIcQZn9V3J7fHzlaINMc7YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798451337;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=3G3NaY90I6vZ4yBcqmYKy7AZcioJEued2k+5QEoY3iQ=;
-	b=WEJIct81Xdbis6h0HZYRTw3ceH0NdbpByHnpiPMcXAQ1IkSJhIDcbjHRMCITz6TZGlXD
-	 SL6kGPUuH6VNKHKr/Bka4mnpd/usl/vTOB79i6adl1yDVtSAjeBBatb8dN02lfTnUqbRC
-	 LkYeoHqcbrXRUfRrQVret8rL5I6xsp+b2ojpnueU1O1gAGWI61cS1oskzOQBe4gYZTsR8
-	 cbZdXS5wtr/N6pK+XR5n0NeJuyMcEll50sDuRJ/lFDlATEUKQ+FT6MwqxCEJvUAEwvcqt
-	 Cd7V3JzXSTysOipCALoWUdX79ijgMZKZjh7X9YXj8Ap/Lrzo3UlAL/yaAbZ2GsiNTdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798454397;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VrX/BLjYU7xWEHk5PtbbdbKVLQDOPu2PZrCMeBcxTDE=;
+	b=P1CbMbPSB/Nbx+CoH9l4ECAa5HAbWrU8Phi+X8MXnWmM3qbgsfXhastlWs8ZAM84KjVS
+	 nQRFxkjFyr2KzqimLMaHlBRShfn72e0IBKQuJXWyEp+8PC6366XQ8TonOVyg/ZFZDM5MX
+	 Y0P+QQHOM9Xuc8uE23mkp6tJ57KAyGwPQfo4v1f7X1i5/8tPVww0BKYBhrd+ttizK3fE5
+	 AcBNWChjQTax/XfGIhiVFVNJ7so4Yy/wdYqfRDLDrYxU1YAOIDXo22s7usTB8AggWRvpW
+	 liXZW2FU15wAFGkCiUya/5zvHCvX7ipyXLiTy+rqpmixcpX5zwlcYUBg9HYdJxfiFtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cy7m1Vt7;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LLq6oFAk;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ACFF606A682
-	for <linux-sunxi@lists.linux.dev>; Mon, 28 Dec 2026 09:48:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C5D0606A682
+	for <linux-sunxi@lists.linux.dev>; Mon, 28 Dec 2026 10:39:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C5D0606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cy7m1Vt7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BC8A1F000DA
-	for <linux-sunxi@lists.linux.dev>; Mon, 28 Dec 2026 09:48:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798451336;
-	bh=3G3NaY90I6vZ4yBcqmYKy7AZcioJEued2k+5QEoY3iQ=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=Cy7m1Vt7+FJ+pA0RdosnjrFMsGx4NlBcYVXVkdRjp8P602ixU317eicPKk9P++kCG
-	 Cw4NS6EvNNXz4g9HaCPxAWLcZTKOztnTmD7OE0b5rZnDJOMtMfAwK4Lh1PkQyx/bvM
-	 VJEeZegvXaiPOPueL+mWxe4I5PoqDZK8fD3Z2Ju8R3MS2YqfTw+qaVUP/ZsAzy7wYA
-	 X+JpEJY23bqWuA54ciRRyuBhMWHdqacF0v7j+qk4GvD3QZOUJn8EbQ/J6fqBs5vzBV
-	 aggftzpw7yzxisfn1m/rpcG2ghFHeebBND1WvI+D7tY7K7LerIdDgb5mYtLg9X4QGs
-	 VFfXnmgbATOZg==
-Received: by mail-vs1-f50.google.com with SMTP id ada2fe7eead31-7dbbdb25f95so2853282137.3
-        for <linux-sunxi@lists.linux.dev>; Mon, 28 Dec 2026 01:48:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErElEr7nheDZHg/HdwhYj3m7bdWuoEiHXI580jo6eBzgB4m42JlIUNvlKF0/sqEaAKmFzvLE++rSZf1C/g==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEN4h2qA9Xf1WLPpEWwWOUcIp6rEEPdYFgiJ1sgBro2P6IP2hzk
-	uNTHM9IMf/ZaFtti4Uv0hwK2vCC6tO+mx8CwtTk2z9uhXrm4YB9t8bWGPpz6B2LZn9So9ybHNcK
-	TuLKKmpG1f3SC03TuAwx8DGXdHe3D4UI=
-X-Received: by 2002:a05:6102:8484:20b0:7dd:8599:9414 with SMTP id
- ada2fe7eead31-7ddc0037053mr3834985137.10.1798451335912; Mon, 28 Dec 2026
- 01:48:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LLq6oFAk
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so34329825e9.3
+        for <linux-sunxi@lists.linux.dev>; Mon, 28 Dec 2026 02:39:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798454395; x=1799059195; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VrX/BLjYU7xWEHk5PtbbdbKVLQDOPu2PZrCMeBcxTDE=;
+        b=LLq6oFAkkMZ7/v1Vfn9roUdIkqRUHoH8fLppM4oY5ARQl4lgRiHwxm6WyzpIJSEPC/
+         wSkiYI9Dlq8XLJ43/lk0W9IBFtu+EnnzzTwK27nm9CvzRCb2RkgXp34x9YbkCAtoXN3i
+         hXBsxCMRXjdWVt7C7rurmSGFx9dFZ0RGYR0z7TuOMwiDyFK3z13XvPOKrLicyX5ndFoA
+         ThHI9NAML2fvL+ZqE7QHFQ1paVNdxXs/Wp/IEr37PJ1TvkdcCvmxZmVx4VyR0dZ7CC9x
+         +YWFMtQbNes/quu1KU/6iVX+pNOU/cjydcPXzTp/0cE0Rx0ZaLM/YlcVKX6zNvaQUxSG
+         Dm9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798454395; x=1799059195;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VrX/BLjYU7xWEHk5PtbbdbKVLQDOPu2PZrCMeBcxTDE=;
+        b=h7OP8a8vutVgdzeai3i8qvzMyhLek8RTMWDrued4jYunImWOgNS2DnzKWE+WJfkODV
+         vTh6EPigta8/wh1qZgzGYYjkIfFpGhSwksx6I0zOViC7AAfoTeqziTZYLi+0iirhl1jF
+         MTnX+IpXsr4fVl2W2SA5R8jG5QakVrrAJIU2UcZG3/BJK7tgRRzyqDvdzk1578mb/4qD
+         /j5L2SXkcTU3BHIdTHc/4XSnedf6V/rcm6bY1QNqjNsG34S7DKCasI0jkZ0rHT2Iqbpe
+         U5GwGKWG3gOLvUU7NjbWD+b7t8ytcasME+et7vPtiktAFdKfKa0/+UJbmrJU3pP+T/Fg
+         m7ng==
+X-Forwarded-Encrypted: i=1; AL+hErHIxNUvm0J4R0L06Ip35B0LSRQMtgy6nYJgAa5ht+zu36IAX19EMeHmRRua6btzC/DaJDuQcclLLO37lw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHpRROHZINb/SQw4gTLZYvVirpYu9ifEUyJkBhScw5rOy/Y/88P
+	4FNL633rqB3oos1eOYkMcDraUdI4Zb0thuW4cxHpqQf7vQCNlDwD0cCR
+X-Gm-Gg: AZFdTZcfjpK3I9/8GgbRax5/bnui5Wthe7zCavuvIK6wXF4lhYC/JLUDz2P7poCpDqm
+	yrj0fa/LTdpL6bdvNO7zf0+dCB5IjmLoNgqJazsWgpHJddC5yxhTyfyeHuiosnX49pOntfNNiYt
+	68nsL4TV/RAUkkiGfWvdccmsb3y8/JZp3Zhy30fcuzQ9f3pxm9J8BzoO1Bek8Epad8H5w6OYCbk
+	MwW/mgWn1WwYqLDjzE9yMXmb8SP9RYE/vZWR/J1NO+lnaq8Sk7lqRipQr+VHQmd3TsoMzhhHkys
+	2oUU/L9nN3C8cf4/jLHaZ8xCYIlARQcYrEdF4jyWScoTx+fJyWD6jCfJPOceGizw8PrBy8oLIV4
+	1oDGPCiOaEW1axIZuG5b2/tOABlQzBKFjtFUQH3ZBUtWmvEDx9XekgraqwcahJfHgliLrPd0KNY
+	7R8SSUnTJNi3d5BArJ40ObY0V/KgzJoLSomiaiZXNNwKrNUWuFLpSzTiq5dNTYGwWAm+byUVxgH
+	UkOGD1lnZnw6OQe78M8jTU+UMRNkLW77lCjUJq2uUn6YNldk0VR5Z2Yx2mDLZnJl6liTLdS7Yaz
+	ynhVmCYSgmKwQqBgpwLTbd8/jrOV7H/bTwosnCi2ZlD32/AxO5yS/w+22DWIml8AQHlzzn3mcFJ
+	M04oGNcRVoQub/nk3WMp4y764copgBWa86Gyvi0raCoCWdO5RGnx/yGrFAWv8vSA5Mtf4x3tYCc
+	Xe0xI=
+X-Received: by 2002:a05:600c:3f0d:b0:4bc:2e89:8d05 with SMTP id 5b1f17b1804b1-4bdcf85be62mr269655335e9.3.1798454395510;
+        Mon, 28 Dec 2026 02:39:55 -0800 (PST)
+Received: from fast-linux-poke (2a02-1810-4e2e-a00-dcd6-2c06-bf3c-f73c.ip6.access.telenet.be. [2a02:1810:4e2e:a00:dcd6:2c06:bf3c:f73c])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a5c3sm27675149f8f.3.2026.12.28.02.39.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 02:39:55 -0800 (PST)
+From: Igor Klochko <igor.klochko@gmail.com>
+To: wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	noodles@earth.li,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Igor Klochko <igor.klochko@gmail.com>
+Subject: [PATCH] ARM: dts: sun5i: chip: Add the Bluetooth reset GPIO
+Date: Mon, 28 Dec 2026 11:39:52 +0100
+Message-ID: <20261228103952.951895-1-igor.klochko@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,45 +105,57 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-References: <20261205145853.1650883-1-vinicius.eduardo.pedrosa@gmail.com> <20261228094136.3743207-1-alex092lap@gmail.com>
-In-Reply-To: <20261228094136.3743207-1-alex092lap@gmail.com>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Mon, 28 Dec 2026 17:48:45 +0800
-X-Gmail-Original-Message-ID: <CAGb2v67p-gYPt7zi2Q-DGFwnDrpFfjdpnirUEkeDjqh73w0bjQ@mail.gmail.com>
-X-Gm-Features: Aa3M54onyF2rzaqHNsOPDXKYDafj-bp2iQGA9LHqMHUveVTp8qMhn6WvcKf3Aoo
-Message-ID: <CAGb2v67p-gYPt7zi2Q-DGFwnDrpFfjdpnirUEkeDjqh73w0bjQ@mail.gmail.com>
-Subject: Re: A733 CPU CCU: one clock per CPU domain?
-To: Alexander Grec <alex092lap@gmail.com>
-Cc: vinicius.eduardo.pedrosa@gmail.com, andre.przywara@arm.com, 
-	linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 28, 2026 at 5:41=E2=80=AFPM Alexander Grec <alex092lap@gmail.co=
-m> wrote:
->
-> On Sat, 5 Dec 2026, Vinicius Pedrosa wrote:
-> > Before I go further with the driver: does a single clock per CPU
-> > domain make sense to you for the A733, or would you keep the PLL,
-> > divider and mux separate?
->
-> Hi Vinicius,
->
-> I'd keep the mux separate. I have it like that in my own tree on an
-> Orange Pi 4 Pro, with P as part of the PLL clock, and it's fine up to
-> 1992 MHz on the A76s.
->
-> Just switch the mux to the 26 MHz osc while you change the PLL. I didn't
-> at first and the board hung, because P changes before the new N kicks in.
+On the C.H.I.P., Bluetooth is missing after a warm reboot and only comes
+back after a power cycle. hci_h5 registers, but the RTL8723BS never answers
+and no hci device shows up. Nothing is logged.
 
-That's why we have the cpu clk notifier that switches the mux over to a
-stable clock before touching the PLL. This is solved.
+The driver has no way to reset the chip. It opens the port at 115200 baud,
+but the previous boot has switched the controller to another rate, which it
+most likely keeps over the reboot.
 
-> boot0 leaves the PLLs on here though, so no idea about starting with
-> them off.
->
-> I can test it when you post it.
->
-> Alexander
->
+According to the C.H.I.P. v1.0 schematic, the Bluetooth reset pin is wired
+to PB4 (net BT-RST-N). Describe it as enable-gpios, which hci_h5 already
+pulses before it talks to the controller.
+
+Tested on a PocketCHIP (C.H.I.P. with a carrier board) running v7.4.
+Without this change the controller did not answer after either of 2 warm
+reboots. With it, it answered after all 16.
+
+The cause was found, and this change and its description were written, with
+the help of an AI coding assistant, using
+the schematic, the driver source and boot logs from the device.
+
+Fixes: efb09e4ea81a ("ARM: dts: sun5i: chip: Enable bluetooth")
+Signed-off-by: Igor Klochko <igor.klochko@gmail.com>
+---
+In 1 of the 16 warm reboots with this change, the controller answered, but
+the firmware upload then failed:
+
+  Bluetooth: hci0: Invalid header checksum
+  Bluetooth: hci0: command 0xfc20 tx timeout
+  Bluetooth: hci0: RTL: download fw command failed (-110)
+
+That looks like a separate problem and is not addressed here.
+
+ arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts b/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts
+index 8c784a2c0..a03dea273 100644
+--- a/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts
++++ b/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts
+@@ -258,6 +258,7 @@ &uart3 {
+ 
+ 	bluetooth {
+ 		compatible = "realtek,rtl8723bs-bt";
++		enable-gpios = <&pio 1 4 GPIO_ACTIVE_HIGH>; /* PB4 */
+ 		device-wake-gpios = <&axp_gpio 3 GPIO_ACTIVE_HIGH>;
+ 		host-wake-gpios = <&pio 1 3 GPIO_ACTIVE_HIGH>; /* PB3 */
+ 	};
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.56.1
+
