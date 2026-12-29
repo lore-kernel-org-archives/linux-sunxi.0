@@ -1,94 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798533846;
-	b=cGPxiE9XQ2u2CHrrt0yiM+fd+AanYWC4sdHmDFuObWguyw8/yT/t7unoov9UBSm3/GwN
-	 8TbfqsmSsFI4FCoDK37BXqDLw2d9abPeMAkszQKo0zijB5/fFmfKB2bYpZJsfi3QXv5Af
-	 EbARYOmzje0tDIIqFcmt7qucpaPzcoHvvHR0ABxjfpf3mqBnXueEW3Q7CAfAu1FJByCcw
-	 LRwDdBzYP50drB5Hc76kWxNl5w83mWkegDXYJVa+spQYQlKxTjIZmcC6fef/duNnyXhKm
-	 ysMT1ln/F5h5cj+jf3TW1qN8kutcSjVuwQF656xZQOW33y5446LlhjiyqtutlBbyshQ==
+	t=1798534732;
+	b=LVA/EdpUGipkBIW7jMBGbUMB7ZwjhXDE7FgaQjTeIutPEN7mIP7b3E02Eu5z5g8oskcp
+	 y9bbFo1YExr6qmf3upE5dNciX3HC3P5ajRADbPHWxKtLLvgabW9L4jj2P9UJxGWkTGK7/
+	 tkidevYYXgCaa+jcP4QMoGLUxCpEtEBl4vhLpAgjSDXWlRbREYQOSiNdANqQWJ/D4toho
+	 QSqgzSX1OEEPg7W9mOXbOU9V+b1dC/Ziq3Qef2tU/K/ByKGW+t1ie38b3Guakimigpk23
+	 eSFa64STB8gLyBP8pTYHD37t/PB/4dosRV4Zunucbm9dkknr4OYlJqx389pP1wY8Ajw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798533846;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=me5G/zF4HGIDE2mILmG9XKYI0us8dPSYXCUQnKcKKjA=;
-	b=uGSgFe5QpVX6lCPplr4Q9j5yME9SPYA1vxlLn3jUe0kcxTy5i0G/VzGMhpMudojDjGB/
-	 P/2Do6alD+t0Ec55bUIrTqOzaqVz9qRkrYkVyY+4TcWpad4iB+LWUF7XyWrqg/k1RSmlU
-	 ZNTTAxJFpPZrYMCKHGt1npkieXxBtodb+ct7u9pRaCHHMqJLMHbfoEAjnk8JwRY8+i5pE
-	 gO1Cg09G/6ojWrAYeka3V0pyAEmotDrt5/NbaXBlsKjzPePWCiJ7+IDezoSENN+COOHDq
-	 r5SfjDGBuwRA7fhxvR5C2Wv2aHqIn851DxxCYaSWvN9BGDMTZqW1LbBxDFN8sHJfFrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798534732;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=9lggtyf5yMtIJqX6F2lZYXPPrA8Hb1sxKqcnH427clU=;
+	b=MIjvLwpxqhVdFUDsoYnW3FnPY3s8V0hK3BEKV/4TyBghH4Xrst8o+Rg8inrj+AC8S2eb
+	 rEbL4suS38aZW6COtcHFBy/ULaB5s3nwW+8XIiKlDH097LdDGJz74U1Gg+C4ZUvSSaqpo
+	 gvPwGFKiP1xfCDQasBUNw9+m6z14EUYYQF9k8oDElq42HcgALkqI7+uCjdrNYh0OOjOSV
+	 CqMg3zXPBMNWA66Rms1luh9ollxwXOCecKVBOW9HGeFpS2ahXTlVXJYzSPVEEkYQn2jOS
+	 BOuV+l65ME2nIxtvCk2RzPvOZHk2x4wRkjFnh8MvRYTkAkNMWEjmgSgSdOpRQQ/Rhnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="NvY9tb/F";
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8xkawhx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0539A606A330
-	for <linux-sunxi@lists.linux.dev>; Tue, 29 Dec 2026 08:44:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0539A606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 284E6606A31F;
+	Tue, 29 Dec 2026 08:58:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NvY9tb/F
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f712c0186cso35193155ad.3
-        for <linux-sunxi@lists.linux.dev>; Tue, 29 Dec 2026 00:44:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798533845; x=1799138645; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=me5G/zF4HGIDE2mILmG9XKYI0us8dPSYXCUQnKcKKjA=;
-        b=NvY9tb/Fwl3Y71WU991TIv4+d+p0YuYkUQz3NT8RWth8S0eyqylHvFfaR1aLNPUcc7
-         L5mD8s+YVwk0jd2Nkm6hTjX02pVRv2vZjwMxLeYDRJC3wR2WmOf6X1XOZ+EiVNou9RnY
-         6QW5Hk2+9m23Z1162YU5NwbpURIvggCl+Zd1WxrgWxfV1c5rERbYYJIqrf4d9/Bg1Gy5
-         tENn0gHjw8YhKXXtqyKOQxIxvJXKxX1BsoqD/RcDfkhy5IC/X+kWOe5FSC/CcWgKEpK/
-         QCuMy3ztUvsdM8FntPuPEnQ4HayuIQQ4vHQhwStzpozNOaOBEss1ajzqKmjYgFikLH1J
-         hxUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798533845; x=1799138645;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=me5G/zF4HGIDE2mILmG9XKYI0us8dPSYXCUQnKcKKjA=;
-        b=wDXcEvH2xJxGEY5v1WUBnwgkOD84DN0oA+Yn9bU+L9lKOwbhJCoYhNebdI+s9AIajr
-         0dGzBdwJmu6R8dakjUwVQ5mLg3Xo7NRTQwrzTpyK1utKwmiLGmjAJ2dha1PXCwL0AN3W
-         o6S7V4XSiuEV+l9auX63Vyba4PLPK3mGAD6aKFjRes0PoEdfwYaEK6M2ev9Tw3WxccwP
-         W2ubt1Gj6Dw+ZwsUKx9+L1lK6HNYRhax1dTC/VAz02DNx7sRIZCEW6dJrs/lmYRbMl6W
-         JMhxphHgan9PVOlt768gXYQ2EgiJOqQaA6sNFPwsUpTs9kEDqjbHKPbLKhPEDsyRHptI
-         ksmw==
-X-Forwarded-Encrypted: i=1; AL+hErG9cH/iG2DcvutrY6ocVHDSEHMlclo9IZbJFFWfqe4gohlxmp1BXwr1T81j3a+alelEYP54+iK8A/dcCg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEp63sCGf6Kysc4WCnemg7q8fzp5Z7sOdOmJgFHhqOumbPNSya9
-	WeXEcUSFXS/Jv94/OQ1qeybYtMEk1VEoCOJ7YitarWFPkg4Kx7CXKwg7
-X-Gm-Gg: AZFdTZc0y9Wb0Il8KOccsITJDyuRLXvgoZg3yT6BaFT7w2tmhcHDS1NON0XIn5XWnFB
-	vm3flfxfev+gFozlUFvJvowJUuHlQgfjtfG5AYP3sSq9Y6mxzQOtXqTi2ZmHZGI6t5Yo6Xacn2Z
-	B8FIX2nos+SF+JH3kVhl3AC14iZl39KLfYo5yMWsO31zZnOPweWZRDOHFO56soos4GLT2Xb9zep
-	tXpDLSOByuYiPNax5HG0WtdIojDqmYJZEHApYOrow8gLMi6Xl1Ju4OTHw2BEOo0CgyfXal7QCEV
-	H7IodTq7TqzYbvfV7TdtTL61Ae+bkR5Qkrtz7Bpy8wt6ftlQ05II07+9Umrw5Yi4VsEvLW9o2vr
-	I3ZpLzSMDxzyXTiFXphGBWC/U8gmjN/3C7Tv3lFT+r3SXnUEvDMrBoxYGnXBsqYzpxW79cFqEa/
-	x4XhVmkNki6j+iZTiR9oQRZMtHa7+beQzeb9WicfLY6dbsxf3fWg1k8YN7Oah3RRBD76BdvDBOA
-	PN3ss6TR8GOH0RRd7sQ9l8j3tYPYlgOkE5HcBXHyCfwYde4gZQVJDgHOOfABcEU528LIEAnDHfl
-	0ocdP71HU2k3Ce1ASSKl8ejXw+hF7a8IXVyNAq/pDMs0/8zwjpDtoWAbvX+FgJ551lBN6ww7SPD
-	jEy/Ukfw=
-X-Received: by 2002:a17:903:98f:b0:2f7:20ac:dc77 with SMTP id d9443c01a7336-2f7722fee26mr194693915ad.50.1798533845365;
-        Tue, 29 Dec 2026 00:44:05 -0800 (PST)
-Received: from localhost.localdomain ([175.159.215.58])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7165f8cd7sm188446465ad.53.2026.12.29.00.44.03
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 29 Dec 2026 00:44:04 -0800 (PST)
-From: Ginger Li <ginger.jzllee@gmail.com>
-To: wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org
-Cc: dmaengine@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev
-Subject: [PATCH] dmaengine: sun6i: Fix a race on vchan descriptor that terminate_all() released
-Date: Tue, 29 Dec 2026 16:43:59 +0800
-Message-ID: <20261229084359.18876-1-ginger.jzllee@gmail.com>
-X-Mailer: git-send-email 2.46.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8xkawhx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F6031F000E4;
+	Tue, 29 Dec 2026 08:58:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798534731;
+	bh=9lggtyf5yMtIJqX6F2lZYXPPrA8Hb1sxKqcnH427clU=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=N8xkawhxII34HV8XIN8OM/uLJu24OYEIBMdN6/HLEB+SKCSUtD9SF7+lqc0OrtJ/Y
+	 P17ZwrGkZ8VeYS/SKE+eqAh/Hqf8z03+XRLudd24sl4duvla/7wIJYOs1YTFaozS8E
+	 FO1E9fcPukZZPxaBhs4wlUxk73xlpBoICKO9wmNmUIV3zmZCfJ2UjOcpcIInG0vIFT
+	 8WaK6PAsjYTPQRKnW3GYDd+kPsQcvw506XV/zqnU7ia1n//JJ28sDY4XGzw8X1mVDS
+	 SRbtMr9o6oeUKFuKQjR1+c9qE6fp+V59BJgCid6A417eLRg9NSzl8MxtAoUJJv1QRs
+	 Y9Qziwwdup3HQ==
+Message-ID: <sashiko-outbox-291300@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] dmaengine: sun6i: Fix a race on vchan descriptor that
+ terminate_all() released
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Ginger Li" <ginger.jzllee@gmail.com>
+Cc: dmaengine@vger.kernel.org, linux-sunxi@lists.linux.dev, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261229084359.18876-1-ginger.jzllee@gmail.com>
+References: <20261229084359.18876-1-ginger.jzllee@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -98,100 +60,130 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 08:58:51 +0000
 
-sun6i_dma_interrupt() reads pchan->vchan without a lock and then uses
-pchan->desc, for cyclic transfers without vc.lock at all and for the
-others without checking it again after taking the lock.
-sun6i_dma_terminate_all() clears both under vc.lock:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dmaengine: sun6i: unlocked irq_type and pchan->vchan in
+  sun6i_dma_interrupt()
+- [Low] dmaengine: sun6i: inaccurate Fixes trailer for refactoring
+  commit 826b15a7a8ed
+--
 
-  CPU0 sun6i_dma_interrupt()        CPU1 sun6i_dma_terminate_all()
-  vchan = pchan->vchan
-                                    spin_lock_irqsave(&vchan->vc.lock)
-									vchan->cyclic = false
-									pchan->vchan = NULL
-                                    pchan->desc = NULL
-                                    spin_unlock_irqrestore()
-  vchan_cyclic_callback(&pchan->desc->vd)   -> NULL pointer dereference
+commit 7fbb61fc7d51d4142a2f8edb6819f74a479cbd2b
+Author: Ginger Li <ginger.jzllee@gmail.com>
 
-The root cause is that the time-of-check (pchan->vchan) and time-of-use 
-(pchan->desc) are not atomic in sun6i_dma_interrupt(). This patches
-fixes this by doing all the checks and uses under vc.lock. The same 
-pattern is also observed in sun6i_dma_terminate_all() and 
-sun6i_dma_tx_status(), which read vchan->phy before they take vc.lock. 
-The patch adopts the same approach to ensure consistency for them.
+> dmaengine: sun6i: Fix a race on vchan descriptor that terminate_all() rel=
+eased
+>
+> sun6i_dma_interrupt() reads pchan->vchan without a lock and then uses
+> pchan->desc, for cyclic transfers without vc.lock at all and for the
+> others without checking it again after taking the lock.
+> sun6i_dma_terminate_all() clears both under vc.lock:
+>
+>   CPU0 sun6i_dma_interrupt()        CPU1 sun6i_dma_terminate_all()
+>   vchan =3D pchan->vchan
+>                                     spin_lock_irqsave(&vchan->vc.lock)
+>                                                                         v=
+chan->cyclic =3D false
+>                                                                         p=
+chan->vchan =3D NULL
+>                                     pchan->desc =3D NULL
+>                                     spin_unlock_irqrestore()
+>   vchan_cyclic_callback(&pchan->desc->vd)   -> NULL pointer dereference
+>
+> The root cause is that the time-of-check (pchan->vchan) and time-of-use
+> (pchan->desc) are not atomic in sun6i_dma_interrupt(). This patches
+> fixes this by doing all the checks and uses under vc.lock. The same
+> pattern is also observed in sun6i_dma_terminate_all() and
+> sun6i_dma_tx_status(), which read vchan->phy before they take vc.lock.
+> The patch adopts the same approach to ensure consistency for them.
+>
+> Found by an experimental static analyzer for concurrency bugs. The patch
+> is manually written, with partial textual assistance from Claude. The
+> bug was examined through source-code inspection.
+>
+> Fixes: 555859308723 ("dmaengine: sun6i: Add driver for the Allwinner A31 =
+DMA controller")
+> Fixes: a90e173f3faf ("dmaengine: sun6i: Add cyclic capability")
+> Fixes: 826b15a7a8ed ("dmaengine: sun6i: Split device_control")
+> Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
 
-Found by an experimental static analyzer for concurrency bugs. The patch
-is manually written, with partial textual assistance from Claude. The 
-bug was examined through source-code inspection.
+[Severity: Low]
+Should Fixes: 826b15a7a8ed ("dmaengine: sun6i: Split device_control") be
+dropped?  That commit only moved sun6i_dma_terminate_all() and changed
+its parameter type; the unlocked vchan->phy read was already present in
+555859308723 ("dmaengine: sun6i: Add driver for the Allwinner A31 DMA
+controller").
 
-Fixes: 555859308723 ("dmaengine: sun6i: Add driver for the Allwinner A31 DMA controller")
-Fixes: a90e173f3faf ("dmaengine: sun6i: Add cyclic capability")
-Fixes: 826b15a7a8ed ("dmaengine: sun6i: Split device_control")
-Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
----
- drivers/dma/sun6i-dma.c | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+> diff --git a/drivers/dma/sun6i-dma.c b/drivers/dma/sun6i-dma.c
+> index 3b849833e08f4..6ea9617710756 100644
+> --- a/drivers/dma/sun6i-dma.c
+> +++ b/drivers/dma/sun6i-dma.c
+> @@ -608,14 +608,17 @@ static irqreturn_t sun6i_dma_interrupt(int irq, voi=
+d *dev_id)
+>  			pchan =3D sdev->pchans + j;
+>  			vchan =3D pchan->vchan;
+>  			if (vchan && (status & vchan->irq_type)) {
+> -				if (vchan->cyclic) {
+> +				spin_lock(&vchan->vc.lock);
+> +				/* terminate_all() may have released it */
+> +				if (pchan->vchan !=3D vchan || !pchan->desc) {
+> +					/* nothing to complete */
+> +				} else if (vchan->cyclic) {
+>  					vchan_cyclic_callback(&pchan->desc->vd);
+>  				} else {
+> -					spin_lock(&vchan->vc.lock);
+>  					vchan_cookie_complete(&pchan->desc->vd);
+>  					pchan->done =3D pchan->desc;
+> -					spin_unlock(&vchan->vc.lock);
+>  				}
+> +				spin_unlock(&vchan->vc.lock);
+>  			}
+> =20
+>  			status =3D status >> DMA_IRQ_CHAN_WIDTH;
 
-diff --git a/drivers/dma/sun6i-dma.c b/drivers/dma/sun6i-dma.c
---- a/drivers/dma/sun6i-dma.c
-+++ b/drivers/dma/sun6i-dma.c
-@@ -608,14 +608,17 @@ static irqreturn_t sun6i_dma_interrupt(int irq, void *dev_id)
- 			pchan = sdev->pchans + j;
- 			vchan = pchan->vchan;
- 			if (vchan && (status & vchan->irq_type)) {
--				if (vchan->cyclic) {
-+				spin_lock(&vchan->vc.lock);
-+				/* terminate_all() may have released it */
-+				if (pchan->vchan != vchan || !pchan->desc) {
-+					/* nothing to complete */
-+				} else if (vchan->cyclic) {
- 					vchan_cyclic_callback(&pchan->desc->vd);
- 				} else {
--					spin_lock(&vchan->vc.lock);
- 					vchan_cookie_complete(&pchan->desc->vd);
- 					pchan->done = pchan->desc;
--					spin_unlock(&vchan->vc.lock);
- 				}
-+				spin_unlock(&vchan->vc.lock);
- 			}
- 
- 			status = status >> DMA_IRQ_CHAN_WIDTH;
-@@ -976,7 +979,7 @@ static int sun6i_dma_terminate_all(struct dma_chan *chan)
- {
- 	struct sun6i_dma_dev *sdev = to_sun6i_dma_dev(chan->device);
- 	struct sun6i_vchan *vchan = to_sun6i_vchan(chan);
--	struct sun6i_pchan *pchan = vchan->phy;
-+	struct sun6i_pchan *pchan;
- 	unsigned long flags;
- 	LIST_HEAD(head);
- 
-@@ -986,6 +989,7 @@ static int sun6i_dma_terminate_all(struct dma_chan *chan)
- 
- 	spin_lock_irqsave(&vchan->vc.lock, flags);
- 
-+	pchan = vchan->phy;
- 	if (pchan && pchan->desc && pchan->desc != pchan->done) {
- 		struct virt_dma_desc *vd = &pchan->desc->vd;
- 
-@@ -1017,7 +1021,7 @@ static enum dma_status sun6i_dma_tx_status(struct dma_chan *chan,
- 					   struct dma_tx_state *state)
- {
- 	struct sun6i_vchan *vchan = to_sun6i_vchan(chan);
--	struct sun6i_pchan *pchan = vchan->phy;
-+	struct sun6i_pchan *pchan;
- 	struct sun6i_dma_lli *lli;
- 	struct virt_dma_desc *vd;
- 	enum dma_status ret;
-@@ -1030,6 +1034,7 @@ static enum dma_status sun6i_dma_tx_status(struct dma_chan *chan,
- 
- 	spin_lock_irqsave(&vchan->vc.lock, flags);
- 
-+	pchan = vchan->phy;
- 	vd = vchan_find_desc(&vchan->vc, cookie);
- 
- 	if (vd) {
+[Severity: Medium]
+Can sun6i_dma_interrupt() still complete a non-cyclic transfer early
+because status & vchan->irq_type is not re-checked under vchan->vc.lock?
 
--- 
-2.46.0
+sun6i_dma_terminate_all() clears vchan->cyclic but leaves vchan->irq_type
+set.  When a vchan is reused for a non-cyclic transfer, sun6i_dma_tasklet()
+sets pchan->vchan before sun6i_dma_start_desc() updates vchan->irq_type
+under vchan->vc.lock:
 
+CPU0 (sun6i_dma_interrupt)        CPU1 (sun6i_dma_tasklet)
+status =3D sun6i_read_irq_stat()
+                                  pchan->vchan =3D vchan
+vchan =3D pchan->vchan
+if (vchan &&
+    (status & vchan->irq_type))
+  /* sees stale DMA_IRQ_PKG */
+                                  spin_lock_irq(&vchan->vc.lock)
+                                  sun6i_dma_start_desc(vchan)
+                                    pchan->desc =3D new_desc
+                                    vchan->irq_type =3D DMA_IRQ_QUEUE
+                                  spin_unlock_irq(&vchan->vc.lock)
+  spin_lock(&vchan->vc.lock)
+  vchan_cookie_complete(...)  <-- completes active transfer early
+  spin_unlock(&vchan->vc.lock)
+
+Once vchan_cookie_complete() runs early, the DMA client can unmap or free
+its buffers while hardware DMA is still active.
+
+pchan->vchan is also loaded without READ_ONCE() while
+sun6i_dma_terminate_all() and sun6i_dma_tasklet() update it concurrently,
+so a compiler reload can cause a NULL pointer dereference or a mismatched
+spin_unlock() on vchan->vc.lock.
+
+In addition, if pchan is released and reallocated to the same vchan
+between reading status and taking vchan->vc.lock, an ABA race lets a
+stale status bit complete the newly started descriptor.
+
+Reading pchan->vchan with READ_ONCE() (paired with WRITE_ONCE() on
+writers) and re-checking status & vchan->irq_type inside vchan->vc.lock
+would close the reload and irq_type races.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229084359.1887=
+6-1-ginger.jzllee@gmail.com?part=3D1
