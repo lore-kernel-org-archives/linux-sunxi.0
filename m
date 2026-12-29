@@ -1,57 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798557808;
-	b=e0O5Z06E1Y4P5cvyltyObOowAQIcTg2OYX0ZBTRXK0dXwJy6ky/dCaut5L9mcGclhEtY
-	 f81a6j+iXKvTKpZD/PXQ+LJaZgrJ4xJdaVpptYXW2JtOqHo+JZn0iVTeOLH81X+Wgynhz
-	 ZFtzWQ4T5IBrb3nhE0iaS/bJFN6SeBC22tznyBZXtKLUCD1FMwk+rVbq+8iqy7+cZ8UK8
-	 iNsYbulKYMPyABD/aZMdXEXHVp5rjIV8zOcJI0G2Bupp5zgKhjUUHWU57F6RI8LRW8vjR
-	 oIjLF7Wvaw8c8NCZP6WoE3F+p/P9jWJUEiduG4sk5JGtvcziqWHYssOKVf4XmjD2gQQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798557808;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XQzKLjGCNrQ0WuuS2X8/n/ihnsclk9KIvRT7XD61f6M=;
-	b=Zu15cdmnimtTgPfeJou6Q5yAglvePvCdu7B+kEI1aOPRAgwcHgSzIKggMs2KCUEQU0wO
-	 ACwAJL6b9NOsL7BcM9WB4OoCdHXjiGv+jaNqH/rw5WGIpjC3NigpUQKTKhqrICUa2PEy7
-	 u86l9mZcVALMerNwKG1e1UewR3CgrsG24b45oXmTW8rg9cHvbbdf6q4HIuAOXbUyX62d7
-	 8GCN6GELYm6JtUiqEgb7Ul6umm4QhgQNYZqxdn6xxLaEobdN96/ic/Ule/KVmfbGakHwd
-	 dILLGRkF9vp6wVPCmWcBGCBIXQqZS+gbk6nVjmpRRdQJ9CKVJRdtTpu3H9Hfzy6hwbw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IymOgo1h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1798557838;
+	b=rEyghzwTZufT7al2RvuSWJ18E+MC7EXnpjQSTbnBRKoejRh/1CFhcVINx+IK4Vxo6cEA
+	 WuXqtRu1juWF8E18TFlmjmIRABl/Q5qJd5JswAsShx93Uv71omkomyNL6p2Nq8PjmbKzw
+	 aTYJSnTgd3jbfTf3HC1DmD/nTESWQorNGsE/OzzKeMwuwcaupiFG8rEIO4J3TxKMeJJB3
+	 0npuSj9lapE93t/xQ+S29fthe8mf2wcoB3IFxh0PXGxn02Vh4zYAWHaYqkyG9IyP9jl+S
+	 rK//qYAvR6Sey2rsQxt6BKdbB0om6f6bTZhQqJL/ST49wWsBMPeZXcB65K/uJMDcSrg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798557838;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
+	bh=BjV5b+YoRUQT/aWryCe4dlT00c5V2enVBiZzb4L58vw=;
+	b=Uf2Df51oVfyRVxPaof8u5+8XUGFUi+0a4IdNZjE3a58uxLHKc9CTbvoCkhb0SFrH62Qk
+	 +5o8xmWHOplXjJB3LvEDSxj3AWKJjGtyWo8QTyfYrQ0XCOxtJ55O2qWTO8KWBDnYbg6a7
+	 t19p3MWU5pb7yNOOxnA4Z66S3FN3vg9JOfcuTbxU8XPbYEroVtkuIXd9zEMZ4UklmuF1W
+	 zSYAo47MxHB4FmXn5fTgETpwiZEvhS8SSQci5eprmoRQk8qFA11d8yhkLP2/3hhOyWOVm
+	 SB0d2RivGpOAPcfF4yQkefH/MeAdMLzNTLEf5eGUodoralTyJF4N8mA1BdgleR8xtbw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IlUYmVsl;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
+Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0D0606A31F;
-	Tue, 29 Dec 2026 15:23:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD40606A31F
+	for <linux-sunxi@lists.linux.dev>; Tue, 29 Dec 2026 15:23:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAD40606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IymOgo1h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DA0E1F000D9;
-	Tue, 29 Dec 2026 15:23:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798557807;
-	bh=XQzKLjGCNrQ0WuuS2X8/n/ihnsclk9KIvRT7XD61f6M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IymOgo1h2f+aW0KGKZee+lr2nPrn6zHCR/LGNtWDdYkvziAb1E858dKHkFUj7dc3W
-	 jQNMl82VtrHHSjDyCLByi6+GIlM7xh+4vT575P8MuKlghkeHEWX2UN9st7uKKiywdR
-	 R3VoUTn2GqbuKmIhR3ONhrQDHeUHiPf1vE5UiozAwVaisruOStMzRLxSP0G1JyOVFo
-	 MmZqncd+qJ231Q0xUnhdzQc6JqiyJuytB7y7SGQV9VrT+R3Um9RXbdeGKqUDfoG/Hh
-	 z239quHEKVReyV3Lo2zP5gVIwBAJgboob1CZbBICqNJNu1pi2XTO4nBv0oBRt/KbM/
-	 Y1A1MT/ETO56w==
-Message-ID: <sashiko-outbox-291719@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 01/29] dmaengine: add tasklet-backed channel BH
- helpers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Allen Pais" <allen.lkml@gmail.com>
-Cc: dmaengine@vger.kernel.org, linux-amlogic@lists.infradead.org, imx@lists.linux.dev, linux-arm-msm@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <597cef7c85ab46983cafdf311b9684727d5de66c.1798555165.git.allen.lkml@gmail.com>
-References: <cover.1798555165.git.allen.lkml@gmail.com>
- <597cef7c85ab46983cafdf311b9684727d5de66c.1798555165.git.allen.lkml@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IlUYmVsl
+Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-92110499585so69992336d6.0
+        for <linux-sunxi@lists.linux.dev>; Tue, 29 Dec 2026 07:23:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798557837; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EVRNFsZYaG1VUD9ZrMaZivQ5a7Cz+8yCaXj903NESNPXZ38+/dSsp4VW+sw+si0a5z
+         yJkBFnqSd0KRUy0bZ6FW6Lg5cOXo+ODjZWSuiZEcEHGc826nMxl1s4fLug46sgwf3Okb
+         CyjIArW+Bo2c/vbljotm38QsZGfBIz8D2QNyfzKWbFe+2BKuaY8sHhoK+mFDGXx+dyLJ
+         l/TTyCCAL8yZNjtZx9wNjgGn86xQmfBtEHzaVWRQ4DvR0nsc+Ikwcm8E6YpWclY1+w1h
+         Kdxy/BDw4Q5jIAQ0JeMWE4fffX3D42pmWjHX/17gvYNImtLo0qw0z9+4WoXSU8Bgx49n
+         HHOA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=BjV5b+YoRUQT/aWryCe4dlT00c5V2enVBiZzb4L58vw=;
+        fh=tTko2b7LahzhZXvvjoa8ahZMxoSY8UZff4rmVu3r0z4=;
+        b=dilnbHdwblQIilvVf908/4ANjVSwVkhgiWSNQxNN8gioDrmmsyowKR2KLKnUBbT1o4
+         Wx/KJwIETod6kOSN/pmZhNjQbQl/hR0oFyLcytI4rDGClBl27UzkW6ernMY6RgBSt9uk
+         St8UmTZe+2KkofvkKpxpS6BMpA6emA8UNLZxmIh58NmBvbvQKHVIAsXx8zbfDEpqNYKk
+         chk9FeeTWixY7P/p81VbXfwVDWReiByIa3K8MDz5XFj/R5soIX/6gLXf/OuDbSMuzNDU
+         ZccpUB2XvLQAFyZVqk4RMmoKOVtFuWkWF3OBGDmQ4H5gaYyhgd4QwzG9y3VNiyixIfCs
+         3NOA==;
+        darn=lists.linux.dev
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798557837; x=1799162637; darn=lists.linux.dev;
+        h=content-type:to:subject:message-id:date:from:mime-version:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=BjV5b+YoRUQT/aWryCe4dlT00c5V2enVBiZzb4L58vw=;
+        b=IlUYmVslcSZWZ2FZS5q09YqytfJpR37la14N+FNWnARuDGnK0cshlPhwjP+cNvFBxr
+         k0W1HH1xeQxfrqAPls1OXzeDAH4zISQOBY0uBAcoOMeUgH59lUmYhRPqK94ipW4LtC75
+         b1Tuddotxt+MLeuZnggm43C7AKEpENMoo1gMmnZMuDXb7lXSEZP2JN75nNxb1vX/AwvA
+         NyTMQiY2tRmT2PPLvvHzdB+3qZdWGhgbfBb1N05OsX4v2YGuQFdokKlEW57PSCTdxqoM
+         EpnGMVTpyojH/BR7gG9KQ4Ss8VDMLmHWDuvVMhRiujN9KrsuROAd1Qiz2qAEicu/BbIx
+         FXgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798557837; x=1799162637;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BjV5b+YoRUQT/aWryCe4dlT00c5V2enVBiZzb4L58vw=;
+        b=0f9w77cqke2eD+74m0auN97i178Py5nDB+3ZQsMViAsWiV8vLWlxu+DNIycTC4Pq7y
+         8qzwYZE+R9VyATro2ItlpZIt6jNF15+Pf9b1uy1FrwudqQC8t32zoRlzTYw2CxhgKyuN
+         beVKzL6E56bY/sYiUTy/p0jmhmPTuhQbWH/vGra0ixWLt9I2R5zBp+m0k9GaO1cYfhfH
+         FNC4ULjKUStR/gSKFAI3GWR07L9iUXE2Lind10srigsWaC9c+AwZIKOjqJZWQ1gDtGKq
+         ADNV3VQ7lEwlcZzvyqLBcKLzZG5FpVMtgltKpTp+BEDUsoqPTqhajywLeFSkzWBNeHd3
+         GOlg==
+X-Gm-Message-State: AB4q+uFS+IebfG+RPznxMElgwbttFDFl9ivLCyEilgsXxwfPfAUxDGeb
+	E6fB3IMLMNCZme5DYgvh+sQGXHwi65WFEU6ROxtKTdRZKRX9gh6MNLJ/aoif8i5OwA9Ki1Edgj2
+	k/NcnrnQdYzsPojjKuy1hGHjhDp3sXC5cxfbOK6vUFNXg+C0=
+X-Gm-Gg: AZFdTZcHk9m8y1uQCPdaMVMIb3/bjefb5eTuavCTXIm7Lx37W/NGhAgZhavHdcXshyP
+	BPtC5ctJ9fmY123XzlAQ32EVD/V32g+JvWQslb3uHqxXWVMlaCMeeN2adzmY2niUA4zkZO80rrO
+	6fNv82VOiu9BVeUvOxJ5/B5kAErSLMLQPYNCqdvgyFchLCs6NlzCkcVycAY6Xo8MNytKr/Xl2aq
+	pQ3UB/4c8y61nT6gsbVIwHIldFl0k5GBdozY1nRB01o96zO8bH/PwdQdtowcpl8mt2tmTqQXiX4
+	/NJgJIOwnKGYcCgOc3EkaPEnOySgOXmKW5oiqP4VwSftTW80AMI6vXNuuYA8X6VYVlEsJjPawiy
+	Bv+JgzZqpHi9FpyDMVFfSKXLq1PvzjODDgRPFGVWrsLRCGMhGh3ZTPVmcAxI=
+X-Received: by 2002:a05:6214:2586:b0:926:545f:4231 with SMTP id
+ 6a1803df08f44-926545f42c3mr364944626d6.31.1798557836640; Tue, 29 Dec 2026
+ 07:23:56 -0800 (PST)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -61,55 +99,25 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 15:23:26 +0000
+From: Saam Shahrouzi <saam.shahrouzi@gmail.com>
+Date: Tue, 29 Dec 2026 18:53:45 +0330
+X-Gm-Features: Aa3M54pxJvQFyEJqACj_wch0ts_aBosvhWlGgW50YXacixB5eIC0Iyp9lIMtYI0
+Message-ID: <CA+N6nH1vrrz7WzoU04sxKjKqMpQ71QiQ=1XdvreVoLp7Ms2dYQ@mail.gmail.com>
+Subject: SPL sector location on Allwinner T507/H616 storage medium
+To: linux-sunxi@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dmaengine: k3-udma: udma_probe() mutates internal dma_chan
-  bh_work_fn
---
+Hi all,
 
-commit 74c0c61dfe531124b75b98992873c8e6785dc7ed
-Author: Allen Pais <allen.lkml@gmail.com>
+I'm working with an Allwinner T507 board and I'm trying to confirm the
+exact sector at which the BROM looks for the SPL/boot0 image.
 
-dmaengine: add tasklet-backed channel BH helpers
+From what I've gathered, the BROM checks sector 16 (8KB offset) first,
+and newer SoCs have a high offset fallback. could someone confirm
+whether the fallback exists and, if so, at which sector it looks?
 
-This commit introduces tasklet-backed channel bottom-half helpers
-(dmaengine_init_bh(), dmaengine_schedule_bh(), and dmaengine_kill_bh())
-and converts virt-dma and its direct callers from the private virt-dma
-tasklet to the new API.
+Also, are there any differences between eMMC boot and SD card boot
+regarding the SPL location?
 
-> diff --git a/drivers/dma/ti/k3-udma.c b/drivers/dma/ti/k3-udma.c
-> index 78a67cb9d6e00..14cf34dbe279c 100644
-> --- a/drivers/dma/ti/k3-udma.c
-> +++ b/drivers/dma/ti/k3-udma.c
-
-[ ... ]
-
-> @@ -5627,8 +5627,8 @@ static int udma_probe(struct platform_device *pdev)
->  		if (!uc->name)
->  			return -ENOMEM;
->  		vchan_init(&uc->vc, &ud->ddev);
-> -		/* Use custom vchan completion handling */
-> -		tasklet_setup(&uc->vc.task, udma_vchan_complete);
-> +		/* Override the default vchan completion handler */
-> +		uc->vc.chan.bh_work_fn =3D udma_vchan_complete;
->  		init_completion(&uc->teardown_completed);
->  		INIT_DELAYED_WORK(&uc->tx_drain.work, udma_check_tx_completion);
->  	}
-
-[Severity: Low]
-Should udma_probe() avoid writing directly to the internal
-struct dma_chan bh_work_fn field?
-
-vchan_init() hardcodes vchan_complete via dmaengine_init_bh(), which
-rejects a second call with WARN_ON(chan->bh_work_initialized). Directly
-assigning bh_work_fn bypasses that API, skips WRITE_ONCE() pairing with
-READ_ONCE(chan->bh_work_fn), and couples k3-udma to the internal BH layout.
-
-A vchan_init() variant accepting a custom callback, or a dmaengine helper
-to override it, would keep callers on the public API.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798555165.gi=
-t.allen.lkml@gmail.com?part=3D1
+Thanks,
+Saam
