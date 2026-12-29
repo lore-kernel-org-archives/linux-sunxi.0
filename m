@@ -1,95 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798557838;
-	b=rEyghzwTZufT7al2RvuSWJ18E+MC7EXnpjQSTbnBRKoejRh/1CFhcVINx+IK4Vxo6cEA
-	 WuXqtRu1juWF8E18TFlmjmIRABl/Q5qJd5JswAsShx93Uv71omkomyNL6p2Nq8PjmbKzw
-	 aTYJSnTgd3jbfTf3HC1DmD/nTESWQorNGsE/OzzKeMwuwcaupiFG8rEIO4J3TxKMeJJB3
-	 0npuSj9lapE93t/xQ+S29fthe8mf2wcoB3IFxh0PXGxn02Vh4zYAWHaYqkyG9IyP9jl+S
-	 rK//qYAvR6Sey2rsQxt6BKdbB0om6f6bTZhQqJL/ST49wWsBMPeZXcB65K/uJMDcSrg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798557838;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=BjV5b+YoRUQT/aWryCe4dlT00c5V2enVBiZzb4L58vw=;
-	b=Uf2Df51oVfyRVxPaof8u5+8XUGFUi+0a4IdNZjE3a58uxLHKc9CTbvoCkhb0SFrH62Qk
-	 +5o8xmWHOplXjJB3LvEDSxj3AWKJjGtyWo8QTyfYrQ0XCOxtJ55O2qWTO8KWBDnYbg6a7
-	 t19p3MWU5pb7yNOOxnA4Z66S3FN3vg9JOfcuTbxU8XPbYEroVtkuIXd9zEMZ4UklmuF1W
-	 zSYAo47MxHB4FmXn5fTgETpwiZEvhS8SSQci5eprmoRQk8qFA11d8yhkLP2/3hhOyWOVm
-	 SB0d2RivGpOAPcfF4yQkefH/MeAdMLzNTLEf5eGUodoralTyJF4N8mA1BdgleR8xtbw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IlUYmVsl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.219.51
-Received: from mail-qv1-f51.google.com (mail-qv1-f51.google.com [209.85.219.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.16
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798563480;
+	b=qnrRNcyFnZF4BM6GvrfNlQNJyNQFKCToA2WqqF/BXj77cuxL2cZS5lk+fun9hKXVckFr
+	 ZOeTg6y/Hzdnf59ThAD+KbFAgywAJV0Ox251++d/IJ1ZBnVQhz/Di6y+1jYgVs5R0DX3R
+	 7JnHCjTGZ6sDNev8ByGKzXm2l1FcMultlNXLt4UXvpbud5JbHQfcUdqjieJyY3m5pISYc
+	 IcOUEFWmbeRBjE7XHoadBtJTM9AVcP9FiYW5RdIHdrQTAKGAO3B+0M9rsYdWzZyUoZh0L
+	 Nf4d+IigNBt7u2CO86cozXUjqHEkzBnvBTv6nvsw8WCrF+ttGP5rCLn9VSQMEA+OcDw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798563480;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Fr/cMTLhzMPLdJDf7Vz68AYeFlkCHMYQp2W7bLT3P1Y=;
+	b=1tBGRSC9aygMmiRhnljuTc878lVCV6vTLJrb10qbGQAyyvlu+Oe2kqAam+rpdrNrV02j
+	 gpmPz13aForJvK6bWvhI0AE9oCOrHCoHIB8IgSJbtb0DFc6h+bxBoi87lRRkrTrSZEFyk
+	 32Ru8ANjUSPkQNCGgi7adTrVgIJ8vr6ov3TLmK6Xmd9PSBwMh3MLzm1PZ9mMVxABYa2QC
+	 Xlb7w/lrT52nsFi+YBs701srIa6aL5/ft9tEbcgugwbHFizfvIQkFbIojigEaRNNUW38v
+	 l7cjnW+pNxX8bv2PgVrEV5eueo+5D/rJS+UwfsXWUO+I4KkfMZ4/GxuXdNYEzz620Jw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=e4fLuvlt;
+	arc=none smtp.remote-ip=109.224.244.16
+Received: from mail-24416.protonmail.ch (mail-24416.protonmail.ch [109.224.244.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAD40606A31F
-	for <linux-sunxi@lists.linux.dev>; Tue, 29 Dec 2026 15:23:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAD40606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5F23606A682
+	for <linux-sunxi@lists.linux.dev>; Tue, 29 Dec 2026 16:57:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5F23606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IlUYmVsl
-Received: by mail-qv1-f51.google.com with SMTP id 6a1803df08f44-92110499585so69992336d6.0
-        for <linux-sunxi@lists.linux.dev>; Tue, 29 Dec 2026 07:23:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798557837; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EVRNFsZYaG1VUD9ZrMaZivQ5a7Cz+8yCaXj903NESNPXZ38+/dSsp4VW+sw+si0a5z
-         yJkBFnqSd0KRUy0bZ6FW6Lg5cOXo+ODjZWSuiZEcEHGc826nMxl1s4fLug46sgwf3Okb
-         CyjIArW+Bo2c/vbljotm38QsZGfBIz8D2QNyfzKWbFe+2BKuaY8sHhoK+mFDGXx+dyLJ
-         l/TTyCCAL8yZNjtZx9wNjgGn86xQmfBtEHzaVWRQ4DvR0nsc+Ikwcm8E6YpWclY1+w1h
-         Kdxy/BDw4Q5jIAQ0JeMWE4fffX3D42pmWjHX/17gvYNImtLo0qw0z9+4WoXSU8Bgx49n
-         HHOA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=BjV5b+YoRUQT/aWryCe4dlT00c5V2enVBiZzb4L58vw=;
-        fh=tTko2b7LahzhZXvvjoa8ahZMxoSY8UZff4rmVu3r0z4=;
-        b=dilnbHdwblQIilvVf908/4ANjVSwVkhgiWSNQxNN8gioDrmmsyowKR2KLKnUBbT1o4
-         Wx/KJwIETod6kOSN/pmZhNjQbQl/hR0oFyLcytI4rDGClBl27UzkW6ernMY6RgBSt9uk
-         St8UmTZe+2KkofvkKpxpS6BMpA6emA8UNLZxmIh58NmBvbvQKHVIAsXx8zbfDEpqNYKk
-         chk9FeeTWixY7P/p81VbXfwVDWReiByIa3K8MDz5XFj/R5soIX/6gLXf/OuDbSMuzNDU
-         ZccpUB2XvLQAFyZVqk4RMmoKOVtFuWkWF3OBGDmQ4H5gaYyhgd4QwzG9y3VNiyixIfCs
-         3NOA==;
-        darn=lists.linux.dev
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798557837; x=1799162637; darn=lists.linux.dev;
-        h=content-type:to:subject:message-id:date:from:mime-version:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=BjV5b+YoRUQT/aWryCe4dlT00c5V2enVBiZzb4L58vw=;
-        b=IlUYmVslcSZWZ2FZS5q09YqytfJpR37la14N+FNWnARuDGnK0cshlPhwjP+cNvFBxr
-         k0W1HH1xeQxfrqAPls1OXzeDAH4zISQOBY0uBAcoOMeUgH59lUmYhRPqK94ipW4LtC75
-         b1Tuddotxt+MLeuZnggm43C7AKEpENMoo1gMmnZMuDXb7lXSEZP2JN75nNxb1vX/AwvA
-         NyTMQiY2tRmT2PPLvvHzdB+3qZdWGhgbfBb1N05OsX4v2YGuQFdokKlEW57PSCTdxqoM
-         EpnGMVTpyojH/BR7gG9KQ4Ss8VDMLmHWDuvVMhRiujN9KrsuROAd1Qiz2qAEicu/BbIx
-         FXgQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798557837; x=1799162637;
-        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BjV5b+YoRUQT/aWryCe4dlT00c5V2enVBiZzb4L58vw=;
-        b=0f9w77cqke2eD+74m0auN97i178Py5nDB+3ZQsMViAsWiV8vLWlxu+DNIycTC4Pq7y
-         8qzwYZE+R9VyATro2ItlpZIt6jNF15+Pf9b1uy1FrwudqQC8t32zoRlzTYw2CxhgKyuN
-         beVKzL6E56bY/sYiUTy/p0jmhmPTuhQbWH/vGra0ixWLt9I2R5zBp+m0k9GaO1cYfhfH
-         FNC4ULjKUStR/gSKFAI3GWR07L9iUXE2Lind10srigsWaC9c+AwZIKOjqJZWQ1gDtGKq
-         ADNV3VQ7lEwlcZzvyqLBcKLzZG5FpVMtgltKpTp+BEDUsoqPTqhajywLeFSkzWBNeHd3
-         GOlg==
-X-Gm-Message-State: AB4q+uFS+IebfG+RPznxMElgwbttFDFl9ivLCyEilgsXxwfPfAUxDGeb
-	E6fB3IMLMNCZme5DYgvh+sQGXHwi65WFEU6ROxtKTdRZKRX9gh6MNLJ/aoif8i5OwA9Ki1Edgj2
-	k/NcnrnQdYzsPojjKuy1hGHjhDp3sXC5cxfbOK6vUFNXg+C0=
-X-Gm-Gg: AZFdTZcHk9m8y1uQCPdaMVMIb3/bjefb5eTuavCTXIm7Lx37W/NGhAgZhavHdcXshyP
-	BPtC5ctJ9fmY123XzlAQ32EVD/V32g+JvWQslb3uHqxXWVMlaCMeeN2adzmY2niUA4zkZO80rrO
-	6fNv82VOiu9BVeUvOxJ5/B5kAErSLMLQPYNCqdvgyFchLCs6NlzCkcVycAY6Xo8MNytKr/Xl2aq
-	pQ3UB/4c8y61nT6gsbVIwHIldFl0k5GBdozY1nRB01o96zO8bH/PwdQdtowcpl8mt2tmTqQXiX4
-	/NJgJIOwnKGYcCgOc3EkaPEnOySgOXmKW5oiqP4VwSftTW80AMI6vXNuuYA8X6VYVlEsJjPawiy
-	Bv+JgzZqpHi9FpyDMVFfSKXLq1PvzjODDgRPFGVWrsLRCGMhGh3ZTPVmcAxI=
-X-Received: by 2002:a05:6214:2586:b0:926:545f:4231 with SMTP id
- 6a1803df08f44-926545f42c3mr364944626d6.31.1798557836640; Tue, 29 Dec 2026
- 07:23:56 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=e4fLuvlt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1798563477; x=1798822677;
+	bh=Fr/cMTLhzMPLdJDf7Vz68AYeFlkCHMYQp2W7bLT3P1Y=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=e4fLuvlt3mEpa9F3wHapH3SMQsyT3/FpjzDv2fqo7B47CtzRLQ3tbHLXK6OVWGmKZ
+	 UoyHJy5hxBSTfS3q9P5y2gktjs3W9chJOC7tEcK8dvxDnOthb5hAbLsuAobMvE1fNr
+	 5FqEOPNTNrx91VwHfjEJg+1RBOUXVOfVqgB6xJPleStaP83+Vbn2WcFXFOWEOLOGbg
+	 HHCcAKUh99uk6XsLV33GHaQRrVhy9R2sb0Y8v6/YEaw8Z+Okl5reoiCk09Jy9Rj92u
+	 PIKHceVUnRNv6ZwQwwLxqFKK5nw3cAWQ7fZFxNL9vec3kO2UmsKDwcNKXkmXd7rn3o
+	 PWkAGdfpV14fA==
+Date: Tue, 29 Dec 2026 16:57:53 +0000
+To: Enzo Adriano <enzo.adriano.code@gmail.com>
+From: Norman Herms <dockseed@proton.me>
+Cc: wens@kernel.org, Linus Walleij <linusw@kernel.org>, Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>, Andre Przywara <andre.przywara@arm.com>, Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Alastair D'Silva <alastair@d-silva.org>, Daniel Golle <daniel@makrotopia.org>, =?utf-8?Q?Paulo_Jos=C3=A9_Rolim_Braga_Filho?= <paulojjj@gmail.com>, linux-gpio@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value on A733
+Message-ID: <GsSfLn7gaQJUMjo5981L49dJm0iAb1mU49hi6i2h6CESwcd28ey7YHgDvbMCxaXeSfN-Mn7w5oLZ7SanirGl3Jd12uzl6V2I8vzNZV9gfQk=@proton.me>
+In-Reply-To: <20261226-1905Z-a733-pinctrl-rev-reply@gmail.com>
+References: <20261221131357.2904549-1-wens@kernel.org> <20261224-0345Z-a733-pinctrl-auto-reply@gmail.com> <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com> <CAGb2v66SPP4rKPT6H4hLwH3kPUSO8VeX8jDAZ1wS0xRUOBWtkw@mail.gmail.com> <20261226-1905Z-a733-pinctrl-rev-reply@gmail.com>
+Feedback-ID: 144388465:user:proton
+X-Pm-Message-ID: a615c516a0868d68d265408e731fbcc4c81af328
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -99,25 +64,60 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-From: Saam Shahrouzi <saam.shahrouzi@gmail.com>
-Date: Tue, 29 Dec 2026 18:53:45 +0330
-X-Gm-Features: Aa3M54pxJvQFyEJqACj_wch0ts_aBosvhWlGgW50YXacixB5eIC0Iyp9lIMtYI0
-Message-ID: <CA+N6nH1vrrz7WzoU04sxKjKqMpQ71QiQ=1XdvreVoLp7Ms2dYQ@mail.gmail.com>
-Subject: SPL sector location on Allwinner T507/H616 storage medium
-To: linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Hi all,
+Hi Chen-Yu,
 
-I'm working with an Allwinner T507 board and I'm trying to confirm the
-exact sector at which the BROM looks for the SPL/boot0 image.
+On Fri, Dec 25, 2026 at 01:29:57AM +0800, Chen-Yu Tsai wrote:
+> Norman, Paulo, Enzo, Alastair: could you check VER_REG (0x03000024 with
+> bit 15 set), GPIO_POW_VAL (0x02000048) and SGPIO_POW_VAL (0x07025348) on
+> your A7S / A7A / A7Z / Orange Pi 4 Pro boards? For example:
 
-From what I've gathered, the BROM checks sector 16 (8KB offset) first,
-and newer SoCs have a high offset fallback. could someone confirm
-whether the fallback exists and, if so, at which sector it looks?
+My Cubie A7S with eMMC is Rev B. This is your sequence, read today on our
+6.18.71 kernel:
 
-Also, are there any differences between eMMC boot and SD card boot
-regarding the SPL location?
+  VER_REG            0x03000024  0x19038101
+  GPIO_POW_MOD_SEL   0x02000040  0x0119ADB0  (on our kernel)
+  GPIO_POW_VAL       0x02000048  0x020BAC80
+  SGPIO_POW_MOD_SEL  0x07025340  0x000AAAAA
+  SGPIO_POW_VAL      0x07025348  0x0000000A
+
+PF reads 0b11 here. The SD card was running SDR104 at 1.8 V. Another A7S
+of mine, without eMMC, gave the same five values on our 6.18.70 kernel.
+
+> AFAIK, HS400 is not supported in mainline, but HS200 is probably a good
+> enough test case.
+
+The eMMC is on PC, supplied with 1.8 V. On 22 December I tested all four
+values on this board. I changed only the PC field, while the card was
+runtime-suspended, so the resume initialised the card again with the new
+value. "4/4" means that 128 MiB of random data read back correctly four
+times at 200 MHz:
+
+  PC     HS200   HS400ES
+  0b00   0/4     0/4
+  0b01   4/4     4/4
+  0b10   0/4     0/4
+  0b11   4/4     4/4
+
+Every failure was -110 at the switch to the fast mode. This fits the
+Rev B table for PC as well, with 0b00 and 0b10 =3D 3.3 V, 0b01 =3D auto and
+0b11 =3D 1.8 V. GPIO_POW_VAL was 0x020BAC80 every time.
+
+Enzo, this should answer your two questions: with 0b10 in PC neither
+HS400ES nor HS200 works on this board.
+
+This is one board with one eMMC, on our 6.18.70 tree at that time, with our
+own mmc and pinctrl patches. I did not run your patch itself.
+
+One correction to my mail of 27 November that Enzo linked: I have not
+tested a boot where the boot chain leaves 0b10 in PC. I only changed the
+field at runtime.
+
+I can boot the new version on the A7S without eMMC, with the SD card on PF.
+
+Measured by AI agents (Claude) on my boards.
 
 Thanks,
-Saam
+Norman
