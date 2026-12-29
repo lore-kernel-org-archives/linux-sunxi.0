@@ -1,100 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798578498;
-	b=etGlLVaE/SCoP33q6jB+8xs2+Qs0Y8WZ7+zbjo3l5OoTJi85Hnd7aLNdV/JS4fKhvBs6
-	 8x33Rc0Yj0JssMpUHC6q1FKve0dLki44b/W9BYfmMinGRjp1GAOVTS+buNotqi3Rdi1gn
-	 zEMKOgzBCVFB4m7szHA5+o+aPoQJhjL7xfPYTEY9xeWFZJvH7NmVb1yK0nmxDhJdjiwzt
-	 k+d4LVqmAbqySNKZaerF1dflPueFCNsEAKKbcHE31R9tgtWblc4KeN1U7zRl9kfokoJk/
-	 CMcmR9bFiI25XhBn9SSKJq6512k7HeEx57QwRP4cjafqWbEko3b81q4pvbpHMc/S1iQ==
+	t=1798579277;
+	b=P6HLxzLkN/apjmZu4eddrkEKoyXBm8AsHy0qRrvUoiQUHYbTzScRH2CN7dMvLFsbQ5Aq
+	 aOeay+muZeUAg0mj2vnlAFVpLCAnDdUCLVPVTcQ+L0gj/pYkzTpR9eMBLKnCJ/kT2I8+X
+	 fY1SHL02qNlaXv5It/SDUPHMKzn28+7EI4fOh1uNx8Up7uy++FKa9+w1GR+4LO9xp1aFL
+	 /DCnWeG+Pb+X7o4+t9hOExQKYN96OgCHqXSkdV4bP8J9KHkXVfO8UBR3YoZ53KCTjKIzj
+	 +fvTAqwZ2PJ3V0yZ9oFSZ0IpsLWFvnhe6hk9l7pGtz+Qj/bDgkGM6bBYwM5b55y1K0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798578498;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6S/lLexdJiwV0PsXzIT1hL4FqIeZR/EYncslQ/TZpeY=;
-	b=obHYkO50UgGjzTM+4PfO/2Xq53gSMjyIW0x8DP7vatvrXgHfaeQhlp8uRf4QIO/F1Z6w
-	 H5cOqxYUDs/p0f4gxCb/Ghpvs5c9eDPpsBDnwsmanqgNsgLpTFwvjlblM+6kSXnIjCFPI
-	 czh4r9iBfu42uCqVDtC2BaBidG899x5RVZ4cZeNKnPofMSy2m5VwLmB+t9dyE+vCYZxSU
-	 Lrt4gQ0ryri/ihr0wOndPHKdUKBg1nIdIaXUIx9DBhzlJ9igom+5mDtMYZMrKz1sySx6Q
-	 Hk9GNGq/YOHRrno1ghf5C2OgcaklHwh1OX6a62/9FTJKPn8UewpMU7+p+Udu/rER/xQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798579277;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=2a1YYEH6TIjS1s8AfhOg8HYx4FUPEpPpbTTmuTXt9/I=;
+	b=1zn7aq7LvxTrk8JmX5RPXonWmc7mNKC+fU8SBlJHKWCSXr7eY1TqSXvbEKwYms6s36qQ
+	 Ji70PuSe1o62QspdLnTVSmH9lTarNS8zHp+ZWTIaAyOJyhYhKp46WHLnq7pgTUMeaQr1/
+	 Fjrg3+TcFSbw86Rr+oRhLOUfCPgzyglZB0n4tKHyBUWpIZiHQ1cJJxorB8OBHG4CjTyu8
+	 0AlI3fFyTcOVhYegg+wsymNjxl/I197Whdh1TXInf4t49SknGUHNviMv5EfkEwPNnP5v/
+	 aYWkIo4/1mrTyetRwtWu/C8++HgnI7S/tgdgFaeH5ZgaJzVPFfDtGvIK6RNFcMs+z5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sStXrARE;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtNHnQuz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03BFD606A682
-	for <linux-sunxi@lists.linux.dev>; Tue, 29 Dec 2026 21:08:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03BFD606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD9F606A31F
+	for <linux-sunxi@lists.linux.dev>; Tue, 29 Dec 2026 21:21:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sStXrARE
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so60159205e9.2
-        for <linux-sunxi@lists.linux.dev>; Tue, 29 Dec 2026 13:08:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798578496; x=1799183296; darn=lists.linux.dev;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6S/lLexdJiwV0PsXzIT1hL4FqIeZR/EYncslQ/TZpeY=;
-        b=sStXrAREsQjMQFB21TmtON4vAPXJrpu4qjmHZU/UKlxfaNSVWLJoCKrzPZr/PkKwLi
-         SIzoxfj0imUw9M4uXueNI6vrQ4BskUGD41NkhyDU9ElrmGnqhcSZ4O/F6UR4qbsmGaB+
-         ULa/fWdExrASAMyQpf/gr40Te/Rdq1u2wrQmM+oBpq/3T8+qQKqEZs1/NDmDrKLTNG/W
-         cXcwlHw8UMEebz2hqf9sCpzCrAk2r0eifxlX0y843DDLHGp6v6jhrmwC6X5K6wvPphSB
-         hWIS5gABHTFCySx50zEm/y4bNsQG2CcKS3WOAnG8sxEfO3vuJuaCbNiSmmIdMSA/WPrj
-         OrsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798578496; x=1799183296;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6S/lLexdJiwV0PsXzIT1hL4FqIeZR/EYncslQ/TZpeY=;
-        b=PxZY62c8gnEcKZEqEUcTdB9/1STrRwpIHuup0iGLUbhkgvvjLwOSAOhqrQ7dKkvBYI
-         1WoF1275hPrJnn4EKtxMrEh6fNCfm8k4qnoaOYTk0NvzwWIPhMUz0f1MliabIPNNxFLb
-         J0tzRsI9xmeqJI7XWYQojhxj4xwQCsFkFP/hx5IfXN53NICVZQIZ/GDC+pWptbvwjjYA
-         +EaPkuT7EmQZ39/wo5jCD2pzffd70VmN/aCyjsb8BSflV/Swg3is2FighLIognGYc0D3
-         N4pcDVm3WxFuRjMmLXgC/sFTkMHHGgsN8zN2gGYd9D3AnMad+mCEg3C2Ima2yLA+eJp9
-         BvzQ==
-X-Forwarded-Encrypted: i=1; AL+hErG2mJM7FWhfnmHn+eizv4+wEzlVBsSmZKu+63DKKHwX6efsDVAgP6WqGnhR3wrj/+vlNeamlQ16eHdjKg==@lists.linux.dev
-X-Gm-Message-State: AB4q+uFIJKNzbXmMPpHJOScoWErKIaSbTH52zVT4GMvetwvhdJIiuOEm
-	9TKKU9j9zbF7MkzQvAQjJ+d7vpxC1t0e+HfJ7h9O3KAGOGChrvGUuTQn
-X-Gm-Gg: AZFdTZejOKHYIlGL6o3LQZ/yyUV+tqMlUHPDCeieHTDKUhwZ9GgOYh8HIztRHAezhWz
-	rXE0tUbqX60ZO5UrHHYs2ByIZ9ALANvJrN3Oo7BRa9Kas+m7eZed2ED7z/loYtWifuPRS2Io583
-	R3uSTmv89mIXFHxb0fSR5oARXchungntFLLFCRWuvRrILbKEUHOJ6EJmLm+11I7bKQTbe/kyJFm
-	p9c5eURYzhrl1eqoC051ZfxFiG4SiU+iOH6vs5Xz0eiaR6IyylrNbok/g2D8QPshkgrivcO6pJT
-	2g8KcbzCq8m1yRnH+PKr0vRDO8WtHNom8xvxAWiEISzpJw+DG61Hch8vyfR5ubHMl1s2IkIV3Eo
-	TjaVXtVrKVEvlDOABmvbeN9Kjec1ZddZoTGCzMEgv6r5LYIKD0du25dAVPuWOZhnRJ2RazvdXan
-	mNrtPPY1Rk7ro84Pt1JeSgyfDF5sdNGnqho4+HkxD2EUoHxrT+7oVIF2U7I3cYzBoe0PsfB5QBo
-	R9JB/Cr67j2aIqA85UJZEI2ei4kGX1bqFgTu7YSzgAvo5Sma4t3Zec1+fYIJTO53k68t04T/BHj
-	vYNh+XhAIojLGMMozU93TI6J7H0MYJ4gA/esA8Pnclh7Qbv7gADx0e3/G2Utx1jvRpMqMMLb6lm
-	XgEMvNONphdMpD9Rl6d032svCPRHdfPyj7apJGjkAOHaP/KSN3sr7ehUhgg==
-X-Received: by 2002:a05:600c:3509:b0:4bf:3937:a99 with SMTP id 5b1f17b1804b1-4bf39370d84mr98633905e9.11.1798578496119;
-        Tue, 29 Dec 2026 13:08:16 -0800 (PST)
-Received: from fast-linux-poke (2a02-1810-4e2e-a00-dcd6-2c06-bf3c-f73c.ip6.access.telenet.be. [2a02:1810:4e2e:a00:dcd6:2c06:bf3c:f73c])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef02241455sm66180665f8f.23.2026.12.29.13.08.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 13:08:14 -0800 (PST)
-From: Igor Klochko <igor.klochko@gmail.com>
-To: daniel.lezcano@kernel.org,
-	tglx@kernel.org
-Cc: wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	megi@xff.cz,
-	felixonmars@archlinux.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	Igor Klochko <igor.klochko@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] clocksource/drivers/timer-sun4i: Never program an interval of 1 tick
-Date: Tue, 29 Dec 2026 22:08:05 +0100
-Message-ID: <20261229210805.189766-1-igor.klochko@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtNHnQuz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBEEE1F000DA;
+	Tue, 29 Dec 2026 21:21:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798579276;
+	bh=2a1YYEH6TIjS1s8AfhOg8HYx4FUPEpPpbTTmuTXt9/I=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=dtNHnQuzFNitfccJ+U1EnY69jDgBxH+UOS3VD7M7JMIAKza+bLqiUe6jdfZKnjFvW
+	 qFdrps+n/Ohwqa6COU/mf+qmux+uhANi0crri75SMvqKpz3SwhUq4d8lWRGVqAzY5v
+	 suvccA+8QE4dEgxzqHjrKYdwcbDnYQms27rLlrBWGiujNrgah96cajElw8NqgNPGx1
+	 YKcC9q404evbbXaf7LwcLUMru1b2xLfgAL0K446VP66ShE2VeVTmAC0GQx1DOY3Pjd
+	 hAElSgV7KPk9FVaTJzwwiQsbuiX4AjLJog91uvxMan5WOiHnG9vhpPqq2L6oqO31Oj
+	 5Y/9J6Ugo3AUA==
+Message-ID: <sashiko-outbox-292102@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] clocksource/drivers/timer-sun4i: Never program an
+ interval of 1 tick
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Igor Klochko" <igor.klochko@gmail.com>
+Cc: linux-sunxi@lists.linux.dev
+In-Reply-To: <20261229210805.189766-1-igor.klochko@gmail.com>
+References: <20261229210805.189766-1-igor.klochko@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -104,91 +60,64 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 29 Dec 2026 21:21:16 +0000
 
-A sun5i board (PocketCHIP) stopped scheduling during a long write to NAND. It
-still answered pings, but every sleep and timeout lasted forever. The tick
-was overdue and no timer interrupt was pending:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] clocksource/timer-sun4i: stop-at-1 workaround fails in
+  periodic and init paths
+--
 
-  TMR0_CTRL 0x85, TMR0_INTV_VALUE 238271, TMR0_CUR_VALUE 1
+commit 945ca7640317234c86cb0169f55791bea261bd44
+Author: Igor Klochko <igor.klochko@gmail.com>
 
-Tests on the unused timer 2 of the same SoC, with the register accesses of
-this driver, show how it gets there:
+clocksource/drivers/timer-sun4i: Never program an interval of 1 tick
 
- - The timer is stopped when its counter is at 1. Its interrupt is already
-   pending at this point.
- - The next start has no effect, the timer does not count.
- - The interrupt handler acknowledges the interrupt and programs the next
-   event. This start works, unless the interval of the start before it was
-   1. In that case the timer stays dead, with no interrupt left to recover
-   from it.
+This commit increases the clockevent minimum delta in sun4i_timer_init()
+from TIMER_SYNC_TICKS + 1 to TIMER_SYNC_TICKS + 2 so
+sun4i_clkevt_next_event() never programs an interval of 1 tick.
 
-An interval of 1 is what sun4i_clkevt_next_event() programs for the
-shortest event since commit d21808328225 ("clocksource/drivers/timer-sun4i:
-Advertise a real minimum delta"). The core asks for that event since commit
-d6e152d905bd ("clockevents: Prevent timer interrupt starvation"), which
-uses min_delta_ticks directly. Before that, min_delta_ns kept every event
-at 1 us or more, which is far above the limit at 24 MHz.
+> diff --git a/drivers/clocksource/timer-sun4i.c b/drivers/clocksource/time=
+r-sun4i.c
+> index c2d04ab7cf2d3..9624b9ab3733c 100644
+> --- a/drivers/clocksource/timer-sun4i.c
+> +++ b/drivers/clocksource/timer-sun4i.c
+> @@ -207,8 +207,13 @@ static int __init sun4i_timer_init(struct device_nod=
+e *node)
+>  	/* clear timer0 interrupt */
+>  	sun4i_timer_clear_interrupt(timer_of_base(&to));
+> =20
+> +	/*
+> +	 * A timer that is stopped when its counter is at 1 does not count
+> +	 * after the next start. The pending interrupt gets it going again, but
+> +	 * not if that start had an interval of 1. So never program less than 2.
+> +	 */
+>  	clockevents_config_and_register(&to.clkevt, timer_of_rate(&to),
+> -					TIMER_SYNC_TICKS + 1, 0xffffffff);
+> +					TIMER_SYNC_TICKS + 2, 0xffffffff);
 
-Raise the minimum delta by one more tick, so that the shortest interval is
-2. The start after a stop at 1 still has no effect then, but the pending
-interrupt always recovers from it.
+[Severity: Medium]
+Does relying on the pending interrupt to restart timer 0 work in periodic
+mode?
 
-Results for the sequence above, about 780000 runs each:
+sun4i_clkevt_set_periodic() stops timer 0, writes the interval, and
+issues a single sun4i_clkevt_time_start().  If the stop catches the
+counter at 1, that start has no effect.
 
-  shortest interval 1: stopped at 1 in 31841 runs, dead in 31841
-  shortest interval 2: stopped at 1 in 32379 runs, dead in 0
+When the pending interrupt fires, sun4i_timer_interrupt() clears it and
+calls tick_handle_periodic(), which returns without reprogramming a
+periodic clockevent device.  That leaves the system tick permanently
+stalled with no pending interrupt left.
 
-Fixes: d21808328225 ("clocksource/drivers/timer-sun4i: Advertise a real minimum delta")
-Cc: stable@vger.kernel.org # 7.1+
-Signed-off-by: Igor Klochko <igor.klochko@gmail.com>
----
+The same stall can happen in sun4i_timer_init() above, where
+sun4i_timer_clear_interrupt() clears any pending interrupt before
+clockevents_config_and_register() starts the timer, or on
+sun4i_clkevt_shutdown() to sun4i_clkevt_set_periodic() transitions.
 
-Notes:
-Validation and text for this patch was AI assisted.
+Handling counter =3D=3D 1 directly in sun4i_clkevt_time_stop() with a
+recovery start (using an interval of at least 2) and stop would avoid
+leaving timer 0 stuck across all modes and transitions.
 
-    Tested the register sequence, on an R8 (PocketCHIP), timer 2, through /dev/mem.
-    Other SoCs that use this driver (A10, A23, V3s, F1C100s, D1) were
-    not tested.
-    
-    "Wait for pending reload before CTRL write" by Ondrej Jirman reports the same
-    symptom on an A13. Waiting for TMR0_RELOAD does not help in the sequence
-    above: 15393 of 15393 stops at 1 ended dead. The bit was never set when the
-    timer was stopped in my tests. So this may be a second problem, or the same
-    one.
-    https://ratatoskr.run/linux-sunxi/2026/07/17318628/t
-    
-    An alternative is one more start and stop in sun4i_clkevt_time_stop() when
-    the counter is at 1. It also gives 0 dead timers and avoids the start without
-    effect, but needs one more register read for every event.
-    
-    Kernels before 7.1, and the longterm branches up to 6.18.y as of today, do not
-    have d6e152d905bd and should not need this.
-
- drivers/clocksource/timer-sun4i.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/clocksource/timer-sun4i.c b/drivers/clocksource/timer-sun4i.c
-index c2d04ab7c..9624b9ab3 100644
---- a/drivers/clocksource/timer-sun4i.c
-+++ b/drivers/clocksource/timer-sun4i.c
-@@ -207,8 +207,13 @@ static int __init sun4i_timer_init(struct device_node *node)
- 	/* clear timer0 interrupt */
- 	sun4i_timer_clear_interrupt(timer_of_base(&to));
- 
-+	/*
-+	 * A timer that is stopped when its counter is at 1 does not count
-+	 * after the next start. The pending interrupt gets it going again, but
-+	 * not if that start had an interval of 1. So never program less than 2.
-+	 */
- 	clockevents_config_and_register(&to.clkevt, timer_of_rate(&to),
--					TIMER_SYNC_TICKS + 1, 0xffffffff);
-+					TIMER_SYNC_TICKS + 2, 0xffffffff);
- 
- 	/* Enable timer0 interrupt */
- 	val = readl(timer_of_base(&to) + TIMER_IRQ_EN_REG);
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-2.98.0
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229210805.1897=
+66-1-igor.klochko@gmail.com?part=3D1
