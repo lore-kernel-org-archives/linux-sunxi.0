@@ -1,56 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798534732;
-	b=LVA/EdpUGipkBIW7jMBGbUMB7ZwjhXDE7FgaQjTeIutPEN7mIP7b3E02Eu5z5g8oskcp
-	 y9bbFo1YExr6qmf3upE5dNciX3HC3P5ajRADbPHWxKtLLvgabW9L4jj2P9UJxGWkTGK7/
-	 tkidevYYXgCaa+jcP4QMoGLUxCpEtEBl4vhLpAgjSDXWlRbREYQOSiNdANqQWJ/D4toho
-	 QSqgzSX1OEEPg7W9mOXbOU9V+b1dC/Ziq3Qef2tU/K/ByKGW+t1ie38b3Guakimigpk23
-	 eSFa64STB8gLyBP8pTYHD37t/PB/4dosRV4Zunucbm9dkknr4OYlJqx389pP1wY8Ajw==
+	t=1798537653;
+	b=O3wa/rylnttNk6FxdXbfTUTh6USOyRXhxopA5tMoyaQ0JYb9ovf3mgTDkdcNEjBRTV2D
+	 he/CSENUH3wFbx9iuRXbXDo7UOjmG3b6Yhfhkn4ppN66lWbSXGiMyPSuaeR5UOBxkkY15
+	 8WEjFf0W9si7fcIvxCqU4afK1EgB9Wm5tGX+6NF60IjK4cjlYMLOrOQLTNdTxFNAaSL/3
+	 PGamOGyhhNGPwtx/GxXqMg+352cCCq+/kqIxrTJ3zh8br7BicXc9y/YF+s77p+xxXEYnG
+	 6LGqWrNvmAIPyfBRayA5PjtBfmZjMflE4UTA6WcJmRPvmgaH/BMdbWBXwK4K9I4W+Lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798534732;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=9lggtyf5yMtIJqX6F2lZYXPPrA8Hb1sxKqcnH427clU=;
-	b=MIjvLwpxqhVdFUDsoYnW3FnPY3s8V0hK3BEKV/4TyBghH4Xrst8o+Rg8inrj+AC8S2eb
-	 rEbL4suS38aZW6COtcHFBy/ULaB5s3nwW+8XIiKlDH097LdDGJz74U1Gg+C4ZUvSSaqpo
-	 gvPwGFKiP1xfCDQasBUNw9+m6z14EUYYQF9k8oDElq42HcgALkqI7+uCjdrNYh0OOjOSV
-	 CqMg3zXPBMNWA66Rms1luh9ollxwXOCecKVBOW9HGeFpS2ahXTlVXJYzSPVEEkYQn2jOS
-	 BOuV+l65ME2nIxtvCk2RzPvOZHk2x4wRkjFnh8MvRYTkAkNMWEjmgSgSdOpRQQ/Rhnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798537653;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=OtbwsdTFwbodVsimgV1I53biVMbLao3u+QwwtagckfM=;
+	b=07+k60C7q209kN3WWMSWEbnz+3Bn2OSDPpIh47u4wjP1ctdq8CT3Su4loX1GsRknF44G
+	 qA1WeUAQEgD4J6nFZj4cY0KSc8K/YGGOv0OY8EdmiOTMLrhJp24fci4A0Y8lrStw/arrM
+	 +z+ZnzRsxS9Qt1iK4CStiSCc7QAQcwVIanb63xIoRa5mLK2UOjQXUE0BV03vvhptbhCKZ
+	 iQZ2sQMH3ZXy6H+i3Xds8s3Mq6JRdKXFE29FCc5DOj972TJbsfftnhO73PvByFoagU5Ew
+	 g8eVtChoNN8wKwmN7hC8BNCE5wmDBtCNReVOtP3cvLoYUyIbY4KxAd3odrF6Y3jt6zA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8xkawhx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KscVF48N;
+	arc=none smtp.remote-ip=74.125.225.64
+Received: from mail-wr2-f0.google.com (mail-wr2-f0.google.com [74.125.225.64])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 284E6606A31F;
-	Tue, 29 Dec 2026 08:58:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0855C606A31F
+	for <linux-sunxi@lists.linux.dev>; Tue, 29 Dec 2026 09:47:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0855C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8xkawhx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F6031F000E4;
-	Tue, 29 Dec 2026 08:58:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798534731;
-	bh=9lggtyf5yMtIJqX6F2lZYXPPrA8Hb1sxKqcnH427clU=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=N8xkawhxII34HV8XIN8OM/uLJu24OYEIBMdN6/HLEB+SKCSUtD9SF7+lqc0OrtJ/Y
-	 P17ZwrGkZ8VeYS/SKE+eqAh/Hqf8z03+XRLudd24sl4duvla/7wIJYOs1YTFaozS8E
-	 FO1E9fcPukZZPxaBhs4wlUxk73xlpBoICKO9wmNmUIV3zmZCfJ2UjOcpcIInG0vIFT
-	 8WaK6PAsjYTPQRKnW3GYDd+kPsQcvw506XV/zqnU7ia1n//JJ28sDY4XGzw8X1mVDS
-	 SRbtMr9o6oeUKFuKQjR1+c9qE6fp+V59BJgCid6A417eLRg9NSzl8MxtAoUJJv1QRs
-	 Y9Qziwwdup3HQ==
-Message-ID: <sashiko-outbox-291300@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dmaengine: sun6i: Fix a race on vchan descriptor that
- terminate_all() released
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Ginger Li" <ginger.jzllee@gmail.com>
-Cc: dmaengine@vger.kernel.org, linux-sunxi@lists.linux.dev, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261229084359.18876-1-ginger.jzllee@gmail.com>
-References: <20261229084359.18876-1-ginger.jzllee@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KscVF48N
+Received: by mail-wr2-f0.google.com with SMTP id ffacd0b85a97d-4f091697ed6so1064334f8f.1
+        for <linux-sunxi@lists.linux.dev>; Tue, 29 Dec 2026 01:47:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798537651; x=1799142451; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OtbwsdTFwbodVsimgV1I53biVMbLao3u+QwwtagckfM=;
+        b=KscVF48NUiliHsxrsnHMlsgAclZ7x6uxrbWQ8k3XbSLOT5PGCHTLVZQ2vxjyAwA4oa
+         QF1fAT0xHloGK6rkE3p0O9OoXltbtrVaNIkG/qNqsMNRp91G84fRMThHtNWUOmNlBe3X
+         HQCr8CJvqDds/XBD6WzTf7BVMATjJ2YGpR8K3zGP58mHh9xmv1EG9q5CIyk0hq/ySNn+
+         K/bzjOiF69tW79woUgc2XXo4nLUvGeq8vWD8gK6kqN3C0tEmwbpdwNARWMuK4mcpSqf5
+         50PxGrEC/6zDazSvOLMUspGCXkwpmyxdSi25rNSVbdqKey+byborFEmc10quHXu9CJkm
+         vG0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798537651; x=1799142451;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OtbwsdTFwbodVsimgV1I53biVMbLao3u+QwwtagckfM=;
+        b=Rj7PaGv1Xcr1v8zq6NaiXDPsoQXVMQgsKFGGveIu7kiZ6jGs/dqma6kWhWRDQvbhWI
+         H1lH7sIMv0f4o1Vl6XR+mJxDPwRNfHpyIUiue0BHU6g8lUuMfLOUm4pMidMaPqHLn7Ag
+         j/FxmlI4GtYBEWvBeaU5YjBE6reTGI/RS2CaQwGE3S/SKWsjlbvONHlkLiShrVG5Z/yN
+         GehlWBovHRPsXMAKTRUFCyfASF/ZQ16U97A14j1K3//5eJqirvbEhQAu8kwBizyUamYW
+         /Uk3MKbdkZkz2sc7RuLwI9D0+reUWmGnO00qaAYgGVauhbhgclfk+xHViU/D2ay3sgI4
+         512g==
+X-Forwarded-Encrypted: i=1; AL+hErFphWl9n/eJyJw6G0apIRHfqQ8bq3v2bLMlF7x8u8oZz4pv1kKJaV+EhDze/WMktAfVWxUFqn2M50jHQw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uHN//C5WbzndT7TWePjFtnqVDlFsM7+k4Wm4sfSKXB9HKNF6qRn
+	f/LgJaH1Adpzw9ZHu6flPARUkdisO8Ippq3gFWcWB2B8VGq/RjKID6BX
+X-Gm-Gg: AZFdTZf44LbA+e6RLod7xuYpQezv2WahB7Cb8QQVxZ10eGioehKgvwNTTSqMZekl5ec
+	W179Pm6VzC+YvPqc7WjuFF6+hWNBdQo3tdo23NnAKrJOb3QUMmB7GL3qHORb3v8wexvz8oL6f7l
+	w4usYZ4sUh9f54q/7tT0eN8kcsR42616wFQjjQwyiER16A8Yf2crat09yDFIPPvcd/Xu4nBkEft
+	gNjKHgTc9J30aJVrzDWaoJn9vVdJ/WmJsJz8JOf5sbeQPkIdvv+1TA7sgC5vViONZvkHlUQZebw
+	lx/DWGahk4LIZFaYbqfzvQTUTbQmOVpVftejjjo7Mf2owC9/nMfgMk5qiXLIf4T3mUw5lB388+J
+	MF1LG6e0DRzHTS3kaNAS2GWPkw0KD9qxabzGeas5CP3ZynKPpTuYhgVUZEjgRz19jD3TM/PmqaN
+	zfaUFC9JO0l9MZhYFFMdfXhfRNzx/fuvxBPPWAK2mIcMPs7NNdCRLJMSZ3gpn26Rz3IZV1TRwja
+	ABWFGtDdJGLsgMdMvjMlovQ8lrCT5HNiaiqQB7BBkq7VZwqz2RksT5OqVjzbNdg0KqW5sQ9f6AO
+	qbLyFry+DVMkwmmIp6x4dZDJYPVs8q4PCilEPp6sb1IDva3PUTL5e/R9+Mt96UjqGLna8g863dV
+	o2S1sv1gHX1ol6ScKyq3+s8S0bnckGsk3Tm7bnmEW3vjDpE5WkPpEkQ==
+X-Received: by 2002:a05:6000:186f:b0:4f1:492d:25dc with SMTP id ffacd0b85a97d-4f1492d2726mr33070527f8f.56.1798537651190;
+        Tue, 29 Dec 2026 01:47:31 -0800 (PST)
+Received: from lenovo-5-pro ([188.25.171.11])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1392ffdd5sm43221391f8f.51.2026.12.29.01.47.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 01:47:30 -0800 (PST)
+From: Alexander Grec <alex092lap@gmail.com>
+To: alastair@d-silva.org
+Cc: trini@konsulko.com,
+	andre.przywara@arm.com,
+	daniel@makrotopia.org,
+	peng.fan@nxp.com,
+	neil.armstrong@linaro.org,
+	dlan@gentoo.org,
+	dlan@kernel.org,
+	enzo.adriano.code@gmail.com,
+	junhui.liu@pigmoral.tech,
+	hdegoede@redhat.com,
+	ilias.apalodimas@linaro.org,
+	jh80.chung@samsung.com,
+	lukma@nabladev.com,
+	tanmay.kathpalia@altera.com,
+	linux-sunxi@lists.linux.dev,
+	u-boot@lists.u-boot-project.org
+Subject: Re: [PATCH 26/26] sunxi: Add Xunlong Orange Pi 4 Pro board support
+Date: Tue, 29 Dec 2026 11:47:28 +0200
+Message-ID: <20261229094728.1023531-1-alex092lap@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261113023236.569054-27-alastair@d-silva.org>
+References: <20261113023236.569054-27-alastair@d-silva.org>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -60,130 +112,34 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 08:58:51 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dmaengine: sun6i: unlocked irq_type and pchan->vchan in
-  sun6i_dma_interrupt()
-- [Low] dmaengine: sun6i: inaccurate Fixes trailer for refactoring
-  commit 826b15a7a8ed
---
+Hi Alastair,
 
-commit 7fbb61fc7d51d4142a2f8edb6819f74a479cbd2b
-Author: Ginger Li <ginger.jzllee@gmail.com>
+Heads up before anyone else runs this: DLDO1 gets set to 3.3 V, but on
+the Orange Pi 4 Pro it's the 1.8 V eFuse supply.
 
-> dmaengine: sun6i: Fix a race on vchan descriptor that terminate_all() rel=
-eased
->
-> sun6i_dma_interrupt() reads pchan->vchan without a lock and then uses
-> pchan->desc, for cyclic transfers without vc.lock at all and for the
-> others without checking it again after taking the lock.
-> sun6i_dma_terminate_all() clears both under vc.lock:
->
->   CPU0 sun6i_dma_interrupt()        CPU1 sun6i_dma_terminate_all()
->   vchan =3D pchan->vchan
->                                     spin_lock_irqsave(&vchan->vc.lock)
->                                                                         v=
-chan->cyclic =3D false
->                                                                         p=
-chan->vchan =3D NULL
->                                     pchan->desc =3D NULL
->                                     spin_unlock_irqrestore()
->   vchan_cyclic_callback(&pchan->desc->vd)   -> NULL pointer dereference
->
-> The root cause is that the time-of-check (pchan->vchan) and time-of-use
-> (pchan->desc) are not atomic in sun6i_dma_interrupt(). This patches
-> fixes this by doing all the checks and uses under vc.lock. The same
-> pattern is also observed in sun6i_dma_terminate_all() and
-> sun6i_dma_tx_status(), which read vchan->phy before they take vc.lock.
-> The patch adopts the same approach to ensure consistency for them.
->
-> Found by an experimental static analyzer for concurrency bugs. The patch
-> is manually written, with partial textual assistance from Claude. The
-> bug was examined through source-code inspection.
->
-> Fixes: 555859308723 ("dmaengine: sun6i: Add driver for the Allwinner A31 =
-DMA controller")
-> Fixes: a90e173f3faf ("dmaengine: sun6i: Add cyclic capability")
-> Fixes: 826b15a7a8ed ("dmaengine: sun6i: Split device_control")
-> Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
+- schematic v1.3.2, power page: DLDO1, 1.8 V, goes to VCC-EFUSE
+- vendor DT: sid-supply is dldo1, with voltage = 1800
+- my board reads 0x0d (1.8 V) in register 0x34, and boot0 doesn't
+  write it
+- your Linux board file (v4) already has it as vcc-efuse at 1.8 V
 
-[Severity: Low]
-Should Fixes: 826b15a7a8ed ("dmaengine: sun6i: Split device_control") be
-dropped?  That commit only moved sun6i_dma_terminate_all() and changed
-its parameter type; the unlocked vchan->phy read was already present in
-555859308723 ("dmaengine: sun6i: Add driver for the Allwinner A31 DMA
-controller").
+With your SPL run in an emulator, loaded with my board's PMIC values, it
+writes 0x34 = 0x1c, which is 3.3 V. I haven't booted the series on the
+board itself.
 
-> diff --git a/drivers/dma/sun6i-dma.c b/drivers/dma/sun6i-dma.c
-> index 3b849833e08f4..6ea9617710756 100644
-> --- a/drivers/dma/sun6i-dma.c
-> +++ b/drivers/dma/sun6i-dma.c
-> @@ -608,14 +608,17 @@ static irqreturn_t sun6i_dma_interrupt(int irq, voi=
-d *dev_id)
->  			pchan =3D sdev->pchans + j;
->  			vchan =3D pchan->vchan;
->  			if (vchan && (status & vchan->irq_type)) {
-> -				if (vchan->cyclic) {
-> +				spin_lock(&vchan->vc.lock);
-> +				/* terminate_all() may have released it */
-> +				if (pchan->vchan !=3D vchan || !pchan->desc) {
-> +					/* nothing to complete */
-> +				} else if (vchan->cyclic) {
->  					vchan_cyclic_callback(&pchan->desc->vd);
->  				} else {
-> -					spin_lock(&vchan->vc.lock);
->  					vchan_cookie_complete(&pchan->desc->vd);
->  					pchan->done =3D pchan->desc;
-> -					spin_unlock(&vchan->vc.lock);
->  				}
-> +				spin_unlock(&vchan->vc.lock);
->  			}
-> =20
->  			status =3D status >> DMA_IRQ_CHAN_WIDTH;
+It's both CONFIG_AXP_DLDO1_VOLT=3300 and the dldo1 node ("vcc-sd") in
+the U-Boot dts, and it's still there in upstream-v3-core-bringup
+(32a54a0203d). Dropping the config line and making the node vcc-efuse at
+1.8 V should fix it.
 
-[Severity: Medium]
-Can sun6i_dma_interrupt() still complete a non-cyclic transfer early
-because status & vchan->irq_type is not re-checked under vchan->vc.lock?
+Two smaller things in the same files:
 
-sun6i_dma_terminate_all() clears vchan->cyclic but leaves vchan->irq_type
-set.  When a vchan is reused for a non-cyclic transfer, sun6i_dma_tasklet()
-sets pchan->vchan before sun6i_dma_start_desc() updates vchan->irq_type
-under vchan->vc.lock:
+- the dts has DCDC2 and DCDC5 the wrong way round: DCDC2 is vdd-sys and
+  DCDC5 is vdd-cpul, like in your Linux board file.
+- DCDC3 and DCDC5 get raised to 1.05 V and 1.0 V. boot0 doesn't change
+  either of them, so it may be better to leave them at the default.
 
-CPU0 (sun6i_dma_interrupt)        CPU1 (sun6i_dma_tasklet)
-status =3D sun6i_read_irq_stat()
-                                  pchan->vchan =3D vchan
-vchan =3D pchan->vchan
-if (vchan &&
-    (status & vchan->irq_type))
-  /* sees stale DMA_IRQ_PKG */
-                                  spin_lock_irq(&vchan->vc.lock)
-                                  sun6i_dma_start_desc(vchan)
-                                    pchan->desc =3D new_desc
-                                    vchan->irq_type =3D DMA_IRQ_QUEUE
-                                  spin_unlock_irq(&vchan->vc.lock)
-  spin_lock(&vchan->vc.lock)
-  vchan_cookie_complete(...)  <-- completes active transfer early
-  spin_unlock(&vchan->vc.lock)
-
-Once vchan_cookie_complete() runs early, the DMA client can unmap or free
-its buffers while hardware DMA is still active.
-
-pchan->vchan is also loaded without READ_ONCE() while
-sun6i_dma_terminate_all() and sun6i_dma_tasklet() update it concurrently,
-so a compiler reload can cause a NULL pointer dereference or a mismatched
-spin_unlock() on vchan->vc.lock.
-
-In addition, if pchan is released and reallocated to the same vchan
-between reading status and taking vchan->vc.lock, an ABA race lets a
-stale status bit complete the newly started descriptor.
-
-Reading pchan->vchan with READ_ONCE() (paired with WRITE_ONCE() on
-writers) and re-checking status & vchan->irq_type inside vchan->vc.lock
-would close the reload and irq_type races.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229084359.1887=
-6-1-ginger.jzllee@gmail.com?part=3D1
+Thanks,
+Alexander
