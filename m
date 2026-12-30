@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.46.175.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798579277;
-	b=P6HLxzLkN/apjmZu4eddrkEKoyXBm8AsHy0qRrvUoiQUHYbTzScRH2CN7dMvLFsbQ5Aq
-	 aOeay+muZeUAg0mj2vnlAFVpLCAnDdUCLVPVTcQ+L0gj/pYkzTpR9eMBLKnCJ/kT2I8+X
-	 fY1SHL02qNlaXv5It/SDUPHMKzn28+7EI4fOh1uNx8Up7uy++FKa9+w1GR+4LO9xp1aFL
-	 /DCnWeG+Pb+X7o4+t9hOExQKYN96OgCHqXSkdV4bP8J9KHkXVfO8UBR3YoZ53KCTjKIzj
-	 +fvTAqwZ2PJ3V0yZ9oFSZ0IpsLWFvnhe6hk9l7pGtz+Qj/bDgkGM6bBYwM5b55y1K0w==
+	t=1798592962;
+	b=jh3TVuILwm9lFvh0+SN3XKbciM/GQ6HpNaQ2VxwXMYNPvOMvQCEfWeedYp1oahTfQQSI
+	 +ZZWzVzKMOXRxeAFdkCsloc4cFg7atss58X7MngNTpZ6W48daFmD97URgEbY9ak26lAIj
+	 VzKE8HcYeHwtfH52QcNdfWZE3yScMw9o0bkaSI28IIYkHLNGWzUdJltzygyIfZzAnsTbh
+	 pezLqL3qV+bpooQjIVYAeRpcpmA4N+04n3HQs+Rvy2ujVHrm2tySzJAC/JI8LRwLZuuXU
+	 QKhgJu+lq+SbI56KPlP/lQ/r15eauXbUgruN5MALBbe3r5GRPdswbqnt5Kncfkba0ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798579277;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=2a1YYEH6TIjS1s8AfhOg8HYx4FUPEpPpbTTmuTXt9/I=;
-	b=1zn7aq7LvxTrk8JmX5RPXonWmc7mNKC+fU8SBlJHKWCSXr7eY1TqSXvbEKwYms6s36qQ
-	 Ji70PuSe1o62QspdLnTVSmH9lTarNS8zHp+ZWTIaAyOJyhYhKp46WHLnq7pgTUMeaQr1/
-	 Fjrg3+TcFSbw86Rr+oRhLOUfCPgzyglZB0n4tKHyBUWpIZiHQ1cJJxorB8OBHG4CjTyu8
-	 0AlI3fFyTcOVhYegg+wsymNjxl/I197Whdh1TXInf4t49SknGUHNviMv5EfkEwPNnP5v/
-	 aYWkIo4/1mrTyetRwtWu/C8++HgnI7S/tgdgFaeH5ZgaJzVPFfDtGvIK6RNFcMs+z5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798592962;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=xWoPTD7cdsAfsDYj+oTPE79cjJHNTelClPOhfJd+y0w=;
+	b=0uUKQOg5hFYahk7oyqbVoigWwjjc3JIUjORqFUXNfhsdAPKiStd3tw4zIiwrndigLIEI
+	 IgqHtS6li/4D5hgsn3pC/FM5QsGlWhrGZS/8ZyebYu3OOzG4K0I4KvMvybkCZCwEjnHNA
+	 +/NLCwzPa+QCrMc8LTtiHQmuQdfbn9iTTB3vRJbWvPYuh3KyDB8VCFcZcGq99ZouAcuju
+	 FzNSzgEy2YMBJDiwyNSzDcCL0gnXB+wgduaSb40JfNquQPv3vRD3P1RU2ayYYSo00tnzn
+	 JEl7ICv2UCtAG7QoduIIRAKTNON0D8DT78c2Vz7iIQpxS9JuSVJzRtQ7REwG4Bhy0OA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtNHnQuz;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lucidmail.xyz;
+	spf=pass smtp.mailfrom=lucidmail.xyz;
+	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=LOQtkxhr;
+	arc=none smtp.remote-ip=78.46.175.68
+Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AD9F606A31F
-	for <linux-sunxi@lists.linux.dev>; Tue, 29 Dec 2026 21:21:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 401D3606A31F
+	for <linux-sunxi@lists.linux.dev>; Wed, 30 Dec 2026 01:09:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 401D3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lucidmail.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucidmail.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtNHnQuz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBEEE1F000DA;
-	Tue, 29 Dec 2026 21:21:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798579276;
-	bh=2a1YYEH6TIjS1s8AfhOg8HYx4FUPEpPpbTTmuTXt9/I=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dtNHnQuzFNitfccJ+U1EnY69jDgBxH+UOS3VD7M7JMIAKza+bLqiUe6jdfZKnjFvW
-	 qFdrps+n/Ohwqa6COU/mf+qmux+uhANi0crri75SMvqKpz3SwhUq4d8lWRGVqAzY5v
-	 suvccA+8QE4dEgxzqHjrKYdwcbDnYQms27rLlrBWGiujNrgah96cajElw8NqgNPGx1
-	 YKcC9q404evbbXaf7LwcLUMru1b2xLfgAL0K446VP66ShE2VeVTmAC0GQx1DOY3Pjd
-	 hAElSgV7KPk9FVaTJzwwiQsbuiX4AjLJog91uvxMan5WOiHnG9vhpPqq2L6oqO31Oj
-	 5Y/9J6Ugo3AUA==
-Message-ID: <sashiko-outbox-292102@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] clocksource/drivers/timer-sun4i: Never program an
- interval of 1 tick
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Igor Klochko" <igor.klochko@gmail.com>
-Cc: linux-sunxi@lists.linux.dev
-In-Reply-To: <20261229210805.189766-1-igor.klochko@gmail.com>
-References: <20261229210805.189766-1-igor.klochko@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=LOQtkxhr
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A7603177F9B;
+	Wed, 30 Dec 2026 02:09:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
+	s=dkim; t=1798592952; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=xWoPTD7cdsAfsDYj+oTPE79cjJHNTelClPOhfJd+y0w=;
+	b=LOQtkxhrDCMShWGF/GdfvbZiVk3YYsqVZSqoECpsnyM1ls2fFK4oKi9Mf2Z/QpmeyDYetK
+	8jhoe0wL8Q2Mhz9zvoYrRk7d0P2sqtG4edCssUUnaGWSCbPu8gxkZhppX2gVtCjN2m+sWw
+	6amv5NVVKvRCMGP1aCoGEaDJeDYNSzN+XNEi8LkOFqUF1v6uNlnsPy3MXs0Jklga+Ye0x8
+	Od/Hm6A+Dtb89Ob46PKcvf7ggf0bRwdfAhchjQLlH4/zGQOQfvXEVkqbQaKvWn5B8fuSkM
+	IV6Lthmye0jsS1iH51cXj/I23N2fhrnT0sT0aPLPUUymdEHmv/T0fN164l94pg==
+From: Leonard Widler <leow149@lucidmail.xyz>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Chris Morgan <macromorgan@hotmail.com>,
+	linux-iio@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] iio: adc: axp20x_adc: Fix the AXP717 battery current scale
+Date: Wed, 30 Dec 2026 02:09:05 +0100
+Message-ID: <20261230010905.2072708-1-leow149@lucidmail.xyz>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -60,64 +66,66 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 21:21:16 +0000
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] clocksource/timer-sun4i: stop-at-1 workaround fails in
-  periodic and init paths
---
+The AXP717 reports the battery charge current in steps of 0.5 mA, but the
+driver uses 1 mA. With a charge limit of 512 mA, it reads 1127 mA.
 
-commit 945ca7640317234c86cb0169f55791bea261bd44
-Author: Igor Klochko <igor.klochko@gmail.com>
+The offset of this channel is still unknown, so the reading does not drop
+to 0 when the battery is not charging.
 
-clocksource/drivers/timer-sun4i: Never program an interval of 1 tick
+Fixes: 5ba0cb92584b ("iio: adc: axp20x_adc: add support for AXP717 ADC")
+Signed-off-by: Leonard Widler <leow149@lucidmail.xyz>
+---
+I measured this on a TrimUI Smart Pro with a USB meter in the charging
+cable, at different charge current limits. The last column is calculated
+from the additional input power (minus 10 % losses) and the battery
+voltage:
 
-This commit increases the clockevent minimum delta in sun4i_timer_init()
-from TIMER_SYNC_TICKS + 1 to TIMER_SYNC_TICKS + 2 so
-sun4i_clkevt_next_event() never programs an interval of 1 tick.
+  limit      raw    raw / 2    from input power
+   128 mA    286     143 mA    about  153 mA
+   512 mA   1127     564 mA    about  532 mA
+  1024 mA   2172    1086 mA    about 1035 mA
 
-> diff --git a/drivers/clocksource/timer-sun4i.c b/drivers/clocksource/time=
-r-sun4i.c
-> index c2d04ab7cf2d3..9624b9ab3733c 100644
-> --- a/drivers/clocksource/timer-sun4i.c
-> +++ b/drivers/clocksource/timer-sun4i.c
-> @@ -207,8 +207,13 @@ static int __init sun4i_timer_init(struct device_nod=
-e *node)
->  	/* clear timer0 interrupt */
->  	sun4i_timer_clear_interrupt(timer_of_base(&to));
-> =20
-> +	/*
-> +	 * A timer that is stopped when its counter is at 1 does not count
-> +	 * after the next start. The pending interrupt gets it going again, but
-> +	 * not if that start had an interval of 1. So never program less than 2.
-> +	 */
->  	clockevents_config_and_register(&to.clkevt, timer_of_rate(&to),
-> -					TIMER_SYNC_TICKS + 1, 0xffffffff);
-> +					TIMER_SYNC_TICKS + 2, 0xffffffff);
+The vendor driver for the AXP2202, which has the same registers, halves
+the value as well.
 
-[Severity: Medium]
-Does relying on the pending interrupt to restart timer 0 work in periodic
-mode?
+The patch and its description were written with Claude Opus 5.6, an AI
+coding assistant.
 
-sun4i_clkevt_set_periodic() stops timer 0, writes the interval, and
-issues a single sun4i_clkevt_time_start().  If the stop catches the
-counter at 1, that start has no effect.
+ drivers/iio/adc/axp20x_adc.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-When the pending interrupt fires, sun4i_timer_interrupt() clears it and
-calls tick_handle_periodic(), which returns without reprogramming a
-periodic clockevent device.  That leaves the system tick permanently
-stalled with no pending interrupt left.
+diff --git a/drivers/iio/adc/axp20x_adc.c b/drivers/iio/adc/axp20x_adc.c
+index d9016fe1a..0f7b3d92b 100644
+--- a/drivers/iio/adc/axp20x_adc.c
++++ b/drivers/iio/adc/axp20x_adc.c
+@@ -285,8 +285,8 @@ static const struct iio_chan_spec axp22x_adc_channels[] = {
+ };
+ 
+ /*
+- * Scale and offset is unknown for temp, ts, batt_chrg_i, vmid_v, and
+- * bkup_batt_v channels. Leaving scale and offset undefined for now.
++ * Scale and offset is unknown for temp, ts, vmid_v, and bkup_batt_v
++ * channels, and the offset for batt_chrg_i. Leaving them undefined for now.
+  */
+ static const struct iio_chan_spec axp717_adc_channels[] = {
+ 	AXP20X_ADC_CHANNEL(AXP717_BATT_V, "batt_v", IIO_VOLTAGE,
+@@ -658,8 +658,10 @@ static int axp717_adc_scale(struct iio_chan_spec const *chan, int *val,
+ 		return IIO_VAL_INT;
+ 
+ 	case IIO_CURRENT:
++		/* Battery charge current: 0.5 mA per count */
+ 		*val = 1;
+-		return IIO_VAL_INT;
++		*val2 = 2;
++		return IIO_VAL_FRACTIONAL;
+ 
+ 	case IIO_TEMP:
+ 		*val = 100;
 
-The same stall can happen in sun4i_timer_init() above, where
-sun4i_timer_clear_interrupt() clears any pending interrupt before
-clockevents_config_and_register() starts the timer, or on
-sun4i_clkevt_shutdown() to sun4i_clkevt_set_periodic() transitions.
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.98.0
 
-Handling counter =3D=3D 1 directly in sun4i_clkevt_time_stop() with a
-recovery start (using an interval of at least 2) and stop would avoid
-leaving timer 0 stuck across all modes and transitions.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229210805.1897=
-66-1-igor.klochko@gmail.com?part=3D1
