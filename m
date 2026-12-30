@@ -1,91 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.116
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798609811;
-	b=pR9uGBa0RuIPo27bqOasjaswRXpXOBmvwkm9BLYWhksEvgTXwuO9KdNrRXVlO1oaaaW2
-	 P0IbJX22zMblNFQuSBJzptPS+kCXHDb6ntSUzGJ1d2Emit85wztF4Im6tJRTA/AJFbkjr
-	 DdQYhBtLzzDv88VVOK+e3lDr46Mt3ZhmCEmDEhLUT+eVZPD8oITrRNiN0Pp+1gahE00KA
-	 10Vug/WdfqgYoqpAwGCbeEpVcO4661y1yQqAf4plepKXOXl/jtnO7dcGFbhJZoqgVVdtS
-	 JTiJJ5wgv8utwk7MJYCQkwzMjMWTk62dxyBOO8CdMLoGqyGaCBLrpvecSj14IivVEdA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798609811;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hpswwMfB+nZp7nk2cTisGFNIenLJv7DAx8hemViFtmc=;
-	b=GQOW6+i7IbFsAgJ/mAQaSGKO0cXhmqy0tMLLkha8f2rGqPc4GopJivURBJMorQ8vtG4L
-	 fBXeDTO4FS2JbR5uQtZC/e4phls3XBu8qM3LKphDun9a5MFZk4kvxRtHhaiYRtmhPEj1g
-	 a9p+TKsBv9HJejfyM80+XTBRsD4VuzmIgHD0BWhWEmsPyShXEEHrN/LIt8NHedOCvRIMd
-	 fboLFT2ySR3CJatScmml7MVvU+yKEkMTn8h959un6UH7c4S58qtjSHVV8aQOsPQCH1zzw
-	 Ogd31eyXLCuQ1U+7OUQKKX25cGnCTwM8t9c9odIYYCNNX9MZU8aVDuRBM0QRHmSQGBA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=ln+AnvZ8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.116
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023116.outbound.protection.outlook.com [52.101.127.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798615636;
+	b=mLbXt2XrymolwswOmdtSMge0aXgs4j0/FNhH6rDHL0jp79L5DHDMalUSPpSzv7NZHm+2
+	 514ZUXdWcjPVTHmDKAN77VecxatPKVLkfkRzt4Kop1xooHzItcqPZw118SqMAPN/iqNLC
+	 Fjh6x5sPy1FnwMvmjGlrLqXaHQ8K1DQls310L+fonBRvDmwsPEgVMsmd5uCGMVTZuKnCf
+	 s4hOJc1OpcE+r58m39Cmw4uTbpBWsK2K7VyqCJAtbS2jjDGuDsPdxrMtwg6PQDaJNrhG8
+	 I+S0WJUgsiiy0DGQx51vNT2/07XtBUgaSniMDGg7BGjHjKwMAtP0HKBQiKKXrZtt3iA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798615636;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=126lBMxP0Z89UoGtv+5fvSPVkBtOtFvKxitWoqSJ6Xg=;
+	b=LtRLlfVWx383W+SUOviY700nF/l6zw0fS64J1W9xrxlF96OcUdNmHDqMhjlMnWx0L0bz
+	 7TuYQhWFH3WsF7OMzX1BFTDUIJarV+ozP34DK9JeMGz+L+Z3GtOyccyf3zIJxqF/g33+X
+	 paoZwgOc7X1019Eg4Ic9P05YGcdfmFjSRaxpMb+xne0NQ93gH4rDGhTyDUWQ3xy8R3J3y
+	 PE5iX82YBvjjkBRRBeMimXwBHy25e62+Br0H03peAVBQg5Jlud26NotMiQJvUpFDaF3F0
+	 NtwEhkVR6jWLKl+A0QS5BVjxR15iCBRba2X2wGPkUjLcZWmcV0u/WURONbwzrgzHc0Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BpM7+0FC;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8E18606A31F;
-	Wed, 30 Dec 2026 05:50:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8E18606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2C69606A682
+	for <linux-sunxi@lists.linux.dev>; Wed, 30 Dec 2026 07:27:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2C69606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=ln+AnvZ8
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dqUcj1KSrMqrvqaR/lvqEypnHOJFeqN25X39jyN/UVV7tZtMPivD6f18yYIHQoY15jIEd/dpNhK8oRD7rpXB9Itzon76/Lz4cfwknaxNitzLh3h2y4B6wUPO2ogjqJDODLRNVu8MGTxY0+Y1kOz40WtSwCiKcBMMqB5+7zji/TzEE38keCghUxUED/I3PoS2p7BE1Nr+UEWIOoAtfu73OxltGr+xIfwDJIj+WO3AKTN+vlNtM9qjxVytoM4bV96n01Bm++JZqOpoR551/kZMLADtTPKa9yVzi/R4GIN+lHnUtYsjuWnCKXieH/kL/tg9itet4xtb4X+e2YZ+7eXoyg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hpswwMfB+nZp7nk2cTisGFNIenLJv7DAx8hemViFtmc=;
- b=GZAbPurCehauNJdd+tVCeqEFGA6aSTE4ntOiscF7SS2+VxtKtkdXO6NBTYtt2lTyL1lRtAhvkwPlaj/kVc/98VXWgAZtqSCDqVTp5S66qLGLKlA6eKNnKQ4gCPZF/HpFKoIBv9Pjgm9kcl217Vp2SvevcI2zhjZsGJSHemKi9VDsoygU9F91pmsJ2JlzlEVRzHX0jK5uBUuV/agffxsC/Men9EG25ktg6xg+YAaK8+V5FUR2g+jH5Adn4gUc800o0HuInt1nZPWbGbv9PMS+Sz2FsvC1jiEjjwk9qR354kMwBeEDLFKD1eTcN+JPcGxplJvhQJu+kiklv+fl40N9Jg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hpswwMfB+nZp7nk2cTisGFNIenLJv7DAx8hemViFtmc=;
- b=ln+AnvZ8MIPSyPMEuPEpfLVwk7YFfqKaMGEa/gwIJkWdLh56K/lhadCur1CvZ3gtlEbfD68k98fDQrrBACUeX5Fr3OJop1MV74w+5Fu1OvH6CdM3QQv38Ryi9jl8ZXYFJg/83LNlE4cIYFQ48ouUUkXPO2krnxGMQuIoCT/07fn6yAbiv9skKL5Si9gSGyFp9e3hZJ2oUjsQGe+PBhiIIcjhLPhL+iwNFnO1YoMLrYpGEp28+CBrACFXHPhK5ouvTueXQMcOXaklF/GxxggsSGjRKLaSVH/1aVbx+9GBRjCivyjj4o+vJOIG6O1uDsviiWW3ZP1+dVn8lskuN5bQnw==
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
- by TYNPR03MB9924.apcprd03.prod.outlook.com with HTTP via P2P; Wed, 30 Dec
- 2026 05:50:05 +0000
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506%4]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
- 05:50:05 +0000
-Message-ID: <4b948a0f-6d96-47b9-8679-f8237d2e90ec@amlogic.com>
-Date: Wed, 30 Dec 2026 13:50:02 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 12/12] drm/msm/dsi: Handle divider_get_val() errors
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-clk@vger.kernel.org, linux-sunxi@lists.linux.dev,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- wsa+renesas@sang-engineering.com
-References: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
- <20261229-clk-divider-get-val-checks-v1-12-7a2384e5ab56@amlogic.com>
- <sashiko-outbox-291473@kernel.org>
-From: Jian Hu <jian.hu@amlogic.com>
-In-Reply-To: <sashiko-outbox-291473@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SE2P216CA0038.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:116::13) To KL1PR03MB7149.apcprd03.prod.outlook.com
- (2603:1096:820:ca::7)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BpM7+0FC
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so45237045e9.3
+        for <linux-sunxi@lists.linux.dev>; Tue, 29 Dec 2026 23:27:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798615634; x=1799220434; darn=lists.linux.dev;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=126lBMxP0Z89UoGtv+5fvSPVkBtOtFvKxitWoqSJ6Xg=;
+        b=BpM7+0FCjUZKZpDLmlrXjuRuDZGQSrsbm6QQ3idF6NLW2Nlxqx3atLNERu5UX1Ur+N
+         vtEuv3tnTyNkmKH9rEwJDEtL1PaCHZ6hmBOVFRNo03tHzOMRxxjszUyMBgkxeD1A6RxO
+         F0TA3jGQJye+8WjLzJgbwWh+TKh8G4vLVoLtWL7KFWXMrAO2H1wFrgBgKAxVaBoZBThN
+         Nfzy7QUbq3RrEGiODYs+DYYXsDH+YJ3iV/Pv3MBtkYjdyNgdqMzQWP6yc4o8fBTDTR5q
+         EgMsQbJbmkX1K1iH/fIoD1kAFbHapdq+gJ1u2I6VMrYHKbzvKJKAbCoS4YVF7MvSsuBH
+         8GnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798615634; x=1799220434;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=126lBMxP0Z89UoGtv+5fvSPVkBtOtFvKxitWoqSJ6Xg=;
+        b=sdlzrswQ4u8ZteogQ+5ygpHp7g93LO0qsQLM5VSSDv4/F/k0UpCL4DL0r/O29myDEX
+         NrqcIukdSIkUCaWYvyLDnXWvurF4E957TUIAIKK1BCI0P3iOUQNgQ2+BSKl43ZSsJUeN
+         DcHltX+syDyjY5TOMq79SwTUZP6wiwaWWqqI/lSbroQabdM9nrW4/shicaAg8rKr+En5
+         W5wVdTwDaG9/2j862jjExZxKEyTt6rkb6Z/HV/oHKBShjktSWEauheRv/VnDo4M4Ih2x
+         /i27zzOH6n1uFm+Ws1E0pGsIbPBFtn155vLZPs7l0JhCx8X85TwU/jS9uD/830TebcPJ
+         hEGA==
+X-Forwarded-Encrypted: i=1; AL+hErH06oLZs6X3wjOgI7MUworLrliLFxrX2oBiknoGi9Ypt6UFGGD7STFK4PlEhhGXHw5R/dbw+E//dDnNLw==@lists.linux.dev
+X-Gm-Message-State: AB4q+uESB8m4LJWLlPnpvb29CsffnLezIoxauRHk+V76HVVk1UGd/klc
+	xau7Eue8WCXVvKue5EhnpaeOwqbq85SPvzohfTwUTib5eBg22eD7Vgi5
+X-Gm-Gg: AZFdTZdPlD6NfFnSiK3pyNXUucpltbLAVHIo3DBjxc4l9kILCCd47iWg2OpAer9RlwX
+	T3UHfEYdvhpXycpLkQi+EsGFfle0qNPsIfGoYzFuuRXK9iUFUDg5F+uNG/Rbc+u48Sp/2mduvN4
+	nxZWjnSQ3JABaEDvwvXw+A4N7B/pVPMf64uuvLN1Jv2qLqtJRdQcpdG2qhen4PuxFfg2fNQSEzA
+	6BLDiFFXkvsBiuR4rdw9IBhu2WNegbvuuVPOHNhkcfWa9WRwkciLqTz0ZRHyXK06CQZyvjmjWui
+	Le/NeqwdtFXmcQAp4Aki3BFyEeXrBU5TFtUiD6D760rn3W9iH2/OPq/0et+6tPOz3g28Ds45U9n
+	m87FMfH1FMW4E9qMN2Tho8i17Zcqxi4VT/XyxmECFKwQ1C4+tWkiWzsnzGI3XlNoQJOgPx04tW9
+	Ik8Oc9+oT6syhMNSoKWXZxTZDHznsadh7KF+5Dxojnno3lSc43QbrRegk6w3CFL2kaxBQ3EUFIJ
+	31UVfhBwOVfn5WKddwjQBoB4F2Wj55rIV/sfQuseOKJbx47fWxhm/JxMRfP59VqcLebpbvsvDeB
+	/CgLEocYn0cmDTiVTQOFn8psEsA4XRfr1BU9jK3zOFe5aSdsbhGQn6TR9KXUb6afKUsHbp9pY/c
+	csNgdAxbQSDhFxVGR1ofPM7OQYKWTuLhhNWqJ8M1RvNSRWo0tk1n7vSe+XhsxdQDtK0KyahiWFn
+	cysnk=
+X-Received: by 2002:a05:600c:4e08:b0:4bc:36a1:e30e with SMTP id 5b1f17b1804b1-4bdcf8bffbfmr375080565e9.31.1798615633721;
+        Tue, 29 Dec 2026 23:27:13 -0800 (PST)
+Received: from fast-linux-poke (2a02-1810-4e2e-a00-dcd6-2c06-bf3c-f73c.ip6.access.telenet.be. [2a02:1810:4e2e:a00:dcd6:2c06:bf3c:f73c])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda84c0980sm364913875e9.1.2026.12.29.23.27.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 23:27:13 -0800 (PST)
+From: Igor Klochko <igor.klochko@gmail.com>
+To: daniel.lezcano@kernel.org,
+	tglx@kernel.org
+Cc: wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
+	megi@xff.cz,
+	felixonmars@archlinux.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	Igor Klochko <igor.klochko@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] clocksource/drivers/timer-sun4i: Recover a timer stopped at a count of 1
+Date: Wed, 30 Dec 2026 08:26:38 +0100
+Message-ID: <20261230072638.197381-1-igor.klochko@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -95,136 +105,101 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|TYNPR03MB9924:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 58cac6ec-5686-49d0-b761-e86fe2ce0f7a
-request-id: 6e3b919f-70dc-41f8-34f5-08df6638c116
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|376014|1800799024|261223233116899003|22082099003|18002099003|10067099003|261022105027099003|261028144727099003|261026140227099003|261009223027099003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	MJ1XPu2AJ8DkYV9wsgnjmqE8lXhjBOqLksevF/wR1aBVmNYa6fieki6a8NSUVYMhr65z+DP7VsdgIDr3dYIq9tonueGcDqxvjr2ruGsVio0lLnxvt1SuOauoh/kvIbYb4AEJvyR2ePJfQnycANS40ETIchs3QVxVVVz4EyJNvW/yJnQ8LxSpO6BNMW1u4Z3aBij0D2VzaBbhngIBTOm6mXMYXcbW0U/VHU38ojknJThMTP0MXQjSboQp0Je7T80c6MaZYxwwVcrMc8bxIT6atX30uBApJT/WSR+G7TY1NmY2Y1TRVZodyY2Og7MGgJIei5BTrZb7tw/MmXm1alk0W3/DJGDTvXiBOsTs/eFv/1XIi1k24avd4Cw4XZH+qNXdkwuAxIx1Wm57G4gA+pRMgedR1eM0QRylEIEvzl0+rrqZ833vVe2LyUtabxugxwF/hfH32mu9p0qVNZvE69GiQZtP8IUxskMWINyVHG4jozfr6OCOWtJbQmvEF60F7+EMwWIRlRKr9Q/qjkJSAYbmaiRTyNNFs2oRe98SpW0VudmnhdhaUDYatf807q+hXp6OBifFlHnAJkY0DwS0dqlbwRZZsHib1FEZ/YJPx6RUe0A=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(261223233116899003)(22082099003)(18002099003)(10067099003)(261022105027099003)(261028144727099003)(261026140227099003)(261009223027099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ejUwdENZU3B4amdsTzN3Y3lERjNYZG0wRnlsaHdFTnZaRGhVTEIzTHZpNWR0?=
- =?utf-8?B?NnNvcjN0MGF3c3B0dTdTNmszaXpiM0RmRkNac3dMc1hZamZNalpqWDNCMWpx?=
- =?utf-8?B?bEVEdC9UNWxsZU91cUV1L0tVM0VsRHlKTno2blV1M3lvUUMrbG9Ub2c4QWxV?=
- =?utf-8?B?WHdZT3hYSis5NngyK1RMbVBiQldsM3Raa0VlcTQrTEE1MVdJUkJLZnJMTFcv?=
- =?utf-8?B?T0prYlpLY3VjZk9SL3I4RjA1V2ZEWXlqZndqZHlNR1RLWlNFajdYRGpNZGVv?=
- =?utf-8?B?SmF4OFF2YXlVRGJpeEx5K053UWwvUm9WU3NCYlJ3ekMrdms5SDUyVmhVQ1Vl?=
- =?utf-8?B?R3oxOEQxSDhMSStKQW9tYU11QzlPTU41NE9pY0p5bklQUXpKcDc5MWZqRHhM?=
- =?utf-8?B?ZitxcW40WEhIU1FiWlRPYXo5YktqTVJBRDZvUXZhZ1NnTXRteEZpZi9ZSlVW?=
- =?utf-8?B?cnFrTm9wa2VlMCtpTjFKVHMrbmhHdUlhSzBreHpySUdna1lRam9Td2t1dWFO?=
- =?utf-8?B?d1JGTC82ZE1TTUNXS0h2Q1pIY09MME5BbFZzRXlRSitEbXJPbXVxVUhmeXNR?=
- =?utf-8?B?cDVoY0NDNUdnQ3d4QlF2R3VWQnhZR1hMNnUwcDZFd3l1NnlUSnZaWkZCSDFF?=
- =?utf-8?B?ei9ucVEyVFhPbjRxM1ZYMnNiS05KOTJqT21jMHJOUm9Pb3JmZWFlQ3hEcGk2?=
- =?utf-8?B?MElRUmFFaEQ1NGFTWWl4cW0wZ0JWVVU4clRvcWtTb2JqQzVyODlKTjg0d0RK?=
- =?utf-8?B?ZkNaMnBXZjVTOXNLdE5mZmEydUsxVnBVUE1WNUhMOWJWNmxaOHlSVkhZVUNG?=
- =?utf-8?B?L284dkppYlU2Mm1aRGZIMDVISDR0UnFuT2VqOGJxZUxWR2tNdTcyYlp5ZnYx?=
- =?utf-8?B?aXRBSHk2TG1MdDQ4MzF4MStZdFJjNi9sSklCNWRyczZPTGV4SVZNbit6bjlS?=
- =?utf-8?B?YWFEN1pjRm0wZi9aZVpGRHNOUEJsazJMVFNqbTByZVgrS3NpR2NYOWxzQi9U?=
- =?utf-8?B?U09MMUFZM3ZkU2ZOUzlsSXBoRUFjWHdkdGN5RmpmT0JEdHJjYytNQTkxRDN3?=
- =?utf-8?B?L2VJK2tUaGJsZ01jNG5iNG0wY016KzhOUjYrZmlnMjdLMnZFOUhEdTUrNkVr?=
- =?utf-8?B?dEE4Y2ZiVWNIL1ZITlpyWFhhVWpTZk1SNHdzTXVobmJtSXNtdFhTdGhxM2VF?=
- =?utf-8?B?dnRpc3RiYUo1YnNldDJQOU9iRHZyT0pxU2NvRWlsT2YxdmE2NFg4SVBBVHQw?=
- =?utf-8?B?bW1ZV0Z0c3ZDZTlwMXF4dWdzV3MwYnEvUnE5ME93V0JOUWZIcmdkSVNGUmJz?=
- =?utf-8?B?YkZEWE1HMTVvcUEydXgwOUk0NE9NMFhLMk5NeFl3YXV5dU1QK3pwMEs0bVcv?=
- =?utf-8?B?dE1UY0RiQkJRWVlONklQZ0lvLzVNMXEwQ04reUNNNStoTHhXemZ5OTB5eXZs?=
- =?utf-8?B?WllWWVp3NU1zeC9aRmUrTmptanpNaEN2Tmx6MjhNT2txR0NTWTJlTVdQMlow?=
- =?utf-8?B?Zjg2OE0zWkpudnVLZldPZHl6eUMxNGpDZWdrY29uekt0K3FoR3ZoSk1BV3VH?=
- =?utf-8?B?S2ZiL2hQZ1F0MG5vcHp0RkxiVnNQUGhFYkMxcHljKzMxMFUwWEs3TGQ0Lzl5?=
- =?utf-8?B?UVlKRG9TRnd6WSt5SkREL3ZLaGliaU92M0UvTzZ4VmdIUjUyZEFDWDY4MGw5?=
- =?utf-8?B?UVd3UXJ4MXN6YW9jZWpnU1RHZjJHTEtBNmh3aTZvNFJReldXcUVvdy94Kzcv?=
- =?utf-8?B?bU5HcjVISEhhZFY5cFBOYTBPbUdMWU8rMmxQRHpDakJ0eWlFc2ZEK1Z1YVYz?=
- =?utf-8?B?SnMrbC9SbmRvaHBBYmM4dlF1Rm9PNTB2azJwYmNKb0ZYWTJoN1JCOHBWZ3Ar?=
- =?utf-8?B?QmphU243UmI1MXp2TWwrNStPeTlNV1hEYVBCSU9ycFVmR3NDM1FXNnRBVlBB?=
- =?utf-8?B?a0RaVFMvcHpIWDdYRVBqSnc1NE0wcHdnYVNnZEhicDJOUzNWRzlzakJNZWk3?=
- =?utf-8?B?WENJQk9yODZ3NlJHbHBVRzZSbW04N05Wc0x1YmRibllvWmpVaWRFYm1OM09M?=
- =?utf-8?B?cDdjWTIxR1RETnVHVEQveUE1bDVlT0hqOWQ3UElIb0hndjgrN3F0VEo1cXlK?=
- =?utf-8?B?bjFuNTdDNUVNWVpock1QTHVZdkZFUFBHNVpVd0orNC9Wc2FUOXVnTlJMR3hp?=
- =?utf-8?B?RUNxRW5ZWEtMMTV3bWJXcmNvNnI4WXR0a1ZUM3ZRdThyT1ZKVTZ6ZURLZnZw?=
- =?utf-8?B?aUYyVDl0V1l4UTJ4eEV6ZUtKTGk5NHZUVG5nNGZRaVpSSHZBV2RGcnk4bFdC?=
- =?utf-8?B?UExac2ZKcDFnU2ZZdEpNK1FnVldWRmZMbUdPRTNpdkxaWk16eVZaZz09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6e3b919f-70dc-41f8-34f5-08df6638c116
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 05:50:05.4706
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: dkVkSU0pmDD7Z2rbkjB6HiuUUV1nTmOssP3U20e5WDQpnN/0JHJs9zcxckLQxrx3Z3WZc/IbTbM2C7a+t4uybw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYNPR03MB9924
+Content-Transfer-Encoding: 8bit
 
+A sun5i board (PocketCHIP) stopped scheduling during a long write to NAND. It
+still answered pings, but every sleep and timeout lasted forever. The tick
+was overdue and no timer interrupt was pending:
 
-On 12/29/2026 7:58 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] drm/msm/dsi: unreachable divider_get_val() error check and wrong
->    Fixes tag
-> --
->
-> commit 0fa57b5f2190c26517854015fc68be44a21c2ccc
-> Author: Jian Hu <jian.hu@amlogic.com>
->
-> drm/msm/dsi: Handle divider_get_val() errors
->
-> This commit stores the return value of divider_get_val() in an int in
-> dsi_pll_14nm_postdiv_set_rate() and returns early if it is negative.
->
->> diff --git a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c
->> index a156c7e7cea83..264efd80c1b14 100644
->> --- a/drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c
->> +++ b/drivers/gpu/drm/msm/dsi/phy/dsi_phy_14nm.c
-> [ ... ]
->
->> @@ -649,13 +649,15 @@ static int dsi_pll_14nm_postdiv_set_rate(struct clk_hw *hw, unsigned long rate,
->>
->>        value = divider_get_val(rate, parent_rate, NULL, postdiv->width,
->>                                postdiv->flags);
->> +     if (value < 0)
->> +             return value;
-> [Severity: Low]
-> Can divider_get_val() ever return a negative value here?
->
-> pll_14nm_postdiv_register() sets width to 4 and flags to
-> CLK_DIVIDER_ONE_BASED, and table is NULL.  In drivers/clk/clk-divider.c,
-> _is_valid_div() always returns true without a table or
-> CLK_DIVIDER_POWER_OF_TWO, so divider_get_val() clamps the result to [0, 15].
->
-> That makes the value < 0 check unreachable dead code, so an invalid rate
-> cannot corrupt REG_DSI_14nm_PHY_CMN_CLK_CFG0 as the commit message claims.
+  TMR0_CTRL 0x85, TMR0_INTV_VALUE 238271, TMR0_CUR_VALUE 1
 
+Tests on the unused timer 2 of the same SoC, with the register accesses of
+this driver, show how it gets there:
 
-Agreed. In 10 and 12 patches the divider_get_val() error path is currently
-unreachable:
+ - The timer is stopped when its counter is at 1. Its interrupt is already
+   pending at this point.
+ - The next start in oneshot mode has no effect, the timer does not count.
+ - The interrupt handler acknowledges the interrupt and programs the next
+   event. This start works, unless the interval of the start before it was
+   1. In that case the timer stays dead, with no interrupt left to recover
+   from it.
 
-- clk: sprd: sprd_div_helper_set_rate() passes table = NULL and flags = 0.
-- drm/msm/dsi: the 14nm post-divider uses width 4,
-   CLK_DIVIDER_ONE_BASED and a NULL table.
+An interval of 1 is what sun4i_clkevt_next_event() programs for the
+shortest event since commit d21808328225 ("clocksource/drivers/timer-sun4i:
+Advertise a real minimum delta"). The core asks for that event since commit
+d6e152d905bd ("clockevents: Prevent timer interrupt starvation"), which
+uses min_delta_ticks directly.
 
-> If this is kept as defensive cleanup, the commit message should say so and
-> drop the Fixes tag for f079f6d999cb ("drm/msm/dsi: Add PHY/PLL for 8x96")
-> to avoid unnecessary stable backports.
+In periodic mode the start after a stop at 1 usually works, but in rare
+cases the timer stays at its interval. Nothing starts it again then, as the
+handler does not program a periodic device.
 
+The start after the one without effect works. So if the counter is at 1
+after a stop, start and stop the timer once more.
 
-In both cases _is_valid_div() accepts every divisor, so
-divider_get_val() cannot return -EINVAL today. I will keep the checks as
-defensive programming, update the commit messages to describe them that
-way instead of claiming a reachable register-corruption bug, and drop
-the Fixes tags from both commits.
+Results on timer 2, as "dead after stops at 1":
 
-An updated revision will follow.
+                                before          after
+  oneshot, shortest event       20825 of 20825  0 of 19091
+  switch to periodic mode          16 of 27668  0 of 25083
 
->
-> --
-> Sashiko AI review · https://sashiko.dev/#/patchset/20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com?part=12
+Fixes: d21808328225 ("clocksource/drivers/timer-sun4i: Advertise a real minimum delta")
+Cc: stable@vger.kernel.org # 7.1+
+Signed-off-by: Igor Klochko <igor.klochko@gmail.com>
 
---
+---
 
-Jian
+Notes:
+    v2:
+     - Recover in sun4i_clkevt_time_stop() instead of raising the minimum delta.
+       The Sashiko review of v1 pointed out that no handler starts the timer
+       again in periodic mode. Tests confirm it, but it is rare there.
+     - Add results for periodic mode.
+    v1: "clocksource/drivers/timer-sun4i: Never program an interval of 1 tick"
+    
+    This was found and written with an AI assistant: it read the
+    timer registers of the hung board, wrote the register test, and wrote the
+    patch and this changelog.
+    Tested the register sequence, on an R8 (PocketCHIP), timer 2, through /dev/mem.
+    Other SoCs that use this driver (A10, A23, V3s, F1C100s, D1) were
+    not tested.
+
+    "Wait for pending reload before CTRL write" by Ondrej Jirman reports the same
+    symptom on an A13. Waiting for TMR0_RELOAD does not help in the oneshot
+    sequence above: 10496 of 10496 stops at 1 ended dead.
+    https://ratatoskr.run/linux-sunxi/2026/07/17318628/t
+    
+
+ drivers/clocksource/timer-sun4i.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/drivers/clocksource/timer-sun4i.c b/drivers/clocksource/timer-sun4i.c
+index c2d04ab7c..5a477bcf2 100644
+--- a/drivers/clocksource/timer-sun4i.c
++++ b/drivers/clocksource/timer-sun4i.c
+@@ -58,6 +58,20 @@ static void sun4i_clkevt_time_stop(void __iomem *base, u8 timer)
+ 	u32 val = readl(base + TIMER_CTL_REG(timer));
+ 	writel(val & ~TIMER_CTL_ENABLE, base + TIMER_CTL_REG(timer));
+ 	sun4i_clkevt_sync(base);
++
++	/*
++	 * If the counter is at 1 now, the next start in oneshot mode has no
++	 * effect, and in periodic mode it rarely fails too. The start after
++	 * that one works, so use up the bad one here.
++	 */
++	if (readl(base + TIMER_CNTVAL_REG(timer)) == 1) {
++		writel(~0, base + TIMER_INTVAL_REG(timer));
++		writel(val | TIMER_CTL_ENABLE | TIMER_CTL_RELOAD,
++		       base + TIMER_CTL_REG(timer));
++		sun4i_clkevt_sync(base);
++		writel(val & ~TIMER_CTL_ENABLE, base + TIMER_CTL_REG(timer));
++		sun4i_clkevt_sync(base);
++	}
+ }
+ 
+ static void sun4i_clkevt_time_setup(void __iomem *base, u8 timer,
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+-- 
+2.98.0
 
