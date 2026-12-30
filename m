@@ -1,55 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.77
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798593662;
-	b=ZlVlOwlZnQLM+Luu64zhDAAnHSObpVJAPyYLnUHkFE6hzrw4tl/U4NZQf+0SZeLKYiD6
-	 9DTQLizE7synztwdCBiZIw2Mo3EiaVZ8JTOlMJWg+yB7dOQm6kAuC28Dl3PuIF3dz2hqh
-	 +o+5k98ZK1dULJT4yfKXgYWuamVJYNuIAsMGHi8dq9DV095W3uGVxL3eps4EdbvV3hKkA
-	 P+LUW+zOBmXqAy2o/7+H4e1hog16cc0tBqtsN3qyvy+zUqxE0UjBIi/RQY22ShS2mdweA
-	 D2ZMNaBKtLTIB0Ii9nIkq70YdIdPgftFuw7eHmMXJHGJwINDm4dNpCkbpeWi6+PywyQ==
+	t=1798593821;
+	b=XM4i03eevgXbEH+6CzPHkS2ofrv0vRMptPfHvFdO0hsHShu1yOis1+LlwytLcgwAd2LF
+	 TpGC+bM5LdSKVlwfUE3pcH4BY7N+sLSh9UCk+wY6rjoF8OgiMqAChV6DTXvi4rBmGShJR
+	 O0Y5CuDnuxQ8BzrdBm0xFJZy2Xsi75BzgYJRTGtoQBNyP4fqnAdaNJe/YVYMe8v+c3/+1
+	 ksw47V1NGmIzaQeoMNflPl33o6/oDD9Nm7Nn6UuuZdPf1nrGzYd0V8aTWEG4KwqOdhOw+
+	 RUAIRqKclXfM1Jn58+GiVbbvntvO5l/VvXriBk6TGiqKsZjPfGXEYdW9iVJL/9BSpQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798593662;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=+KC0+jFBDu6NM2Elmy2hz2ZpVTStPpc8fzhp7q728/g=;
-	b=LEaEWQx3/I70YijaqKli6s9LHQsBDezXRINqD2cP4eb5XbbDMUtwNKiScGTc31bBwiyJ
-	 d7TKsyuwEuP8aaoRAocwwPNMS9h9jEdQTHIcMZlMdiF0E+hvcPrNjtrLQYZ4pwwM+Dcre
-	 Vinxql9U+AfBEl+Q08t1YvMwtYe6G0m9Mrck0AzQsc6lPoBSn17n2Ko3WDM9LDkhPVHFc
-	 UJ5r1pFBnYeFG7zgqxEslJxsmzL22QXyisT0jE/6NoKWm8BjAjpuQTsYGShYnuim7T4By
-	 rGjn8Wtqf4iGqODi7fVMyLJuY/qG9nEX0rPYdzttKXyCVBVTg3oIrhHyjNmN4qJoE0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798593821;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8XdrRIVxVwBIU+CRwmU5ruhE2fXJtZ50VfRYpLpN4mU=;
+	b=W6BXWwmAqqd3z5GpStcFzSclasqPSKPPUtjpnLgw6yF3LjC/NW3KuUt2lDz7VIVnFkv2
+	 NU042fUB3ObxT2pp0tBb6as6mE4XL7T3NVMgSsWHtjWIXnn2dFhdhylaR5zBBVyAth/UA
+	 R3dDBsnIOhDUh3XXnkclg8tGB97KlkAY53s8YRVhg9LBhqz2C2yt+CeNjaSmqLvlGIfsj
+	 zZ1q4jabk+QMJR+taJfXeu1nC/gAMINUBF7o9DNUJKmxVLSteZ/78ZIXuaP941bJITbim
+	 ktk9hkvld7OUhlmOauDolmMKq7B1A1hgAqdlC1wXGu4neL3TsqBiZ2KmKzIJu/A2TJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzj5GID+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DIrA49Qa;
+	arc=none smtp.remote-ip=91.218.175.77
+Received: from out-77.mta0.migadu.com (out-77.mta0.migadu.com [91.218.175.77])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 236E6606A335
-	for <linux-sunxi@lists.linux.dev>; Wed, 30 Dec 2026 01:21:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E82606A683
+	for <linux-sunxi@lists.linux.dev>; Wed, 30 Dec 2026 01:23:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13E82606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hzj5GID+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6C1F1F000DB;
-	Wed, 30 Dec 2026 01:21:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798593662;
-	bh=+KC0+jFBDu6NM2Elmy2hz2ZpVTStPpc8fzhp7q728/g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hzj5GID+5bN9TweMhmC3qIlFuD6mXJYuyloiA0h7Idtaly4qmbfQMrPnNrR+eefrW
-	 s97rcObWbDCzoapiA7J1qkNm8XP1hYl8B2yN8zUU2Pj+xS9qBPkzb999h4u9ACXaPo
-	 bK8YD7B+BD6ZAH+p02Un6+wIM1dvbuU5QM0tIogKo++Z/JYJjEeS3Y1QOS3cExIhth
-	 BzkOScu2ont80ei6qXICUm+ATPsmrAIr805Retos0eOKVQA5NOs4qKypwsB5bDbCat
-	 B/XxNb0yWpqhlNiz6lROiBTM+SukpRwfwWwNRBx5wMTfjti9s9eD8OSPEtDYi6uTT6
-	 e6fMMpzz/3VSw==
-Message-ID: <sashiko-outbox-292226@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/sun4i: dsi: Handle long responses to DCS reads
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Leonard Widler" <leow149@lucidmail.xyz>
-Cc: dri-devel@lists.freedesktop.org, linux-sunxi@lists.linux.dev
-In-Reply-To: <20261230011043.2073398-1-leow149@lucidmail.xyz>
-References: <20261230011043.2073398-1-leow149@lucidmail.xyz>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DIrA49Qa
+X-Envelope-To: linux-sunxi@lists.linux.dev
+DKIM-Signature: a=rsa-sha256; bh=dmK76GIOwM1rOFrfkU4Ivuh3e6wKbZ4oSaKlqF9PTkM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1798593819; v=1; x=1799198619;
+ b=DIrA49Qab9kZYSqLlZbibTVuYkrLWILiCK4O8yx2lYQVZ2CJVTV78+14zUCgVqdFtbQgVvri
+ UidlLXssK0gLwaq5G+mghJ5B2cvSZrWaELK6+HQ09WylIGUZpjogi1n6aUV6WoSaLMT7WyAYYUL
+ aFoXB6fsoZ/wrWKIcmPeILe0=
+X-Envelope-To: linux-sunxi@lists.linux.dev
+Received: by smtp.migadu.com with ESMTPS id 43df5f95b5129f23;
+	Wed, 30 Dec 2026 01:23:38 +0000
+X-Mizu-Trace-ID: 43df5f95b5129f23
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <88380a3d-2b95-48a8-adf7-71c8f6aca269@linux.dev>
+Date: Wed, 30 Dec 2026 09:23:24 +0800
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -59,131 +58,102 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 30 Dec 2026 01:21:01 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 08/12] clk: sophgo: sg2042-clkgen: Handle
+ divider_get_val() errors
+To: jian.hu@amlogic.com, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, =?UTF-8?Q?Andreas_F=C3=A4rber?=
+ <afaerber@suse.de>, Manivannan Sadhasivam <mani@kernel.org>,
+ Biju Das <biju.das.jz@bp.renesas.com>, Zhangfei Gao
+ <zhangfei.gao@linaro.org>, Haojian Zhuang <haojian.zhuang@linaro.org>,
+ Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
+ Bintian Wang <bintian.wang@huawei.com>,
+ Michael Turquette <mturquette@linaro.org>, Jacky Huang
+ <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
+ Krzysztof Kozlowski <krzk@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Vladimir Zapolskiy <vz@mleia.com>,
+ Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>,
+ Michael Turquette <mturquette@baylibre.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
+ Inochi Amaoto <inochiama@gmail.com>, Orson Zhai <orsonzhai@gmail.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Chunyan Zhang <zhang.lyra@gmail.com>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov
+ <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>,
+ Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+ Marijn Suijten <marijn.suijten@somainline.org>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Archit Taneja <architt@codeaurora.org>
+Cc: linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-actions@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, Inochi Amaoto <inochiama@outlook.com>,
+ sophgo@lists.linux.dev, Chen Wang <unicorn_wang@outlook.com>,
+ Stephen Boyd <sboyd@codeaurora.org>, linux-sunxi@lists.linux.dev,
+ linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org
+References: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
+ <20261229-clk-divider-get-val-checks-v1-8-7a2384e5ab56@amlogic.com>
+From: Chen Wang <chen.wang@linux.dev>
+In-Reply-To: <20261229-clk-divider-get-val-checks-v1-8-7a2384e5ab56@amlogic.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] drm/sun4i: unverified RX_FLAG check in sun6i_dsi_dcs_read()
-  risks regression
-- [Low] drm/sun4i: dead multi-byte loops and CRC bound in
-  sun6i_dsi_dcs_read()
-- [Low] drm/sun4i: missing 0x3f Data Type mask in sun6i_dsi_dcs_read()
---
 
-commit 6d49bbd64f982767d5a860f7a5a211d71780e793
-Author: Leonard Widler <leow149@lucidmail.xyz>
+On 12/29/2026 7:44 PM, Jian Hu via B4 Relay wrote:
+> From: Jian Hu <jian.hu@amlogic.com>
+>
+> divider_get_val() returns -EINVAL when the requested rate cannot be
+> represented by the divider table or flags. sg2042_clk_divider_set_rate()
+> stores the result in a u32 and writes it shifted into the divider
+> register without checking for an error, so an invalid rate corrupts the
+> register instead of failing.
+>
+> Store the result in an int and return the error before updating the
+> register.
+>
+> Fixes: 48cf7e01386e ("clk: sophgo: Add SG2042 clock driver")
+> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
 
-drm/sun4i: dsi: Handle long responses to DCS reads
+Reviewed-by: Chen Wang <chen.wang@linux.dev>
 
-This commit updates sun6i_dsi_dcs_read() to inspect the MIPI DSI response
-packet type so it can extract payloads from both short and long read
-responses, and adds a check for SUN6I_DSI_CMD_CTL_RX_FLAG before reading
-the RX registers.
+Nice catch, thanks.
 
-> diff --git a/drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c b/drivers/gpu/drm/sun=
-4i/sun6i_mipi_dsi.c
-> index 94c24fffd2042..77d1eb0cd8c89 100644
-> --- a/drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c
-> +++ b/drivers/gpu/drm/sun4i/sun6i_mipi_dsi.c
+Chen
 
-[ ... ]
-
-> @@ -944,23 +948,48 @@ static int sun6i_dsi_dcs_read(struct sun6i_dsi *dsi,
->  		return ret;
->  	}
-> =20
-> -	/*
-> -	 * TODO: There's some bits (reg 0x200, bits 24/25) that
-> -	 * apparently can be used to check whether the data have been
-> -	 * received, but I couldn't get it to work reliably.
-> -	 */
-> -	regmap_read(dsi->regs, SUN6I_DSI_CMD_CTL_REG, &val);
-> -	if (val & SUN6I_DSI_CMD_CTL_RX_OVERFLOW)
-> +	regmap_read(dsi->regs, SUN6I_DSI_CMD_CTL_REG, &ctl);
-> +	if (!(ctl & SUN6I_DSI_CMD_CTL_RX_FLAG) ||
-> +	    (ctl & SUN6I_DSI_CMD_CTL_RX_OVERFLOW))
->  		return -EIO;
-
-[Severity: Medium]
-Can rejecting reads when SUN6I_DSI_CMD_CTL_RX_FLAG is clear cause a
-regression on A31 or A64?
-
-The removed TODO noted that bits 24/25 of SUN6I_DSI_CMD_CTL_REG did not
-work reliably, matching the TX TODO still in sun6i_dsi_dcs_write_long().
-Because this driver also supports A31 and A64 and was only tested on
-A133, DCS reads on those SoCs will fail with -EIO if RX_FLAG is not set.
-
-Also, sun6i_dsi_dcs_read() overwrites all of SUN6I_DSI_CMD_CTL_REG with
-(4 - 1) right after sun6i_dsi_transfer() writes the flag bits, unlike
-sun6i_dsi_dcs_write_short() which uses regmap_write_bits().  Consider
-splitting the RX_FLAG check out or gating it per SoC variant.
-
-> =20
->  	regmap_read(dsi->regs, SUN6I_DSI_CMD_RX_REG(0), &val);
->  	byte0 =3D val & 0xff;
-> -	if (byte0 =3D=3D MIPI_DSI_RX_ACKNOWLEDGE_AND_ERROR_REPORT)
-> +	switch (byte0) {
-
-[Severity: Low]
-Should byte0 be masked with 0x3f to extract the 6-bit Data Type?
-
-In MIPI DSI headers, bits [7:6] carry the virtual channel and bits [5:0]
-carry the Data Type, as packed in sun6i_dsi_build_sync_pkt().  Without
-masking, any response with a non-zero virtual channel falls into default
-and returns -EIO.
-
-> +	case MIPI_DSI_RX_DCS_SHORT_READ_RESPONSE_1BYTE:
-> +	case MIPI_DSI_RX_GENERIC_SHORT_READ_RESPONSE_1BYTE:
-> +		len =3D min_t(size_t, msg->rx_len, 1);
-> +		break;
-> +	case MIPI_DSI_RX_DCS_SHORT_READ_RESPONSE_2BYTE:
-> +	case MIPI_DSI_RX_GENERIC_SHORT_READ_RESPONSE_2BYTE:
-> +		len =3D min_t(size_t, msg->rx_len, 2);
-> +		break;
-> +	case MIPI_DSI_RX_DCS_LONG_READ_RESPONSE:
-> +	case MIPI_DSI_RX_GENERIC_LONG_READ_RESPONSE:
-> +		/*
-> +		 * Some panels answer even a one-byte read with a long
-> +		 * packet: word count in bytes 1-2, payload from RX(1) on.
-> +		 */
-> +		len =3D (val >> 8) & 0xffff;
-> +		if (!len || len > SUN6I_DSI_RX_LONG_MAX)
-> +			return -EIO;
-> +		len =3D min_t(size_t, msg->rx_len, len);
-> +		for (i =3D 0; i < len; i +=3D 4) {
-> +			regmap_read(dsi->regs, SUN6I_DSI_CMD_RX_REG(1 + i / 4),
-> +				    &val);
-> +			for (j =3D 0; j < 4 && i + j < len; j++)
-> +				rx[i + j] =3D val >> (8 * j);
-> +		}
-> +		return len;
-> +	default:
-> +		/* includes MIPI_DSI_RX_ACKNOWLEDGE_AND_ERROR_REPORT */
->  		return -EIO;
-> +	}
-> =20
-> -	((u8 *)msg->rx_buf)[0] =3D (val >> 8);
-> -
-> -	return 1;
-> +	/* Short response: data in bytes 1-2 of the header. */
-> +	for (j =3D 0; j < len; j++)
-> +		rx[j] =3D val >> (8 * (j + 1));
-> +	return len;
-
-[Severity: Low]
-Are the multi-byte copy loops reachable, and does SUN6I_DSI_RX_LONG_MAX
-account for the 2-byte CRC footer?
-
-sun6i_dsi_transfer() is the only caller of sun6i_dsi_dcs_read() and only
-dispatches MIPI_DSI_DCS_READ when msg->rx_len =3D=3D 1, so the multi-word a=
-nd
-multi-byte copy iterations cannot run today.
-
-Separately, SUN6I_DSI_RX_LONG_MAX is defined as 28 bytes for RX(1)..RX(7),
-but sun6i_dsi_dcs_write_long() shows the command registers hold raw long
-packets including the 2-byte CRC, which would leave at most 26 payload
-bytes in RX(0)..RX(7).
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261230011043.2073=
-398-1-leow149@lucidmail.xyz?part=3D1
+> ---
+>   drivers/clk/sophgo/clk-sg2042-clkgen.c | 7 +++++--
+>   1 file changed, 5 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/clk/sophgo/clk-sg2042-clkgen.c b/drivers/clk/sophgo/clk-sg2042-clkgen.c
+> index 9725ac4e050a..1fa8afa710df 100644
+> --- a/drivers/clk/sophgo/clk-sg2042-clkgen.c
+> +++ b/drivers/clk/sophgo/clk-sg2042-clkgen.c
+> @@ -205,10 +205,13 @@ static int sg2042_clk_divider_set_rate(struct clk_hw *hw,
+>   {
+>   	struct sg2042_divider_clock *divider = to_sg2042_clk_divider(hw);
+>   	unsigned long flags = 0;
+> -	u32 val, val2, value;
+> +	u32 val, val2;
+> +	int value;
+>   
+>   	value = divider_get_val(rate, parent_rate, NULL,
+>   				divider->width, divider->div_flags);
+> +	if (value < 0)
+> +		return value;
+>   
+>   	if (divider->lock)
+>   		spin_lock_irqsave(divider->lock, flags);
+> @@ -233,7 +236,7 @@ static int sg2042_clk_divider_set_rate(struct clk_hw *hw,
+>   		val = readl(divider->reg);
+>   		val &= ~(clk_div_mask(divider->width) << divider->shift);
+>   	}
+> -	val |= value << divider->shift;
+> +	val |= (u32)value << divider->shift;
+>   	val |= BIT(SHIFT_DIV_FACTOR_SEL);
+>   	writel(val, divider->reg);
+>   	val2 = val;
+>
