@@ -1,54 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.77
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.46.175.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798593821;
-	b=XM4i03eevgXbEH+6CzPHkS2ofrv0vRMptPfHvFdO0hsHShu1yOis1+LlwytLcgwAd2LF
-	 TpGC+bM5LdSKVlwfUE3pcH4BY7N+sLSh9UCk+wY6rjoF8OgiMqAChV6DTXvi4rBmGShJR
-	 O0Y5CuDnuxQ8BzrdBm0xFJZy2Xsi75BzgYJRTGtoQBNyP4fqnAdaNJe/YVYMe8v+c3/+1
-	 ksw47V1NGmIzaQeoMNflPl33o6/oDD9Nm7Nn6UuuZdPf1nrGzYd0V8aTWEG4KwqOdhOw+
-	 RUAIRqKclXfM1Jn58+GiVbbvntvO5l/VvXriBk6TGiqKsZjPfGXEYdW9iVJL/9BSpQg==
+	t=1798595649;
+	b=ZuNCdTrQAqWnaDLEq5oBZ2bATzHxKWYbMY+3h2jAiLs8ALL/kFlFPcGEUTMGcN2CWnFE
+	 C+kJvf4NEKJtlpwZ0nlktr0kqGUUkP3PaNi2UWOGa+/CUVoMLmoPBPRO9vSKnbDWvC5q6
+	 0QuB52P6D4jExuzUzx7uSDg9Vl8hRuyDmpWDz0zQUw2WvjeUw50F7w57yYFeN4EnnvR8k
+	 YqbN9EvhAy98EWtFr2PxfzW3Mubz4WL3kSxtc5fN+6BR+UVlK6AaJNWfIAmAzXUIfnp74
+	 B/u2ql6Yyf2EH3QBkZM0GFJFrsUGALkZ1/rbTWVj1V6Riczi/nQhw+ld6b07hI4vTeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798593821;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8XdrRIVxVwBIU+CRwmU5ruhE2fXJtZ50VfRYpLpN4mU=;
-	b=W6BXWwmAqqd3z5GpStcFzSclasqPSKPPUtjpnLgw6yF3LjC/NW3KuUt2lDz7VIVnFkv2
-	 NU042fUB3ObxT2pp0tBb6as6mE4XL7T3NVMgSsWHtjWIXnn2dFhdhylaR5zBBVyAth/UA
-	 R3dDBsnIOhDUh3XXnkclg8tGB97KlkAY53s8YRVhg9LBhqz2C2yt+CeNjaSmqLvlGIfsj
-	 zZ1q4jabk+QMJR+taJfXeu1nC/gAMINUBF7o9DNUJKmxVLSteZ/78ZIXuaP941bJITbim
-	 ktk9hkvld7OUhlmOauDolmMKq7B1A1hgAqdlC1wXGu4neL3TsqBiZ2KmKzIJu/A2TJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798595649;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=14QLiqAvyZw4raaLMz/2fWOx9sYFfUQsvwMCWr6tL9g=;
+	b=gYRQ5bvB6kaqgXc0sz4Zjch/EkrYpp4iKbphQd+lJqNddWbCVbniqe96VVNaN7r94aj9
+	 EzMzZrDv1l0rttiTTK7fgvSOnNUjJCZeCNlyZXAe0oCTu7qHIvxnkEhMnzM9wnHHLZv4T
+	 XULJRe89GyMXmecd80Z0Trn+QPCZwGLYguCQct+0TwVZ1WGBwJy2H6jU9KiILqB9iq/nJ
+	 RWjZbeN3o/fMTxfnGc4Rd+gyA4zxNRqlz1HinSUwOcLjTUoLukJfkHH3wVJOASxbGQu0W
+	 wAq+sHyyGN6vUgUiX97iOGXd9nDjV7e6Q9Y3jFHpL1Qhzq+pc5HTUzcObATvROqolMQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DIrA49Qa;
-	arc=none smtp.remote-ip=91.218.175.77
-Received: from out-77.mta0.migadu.com (out-77.mta0.migadu.com [91.218.175.77])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=lucidmail.xyz;
+	spf=pass smtp.mailfrom=lucidmail.xyz;
+	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=g+cbo+ZX;
+	arc=none smtp.remote-ip=78.46.175.68
+Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E82606A683
-	for <linux-sunxi@lists.linux.dev>; Wed, 30 Dec 2026 01:23:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13E82606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59DBA606A31F;
+	Wed, 30 Dec 2026 01:54:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59DBA606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lucidmail.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucidmail.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=DIrA49Qa
-X-Envelope-To: linux-sunxi@lists.linux.dev
-DKIM-Signature: a=rsa-sha256; bh=dmK76GIOwM1rOFrfkU4Ivuh3e6wKbZ4oSaKlqF9PTkM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1798593819; v=1; x=1799198619;
- b=DIrA49Qab9kZYSqLlZbibTVuYkrLWILiCK4O8yx2lYQVZ2CJVTV78+14zUCgVqdFtbQgVvri
- UidlLXssK0gLwaq5G+mghJ5B2cvSZrWaELK6+HQ09WylIGUZpjogi1n6aUV6WoSaLMT7WyAYYUL
- aFoXB6fsoZ/wrWKIcmPeILe0=
-X-Envelope-To: linux-sunxi@lists.linux.dev
-Received: by smtp.migadu.com with ESMTPS id 43df5f95b5129f23;
-	Wed, 30 Dec 2026 01:23:38 +0000
-X-Mizu-Trace-ID: 43df5f95b5129f23
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <88380a3d-2b95-48a8-adf7-71c8f6aca269@linux.dev>
-Date: Wed, 30 Dec 2026 09:23:24 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=g+cbo+ZX
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 878081780A7;
+	Wed, 30 Dec 2026 02:54:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
+	s=dkim; t=1798595646; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=14QLiqAvyZw4raaLMz/2fWOx9sYFfUQsvwMCWr6tL9g=;
+	b=g+cbo+ZXdgUmZMIBHaTIlEKJ5TGImqZtSuF3EyR/8r3EkN49TfS5Nyf8NXEA2fg5f/FL2E
+	B8Lbja/qE13hE06IjBD4SFbMgY/hkmy8LmxQ02pmj8uOx9hCp4IwvaS9ArXyOS2usdRW1s
+	DCyBMZMDiB0//FpWlhYjSi1nJW1GP5BLTIdS5sl46F8dskx6m9+rQ0AzDkZ1bSHCjwtmGZ
+	8Sod03l/CikuGD04y7uWh83wkrcW3/RBbJNKRzXxpWgXeromA6HXK0MNn6TF1sSFSyLbut
+	fmxJO4w4zrBD2KOinqFv6pDLVQRDp9YzCQMK2tPqTYQaw88Q4K/+G+Bj6hAM6g==
+From: Leonard Widler <leow149@lucidmail.xyz>
+To: Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>
+Cc: Robin Murphy <robin.murphy@arm.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	iommu@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/2] iommu/sun50i: Fix read-only mappings and system suspend
+Date: Wed, 30 Dec 2026 02:54:01 +0100
+Message-ID: <20261230015403.2105669-1-leow149@lucidmail.xyz>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -58,102 +67,40 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 08/12] clk: sophgo: sg2042-clkgen: Handle
- divider_get_val() errors
-To: jian.hu@amlogic.com, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, =?UTF-8?Q?Andreas_F=C3=A4rber?=
- <afaerber@suse.de>, Manivannan Sadhasivam <mani@kernel.org>,
- Biju Das <biju.das.jz@bp.renesas.com>, Zhangfei Gao
- <zhangfei.gao@linaro.org>, Haojian Zhuang <haojian.zhuang@linaro.org>,
- Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
- Bintian Wang <bintian.wang@huawei.com>,
- Michael Turquette <mturquette@linaro.org>, Jacky Huang
- <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
- Krzysztof Kozlowski <krzk@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Vladimir Zapolskiy <vz@mleia.com>,
- Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>,
- Michael Turquette <mturquette@baylibre.com>,
- Geert Uytterhoeven <geert+renesas@glider.be>,
- Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>,
- Inochi Amaoto <inochiama@gmail.com>, Orson Zhai <orsonzhai@gmail.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Chunyan Zhang <zhang.lyra@gmail.com>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>, Maxime Ripard <mripard@kernel.org>,
- Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov
- <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Archit Taneja <architt@codeaurora.org>
-Cc: linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-actions@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-renesas-soc@vger.kernel.org, Inochi Amaoto <inochiama@outlook.com>,
- sophgo@lists.linux.dev, Chen Wang <unicorn_wang@outlook.com>,
- Stephen Boyd <sboyd@codeaurora.org>, linux-sunxi@lists.linux.dev,
- linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org
-References: <20261229-clk-divider-get-val-checks-v1-0-7a2384e5ab56@amlogic.com>
- <20261229-clk-divider-get-val-checks-v1-8-7a2384e5ab56@amlogic.com>
-From: Chen Wang <chen.wang@linux.dev>
-In-Reply-To: <20261229-clk-divider-get-val-checks-v1-8-7a2384e5ab56@amlogic.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
+
+Two fixes for the sun50i IOMMU driver. Both bugs came up while looking
+into a display that froze after system suspend on the A133.
+
+The first one is independent of suspend: read-only mappings were never
+write protected. The second one restores the registers after suspend.
+
+Tested on a TrimUI Smart Pro (A133) with kernel 7.4. The A133 support for
+this driver is not upstream yet, and I can't test on an H6 or H616.
+- Register 0xb4 was 0x05550000 before and is 0x05550aaa now, also after
+  each of 5 suspend cycles.
+- With a debug patch that maps the buffers of the video decoder read-only,
+  the decoder could still write all frames with the old register value.
+  With the new value, the writes are refused and the driver reports page
+  faults ("master 2, dir wr").
+- H.264 and HEVC decoding through cedrus gives the same frames as the
+  software decoder, with no page faults.
+- Together with a fix for the display driver, which I will send
+  separately, the display no longer freezes after suspend.
+
+The patches and their descriptions were written with Claude Opus 5.6, an
+AI coding assistant.
+
+Leonard Widler (2):
+  iommu/sun50i: Fix write protection of read-only mappings
+  iommu/sun50i: Restore the registers after system suspend
+
+ drivers/iommu/sun50i-iommu.c | 40 +++++++++++++++++++++++++++++++++---
+ 1 file changed, 37 insertions(+), 3 deletions(-)
 
 
-On 12/29/2026 7:44 PM, Jian Hu via B4 Relay wrote:
-> From: Jian Hu <jian.hu@amlogic.com>
->
-> divider_get_val() returns -EINVAL when the requested rate cannot be
-> represented by the divider table or flags. sg2042_clk_divider_set_rate()
-> stores the result in a u32 and writes it shifted into the divider
-> register without checking for an error, so an invalid rate corrupts the
-> register instead of failing.
->
-> Store the result in an int and return the error before updating the
-> register.
->
-> Fixes: 48cf7e01386e ("clk: sophgo: Add SG2042 clock driver")
-> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+-- 
+2.98.0
 
-Reviewed-by: Chen Wang <chen.wang@linux.dev>
-
-Nice catch, thanks.
-
-Chen
-
-> ---
->   drivers/clk/sophgo/clk-sg2042-clkgen.c | 7 +++++--
->   1 file changed, 5 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/clk/sophgo/clk-sg2042-clkgen.c b/drivers/clk/sophgo/clk-sg2042-clkgen.c
-> index 9725ac4e050a..1fa8afa710df 100644
-> --- a/drivers/clk/sophgo/clk-sg2042-clkgen.c
-> +++ b/drivers/clk/sophgo/clk-sg2042-clkgen.c
-> @@ -205,10 +205,13 @@ static int sg2042_clk_divider_set_rate(struct clk_hw *hw,
->   {
->   	struct sg2042_divider_clock *divider = to_sg2042_clk_divider(hw);
->   	unsigned long flags = 0;
-> -	u32 val, val2, value;
-> +	u32 val, val2;
-> +	int value;
->   
->   	value = divider_get_val(rate, parent_rate, NULL,
->   				divider->width, divider->div_flags);
-> +	if (value < 0)
-> +		return value;
->   
->   	if (divider->lock)
->   		spin_lock_irqsave(divider->lock, flags);
-> @@ -233,7 +236,7 @@ static int sg2042_clk_divider_set_rate(struct clk_hw *hw,
->   		val = readl(divider->reg);
->   		val &= ~(clk_div_mask(divider->width) << divider->shift);
->   	}
-> -	val |= value << divider->shift;
-> +	val |= (u32)value << divider->shift;
->   	val |= BIT(SHIFT_DIV_FACTOR_SEL);
->   	writel(val, divider->reg);
->   	val2 = val;
->
