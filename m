@@ -1,69 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.46.175.68
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798596826;
-	b=owf5N6d8TSPrLtadYvl0IYc8jBU8el37kAqUuFQXTuTbwUnh9az0f04qjTHCV8LLZ5WI
-	 lofCOYJ8D6tO32Sv+kTV4nrYXrxuTq9cehjiNN2yAdM9y7ztaZOFqipiYq9/WOWterk8z
-	 fe/0V//hBcJl3UgJeYaoHpeayGkBAiErA00u69edhsNObamiu2zoEALhAKFKaIfVna4PV
-	 iKcYzRR3rJIYuR4QjR3HZvVHyq91gneiLlQBMUVO2mccD91nej2mzDudeSbWJeclAUblL
-	 LAAde8140GDSrA151j23+FxracUK9J9TdmWTrJ1xDZPwZ0a1sjnfYoujFPx67LIpN1g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798596826;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
-	bh=UVHDRUV0f8JdcMmOfUHAqjW0OuCwchZr9F8XJ9z4Clo=;
-	b=fluV95MopTBGhCbwRkiDGIfJXl0H5NIv8c5mt2mGrh1aePfuH+RzI/T9tby/uREUoKkM
-	 o0P5FclbYbs+Fyc31Duoi4z7mh2TF9pdZKhhCYPkcoTjgbRJ2jCFXYfv6MwPly2QfzGf5
-	 MwS6h7n6+C49b1hQc8TmmOp0LT+T7otEGhZIe2Tkh5eJCjKV4erR0Q2bgmPFGOO48LrjD
-	 vajXgQM+8WyHDpTNTl/XYdFJIFIZsfeptlhVmOxprD8snIYbqSIsXeO046wGJ+WKOM3YI
-	 f7sE+GlVAQeEbuy1nx2/3DFFmbTIQ0GnM+gFb6uLJRWVowEIp+anbg8HCM2PsVtLZQg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lucidmail.xyz;
-	spf=pass smtp.mailfrom=lucidmail.xyz;
-	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=CxhP1pAF;
-	arc=none smtp.remote-ip=78.46.175.68
-Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=40.107.159.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1798601054;
+	b=fUpkpe8RJgX6X9OLwAFpq9S3CgS7H9ssXe+aHUe7aO7FDkxXL91wnsD4ts3nD4wHHZa9
+	 pSAdDBpvTARCkjbUUivIHwKindRqO+O6xKVGvsTPjw7dTNi20wknUeAtrcrKZHzYiN+Mk
+	 HfnI4Iz8+JXnpWk5NTWlv0vgPlAGTDMpK81TnNCHGyo/dJ86J2S9PTO2Zm3UvhbOFc7dZ
+	 3RBP0uMPIuidjJ0+4C2swkHrzpy/wdBLk8y2OtX+AWW7azcTKWtuX6kOtDebpAPParlmu
+	 15OWpt5/jOM0PROacRca2xu16JNMT2YlRvgjwlS0jTgW08FtttU75QkFwuiQqv1TuMA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798601054;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=j6hcFZUsHqW4sQztgDxAx3tKgHOIsfutgEGUQORquFg=;
+	b=4qT1CwfJnaV1ST0Z5u61FYNGVsZQ/s1W4UpA2KgqvooTDHASdySgKkWbtyCdtm07GRNw
+	 ehYInUPxJ1fA7ZiTSZOyy3JALUp148lL+3aIRUXY2z3AdP5NrRVvCK95ZnxSWqU8mUba7
+	 T5DzSdoPX+tLh7mgM9A6U/nEzn4WAY3ZYksry0KFMkYVnLD6RGtmuz0Cnm+dYg3C/HZPt
+	 MtyKAPVUP4bNtZ5bq+j+aLVU4/8Gl41u1fCzWFYIluq4eQ/N/5cAWV9WaiBct8sJb1cv3
+	 7s9PzO6xLL9CGkkGbr0ViPVu+F17NUYGieuEqVb9MvLtkKtYWIQcLkgppVrlHXudiJQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nxp.com;
+	spf=pass smtp.mailfrom=nxp.com;
+	dkim=fail reason="signature verification failed" header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=QHd8n7vW;
+	arc=fail smtp.remote-ip=40.107.159.12
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013012.outbound.protection.outlook.com [40.107.159.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C85B606A68A
-	for <linux-sunxi@lists.linux.dev>; Wed, 30 Dec 2026 02:13:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C85B606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lucidmail.xyz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucidmail.xyz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4771F606A31F;
+	Wed, 30 Dec 2026 03:24:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4771F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=CxhP1pAF
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id BD629179D4D;
-	Wed, 30 Dec 2026 03:13:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
-	s=dkim; t=1798596824; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=UVHDRUV0f8JdcMmOfUHAqjW0OuCwchZr9F8XJ9z4Clo=;
-	b=CxhP1pAFxD8JwWpqDaKJByxd3ABqTrJdB3FPorSSkCz/xjcdYwyydyCc5HgUkxzwxjOv9f
-	7EdbTZNlGMB1dbF0uS+MgYZk8+WNCA51wxh1GLZg3QsabSpqkV4cszl282bXPtF4afunFt
-	yDXpZNVniRhQTehZmYH4vFyN2h3EbZrftdWNs52kbCAdZ50plAcRjsf9q6F3AH8yxzUyOE
-	LC5bP5OBQnBxxIgpdIXATeVwnLZtwehj7o2Tj0DDuK3TjM4uIajVSsT5TXS7fLLC7fLMUD
-	J3HLrjPpEFMAQ5t8rA0+8+vyynII+lXeOAR+mwOTB4dilL8PvfrXBpqiW136NQ==
-From: Leonard Widler <leow149@lucidmail.xyz>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>
-Cc: sashiko-bot@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Samuel Holland <samuel@sholland.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH] drm/sun4i: dsi: Handle long responses to DCS reads
-Date: Wed, 30 Dec 2026 03:13:42 +0100
-Message-ID: <20261230021342.2115302-1-leow149@lucidmail.xyz>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <sashiko-outbox-292226@kernel.org>
-References: <20261230011043.2073398-1-leow149@lucidmail.xyz> <sashiko-outbox-292226@kernel.org>
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=QHd8n7vW
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Dg+lMXiFzDyVhmXewmCwOcbpXThlweXDbemOU8RIddz6nIwvRGJymc9v2BOq73FRrSaa9WrB77//mZmENAYYL0D89+Q/DHQGeVCj1X+UJ5FlN++56eSPH3BUThz2BOCQ2RZW5tVbADTHI0xweEkCZlsmYyIjEypdkxDPM65/2P7FYKaymuaTgTAcH2FbEG3JADcSt68RuypMVxVzc/Bcaknyjg1+OHRCuqtyxLFj8LCh1JN1BOT/MQvnMH3adgxVz4ZiXePXeJhFJIuoNb/RZ6+/9MCfTEvC9vTvgiq/bN1BomFF9Bvvf0phxl3FY70HMOJIQDpT5F3t7B9ObtoYew==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RBAGDQC/VwQ781MLGyi4nuKnM2KROPaHnTG78I3JZk4=;
+ b=mYKv74qiYYSPM+nxUTs+c2Btc+PlxzWpYuxXDtrtopBhTWWl6yWeeOOP4IMwqMaT8h8zHBt0+ECtdpuyz/asg50epxopa+cDREtYyC2ra75S8UAr8soicD2VENZsMdyGXwcprEx276ogNJXzdv4lFMAeOaBbgKAIarii0s47X5fsnh4RQfSaBjZWgtuCsgUht+CMzahaGY+OoLaJ0RLA6Zlh+Y1yLBQYuZ9X/9bdMNolMOLKZEAADvdnltc5x8hXJOcrl/HoUSjyvgHDhJoR6C19SeEsYhyGq6sezHNNkaH2Nsk28nTftafEopWG80XUn55FvwDT531yWyeY252Izg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RBAGDQC/VwQ781MLGyi4nuKnM2KROPaHnTG78I3JZk4=;
+ b=QHd8n7vWo/369Wz2+gtIVpdKCPOgEhgqut9R4wfOZkRcLLmxW4dLTtx7+dQePbn7Q6/OBFrrKsNK7tBQzbYERxNhRyl6j7hga72sIyUP4nsMSXGnmrzY8wGBODqHvjgC80akBJwSQ4qBIjIZ4UtSr6akppq+dZC2bjIeyO8yBGOqqxXFbU/jmCAL20NLtBr6LF4Hl7rRJuXQRNHDBR9AP7J4IeB9UeVKMs/lC6Pk4VukS0yMGLJstJF3w9KIhTuCpOLpeAnMW3yWTn81U/5h47bRARAo9oVaaHCGom088fLBT1M8mkiHJo5/ak7XQJjRSAFR5MZDU85VOA2Z6uJl+w==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from MI9PR04MB350878.eurprd04.prod.outlook.com (2603:10a6:290:c0::7)
+ by VI1PR04MB7168.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 30 Dec
+ 2026 03:24:08 +0000
+Received: from MI9PR04MB350878.eurprd04.prod.outlook.com
+ ([fe80::8537:1cdd:6c49:6151]) by MI9PR04MB350878.eurprd04.prod.outlook.com
+ ([fe80::8537:1cdd:6c49:6151%4]) with mapi id 15.21.0779.004; Wed, 30 Dec 2026
+ 03:24:08 +0000
+Date: Wed, 30 Dec 2026 11:26:04 +0800
+From: Liu Ying <victor.liu@nxp.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Chen-Yu Tsai <wenst@chromium.org>, linux-sunxi@lists.linux.dev,
+	imx@lists.linux.dev, dri-devel@lists.freedesktop.org,
+	Frank.Li@kernel.org
+Subject: Re: [PATCH RFT v4 4/5] drm/imx/dc: plane: Switch to
+ drm_fb_dma_get_gem_clipped_addr()
+Message-ID: <azR5zPf55vINvH14@raspi>
+References: <20261126071314.253890-1-wenst@chromium.org>
+ <20261126071314.253890-5-wenst@chromium.org>
+ <sashiko-outbox-234954@kernel.org>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <sashiko-outbox-234954@kernel.org>
+X-ClientProxiedBy: SG2PR01CA0195.apcprd01.prod.exchangelabs.com
+ (2603:1096:4:189::17) To MI9PR04MB350878.eurprd04.prod.outlook.com
+ (2603:10a6:290:c0::7)
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -73,20 +98,127 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-MS-TrafficTypeDiagnostic: MI9PR04MB350878:EE_|VI1PR04MB7168:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: c43cb56a-c9dd-44d1-926d-d6d8dfbaa66a
+request-id: 7e3615b9-ca1c-4dfe-2f81-08df66245d89
+X-MS-Office365-Filtering-Correlation-Id: 7e3615b9-ca1c-4dfe-2f81-08df66245d89
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|261223233116899003|19092799006|366016|23010399003|1800799024|11063799006|56012099006|4143699003|18002099003|22082099003|261026140227099003|261028144727099003|261009221227099003|261022105027099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	Giv1ThLn0dmSBUS4MTwJuSveTxd/duQQmR3KFB58OyHNpOxUerWTLFz84rlKzSD4B6x9iz96Az2GqCxos4dwWABOtbqY4pcoslCZ5yZDdwpWPAZNSEC7F1k9SnezzFm9/6NbDEZHPs+138g/0FHJludGkSdWTVG56ii2FcdlFqRP4YmL8QvTVnPv9l2ItfNGLPatmonGcDLdOUee+Ettdseiyg0VAia32yzMY2I9wnDTSQbbhLFPOeiKy/DGiPpV6zZZMijvvH2qEkGGzoo0ZeOZ9xL2vrOGAvKwCiaNglrVAL/AoDZoIaovPm0Pa3PrAZgNxlkxUpqnHAL8GtpyfdB81Pk0WKpyEW3y+GKD9UfIt8OcH3zcW3G1BZHfKra9yayUgpv5oUWNI158KoJvFKneGwly6xoDmFeREJZv+50z+43Sj/sJjNpMDYVzmzWG3CcAZWPjrF6RKjwhHh5cPwJp2xXnvntxOoNiVuBXRv3POG3kHjtKcNL+i3dimk8o/8WqaF1BoxraiJI2w0vkoDZhC/g9lXnpUn5lWV1n+FcQ6UUqBHU7d0GxbnWeda6JsmRFjRD2sx/EF5AZXuFmjp5oBhlTPCZK7hkgq7HknDk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(261223233116899003)(19092799006)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(18002099003)(22082099003)(261026140227099003)(261028144727099003)(261009221227099003)(261022105027099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?iso-8859-1?Q?NelqSbcTq7Px+nHRTeS/GUeXzXJ7Iqr58v2MWktkFhKmQcV5MEs2XA0C6e?=
+ =?iso-8859-1?Q?15v10BYt9NYTfCfQw43kbrB5yWVdCHIIyW9vRprjMzodt5wKmqq6Fmwyts?=
+ =?iso-8859-1?Q?k6SII0iRUzofvTyKPsvuwQLr/WJwHfzMQpLxYTDzwt8GSLT/YwYWDCk04f?=
+ =?iso-8859-1?Q?MwUXSqa4pwXPHvzb5ytlMDcRpDOeTU1GamPMrMzy8DtBip/CLDgeTn+mt7?=
+ =?iso-8859-1?Q?CQJzvQLHWrAimildpK1nH4Soh/zHxvAYEyvNx5IkLke2dBWLggWqxD1Jra?=
+ =?iso-8859-1?Q?d3z7Ztc66lDcpXZqYh6P2KVfxu/vkNEQbjuEmpBXj5WdYj8nod6xzkVFhK?=
+ =?iso-8859-1?Q?1ViyR0OzwOg551OJK6hzeL/Qzhcvyju2XXOnMisv4Ql02g5sOR+DMbjk+w?=
+ =?iso-8859-1?Q?W8uEg2vogo+Z8t838yYKMqnqNfh1g6Jfzp5R4b2B7h/Q7UDxeRciQAP0vS?=
+ =?iso-8859-1?Q?0W93uT7rX141iu1xTa8Hp+mjiJ7DYgqK4PEIRwf8pQBv4HmFV3WekSbQVJ?=
+ =?iso-8859-1?Q?kqXqhd71chyXwwleJv2yIOsuzYip+FE4S2nUWan4c2soRk+O37jLjwZ3AC?=
+ =?iso-8859-1?Q?ecr2W7bttnCHzeJ8pk/2hh3cKxdXzDUQ+1WnDE7Q5+RhqEMtFup3BuYXQz?=
+ =?iso-8859-1?Q?Va6klENVan1r6Vrr8bvQWjU2/p7VWavfRRuiNxTkwC2P7tAS5OQqTFpjNA?=
+ =?iso-8859-1?Q?Dg05K+NF2HsvrRgER6y1H7IVPix+IHscUHIlNcRTKMb8PRN8esjd8827Sw?=
+ =?iso-8859-1?Q?CzrdfAK20iBi9JngsIf09uVkXDQ4kMnFIkaikAJIchScTL8N0IOwGn+prr?=
+ =?iso-8859-1?Q?MIT3kwbKhPw3rbRf8AGTxx5ci0O+pk2iLXn7xB2cJXpU0zNveRZAUFcl3q?=
+ =?iso-8859-1?Q?lvDodZGhU2m5y5SrECwxRWJPcdBvfKJNa7XefAYzC1WE5+kz2LGlLzn030?=
+ =?iso-8859-1?Q?kSH5AJ5tQ2kE7HScwea6OWUVv33cXjdKsS1aMmWqcDQ0i6CYNRcyArozng?=
+ =?iso-8859-1?Q?ogQIb3YPkdrxEXtzh5qOnKjlUJzTHeB8TV2uicR0RaMLg1P8Kglns7xy1q?=
+ =?iso-8859-1?Q?KdkQF4Axw7RzSRrhW7wxOveFRDoueDoHMLTTnxudO4R+aDulFKYOw9tfIC?=
+ =?iso-8859-1?Q?SEk2MeJ8+5ybCy2RhYlpqz/9XUfQHdt+NfHIT9eK8A4+28eKXAX6r58L5O?=
+ =?iso-8859-1?Q?WQhBAJ1E0xhipVH+v+XzaJdpXm6mYY/rY1Ziq15793FU0L/FFRPm6puLaQ?=
+ =?iso-8859-1?Q?wnlGN7SKH0tvWV6NHO2fv6BqUC3DqBf2wlKoIKsrPlLBcj+ooqPFB0mAxu?=
+ =?iso-8859-1?Q?16q+uYFckfRY6na21V8Ibbzpdzkug5EwjGGIsDtPTWEuREtdiGcyI1fuCQ?=
+ =?iso-8859-1?Q?5eJFaEEJxO3V10pO2rljZWMiwvUwTz4pib5EaFaAR44LOf5C3ko8LkFJBQ?=
+ =?iso-8859-1?Q?KEuf/eXA0v0O7cwDcSruXj5udS7GgGBKtURxZKlE0NapE8UrDCOGbOe9+t?=
+ =?iso-8859-1?Q?ALxg8qovsBJQfnaIldktKNc4JnHVekT4jauVwrYhYXOCdvmqlYAK22F0Oj?=
+ =?iso-8859-1?Q?750NIpQ4g5Ezfjp+fX04lXb287n9yA+GCw8c/KuXk6KGHIUtnfHE/KT4Dn?=
+ =?iso-8859-1?Q?Z43BKTp8XnvdXP5fNHWo9bdzzHQ5oLE58/NyH2K5z634O9f9hTL2bfl97Y?=
+ =?iso-8859-1?Q?/ydsxS6EilWTu+zo04+S7aX4kPjQUcNqPSao8nPAbcI6EQqp04RE9WIblO?=
+ =?iso-8859-1?Q?zRRLPykWIsBmfv+oyL7sgzS8Ttquw4UFXuq3Ed7OmsodGqyrZVbovLznko?=
+ =?iso-8859-1?Q?AkhVElRJNw=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7e3615b9-ca1c-4dfe-2f81-08df66245d89
+X-MS-Exchange-CrossTenant-AuthSource: MI9PR04MB350878.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 03:24:08.6324
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: JLWTqZ3M9aW1fLTLJPyzEtrzoVE0Lnm6oX4dMjQWipDEqnKsCaVd07JW2Ny8IUYmknbo1oA/PKok/zRP4vy2aA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB7168
 
-On Wed, 30 Dec 2026, sashiko-bot@kernel.org wrote:
-> - [Medium] drm/sun4i: unverified RX_FLAG check in sun6i_dsi_dcs_read()
->   risks regression
-> - [Low] drm/sun4i: dead multi-byte loops and CRC bound in
->   sun6i_dsi_dcs_read()
-> - [Low] drm/sun4i: missing 0x3f Data Type mask in sun6i_dsi_dcs_read()
+On Thu, Nov 26, 2026 at 07:27:24AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] drm/imx/dc: off-screen plane programs out-of-bounds DMA
+>   address and 0 size
+> --
+> 
+> commit cf4b0408a88e14e3a67afb3b4cd1719d2796a174
+> Author: Chen-Yu Tsai <wenst@chromium.org>
+> 
+> drm/imx/dc: plane: Switch to drm_fb_dma_get_gem_clipped_addr()
+> 
+> This commit switches dc_plane_check_fb() and dc_plane_atomic_update() to
+> drm_fb_dma_get_gem_clipped_addr() so the framebuffer DMA base address uses
+> clipped source coordinates.
+> 
+> > diff --git a/drivers/gpu/drm/imx/dc/dc-plane.c b/drivers/gpu/drm/imx/dc/dc-plane.c
+> > index 62dd0576fadcb..35eb5039f5acf 100644
+> > --- a/drivers/gpu/drm/imx/dc/dc-plane.c
+> > +++ b/drivers/gpu/drm/imx/dc/dc-plane.c
+> > @@ -65,7 +65,7 @@ static int dc_plane_check_max_source_resolution(struct drm_plane_state *state)
+> >  static int dc_plane_check_fb(struct drm_plane_state *state)
+> >  {
+> >  	struct drm_framebuffer *fb = state->fb;
+> > -	dma_addr_t baseaddr = drm_fb_dma_get_gem_addr(fb, state, 0);
+> > +	dma_addr_t baseaddr = drm_fb_dma_get_gem_clipped_addr(fb, state, 0);
+> >  
+> >  	/* base address alignment */
+> >  	if (baseaddr & 0x3) {
+> > @@ -146,7 +146,7 @@ dc_plane_atomic_update(struct drm_plane *plane, struct drm_atomic_commit *state)
+> >  	src_w = drm_rect_width(&new_state->src) >> 16;
+> >  	src_h = drm_rect_height(&new_state->src) >> 16;
+> >  
+> > -	baseaddr = drm_fb_dma_get_gem_addr(fb, new_state, 0);
+> > +	baseaddr = drm_fb_dma_get_gem_clipped_addr(fb, new_state, 0);
+> 
+> [Severity: Medium]
+> Can drm_fb_dma_get_gem_clipped_addr() compute an out-of-bounds DMA address
+> when the plane is positioned completely off-screen?
+> 
+> dc_plane_atomic_check() calls drm_atomic_helper_check_plane_state() with
+> can_position = true.  When a plane is moved completely outside the CRTC
+> bounds, drm_rect_clip_scaled() sets plane_state->visible = false and clips
+> src.x1 == src.x2 (up to fb->width << 16) or src.y1 == src.y2 (up to
+> fb->height << 16), while drm_atomic_helper_check_plane_state() still
+> returns 0.
+> 
+> Because neither dc_plane_atomic_check() nor dc_plane_atomic_update() checks
+> plane_state->visible, drm_fb_dma_get_gem_clipped_addr() computes baseaddr
+> at (src.x1 >> 16, src.y1 >> 16), which can point past the end of the
+> framebuffer GEM object, and dc_plane_atomic_update() programs that address
+> along with zero src_w or src_h into the FetchUnit while enabling the source
+> buffer.
 
-All three are valid. In v2, I'll drop the RX flag check, since I can't
-test the A31 or the A64. I'll also copy only one byte and mask out the
-virtual channel.
+This will be fixed by the below in-flight patch[1].
+I will push patch[1] first and then push this patch.
 
-I'll wait for other comments before sending it.
+[1] https://lore.kernel.org/all/20261103-imx8-dc-prefetch-v9-3-3b985e7636e2@nxp.com/
 
-Leonard
+> 
+> -- 
+> Sashiko AI review · https://sashiko.dev/#/patchset/20261126071314.253890-1-wenst@chromium.org?part=4
+
+-- 
+Regards,
+Liu Ying
