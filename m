@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798733567;
-	b=d9yIWQ8xsIrlT+YN17R/1Yxg274eTTm5TCJyNqooGe0oINYoDf+VYe8ccAaPi9erHnY2
-	 gt+Cg+wU7iA9w7h7eqkpia+bQc3G6m50J8j/uvSdvtPMOAPtxx7kV52psG8VeD+0Xd+OK
-	 y7mwyN4Tr6flSsEX5jr1ek9X+uqhvAEwSK4v8moM+voHK7HJn4BTQxZYexm9rDlRfzJ7r
-	 fYAXWFOFnXgD5NhI0SvzeOF0FaZcFHfvVGiO8MI6TkmVLVErvcWJpXspx93NzUT9RAM4A
-	 bf6hFQEIDCfVolz3s9vM58cpG4BVzY20BdXSI+SBfzXRVV0X8BzezREOQ2czeFX8okQ==
+	t=1798733568;
+	b=HiOM5kZTT9hqkKzjDfGGStNt0REllBJWxqNxPkrUgv0AVYvkI8pHOS+0Glwjp75NJdb7
+	 4A3oT9EIvyMXJfYoCQx8C+NZe/21R+6vVR2q3IKJsbYL+zJ5fjMqbvrbCaUaRCKcbR69y
+	 A45TS5NhgeUJSAEkSmma4hf/peZjI5qBFckjRK7j1lf5q0Oh3GL2+RjWAFOZLcCnuG/Vm
+	 PAj9l670aSiaKUzjNje/jOhY3uDv3CipD+aLV2bMlfH+fP7DJa14b26zU8fVo84puM3t+
+	 k0R58sGO1oTvFfLyAFObUIYQTijiYRSPUpHECefxBa9gwKBF9vG6wm44lciaERmT+jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798733567;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798733568;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=OZf4FHBmEsWhSm+Qt9PzgntqoeN+6DRQC1N/jkap18Q=;
-	b=C9R8ChKURazPSg+lBdaVCcYygyg86pHqC3v81E1Gk3o+X28I29pFcrkup3uNPwUQhsoJ
-	 6oll9DuHoILXo8rKwdeIzKzEGmjjXJOsmPdEPkGypr6kWYiz0TGOQ1l6ozteVLOysxf5w
-	 kN+2A5qE2DlYyoUtiDAKW5i5J7haPdZHecHO2UQWRvb2eBJrHe8095OovD53lu1frjjQJ
-	 OCpCZRQDRrXzG4KcNxjsFP5tRS5FJo21PwHSZ+GS3jB2eiVnahjOTuArXN/cpJSJoi54+
-	 ATh4Z58FSKcDyGh2Rz6RbuSydDyeUniIrzh8F0tALQy2b2VO+A/STUYhu1WOIe2eo0g==
+	bh=mEODtMrSDCKYaSDgwbIVWw3nkjlqpTpyuHC5cmvFV1s=;
+	b=jX4w7T8FG/xHhFnW4XNUX4HlQvq3cpkjv7j0MZ1Vi4wKvSJR9ojccaDvtIdM8+yz0feg
+	 Gm3zat+Qbfc3j7BrBCaShc9RArSp8T0gVWFAkND1w0g2fmuNJtWsJG3mse19bLjquh7qb
+	 DBV5qkry93fSsb/lahJMNR5vRfZGRlGctx3IW/qcX5dbtPsdYvmSXSA1VTpFKsWNPVNwY
+	 s87kiDLhmJTaFopsX4jEfZYBHgRESnosunTJfK9e0XcU85l3cimvdRTvRTEnoSiMN+ZMt
+	 34JVcGUSXVJo2G/jLmOx8/fdViY0IjZRH/Zs22pVhK+BPdssVRYbLQkj8ScfYOjGPNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9LVH05H;
-	arc=none smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RCgEKKbv;
+	arc=none smtp.remote-ip=209.85.210.47
+Received: from mail-ot1-f47.google.com (mail-ot1-f47.google.com [209.85.210.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D36F3606A69D
-	for <linux-sunxi@lists.linux.dev>; Thu, 31 Dec 2026 16:12:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D36F3606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0902760A260F
+	for <linux-sunxi@lists.linux.dev>; Thu, 31 Dec 2026 16:12:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0902760A260F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9LVH05H
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-86649c37069so5663826a34.3
-        for <linux-sunxi@lists.linux.dev>; Thu, 31 Dec 2026 08:12:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RCgEKKbv
+Received: by mail-ot1-f47.google.com with SMTP id 46e09a7af769-866709790c8so4641648a34.0
+        for <linux-sunxi@lists.linux.dev>; Thu, 31 Dec 2026 08:12:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798733566; x=1799338366; darn=lists.linux.dev;
+        d=gmail.com; s=20260707; t=1798733567; x=1799338367; darn=lists.linux.dev;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OZf4FHBmEsWhSm+Qt9PzgntqoeN+6DRQC1N/jkap18Q=;
-        b=X9LVH05Hx824TuNajQJt/14WKbikgaAID+O3XyGolZKE19GHa8CIsosIr4TaALXa/Q
-         vBlen8LcceVDv6p9bnrIyfl6IKYPQi+xehV3l8OUwQJjSDaVwf+LNJa4Of9gShk56YdI
-         pies8oxoA0rg8e0ErewdcbDEwFtr3eIKWtkmxcbUDq+T5kyRUm21tvv/cSFuwi75dM8Y
-         Pov5i4wE58IXERTOAvVw2WUUnEtGasfoYMsQy/jikHXKEJR7K0KOz/TIX8eWv6i9sRFh
-         PNGvO/kZM4iXvKMXTPN5F6ShPM0e4WfvZ4jaUidTenQJkaQHkjm/ya0n6jXtak+zTNzo
-         b42A==
+        bh=mEODtMrSDCKYaSDgwbIVWw3nkjlqpTpyuHC5cmvFV1s=;
+        b=RCgEKKbvLBxIRF9ntd82Nz/nLD4Xd2iCa6bJRpWYXlpvUXyOCGd2726kkwdNSJL7RE
+         NwioVWEfln35RvMEo4pI1+FQ4UQGdH2/mW4wn3Q5+siBNKf4Gm0KEYoHubNfQcl8zNLM
+         uOsuT4lj2yBvP9pJtAVnggJ9IZ0Wg8cpp85yHL+Ba1+OCTIVRxePiqFSD3YEK2r9Kd8Y
+         sLLIyc1oQnUi8kEMo3BMI8nMSeWdKCXTKNIF/hlWR4ZxVsxoGKomllwalgUZ6eZ37bci
+         NfHkkyL/lkKklCDZ2V8dYpF8y90D3WvO9OY5h4mK/DGTnNUscjvxFFUF4P+kBzEP5KmN
+         jKEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798733566; x=1799338366;
+        d=1e100.net; s=20260707; t=1798733567; x=1799338367;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OZf4FHBmEsWhSm+Qt9PzgntqoeN+6DRQC1N/jkap18Q=;
-        b=i2IXsOHZt8RBZs9Q0TK0/TrwSBq7rAkT1Rztl6IwSGENHCdzMOYvgKM94dfgaCpECU
-         aoP/DPX//tXaBTPD0uUycybmMPE8cSblRpVARelvDhrr7zgL+ejwmMBlAs2alh2Sg9Db
-         4E6TlpN/9au+jYbSmyJyHUtTwnBabHxtTWbC1gn5HBIX/la3IkNsklIKg4sNtPB5ITLg
-         rVbmPkS8TKzYLEyw7QHseILDcZdhTXe5xMpvRpbQ7g0ZD0HwIRbTwmaMivPt+9a+PQF+
-         DbHCkCB4SQAk8myn27JHK3R9OOqxSnpJ8UrjfovM4Wn3OivESDDn5eSn7upQyxhbZvB6
-         Qu7g==
-X-Forwarded-Encrypted: i=1; AL+hErGwYw1Kc+TwzN7M64BH/lwzQUWNLsp0pi5aca5kP2QUdA0Msteh3Atd1Vc9guQ1MmXsQvJPk6gFCcNj5w==@lists.linux.dev
-X-Gm-Message-State: AB4q+uEW/mIa8+IAkgPbnxefFxBxUq1PkOwClIecZbXG+Jr9WZoHAUEQ
-	vofpHmSfUlT1AnwNchaKXfZxh0JbH7Tck2hc5O24kWdM1zNQ8mKO5MqM
-X-Gm-Gg: AZFdTZekLvoFL0jvuX9qm5ofgcILcqBPryVTHszaWHuvoQMlmlQnKzCJOhCN0a9H23P
-	iA2AA3Vvy8++kEXfBd6+Mfba9VMKIfPimVcydCLXtRbU0YTevw9ipTix01YD0fLVxwcbvQEirxV
-	YrdBVxYQLHBP8I+wDK/K70GaG61qEY5onyaJhrmOmWqMSWrOkDHCxt9onHXde2O9k56kf3Vr7UN
-	bs/4AQo/fE8Hx4+QJiO+1Lhdi1tkHF2fREoGYoSTn4F4Ho/Az2OYqAEHby8IDCSUwfLnQUL5UFE
-	7DzUxIGpZN/G1xT0UzXOzLKy4/C2QXZP25UQgqZ3nwlP504ZCWPuy6u0VDlrcGT4M7miCwrE/RY
-	cmzSmbFYg2Ub/xHheU884D08Vo86NYdmG8RK6i6gvT1r4r0MXTR7QTKahl2sVtRjjHxdu9Qg+s5
-	OgOxJ3nzB8b88/WmzJatD68b/Z0Gz7uiH0aaOFNZt6B3fq38yfwPgHFri5V2hZnoIzqSYpSJdUC
-	lNYZRN63oINytCFqZnQY9I0fgqIelMONKxxAL3lrQ5d5Sk5euOm792uqIzmJw3poQiIVZd6hMAA
-	gjZmbx49rjWbyYHo2L5QGRA6AyBkjIGvF6/dyJ/S6mzTC0ry1sGB2fxnykdzQAdkLHq+LfUDfwM
-	1nSepuQiJMDduLuQLZpobx4nprXZBCzzQNlPQALuFu6lEpBCw8sy3VKZt2B1moV6jdfUywaXhQS
-	FYUYPyEhl7/6TfTQuO+gGdxruyxqbap3hDKb+n6fTCQ6Z1yvLkME+NDT5kls3h3gtfw2QuwnkwN
-	sj2
-X-Received: by 2002:a05:6830:44a6:b0:864:50df:c3f2 with SMTP id 46e09a7af769-86683d74c77mr24964987a34.0.1798733565833;
-        Thu, 31 Dec 2026 08:12:45 -0800 (PST)
+        bh=mEODtMrSDCKYaSDgwbIVWw3nkjlqpTpyuHC5cmvFV1s=;
+        b=VnKbB5TYpGZ//Jj2PbF5SkdzJX+U0Yn4NXom1EV6hqyqlgA6Bkn7dNw8DJ6tgjyeKA
+         DZwudqil+FUTwZAtH5y6cORGyIHdCasxTYL1gVrZp4PgXNBsKN3UQ8V3+DRZx9CkEQlQ
+         X646MtvrvOtlfQEKVlX1PA5+xcX6oU+Lv9tO/DDab6UHmWQorS1V7VaOf5ynYtb6AvOU
+         7LIyxBCCC9xHx9wspYWQQ4pS7NiSlPKyPigTnYaL492i+/qEkTgOKBv9alCUKGzEqyGR
+         ypPczxkqlhxCcVC2/UqshHFu+tISV1VrPMwBoNTGDqZ6dx90/+k8Hg7dIjPYjZHBbd6k
+         w9IQ==
+X-Forwarded-Encrypted: i=1; AL+hErFXld78intugjGnQMElGjoI9bGrfJzgkHmiAie8ImNorQjZR7XLQiaogVTzIdwK/oSyn4qwNKiawAkqaA==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFd7tJuOxe2d6UVutCQ40zHlXUPG64EbUjULk2SIPk6kaT5vkmr
+	OdazA4rKOZW8jWpkBFhIhtsiKaXyLLxwVuVDdZsHnIz1WukGh1RsY8hC
+X-Gm-Gg: AZFdTZdhMOhYLAMQ0qwTdSQZalncpY79WV3wbRMbkRpXY4AZyNUp37zNw4/5dCqndDL
+	DOVn9bVl7/mP8tmSgpu6r6d3hltYHjCZ6++ED/WIN48QkGdhk0l//bryA/qjNSX1ThopHq1EkDy
+	7epTMQch48g0sJCA79K6gOnjn1Yaqj58eKMwDSQ1GHa28/jW8lfbvcH2pNHlECNTIkLoDr2/KuS
+	r3t1pDIxmc0A2cJ3vLEdT9HSyDkKJZbThWzd0wWjkr1Mu6XKEmhCb86YRhIDUKlpFFf7rGVTPL6
+	vFdLNHcY+15BGXRUV6ldl5zvQaE7XBzGXp3p+GlWC7YN7PVXSst5P9M/LybzMewMzuxGd1Vqb/w
+	3i2qr55Hq23VoormnOh4bVCuU/IS7XPT7XkoZqdBVQJNXaUGyBoIcp3V9R3pT0YXa47jCe6Rn7Z
+	RHZRo3Xs5eIB+nJx8o0LAecimh+M4toMO/QIQXbOObGhdMyFEsfokyFZm/sdCApbXGn8jspVJPg
+	zzABLEqg1WIJrNLs48dLNBeQSFF8LQ72FuQvkH0a150I90dJQgL1cmdT2ujP202BuSlVTrrXUog
+	DcgaNA0zsZxGqupRnqfNOIzHNxLungy7kpJ1jsibzAhv8SBbfe6rxOYb4PGnw7eokhE2UrHZsEr
+	dkPSZ7Ca6tFvEzv6YCjnAz5nmFuzX5yn/1voqoQC7LkVclpzD11J4zsd1hnIktT3FCaKk8nCUgU
+	2J9AyOOBRK2qK1HczwLqKevTV4eHg9hU36ErKfhHC21jvPQ2akWozmHTgkgi+cvTI/GU7602R7T
+	mTB
+X-Received: by 2002:a05:6830:680b:b0:868:8849:320d with SMTP id 46e09a7af769-868884935edmr4012630a34.27.1798733566866;
+        Thu, 31 Dec 2026 08:12:46 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
         by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665440a4desm35151550a34.19.2026.12.31.08.12.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 08:12:45 -0800 (PST)
+        Thu, 31 Dec 2026 08:12:46 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 31 Dec 2026 09:12:36 -0700
-Subject: [PATCH v7 7/8] dmaengine: sun4i: retire interrupt state before
- channel reuse
+Date: Thu, 31 Dec 2026 09:12:37 -0700
+Subject: [PATCH v7 8/8] dmaengine: sun4i: limit IRQ redispatch to channels
+ needing service
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -97,7 +97,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-submit-sun4i-dma-callback-lifetime-v1-v7-7-3f2a538ef0fa@gmail.com>
+Message-Id: <20261231-submit-sun4i-dma-callback-lifetime-v1-v7-8-3f2a538ef0fa@gmail.com>
 References: <20261231-submit-sun4i-dma-callback-lifetime-v1-v7-0-3f2a538ef0fa@gmail.com>
 In-Reply-To: <20261231-submit-sun4i-dma-callback-lifetime-v1-v7-0-3f2a538ef0fa@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
@@ -110,339 +110,305 @@ Cc: dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-When an IRQ handler samples pending status just before a physical
-channel is terminated and reassigned, it can attribute the old event
-to the new owner and complete the new transfer prematurely. A stale
-half-transfer bit must not queue a callback for a cyclic contract
-that did not enable half-transfer interrupts. Releasing a completed
-channel before masking and clearing its interrupt state can also let
-old cleanup disable interrupts for its replacement.
+When a transfer is terminated while another virtual channel waits
+for its physical channel, the waiter can remain stalled: termination
+releases the slot but no completion interrupt follows to dispatch it.
+Dispatch waiters after dropping the terminating channel lock. Exclude
+the terminated owner, whose queued work has been discarded.
 
-Recheck each pending bit under the owning virtual channel's lock.
-Acknowledge half-transfer and cyclic end events under that lock, but
-queue half-transfer callbacks only for contracts armed for them.
-Clear the cyclic end bit before programming the next transfer so a
-late acknowledgment cannot clear its completion. These per-event
-register reads and writes can delay audio DMA restart, especially
-when several channels interrupt together. A cyclic-only pass avoids
-the device lock and interrupt-enable read-modify-write. Filter both
-pending snapshots against enabled interrupts, but skip the mitigation
-pass's enable-register read when no status is pending.
+After a non-cyclic transfer ends, the interrupt handler takes all 78
+virtual channel locks to find work. With one completion and no other
+work this costs 79 virtual channel lock acquisitions, including the
+one to handle the interrupt itself.
 
-For non-cyclic completions, keep the physical channels reserved until
-the end of the interrupt pass. Mask their half- and end-transfer
-interrupts and clear their pending bits in one batch under the device
-lock. Flush the write before releasing any channel for reuse. On
-termination, stop the DMA and retire the channel the same way.
+Record failed physical channel claims under the device lock, with a
+separate bitmap for each pool. While retiring channels, snapshot their
+completed owners and the waiters in the released pools under that same
+lock. Visit the combined candidates in the original ascending index
+order so a higher-index owner with more work cannot repeatedly reclaim
+the slot ahead of an existing lower-index waiter. Still service completed
+owners when their pool is full, to finish their cookies or queue their
+next segments. A completion without waiters takes two virtual channel
+locks and no additional device lock to check empty waiter pools.
 
-Claim and arm a physical channel only when a virtual channel has work
-to start. Clear any masked status from its previous owner before
-enabling interrupts for the new transfer. The enable-register read
-also flushes the pending-bit clear. This avoids repeatedly claiming
-and releasing idle channels during IRQ redispatch.
+Use the same dispatcher after IRQ retirement and termination. Select a
+waiter under the device lock only while its pool has a free physical
+channel. Leave unvisited waiters registered and visit each candidate at
+most once per pass. Drop the device lock before taking the candidate's
+virtual channel lock. A competing allocator can consume the slot; a
+failed claim registers the waiter again, while a successful claim
+removes its waiting bit.
+
+Clear waiting bits on cancellation and resource release. Recheck live
+membership before selecting a snapshot entry and its pool after taking
+the channel lock, since a canceled waiter can have been reassigned.
+Protect OF endpoint and pool assignment with that same lock. Skip shared
+waiter cleanup when no issued descriptor remains, so termination after
+a completed transfer does not take the device lock.
 
 Fixes: b096c1377d1e ("dmaengine: sun4i: Add support for the DMA engine on sun[457]i SoCs")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/dma/sun4i-dma.c | 157 ++++++++++++++++++++----------------------------
- 1 file changed, 65 insertions(+), 92 deletions(-)
+ drivers/dma/sun4i-dma.c | 136 +++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 122 insertions(+), 14 deletions(-)
 
 diff --git a/drivers/dma/sun4i-dma.c b/drivers/dma/sun4i-dma.c
-index 5c79645f4fc4..1e70b19cbbee 100644
+index 1e70b19cbbee..8e6d04934bcb 100644
 --- a/drivers/dma/sun4i-dma.c
 +++ b/drivers/dma/sun4i-dma.c
-@@ -99,6 +99,8 @@
- /* General register offsets */
- #define SUN4I_DMA_IRQ_ENABLE_REG		0x0
- #define SUN4I_DMA_IRQ_PENDING_STATUS_REG	0x4
-+#define SUN4I_DMA_IRQ_HALF(n)			BIT(2 * (n))
-+#define SUN4I_DMA_IRQ_END(n)			BIT(2 * (n) + 1)
+@@ -230,11 +230,18 @@ struct sun4i_dma_dev {
+ 	void __iomem			*base;
+ 	struct clk			*clk;
+ 	int				irq;
++	/* Failed claims, separated by physical channel pool; protected by lock. */
++	DECLARE_BITMAP(waiting[2], SUN4I_DMA_NR_MAX_VCHANS);
+ 	spinlock_t			lock;
+ 	const struct sun4i_dma_config *cfg;
+ 	struct reset_control *rst;
+ };
  
- /* Normal DMA register offsets */
- #define SUN4I_NDMA_CHANNEL_REG_BASE(n)		(0x100 + (n) * 0x20)
-@@ -310,7 +312,8 @@ static void sun4i_dma_free_chan_resources(struct dma_chan *chan)
++struct sun4i_dma_released {
++	DECLARE_BITMAP(completed, SUN4I_DMA_NR_MAX_VCHANS);
++	DECLARE_BITMAP(waiting[2], SUN4I_DMA_NR_MAX_VCHANS);
++};
++
+ static struct sun4i_dma_dev *to_sun4i_dma_dev(struct dma_device *dev)
+ {
+ 	return container_of(dev, struct sun4i_dma_dev, slave);
+@@ -304,10 +311,32 @@ static void sun4i_dma_synchronize(struct dma_chan *chan)
+ 	vchan_synchronize(&vchan->vc);
  }
  
- static struct sun4i_dma_pchan *find_and_use_pchan(struct sun4i_dma_dev *priv,
--						  struct sun4i_dma_vchan *vchan)
-+						  struct sun4i_dma_vchan *vchan,
-+						  bool half)
- {
- 	struct sun4i_dma_pchan *pchan = NULL, *pchans = priv->pchans;
- 	unsigned long flags;
-@@ -330,9 +333,19 @@ static struct sun4i_dma_pchan *find_and_use_pchan(struct sun4i_dma_dev *priv,
- 
- 	spin_lock_irqsave(&priv->lock, flags);
- 	for_each_clear_bit_from(i, priv->pchans_used, max) {
-+		u32 mask = SUN4I_DMA_IRQ_HALF(i) | SUN4I_DMA_IRQ_END(i);
-+		u32 irqs;
++static void sun4i_dma_clear_waiter(struct sun4i_dma_dev *priv,
++				   struct sun4i_dma_vchan *vchan)
++{
++	unsigned long flags;
++	int i = vchan - priv->vchans;
 +
++	lockdep_assert_held(&vchan->vc.lock);
++	/* Only issued work can be waiting for a physical channel. */
++	if (!vchan_next_desc(&vchan->vc))
++		return;
++
++	spin_lock_irqsave(&priv->lock, flags);
++	__clear_bit(i, priv->waiting[0]);
++	__clear_bit(i, priv->waiting[1]);
++	spin_unlock_irqrestore(&priv->lock, flags);
++}
++
+ static void sun4i_dma_free_chan_resources(struct dma_chan *chan)
+ {
++	struct sun4i_dma_dev *priv = to_sun4i_dma_dev(chan->device);
+ 	struct sun4i_dma_vchan *vchan = to_sun4i_dma_vchan(chan);
++	unsigned long flags;
+ 
++	spin_lock_irqsave(&vchan->vc.lock, flags);
++	sun4i_dma_clear_waiter(priv, vchan);
++	spin_unlock_irqrestore(&vchan->vc.lock, flags);
+ 	vchan_free_chan_resources(&vchan->vc);
+ }
+ 
+@@ -339,6 +368,8 @@ static struct sun4i_dma_pchan *find_and_use_pchan(struct sun4i_dma_dev *priv,
  		pchan = &pchans[i];
  		WRITE_ONCE(pchan->vchan, vchan);
  		set_bit(i, priv->pchans_used);
-+
-+		/* The enable read also flushes the pending status write. */
-+		writel_relaxed(mask, priv->base + SUN4I_DMA_IRQ_PENDING_STATUS_REG);
-+		irqs = readl(priv->base + SUN4I_DMA_IRQ_ENABLE_REG);
-+		irqs &= ~mask;
-+		irqs |= half ? mask : SUN4I_DMA_IRQ_END(i);
-+		writel_relaxed(irqs, priv->base + SUN4I_DMA_IRQ_ENABLE_REG);
++		__clear_bit(vchan - priv->vchans,
++			    priv->waiting[!!vchan->is_dedicated]);
+ 
+ 		/* The enable read also flushes the pending status write. */
+ 		writel_relaxed(mask, priv->base + SUN4I_DMA_IRQ_PENDING_STATUS_REG);
+@@ -348,18 +379,22 @@ static struct sun4i_dma_pchan *find_and_use_pchan(struct sun4i_dma_dev *priv,
+ 		writel_relaxed(irqs, priv->base + SUN4I_DMA_IRQ_ENABLE_REG);
  		break;
  	}
++	if (!pchan)
++		__set_bit(vchan - priv->vchans,
++			  priv->waiting[!!vchan->is_dedicated]);
  	spin_unlock_irqrestore(&priv->lock, flags);
-@@ -340,16 +353,26 @@ static struct sun4i_dma_pchan *find_and_use_pchan(struct sun4i_dma_dev *priv,
+ 
  	return pchan;
  }
  
--static void release_pchan(struct sun4i_dma_dev *priv,
--			  struct sun4i_dma_pchan *pchan)
-+static void release_pchans(struct sun4i_dma_dev *priv, unsigned long end_irqs)
+-static void release_pchans(struct sun4i_dma_dev *priv, unsigned long end_irqs)
++static void release_pchans(struct sun4i_dma_dev *priv, unsigned long end_irqs,
++			   struct sun4i_dma_released *released)
  {
-+	/* Each end bit is immediately above its half-transfer bit. */
-+	u32 mask = end_irqs | (end_irqs >> 1);
- 	unsigned long flags;
--	int nr = pchan - priv->pchans;
-+	u32 irqs;
-+	int bit;
+ 	/* Each end bit is immediately above its half-transfer bit. */
+ 	u32 mask = end_irqs | (end_irqs >> 1);
+-	unsigned long flags;
++	unsigned long flags, pools = 0;
+ 	u32 irqs;
+-	int bit;
++	int bit, pool;
  
  	spin_lock_irqsave(&priv->lock, flags);
  
--	WRITE_ONCE(pchan->vchan, NULL);
--	clear_bit(nr, priv->pchans_used);
-+	irqs = readl_relaxed(priv->base + SUN4I_DMA_IRQ_ENABLE_REG);
-+	writel_relaxed(irqs & ~mask, priv->base + SUN4I_DMA_IRQ_ENABLE_REG);
-+	writel_relaxed(mask, priv->base + SUN4I_DMA_IRQ_PENDING_STATUS_REG);
-+	/* Flush the whole batch before making any channel available. */
-+	readl(priv->base + SUN4I_DMA_IRQ_PENDING_STATUS_REG);
-+
-+	for_each_set_bit(bit, &end_irqs, 32) {
-+		WRITE_ONCE(priv->pchans[bit >> 1].vchan, NULL);
-+		clear_bit(bit >> 1, priv->pchans_used);
-+	}
+@@ -369,11 +404,25 @@ static void release_pchans(struct sun4i_dma_dev *priv, unsigned long end_irqs)
+ 	/* Flush the whole batch before making any channel available. */
+ 	readl(priv->base + SUN4I_DMA_IRQ_PENDING_STATUS_REG);
  
++	bitmap_zero(released->completed, SUN4I_DMA_NR_MAX_VCHANS);
++	bitmap_zero(released->waiting[0], SUN4I_DMA_NR_MAX_VCHANS);
++	bitmap_zero(released->waiting[1], SUN4I_DMA_NR_MAX_VCHANS);
++
+ 	for_each_set_bit(bit, &end_irqs, 32) {
+-		WRITE_ONCE(priv->pchans[bit >> 1].vchan, NULL);
++		struct sun4i_dma_pchan *pchan = &priv->pchans[bit >> 1];
++
++		/* Finish the owner's cookie or start its next segment. */
++		__set_bit(pchan->vchan - priv->vchans, released->completed);
++		pools |= BIT(!!pchan->is_dedicated);
++		WRITE_ONCE(pchan->vchan, NULL);
+ 		clear_bit(bit >> 1, priv->pchans_used);
+ 	}
+ 
++	/* Snapshot only pools with newly available capacity; keep waiters live. */
++	for_each_set_bit(pool, &pools, 2)
++		bitmap_copy(released->waiting[pool], priv->waiting[pool],
++			    SUN4I_DMA_NR_MAX_VCHANS);
++
  	spin_unlock_irqrestore(&priv->lock, flags);
  }
-@@ -375,33 +398,6 @@ static void configure_pchan(struct sun4i_dma_pchan *pchan,
- 	}
- }
  
--static void set_pchan_interrupt(struct sun4i_dma_dev *priv,
--				struct sun4i_dma_pchan *pchan,
--				int half, int end)
--{
--	u32 reg;
--	int pchan_number = pchan - priv->pchans;
--	unsigned long flags;
--
--	spin_lock_irqsave(&priv->lock, flags);
--
--	reg = readl_relaxed(priv->base + SUN4I_DMA_IRQ_ENABLE_REG);
--
--	if (half)
--		reg |= BIT(pchan_number * 2);
--	else
--		reg &= ~BIT(pchan_number * 2);
--
--	if (end)
--		reg |= BIT(pchan_number * 2 + 1);
--	else
--		reg &= ~BIT(pchan_number * 2 + 1);
--
--	writel_relaxed(reg, priv->base + SUN4I_DMA_IRQ_ENABLE_REG);
--
--	spin_unlock_irqrestore(&priv->lock, flags);
--}
--
- /*
-  * Execute pending operations on a vchan
-  *
-@@ -418,15 +414,9 @@ static int __execute_vchan_pending(struct sun4i_dma_dev *priv,
- 	struct sun4i_dma_contract *contract = NULL;
- 	struct sun4i_dma_pchan *pchan;
- 	struct virt_dma_desc *vd;
--	int ret;
- 
- 	lockdep_assert_held(&vchan->vc.lock);
- 
--	/* We need a pchan to do anything, so secure one if available */
--	pchan = find_and_use_pchan(priv, vchan);
--	if (!pchan)
--		return -EBUSY;
--
- 	/*
- 	 * Channel endpoints must not be repeated, so if this vchan
- 	 * has already submitted some work, we can't do anything else
-@@ -434,8 +424,7 @@ static int __execute_vchan_pending(struct sun4i_dma_dev *priv,
- 	if (vchan->processing) {
- 		dev_dbg(vchan_chan_dev(&vchan->vc),
- 			"processing something to this endpoint already\n");
--		ret = -EBUSY;
--		goto release_pchan;
-+		return -EBUSY;
- 	}
- 
- 	do {
-@@ -444,8 +433,7 @@ static int __execute_vchan_pending(struct sun4i_dma_dev *priv,
- 		if (!vd) {
- 			dev_dbg(vchan_chan_dev(&vchan->vc),
- 				"No pending contract found");
--			ret = 0;
--			goto release_pchan;
-+			return 0;
- 		}
- 
- 		contract = to_sun4i_dma_contract(vd);
-@@ -458,24 +446,20 @@ static int __execute_vchan_pending(struct sun4i_dma_dev *priv,
- 		}
- 	} while (list_empty(&contract->demands));
- 
-+	/* Only claim and arm a channel once there is work to start. */
-+	pchan = find_and_use_pchan(priv, vchan, contract->use_half_int);
-+	if (!pchan)
-+		return -EBUSY;
-+
- 	/* Now find out what we need to do */
- 	promise = list_first_entry(&contract->demands,
- 				   struct sun4i_dma_promise, list);
- 	vchan->processing = promise;
--
--	/* ... and make it reality */
--	if (promise) {
--		vchan->contract = contract;
--		vchan->pchan = pchan;
--		set_pchan_interrupt(priv, pchan, contract->use_half_int, 1);
--		configure_pchan(pchan, promise);
--	}
-+	vchan->contract = contract;
-+	vchan->pchan = pchan;
-+	configure_pchan(pchan, promise);
- 
+@@ -462,6 +511,55 @@ static int __execute_vchan_pending(struct sun4i_dma_dev *priv,
  	return 0;
--
--release_pchan:
--	release_pchan(priv, pchan);
--	return ret;
  }
  
++static void sun4i_dma_dispatch(struct sun4i_dma_dev *priv,
++			       struct sun4i_dma_released *released)
++{
++	struct sun4i_dma_vchan *vchan;
++	DECLARE_BITMAP(candidates, SUN4I_DMA_NR_MAX_VCHANS);
++	unsigned long flags;
++	unsigned int full = 0;
++	int i;
++
++	bitmap_or(candidates, released->waiting[0], released->waiting[1],
++		  SUN4I_DMA_NR_MAX_VCHANS);
++	bitmap_or(candidates, candidates, released->completed,
++		  SUN4I_DMA_NR_MAX_VCHANS);
++
++	/* Preserve index ordering between waiting and completed channels. */
++	for_each_set_bit(i, candidates, SUN4I_DMA_NR_MAX_VCHANS) {
++		bool completed = test_bit(i, released->completed);
++		int pool = test_bit(i, released->waiting[1]);
++
++		/* Completed cookies must be retired even when their pool is full. */
++		if (!completed) {
++			int first = pool ? priv->cfg->ndma_nr_max_channels : 0;
++			int max = pool ? priv->cfg->dma_nr_max_channels :
++					 priv->cfg->ndma_nr_max_channels;
++
++			if (full & BIT(pool))
++				continue;
++			spin_lock_irqsave(&priv->lock, flags);
++			if (!test_bit(i, priv->waiting[pool])) {
++				spin_unlock_irqrestore(&priv->lock, flags);
++				continue;
++			}
++			if (find_next_zero_bit(priv->pchans_used, max, first) == max) {
++				full |= BIT(pool);
++				spin_unlock_irqrestore(&priv->lock, flags);
++				continue;
++			}
++			__clear_bit(i, priv->waiting[pool]);
++			spin_unlock_irqrestore(&priv->lock, flags);
++		}
++		vchan = &priv->vchans[i];
++		spin_lock_irqsave(&vchan->vc.lock, flags);
++		/* A cancelled waiter may have been reassigned to the other pool. */
++		if (completed || vchan->is_dedicated == pool)
++			__execute_vchan_pending(priv, vchan);
++		spin_unlock_irqrestore(&vchan->vc.lock, flags);
++	}
++}
++
  static int sanitize_config(struct dma_slave_config *sconfig,
-@@ -999,8 +983,7 @@ static int sun4i_dma_terminate_all(struct dma_chan *chan)
+ 			   enum dma_transfer_direction direction)
+ {
+@@ -966,6 +1064,7 @@ static int sun4i_dma_terminate_all(struct dma_chan *chan)
+ 	struct sun4i_dma_vchan *vchan = to_sun4i_dma_vchan(chan);
+ 	struct virt_dma_desc *retained = NULL;
+ 	struct sun4i_dma_pchan *pchan;
++	struct sun4i_dma_released released;
+ 	unsigned long flags;
+ 	LIST_HEAD(head);
+ 
+@@ -983,7 +1082,15 @@ static int sun4i_dma_terminate_all(struct dma_chan *chan)
  			writel(0, pchan->base + SUN4I_DDMA_CFG_REG);
  		else
  			writel(0, pchan->base + SUN4I_NDMA_CFG_REG);
--		set_pchan_interrupt(priv, pchan, 0, 0);
--		release_pchan(priv, pchan);
-+		release_pchans(priv, SUN4I_DMA_IRQ_END(pchan - priv->pchans));
+-		release_pchans(priv, SUN4I_DMA_IRQ_END(pchan - priv->pchans));
++		release_pchans(priv, SUN4I_DMA_IRQ_END(pchan - priv->pchans),
++			       &released);
++		/*
++		 * Termination discards this owner's work, but may free a slot
++		 * needed by another virtual channel in the same pool.
++		 */
++		__clear_bit(vchan - priv->vchans, released.completed);
++	} else {
++		sun4i_dma_clear_waiter(priv, vchan);
  	}
  
  	/* Clear these so the vchan is usable again */
-@@ -1134,37 +1117,40 @@ static void sun4i_dma_issue_pending(struct dma_chan *chan)
- static irqreturn_t sun4i_dma_interrupt(int irq, void *dev_id)
- {
- 	struct sun4i_dma_dev *priv = dev_id;
-+	void __iomem *pending = priv->base + SUN4I_DMA_IRQ_PENDING_STATUS_REG;
-+	void __iomem *enable = priv->base + SUN4I_DMA_IRQ_ENABLE_REG;
- 	struct sun4i_dma_pchan *pchans = priv->pchans, *pchan;
+@@ -999,6 +1106,8 @@ static int sun4i_dma_terminate_all(struct dma_chan *chan)
+ 	vchan_terminate_engine_owned_descriptors(&vchan->vc, &head);
+ 	spin_unlock_irqrestore(&vchan->vc.lock, flags);
+ 	vchan_dma_desc_free_list(&vchan->vc, &head);
++	if (pchan)
++		sun4i_dma_dispatch(priv, &released);
+ 
+ 	return 0;
+ }
+@@ -1019,6 +1128,7 @@ static struct dma_chan *sun4i_dma_of_xlate(struct of_phandle_args *dma_spec,
+ 	struct sun4i_dma_dev *priv = ofdma->of_dma_data;
  	struct sun4i_dma_vchan *vchan;
+ 	struct dma_chan *chan;
++	unsigned long flags;
+ 	u8 is_dedicated = dma_spec->args[0];
+ 	u8 endpoint = dma_spec->args[1];
+ 
+@@ -1035,10 +1145,12 @@ static struct dma_chan *sun4i_dma_of_xlate(struct of_phandle_args *dma_spec,
+ 	if (!chan)
+ 		return NULL;
+ 
+-	/* Assign the endpoint to the vchan */
++	/* Serialize reassignment with a dispatcher holding an old snapshot. */
+ 	vchan = to_sun4i_dma_vchan(chan);
++	spin_lock_irqsave(&vchan->vc.lock, flags);
+ 	vchan->is_dedicated = is_dedicated;
+ 	vchan->endpoint = endpoint;
++	spin_unlock_irqrestore(&vchan->vc.lock, flags);
+ 
+ 	return chan;
+ }
+@@ -1124,7 +1236,7 @@ static irqreturn_t sun4i_dma_interrupt(int irq, void *dev_id)
  	struct sun4i_dma_contract *contract;
  	struct sun4i_dma_promise *promise;
--	unsigned long pendirq, irqs, disableirqs;
--	int bit, i, free_room, allow_mitigation = 1;
-+	unsigned long pendirq, end_irqs;
-+	int bit, i, allow_mitigation = 1;
+ 	unsigned long pendirq, end_irqs;
+-	int bit, i, allow_mitigation = 1;
++	int bit, allow_mitigation = 1;
  
--	pendirq = readl_relaxed(priv->base + SUN4I_DMA_IRQ_PENDING_STATUS_REG);
-+	/* Disabled status bits are cleared when their channel is next armed. */
-+	pendirq = readl_relaxed(pending) & readl_relaxed(enable);
+ 	/* Disabled status bits are cleared when their channel is next armed. */
+ 	pendirq = readl_relaxed(pending) & readl_relaxed(enable);
+@@ -1194,14 +1306,10 @@ static irqreturn_t sun4i_dma_interrupt(int irq, void *dev_id)
  
- handle_pending:
-+	end_irqs = 0;
+ 	/* Retire completed channels together before dispatching more work. */
+ 	if (end_irqs) {
+-		release_pchans(priv, end_irqs);
++		struct sun4i_dma_released released;
  
--	disableirqs = 0;
--	free_room = 0;
--
--	for_each_set_bit(bit, &pendirq, 32) {
-+	for_each_set_bit(bit, &pendirq, 2 * priv->cfg->dma_nr_max_channels) {
- 		pchan = &pchans[bit >> 1];
- 		vchan = READ_ONCE(pchan->vchan);
- 		if (!vchan) /* a terminated channel may still interrupt */
- 			continue;
- 
- 		spin_lock(&vchan->vc.lock);
--		if (vchan->pchan != pchan || !vchan->processing) {
-+		/* The channel may have been reused since pendirq was sampled. */
-+		if (vchan->pchan != pchan || !vchan->processing ||
-+		    !(readl_relaxed(pending) & BIT(bit))) {
- 			spin_unlock(&vchan->vc.lock);
- 			continue;
- 		}
- 		contract = vchan->contract;
-+		/* Non-cyclic ends are acknowledged during channel retirement. */
-+		if (!(bit & 1) || contract->is_cyclic)
-+			writel_relaxed(BIT(bit), pending);
- 
--		/*
--		 * Disable the IRQ and free the pchan if it's an end
--		 * interrupt (odd bit)
--		 */
-+		/* End interrupts occupy the odd bits. */
- 		if (bit & 1) {
- 			/*
- 			 * Move the promise into the completed list now that
-@@ -1195,35 +1181,21 @@ static irqreturn_t sun4i_dma_interrupt(int irq, void *dev_id)
- 				vchan->processing = NULL;
- 				vchan->pchan = NULL;
- 
--				free_room = 1;
--				disableirqs |= BIT(bit);
--				release_pchan(priv, pchan);
-+				/* Keep the pchan reserved until the batch is retired. */
-+				end_irqs |= BIT(bit);
- 			}
- 		} else {
--			/* Half done interrupt */
--			if (contract->is_cyclic)
-+			/* Only contracts armed for half interrupts report them. */
-+			if (contract->is_cyclic && contract->use_half_int)
- 				vchan_cyclic_callback(&contract->vd);
--			else
--				disableirqs |= BIT(bit);
- 		}
- 		spin_unlock(&vchan->vc.lock);
+-		for (i = 0; i < SUN4I_DMA_NR_MAX_VCHANS; i++) {
+-			vchan = &priv->vchans[i];
+-			spin_lock(&vchan->vc.lock);
+-			__execute_vchan_pending(priv, vchan);
+-			spin_unlock(&vchan->vc.lock);
+-		}
++		release_pchans(priv, end_irqs, &released);
++		sun4i_dma_dispatch(priv, &released);
  	}
  
--	/* Disable the IRQs for events we handled */
--	spin_lock(&priv->lock);
--	irqs = readl_relaxed(priv->base + SUN4I_DMA_IRQ_ENABLE_REG);
--	writel_relaxed(irqs & ~disableirqs,
--		       priv->base + SUN4I_DMA_IRQ_ENABLE_REG);
--	spin_unlock(&priv->lock);
--
--	/* Writing 1 to the pending field will clear the pending interrupt */
--	writel_relaxed(pendirq, priv->base + SUN4I_DMA_IRQ_PENDING_STATUS_REG);
-+	/* Retire completed channels together before dispatching more work. */
-+	if (end_irqs) {
-+		release_pchans(priv, end_irqs);
- 
--	/*
--	 * If a pchan was freed, we may be able to schedule something else,
--	 * so have a look around
--	 */
--	if (free_room) {
- 		for (i = 0; i < SUN4I_DMA_NR_MAX_VCHANS; i++) {
- 			vchan = &priv->vchans[i];
- 			spin_lock(&vchan->vc.lock);
-@@ -1237,8 +1209,9 @@ static irqreturn_t sun4i_dma_interrupt(int irq, void *dev_id)
- 	 * to avoid a too long a loop
- 	 */
- 	if (allow_mitigation) {
--		pendirq = readl_relaxed(priv->base +
--					SUN4I_DMA_IRQ_PENDING_STATUS_REG);
-+		pendirq = readl_relaxed(pending);
-+		if (pendirq)
-+			pendirq &= readl_relaxed(enable);
- 		if (pendirq) {
- 			allow_mitigation = 0;
- 			goto handle_pending;
+ 	/*
 
 -- 
 2.53.0
