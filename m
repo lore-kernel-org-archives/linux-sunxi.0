@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798762639;
-	b=hjTtYjut6Rouf+gTSnOrTQWjuz4xj8B/mX1h+8g++ahTbnUU8sOvEFO8luNgz84VRmqt
-	 Y688J5YSZzkYyvIcK7RpIPmJfBzXOIABYI3kspvvNhw178GyKeO74w3LygbP7I3OCdE4Z
-	 h/EnED34u0EDBaDRvkwzULcoF/ItSCWrqUSZ3yE7KEWFuAqC5CR0K29nmq/wuPjIncpkB
-	 18hzt0vVUQtSXEjBG6+gtS1/sYKOyAhuz062vMJo7DeXNmC+Wh8y/FR6/FFm7a4yfK9Nc
-	 Pi/cYMonM0ynHX+MOKeVzFV/A32HVUC+pqUDdMrkgx9ADH16GohggbR5WBN6HaCT8Dw==
+	t=1798762641;
+	b=FtnGwd00ayqc5iveYMu22KRx5IZHepSGklcZoIzYBrcbyxzT1ufl68btTkSFl8OnRmgX
+	 mJmi2+12YkZzFHgzHuii135QD5Nh34Y2maegWUCN2oDUAAhsUi/aTlNup5SBv3epGKHob
+	 5f4uwbg+rLiklcsZvqnzYX6mqJ1ggtfjH6wTpHm59RZg19CBDtyskNF1sNQsZVL72BjGv
+	 NTnZRE2MPXADhTzV+bRI0lJJRx0HUO6NK1lByOMqnHc+TzoUXYchBBgkWkjaj9I4qjXsa
+	 8clEIcIYiT8Tf0yzwoQDg7vc1JQ3k5yl0qZ8vVTR0NSuLMt3hEKRnSXbqxMfDILSL0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798762639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798762641;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=OjEPC1daq0fi9Pedv3qBGwQmlzFo5JEbFI/gE7IJies=;
-	b=f5NOeHJBcH+OdmFDMZjXV7+5mM3zw1Y8pd/REDiWVoUn6ZXFsQoxdUjlgfvmtsE4vEBY
-	 2/mqayctyWKGBLtqr9KdrA0UvMMhi9S1JqWUlEbbpEsmZdXvix6MytyKD2i4GO8TV6Clm
-	 u9TbTjAUsjrEvRkYF++xktPerNIyLzrJ8lN+xr1i7lcXgS6GsjQPKQPZKmJkJeKZPAX9S
-	 kZNiwyjKUDnoPQMAvw0VEmJrsknmxpbopkTSC0YsxJdqLVNwJfM0p20079JXbtu6Q66K6
-	 +h/WyEDj1Uew5bvQ3M6FbmQFeyDiJ4dzldYs8VzhyRm/lkS5VK5yuMPUjqTEvECb7Sw==
+	bh=WCxVUb6iUv/Wt3PXjKIdJdEXIRq3y1VxQ+rU42hKLtg=;
+	b=t4j1ae/47AVtL84KSoN+9229MdeV53Btcn50oUpfQ2sm1wL1mClUF6s2rBIq88AnGgQp
+	 alx33BhcaZnuh2mWSx5ZI1HEgr1hZw3Xu5ORybmueGJSCJv3+ss3iHfL4tZCYlrOdpjyZ
+	 wkjj9rYJ/jB0ttBXXAsQyz9VUPvAeXtZjEAiRw00hfdpg3JYmZ8hiMbywDqxcWwujgZP8
+	 XmQnR5iMzLDgq5c27BiMEQeKTmrNME8qpEFRKSKIqb3zfpJ1+1I/nsEjc2tc7PjjV/Ady
+	 IkPfP+rVpjQklvs+QAFVeRb5KXZJOwvnMxvYm1vw3CMJJKPGDJTc3xcPz4MNtjBegFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="yYkjw/I3";
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M6p28MxF;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 323B9606A684
-	for <linux-sunxi@lists.linux.dev>; Fri,  1 Jan 2027 00:17:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 323B9606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46A5C606A696
+	for <linux-sunxi@lists.linux.dev>; Fri,  1 Jan 2027 00:17:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46A5C606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yYkjw/I3
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so49546595e9.3
-        for <linux-sunxi@lists.linux.dev>; Thu, 31 Dec 2026 16:17:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M6p28MxF
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so71828125e9.2
+        for <linux-sunxi@lists.linux.dev>; Thu, 31 Dec 2026 16:17:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798762638; x=1799367438; darn=lists.linux.dev;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OjEPC1daq0fi9Pedv3qBGwQmlzFo5JEbFI/gE7IJies=;
-        b=yYkjw/I3G8nWlCdXp9ga6Y3Col0OQkt8jedSD7txK/SgNCXbKkPm78UuSRxSbayQXa
-         gRe3ohA2NjCLaVip+jfqZM+SPlQY0KgdUWOFj+amgl1w90fdLd1AtZ5hlQb5uX/1aFGx
-         B6MFUGC57Ana/tORALmnQYz16AwgcczjKSNoRwYSFLPG6MesXqt9pzyHgTQnoqqv6jVD
-         0b6xqe4Zo2H/hNTJ/kCjPcRm1i51Vx2MTqInoT+WGYUHVNvEFyKT5oEnej5EEKagiIJI
-         XyTFznaW5GxdObHqYxybxADxIFnuGTRKbAE0NrD0Kaf6494xXOmEoKXeWWHVSOr9/Jzp
-         HvWg==
+        d=gmail.com; s=20260707; t=1798762640; x=1799367440; darn=lists.linux.dev;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WCxVUb6iUv/Wt3PXjKIdJdEXIRq3y1VxQ+rU42hKLtg=;
+        b=M6p28MxF1vYgQBf3q9DIrxX8eRYV/gLjc35NSJbON0jCiRQt7QzXbJS5RQJ4H2tg70
+         z2pghi/cTKCEDwCofsR1b0b9DeudUpOp8rrNugQpKuP0e4XXLB3K9PvHoV0U0TRGcExd
+         ANtA7PHuNCve3D/NSvH+sIEZ9k4B5Mi/b+1Xd28Nwuw1KkwQ+UvbLJVHAjABtTPazZzY
+         TMOxiywQU3q8ZPz9PMJxdamhX15xrZmuBEb9WeQFLGiSkBiD0koueR6fdXI4VHeWx480
+         SyLeKSRAGjH2QijZVPe3XZ1q0ZymQU+fh3Pgf9scPtK00UcWvzZyu5Qbb7FmIokmesMS
+         apGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798762638; x=1799367438;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OjEPC1daq0fi9Pedv3qBGwQmlzFo5JEbFI/gE7IJies=;
-        b=wmRHXMPPNxKCAdMfxzhOVnAU+lIvTkeY8ChuN8tuSvgfp+JQgo0mefEJpEwV0Aaigx
-         KvdpJyy7N2NfCS6vTYPPqCSc6s7JXMUpnX/7ZxIMY9mooX8OrR2660BbA3Iow/5B5Y5y
-         O99FhSAB1CRqxObSIIyMCL3EF5a3wZChJzTHMfuxZoB54b7DE8XvIGOdySqoNVnPLxOi
-         EsoL82LW/dTPUC4hipqmJn4KPS0KdrUb9VBYM45gg0oO6co/jw596V6nD/Xbp4WlVciq
-         kvCURVZvY861l+Z8KMNzP7cM5FvjQln3jWyIyIu5eKezsxAJ1Q4qjcTfa0XOHVzgtXBV
-         DsVA==
-X-Forwarded-Encrypted: i=1; AL+hErE4AkBDs1ET/iKbeXo78E2eJFW5B3F19GPgR4aSSIG3mlWdW290Sdri07hQv5d0xKebVtaJBmTQ9ofF2Q==@lists.linux.dev
-X-Gm-Message-State: AB4q+uGxTsERjLo4rtGjkY26xwzIRleWctwDhv7bw5n4a14iUrR9v3oi
-	4CUhpxxgwZ4YE/VRyafVSOwO4eJMNtQIiOKMXoM3lO/H9uT+0ftCCC1o
-X-Gm-Gg: AZFdTZcSuN2adsAHkkC0tZsIAuDiiqWnXf5UUMqcit0td5GWjyN9ORunv6GsUx31Qvh
-	UjFle27ckmjqvu3zpyEiKxXS7zTeJavCBsfGdQ+I9Q/SHPChw+3lGbhApCpjcGuc3ME30z1gKKn
-	hhbEfPDDGIuEJwaBgsx3Mn8ig+x4WCbSs0OH5KJ6F4+3H6/eoXr7xzO89xf+B3hY8HiiMCVoHX0
-	EWyDPhwjpp65acVlCvKtWuCRPfg6YUhxdG+absxke3bgXDewvgf35JgZifxBgmr1WYsSo5nmvhc
-	CCD2VfsIkn3xf7GMxSLEpaVTwDeG1uo0i8gFOW60srDq8/gjxBCeHwqzi6Lsb5t2wKUE6Py0Tur
-	VexOvUU2ly1xvtPBcDkYn8sLN1r3rDyUi59pZ+vfOREPajLhRt8gPSk4xiezjvMx/FMwBoNRK0x
-	VgXlPHDxB+31J+IrPH47qA+8kiFMKOGBSGTNenwEIltCeda7PXgdJg3vDOi/SbbHuCjzdv4ZoDV
-	kqHdB1RwDEQLhuLVeFqYfOfrP3i17O8LXHe8RfXcA5QgQswMxPUgSf6FYeFSYguVIp+ETE6aVOk
-	RfT4f8N8GFt2eGfoSPZmQi4T8Y3B7nsY7M8B+68dST/QVFupzMsDW8Hz/w==
-X-Received: by 2002:a05:600c:800e:b0:4bc:3ac9:31f1 with SMTP id 5b1f17b1804b1-4bdcf8ecfb2mr412347675e9.33.1798762637485;
-        Thu, 31 Dec 2026 16:17:17 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798762640; x=1799367440;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WCxVUb6iUv/Wt3PXjKIdJdEXIRq3y1VxQ+rU42hKLtg=;
+        b=Zept50DfbRQezwDQdYJBKDi/Y0KmcJeSdzFwkbPBbqD8dp7RbwaN0hlMo9z0ma0t36
+         AIrdh56+llfV9JicN0e3J5I392Mq3wV7KYUdaKZp4pRONtlkzNoTV06aE0B8dF948czI
+         HKnT0FcAmovD/14rhgnT9wK88QK3j3I0lFPD8lW3YNMbe0HsWGnM7AI77NudgXscwrvt
+         J5Ff7iVw3+E4Tv7+lgbXJVKF+LbZal1EmwOye5DZwAzkLGW7CXRcHK+OM/1gpugMD/04
+         gdE6w1ZjRxGcHXmwBHW3loNWDLdCVS9iI7LXzOldSqR5ih7xqm9tC9KtycADPR0W2BYr
+         qeTw==
+X-Forwarded-Encrypted: i=1; AL+hErHLePCudcClWiyqihWEtz0ADnALPG6+T3kWPzKS0dQ0UyxETVP/djZjO1PrC9A2P2W812MMrbXZzZ9efQ==@lists.linux.dev
+X-Gm-Message-State: AB4q+uFZf2h3UReA91zdL6zMmRKNfYPPCdtIaPZX/yFO17mnpP4DJFBl
+	mxw7Ez2mdtC25iP+PaiIAHOIR99tppJywKPdxsfx1rPljIqhKoKTuo+Y
+X-Gm-Gg: AZFdTZd381kWUT+OQ1Enxdew0yD0FP/6Q/ljsMcLW5DjB/oe+NmgAIFBRfn2sl23VQf
+	88X7tf+GsdNbafGUwIhelMNdVBRPhGxO9yb9LrsA6QdaDwwG6EBXJF1wdxNTS2DOpHD5ZAoDtq4
+	qguN16uSeVzfFyNGCV0mxapF1dHeVRtOOO/AZ59F/qaXhao9YKKCel/jfSRdd+DBaZVmclQrdUw
+	qI9bGoV7OfTVv/iqQzpvf0/1BgtU/NQzZXzHv6byGIMn/yb+dBcMf1MY/12UtR5Xoxh4nLOz/my
+	x/YCrrBY0DejT5yYD5x8UH9LCdDgs9iEXQoA/00SGHVlr+UVSztzPvjC29wFmUctPvz4LhgZRBB
+	GUnyLh2LBLFMa/eeieBnAv3YJVfouJtQG8BEWm9S0xtU/Nvp0UNV/7FDndK5DwSgeXWf+B/7jnj
+	PABJIOV41JKJ+b1R8yASzjXA5qBTP8wRJ3Ih83VfZ/0Yk8x4v6vffLTEsGSllQIMXRhdDyJZiH9
+	ILU2rlYSpeADeR7wdlC+VMYJlbLZm62nuiMaN4MOMnzyxDA3zKFqaZnfNgaH85b/3W9/1q0K0Kd
+	CoqIBO2XUQ7M3Z9Kmyiq90O427wMhnXxPclWIi0/DQ1E1dR6ZcPOzkHy7A==
+X-Received: by 2002:a05:600c:4e8f:b0:4bf:4883:848e with SMTP id 5b1f17b1804b1-4bf4883874cmr49116265e9.31.1798762639648;
+        Thu, 31 Dec 2026 16:17:19 -0800 (PST)
 Received: from [192.168.0.13] ([24.133.120.15])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efd74898d5sm72202096f8f.25.2026.12.31.16.17.15
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efd74898d5sm72202096f8f.25.2026.12.31.16.17.17
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 16:17:17 -0800 (PST)
+        Thu, 31 Dec 2026 16:17:19 -0800 (PST)
 From: =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
-Subject: [PATCH 0/2] media: HEVC: don't index the DPB with a missing
- reference
-Date: Fri, 01 Jan 2027 03:17:09 +0300
-Message-Id: <20270101-hevc-ref-idx-dpb-v1-0-4e0a5c5e8604@gmail.com>
+Date: Fri, 01 Jan 2027 03:17:10 +0300
+Subject: [PATCH 1/2] media: cedrus: h265: don't index the DPB with a
+ missing reference
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -95,10 +95,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSw5AQBAFryK91gkjPnEVsaCnh7ZAZhCJuLvGs
- t5L1QWBvXCAOrrA8yFBllkhjSOgsZsHRrHKYBJTpCZLcOSD0LPT/US79mgduYKrvKKuBNVWPeX
- 8kk37c9j7iWl7O3DfD4tpJnd0AAAA
-X-Change-ID: 20261230-hevc-ref-idx-dpb-dfcf6e858ca7
+Message-Id: <20270101-hevc-ref-idx-dpb-v1-1-4e0a5c5e8604@gmail.com>
+References: <20270101-hevc-ref-idx-dpb-v1-0-4e0a5c5e8604@gmail.com>
+In-Reply-To: <20270101-hevc-ref-idx-dpb-v1-0-4e0a5c5e8604@gmail.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
  Hans Verkuil <hverkuil@kernel.org>
 Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
@@ -116,50 +115,79 @@ Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
  stable@vger.kernel.org, 
  =?utf-8?q?Orkun_Emin_Sar=C4=B1?= <sariorkunemin@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762635; l=1814;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798762635; l=2752;
  i=sariorkunemin@gmail.com; s=20261103; h=from:subject:message-id;
- bh=RygpTVDBrVi4g8YXCKisiDhdL7HS6cpKaLVqC72ped4=;
- b=8cCQnVJCVKq+mJz+XB+sKItL7ms04CFE6LNzq7E+BnmUln7gDxQgy5CpQ/bLdHgYqoim+8rnP
- Etov/X+EsgVB41UHqOZ34cQRnOkX4ewL3IM3AZ5/rEFrlaDtEKKhWnX
+ bh=LeW1y7pQd+JQBy55aMK/TulsWG6DcunpZaUCnDzyRDU=;
+ b=nxtg9czP8fL/CM9D8m6xJtxZM+CGp4aqnKUo8qQfdcwXPTbO26qoHPUkphLszXRO3Kw4aw41Q
+ VUqf78Pey6mB44QJZLYzXgPkS1gtUCaofBTafATCispKkpZVoninyYU
 X-Developer-Key: i=sariorkunemin@gmail.com; a=ed25519;
  pk=MJ3Y3somkGDQVAXOSR189QAqWOcfzYCRkL1cSQgJXnE=
 
-Commit afbe4bc252d9 ("media: v4l2-ctrls: validate HEVC active reference
-counts") bounded the number of active HEVC references in the core but,
-on purpose, left the ref_idx_l0[]/ref_idx_l1[] values alone, because
-userspace may use 0xff for a missing reference. cedrus and rkvdec still
-use those values directly as an index into the 16-entry dpb[] array of
-the decode parameters, so such a value makes them read past the array.
+The HEVC slice parameters carry ref_idx_l0[] and ref_idx_l1[] as u8
+values, and the core only checks the number of active references, on
+purpose: userspace may put an out-of-range value such as 0xff in an
+entry to mark a missing reference. cedrus_h265_ref_pic_list_write() and
+cedrus_h265_is_low_delay() use these values to index the 16-entry dpb[]
+array of the decode parameters without a check, so such an entry makes
+them read up to about 4 KiB past the array, beyond the control's
+allocation.
 
-These two patches guard the DPB lookups in the drivers and keep writing
-the index itself to the hardware as before, the same way cedrus already
-skips out-of-range H.264 reference list entries. Only cedrus and rkvdec
-consume the HEVC slice parameters (visl only traces them).
+Skip the DPB lookup for indexes past the DPB. The index itself is still
+written to the reference list as before.
 
-The index part was first raised in Pengpeng Hou's "media: cedrus:
-validate HEVC slice reference lists" (23 Mar 2026), which rejected the
-values in try_ctrl; review moved it to common code and then limited it
-to the counts because of the sentinel, so the DPB lookups themselves
-were never guarded.
-
-Based on current mainline (f69035c81d). No reproducer was run and I have
-no Allwinner or Rockchip hardware. Build-tested with LLVM=1 W=1:
-rkvdec on x86_64 (VIDEO_ROCKCHIP_VDEC=m), cedrus on arm64 defconfig
-(VIDEO_SUNXI_CEDRUS=m).
-
+Fixes: 86caab29da78 ("media: cedrus: Add HEVC/H.265 decoding support")
+Cc: stable@vger.kernel.org
+Assisted-by: Claude:claude-opus-5-5
+Signed-off-by: Orkun Emin Sarı <sariorkunemin@gmail.com>
 ---
-Orkun Emin Sarı (2):
-      media: cedrus: h265: don't index the DPB with a missing reference
-      media: rkvdec: hevc: don't index the DPB with a missing reference
+ drivers/staging/media/sunxi/cedrus/cedrus_h265.c | 20 +++++++++++++++-----
+ 1 file changed, 15 insertions(+), 5 deletions(-)
 
- .../media/platform/rockchip/rkvdec/rkvdec-hevc.c   | 38 +++++++++++++---------
- drivers/staging/media/sunxi/cedrus/cedrus_h265.c   | 20 +++++++++---
- 2 files changed, 38 insertions(+), 20 deletions(-)
----
-base-commit: f69035c81d74357401522b7e4275fa6d7f482a85
-change-id: 20261230-hevc-ref-idx-dpb-dfcf6e858ca7
+diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_h265.c b/drivers/staging/media/sunxi/cedrus/cedrus_h265.c
+index f10178106b..0cf459277e 100644
+--- a/drivers/staging/media/sunxi/cedrus/cedrus_h265.c
++++ b/drivers/staging/media/sunxi/cedrus/cedrus_h265.c
+@@ -185,7 +185,9 @@ static void cedrus_h265_ref_pic_list_write(struct cedrus_dev *dev,
+ 		unsigned int index = list[i];
+ 		u8 value = list[i];
+ 
+-		if (dpb[index].flags & V4L2_HEVC_DPB_ENTRY_LONG_TERM_REFERENCE)
++		/* Indexes past the DPB mark missing references. */
++		if (index < V4L2_HEVC_DPB_ENTRIES_NUM_MAX &&
++		    dpb[index].flags & V4L2_HEVC_DPB_ENTRY_LONG_TERM_REFERENCE)
+ 			value |= VE_DEC_H265_SRAM_REF_PIC_LIST_LT_REF;
+ 
+ 		/* Each SRAM word gathers up to 4 references. */
+@@ -341,16 +343,24 @@ static int cedrus_h265_is_low_delay(struct cedrus_run *run)
+ 	poc = run->h265.decode_params->pic_order_cnt_val;
+ 	dpb = run->h265.decode_params->dpb;
+ 
+-	for (i = 0; i < slice_params->num_ref_idx_l0_active_minus1 + 1; i++)
+-		if (dpb[slice_params->ref_idx_l0[i]].pic_order_cnt_val > poc)
++	for (i = 0; i < slice_params->num_ref_idx_l0_active_minus1 + 1; i++) {
++		u8 index = slice_params->ref_idx_l0[i];
++
++		if (index < V4L2_HEVC_DPB_ENTRIES_NUM_MAX &&
++		    dpb[index].pic_order_cnt_val > poc)
+ 			return 1;
++	}
+ 
+ 	if (slice_params->slice_type != V4L2_HEVC_SLICE_TYPE_B)
+ 		return 0;
+ 
+-	for (i = 0; i < slice_params->num_ref_idx_l1_active_minus1 + 1; i++)
+-		if (dpb[slice_params->ref_idx_l1[i]].pic_order_cnt_val > poc)
++	for (i = 0; i < slice_params->num_ref_idx_l1_active_minus1 + 1; i++) {
++		u8 index = slice_params->ref_idx_l1[i];
++
++		if (index < V4L2_HEVC_DPB_ENTRIES_NUM_MAX &&
++		    dpb[index].pic_order_cnt_val > poc)
+ 			return 1;
++	}
+ 
+ 	return 0;
+ }
 
-Best regards,
---  
-Orkun Emin Sarı <sariorkunemin@gmail.com>
+-- 
+2.98.0
 
