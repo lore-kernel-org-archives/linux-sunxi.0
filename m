@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.46.175.68
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798763658;
-	b=IzWo4twHvyDVQEKojRj6crepuBlWIl6mwiwawPrIq4bNQZXD411/WBA47+tXoiqK7/Tq
-	 KdHyH9YszeBUH0M/IxJiCKvwLw4W8uIi4h+8mRAZd3xzXM7TZAm1VTSvzSBBQ1aeAiD4l
-	 pYJuY3VXwa/qrwohtu7qSyBT6W5xcOsE3KSjVTWR8XLHa9LKJfN3DDTxXNiMJdW31Fqqo
-	 XjX17US8GEjH1FViU2pBLYl/27pNE+aaidHqN15J6Kt08hVF8aycefn2BaybwgXovHUrD
-	 hWSyX/qQoN8NnOMfIXWfCSEJwTmz74zILfjr3Qe7hPveq/y8ALx1R17hkW2QgHKP5kw==
+	t=1798764677;
+	b=nHBNaP4YN3tHrTXWRw8y5SjfQlrddqHHINfNKsJjNka3Eo0aeU4kFsKPzzIbxgVcUwVB
+	 rkyyjFfbJyXgwdv4xVI6m/MuMLyBFUSLYH8vG2UsquvwZ9+KSxwpMa1hPl0z9gxVl02Xp
+	 zoNOtnJAib0rpH5yW36RfOJ7aSkygJl+kk9IjFk6ZIeLfvICPHKE+qO0+Clpm5CCr3t/p
+	 /Q/ivncKmYCypUCwiVH4whfBY0A4EeZHb+7yWG3NruNt0eyQzfk00ITEthX8ERFavz/GR
+	 P7+CjukGx3uY5vuZp8g2viwiznHPVQO4EbpQDDqAXiXDQY8KWPveYCCa383Vi/0JsYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798763658;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=Ik99jDB+wvCH1RHhcC35n7m6gtl3Ar4gZ4uXFk98xmA=;
-	b=KhNV1z7kgRUrRQBo1/Rt55HTFG9psgC4elO1j+C4Du0aJrnfg9F1PYha+E4hZTb2Ph/O
-	 2FLSaR53LnaoDRh132g5PJBdGvH+41ipntpQWOLSnniK+rLTIsHwcVYfrpjm/4hl0CtJF
-	 svc/taGjxaJiDKcNbPLyT07MMjhJXfilhrCisP4MbaFm1Kn0oJdbvLAtOt4Q5TBem1FdO
-	 rah/ANlhE5/0xIOnhqnmI4ZUchgdhTuU+tPG1KcT2pY1daYQMPbofNrHeuSeoebI2LsCr
-	 iPreCH42zix+s1vkUibu3Tc2hwZJzrXyuvm8pfpyyOwtDCy0kKrU7Rfy3gTZnwN5PsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798764677;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=lRwlYCy9iZfAaH8PqJ+MOoGHI/XZaSUlFO3I8hG2QFs=;
+	b=YL+fntxM9nMOYQDkkhPdmMrLtG0p/qxfulDV701bRvDfbdiqcYSs4zfZCKrsskW4z3Xq
+	 ZPmiJQV/uC6E7Lypv4Ut+t95XVFPdthJWo9X3K++yRu6j4SkLvDb0JdgVz5VpPw5ll4pD
+	 XikhRFUN5K3TMdx1+WESjx+QuxO8/vY9ApHczsBrm/zab0Jb6SBIYRWGp6SwLWjQqRLdy
+	 6SKalFrn5kGrG1nTSv4lARfAEZboCyl84ErZ15b4Wd/dxJ8gLL/FYQwxNTfTAMvTG6t/g
+	 tbjD2tvrAW+yKE3FvtA6Z9CKwcgu1GNudWY62/308iW3FYpy2bhDRZ6vNlHIckqO6sw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAWxxT8Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lucidmail.xyz;
+	spf=pass smtp.mailfrom=lucidmail.xyz;
+	dkim=pass header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=AQDN2+2+;
+	arc=none smtp.remote-ip=78.46.175.68
+Received: from mail.lucidmail.xyz (mail.lucidmail.xyz [78.46.175.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21807606A31F
-	for <linux-sunxi@lists.linux.dev>; Fri,  1 Jan 2027 00:34:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C798B606A687
+	for <linux-sunxi@lists.linux.dev>; Fri,  1 Jan 2027 00:51:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C798B606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=lucidmail.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lucidmail.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NAWxxT8Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 830241F000C4;
-	Fri,  1 Jan 2027 00:34:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798763657;
-	bh=Ik99jDB+wvCH1RHhcC35n7m6gtl3Ar4gZ4uXFk98xmA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=NAWxxT8QqteF8t6gfp4dMsgX6Fxp+ZkfcXei5n1txWSKLNFO5Z5UpnioRW/0RF4Hj
-	 vRrX6oMfN8dMHkZSUbuCYaX29/0Lm5XXJL2YDfwWX14LHUBVKu4NKea4u3dRWhoEBV
-	 0m4LpmuTnN27s+wMrrHXxovwqfIQMPkBQdL0iZLKjXoGu632W52kXYF3+gfplWndt0
-	 uV/6ZLSvb6UTeqnQ2M/hz0ajOvhwh8SweUWb/j+bRoSSZSJi4mFwHe9WDgWAn1n4+v
-	 f6xyW0G+BlSEgGdL6ETr9sB0vlQG8nyIxLyOdQgrsivylhVJh0V44gRUJOyGqu+kdm
-	 WFVWRq/XcnNxg==
-Message-ID: <sashiko-outbox-294393@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] media: rkvdec: hevc: don't index the DPB with a
- missing reference
-Reply-To: sashiko-reviews@lists.linux.dev
-To: =?utf-8?b?T3JrdW4gRW1pbiBTYXLEsQ==?= <sariorkunemin@gmail.com>
-Cc: linux-sunxi@lists.linux.dev, media-ci@linuxtv.org
-In-Reply-To: <20270101-hevc-ref-idx-dpb-v1-2-4e0a5c5e8604@gmail.com>
-References: <20270101-hevc-ref-idx-dpb-v1-0-4e0a5c5e8604@gmail.com>
- <20270101-hevc-ref-idx-dpb-v1-2-4e0a5c5e8604@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=AQDN2+2+
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 56AF3177FA5;
+	Fri, 01 Jan 2027 01:51:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
+	s=dkim; t=1798764668; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=lRwlYCy9iZfAaH8PqJ+MOoGHI/XZaSUlFO3I8hG2QFs=;
+	b=AQDN2+2+b+7TS+cv0VfHw5kv4RA8uFvYVYTp4/Pi4cVP2Ynef0hs+IvIJhKQo6l1Qwv3s1
+	m1Bd/1hrUs1Ob7b4ytcmA4kXaaLN4M5+wZc+u3+JRvIoBO/A/QVmvkSG8d3dSnQcPVAL0P
+	IsJ7GaHiomVc8zgQt9buoyHvzfdiorbqG+DYehRba2N2Z3VE18fW8Ys2G2PCjnG73Uu6IX
+	ZtO/nkiXGSAJz6viYc8Wtl3EDRQ/82lP9Wh5s5kS2yTmhPhVSa5UYKMRMo6DtBLV5Uscfp
+	DF+7sovsBTG7i95/rQIGa/t/zv1Cd6P4qBg9AEiPrYR64KtIyeee/zqkSwJ8SQ==
+From: Leonard Widler <leow149@lucidmail.xyz>
+To: Marc Taylor <marctaylor700@gmail.com>
+Cc: Ulf Hansson <ulfh@kernel.org>,
+	linux-mmc@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] mmc: pwrseq_simple: Fall back to GPIOs when no reset controller can be made
+Date: Fri,  1 Jan 2027 01:51:04 +0100
+Message-ID: <20270101005104.2984094-1-leow149@lucidmail.xyz>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <CAKNLDZPhj6h8vH6oqH-nEwGpks41_wvxLBP2o7AE_=GZsA-i0w@mail.gmail.com>
+References: <20261226014629.440806-1-leow149@lucidmail.xyz> <CAKNLDZNU=bFAip=qrxFgoOLF1PnaO0sec6-uvMm6JpcRCY3k3w@mail.gmail.com> <20261228171740.1393396-1-leow149@lucidmail.xyz> <CAKNLDZPhj6h8vH6oqH-nEwGpks41_wvxLBP2o7AE_=GZsA-i0w@mail.gmail.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -61,102 +66,14 @@ List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 00:34:17 +0000
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] media: rkvdec: out-of-range ref_idx truncated to 4 bits in
-  assemble_sw_rps()
-- [Low] media: rkvdec: commit message names assemble_hw_rps() not
-  assemble_sw_rps()
---
+Hi Marc,
 
-commit 4a2593bacd79efb109b92f997d42f0d073a6a49d
-Author: Orkun Emin Sar=C4=B1 <sariorkunemin@gmail.com>
+Thanks for testing this. So the fix in the reset core (586a87701101) is
+enough on real hardware too, and nothing more is needed here.
 
-media: rkvdec: hevc: don't index the DPB with a missing reference
+Happy New Year!
 
-This commit bounds-checks ref_idx_l0[] and ref_idx_l1[] before indexing
-decode_params->dpb[] in assemble_sw_rps(), treating out-of-range indices
-as short-term references without affecting lowdelay while still writing
-the raw index to the RPS packet.
-
-> assemble_hw_rps() uses each active ref_idx_l0[] and ref_idx_l1[] entry
-
-[Severity: Low]
-The modified function is assemble_sw_rps(), not assemble_hw_rps() (which
-is a separate H.264 function in rkvdec-h264-common.c).
-
-> diff --git a/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc.c b/drive=
-rs/media/platform/rockchip/rkvdec/rkvdec-hevc.c
-> index 88e90c438eb9d..32eb6719f0af9 100644
-> --- a/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc.c
-> +++ b/drivers/media/platform/rockchip/rkvdec/rkvdec-hevc.c
-> @@ -338,26 +338,34 @@ static void assemble_sw_rps(struct rkvdec_ctx *ctx,
->  		memset(hw_ps, 0, sizeof(*hw_ps));
-> =20
->  		for (i =3D 0; i < num_l0_refs; i++) {
-> -			const struct v4l2_hevc_dpb_entry dpb_l0 =3D dpb[sl_params->ref_idx_l0=
-[i]];
-> -
-> -			WRITE_RPS(!!(dpb_l0.flags & V4L2_HEVC_DPB_ENTRY_LONG_TERM_REFERENCE),
-> -				  REF_PIC_LONG_TERM_L0(i));
-> -			WRITE_RPS(sl_params->ref_idx_l0[i], REF_PIC_IDX_L0(i));
-> -
-> -			if (dpb_l0.pic_order_cnt_val > sl_params->slice_pic_order_cnt)
-> -				lowdelay =3D 0;
-> +			u8 idx =3D sl_params->ref_idx_l0[i];
-> +			int is_long_term =3D 0;
-> +
-> +			/* Indexes past the DPB mark missing references. */
-> +			if (idx < V4L2_HEVC_DPB_ENTRIES_NUM_MAX) {
-> +				is_long_term =3D !!(dpb[idx].flags &
-> +						  V4L2_HEVC_DPB_ENTRY_LONG_TERM_REFERENCE);
-> +				if (dpb[idx].pic_order_cnt_val > sl_params->slice_pic_order_cnt)
-> +					lowdelay =3D 0;
-> +			}
-> +
-> +			WRITE_RPS(is_long_term, REF_PIC_LONG_TERM_L0(i));
-> +			WRITE_RPS(idx, REF_PIC_IDX_L0(i));
->  		}
-> =20
->  		for (i =3D 0; i < num_l1_refs; i++) {
-> -			const struct v4l2_hevc_dpb_entry dpb_l1 =3D dpb[sl_params->ref_idx_l1=
-[i]];
-> -			int is_long_term =3D
-> -				!!(dpb_l1.flags & V4L2_HEVC_DPB_ENTRY_LONG_TERM_REFERENCE);
-> +			u8 idx =3D sl_params->ref_idx_l1[i];
-> +			int is_long_term =3D 0;
-> =20
-> -			WRITE_RPS(is_long_term, REF_PIC_LONG_TERM_L1(i));
-> -			WRITE_RPS(sl_params->ref_idx_l1[i], REF_PIC_IDX_L1(i));
-> +			if (idx < V4L2_HEVC_DPB_ENTRIES_NUM_MAX) {
-> +				is_long_term =3D !!(dpb[idx].flags &
-> +						  V4L2_HEVC_DPB_ENTRY_LONG_TERM_REFERENCE);
-> +				if (dpb[idx].pic_order_cnt_val > sl_params->slice_pic_order_cnt)
-> +					lowdelay =3D 0;
-> +			}
-> =20
-> -			if (dpb_l1.pic_order_cnt_val > sl_params->slice_pic_order_cnt)
-> -				lowdelay =3D 0;
-> +			WRITE_RPS(is_long_term, REF_PIC_LONG_TERM_L1(i));
-> +			WRITE_RPS(idx, REF_PIC_IDX_L1(i));
-
-[Severity: Medium]
-Can writing an out-of-range idx into REF_PIC_IDX_L0() and
-REF_PIC_IDX_L1() cause the decoder to alias another reference slot or
-DMA from address 0?
-
-REF_PIC_IDX_L0() and REF_PIC_IDX_L1() are 4-bit fields, so
-rkvdec_set_bw_field() truncates any idx >=3D 16 to idx & 0xf.  For a
-missing reference such as 0xff, the hardware receives slot 15, but
-config_registers() only populates regs->h26x.ref0_14_base[0..14] and
-leaves regs->h26x.ref15_base zeroed, which can cause a DMA fault from
-address 0.
-
-For an out-of-range value like 0x10, software treats the reference as
-missing while the hardware silently aliases valid DPB slot 0.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101-hevc-ref-i=
-dx-dpb-v1-0-4e0a5c5e8604@gmail.com?part=3D2
+Leonard
