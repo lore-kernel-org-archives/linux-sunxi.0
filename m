@@ -1,68 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.58.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798817559;
-	b=h96u/EIDOpIenradxt8YiSlaVWkGDlygUF43acLWQmQaVZTxZbwyvZyx0BsTVa2aPv3m
-	 TGzSzGUQyBzg41vhii9p3KJ7NTDrqWUqaUs35KAtOpXtEmxb0vq1E7/28s2BaDxubxVSw
-	 EavloiOpj3zoLh1nEDPRSXG3RUoHlNKt8OuPzhMpdisNLKmCX0sYnKLG0plENpQIMexmV
-	 cK1nyTY3lRwwtr+Z4d64f8k58nCrsdQHxa2dsOSr8JlABHYn0JzmmNXdtYFcdVsisX+w8
-	 1TD6AR8q6BJ2o0lcXa3pTPVwpKvTaE8gJwa3N4/1SRQfB11CnmCdWuNbXBF0hYD99tw==
+	t=1798836779;
+	b=DnTF+EBSP3+HU7Ug+aWkCg1Tt55qwG29cEN6Kk6WwRHmoI9fbj+o27UleV++xVnhiU2F
+	 F54szy0yidhyH1PIjrFF2FWYyC/tIhVNz63srYGcvW3RA7oUTqmqDVyHw9BXrZCf+JQoS
+	 p/dxjoXW1u1gE3nl9mPJ2u3kxuUpHkI99afXusqc2gZeOjz+jg3Q+eA72n4Xirf88ijQX
+	 eHLuqsNijweBF6k6uCqdBsjkc0YwASXw/EU8NzNGEENA0BzW6PXfXUstEfyeJKGgW3ytK
+	 Ca4FoZ8X/A2Bz8mMtbd6c6PU4/uq57q5bxrVOz5AQD90u6hUrwqhh0ZHD3H3M2wpmAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798817559;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-USESPAMBG:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:X-OQ-MSGID:To:Cc:Subject:
-	 From:X-Mailer:References:In-Reply-To;
-	bh=hW/uilF2xNvCjHXotDmjhG0GozEreiyBdwTvSbGmeYo=;
-	b=l6mFtv9YVgiTc7C6oP9t/B/6/hmE7DqA2ns0lhUVFvyuiHsMvfCUEtpa750gbvKnozoS
-	 KmPJMibMtB2F5tdBIVBLOZDW7y4UMYJBR5yLYyIcZnRZZWCRzmXPiv8UgNRtDgIWyyYIh
-	 JLKiHDRgvdMiQ2sLJmO+2mQdKyLE4HduP61JFGpkgbfhu79aLD1fo0bVLWtAWtY8Oqget
-	 BCpBp6FrfKCHP2wO0fap2gLVPSOUGGa71pObZ4h0GiPAsl4iaRE+9B6Yf3ghmCkfA4pmU
-	 n2oVqixPv/idGhuHxTWX+ljjTXVHZ5cKMDAzAOo64DnntH4B1vacl0tJOU7G3J5SNQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798836779;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=UUBQwq/SfSy9thagoPlPNZkwoU/zbQowI11OaxPITe8=;
+	b=tBuL1FaRbY7w/uuT5XnxxdI7WPCV019rU5kcaSj/6B51mhvjQUaoZvAlBKWT5pJAO6At
+	 36qynwb6K0YeP7uMfIwx/7vAbJGsoL9lUDQpEgEhVceqa4PRlNynzGNatjkpkZmtHA8W5
+	 HuFTA2JRqmwwi7Pt2/pDqj05AYwdTWgbHNb2O0B9cqoNIHqzA/NdYakGJqu62n8HnDz77
+	 ldxa9w0MPwnqPcpWBdQiPO1zAz9+k6aB+S0JeUSjXTOT8u5PHQAaLIHXZgfxi8gviU3tY
+	 JlpyLrup+YNBcFkh8us8duNQEyXdjR5M4HrkuJdveOkDkEvsaY0hmpcdYjWBO9R3ouA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=i99L2Fax;
-	arc=none smtp.remote-ip=162.62.58.69
-Received: from out162-62-58-69.mail.qq.com (out162-62-58-69.mail.qq.com [162.62.58.69])
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OA0OuBGP;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2385E606A31F
-	for <linux-sunxi@lists.linux.dev>; Fri,  1 Jan 2027 15:32:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2385E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22238606A683;
+	Fri,  1 Jan 2027 20:52:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22238606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=i99L2Fax
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1798817546;
-	bh=hW/uilF2xNvCjHXotDmjhG0GozEreiyBdwTvSbGmeYo=;
-	h=Date:To:Cc:Subject:From:References:In-Reply-To;
-	b=i99L2FaxyRAOPdd2WhA0GmbwwAgB9XfnxXoZ5WoIGhIHnoxdGI/m+YJc9d9hfkVQ4
-	 mUXgeXBxdoBdsZXj6XARhLLKjMIOFpnpDFtlqq7tyrSa2xG9r7xLFLNHYsnR6ig+26
-	 7ki9/sl2q/eBOR5z9hHU1Rj9sG5OHT4npaf1eXpM=
-Received: from localhost ([2409:8a55:4e3c:b270:2c74:16b3:be90:1bd])
-	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
-	id 816A64EF; Fri, 01 Jan 2027 23:32:22 +0800
-X-QQ-mid: xmsmtpt1798817542tiflccc2q
-Message-ID: <tencent_20A5085B924DFD05A76C571E20EFE1051F08@qq.com>
-X-QQ-XMAILINFO: MJf32pulH481bUYxgWHCJL+JTTiAcvGK56AHZMYe/PIYC/alRqkX8hgJ5wFUUR
-	 jZvmfdJ/jAJkzWIiqubMd6soK0pMSgoPIIrIoqZS2hoHuX6NYk0mUPbpR0wLGYPYZAc7uNcTILct
-	 vLnHmcdSQw6yYoZP+crUT3Q6mkKSDKoQkLr2CkFJZJpfDo4NEDEw2gVL/l4QTtyd5SppVBQfYdcP
-	 OskOZN6Ug2c107BzNddNPjK8W3h1IOYGaYN+xI3nQIwAsyMvt0fwMElV4WSaRW8CGc+Fha0eLbDX
-	 5+3so4gJpqo7/cYyJqIiDejhTNBbr5637ajrpNqZMwSW0ypsTl8WHV7OdychCDHflw5+KzJQJRpa
-	 2wWYEC3qhPJGI5Utr0HQ5LecUjd3IljzjJTtOf7YmqIxY1rbSTOdGaMj1qDpZcA3Tx4AqxqL6zje
-	 xoWXZNJ8ATs0bLliY24NjXmOC4FInpQEOhm5RI6O5WeXw7TXPwqjAFJrFiJjuoovi8GQ8bjlbBU9
-	 q8FDFB/z2jBu4Ybtnc/xQhCAd1uA/MhV644CYbk8wgj+EoNaSrdbMvxVWREl4ymHhSFA7YV2d2yj
-	 IUHwE4RhyHG/QV8R1GkKRysb23KZkUZg8Ur3pClBBEDkU226cgVqb4O8UUsK2Yvm+ve3oAg8t6Ew
-	 cQRsgmGjlRfU+uwY/GF751mwvEOuI5/psxWDuyn+X6etL2KX3E1Aahj/Qbs1cfAdjI49fxZ/oJjP
-	 jL+ZDaKbt/1waAhpINMyXBnxMDQGPz+rBe1CaQzv247Zp4Dg5jXEuacQruDkEUr1/VvNt9liukfQ
-	 EIHWuL/kK8AzpWBUmH49XXBcBRDnovVRTkr4ykRsaqYlcF56s/0KpcGf3/bFtPHoLL5IvuLIrAVG
-	 KSr8D8o+L2+F2kE3bwKU+QT8BnFosNkG0BSZSUeMpbsCZRVBknKjiXZ14PjLhXk9ziOItB8kWogl
-	 M3Ai0Sc5KGupuHUI1eik50tzVYMzQbQhjjp0b8PSv92ocGnuckTRQIQi7P2L3K99Lk7SWsCnpum9
-	 kiSe0gbTUxzIoxLrLPAsib0npcZ56uPYV9nVbICt91WCEZ8PGWKKDsOXRlRRkat87195Vqc/sXIi
-	 8XRnBJyn73vLVSQpjcNFVAPEOaW2vibZeEjfnQ
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-X-QQ-USESPAMBG: true
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=OA0OuBGP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798836778; x=1830372778;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=UUBQwq/SfSy9thagoPlPNZkwoU/zbQowI11OaxPITe8=;
+  b=OA0OuBGPukyo9gZVYWzrNNt4Gqe+mNQyz1kZ/3DeWQWNm4J6acHq+ZGU
+   bmxoLUyppZ6h0o5SFGKeS3MYtSIMs3BsUtZobMovBjskL9igWkjdlOWC6
+   cXKiW55YazlvlVxJCDgCUE6IW+B0Vq4x2kd2dIwJRLFW6xrmhsIIsfVnQ
+   NTAfWtx8i40klDIJxAswmiim61Yvl+Tu5/5tRVW3yVLISAtLVi6MeaxoC
+   NRfS/315lN5USf07vomPYDaBV2o2uWPHODCwnrCZAZS9mmB/jbzoTqlfW
+   UrNB6a2YMAjY5xBsbiOEGUi0DGUTXCI5RyWmcuXXnRest0nSzbv4wWaU+
+   g==;
+X-CSE-ConnectionGUID: 3DhdG2OXTLu6Ct/9hEClUA==
+X-CSE-MsgGUID: Ft1O56qMTcq2Fvib+rAeug==
+X-IronPort-AV: E=McAfee;i="6800,10657,12012"; a="7689252"
+X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
+   d="scan'208";a="7689252"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Jan 2027 12:52:57 -0800
+X-CSE-ConnectionGUID: RjjznBDYThaVP/kTR4dTlQ==
+X-CSE-MsgGUID: OJcaCJOsQMyidXoSbIs2BA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,141,1794902400"; 
+   d="scan'208";a="21168331"
+Received: from igk-lkp-server01.igk.intel.com (HELO 1c8c54a0c63c) ([10.211.93.152])
+  by orviesa002.jf.intel.com with ESMTP; 01 Jan 2027 12:52:54 -0800
+Received: from kbuild by 1c8c54a0c63c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xjjcJ-00000000123-1D7X;
+	Fri, 01 Jan 2027 20:52:51 +0000
+Date: Fri, 1 Jan 2027 21:52:20 +0100
+From: kernel test robot <lkp@intel.com>
+To: Conley Lee <conleylee@foxmail.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
+	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev, devicetree@vger.kernel.org,
+	Corentin Labbe <clabbe.montjoie@gmail.com>
+Subject: Re: [PATCH] net: sun4i-emac: add TX DMA support
+Message-ID: <20270101214943.MHWZLF5I-lkp@intel.com>
+References: <tencent_32965FD37C812A1B82C7C4BB70816129C706@qq.com>
 X-Mailing-List: linux-sunxi@lists.linux.dev
 List-Id: <linux-sunxi.lists.linux.dev>
 List-Post: <mailto:linux-sunxi@lists.linux.dev>
@@ -71,37 +91,58 @@ List-Subscribe: <mailto:linux-sunxi+subscribe@lists.linux.dev>
 List-Unsubscribe: <mailto:linux-sunxi+unsubscribe@lists.linux.dev>
 List-Owner: <mailto:linux-sunxi+owner@lists.linux.dev>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 01 Jan 2027 23:32:22 +0800
-X-OQ-MSGID: <DNZVLN2BLKEG.2I85DJF13LIPK@foxmail.com>
-To: "Jakub Kicinski" <kuba@kernel.org>, "conleylee" <conleylee@foxmail.com>
-Cc: "andrew+netdev" <andrew+netdev@lunn.ch>, "davem" <davem@davemloft.net>,
- "edumazet" <edumazet@kernel.org>, "pabeni" <pabeni@redhat.com>, "wens"
- <wens@kernel.org>, "jernej.skrabec" <jernej.skrabec@gmail.com>, "samuel"
- <samuel@sholland.org>, "robh" <robh@kernel.org>, "krzk+dt"
- <krzk+dt@kernel.org>, "conor+dt" <conor+dt@kernel.org>, "netdev"
- <netdev@vger.kernel.org>, "linux-arm-kernel"
- <linux-arm-kernel@lists.infradead.org>, "linux-sunxi"
- <linux-sunxi@lists.linux.dev>, "devicetree" <devicetree@vger.kernel.org>,
- "clabbe.montjoie" <clabbe.montjoie@gmail.com>
-Subject: Re: [PATCH] net: sun4i-emac: add TX DMA support
-From: "Conley Lee" <conleylee@foxmail.com>
-X-Mailer: aerc 0.22.1
-References: <tencent_32965FD37C812A1B82C7C4BB70816129C706@qq.com>
- <20261231110023.06772667@kernel.org>
-In-Reply-To: <20261231110023.06772667@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_32965FD37C812A1B82C7C4BB70816129C706@qq.com>
 
-On Fri Jan 1, 2027 at 3:00 AM CST, Jakub Kicinski wrote:
-> On Tue, 29 Dec 2026 18:32:07 +0800 Conley Lee wrote:
->> Add TX DMA support to the Allwinner sun4i EMAC driver and enable the
->> RX/TX dedicated DMA channels in the sun4i-a10 device tree.
->
-> net-next is closed. And this submission needs to be chopped up into=20
-> multiple patches. Please do that and try again in ~a week.
+Hi Conley,
 
-Thanks Jakub. I'll split it up and resend as v2 once net-next reopens.
-While reworking it I also found several bugs in the existing RX DMA=20
-path, which I'll send to net first as a separate series.
+kernel test robot noticed the following build warnings:
 
+[auto build test WARNING on sunxi/sunxi/for-next]
+[also build test WARNING on v7.4]
+[cannot apply to net-next/main net/main linus/master next-20261229]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Conley-Lee/net-sun4i-emac-add-TX-DMA-support/20261229-183207
+base:   https://git.kernel.org/pub/scm/linux/kernel/git/sunxi/linux.git sunxi/for-next
+patch link:    https://lore.kernel.org/r/tencent_32965FD37C812A1B82C7C4BB70816129C706%40qq.com
+patch subject: [PATCH] net: sun4i-emac: add TX DMA support
+config: arm-defconfig (https://download.01.org/0day-ci/archive/20270101/20270101214943.MHWZLF5I-lkp@intel.com/config)
+compiler: clang version 20.1.8 (https://github.com/llvm/llvm-project 87f0227cb60147a26a1eeb4fb06e3b505e9c7261)
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20270101/20270101214943.MHWZLF5I-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20270101214943.MHWZLF5I-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> drivers/net/ethernet/allwinner/sun4i-emac.c:1240:26: warning: unused variable 'db' [-Wunused-variable]
+    1240 |         struct emac_board_info *db = netdev_priv(ndev);
+         |                                 ^~
+   1 warning generated.
+
+
+vim +/db +1240 drivers/net/ethernet/allwinner/sun4i-emac.c
+
+492205050d77bc Stefan Roese 2013-05-30  1236  
+492205050d77bc Stefan Roese 2013-05-30  1237  static int emac_resume(struct platform_device *dev)
+492205050d77bc Stefan Roese 2013-05-30  1238  {
+492205050d77bc Stefan Roese 2013-05-30  1239  	struct net_device *ndev = platform_get_drvdata(dev);
+492205050d77bc Stefan Roese 2013-05-30 @1240  	struct emac_board_info *db = netdev_priv(ndev);
+492205050d77bc Stefan Roese 2013-05-30  1241  
+492205050d77bc Stefan Roese 2013-05-30  1242  	emac_init_device(ndev);
+492205050d77bc Stefan Roese 2013-05-30  1243  	netif_device_attach(ndev);
+492205050d77bc Stefan Roese 2013-05-30  1244  
+492205050d77bc Stefan Roese 2013-05-30  1245  	return 0;
+492205050d77bc Stefan Roese 2013-05-30  1246  }
+492205050d77bc Stefan Roese 2013-05-30  1247  
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
